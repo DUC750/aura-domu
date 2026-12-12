@@ -1,6 +1,13 @@
 <h1 align="center">Aura domu</h1>
 
-<p align="center"><b>A full-screen dashboard card for Home Assistant</b><br>Home, rooms, climate, heating, weather, energy, security, bin collection, Formula 1 and football — in one card.</p>
+<h3 align="center">Your smart home. Beautifully connected.</h3>
+
+<p align="center">A ready-to-use, full-screen dashboard for Home Assistant.<br>Automatically discover your rooms and devices, then make it yours — without writing YAML for everyday customisation.</p>
+
+<p align="center">
+  <a href="https://krystianokris.github.io/aura-domu/demo/"><img src="https://img.shields.io/badge/Explore_the_live_demo-176B87?style=for-the-badge" alt="Explore the live demo"></a>
+  <a href="#installation"><img src="https://img.shields.io/badge/Get_started-41BDF5?style=for-the-badge" alt="Get started"></a>
+</p>
 
 <p align="center">
   <a href="https://github.com/krystianokris/aura-domu/releases"><img alt="Release" src="https://img.shields.io/github/v/release/krystianokris/aura-domu?style=flat-square"></a>
@@ -11,9 +18,31 @@
 
 <p align="center"><b>English</b> · <a href="README.pl.md">Polski</a> · <a href="https://krystianokris.github.io/aura-domu/demo/">Live demo</a></p>
 
-<p align="center"><a href="https://buymeacoffee.com/krystianokris"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" height="40"></a><br><sub>Aura domu is free, and all features are available to everyone. If you enjoy it, you can buy me a coffee. It's completely optional. Ideas, bug reports and translations help just as much. Thank you!</sub></p>
+<p align="center">
+  <a href="https://krystianokris.github.io/aura-domu/demo/"><img src="docs/screenshots/home.webp" alt="Aura domu home dashboard with room controls, weather and energy overview" width="100%"></a>
+</p>
 
-![Aura domu — home screen](docs/screenshots/home.webp)
+<p align="center"><em>Explore the interactive demo — no installation or Home Assistant connection required.</em></p>
+
+| Dark mode | Mobile |
+|:---:|:---:|
+| <img src="docs/screenshots/home-dark.webp" alt="Dark theme dashboard" width="100%"> | <img src="docs/screenshots/mobile.webp" alt="Dashboard on a phone" width="230"> |
+
+## Why Aura domu?
+
+| | |
+|:---|:---|
+| **Automatic discovery** | Uses your existing Home Assistant areas and entities. |
+| **Make it yours** | Customise tiles, sections and settings directly in the dashboard. |
+| **One dashboard, every screen** | Desktop, phone and wall tablet, with full-screen mode and screensavers. |
+| **Your home at a glance** | Rooms, climate, energy, security, media, weather and more in one place. |
+| **Built for everyone** | Free and open source, with 17 interface languages. |
+
+## Get started
+
+Find **Aura domu** in Marketplace (formerly HACS), install it and follow the [dashboard setup instructions](#add-the-dashboard). Once added, Aura discovers your home automatically. Advanced YAML configuration is optional.
+
+If Aura is useful to you, consider [giving the project a star](https://github.com/krystianokris/aura-domu) to help others discover it.
 
 A soft neumorphic look, light and dark theme, drawn scenes instead of photos, and tiles that rise out of concave dimples when you open a tab. Works on a desktop, a wall tablet and a phone.
 
@@ -399,6 +428,10 @@ A big thank you to the people who help make Aura domu better:
 - **Sebastian Plesch** ([@phx2k5](https://github.com/phx2k5)): co-developer of Aura domu. He builds new features and fixes through pull requests on GitHub, completes the translations, and turns ideas and feedback from users into real improvements.
 - **Michael Dias**: for testing Aura domu, finding bugs, and sharing detailed feedback and great ideas.
 - **Leszek Koźmiński**: for suggestions, tips and ideas that made Aura domu better.
+
+## Support the project
+
+<p align="center"><a href="https://buymeacoffee.com/krystianokris"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" height="40"></a><br><sub>Aura domu is free, and all features are available to everyone. If you enjoy it, you can buy me a coffee. It's completely optional. Ideas, bug reports and translations help just as much. Thank you!</sub></p>
 
 ## License
 [MIT](LICENSE)
