@@ -1503,6 +1503,9 @@
     "Czas komunikatu AGD": "Durée de la notification d’appareil",
     "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Durée d’affichage de la fin de programme. L’ouverture de la porte l’efface aussitôt.",
     "Do zamknięcia": "Jusqu’à fermeture",
-    "Przeciwmrozowy": "Hors-gel"
+    "Przeciwmrozowy": "Hors-gel",
+    "Nie widzę w Home Assistant integracji sportowej z drużyną (Team Tracker, Soccer Live albo Football Hub).": "Je ne trouve aucune intégration sportive avec une équipe dans Home Assistant (Team Tracker, Soccer Live ou Football Hub).",
+    "Piłka nożna działa automatycznie z Team Tracker, Soccer Live albo Football Hub (HACS).": "Le football fonctionne automatiquement avec Team Tracker, Soccer Live ou Football Hub (HACS).",
+    "Wykryte automatycznie z: {s} (zarządzanie w Home Assistant → Urządzenia i usługi).": "Détecté automatiquement depuis : {s} (gestion dans Home Assistant → Appareils et services)."
   }
 }

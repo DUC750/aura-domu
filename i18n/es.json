@@ -1503,6 +1503,9 @@
     "Czas komunikatu AGD": "Duración del aviso de electrodoméstico",
     "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Cuánto tiempo se muestra el aviso de fin de programa. Abrir la puerta lo cierra al instante.",
     "Do zamknięcia": "Hasta cerrar",
-    "Przeciwmrozowy": "Antihielo"
+    "Przeciwmrozowy": "Antihielo",
+    "Nie widzę w Home Assistant integracji sportowej z drużyną (Team Tracker, Soccer Live albo Football Hub).": "No encuentro una integración deportiva con un equipo en Home Assistant (Team Tracker, Soccer Live o Football Hub).",
+    "Piłka nożna działa automatycznie z Team Tracker, Soccer Live albo Football Hub (HACS).": "El fútbol funciona automáticamente con Team Tracker, Soccer Live o Football Hub (HACS).",
+    "Wykryte automatycznie z: {s} (zarządzanie w Home Assistant → Urządzenia i usługi).": "Detectado automáticamente desde: {s} (gestión en Home Assistant → Dispositivos y servicios)."
   }
 }

@@ -1503,6 +1503,9 @@
     "Czas komunikatu AGD": "Háztartási gép értesítés ideje",
     "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Meddig marad látható a program vége értesítés. Az ajtó kinyitása azonnal bezárja.",
     "Do zamknięcia": "Bezárásig",
-    "Przeciwmrozowy": "Fagyvédelem"
+    "Przeciwmrozowy": "Fagyvédelem",
+    "Nie widzę w Home Assistant integracji sportowej z drużyną (Team Tracker, Soccer Live albo Football Hub).": "Nem találok csapattal rendelkező sportintegrációt a Home Assistantban (Team Tracker, Soccer Live vagy Football Hub).",
+    "Piłka nożna działa automatycznie z Team Tracker, Soccer Live albo Football Hub (HACS).": "A labdarúgás automatikusan működik a Team Tracker, a Soccer Live vagy a Football Hub (HACS) integrációval.",
+    "Wykryte automatycznie z: {s} (zarządzanie w Home Assistant → Urządzenia i usługi).": "Automatikusan észlelve innen: {s} (kezelés: Home Assistant → Eszközök és szolgáltatások)."
   }
 }

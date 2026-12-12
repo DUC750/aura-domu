@@ -1503,6 +1503,9 @@
     "Czas komunikatu AGD": "Duur van apparaatmelding",
     "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Hoelang de melding van een afgelopen programma blijft staan. De deur openen wist hem direct.",
     "Do zamknięcia": "Tot sluiten",
-    "Przeciwmrozowy": "Vorstbeveiliging"
+    "Przeciwmrozowy": "Vorstbeveiliging",
+    "Nie widzę w Home Assistant integracji sportowej z drużyną (Team Tracker, Soccer Live albo Football Hub).": "Ik vind geen sportintegratie met een team in Home Assistant (Team Tracker, Soccer Live of Football Hub).",
+    "Piłka nożna działa automatycznie z Team Tracker, Soccer Live albo Football Hub (HACS).": "Voetbal werkt automatisch met Team Tracker, Soccer Live of Football Hub (HACS).",
+    "Wykryte automatycznie z: {s} (zarządzanie w Home Assistant → Urządzenia i usługi).": "Automatisch gedetecteerd uit: {s} (beheer in Home Assistant → Apparaten en diensten)."
   }
 }

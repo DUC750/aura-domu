@@ -1778,6 +1778,7 @@ const EN = {
   'Mecz zakończony':'Full time',
   'Brak zaplanowanego meczu':'No match scheduled',
   'Nie widzę integracji Team Tracker z drużyną piłkarską w Home Assistant.':'I can’t find the Team Tracker integration with a football team in Home Assistant.',
+  'Nie widzę w Home Assistant integracji sportowej z drużyną (Team Tracker, Soccer Live albo Football Hub).':'I can’t find a sports integration with a team in Home Assistant (Team Tracker, Soccer Live or Football Hub).',
   '{n}. miejsce':'{n}th place',
   'Ulubiona: {n}':'Favourite: {n}',
   'wynik ukryty':'score hidden',
@@ -1806,6 +1807,8 @@ const EN = {
   'Ukryj sport':'Hide sport',
   'F1 wymaga integracji F1 Sensor.':'F1 needs the F1 Sensor integration.',
   'Piłka nożna wymaga integracji Team Tracker (HACS, za darmo) z drużyną piłkarską.':'Football needs the Team Tracker integration (HACS, free) with a football team.',
+  'Piłka nożna działa automatycznie z Team Tracker, Soccer Live albo Football Hub (HACS).':'Football works automatically with Team Tracker, Soccer Live or Football Hub (HACS).',
+  'Wykryte automatycznie z: {s} (zarządzanie w Home Assistant → Urządzenia i usługi).':'Auto-detected from: {s} (managed in Home Assistant → Devices & Services).',
   'Ulubiona drużyna':'Favourite team',
   'Wyniki piłkarskie':'Football scores',
   'Pokazuj wyniki':'Show scores',
@@ -9019,14 +9022,178 @@ class AuraDomu extends HTMLElement {
     if (!s2) s2 = TT_STATES.includes(st.toUpperCase()) ? st.toUpperCase() : (Date.parse(a.date) > Date.now() ? 'PRE' : a.team_score != null && a.team_score !== '' ? 'POST' : 'NOT_FOUND');
     return {state:s2,attrs:a};
   }
-  // wszystkie drużyny: Team Tracker (każdy sport), czujniki o tych samych polach (np. ha-nfl) i źródła z `sport.sources`
+  // normalizacja czujnika drużyny z Soccer Live (rononline/soccerlive): działa także bez Team Trackera (np. Ekstraklasa przez API-Football)
+  soccerLiveTeamRow(row) {
+    const a = row?.attrs || {}, clean = v => v == null || v === 'N/A' ? '' : String(v).trim();
+    const teamName = clean(a.team_name);
+    if (!teamName) return null;
+    const flatNext = (clean(a.next_match_home_team) || clean(a.next_match_away_team)) ? {
+      home_team:clean(a.next_match_home_team), away_team:clean(a.next_match_away_team),
+      home_abbrev:clean(a.next_match_home_abbrev), away_abbrev:clean(a.next_match_away_abbrev),
+      home_logo:clean(a.next_match_home_logo), away_logo:clean(a.next_match_away_logo),
+      home_score:clean(a.next_match_home_score), away_score:clean(a.next_match_away_score),
+      date:clean(a.next_match_datetime_iso) || clean(a.next_match_date), state:clean(a.next_match_status),
+      clock:clean(a.next_match_clock), venue:clean(a.next_match_venue), week_number:clean(a.next_match_week),
+    } : null;
+    const m = isObj(a.next_match) ? a.next_match
+      : flatNext || (Array.isArray(a.upcoming_matches) && isObj(a.upcoming_matches[0]) ? {...a.upcoming_matches[0],state:a.upcoming_matches[0].state || 'pre'}
+      : Array.isArray(a.previous_matches) && isObj(a.previous_matches[0]) ? {...a.previous_matches[0],state:'post'} : null);
+    const rawSt = clean(m?.state || a.next_match_status).toLowerCase();
+    const rawDate = (m === a.next_match || m === flatNext ? clean(a.next_match_datetime_iso) : '') || clean(m?.date_iso) || clean(m?.date);
+    const tsMs = rawDate ? fbTime(rawDate) : NaN;
+    const st = rawSt === 'in' ? 'IN' : rawSt === 'pre' ? 'PRE' : rawSt === 'post' ? 'POST'
+      : !m ? 'NOT_FOUND' : Number.isFinite(tsMs) && tsMs > Date.now() ? 'PRE' : clean(m.home_score) !== '' ? 'POST' : 'PRE';
+    const ht = clean(m?.home_team), at = clean(m?.away_team), me = fold(teamName);
+    const isHome = ht && fold(ht) === me ? true : at && fold(at) === me ? false : ht && fold(ht).includes(me) ? true : at && fold(at).includes(me) ? false : true;
+    const oppName = isHome ? at : ht;
+    const leagueName = clean(m?.league_name) || clean(a.league_name) || clean(Array.isArray(a.league_info) ? a.league_info[0]?.name : '') || clean(a.upcoming_matches?.[0]?.league_name) || clean(a.previous_matches?.[0]?.league_name);
+    const round = clean(a.next_match_week) || clean(m?.week_number);
+    return {
+      ...row, name:row.name || teamName, state:st, _sportSource:'Soccer Live',
+      attrs:{
+        ...a, sport:'soccer', team_name:teamName,
+        team_abbr:clean(isHome ? m?.home_abbrev : m?.away_abbrev) || fbAbbr(teamName),
+        team_logo:clean(isHome ? m?.home_logo : m?.away_logo) || clean(a.team_logo),
+        team_homeaway:m ? (isHome ? 'home' : 'away') : '',
+        opponent_name:oppName, opponent_abbr:clean(isHome ? m?.away_abbrev : m?.home_abbrev) || (oppName ? fbAbbr(oppName) : ''),
+        opponent_logo:clean(isHome ? m?.away_logo : m?.home_logo),
+        team_score:clean(isHome ? m?.home_score : m?.away_score), opponent_score:clean(isHome ? m?.away_score : m?.home_score),
+        date:Number.isFinite(tsMs) ? new Date(tsMs).toISOString() : '',
+        clock:clean(m?.clock || a.next_match_clock), venue:clean(m?.venue || a.next_match_venue),
+        league:leagueName, league_name:leagueName, ...(round ? {round} : {}),
+      },
+    };
+  }
+  // normalizacja obiektu meczu Football Hub (surowy `data` z Favourite Club albo płaski `clean_fixture` z My Club)
+  fhParseFixture(fx) {
+    if (!isObj(fx)) return null;
+    if (isObj(fx.fixture) || isObj(fx.teams)) {
+      const f = isObj(fx.fixture) ? fx.fixture : {}, st = isObj(f.status) ? f.status : {}, lg = isObj(fx.league) ? fx.league : {};
+      const tm = isObj(fx.teams) ? fx.teams : {}, g = isObj(fx.goals) ? fx.goals : {};
+      const ts = Number(f.timestamp);
+      return {
+        home_team:String(tm.home?.name || ''), away_team:String(tm.away?.name || ''),
+        home_logo:String(tm.home?.logo || ''), away_logo:String(tm.away?.logo || ''),
+        home_goals:g.home, away_goals:g.away,
+        kickoff:f.date || (Number.isFinite(ts) && ts > 0 ? new Date(ts * 1000).toISOString() : ''),
+        status_short:String(st.short || '').toUpperCase(), elapsed:st.elapsed,
+        league:String(lg.name || ''), round:String(lg.round || ''), stadium:String(f.venue?.name || ''),
+      };
+    }
+    if (fx.home_team || fx.away_team) {
+      const ts = Number(fx.timestamp);
+      return {
+        home_team:String(fx.home_team || ''), away_team:String(fx.away_team || ''),
+        home_logo:String(fx.home_logo || ''), away_logo:String(fx.away_logo || ''),
+        home_goals:fx.home_goals, away_goals:fx.away_goals,
+        kickoff:fx.kickoff || (Number.isFinite(ts) && ts > 0 ? new Date(ts * 1000).toISOString() : ''),
+        status_short:String(fx.status_short || '').toUpperCase(), elapsed:fx.elapsed,
+        league:String(fx.league || ''), round:String(fx.round || ''), stadium:String(fx.stadium || ''),
+      };
+    }
+    return null;
+  }
+  // wykrywanie ulubionych klubów i „My Club” z Football Hub (Adya84/ha-football-hub, m.in. FotMob / Ekstraklasa)
+  footballHubTeamRows(allSensors) {
+    const LIVE_ST = new Set(['1H','HT','2H','ET','BT','P','SUSP','INT','LIVE']);
+    const POST_ST = new Set(['FT','AET','PEN']);
+    const build = (base, club, comp, activeFx, forceState, lastFx) => {
+      const fx = this.fhParseFixture(activeFx), me = fold(club);
+      const isHome = fx ? (fold(fx.home_team) === me ? true : fold(fx.away_team) === me ? false : fold(fx.home_team).includes(me)) : true;
+      const oppName = fx ? (isHome ? fx.away_team : fx.home_team) : '';
+      const tsMs = fx?.kickoff ? fbTime(fx.kickoff) : NaN;
+      const st = forceState || (!fx ? 'NOT_FOUND' : LIVE_ST.has(fx.status_short) ? 'IN' : POST_ST.has(fx.status_short) ? 'POST' : 'PRE');
+      const clock = st === 'IN' ? (fx?.status_short === 'HT' ? 'HT' : fx?.elapsed != null && fx.elapsed !== '' ? `${fx.elapsed}'` : '') : '';
+      const leagueName = fx?.league || comp || '';
+      const roundMatch = /(\d+)\s*$/.exec(fx?.round || '');
+      const numStr = v => v == null || v === '' || !Number.isFinite(Number(v)) ? '' : String(v);
+      return {
+        ...base, name:club, state:st, _sportSource:'Football Hub', _fhLast:this.fhParseFixture(lastFx),
+        attrs:{
+          ...base.attrs, sport:'soccer', team_name:club, team_abbr:fbAbbr(club),
+          team_logo:fx ? (isHome ? fx.home_logo : fx.away_logo) : '',
+          team_homeaway:fx ? (isHome ? 'home' : 'away') : '',
+          opponent_name:oppName, opponent_abbr:oppName ? fbAbbr(oppName) : '',
+          opponent_logo:fx ? (isHome ? fx.away_logo : fx.home_logo) : '',
+          team_score:fx ? numStr(isHome ? fx.home_goals : fx.away_goals) : '',
+          opponent_score:fx ? numStr(isHome ? fx.away_goals : fx.home_goals) : '',
+          date:Number.isFinite(tsMs) ? new Date(tsMs).toISOString() : '',
+          clock, venue:fx?.stadium || '', league:leagueName, league_name:leagueName,
+          ...(roundMatch ? {round:roundMatch[1]} : {}),
+        },
+      };
+    };
+    const out = [], groups = new Map();
+    for (const r of allSensors) {
+      const a = r.attrs;
+      if (typeof a.club === 'string' && a.club.trim() && 'competition_key' in a && !('dataset' in a)) {
+        const key = `${a.competition_key || ''}::${fold(a.club)}`;
+        const g = groups.get(key) || {club:a.club.trim(), comp:String(a.competition || ''), live:null, next:null, last:null};
+        if (r.id.endsWith('_live_match')) g.live = r;
+        else if (r.id.endsWith('_next_fixture') || 'kickoff' in a) g.next = r;
+        else if (r.id.endsWith('_last_result')) g.last = r;
+        groups.set(key,g);
+      }
+    }
+    const seen = new Set();
+    for (const g of groups.values()) {
+      const base = g.next || g.live || g.last;
+      if (!base) continue;
+      const liveFx = this.fhParseFixture(g.live?.attrs?.data);
+      const nextFx = this.fhParseFixture(g.next?.attrs?.data);
+      const lastFx = this.fhParseFixture(g.last?.attrs?.data);
+      let pick = null, force = '';
+      if (liveFx && LIVE_ST.has(liveFx.status_short)) { pick = liveFx; force = 'IN'; }
+      else if (nextFx) { pick = nextFx; }
+      else if (lastFx) { pick = lastFx; force = 'POST'; }
+      out.push(build(base, g.club, g.comp, pick, force, lastFx));
+      seen.add(fold(g.club));
+    }
+    // pojedynczy „My Club” w Football Hub (gdy użytkownik nie dodał go do Favourite Clubs)
+    const fxRow = allSensors.find(r=>typeof r.attrs.club === 'string' && r.attrs.club.trim() && Array.isArray(r.attrs.club_fixtures));
+    const resRow = allSensors.find(r=>typeof r.attrs.club === 'string' && r.attrs.club.trim() && Array.isArray(r.attrs.club_results));
+    const club = String(fxRow?.attrs.club || resRow?.attrs.club || '').trim();
+    if (club && !seen.has(fold(club))) {
+      const me = fold(club);
+      const liveRow = allSensors.find(r=>r.attrs.is_live === true && (fold(r.attrs.home_team || '') === me || fold(r.attrs.away_team || '') === me));
+      const upcoming = (fxRow?.attrs.club_fixtures || []).map(x=>this.fhParseFixture(x)).filter(x=>x && (!x.kickoff || fbTime(x.kickoff) > Date.now() - 3 * 36e5)).sort((a,b)=>(fbTime(a.kickoff) || 0) - (fbTime(b.kickoff) || 0));
+      const results = (resRow?.attrs.club_results || []).map(x=>this.fhParseFixture(x)).filter(Boolean).sort((a,b)=>(fbTime(b.kickoff) || 0) - (fbTime(a.kickoff) || 0));
+      const base = fxRow || resRow || liveRow;
+      let pick = null, force = '';
+      if (liveRow) { pick = liveRow.attrs; force = 'IN'; }
+      else if (upcoming[0]) { pick = upcoming[0]; force = 'PRE'; }
+      else if (results[0]) { pick = results[0]; force = 'POST'; }
+      out.push(build(base, club, pick?.league || '', pick, force, results[0] || null));
+    }
+    return out;
+  }
+  // wszystkie drużyny: Team Tracker (każdy sport), czujniki o tych samych polach (np. ha-nfl), źródła z `sport.sources`,
+  // a także automatycznie wykryte drużyny z Soccer Live (rononline/soccerlive) i Football Hub (ha-football-hub) bez duplikatów
   sportTeamsAll() {
     return this.memo('sportTeamsAll',()=>{
       const reg = this._hass?.entities || {}, want = [...strList(this.footballCfg().team),...strList(this.sportCfg().teams)], mapped = this.sportSources();
+      const sensors = this.getModel().rows.filter(r=>r.domain === 'sensor' && !r.hidden);
       const alike = r => TT_STATES.includes(String(r.state).toUpperCase()) && (r.attrs.team_abbr || r.attrs.team_name) && (r.attrs.opponent_abbr != null || r.attrs.opponent_name != null);
-      const rows = this.getModel().rows.filter(r=>r.domain === 'sensor' && !r.hidden && !mapped.has(r.id) && (want.includes(r.id) ||
+      const native = sensors.filter(r=>!mapped.has(r.id) && (want.includes(r.id) ||
         String(r.attrs.sport || '').toLowerCase() === 'soccer' || reg[r.id]?.platform === 'teamtracker' && (r.attrs.team_abbr || r.attrs.team_name) || alike(r)));
-      return [...rows,...mapped.values()].sort((a,b)=>want.indexOf(b.id) - want.indexOf(a.id) || collator.compare(a.name,b.name));
+      const out = [...native,...mapped.values()];
+      const seen = new Set(out.flatMap(r=>[r.attrs.team_name,r.attrs.team_long_name].filter(Boolean).map(v=>fold(v))));
+      for (const r of sensors) {
+        if (mapped.has(r.id) || native.includes(r)) continue;
+        const a = r.attrs;
+        if (typeof a.team_name === 'string' && a.team_name.trim() && a.team_name !== 'N/A' && (Array.isArray(a.upcoming_matches) || Array.isArray(a.previous_matches))) {
+          const key = fold(a.team_name);
+          if (seen.has(key)) continue;
+          const row = this.soccerLiveTeamRow(r);
+          if (row) { out.push(row); seen.add(key); }
+        }
+      }
+      for (const row of this.footballHubTeamRows(sensors)) {
+        const key = fold(row.attrs.team_name || '');
+        if (!key || seen.has(key) || mapped.has(row.id)) continue;
+        out.push(row); seen.add(key);
+      }
+      return out.sort((a,b)=>want.indexOf(b.id) - want.indexOf(a.id) || collator.compare(a.name,b.name));
     });
   }
   // drużyny na ekranie: bez sportów wyłączonych w Ustawieniach (na tym urządzeniu)
@@ -9152,6 +9319,15 @@ class AuraDomu extends HTMLElement {
         return {t:fbTime(x.date_iso || x.date),opp:String(x[`${w}_team`] || ''),abbr:String(x[`${w}_abbrev`] || '').toUpperCase().slice(0,4),home}; })
         .filter(x=>Number.isFinite(x.t) && x.t > Date.now() && x.opp).sort((a,b)=>a.t - b.t).slice(0,3);
     }
+    const fhFx = !this.footballCfg().fixtures ? this.footballHubRowFor(team,'club_fixtures') : null;
+    if (fhFx) {
+      const me = fold(team?.attrs.team_name || fhFx.attrs.club || '');
+      return fhFx.attrs.club_fixtures.map(x=>this.fhParseFixture(x)).filter(Boolean).map(x=>{
+        const home = fold(x.home_team) === me || (fold(x.away_team) !== me && fold(x.home_team).includes(me));
+        const opp = home ? x.away_team : x.home_team;
+        return {t:fbTime(x.kickoff), opp, abbr:fbAbbr(opp), home};
+      }).filter(x=>Number.isFinite(x.t) && x.t > Date.now() && x.opp).sort((a,b)=>a.t - b.t).slice(0,3);
+    }
     const cfg = this.footballCfg(), keys = ['fixtures','upcoming','matches','events'];
     const id = cfg.fixtures || this.getModel().rows.find(r=>r.domain === 'sensor' && r.id !== team?.id && keys.some(k=>Array.isArray(r.attrs[k]) && r.attrs[k].some(x=>isObj(x) && (x.date || x.datetime || x.kickoff))))?.id;
     const txt = v => isObj(v) ? String(v.name ?? v.displayName ?? '') : String(v ?? '');
@@ -9275,7 +9451,7 @@ class AuraDomu extends HTMLElement {
   fbDay(t) { const d = this.dayDiff(this.dayKey(t)); return d === 0 ? T('Dzisiaj') : d === 1 ? T('Jutro') : this.f1Day(t); }
   renderFootball() {
     const row = this.footballTeam();
-    if (!row) { this.setHTML('#football-pills',''); this.setHTML('#football-body',`<p class="empty">${T('Nie widzę integracji Team Tracker z drużyną piłkarską w Home Assistant.')}</p>`); return; }
+    if (!row) { this.setHTML('#football-pills',''); this.setHTML('#football-body',`<p class="empty">${T('Nie widzę w Home Assistant integracji sportowej z drużyną (Team Tracker, Soccer Live albo Football Hub).')}</p>`); return; }
     void this.loadFootballHistory(row.id);
     this.fbTickStart();
     const m = this.fbMatch(row), spoil = this.fbSpoil(), live = m.st === 'IN', soccer = this.fbSoccer(row), prof = this.sportProfile(this.sportKey(row)), table = soccer ? this.footballTable() : [], hist = prof.solo ? [] : (soccer ? this.fbPrevious(row) : null) || (this.fbHistFor === row.id ? this.fbHist || [] : []);
@@ -9350,15 +9526,31 @@ class AuraDomu extends HTMLElement {
     const names = [team?.attrs.team_name,team?.attrs.team_long_name,team?.attrs.team_abbr].filter(Boolean).map(v=>fold(v));
     return this.getModel().rows.find(r=>r.domain === 'sensor' && (Array.isArray(r.attrs.upcoming_matches) || Array.isArray(r.attrs.previous_matches)) && names.includes(fold(r.attrs.team_name || '')));
   }
-  // ostatnie wyniki z Soccer Live (gotowa lista), zamiast historii HA
+  // Football Hub (HACS): czujnik `club_fixtures` albo `club_results` dla tej samej drużyny
+  footballHubRowFor(team, key) {
+    const names = [team?.attrs.team_name,team?.attrs.team_long_name].filter(Boolean).map(v=>fold(v));
+    if (!names.length) return null;
+    return this.getModel().rows.find(r=>r.domain === 'sensor' && Array.isArray(r.attrs[key]) && names.includes(fold(r.attrs.club || '')));
+  }
+  // ostatnie wyniki z Soccer Live albo Football Hub (gotowa lista), zamiast historii HA
   fbPrevious(team) {
-    const sl = this.soccerLiveFor(team), me = fold(sl?.attrs.team_name || '');
-    if (!sl || !Array.isArray(sl.attrs.previous_matches)) return null;
     const num = v => v === '' || v == null || !Number.isFinite(Number(v)) ? null : Number(v);
-    return sl.attrs.previous_matches.filter(isObj).map(x=>{
-      const home = fold(x.home_team || '') === me, t = fbTime(x.date_iso || x.date);
-      const side = w => ({name:String(x[`${w}_team`] || ''),abbr:String(x[`${w}_abbrev`] || fbAbbr(x[`${w}_team`])).toUpperCase().slice(0,4),logo:safePic(x[`${w}_logo`])});
-      return {t,home:home ? 'home' : 'away',team:side(home ? 'home' : 'away'),opp:side(home ? 'away' : 'home'),ts:num(home ? x.home_score : x.away_score),os:num(home ? x.away_score : x.home_score)};
+    const sl = this.soccerLiveFor(team), me = fold(sl?.attrs.team_name || '');
+    if (sl && Array.isArray(sl.attrs.previous_matches)) {
+      return sl.attrs.previous_matches.filter(isObj).map(x=>{
+        const home = fold(x.home_team || '') === me, w = home ? 'away' : 'home', t = fbTime(x.date_iso || x.date);
+        const side = s => ({name:String(x[`${s}_team`] || ''),abbr:String(x[`${s}_abbrev`] || fbAbbr(x[`${s}_team`])).toUpperCase().slice(0,4),logo:safePic(x[`${s}_logo`])});
+        return {t,home:home ? 'home' : 'away',team:side(home ? 'home' : 'away'),opp:side(w),ts:num(home ? x.home_score : x.away_score),os:num(home ? x.away_score : x.home_score)};
+      }).filter(x=>Number.isFinite(x.t) && x.ts != null && x.os != null).sort((a,b)=>b.t - a.t).slice(0,10);
+    }
+    const fhRes = this.footballHubRowFor(team,'club_results');
+    const fhList = fhRes ? fhRes.attrs.club_results.map(x=>this.fhParseFixture(x)).filter(Boolean) : team?._fhLast ? [team._fhLast] : null;
+    if (!fhList) return null;
+    const meFh = fold(team?.attrs.team_name || fhRes?.attrs.club || '');
+    return fhList.map(x=>{
+      const home = fold(x.home_team) === meFh || (fold(x.away_team) !== meFh && fold(x.home_team).includes(meFh));
+      const t = fbTime(x.kickoff), side = isH => ({name:isH ? x.home_team : x.away_team, abbr:fbAbbr(isH ? x.home_team : x.away_team), logo:safePic(isH ? x.home_logo : x.away_logo)});
+      return {t, home:home ? 'home' : 'away', team:side(home), opp:side(!home), ts:num(home ? x.home_goals : x.away_goals), os:num(home ? x.away_goals : x.home_goals)};
     }).filter(x=>Number.isFinite(x.t) && x.ts != null && x.os != null).sort((a,b)=>b.t - a.t).slice(0,10);
   }
   // czujnik tabeli: z `football.standings`, a bez tego wykryty; przy kilku ligach ten z ligą ulubionej drużyny
@@ -9370,7 +9562,10 @@ class AuraDomu extends HTMLElement {
     const league = fold(team?.attrs.league_name || ''), path = String(team?.attrs.league_path || '').toLowerCase().replace(/[^a-z0-9]+/g,'_');
     const fits = r => (league && fold(r.attrs.league_name || '') === league) || (path && r.id.includes(`_${path}_`));
     const known = r => Boolean(r.attrs.league_name || r.attrs.league_abbreviation) || /_[a-z]{3}_d+_/.test(r.id);
-    return all.find(fits) || (league || path ? all.find(r=>!known(r)) : all[0]);
+    const me = [team?.attrs.team_name,team?.attrs.team_long_name].filter(Boolean).map(v=>fold(v));
+    const hasTeam = r => me.length && this.fbStandingsOf(r).some(x=>isObj(x) && me.includes(fold(isObj(x.team) ? (x.team.name || x.team.displayName || '') : (x.team_name ?? x.team ?? x.name ?? ''))));
+    const unknown = all.filter(r=>!known(r));
+    return all.find(fits) || (league || path ? unknown.find(hasTeam) || unknown[0] : all.find(hasTeam) || all[0]);
   }
   f1DayShort(t) { return new Date(t).toLocaleDateString(loc(),{day:'numeric',month:'short',timeZone:this._hass?.config?.time_zone}); }
   // Ustawienia → Sport: co śledzić, ulubiona drużyna, bez spoilerów, herby
@@ -9389,7 +9584,7 @@ class AuraDomu extends HTMLElement {
     const teamBtns = teams.filter(r=>{ const m = this.fbMatch(r); return !curLeague || (m.league || m.leagueName) === curLeague; }).map(r=>{ const m = this.fbMatch(r); return `<button class="preset" data-act="fb-team" data-val="${escapeHTML(r.id)}" aria-pressed="${team?.id === r.id}">${escapeHTML(m.team.name || r.name)}</button>`; }).join('');
     return `<article class="tile wide-tile"><span class="label">${icon('ball')}${T('Sport')}</span><div class="card-body">
       <p class="note-line">${T('Co śledzić')}</p><div class="modes">${pre('sport','f1','Formuła 1',now,'flag')}${pre('sport','football',mixed ? 'Sport drużynowy' : 'Piłka nożna',now,'ball')}${pre('sport','both',mixed ? 'F1 i sport drużynowy' : 'F1 i piłka nożna',now)}${pre('sport','none','Ukryj sport',now,'power')}</div>
-      ${!f1 || !fb ? `<p class="note-line">${escapeHTML([!f1 && T('F1 wymaga integracji F1 Sensor.'),!fb && T('Piłka nożna wymaga integracji Team Tracker (HACS, za darmo) z drużyną piłkarską.')].filter(Boolean).join(' '))}</p>` : ''}
+      ${!f1 || !fb ? `<p class="note-line">${escapeHTML([!f1 && T('F1 wymaga integracji F1 Sensor.'),!fb && T('Piłka nożna działa automatycznie z Team Tracker, Soccer Live albo Football Hub (HACS).')].filter(Boolean).join(' '))}</p>` : ''}
       ${kinds.length > 1 ? `<p class="note-line">${T('Sporty')}</p><div class="modes">${kindBtns}</div>` : ''}
       ${leagues.length > 1 ? `<p class="note-line">${T('Liga')}</p><div class="modes">${leagueBtns}</div>` : ''}
       ${teams.length > 1 ? `<p class="note-line">${T('Ulubiona drużyna')}</p><div class="modes">${teamBtns}</div>` : ''}
@@ -9474,11 +9669,13 @@ class AuraDomu extends HTMLElement {
     return `<h2>${escapeHTML(T(steps[fl.step_id] || 'Dodaj drużynę'))}</h2>${where ? `<p class="ed-sub">${escapeHTML(where)}</p>` : ''}${err ? `<p class="note-line tt-err">${escapeHTML(err)}</p>` : ''}${body}${close}`;
   }
   ttTeamsHTML() {
-    if (!this.ttAdmin()) return `<p class="note-line">${T('Drużyny dodaje administrator Home Assistant (Team Tracker).')}</p>`;
+    const autoSrcs = [...new Set(this.sportTeamsAll().map(r=>r._sportSource).filter(Boolean))];
+    const autoNote = autoSrcs.length ? `<p class="note-line">${escapeHTML(T('Wykryte automatycznie z: {s} (zarządzanie w Home Assistant → Urządzenia i usługi).',{s:autoSrcs.join(', ')}))}</p>` : '';
+    if (!this.ttAdmin()) return `${autoNote}<p class="note-line">${T('Drużyny dodaje administrator Home Assistant (Team Tracker).')}</p>`;
     void this.ttLoad();
     const list = this.ttEntries || [];
     const rows = list.map(e=>`<div class="f1-row"><div><b>${escapeHTML(e.title)}</b></div><button class="round${this.lockArm === `tt-del:${e.id}` ? ' arm' : ''}" data-act="tt-del" data-val="${escapeHTML(e.id)}" aria-label="${escapeHTML(this.lockArm === `tt-del:${e.id}` ? T('Stuknij ponownie, aby usunąć') : T('Usuń: {n}',{n:e.title}))}" title="${escapeHTML(this.lockArm === `tt-del:${e.id}` ? T('Stuknij ponownie, aby usunąć') : T('Usuń'))}">×</button></div>`).join('');
-    return `<p class="note-line">${T('Śledzone drużyny')}</p>${rows ? `<div class="card-list">${rows}</div>` : ''}<div class="modes"><button class="preset" data-act="tt-add" aria-haspopup="dialog">${icon('ball')}${T('Dodaj drużynę')}</button></div>`;
+    return `${autoNote}<p class="note-line">${T('Śledzone drużyny')}</p>${rows ? `<div class="card-list">${rows}</div>` : ''}<div class="modes"><button class="preset" data-act="tt-add" aria-haspopup="dialog">${icon('ball')}${T('Dodaj drużynę')}</button></div>`;
   }
   async ttDelete(id) {
     const key = `tt-del:${id}`;
