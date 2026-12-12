@@ -317,3 +317,56 @@ test('Dom: komunikaty zastępują 5-dniową prognozę w scenie, skalują się 1�
   assert.equal(fcEl.hidden, false);
   assert.equal(stageAttrs.has('data-forecast'), true);
 });
+
+test('Dom: powrót prognozy po zamknięciu komunikatów lub zdarzenia uruchamia animację z wklęsłego okręgu', () => {
+  const {run} = loadCard();
+  const css = run('AURA_CSS');
+  assert.match(css, /\.stage-forecast\.emerge\{animation:sf-emerge/);
+  assert.match(css, /\.stage-forecast\.emerge::before\{[^}]*animation:pit/);
+  assert.match(css, /@keyframes sf-emerge\{/);
+
+  const hass = makeHass({
+    entities: [{id:'weather.dom', name:'Pogoda', state:'sunny', attrs:{temperature:20, supported_features:1}}],
+  });
+  const c = cardWith(hass, {});
+  c.queue = () => {};
+  c.tick = () => {};
+  c.ui = {page:'home', area:'', event:null};
+  c.snapshot = {mood:'calm', hue:30, tempo:6, caption:'Spokojnie', chips:[], brief:'Spokojnie', weather:'Słonecznie, 20°', power:''};
+  c.forecast = {daily: daysFromToday(5)};
+
+  const classes = new Set();
+  const fcEl = {hidden:true, innerHTML:'', offsetWidth:0, classList:{add:k=>classes.add(k), remove:k=>classes.delete(k), contains:k=>classes.has(k)}};
+  const snEl = {hidden:true, innerHTML:'', dataset:{}};
+  const stage = {dataset:{}, style:{setProperty(){}}, toggleAttribute(){}};
+  const dummy = {hidden:false, textContent:'', innerHTML:'', dataset:{}, setAttribute(){}, toggleAttribute(){}, classList:{toggle(){}, remove(){}, add(){}}, offsetWidth:0};
+  const map = {'.stage':stage, '#stage-forecast':fcEl, '#stage-notices':snEl};
+  c.shadowRoot = {querySelector: sel => map[sel] || dummy, querySelectorAll: () => []};
+
+  // pierwsze pokazanie bez wcześniejszego komunikatu: bez klasy emerge
+  c.homeNotices = [];
+  c.renderStage();
+  assert.equal(fcEl.hidden, false);
+  assert.equal(classes.has('emerge'), false);
+
+  // pojawia się komunikat, potem zostaje zamknięty: prognoza wraca z klasą emerge
+  c.homeNotices = [{key:'open:1', glyph:'door', title:'Okno', text:'od 10 min', kind:'open', sev:'warn', go:'security', dismiss:'open:1'}];
+  c.renderStage();
+  assert.equal(fcEl.hidden, true);
+  assert.equal(classes.has('emerge'), false);
+
+  c.homeNotices = [];
+  c.renderStage();
+  assert.equal(fcEl.hidden, false);
+  assert.equal(classes.has('emerge'), true);
+
+  // gdy animacje są wyłączone, klasa emerge nie jest dodawana
+  classes.clear();
+  c.animMode = () => 'off';
+  c.homeNotices = [{key:'open:2', glyph:'door', title:'Okno', text:'od 10 min', kind:'open', sev:'warn', go:'security', dismiss:'open:2'}];
+  c.renderStage();
+  c.homeNotices = [];
+  c.renderStage();
+  assert.equal(classes.has('emerge'), false);
+  clearTimeout(c.fcEnterTimer);
+});

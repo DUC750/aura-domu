@@ -162,6 +162,13 @@ button.state-chip{cursor:pointer;font:inherit;font-size:11px;min-height:28px}
 .stage:is([data-forecast],[data-notices]) .stage-copy{padding:34px 0 68px clamp(24px,3vw,41px)}
 .stage:is([data-forecast],[data-notices]) .clock{font-size:clamp(54px,7.6vw,102px)}
 .stage-forecast{position:relative;z-index:2;align-self:center;justify-self:start;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(50px,64px);gap:6px;padding:0 6px 96px;background:none;border:0;box-shadow:none;border-radius:16px;text-align:center;min-width:0;max-width:100%}
+.stage-forecast.emerge{animation:sf-emerge .78s cubic-bezier(.45,.05,.2,1) backwards}
+.stage-forecast.emerge::before{content:'';position:absolute;left:50%;top:var(--sf-cy,46px);width:50px;height:50px;margin:-25px;border-radius:50%;z-index:4;pointer-events:none;background:var(--concave);box-shadow:var(--sunken-sm),inset 0 0 0 1px color-mix(in srgb,var(--hot) 18%,transparent);animation:pit .78s cubic-bezier(.3,.7,.3,1) both}
+.stage-forecast.emerge .sf-day{animation:emerge-in .42s ease-out backwards;animation-delay:360ms}
+.stage-forecast.emerge .sf-day:nth-child(2){animation-delay:400ms}.stage-forecast.emerge .sf-day:nth-child(3){animation-delay:440ms}.stage-forecast.emerge .sf-day:nth-child(4){animation-delay:480ms}.stage-forecast.emerge .sf-day:nth-child(5){animation-delay:520ms}
+@keyframes sf-emerge{0%{clip-path:circle(0 at 50% var(--sf-cy,46px))}28%,46%{clip-path:circle(27px at 50% var(--sf-cy,46px))}100%{clip-path:circle(140% at 50% var(--sf-cy,46px))}}
+.aura[data-anim-off] .stage-forecast.emerge,.aura[data-anim-off] .stage-forecast.emerge::before,.aura[data-anim-off] .stage-forecast.emerge .sf-day{animation:none!important}
+.aura[data-anim-off] .stage-forecast.emerge::before{display:none}
 .stage-forecast:hover .sf-day{transform:translateY(-1px)}
 .sf-day{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;transition:transform .2s ease}
 .sf-dow{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.1;white-space:nowrap}
@@ -1084,6 +1091,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 @keyframes flame{to{transform:scale(1.1,.86)}}
 .heat-rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .heat-room{min-height:196px;justify-content:flex-start;padding-left:24px}
+.heat-room .tile-art{width:108px;height:76px;opacity:.42}.heat-room.active .tile-art{opacity:.72}
 .heat-room .label small{font-weight:400;color:var(--muted);margin-left:4px}
 .heat-room .heat-note{font-size:11.5px;color:var(--muted)}
 .heat-room.flow .heat-note{color:var(--accent);font-weight:500}
@@ -1202,14 +1210,14 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
   .aura[data-fit] .stage:is([data-forecast],[data-notices]) .clock{font-size:clamp(46px,min(7.6vw,calc(var(--stage-h) * .27)),102px)}
   .aura[data-short] .stage:is([data-forecast],[data-notices]){grid-template-columns:minmax(210px,.82fr) auto minmax(180px,.82fr)}
   .aura[data-short] .stage:is([data-forecast],[data-notices]) .stage-copy{padding:14px 0 52px 32px}
-  .aura[data-short] .stage-forecast{grid-auto-columns:minmax(44px,56px);gap:4px;padding:0 4px 68px}
+  .aura[data-short] .stage-forecast{grid-auto-columns:minmax(44px,56px);gap:4px;padding:0 4px 68px;--sf-cy:42px}
   .aura[data-short] .stage-forecast .wx-ico{width:32px;height:32px}
   .aura[data-short] .stage-forecast .sf-day{gap:4px}
   .aura[data-short] .stage-notices{width:min(330px,100%);padding:8px 4px 48px;gap:5px}
   .aura[data-mini] .stage:is([data-forecast],[data-notices]){grid-template-columns:minmax(235px,.86fr) auto minmax(150px,.74fr)}
   .aura[data-mini] .stage:is([data-forecast],[data-notices]) .stage-copy{padding:12px 0 46px 26px}
   .aura[data-mini] .stage:is([data-forecast],[data-notices]) .clock{font-size:58px}
-  .aura[data-mini] .stage-forecast{grid-auto-columns:minmax(40px,50px);gap:3px;padding:0 4px 54px}
+  .aura[data-mini] .stage-forecast{grid-auto-columns:minmax(40px,50px);gap:3px;padding:0 4px 54px;--sf-cy:34px}
   .aura[data-mini] .stage-forecast .sf-day{gap:2px}
   .aura[data-mini] .stage-forecast .sf-dow{font-size:10px}
   .aura[data-mini] .stage-forecast .wx-ico{width:26px;height:26px}
@@ -1473,9 +1481,20 @@ const art = {
   // piłka przed bramką z siatką (kafelek Piłki na Domu)
   ball:'M66 78V24h74v54 M66 24l10 8h54l10-8 M76 32v46 M130 32v46 M89 32v46 M103 32v46 M117 32v46 M76 45h54 M76 58h54 M76 70h54'
     + ' M24 64a14 14 0 1 0 28 0a14 14 0 1 0-28 0 M38 58l5 4-2 6h-6l-2-6z M38 58v-8 M43 62l7-3 M41 68l4 6 M35 68l-4 6 M33 62l-7-3 M8 81h136',
+  // płomień gazu nad palnikiem (Gaz dziś na Ogrzewaniu i Energii oraz ręczne kafelki gazu)
+  gas:['M64 80h74 M82 80v-7h52v7 M88 73v-4h40v4 M95 69v-3m13 3v-3m13 3v-3 M108 66c-14 0-21-10-18-23 2-9 10-16 18-26 8 10 16 17 18 26 3 13-4 23-18 23z M108 66c-7 0-10-5-8-12 1-5 5-8 8-13 3 5 7 8 8 13 2 7-1 12-8 12z M77 52c-3-4 3-7 0-11 M69 57c-3-4 3-7 0-11',108,55],
+  water:['M64 80h74 M108 16c12 17 21 27 21 39a21 21 0 1 1-42 0c0-12 9-22 21-39z M99 53a9 9 0 0 0 9 10 M76 74q10-4 20 0t20 0t18 0',108,49],
+  energy:['M64 80h74 M108 14a30 30 0 1 0 0 60a30 30 0 1 0 0-60 M111 26l-15 20h12l-4 17 16-22h-12z M70 44h8m60 0h-8',108,44],
+  battery:['M64 80h74 M78 28h54a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H78a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4z M136 40h4v14h-4 M82 35h10v24H82z M97 35h10v24H97z M114 38l-6 10h6l-2 9 7-11h-6z',112,47],
+  plug:['M64 80h74 M94 22v14m28-14v14 M86 36h44v10a22 22 0 0 1-44 0z M108 68v12 M100 44h16',108,46],
+  fan:['M64 80h74 M108 18a28 28 0 1 0 0 56a28 28 0 1 0 0-56 M108 42a4 4 0 1 0 0 8a4 4 0 1 0 0-8 M108 42c-6-10-4-20 4-20 6 0 9 10 0 20 M112 48c10-2 18 4 15 11-3 6-13 5-19-7 M104 48c-8 6-17 4-17-3 0-7 9-10 17-1 M70 36c4-3 8 3 12 0 M68 50c4-3 8 3 12 0',108,46],
+  media:['M64 80h74 M72 20h66a3 3 0 0 1 3 3v38a3 3 0 0 1-3 3H72a3 3 0 0 1-3-3V23a3 3 0 0 1 3-3z M96 64v9m18-9v9 M86 73h38 M101 34l14 8-14 8z',106,42],
+  car:['M62 80h78 M68 64h66v-10l-9-4-11-16H88L76 50l-8 4z M84 50h34 M83 64a7 7 0 1 0 14 0a7 7 0 1 0-14 0 M113 64a7 7 0 1 0 14 0a7 7 0 1 0-14 0',106,44],
+  weather:['M64 80h74 M120 20v5m12 7h-5m-16-9l3.5 3.5m15 0l-3.5 3.5 M120 39a8 8 0 1 0-6-13 M82 68h44a11 11 0 0 0 2-21.8A16 16 0 0 0 97 41a13 13 0 0 0-15 27z',120,32],
+  printer3d:['M64 80h74 M74 72h58v8H74z M82 72V22h42v50 M82 28h42 M86 42h34 M98 37h11v11H98z M102 48h3l-1.5 4z M90 66h26v5H90z M96 66l2-7h10l3 7 M124 31h9v11h-9',103.5,52],
 };
 const roomArt = {
-  printer3d:['M12 78h124 M34 70h82v8H34z M46 70V18h58v52 M46 24h58 M51 39h48 M70 34h14v13H70z M75 47h4l-2 5z M58 64h38v5H58z M67 64l3-9h14l4 9 M104 28h11v13h-11 M39 73h12'],
+  printer3d:['M34 78h82 M34 70h82v8H34z M46 70V18h58v52 M46 24h58 M51 39h48 M70 34h14v13H70z M75 47h4l-2 5z M58 64h38v5H58z M67 64l3-9h14l4 9 M104 28h11v13h-11 M39 73h12','M67 64l3-9h14l4 9z'],
   catCorner:['M12 78h124 M49 77c-7-3-9-9-9-15 0-7 4-14 10-19 M50 43l-1-17 12 8q7-3 14 0l11-8-1 16q5 12-7 17l5 18H49 M61 75v-9 M50 75c-17 3-26-4-23-14 M58 43h3m13 0h3 M65 49l3 2 3-2 M51 49l-9-2m41 2 9-2 M96 66h29l-4 11h-21z'],
   stairs:['M12 78h124 M25 19l89 50 M34 29v9h16v9h16v9h16v9h16v13 M112 78V59h19v19 M112 68h19'],
   garage:['M12 78h125 M26 78V37l49-28 49 28v41 M41 78V45h69v33 M41 53h69m-69 8h69m-69 8h69 M71 74h9'],
@@ -2238,8 +2257,10 @@ const entranceReading = row => row?.domain === 'lock' ? securityReading(row,'loc
 // liczba z jednostką (zero bez minusa: „-0 kWh” przy zerowym poborze wygląda jak błąd); jednostka pochodzi z atrybutów HA, więc usuwamy z niej znaki HTML
 // (wynik i tak trafia do HTML przez escapeHTML — to dodatkowe zabezpieczenie)
 const format = (value, unit = '') => { const u = String(unit ?? '').replace(/[<>&"'`]/g,''); return value == null || value === '' || !Number.isFinite(Number(value)) ? '—' : `${number.format(Number(value)).replace(/^[-−‑](?=0(?:D0+)?$)/,'')}${u ? (u === '°' ? '' : ' ') + u : ''}`; };
+const PRINTER3D_RE = /drukark.*3d|druk[ _-]*3d|3d[ _-]+print|bambu|prusa|creality|voron|ender|anycubic|elegoo|klipper/;
+const ICON_ART = {light:'light',thermo:'climate',fire:'gas',water:'water',bolt:'energy',power:'plug',plug:'plug',battery:'battery',fan:'fan',wind:'fan',tv:'media',speaker:'media',film:'media',car:'car',lock:'shield',shield:'shield',door:'shield',blinds:'blinds',sun:'weather',rain:'weather',weather:'weather',bin:'bins'};
 const roomTileArtStyles = [
-  [/drukark.*3d|3d[ _-]+print|bambu/,'printer3d'],
+  [PRINTER3D_RE,'printer3d'],
   [/koci|kocia|kuwet|cat[ _-]+(?:corner|zone|room)|litter/,'catCorner'],
   [/garaz|garage/,'garage'],
   [/toalet|toilet|\bwc\b/,'wc'],
@@ -3118,6 +3139,7 @@ class AuraDomu extends HTMLElement {
     this.unsubscribeNotices();
     clearTimeout(this.noticeTimer);
     clearTimeout(this.doneNoticeTimer);
+    clearTimeout(this.fcEnterTimer);
     for (const type of ['pointerdown','pointermove','keydown','wheel']) window.removeEventListener(type,this.onActivity);
     document.removeEventListener('visibilitychange',this.onVisibility);
     clearTimeout(this.idleTimer);
@@ -3389,7 +3411,32 @@ class AuraDomu extends HTMLElement {
     const ctl = canToggle ? `<div class="device-actions"><button class="mini" data-act="toggle" data-id="${escapeHTML(id)}" aria-pressed="${row.state === 'on'}" ${this.pending.has(id) ? 'disabled' : ''}>${icon('power')}${escapeHTML(T(row.state === 'on' ? 'Wyłącz' : 'Włącz'))}</button></div>`
       : !ro && row.domain === 'button' ? `<div class="device-actions"><button class="mini" data-act="press" data-id="${escapeHTML(id)}" ${!available(row) || this.pending.has(id) ? 'disabled' : ''}>${icon('arrow')}${escapeHTML(T('Start'))}</button></div>`
       : !ro && ['scene','script'].includes(row.domain) ? `<div class="device-actions"><button class="mini" data-act="scene" data-id="${escapeHTML(id)}" ${!available(row) || this.pending.has(id) ? 'disabled' : ''}>${icon('play')}${escapeHTML(T('Start'))}</button></div>` : '';
-    return `<article class="tile tile-custom${isOn ? ' active' : ''}" data-entity="${escapeHTML(id)}"><span class="label">${icon(glyph)}${escapeHTML(this.labelFor(row))}</span><div class="card-body"><span class="value">${escapeHTML(this.stateText(row))}</span>${sub ? `<small>${escapeHTML(sub)}</small>` : ''}${ctl}</div></article>`;
+    const artKey = this.entityTileArt(row);
+    return `<article class="tile tile-custom${isOn ? ' active' : ''}" data-entity="${escapeHTML(id)}"><span class="label">${icon(glyph)}${escapeHTML(this.labelFor(row))}</span><div class="card-body"><span class="value">${escapeHTML(this.stateText(row))}</span>${sub ? `<small>${escapeHTML(sub)}</small>` : ''}${ctl}</div>${artKey ? drawing(artKey) : ''}</article>`;
+  }
+  // automatyczny dobór rysunku w rogu dla ręcznie dodanych kafelków: tylko wyraźnie rozpoznane kategorie, bez wciskania przypadkowego rysunku
+  entityTileArt(row) {
+    if (!row) return '';
+    const plain = fold(`${this.labelFor(row)} ${row.search || ''}`);
+    if (PRINTER3D_RE.test(plain)) return 'printer3d';
+    const customIcon = this.prefs().entities[row.id]?.icon;
+    if (customIcon && ICON_ART[customIcon]) return ICON_ART[customIcon];
+    const d = row.domain, dc = String(row.attrs?.device_class || '');
+    if (d === 'light') return 'light';
+    if (d === 'climate' || dc === 'temperature' || dc === 'humidity') return 'climate';
+    if (dc === 'gas' || d === 'sensor' && /\b(gaz|gas)\b/.test(plain)) return 'gas';
+    if (dc === 'water' || dc === 'moisture' || d === 'water_heater') return 'water';
+    if (dc === 'battery') return 'battery';
+    if (dc === 'power' || dc === 'energy') return 'energy';
+    if (d === 'fan') return 'fan';
+    if (d === 'media_player') return 'media';
+    if (d === 'lock' || d === 'alarm_control_panel' || d === 'binary_sensor' && ['door','window','garage_door','opening','smoke','gas','carbon_monoxide','safety','tamper','vibration'].includes(dc)) return 'shield';
+    if (d === 'cover') return 'blinds';
+    if (d === 'weather') return 'weather';
+    if (d === 'todo') return 'shop';
+    if (d === 'switch' && dc === 'outlet') return 'plug';
+    if (row.vehicle) return 'car';
+    return '';
   }
   applyScreen() {
     const z = this.screenScale(), cols = this.homeCols();
@@ -3429,7 +3476,7 @@ class AuraDomu extends HTMLElement {
           for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { range.selectNodeContents(n); parts.push(...range.getClientRects()); }
         }
       }
-      const drawn = () => box([...art.querySelectorAll('path,line,rect,circle,ellipse,polyline,polygon')].map(c=>c.getBoundingClientRect()));
+      const drawn = () => box([...art.querySelectorAll('path:not(.architect),line,rect,circle,ellipse,polyline,polygon')].map(c=>c.getBoundingClientRect()));
       const hits = () => { const d = drawn(), m = 3; return parts.some(r=>r.width && r.height && r.left < d.r + m && r.right > d.l - m && r.top < d.b + m && r.bottom > d.t - m); };
       let fit = false;
       for (const k of [1,.85,.7,.55]) {
@@ -6273,6 +6320,7 @@ class AuraDomu extends HTMLElement {
       // przekroczenie progu nie zmienia stanu w HA: odświeżenie w chwili, gdy okno „długo otwarte” ma się pojawić
       clearTimeout(this.noticeTimer);
     clearTimeout(this.doneNoticeTimer);
+    clearTimeout(this.fcEnterTimer);
       if (soon.length && this.isConnected) this.noticeTimer = setTimeout(()=>this.queue(),Math.min(...soon) + 1000);
     }
     if (this.noticeOn('ha')) for (const [id,n] of Object.entries(this.haNotes || {})) {
@@ -6724,12 +6772,25 @@ class AuraDomu extends HTMLElement {
       stage.toggleAttribute('data-notices',Boolean(snHtml));
       this.$('#home')?.toggleAttribute?.('data-stage-notices',Boolean(snHtml));
     }
+    const prevSlot = this.stageSlotMode;
     const forecast = snHtml ? '' : this.stageForecastHTML(awake);
+    const nextSlot = awake ? 'event' : snHtml ? 'notices' : forecast ? 'forecast' : 'empty';
+    this.stageSlotMode = nextSlot;
     const fcEl = this.$('#stage-forecast');
     if (fcEl) {
       fcEl.hidden = !forecast;
       this.setHTML('#stage-forecast',forecast);
       stage.toggleAttribute('data-forecast',Boolean(forecast));
+      if (forecast && (prevSlot === 'notices' || prevSlot === 'event') && this.animMode() !== 'off' && !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) {
+        clearTimeout(this.fcEnterTimer);
+        fcEl.classList?.remove('emerge');
+        void fcEl.offsetWidth;
+        fcEl.classList?.add('emerge');
+        this.fcEnterTimer = setTimeout(()=>fcEl.classList?.remove('emerge'),1000);
+      } else if (!forecast) {
+        clearTimeout(this.fcEnterTimer);
+        fcEl.classList?.remove('emerge');
+      }
     }
     if (evt) this.$('.date').textContent = evt.at ? `${T('Zdarzenie')} · ${this.time(evt.at)}` : T(evt.kind === 'energy' ? 'Energia · na żywo' : 'Stan domu');
     const progress = this.$('.signal-progress');
@@ -7354,7 +7415,7 @@ class AuraDomu extends HTMLElement {
     if (!row) return '';
     const heating = row.attrs.hvac_action === 'heating' || row.attrs.hvac_action === 'cooling';
     const ac = this.isAC(row) && available(row) && !this.readOnly(row.id);
-    return `<article class="tile${ac ? ' ac-tile' : ''}${heating || ac && row.state !== 'off' ? ' active' : ''}"><span class="label">${icon('thermo')}${escapeHTML(item.name ? this.displayText(item.name) : this.labelFor(row))}</span><div class="card-body">${available(row) ? this.climateBody(row) : `<span class="value">—</span><small>${T('Niedostępne')}</small>`}${ac ? this.acControls(row) : this.hvacModes(row)}${item.note ? `<p class="note-line">${escapeHTML(this.displayText(item.note))}</p>` : ''}</div></article>`;
+    return `<article class="tile${ac ? ' ac-tile' : ''}${heating || ac && row.state !== 'off' ? ' active' : ''}"><span class="label">${icon('thermo')}${escapeHTML(item.name ? this.displayText(item.name) : this.labelFor(row))}</span><div class="card-body">${available(row) ? this.climateBody(row) : `<span class="value">—</span><small>${T('Niedostępne')}</small>`}${ac ? this.acControls(row) : this.hvacModes(row)}${item.note ? `<p class="note-line">${escapeHTML(this.displayText(item.note))}</p>` : ''}</div>${ac ? '' : drawing('climate')}</article>`;
   }
   climateCards(items) {
     const html = items.map(item=>this.climateCard(item)).join('');
@@ -8525,7 +8586,7 @@ class AuraDomu extends HTMLElement {
     const tariffs = [...new Set(this.energyGridCosts().map(flow=>flow.entity_energy_price).filter(Boolean))];
     const price = r('el_rate') || this.row(this.config?.price_entity) || (tariffs.length === 1 ? this.row(tariffs[0]) : null);
     const rate = this.energyRate(price), next = this.energyRate(r('el_next'));
-    const tile = (glyph,label,value,lines,active = false,extra = '') => `<article class="tile${active ? ' active' : ''}"><span class="label">${icon(glyph)}${escapeHTML(T(label))}</span><div class="card-body"><span class="big-value">${escapeHTML(value)}</span>${extra}${lines.filter(Boolean).length ? `<div class="device-rows">${lines.filter(Boolean).map(([k,v])=>`<div><span>${escapeHTML(T(k))}</span><b>${escapeHTML(v)}</b></div>`).join('')}</div>` : ''}</div></article>`;
+    const tile = (glyph,label,value,lines,active = false,extra = '',artwork = '') => `<article class="tile${active ? ' active' : ''}"><span class="label">${icon(glyph)}${escapeHTML(T(label))}</span><div class="card-body"><span class="big-value">${escapeHTML(value)}</span>${extra}${lines.filter(Boolean).length ? `<div class="device-rows">${lines.filter(Boolean).map(([k,v])=>`<div><span>${escapeHTML(T(k))}</span><b>${escapeHTML(v)}</b></div>`).join('')}</div>` : ''}</div>${artwork}</article>`;
     const val = key => r(key) ? this.stateText(r(key)) : null;
     const extras = this.energyExtras();
     if (extras.gas.length || extras.water.length || extras.devices.length) void this.loadEnergyDay();
@@ -8539,8 +8600,8 @@ class AuraDomu extends HTMLElement {
       r('el_today') && {key:'eng:el_today',label:T('Prąd dziś'),html:tile('power','Prąd dziś',val('el_today'),[r('el_cost') && ['Koszt',money(r('el_cost'))],r('el_yday_cost') && ['Wczoraj',money(r('el_yday_cost'))],r('el_standing') && ['Opłata stała',money(r('el_standing'))]])},
       price && {key:'eng:price',label:T('Cena prądu'),html:tile('spark','Cena prądu',rate?.text ?? '—',[next && ['Następna',next.text],r('cheap_heating') && ['Tanie grzanie',this.stateText(r('cheap_heating'))]])},
       (()=>{ const pv = this.pvForecastTile(); return pv && {key:'eng:pv_forecast',label:T('Prognoza PV'),html:pv}; })(),
-      r('gas_today_kwh') && {key:'eng:gas_kwh',label:T('Gaz dziś'),html:tile('thermo','Gaz dziś',val('gas_today_kwh'),[r('gas_today_m3') && ['Objętość',val('gas_today_m3')],r('gas_cost') && ['Koszt',money(r('gas_cost'))],r('gas_rate') && ['Stawka',this.energyRate(r('gas_rate'))?.text ?? '—']])},
-      extras.gas.length && {key:'eng:gas_stats',label:T('Gaz dziś'),html:tile('thermo','Gaz dziś',gasFromStats,[])},
+      r('gas_today_kwh') && {key:'eng:gas_kwh',label:T('Gaz dziś'),html:tile('fire','Gaz dziś',val('gas_today_kwh'),[r('gas_today_m3') && ['Objętość',val('gas_today_m3')],r('gas_cost') && ['Koszt',money(r('gas_cost'))],r('gas_rate') && ['Stawka',this.energyRate(r('gas_rate'))?.text ?? '—']],false,'',drawing('gas'))},
+      extras.gas.length && {key:'eng:gas_stats',label:T('Gaz dziś'),html:tile('fire','Gaz dziś',gasFromStats,[],false,'',drawing('gas'))},
       waterFromStats && {key:'eng:water_stats',label:T('Woda dziś'),html:tile('water','Woda dziś',waterFromStats.text,[waterFromStats.cost && ['Koszt',waterFromStats.cost]])},
       r('water_yday') && {key:'eng:water_yday',label:T('Woda wczoraj'),html:tile('water','Woda wczoraj',val('water_yday'),[r('water_cost') && ['Woda',money(r('water_cost'))],r('sewer_cost') && ['Ścieki',money(r('sewer_cost'))],r('water_reading') && ['Odczyt',val('water_reading')]])},
     ].filter(Boolean);
@@ -10545,7 +10606,7 @@ class AuraDomu extends HTMLElement {
         html:`<article class="tile heat-room${x.flow ? ' flow active' : ''}${showWait && x.wants && !x.flow ? ' wait' : ''}${bar ? ' has-valve' : ''}">${bar}<span class="label">${icon(roomIcon(r.name))}${escapeHTML(this.displayText(r.name))}<small>${escapeHTML(subOf(r,x))}</small></span><div class="card-body">
         ${available(x.row) ? this.climateBody(x.row) : '<span class="value">—</span>'}
         ${this.hvacModes(x.row)}<span class="heat-note">${escapeHTML(x.note)}${hum != null ? ` · ${T('wilgotność')} ${format(hum)}%` : ''}</span>
-        ${ft != null || fl ? `<span class="floor${flOn ? ' on' : ''}">${icon('thermo')}${T('Podłogówka')}${ft != null ? ` ${escapeHTML(format(ft,unit))}` : ''} · ${T(flOn ? 'włączona' : 'wył.')}</span>` : ''}</div></article>`
+        ${ft != null || fl ? `<span class="floor${flOn ? ' on' : ''}">${icon('thermo')}${T('Podłogówka')}${ft != null ? ` ${escapeHTML(format(ft,unit))}` : ''} · ${T(flOn ? 'włączona' : 'wył.')}</span>` : ''}</div>${drawing('climate')}</article>`
       };
     });
   }
@@ -10596,7 +10657,7 @@ class AuraDomu extends HTMLElement {
     const hide = this.heatHidden();
     const runLabel = src0 === 'Pompa ciepła' && !(p.boiler && this.row(p.boiler)) ? 'Praca pompy ciepła dziś' : 'Praca kotła dziś';
     const footItems = [
-      gasTile && {key:'heat:gas',label:T('Gaz dziś'),w:'1fr',html:`<article class="tile"><span class="label">${icon('fire')}${T('Gaz dziś')}</span><div class="card-body"><span class="big-value">${escapeHTML(gasKwh ? this.stateText(gasKwh) : gasStats)}</span>${gasCost ? `<small>${T('koszt')} ${escapeHTML(money(gasCost))}</small>` : ''}</div></article>`},
+      gasTile && {key:'heat:gas',label:T('Gaz dziś'),w:'1fr',html:`<article class="tile"><span class="label">${icon('fire')}${T('Gaz dziś')}</span><div class="card-body"><span class="big-value">${escapeHTML(gasKwh ? this.stateText(gasKwh) : gasStats)}</span>${gasCost ? `<small>${T('koszt')} ${escapeHTML(money(gasCost))}</small>` : ''}</div>${drawing('gas')}</article>`},
       !hide.has('modes') && {key:'heat:modes',label:T('Tryb ogrzewania'),w:'1.6fr',html:`<article class="tile"><span class="label">${icon('thermo')}${T('Tryb ogrzewania')}</span><div class="card-body"><div class="modes">${modes}</div><p class="note-line">${escapeHTML(note)}</p></div></article>`},
       !hide.has('runtime') && {key:'heat:runtime',label:T(runLabel),w:'1fr',html:`<article class="tile"><span class="label">${icon('clock')}${T(runLabel)}</span><div class="card-body"><span class="big-value">${m == null ? '—' : durationHM(m,true)}</span><small>${T(p.boiler && this.row(p.boiler) ? 'według kotła' : this.heatOwnState() ? 'według pompy ciepła' : 'według żądań termostatu')}</small></div></article>`}
     ].filter(Boolean);
@@ -10895,7 +10956,7 @@ class AuraDomu extends HTMLElement {
     const hide = this.heatHidden();
     if (hide.has('plan')) this.hpSync();
     const footItems = [
-      gasKwh && {key:'heat:gas',label:T('Gaz dziś'),w:'1fr',html:`<article class="tile"><span class="label">${icon('fire')}${T('Gaz dziś')}</span><div class="card-body"><span class="big-value">${escapeHTML(this.stateText(gasKwh))}</span>${gasCost ? `<small>${T('koszt')} ${escapeHTML(money(gasCost))}</small>` : ''}</div></article>`},
+      gasKwh && {key:'heat:gas',label:T('Gaz dziś'),w:'1fr',html:`<article class="tile"><span class="label">${icon('fire')}${T('Gaz dziś')}</span><div class="card-body"><span class="big-value">${escapeHTML(this.stateText(gasKwh))}</span>${gasCost ? `<small>${T('koszt')} ${escapeHTML(money(gasCost))}</small>` : ''}</div>${drawing('gas')}</article>`},
       !hide.has('modes') && {key:'heat:modes',label:T('Tryb ogrzewania'),w:'1.6fr',html:this.heatModesTile()},
       !hide.has('plan') && {key:'heat:plan',label:T('Plan ogrzewania'),w:'1.2fr',html:this.hpTile(true)}
     ].filter(Boolean);

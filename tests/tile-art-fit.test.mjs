@@ -2,7 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {loadCard} from './harness.mjs';
+import {cardWith, loadCard} from './harness.mjs';
+import {makeHass} from './fixtures.mjs';
 
 const rect = (l,t,r,b) => ({left:l,top:t,right:r,bottom:b,width:r - l,height:b - t});
 
@@ -47,4 +48,70 @@ test('style: skala rysunku i ukrycie są w CSS, a karta mediów zawija przycisk 
   assert.ok(src.includes('.tile-art{scale:var(--art-k,1);transform-origin:100% 100%}.tile-art[data-fit=off]{display:none}'));
   assert.ok(src.includes('.media-head{display:flex;flex-wrap:wrap;'));
   assert.ok(src.includes('.media-text{flex:1 1 150px;min-width:0;display:grid;grid-template-columns:minmax(0,1fr)'));
+  assert.ok(src.includes("path:not(.architect),line,rect,circle,ellipse,polyline,polygon"));
+});
+
+test('piktogramy: termostaty na Ogrzewaniu i Klimacie, Gaz dziś (Ogrzewanie i Energia), brak na Tryb ogrzewania', () => {
+  const hass = makeHass({
+    entities: [
+      {id:'climate.salon', name:'Salon', state:'heat', attrs:{current_temperature:21, temperature:22, hvac_action:'heating', hvac_modes:['heat','off']}},
+      {id:'climate.ac', name:'Klima', state:'cool', attrs:{current_temperature:24, temperature:21, hvac_modes:['cool','heat','off']}},
+      {id:'sensor.gas_kwh', name:'Gaz', state:'12.5', attrs:{unit_of_measurement:'kWh', device_class:'gas'}},
+    ],
+  });
+  const c = cardWith(hass, {
+    heating_page: {source:'climate.salon', rooms:[{name:'Salon', climate:'climate.salon'}], gas_kwh:'sensor.gas_kwh'},
+    energy_page: {gas_today_kwh:'sensor.gas_kwh'},
+  });
+  const html = {};
+  c.setHTML = (sel, v) => { html[sel] = v; };
+  c.$ = () => ({dataset:{}, hidden:false, querySelectorAll:()=>[]});
+  c.renderPageScene = () => {};
+  c.renderEnergyHero = () => {};
+  c.renderEnergyCosts = () => {};
+  c.heatHistory = async () => {};
+
+  const tileOf = (markup, title) => markup.split('<article').find(part => part.includes(title)) || '';
+
+  // Ogrzewanie: kafelki termostatów mają termometr, Gaz dziś ma płomień gazu, Tryb ogrzewania bez tile-art
+  c.renderHeating();
+  assert.match(html['#heating-body'], /<article class="tile heat-room[^"]*">[\s\S]*?<svg class="tile-art"/);
+  assert.match(tileOf(html['#heating-body'], 'Gaz dziś'), /<svg class="tile-art"/, 'Gaz dziś na Ogrzewaniu ma piktogram');
+  const modesTile = tileOf(html['#heating-body'], 'Tryb ogrzewania');
+  assert.ok(modesTile.length > 0 && !modesTile.includes('tile-art'), 'Tryb ogrzewania zostaje bez piktogramu');
+
+  // Ogrzewanie bez kotła (system: rooms): także termometr na pokoju i gaz na Gaz dziś
+  c.config.heating_page.system = 'rooms';
+  c.renderHeating();
+  assert.match(html['#heating-body'], /<article class="tile heat-room[^"]*">[\s\S]*?<svg class="tile-art"/);
+  assert.match(tileOf(html['#heating-body'], 'Gaz dziś'), /<svg class="tile-art"/, 'Gaz dziś (bez kotła) ma piktogram');
+
+  // Klimat: zwykły termostat ma termometr, klimatyzacja AC nie
+  assert.match(c.climateCard({entity:'climate.salon'}), /<svg class="tile-art"/);
+  assert.doesNotMatch(c.climateCard({entity:'climate.ac'}), /<svg class="tile-art"/);
+
+  // Energia: Gaz dziś ma piktogram gazu
+  c.renderEnergy(c.getModel().rows);
+  assert.match(tileOf(html['#energy-body'], 'Gaz dziś'), /<svg class="tile-art"/, 'Gaz dziś na Energii ma piktogram');
+});
+
+test('piktogramy: ręcznie dodane kafelki dobierają pasujący rysunek, a neutralne encje zostają czyste', () => {
+  const hass = makeHass({
+    entities: [
+      {id:'sensor.bambu_status', name:'Drukarka 3D', state:'idle', attrs:{}},
+      {id:'light.biurko', name:'Lampka', state:'on', attrs:{}},
+      {id:'sensor.gas_m3', name:'Licznik gazu', state:'4.2', attrs:{device_class:'gas', unit_of_measurement:'m³'}},
+      {id:'sensor.woda', name:'Woda', state:'120', attrs:{device_class:'water', unit_of_measurement:'L'}},
+      {id:'sensor.bat', name:'Bateria', state:'85', attrs:{device_class:'battery', unit_of_measurement:'%'}},
+      {id:'sensor.plain_count', name:'Licznik kroków', state:'42', attrs:{}},
+    ],
+  });
+  const c = cardWith(hass, {});
+  for (const id of ['sensor.bambu_status', 'light.biurko', 'sensor.gas_m3', 'sensor.woda', 'sensor.bat']) {
+    assert.match(c.customEntityTile(id), /<svg class="tile-art"/, `${id} powinien mieć piktogram`);
+  }
+  assert.doesNotMatch(c.customEntityTile('sensor.plain_count'), /tile-art/, 'neutralny czujnik bez piktogramu');
+  // ręczna zmiana ikony w edytorze też dopasowuje piktogram
+  c.setPrefs(p => { p.entities['sensor.plain_count'] = {icon:'fire'}; });
+  assert.match(c.customEntityTile('sensor.plain_count'), /<svg class="tile-art"/);
 });
