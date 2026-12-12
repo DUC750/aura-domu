@@ -4069,6 +4069,39 @@ class AuraDomu extends HTMLElement {
     const now = p.options.find(([v])=>v === p.value) || p.options[0];
     return `<button class="pick ${cls}" data-act="pick" data-pick="${kind}"${id ? ` data-id="${escapeHTML(id)}"` : ''} aria-haspopup="dialog" aria-label="${escapeHTML(`${p.title}: ${now[1]}`)}"><span>${escapeHTML(now[1])}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
   }
+  calendarOptions(rows) {
+    const includesName = (name,part) => ` ${fold(name)} `.includes(` ${fold(part)} `);
+    const options = rows.map(r=>{
+      const entry = this._hass.entities?.[r.id], device = this._hass.devices?.[entry?.device_id];
+      const dev = device?.name_by_user?.trim() || device?.name?.trim();
+      const friendly = typeof r.attrs.friendly_name === 'string' && r.attrs.friendly_name.trim();
+      const short = entry?.name?.trim() || entry?.original_name?.trim();
+      const full = friendly && friendly !== r.id ? friendly : (dev && short && !includesName(short,dev) ? `${dev} ${short}` : short || dev);
+      const custom = r.entityName && this.displayText(r.entityName) !== r.entityName;
+      const name = this.labelFor(custom ? r : {...r,entityName:full || entry?.platform || r.id});
+      return {id:r.id,name,full,dev,platform:entry?.platform};
+    });
+    for (const key of ['full','dev','platform','id']) {
+      const groups = new Map();
+      for (const o of options) {
+        const name = fold(o.name);
+        if (!groups.has(name)) groups.set(name,[]);
+        groups.get(name).push(o);
+      }
+      if (groups.size === options.length) break;
+      for (const group of groups.values()) {
+        if (group.length < 2 || new Set(group.map(o=>fold(o[key]))).size < 2) continue;
+        for (const o of group) {
+          if (key === 'id') {
+            let suffix = o.id;
+            while (groups.has(fold(`${o.name} · ${suffix}`))) suffix = `(${suffix})`;
+            o.name += ` · ${suffix}`;
+          } else if (o[key] && !includesName(o.name,o[key])) o.name += ` · ${o[key]}`;
+        }
+      }
+    }
+    return options.sort((a,b)=>collator.compare(a.name,b.name)).map(o=>[o.id,o.name]);
+  }
   // {title, value, options:[[wartość, nazwa]]}; nazwy kodujemy dopiero przy wyświetlaniu
   pickOptions(kind,id) {
     // program AGD: lista z encji select (np. Home Connect), nazwy przetłumaczone przez Home Assistant
@@ -4113,12 +4146,14 @@ class AuraDomu extends HTMLElement {
       if (id === 'people') return multi('Domownicy',ents(r=>r.domain === 'person').map(r=>[r.id,this.labelFor(r)]));
       if (id === 'pets') return multi('Zwierzęta',ents(r=>['device_tracker','person'].includes(r.domain) || r.domain === 'binary_sensor' && r.attrs.device_class === 'presence')
         .map(r=>[r.id,`${this.labelFor(r)} · ${r.domain === 'binary_sensor' ? (r.state === 'on' ? T('W domu') : r.state === 'off' ? T('Na zewnątrz') : T('Brak odczytu')) : this.personWhere(r)}`]),10);
-      if (id === 'calendars') return multi('Kalendarze',ents(r=>r.domain === 'calendar').map(r=>[r.id,this.labelFor(r)]));
+      if (id === 'calendars' || id === 'bins_calendar') {
+        const options = this.calendarOptions(ents(r=>r.domain === 'calendar'));
+        return id === 'calendars' ? multi('Kalendarze',options) : multi('Kalendarze koszy',options,10);
+      }
       if (id === 'notice_entities') return multi('Własne komunikaty',ents(r=>['binary_sensor','input_boolean','switch'].includes(r.domain) || ['sensor','input_text','input_select'].includes(r.domain) && (!Number.isFinite(Number(r.state)) && !r.attrs.device_class || NOTICE_ATTRS.some(k=>Array.isArray(r.attrs[k])))).map(r=>[r.id,[this.labelFor(r),r.roomName && this.displayText(r.roomName),this.stateText(r)].filter(Boolean).join(' · ')]));
       if (id === 'todo_lists') return multi('Listy zakupów',ents(r=>r.domain === 'todo').map(r=>[r.id,this.labelFor(r)]),10);
       if (id === 'quick') return multi('Szybkie akcje',ents(r=>QUICK_DOMAINS.includes(r.domain) && !this.readOnly(r.id)).map(r=>[r.id,`${this.labelFor(r)} · ${this.displayText(r.roomName)}`]),12);
       if (id === 'home_rooms') return multi('Pokoje na Domu',(this.allRooms || []).map(r=>[String(r.id),String(this.displayText(r.name || r.id))]),60);
-      if (id === 'bins_calendar') return multi('Kalendarze koszy',ents(r=>r.domain === 'calendar').map(r=>[r.id,this.labelFor(r)]),10);
       if (id === 'outdoor_temp') return {title:T('Temperatura na zewnątrz'),value:U.outdoor_temp || '',options:[['',`${T('Automatycznie')} (${T('z prognozy pogody')})`],
         ...ents(r=>r.domain === 'sensor' && r.attrs.device_class === 'temperature').map(r=>[r.id,`${this.labelFor(r)} · ${available(r) ? format(r.state,r.attrs.unit_of_measurement || '°') : T('Brak odczytu')} · ${this.displayText(r.roomName)}`])]};
       if (id === 'greeting_entity') return {title:T('Powitanie'),value:U.greeting_entity || '',options:[['',`${T('Automatycznie')} (${T('pora dnia i imię')})`],
