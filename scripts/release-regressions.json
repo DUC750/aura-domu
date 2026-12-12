@@ -248,6 +248,11 @@
       "home-forecast.test.mjs",
       "kiosk-screensaver.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.33 PRs #137 #138 numbered generic names and distinct calendar picker names": [
+      "entity-names.test.mjs",
+      "calendar-picker-names.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [

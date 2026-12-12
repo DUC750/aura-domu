@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.33
+
+- PL: **Jednoznaczne nazwy kalendarzy w Ustawieniach:** listy wyboru **Kalendarze** oraz **Kalendarze koszy** pokazują teraz pełne nazwy kalendarzy z Home Assistanta, a przy powtarzających się nazwach automatycznie dopisują nazwę urządzenia, integracji lub identyfikator encji — zachowując własne nazwy i zapisując tylko `entity_id`.
+- EN: **Distinct calendar names in Settings pickers:** the **Calendars** and **Bin calendars** pickers now show full Home Assistant calendar names and automatically append the device name, integration or entity ID when names collide, while preserving custom names and saving entity IDs only.
+- PL: **Numerowane nazwy ogólne encji:** ogólne nazwy zakończone liczbą (np. `Motion 2`, `Energy 12`) zachowują teraz prefiks urządzenia z Home Assistanta zamiast być skracane do samej ogólnej końcówki.
+- EN: **Numbered generic entity names:** generic entity names ending with a number (such as `Motion 2` or `Energy 12`) now keep their Home Assistant device prefix instead of being stripped down to the generic suffix.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.32
 
 - PL: **Pełny odtwarzacz muzyki (zakładka Multimedia):** kliknięcie karty głośnika, soundbara, radia lub amplitunera otwiera teraz okno odtwarzacza dopasowane do możliwości urządzenia — okładka utworu, suwak postępu na żywo, głośność i wyciszenie, losowe odtwarzanie oraz powtarzanie (`off` / `all` / `one`), bez ingerencji w tryb „Dostosuj” ani karty TV.
