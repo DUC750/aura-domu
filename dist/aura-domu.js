@@ -455,7 +455,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .pick{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;padding:10px 14px 10px 16px;border-radius:17px;border:1px solid var(--edge);background:var(--convex);box-shadow:var(--raised-xs);color:var(--ink);font-weight:500;text-align:left;transition:box-shadow .25s,background .25s}
 .pick:active{box-shadow:var(--sunken-sm)}
 .pick span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lock-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.entity.has-lock-row{flex-wrap:wrap}.entity.has-lock-row .entity-main{flex:1 0 100%;min-height:54px;padding-bottom:4px}.entity.has-lock-row .lock-btns{flex:1 0 calc(100% - 22px);margin:0 11px 10px;justify-content:flex-start}@media (max-width:520px){.entity:has(.lock-btns){flex-wrap:wrap}.entity:has(.lock-btns) .entity-main{flex:1 0 100%;min-height:54px;padding-bottom:4px}.entity:has(.lock-btns) .lock-btns{flex:1 0 calc(100% - 22px);margin:0 11px 10px;justify-content:flex-start}}
+.entity:has(.lock-btns){flex-wrap:wrap;container-type:inline-size}.entity:has(.lock-btns) .entity-main{flex:1 1 200px;min-width:min(200px,100%);padding-right:4px}.entity-extra.lock-btns{flex:0 1 auto;flex-wrap:wrap;justify-content:flex-start;margin:6px 11px}@container (max-width:520px){.entity:has(.lock-btns) .entity-main{flex-basis:100%;min-height:54px;padding-bottom:4px}.entity:has(.lock-btns) .entity-extra.lock-btns{flex:1 0 calc(100% - 22px);margin-top:0;margin-bottom:10px}}
 .pick svg{width:16px;height:16px;flex:none;color:var(--accent)}
 .pick.need{outline:2px solid var(--accent);outline-offset:1px}
 .pick-dialog{border:1px solid var(--edge);border-radius:26px;background:var(--convex);box-shadow:var(--raised);color:var(--ink);padding:0;width:min(370px,calc(100vw / var(--aura-zoom,1) - 30px));max-height:calc(100vh / var(--aura-zoom,1) - 40px);overflow:hidden;box-sizing:border-box}
@@ -6888,7 +6888,7 @@ class AuraDomu extends HTMLElement {
     const btn = !available(row) || busy ? ''
       : lockBtn('unlock',armed ? 'Stuknij ponownie' : 'Odblokuj',['unlocked','open'].includes(st),armed ? ' arm' : '') + lockBtn('lock','Zablokuj',st === 'locked')
         + (canOpen ? lockBtn('open',armedOpen ? 'Stuknij ponownie' : 'Otwórz drzwi',st === 'open',armedOpen ? ' arm' : '') : '');
-    return this.entityTile(row,{...item,glyph:'lock',toggle:false,warn:['unlocked','open','jammed'].includes(row.state),tileClass:canOpen && btn ? 'has-lock-row' : ''},`<span class="entity-extra lock-btns">${btn}</span>`);
+    return this.entityTile(row,{...item,glyph:'lock',toggle:false,warn:['unlocked','open','jammed'].includes(row.state)},`<span class="entity-extra lock-btns">${btn}</span>`);
   }
   // domownicy: encje person.* (albo lista `people`), zdjęcie z profilu HA, stan: w domu / poza domem / strefa
   peopleRows() {
