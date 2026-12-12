@@ -267,6 +267,13 @@
       "notices-updates.test.mjs",
       "tab-customise.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.36 PRs #130 #143 entity cache invalidation and Energy dashboard water": [
+      "entity-cache.test.mjs",
+      "energy-water-125.test.mjs",
+      "home-reports.test.mjs",
+      "tab-customise.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [

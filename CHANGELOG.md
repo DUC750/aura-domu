@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.19.36
+
+- PL: **Woda z panelu Energii Home Assistant:** liczniki wody skonfigurowane w *Ustawienia → Pulpity → Energia* pojawiają się teraz na zakładce **Energia** jako chip i kafelek **Woda dziś** z dziennym kosztem z ceny w HA (obsługa wielu liczników, litrów i galonów oraz pełna edycja pod trybikiem **Dostosuj**; zakładka Energia pojawia się również wtedy, gdy woda jest jedynym źródłem, a ręczne opcje wody w `energy_page` zachowują pierwszeństwo).
+- EN: **Water from the Home Assistant Energy dashboard:** water meters set up in *Settings → Dashboards → Energy* now appear on the **Energy** tab as a **Water today** chip and tile with today’s cost from the HA price (summing multiple meters, using litres/gallons like HA, with full **Customise** support; the Energy tab also shows when water is the only source, and manual `energy_page` water options keep priority).
+- PL: **Natychmiastowe odświeżanie widoczności i nazw encji:** karta automatycznie odświeża cache encji po zmianie składu grup świateł (przy ukrywaniu członków grupy), zmianie `underlying_entities` w termostatach nadrzędnych oraz po usunięciu `friendly_name` (powrót do nazwy z rejestru i aktualizacja wyszukiwania).
+- EN: **Live entity cache refresh for group members and names:** the card now refreshes its entity cache automatically when light group members change (with hidden group members enabled), when wrapper thermostat `underlying_entities` change, or when a `friendly_name` is removed (restoring the registry name and search text).
+- PL: **Tłumaczenia:** wszystkie 17 języków zaktualizowane bez braków (`1455/1455`).
+- EN: **Translations:** all 17 languages updated with zero missing strings (`1455/1455`).
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.35
 
 - PL: **Komunikaty na scenie Domu i przełącznik prognozy:** na komputerze i tablecie aktywne komunikaty pojawiają się teraz bezpośrednio w miejscu 5-dniowej prognozy na scenie Domu (skalując się od 1 do 4 wierszy, z przyciskiem „Pokaż wszystkie” przy większej liczbie), a po ich zamknięciu wraca prognoza. Pod trybikiem **Dostosuj** na Domu dodano przełącznik **Prognoza na 5 dni**, a w **Ustawienia → Komunikaty** wybór **Czas komunikatu AGD** (`15 min / 30 min / 1 godz. / Do zamknięcia`, z natychmiastowym czyszczeniem po otwarciu drzwiczek).
