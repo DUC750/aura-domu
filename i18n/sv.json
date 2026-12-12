@@ -1467,7 +1467,8 @@
     "Minimalny": "Minimal",
     "Czas komunikatu AGD": "Visningstid för vitvarumeddelande",
     "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Hur länge meddelandet om avslutat program visas. Att öppna luckan stänger det direkt.",
-    "Do zamknięcia": "Tills stängt"
+    "Do zamknięcia": "Tills stängt",
+    "Przeciwmrozowy": "Frostskydd"
   },
   "countries": {
     "Australia": "Australien",

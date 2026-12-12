@@ -1502,6 +1502,7 @@
     "Minimalny": "Minimal",
     "Czas komunikatu AGD": "Varighed for hvidevarebesked",
     "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Hvor længe beskeden om afsluttet program vises. Åbning af lågen lukker den straks.",
-    "Do zamknięcia": "Indtil lukket"
+    "Do zamknięcia": "Indtil lukket",
+    "Przeciwmrozowy": "Frost"
   }
 }

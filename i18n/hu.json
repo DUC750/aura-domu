@@ -1502,6 +1502,7 @@
     "Minimalny": "Minimális",
     "Czas komunikatu AGD": "Háztartási gép értesítés ideje",
     "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Meddig marad látható a program vége értesítés. Az ajtó kinyitása azonnal bezárja.",
-    "Do zamknięcia": "Bezárásig"
+    "Do zamknięcia": "Bezárásig",
+    "Przeciwmrozowy": "Fagyvédelem"
   }
 }

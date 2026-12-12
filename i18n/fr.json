@@ -1502,6 +1502,7 @@
     "Minimalny": "Minimal",
     "Czas komunikatu AGD": "Durée de la notification d’appareil",
     "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Durée d’affichage de la fin de programme. L’ouverture de la porte l’efface aussitôt.",
-    "Do zamknięcia": "Jusqu’à fermeture"
+    "Do zamknięcia": "Jusqu’à fermeture",
+    "Przeciwmrozowy": "Hors-gel"
   }
 }

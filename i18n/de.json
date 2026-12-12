@@ -1502,6 +1502,7 @@
     "Minimalny": "Minimal",
     "Czas komunikatu AGD": "Dauer der Geräte-Meldung",
     "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Wie lange die Meldung zum Programmende bleibt. Das Öffnen der Tür schließt sie sofort.",
-    "Do zamknięcia": "Bis zum Schließen"
+    "Do zamknięcia": "Bis zum Schließen",
+    "Przeciwmrozowy": "Frostschutz"
   }
 }

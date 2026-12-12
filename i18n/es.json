@@ -1502,6 +1502,7 @@
     "Minimalny": "Minimalista",
     "Czas komunikatu AGD": "Duración del aviso de electrodoméstico",
     "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Cuánto tiempo se muestra el aviso de fin de programa. Abrir la puerta lo cierra al instante.",
-    "Do zamknięcia": "Hasta cerrar"
+    "Do zamknięcia": "Hasta cerrar",
+    "Przeciwmrozowy": "Antihielo"
   }
 }

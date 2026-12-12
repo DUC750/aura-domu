@@ -1502,6 +1502,7 @@
     "Minimalny": "Minimale",
     "Czas komunikatu AGD": "Durata avviso elettrodomestico",
     "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Per quanto resta l’avviso di fine programma. Aprire lo sportello lo chiude subito.",
-    "Do zamknięcia": "Fino alla chiusura"
+    "Do zamknięcia": "Fino alla chiusura",
+    "Przeciwmrozowy": "Antigelo"
   }
 }

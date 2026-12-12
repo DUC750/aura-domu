@@ -1502,6 +1502,7 @@
     "Minimalny": "Minimaal",
     "Czas komunikatu AGD": "Duur van apparaatmelding",
     "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Hoelang de melding van een afgelopen programma blijft staan. De deur openen wist hem direct.",
-    "Do zamknięcia": "Tot sluiten"
+    "Do zamknięcia": "Tot sluiten",
+    "Przeciwmrozowy": "Vorstbeveiliging"
   }
 }

@@ -1503,6 +1503,7 @@
     "Minimalny": "Minimal",
     "Czas komunikatu AGD": "Durata notificării electrocasnic",
     "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Cât timp rămâne notificarea de sfârșit de program. Deschiderea ușii o închide imediat.",
-    "Do zamknięcia": "Până la închidere"
+    "Do zamknięcia": "Până la închidere",
+    "Przeciwmrozowy": "Antiîngheț"
   }
 }
