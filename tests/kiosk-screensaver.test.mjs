@@ -283,6 +283,34 @@ test('wygaszacz: wybór 4 stylów (Kula i orbita, Stacja i pogoda, Horyzont, Min
   assert.match(oled.innerHTML, /saver-colon/);
 });
 
+test('wygaszacz: porównuje źródło SVG i odświeża tylko zmienione dane stacji', () => {
+  const {c} = card({screensaver_style:'station'});
+  const weather = {state:'cloudy',attrs:{temperature:10}};
+  c.weatherRow = () => weather;
+  c.subscribeForecast = () => {};
+  c.forecast = {daily:[{datetime:'2026-12-12T12:00:00Z',condition:'sunny',temperature:14}]};
+  const writes = [];
+  const fragment = sel => ({
+    get innerHTML(){ return 'normalized SVG'; },
+    set innerHTML(value){ writes.push(sel); }
+  });
+  const nodes = {'.saver-station':{style:{}},'.saver-st-now':fragment('now'),'.saver-days':fragment('days')};
+  const el = {dataset:{},querySelector:sel=>nodes[sel]};
+  c.$ = sel => sel === '.saver' ? el : null;
+  c.drawSaver();
+  c.drawSaver();
+  assert.deepEqual(writes,[]);
+  weather.attrs.temperature = 11;
+  c.drawSaver();
+  c.forecast.daily[0].temperature = 15;
+  c.drawSaver();
+  c.drawSaver();
+  assert.deepEqual(writes,['now','days']);
+  c.forecast.daily = [];
+  c.drawSaver();
+  assert.doesNotMatch(el.innerHTML,/saver-days/);
+});
+
 test('wygaszacz: ochrona OLED we wszystkich stylach i brak resetu DOM/animacji orbity przy odświeżaniu danych', () => {
   const {c, run} = card({screensaver:300});
   // CSS: kropki orbity krążą wokół środka viewBox, a wskazówka gaśnie po kilku sekundach

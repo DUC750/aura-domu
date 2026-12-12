@@ -3517,8 +3517,12 @@ class AuraDomu extends HTMLElement {
     const el = this.$('.saver');
     if (!el || el.hidden) return;
     const style = this.saverStyle();
-    el.dataset.style = style;
-    if (style === 'black') { this.saverKey = 'black'; el.innerHTML = ''; return; }
+    if (el.dataset.style !== style) el.dataset.style = style;
+    if (style === 'black') {
+      if (this.saverKey !== 'black') el.innerHTML = '';
+      this.saverKey = 'black';
+      return;
+    }
     const now = new Date(), timeZone = this._hass?.config?.time_zone;
     const time = new Intl.DateTimeFormat(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12() ?? false,timeZone}).format(now);
     const date = new Intl.DateTimeFormat(loc(),{weekday:'long',day:'numeric',month:'long',timeZone}).format(now);
@@ -3535,11 +3539,16 @@ class AuraDomu extends HTMLElement {
     const houseText = houseVal != null && Number.isFinite(Number(houseVal)) ? `${T('W domu')} <b>${escapeHTML(format(houseVal))}°</b>` : '';
     const hint = `<span class="saver-hint">${escapeHTML(T('Stuknij, aby wrócić'))}</span>`;
     const shift = this.saverShift(now,style);
-    const setNode = (sel,html,asText = false) => {
+    const setNode = (sel,html,{asText = false,hideEmpty = false} = {}) => {
       const n = el.querySelector?.(sel);
       if (!n) return;
+      if (hideEmpty && n.hidden !== !html) n.hidden = !html;
       if (asText) { if (n.textContent !== html) n.textContent = html; }
-      else if (n.innerHTML !== html) n.innerHTML = html;
+      // Browsers serialize inline SVG differently from the generated markup.
+      else if (this.saverParts[sel] !== html) {
+        n.innerHTML = html;
+        this.saverParts[sel] = html;
+      }
     };
 
     if (style === 'station') {
@@ -3550,13 +3559,13 @@ class AuraDomu extends HTMLElement {
       if (this.saverKey === key && el.querySelector?.('.saver-station')) {
         const box = el.querySelector('.saver-station');
         if (box.style) box.style.transform = shift.box;
-        setNode('.saver-date',date,true);
-        setNode('.saver-time',time,true);
-        const nowEl = el.querySelector('.saver-st-now');
-        if (nowEl) { nowEl.hidden = !nowWx; if (nowEl.innerHTML !== nowWx) nowEl.innerHTML = nowWx; }
+        setNode('.saver-date',date,{asText:true});
+        setNode('.saver-time',time,{asText:true});
+        setNode('.saver-st-now',nowWx,{hideEmpty:true});
         if (days) setNode('.saver-days',days);
         return;
       }
+      this.saverParts = {'.saver-st-now':nowWx,'.saver-days':days};
       this.saverKey = key;
       el.innerHTML = `<div class="saver-box saver-station" style="transform:${shift.box}"><div class="saver-st-top"><div><span class="saver-date">${escapeHTML(date)}</span><time class="saver-time">${escapeHTML(time)}</time></div><div class="saver-st-now"${nowWx ? '' : ' hidden'}>${nowWx}</div></div>${days ? `<div class="saver-rule"></div><div class="saver-days">${days}</div>` : ''}</div>${hint}`;
       return;
@@ -3571,12 +3580,12 @@ class AuraDomu extends HTMLElement {
         const box = el.querySelector('.saver-hz-top'), art = el.querySelector('.saver-hz-art');
         if (box?.style) box.style.transform = shift.box;
         if (art?.style) art.style.transform = shift.art;
-        setNode('.saver-time',time,true);
-        setNode('.saver-date',date,true);
-        const rEl = el.querySelector('.saver-hz-right');
-        if (rEl) { rEl.hidden = !right; if (rEl.innerHTML !== right) rEl.innerHTML = right; }
+        setNode('.saver-time',time,{asText:true});
+        setNode('.saver-date',date,{asText:true});
+        setNode('.saver-hz-right',right,{hideEmpty:true});
         return;
       }
+      this.saverParts = {'.saver-hz-right':right};
       this.saverKey = key;
       el.innerHTML = `<div class="saver-box saver-hz-top" style="transform:${shift.box}"><div><time class="saver-time">${escapeHTML(time)}</time><span class="saver-date">${escapeHTML(date)}</span></div><div class="saver-hz-right"${right ? '' : ' hidden'}>${right}</div></div><div class="saver-hz-art" style="transform:${shift.art}" aria-hidden="true">${weatherScene(cond,night,tempC)}</div>${hint}`;
       return;
@@ -3597,6 +3606,7 @@ class AuraDomu extends HTMLElement {
         setNode('.saver-oled-meta',parts);
         return;
       }
+      this.saverParts = {'.saver-time':colonTime,'.saver-oled-meta':parts};
       this.saverKey = key;
       el.innerHTML = `<div class="saver-box saver-oled" style="transform:${shift.box}"><time class="saver-time">${colonTime}</time><div class="saver-oled-rule"></div><div class="saver-oled-meta">${parts}</div></div>${hint}`;
       return;
@@ -3612,14 +3622,13 @@ class AuraDomu extends HTMLElement {
     if (this.saverKey === key && el.querySelector?.('.saver-aura')) {
       const box = el.querySelector('.saver-aura');
       if (box.style) box.style.transform = shift.box;
-      setNode('.saver-date',date,true);
-      setNode('.saver-time',time,true);
-      const mEl = el.querySelector('.saver-meta');
-      if (mEl) { mEl.hidden = !meta; if (mEl.innerHTML !== meta) mEl.innerHTML = meta; }
-      const sEl = el.querySelector('.saver-status');
-      if (sEl) { sEl.hidden = !status; if (sEl.textContent !== status) sEl.textContent = status; }
+      setNode('.saver-date',date,{asText:true});
+      setNode('.saver-time',time,{asText:true});
+      setNode('.saver-meta',meta,{hideEmpty:true});
+      setNode('.saver-status',status,{asText:true,hideEmpty:true});
       return;
     }
+    this.saverParts = {'.saver-meta':meta};
     this.saverKey = key;
     el.innerHTML = `<div class="saver-box saver-aura" style="transform:${shift.box}"><div class="saver-aura-copy"><span class="saver-date saver-date-line">${escapeHTML(date)}</span><time class="saver-time">${escapeHTML(time)}</time><div class="saver-meta"${meta ? '' : ' hidden'}>${meta}</div><div class="saver-status"${status ? '' : ' hidden'}>${escapeHTML(status)}</div></div><div class="saver-aura-orb" aria-hidden="true"><svg class="saver-orbit" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width=".65"><circle cx="120" cy="120" r="76" opacity=".55"/><circle cx="120" cy="120" r="94" stroke-dasharray="3 5" opacity=".68" class="s-ring"/><ellipse cx="120" cy="120" rx="104" ry="48" transform="rotate(-28 120 120)" opacity=".5"/><circle cx="120" cy="44" r="3.4" fill="var(--hot)" stroke="none" class="s-pt"/><circle cx="120" cy="214" r="2.4" fill="var(--aqua)" stroke="none" class="s-pt rev"/></svg><div class="saver-orb"></div></div></div>${hint}`;
   }
