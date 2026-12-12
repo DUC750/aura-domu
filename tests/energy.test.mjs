@@ -131,6 +131,18 @@ test('diagram: kierunek kropek z danych (oddawanie do sieci i ładowanie magazyn
   assert.match(labels.aria, /Fotowoltaika 2,4 kW/);
 });
 
+test('diagram: podpis magazynu pod węzłem tylko przy widocznym aucie (#140)', () => {
+  const c = pvBattery(300, 0, 0);
+  const now = c.energyNow();
+  const {html} = c.energyDiagram({...now, ev:0});
+  assert.match(html, /x="170" y="238" data-k="battery"/);
+  assert.match(html, /x="170" y="252" data-k="battery-s"/);
+
+  const withoutEv = c.energyDiagram(now).html;
+  assert.match(withoutEv, /x="226" y="198" data-k="battery"/);
+  assert.match(withoutEv, /x="226" y="212" data-k="battery-s"/);
+});
+
 test('diagram: brak odczytu = linia przerywana bez kropek, nie zero', () => {
   const c = card([pw('sensor.grid', 300), {id:'sensor.pv', state:'unavailable', attrs:{device_class:'power', unit_of_measurement:'W'}}], [
     {type:'grid', stat_energy_from:'s.gi', stat_rate:'sensor.grid', cost_adjustment_day:0},
