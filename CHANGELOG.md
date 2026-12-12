@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.19.40
+
+- PL: **Pigułki mediów obok siebie na scenie Domu (#149):** poszerzono lewą kolumnę sceny Domu w układzie z prognozą lub komunikatami, dzięki czemu pigułki statusu i skróty odtwarzaczy mediów znów mieszczą się wygodnie obok siebie na komputerze i tablecie.
+- EN: **Side-by-side media chips on the Home stage (#149):** widened the left Home stage column when the forecast or notices are shown so status and media shortcut pills sit cleanly side-by-side again on desktop and tablet screens.
+- PL: **Kolor kuli zgodny z ustawieniem „Temperatura domu” (#147):** kolor kuli na Domu korzysta teraz z wybranego źródła temperatury domu (Termostat / Jeden pokój / Wybrane pokoje / Średnia bez wykluczonych pokoi) i pomija w średniej skrajne czujniki poniżej 10 °C (np. lodówka czy budynek gospodarczy).
+- EN: **Home orb colour follows the Home temperature setting (#147):** the orb hue now uses your chosen Home temperature source (Thermostat, One room, Selected rooms, or Average without excluded rooms) and ignores extreme readings below 10 °C in averages.
+- PL: **Rozbudowany magazyn energii na kafelku Energia na Domu (#124):** kafelek Energia pokazuje teraz moc ładowania/rozładowania magazynu, pozostałe i łączne kWh (gdy znana jest pojemność) oraz subtelny pasek stanu naładowania.
+- EN: **Home battery power, kWh and charge bar on the Home Energy tile (#124):** the Home Energy tile now shows live battery charging/discharging power, available/total kWh when capacity is known, and a subtle charge bar.
+- PL: **Przyciski presetów termostatu w pokojach, Klimacie i Ogrzewaniu (#93):** kafelki zwykłych termostatów obsługujących `preset_modes` (np. Versatile Thermostat: Komfort, Eco, Turbo, Przeciwmrozowy) pokazują teraz przyciski przełączania presetów bez nadpisywania harmonogramu; wszystkie 17 języków zaktualizowane (`1456/1456`).
+- EN: **Per-room thermostat preset buttons (#93):** thermostat tiles on room, Climate and Heating views now show buttons for `preset_modes` (such as Comfort, Eco, Boost, Frost) so you can switch presets directly without overriding the schedule; all 17 languages updated (`1456/1456`).
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.39
 
 - PL: **Animacja powrotu prognozy na scenie Domu:** po zamknięciu komunikatu lub podglądu zdarzenia 5-dniowa prognoza pogody wraca teraz na scenę Domu z animacją wyłaniania się z wklęsłego okręgu (tak jak kafelki przy wejściu na zakładki; respektuje wyłączone animacje).

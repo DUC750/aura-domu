@@ -291,6 +291,12 @@
       "tile-art-fit.test.mjs",
       "energy.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.40 issues #149 #147 #124 #93 stage chips, orb hue, Home battery bar, thermostat presets": [
+      "home-and-presets-01940.test.mjs",
+      "home-forecast.test.mjs",
+      "energy-home-0184.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
