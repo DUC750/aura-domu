@@ -6314,23 +6314,34 @@ class AuraDomu extends HTMLElement {
   }
   // komunikaty HA (persistent_notification) przez subskrypcję WebSocket; nowe połączenie z HA = nowa subskrypcja
   subscribeNotices() {
-    const conn = this._hass?.connection;
-    if (!conn?.subscribeMessage || this.ntConn === conn) return;
+    const conn = this._hass?.connection, user = this._hass?.user?.id;
+    if (!conn?.subscribeMessage || this.ntConn === conn && this.ntUser === user) return;
     this.unsubscribeNotices();
     const data = {};
-    this.ntConn = conn; this.haNotes = data;
+    this.ntConn = conn; this.ntUser = user; this.haNotes = data;
+    const failed = error => {
+      if (this.haNotes !== data) return;
+      this.haNotes = {};
+      const code = String(error?.error?.code ?? error?.code ?? error?.status ?? '').toLowerCase();
+      if (['unauthorized','forbidden','permission_denied','access_denied','401','403'].includes(code)) return;
+      this.ntRetryTimer = setTimeout(()=>{
+        this.ntConn = null;
+        this.queue();
+      },30000);
+    };
     try {
       this.ntUnsub = Promise.resolve(conn.subscribeMessage(ev=>{
         if (this.haNotes !== data) return;
         if (ev?.type === 'current') for (const k of Object.keys(data)) delete data[k];
         for (const [id,n] of Object.entries(isObj(ev?.notifications) ? ev.notifications : {})) { if (ev.type === 'removed') delete data[id]; else if (isObj(n)) data[id] = n; }
         this.queue();
-      },{type:'persistent_notification/subscribe'})).catch(()=>null);
-    } catch { this.ntUnsub = Promise.resolve(null); }
+      },{type:'persistent_notification/subscribe'})).catch(failed);
+    } catch (error) { failed(error); }
   }
   unsubscribeNotices() {
+    clearTimeout(this.ntRetryTimer);
     this.ntUnsub?.then(u=>{ if (typeof u === 'function') u(); }).catch(()=>{});
-    this.ntUnsub = null; this.ntConn = null; this.haNotes = {};
+    this.ntUnsub = null; this.ntConn = null; this.ntUser = null; this.haNotes = {};
   }
   // komunikat HA znika w HA (dla wszystkich), pozostałe tylko w Aurze do następnej zmiany stanu
   dismissNotice(key) {
