@@ -2004,6 +2004,16 @@ const isFanName = row => /(^|[\s_.])fan|wentyl/.test(fold(`${row.name} ${oid(row
 const PREF_SECTIONS = ['entities','rooms','cameras','energy','ui','own'];
 const WRAPPER_CLIMATES = /^(versatile_thermostat|better_thermostat)$/;
 const isObj = v => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+const underlyingClimates = (a,id) => [a.underlying_entities,...Object.values(a).filter(isObj).map(v=>v.underlying_entities)]
+  .flatMap(l=>Array.isArray(l) ? l : [])
+  .filter(x=>typeof x === 'string' && x.startsWith('climate.') && x !== id);
+const sameMembers = (a,b) => {
+  if (a === b) return true;
+  if (a.length !== b.length) return false;
+  if (a.every((id,i)=>id === b[i])) return true;
+  const sorted = [...b].sort();
+  return [...a].sort().every((id,i)=>id === sorted[i]);
+};
 // sprawdzanie zawartości: znane pola muszą mieć właściwy typ (złe są odrzucane), nieznane pola zostają tylko jako proste
 // wartości (zgodność z przyszłymi wersjami), identyfikatory encji w formacie HA, limity długości i liczby pozycji
 const ENTITY_REF = /^[a-z0-9_]+\.[a-z0-9_]+(#[a-z0-9_]+)?$/;
@@ -3005,9 +3015,13 @@ class AuraDomu extends HTMLElement {
       const row = m.byId.get(id);
       if (!row || !s) return false;
       const attrs = s.attributes || {};
-      if (attrs.friendly_name && attrs.friendly_name !== row.name) return false;
+      if ((attrs.friendly_name || row.entityName || id) !== row.name) return false;
       if (available(row) !== available(s)) return false;
       const a = row.attrs || {};
+      // Membership affects which rows are hidden, even if the registry did not change.
+      if (row.domain === 'light' && a.entity_id !== attrs.entity_id && this.roomPrefs('@options').group_members === true &&
+          !sameMembers(Array.isArray(a.entity_id) ? a.entity_id : [],Array.isArray(attrs.entity_id) ? attrs.entity_id : [])) return false;
+      if (row.domain === 'climate' && a !== attrs && !sameMembers(underlyingClimates(a,id),underlyingClimates(attrs,id))) return false;
       for (const k of ['device_class','supported_features','unit_of_measurement','state_class']) if (a[k] !== attrs[k]) return false;
       if (String(a.hvac_modes || '') !== String(attrs.hvac_modes || '')) return false;
       if ((a.device_class === 'temperature' || a.device_class === 'humidity') && row.domain === 'sensor' && roomRange(row.state,a) !== roomRange(s.state,attrs)) return false;
@@ -3965,9 +3979,7 @@ class AuraDomu extends HTMLElement {
     const areaOf = id => { const own = isObj(E[id]) ? E[id].room : null, e = registry[id]; return own != null ? String(own) : e?.area_id || devices[e?.device_id]?.area_id || null; };
     const ac = st => (st.attributes?.hvac_modes || []).some(m=>['cool','dry','fan_only'].includes(m));
     for (const st of climates) {
-      const a = st.attributes || {};
-      const listed = [a.underlying_entities,...Object.values(a).filter(isObj).map(v=>v.underlying_entities)].flatMap(l=>Array.isArray(l) ? l : [])
-        .filter(x=>typeof x === 'string' && x.startsWith('climate.') && x !== st.entity_id);
+      const listed = underlyingClimates(st.attributes || {},st.entity_id);
       if (listed.length) { for (const x of listed) out.add(x); continue; }
       if (!wrapper(st.entity_id)) continue;
       const area = areaOf(st.entity_id);
