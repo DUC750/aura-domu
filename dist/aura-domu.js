@@ -433,7 +433,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .pick-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 18px 12px 22px}
 .pick-head h2{font-size:19px;font-weight:500;letter-spacing:-.02em;margin:0}
 .pick-head .round{width:40px;height:40px}
-.pick-list{display:grid;gap:9px;padding:4px 18px 20px;overflow-y:auto;overscroll-behavior:contain}
+.pick-list{display:grid;grid-auto-rows:max-content;gap:9px;padding:4px 18px 20px;overflow-y:auto;overscroll-behavior:contain}
 .pick-note{margin:-8px 22px 18px!important}
 .pick-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:11px 16px;border-radius:17px;border:1px solid var(--edge);background:var(--convex);box-shadow:var(--raised-xs);color:var(--ink);font-weight:500;text-align:left;overflow-wrap:anywhere;transition:box-shadow .2s,background .2s,color .2s}
 .pick-opt:active{box-shadow:var(--sunken-sm)}
@@ -4069,7 +4069,9 @@ class AuraDomu extends HTMLElement {
     const now = p.options.find(([v])=>v === p.value) || p.options[0];
     return `<button class="pick ${cls}" data-act="pick" data-pick="${kind}"${id ? ` data-id="${escapeHTML(id)}"` : ''} aria-haspopup="dialog" aria-label="${escapeHTML(`${p.title}: ${now[1]}`)}"><span>${escapeHTML(now[1])}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
   }
-  calendarOptions(rows) {
+  // listy wyboru w Ustawieniach: pełna nazwa z HA (z nazwą urządzenia) zamiast krótkiej nazwy z kafelka;
+  // własna nazwa wygrywa, powtórki dostają urządzenie, potem integrację, a na końcu identyfikator encji
+  pickerNames(rows) {
     const includesName = (name,part) => ` ${fold(name)} `.includes(` ${fold(part)} `);
     const options = rows.map(r=>{
       const entry = this._hass.entities?.[r.id], device = this._hass.devices?.[entry?.device_id];
@@ -4100,8 +4102,14 @@ class AuraDomu extends HTMLElement {
         }
       }
     }
-    return options.sort((a,b)=>collator.compare(a.name,b.name)).map(o=>[o.id,o.name]);
+    return new Map(options.map(o=>[o.id,o.name]));
   }
+  // [id, nazwa · szczegół] posortowane po nazwie (sort = false zostawia kolejność, np. najlepsze dopasowania na górze)
+  pickerList(rows,detail,sort = true) {
+    const names = this.pickerNames(rows), list = sort ? [...rows].sort((a,b)=>collator.compare(names.get(a.id),names.get(b.id))) : rows;
+    return list.map(r=>[r.id,[names.get(r.id),detail?.(r)].filter(Boolean).join(' · ')]);
+  }
+  calendarOptions(rows) { return this.pickerList(rows); }
   // {title, value, options:[[wartość, nazwa]]}; nazwy kodujemy dopiero przy wyświetlaniu
   pickOptions(kind,id) {
     // program AGD: lista z encji select (np. Home Connect), nazwy przetłumaczone przez Home Assistant
@@ -4124,7 +4132,7 @@ class AuraDomu extends HTMLElement {
     }
     if (kind === 'sockpow') {
       const list = this.socketPowerOptions(id), own = this.prefs().entities[id]?.power;
-      return {title:T('Czujnik mocy'),value:typeof own === 'string' && list.some(r=>r.id === own) ? own : '',options:[['',T('Automatycznie')],...list.map(r=>[r.id,`${this.labelFor(r)} · ${available(r) ? fmtW(this.watts(r.id)) : T('Brak odczytu')}`])]};
+      return {title:T('Czujnik mocy'),value:typeof own === 'string' && list.some(r=>r.id === own) ? own : '',options:[['',T('Automatycznie')],...this.pickerList(list,r=>available(r) ? fmtW(this.watts(r.id)) : T('Brak odczytu'))]};
     }
     if (kind === 'ui') {
       const U = this.uiPrefs(), rows = this.getModel().rows.filter(r=>!r.hidden), byName = (a,b)=>collator.compare(this.labelFor(a),this.labelFor(b));
@@ -4143,35 +4151,36 @@ class AuraDomu extends HTMLElement {
         const ent = id.slice(5);
         return {title:`${T('Ikona')}: ${entLabelOf(ent)}`,value:U.quick_icons?.[ent] || '',options:[['',T('Automatycznie')],...QUICK_ICONS.map(([g,l])=>[g,T(l)])]};
       }
-      if (id === 'people') return multi('Domownicy',ents(r=>r.domain === 'person').map(r=>[r.id,this.labelFor(r)]));
-      if (id === 'pets') return multi('Zwierzęta',ents(r=>['device_tracker','person'].includes(r.domain) || r.domain === 'binary_sensor' && r.attrs.device_class === 'presence')
-        .map(r=>[r.id,`${this.labelFor(r)} · ${r.domain === 'binary_sensor' ? (r.state === 'on' ? T('W domu') : r.state === 'off' ? T('Na zewnątrz') : T('Brak odczytu')) : this.personWhere(r)}`]),10);
+      if (id === 'people') return multi('Domownicy',this.pickerList(ents(r=>r.domain === 'person')));
+      if (id === 'pets') return multi('Zwierzęta',this.pickerList(ents(r=>['device_tracker','person'].includes(r.domain) || r.domain === 'binary_sensor' && r.attrs.device_class === 'presence'),
+        r=>r.domain === 'binary_sensor' ? (r.state === 'on' ? T('W domu') : r.state === 'off' ? T('Na zewnątrz') : T('Brak odczytu')) : this.personWhere(r)),10);
       if (id === 'calendars' || id === 'bins_calendar') {
         const options = this.calendarOptions(ents(r=>r.domain === 'calendar'));
         return id === 'calendars' ? multi('Kalendarze',options) : multi('Kalendarze koszy',options,10);
       }
-      if (id === 'notice_entities') return multi('Własne komunikaty',ents(r=>['binary_sensor','input_boolean','switch'].includes(r.domain) || ['sensor','input_text','input_select'].includes(r.domain) && (!Number.isFinite(Number(r.state)) && !r.attrs.device_class || NOTICE_ATTRS.some(k=>Array.isArray(r.attrs[k])))).map(r=>[r.id,[this.labelFor(r),r.roomName && this.displayText(r.roomName),this.stateText(r)].filter(Boolean).join(' · ')]));
-      if (id === 'todo_lists') return multi('Listy zakupów',ents(r=>r.domain === 'todo').map(r=>[r.id,this.labelFor(r)]),10);
-      if (id === 'quick') return multi('Szybkie akcje',ents(r=>QUICK_DOMAINS.includes(r.domain) && !this.readOnly(r.id)).map(r=>[r.id,`${this.labelFor(r)} · ${this.displayText(r.roomName)}`]),12);
+      if (id === 'notice_entities') return multi('Własne komunikaty',this.pickerList(ents(r=>['binary_sensor','input_boolean','switch'].includes(r.domain) || ['sensor','input_text','input_select'].includes(r.domain) && (!Number.isFinite(Number(r.state)) && !r.attrs.device_class || NOTICE_ATTRS.some(k=>Array.isArray(r.attrs[k])))),r=>[r.roomName && this.displayText(r.roomName),this.stateText(r)].filter(Boolean).join(' · ')));
+      if (id === 'todo_lists') return multi('Listy zakupów',this.pickerList(ents(r=>r.domain === 'todo')),10);
+      if (id === 'quick') return multi('Szybkie akcje',this.pickerList(ents(r=>QUICK_DOMAINS.includes(r.domain) && !this.readOnly(r.id)),r=>this.displayText(r.roomName)),12);
       if (id === 'home_rooms') return multi('Pokoje na Domu',(this.allRooms || []).map(r=>[String(r.id),String(this.displayText(r.name || r.id))]),60);
       if (id === 'outdoor_temp') return {title:T('Temperatura na zewnątrz'),value:U.outdoor_temp || '',options:[['',`${T('Automatycznie')} (${T('z prognozy pogody')})`],
-        ...ents(r=>r.domain === 'sensor' && r.attrs.device_class === 'temperature').map(r=>[r.id,`${this.labelFor(r)} · ${available(r) ? format(r.state,r.attrs.unit_of_measurement || '°') : T('Brak odczytu')} · ${this.displayText(r.roomName)}`])]};
+        ...this.pickerList(ents(r=>r.domain === 'sensor' && r.attrs.device_class === 'temperature'),r=>`${available(r) ? format(r.state,r.attrs.unit_of_measurement || '°') : T('Brak odczytu')} · ${this.displayText(r.roomName)}`)]};
       if (id === 'greeting_entity') return {title:T('Powitanie'),value:U.greeting_entity || '',options:[['',`${T('Automatycznie')} (${T('pora dnia i imię')})`],
-        ...ents(r=>['sensor','input_text'].includes(r.domain) && available(r) && !Number.isFinite(Number(r.state)) && String(r.state).length <= 120 && !r.attrs.device_class).map(r=>[r.id,`${this.labelFor(r)} · ${String(r.state).slice(0,40)}`])]};
+        ...this.pickerList(ents(r=>['sensor','input_text'].includes(r.domain) && available(r) && !Number.isFinite(Number(r.state)) && String(r.state).length <= 120 && !r.attrs.device_class),r=>String(r.state).slice(0,40))]};
       if (id.startsWith('heat_pump_') && HP_KEYS.includes(id.slice(10))) return this.heatPumpOptions(id.slice(10));
       if (id === 'energy_tile') return {title:T('Duża liczba na kafelku Energia'),value:U.energy_tile || '',options:[['',T('Automatycznie')],
-        ...ents(r=>r.domain === 'sensor' && (r.attrs.device_class === 'power' || /^k?W$/i.test(String(r.attrs.unit_of_measurement || '')))).map(r=>[r.id,`${this.labelFor(r)} · ${available(r) ? format(r.state,r.attrs.unit_of_measurement || 'W') : T('Brak odczytu')}`])]};
+        ...this.pickerList(ents(r=>r.domain === 'sensor' && (r.attrs.device_class === 'power' || /^k?W$/i.test(String(r.attrs.unit_of_measurement || '')))),r=>available(r) ? format(r.state,r.attrs.unit_of_measurement || 'W') : T('Brak odczytu'))]};
       return null;
     }
     if (kind === 'cost' && COST_SENSORS[id]) {
       const own = this.prefs().energy[id];
-      const opts = this.getModel().rows.filter(r=>r.domain === 'sensor' && !r.hidden && (r.attrs.device_class === 'monetary' || costCurrency(r.attrs.unit_of_measurement)) && !/\/\s*[kmg]?wh/i.test(String(r.attrs.unit_of_measurement || '')))
-        .sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,200).map(r=>[r.id,`${this.labelFor(r)} · ${available(r) ? money(r) : T('Brak odczytu')}`]);
+      const rows = this.getModel().rows.filter(r=>r.domain === 'sensor' && !r.hidden && (r.attrs.device_class === 'monetary' || costCurrency(r.attrs.unit_of_measurement)) && !/\/\s*[kmg]?wh/i.test(String(r.attrs.unit_of_measurement || '')))
+        .sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,200);
+      const opts = this.pickerList(rows,r=>available(r) ? money(r) : T('Brak odczytu'));
       return {title:T(COST_SENSORS[id]),value:typeof own === 'string' && opts.some(([v])=>v === own) ? own : '',options:[['',T(id === 'cost_forecast' ? 'Brak' : 'Liczone przez Aurę')],...opts]};
     }
     if (kind === 'price') {
       const own = this.prefs().energy.price_chart, auto = this.priceSource({auto:true});
-      const opts = this.getModel().rows.filter(r=>!r.hidden && this.priceSlots(r).length).sort((a,b)=>collator.compare(a.name,b.name)).slice(0,100).map(r=>[r.id,r.name]);
+      const opts = this.pickerList(this.getModel().rows.filter(r=>!r.hidden && this.priceSlots(r).length).sort((a,b)=>collator.compare(a.name,b.name)).slice(0,100));
       return {title:T('Wykres cen prądu'),value:own === 'off' ? 'off' : typeof own === 'string' && opts.some(([v])=>v === own) ? own : '',
         options:[['',`${T('Automatycznie')} (${auto ? auto.name : T('nie znaleziono')})`],...opts,['off',T('Ukryj wykres')]]};
     }
@@ -4190,16 +4199,17 @@ class AuraDomu extends HTMLElement {
       }
         : def.kwh ? r=>fold(r.attrs.unit_of_measurement || '') in ENERGY_UNIT
         : r=>fold(r.attrs.unit_of_measurement || '') in POWER_UNIT;
-      const opts = this.getModel().rows.filter(r=>r.domain === 'sensor' && !r.hidden && !taken.has(r.id) && fit(r))
-        .sort((a,b)=>collator.compare(a.name,b.name)).slice(0,300).map(r=>[r.id,`${r.name} · ${available(r) ? def.soc ? `${format(r.state)}%` : def.kwh ? this.meterText(r) : fmtW(this.watts(r.id)) : T('Brak odczytu')}`]);
+      const rows = this.getModel().rows.filter(r=>r.domain === 'sensor' && !r.hidden && !taken.has(r.id) && fit(r))
+        .sort((a,b)=>collator.compare(a.name,b.name)).slice(0,300);
+      const opts = this.pickerList(rows,r=>available(r) ? def.soc ? `${format(r.state)}%` : def.kwh ? this.meterText(r) : fmtW(this.watts(r.id)) : T('Brak odczytu'));
       if (multi) return {title:T(def.label),multi,selected,options:opts};
       return {title:T(def.label),value:'',options:[['',T(opts.length ? 'Wybierz czujnik' : 'Brak pasujących czujników')],...opts]};
     }
     if (kind === 'tab_add' && tabKeyOk(id)) {
       const taken = new Set(this.tabCustom(id).add);
-      const opts = this.getModel().rows.filter(r=>!r.hidden && !taken.has(r.id))
-        .sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,1500)
-        .map(r=>[r.id,[this.labelFor(r),r.roomName && r.roomName !== T('Bez pokoju') ? this.displayText(r.roomName) : '',r.id].filter(Boolean).join(' · ')]);
+      const rows = this.getModel().rows.filter(r=>!r.hidden && !taken.has(r.id))
+        .sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,1500);
+      const opts = this.pickerList(rows,r=>[r.roomName && r.roomName !== T('Bez pokoju') ? this.displayText(r.roomName) : '',r.id].filter(Boolean).join(' · '));
       return {title:T('Dodaj kafelek'),value:'',search:true,options:opts};
     }
     const row = kind === 'room' ? this.row(id) : null;
@@ -4883,7 +4893,7 @@ class AuraDomu extends HTMLElement {
       const base = this.roomSensorBase(ed.room,ed.kind), baseRow = this.row(base.split('#')[0]), used = this.row(String(room?.[ed.kind] || '').split('#')[0]);
       const option = (label,sub,val,pressed,ico) => `<button class="preset" data-act="ed-pick" data-val="${escapeHTML(val)}" aria-pressed="${pressed}">${icon(ico)}<span>${escapeHTML(label)}<small>${escapeHTML(sub)}</small></span></button>`;
       this.setHTML('.aura-dialog',`<h2>${escapeHTML(title)}</h2><p class="ed-sub">${escapeHTML(this.displayText(room?.name || ed.room))}</p>
-        <div class="modes">${option(T('Automatycznie'),base ? `${baseRow ? `${this.labelFor(baseRow)} · ` : ''}${base}` : '—','',!cur,'spark')}${list.map(r=>option(`${this.labelFor(r)} · ${this.stateText(r)} · ${this.displayText(r.roomName)}`,r.id,r.id,cur === r.id,glyph)).join('')}</div>${foot(used ? `<button class="mini" data-act="ed-ha" data-val="${escapeHTML(used.id)}">${icon('settings')}${T('Szczegóły w Home Assistant')}</button>` : '')}`);
+        <div class="modes">${option(T('Automatycznie'),base ? `${baseRow ? `${this.labelFor(baseRow)} · ` : ''}${base}` : '—','',!cur,'spark')}${this.pickerList(list,r=>`${this.stateText(r)} · ${this.displayText(r.roomName)}`,false).map(([id,label])=>option(label,id,id,cur === id,glyph)).join('')}</div>${foot(used ? `<button class="mini" data-act="ed-ha" data-val="${escapeHTML(used.id)}">${icon('settings')}${T('Szczegóły w Home Assistant')}</button>` : '')}`);
       return;
     }
     const row = this.row(ed.id);
@@ -10553,7 +10563,7 @@ class AuraDomu extends HTMLElement {
     const y = this.heatPumpYaml()?.[role], yRow = typeof y === 'string' ? this.row(y.trim()) : null, auto = this.heatPumpAuto(role);
     const def = yRow || (typeof y !== 'string' && auto ? this.row(auto) : null);
     return {title:T(label),value:own === 'none' ? 'none' : typeof own === 'string' && list.some(r=>r.id === own) ? own : '',
-      options:[['',def ? `${T('Automatycznie')} (${this.labelFor(def)})` : T('Brak')],...list.map(r=>[r.id,`${this.labelFor(r)} · ${this.heatPumpValue(r,kind)}`]),...(def ? [['none',T('Nie pokazuj')]] : [])]};
+      options:[['',def ? `${T('Automatycznie')} (${this.pickerNames([def]).get(def.id)})` : T('Brak')],...this.pickerList(list,r=>this.heatPumpValue(r,kind),false),...(def ? [['none',T('Nie pokazuj')]] : [])]};
   }
   // kafelki zakładki Ogrzewanie, które można wyłączyć: tryby, czas pracy kotła, plan. Domyślnie wszystkie widoczne.
   // YAML `heating_page.hide_tiles: [modes, runtime, plan]` ukrywa; Ustawienia (konto HA) dokładają ukryte (`ui.heat_hide`)
