@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.19.39
+
+- PL: **Animacja powrotu prognozy na scenie Domu:** po zamknięciu komunikatu lub podglądu zdarzenia 5-dniowa prognoza pogody wraca teraz na scenę Domu z animacją wyłaniania się z wklęsłego okręgu (tak jak kafelki przy wejściu na zakładki; respektuje wyłączone animacje).
+- EN: **Home stage forecast emerge animation:** when notices or an event preview close, the 5-day weather forecast now returns to the Home stage with the same concave-circle emerge animation used by tiles (respecting disabled animations and reduced motion).
+- PL: **Nowe piktogramy kafelków i lepsze dopasowanie na ciasnych kafelkach:** dodano piktogram termometru na kafelkach termostatów (Ogrzewanie i Klimat), nowy piktogram płomienia gazu na kafelku **Gaz dziś** (Ogrzewanie i Energia), automatyczne piktogramy liniowe dla ręcznie dodanych kafelków rozpoznanych kategorii oraz dokładniejszy pomiar kolizji w `fitArt()` (dzięki czemu piktogram np. Drukarki 3D pozostaje widoczny także na węższych kafelkach ekranu Dom).
+- EN: **New tile pictograms and tighter fit on narrow tiles:** added the thermometer artwork to thermostat tiles on Heating and Climate, a new gas flame artwork to the **Gas today** tile on Heating and Energy, automatic line artwork for manually added tiles matching known categories, and tighter `fitArt()` collision bounds (keeping room artwork like the 3D printer visible on narrower Home tiles).
+- PL: **Diagram przepływu energii (magazyn + EV):** gdy na diagramie Energii widoczne jest auto elektryczne, podpis magazynu energii przesuwa się pod jego węzeł, dzięki czemu nie nachodzi już na kółko samochodu (#140).
+- EN: **Energy flow diagram (battery + EV):** when an electric vehicle is shown in the Energy flow diagram, the home battery label now sits below the battery node so it never overlaps the car circle (#140).
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.38
 
 - PL: **Układ przycisków zamków według szerokości kafelka:** przyciski akcji na kafelkach zamków (zarówno 2-, jak i 3-przyciskowych) zawijają się teraz w nowy wiersz na podstawie rzeczywistej szerokości kafelka (`@container`), a nie szerokości całego okna — dzięki temu nazwa i stan zamka pozostają czytelne w wielokolumnowych siatkach na komputerach i tabletach oraz w dłuższych tłumaczeniach.

@@ -285,6 +285,12 @@
       "lock-open-layout-141.test.mjs",
       "tester-notes.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.39 stage forecast emerge, tile pictograms and PR #148 energy EV battery label": [
+      "home-forecast.test.mjs",
+      "tile-art-fit.test.mjs",
+      "energy.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
