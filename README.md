@@ -32,11 +32,12 @@
 
 | | |
 |:---|:---|
-| **Automatic discovery** | Uses your existing Home Assistant areas and entities. |
-| **Make it yours** | Customise tiles, sections and settings directly in the dashboard. |
-| **One dashboard, every screen** | Desktop, phone and wall tablet, with full-screen mode and screensavers. |
-| **Your home at a glance** | Rooms, climate, energy, security, media, weather and more in one place. |
-| **Built for everyone** | Free and open source, with 17 interface languages. |
+| **Ready for your home** | Automatically discovers rooms, devices and supported controls from Home Assistant. Tabs without relevant data stay hidden. |
+| **Your dashboard, your way** | Create up to five custom tabs with your own names, icons, pictures and entity tiles. Rearrange sections and customise devices through the interface. |
+| **Built for every screen** | Responsive layouts, built-in full-screen mode and five screensaver styles for wall tablets. |
+| **A distinctive visual experience** | Animated illustrations, live weather scenes, a home mood orb and automatic light and dark themes. |
+| **Personalisation that follows you** | Device customisations and custom tabs follow your Home Assistant account; screen-specific preferences stay on each device. |
+| **Open to everyone** | Free and open source, with 17 interface languages. |
 
 ## Get started
 
@@ -78,6 +79,8 @@ Temperature and humidity of every room and all thermostats. **Air conditioners**
 |---|
 | ![](docs/screenshots/heating-flat.webp) |
 
+An optional **heat pump** tile shows the outdoor unit, operating status and available readings such as power, modulation, flow and return temperatures, hot water, electricity and heat today, COP, defrost and faults. Enable it in **Settings → Heat pump** and select the relevant sensors.
+
 ### Blinds
 A tab of its own (shown when the house has blinds): every blind as a drawn window with the blind lowered to its real position, a position slider and ▲ ■ ▼, grouped by room and floor, plus **Open all / 50% / Close all**. Gates and garage doors stay on Security, so *Close all* never moves them. The Home screen gets a **Blinds** card next to Lights, Climate, Energy and Security.
 
@@ -94,7 +97,7 @@ An animated drawn scene — sun, moon and stars, clouds, rain, snow, hail, fog, 
 Upcoming events from your Home Assistant calendars (Google, CalDAV, local…) for the next 14 days, grouped by day: all-day and multi-day events, time and place, a colour per calendar and a *now* marker. Today's next event also appears on the Home screen. For a list of the next events on Home, turn on **Calendar** under **Settings → Home screen cards** (or add `calendar` to the YAML `overview` list); it uses the same calendars as the tab (**Settings → Home and household → Choose calendars**). Every `calendar.*` entity is used automatically (except the bin schedule) — or pick them with `calendar`.
 
 ### Energy, Security, Bins
-**Energy** — power now, electricity, gas and water, price, per-device usage. **Security** — alarm mode, windows, leaks, CO, motion, cameras and sensor batteries (low ones in red). **Bins** — collections from [Waste Collection Schedule](https://github.com/mampfes/hacs_waste_collection_schedule) with drawn bins in their colours, what goes out next and when.
+**Energy** — power now, electricity, gas and water, price, per-device usage, and an energy flow diagram with solar generation, grid, battery and EV when the relevant data is available. **Security** — alarm mode, windows, leaks, CO, motion, cameras and sensor batteries (low ones in red). **Bins** — collections from [Waste Collection Schedule](https://github.com/mampfes/hacs_waste_collection_schedule) with drawn bins in their colours, what goes out next and when.
 
 | Energy | Security | Bins |
 |---|---|---|
@@ -153,6 +156,12 @@ pets:                          # optional; default: pet trackers found in HA. pe
 
 ![People](docs/screenshots/persons.webp)
 
+### Media
+A dedicated Media tab with a player dialog for supported speakers, soundbars, radios and receivers. See artwork and playback progress, seek, adjust volume or mute, and control shuffle and repeat when supported by the player. Controls adapt to the capabilities reported by Home Assistant.
+
+### Custom tabs
+Create up to five personal tabs in **Settings → Menu tabs → Add tab**. Choose a name, icon and optional header picture, then add and arrange entity tiles through Customise. Use them for a garden, workshop, favourite devices or any other collection of entities. Custom tabs are saved to your Home Assistant account. See [Change devices without YAML](#change-devices-without-yaml) for details.
+
 ### Settings
 Theme (light, dark, automatic — light from sunrise, dark after sunset), **language** (one list: same as Home Assistant, Polski, English, Deutsch, Română, Nederlands, Français, Čeština, Svenska, Italiano, Ελληνικά, Dansk, ไทย, Slovenčina, Русский, Português, Español, Magyar), **animations** (always, stop after 2 min without touch, off), **show / hide tabs** (remembered on each device, like the theme; set `hidden_tabs` for a default everywhere), a **ready-made configuration** to copy, a **settings backup** (copy to clipboard or save as a `.json` file, restore from text or file; Home Assistant backups include these settings too), and a link to Home Assistant settings.
 
@@ -207,6 +216,8 @@ views:
 ## Change devices without YAML
 
 If Aura gets a device wrong, open **Customise** in its room, or find it in **Settings → Devices in Aura**. You can change its name, category and room, or hide it. This does not change anything in Home Assistant. The changes are saved to your HA user account and apply on all your devices.
+
+**Section ordering.** Customise lets you move and reset sections independently on Rooms, Covers, Media, Climate and Security. Section order is saved to your HA account without changing Home, individual tile order or YAML. Security section visibility remains specific to each device.
 
 **Own tabs.** **Settings → Menu tabs → Add tab** creates an empty tab with your own name and icon (up to 5, none by default). Open it, tap the gear and add tiles for any entity with **Add tile**. Aura sorts them by type and uses its usual tiles: lights with dimmer, switches, blinds and gates with their buttons, thermostats, media, scenes and scripts with one-tap start, sensors and cameras. Arrows change the order, **Remove** takes a tile away. Icons: the Aura icons, about 110 Home Assistant icons with a search, any MDI icon by name (`mdi:flower-tulip`) or an own picture from the HA `www` folder (`/local/…`). The picture on top can be one of the Aura pictures, none, or an own picture. Name, icon, picture and tiles are saved in your HA account in a section of their own, so they survive updates, a new device or a cleared browser cache. The button next to the tab in Settings renames it, changes icon and picture or deletes it.
 
@@ -398,7 +409,7 @@ With Marketplace (formerly HACS), update Aura Domu there and refresh the dashboa
 ## Full-screen dashboard
 No HA header or sidebar, as in the screenshots. The simplest way: **Settings → Full screen → On** on the tablet (remembered on that device) or `kiosk: true` in the card configuration (for every screen). No add-on needed. The header and sidebar are hidden only on the Aura dashboard; they stay visible in dashboard edit mode and with `?disable_km` in the address. **Show HA menu** in Settings brings the menu back.
 
-For a wall tablet there is also a **screensaver** (Settings → Screensaver or `screensaver: 300`): after the chosen time without touch it shows a large clock with date and weather, or a black screen. A tap closes it without switching anything underneath; the doorbell and alarms close it too. The text moves slightly every minute to avoid screen burn-in.
+For a wall tablet there is also a **screensaver** (Settings → Screensaver or `screensaver: 300`). Choose from five styles: **Orb and rings**, **Station and weather**, **Horizon**, **Minimal** (OLED black) and **Black screen**. It starts after the chosen time without touch. A tap closes it without switching anything underneath; the doorbell and alarms close it too. The text moves slightly every minute to avoid screen burn-in.
 
 You can still use the [kiosk-mode](https://github.com/NemesisRE/kiosk-mode) add-on instead — then add at the top of the dashboard YAML:
 ```yaml
