@@ -3141,6 +3141,7 @@ class AuraDomu extends HTMLElement {
     this.artWatch?.disconnect(); this.artWatch = null; this.artFit = null;
     this.stopPrefs();
     this.topObserver?.disconnect();
+    clearTimeout(this.topTimer);
     (this.topRecheck || []).forEach(clearTimeout); this.topRecheck = null;
     this.unsubscribeForecast();
     this.unsubscribeNotices();
