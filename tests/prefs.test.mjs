@@ -239,3 +239,20 @@ test('nieudany zapis nie ponawia się w kółko; wraca przy następnej zmianie',
   assert.ok(s.card.prefsTimer);
   clearTimeout(s.card.prefsTimer);
 });
+
+test('#145: section order syncs independently of Home, tile settings and other tabs', async () => {
+  const a = setup(), b = setup();
+  const ui = {home_rooms:['b','a'],tab_tiles:{home:{order:['weather','lights']},media:{hide:['med:x']}}};
+  a.remote.value = {v:1,ui};
+  a.push('frontend/subscribe_user_data', a.remote.value);
+  a.card.moveSection('media','room:b',-1,['room:a','room:b']);
+  a.card.moveSection('climate','devices',-1,['rooms','devices']);
+  await a.card.savePrefs();
+  b.push('frontend/subscribe_user_data', a.remote.value);
+  assert.deepEqual(plain(b.card.uiPrefs()), {...ui,sections_media:['room:b','room:a'],sections_climate:['devices','rooms']});
+  b.remote.value = a.remote.value;
+  b.card.moveSection('media',null,0);
+  await b.card.savePrefs();
+  a.push('frontend/subscribe_user_data', b.remote.value);
+  assert.deepEqual(plain(a.card.uiPrefs()), {...ui,sections_climate:['devices','rooms']});
+});

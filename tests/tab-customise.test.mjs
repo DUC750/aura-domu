@@ -514,3 +514,65 @@ test('Energia „Dostosuj”: kafelek „Woda dziś” (eng:water_stats) wspiera
   c.renderEnergy(m.rows);
   assert.match(html['#energy-body'], /data-act="tab-tile-hide" data-tab="energy" data-val="eng:water_stats"/);
 });
+
+test('#145: floor order is local to Rooms, preserves YAML and appends new floors', () => {
+  const rooms = [{id:'salon',name:'Salon',floor:'Ground'}, {id:'sypialnia',name:'Bedroom',floor:'Upper'}];
+  const c = card({rooms});
+  const before = plain(c.config), model = c.getModel().rooms;
+  assert.match(c.floorGroups(model).html,/Ground.*Upper/s);
+  c.tabEdit = 'rooms';
+  assert.match(c.floorGroups(model).html,/data-act="section-down" data-val="floor:Ground"/);
+  c.moveSection('rooms','floor:Upper',-1,['floor:Ground','floor:Upper']);
+  c.tabEdit = null;
+  assert.match(c.floorGroups(c.getModel().rooms).html,/Upper.*Ground/s);
+  assert.deepEqual(plain(c.getModel().rooms.map(r=>r.id)),plain(model.map(r=>r.id)));
+  assert.deepEqual(c.sectionKeys('covers',['floor:Ground','floor:Upper']),['floor:Ground','floor:Upper']);
+  assert.deepEqual(plain(c.sectionKeys('rooms',['floor:Ground','floor:New','floor:Upper'])),['floor:Upper','floor:Ground','floor:New']);
+  c.moveSection('rooms',null,0);
+  assert.match(c.floorGroups(model).html,/Ground.*Upper/s);
+  assert.deepEqual(plain(c.config),before);
+});
+
+test('#145: Media follows detected areas, retains new players and never changes Home', () => {
+  const hass = ids=>makeHass({
+    areas:ids.map(id=>({id,name:id.toUpperCase()})),
+    entities:ids.map(id=>({id:'media_player.'+id,name:'Player '+id,area:id,state:'idle',attrs:{device_class:'speaker'}}))
+  });
+  const c = cardWith(hass(['alpha','beta']));
+  c.queue = c.renderPageScene = () => {};
+  let html;
+  c.setHTML = (sel,value)=>{ if (sel === '#media-body') html = value; };
+  const rooms = c.getModel().rooms.map(r=>r.id).join();
+  c.renderMedia();
+  assert.match(html,/ALPHA.*BETA/s);
+  c.moveSection('media','room:beta',-1,['room:alpha','room:beta']);
+  assert.equal(c.getModel().rooms.map(r=>r.id).join(),rooms);
+  c._hass = hass(['alpha','beta','gamma']);
+  c.invalidate();
+  c.renderMedia();
+  assert.match(html,/BETA.*ALPHA.*GAMMA/s);
+  c.moveSection('media',null,0);
+  c.renderMedia();
+  assert.match(html,/ALPHA.*BETA.*GAMMA/s);
+});
+
+test('#145: security keeps device visibility and legacy order when resetting account order', () => {
+  const {AuraDomu,storage} = loadCard(), c = new AuraDomu();
+  c.config = {};
+  c._hass = home();
+  c.queue = () => {};
+  storage.set('aura-domu:secsections',JSON.stringify({order:['locks','guard'],off:{windows:true}}));
+  c.editTabTile('security','add','switch.fontanna');
+  const keys = ()=>c.secSections().map(s=>s.key);
+  assert.equal(keys()[0],'locks');
+  assert.equal(keys().at(-1),'extra');
+  c.editSec('sec-up','extra');
+  assert.equal(keys().at(-2),'extra');
+  c.editSec('sec-down','locks');
+  c.editSec('sec-toggle','cameras');
+  assert.equal(keys()[0],'guard');
+  c.moveSection('security',null,0);
+  assert.equal(keys()[0],'locks');
+  assert.ok(c.secSections().filter(s=>['windows','cameras'].includes(s.key)).every(s=>!s.on));
+  assert.deepEqual(plain(c.tabCustom('security').add),['switch.fontanna']);
+});
