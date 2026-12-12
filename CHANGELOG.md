@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.34
+
+- PL: **Jednoznaczne nazwy encji na wszystkich listach w Ustawieniach:** listy wyboru encji (m.in. pompa ciepła, temperatura zewnętrzna, powitanie, kafelek Energii, szybkie akcje, domownicy, zwierzęta, własne komunikaty, listy zakupów, czujniki energii/kosztów/ceny, „Dodaj kafelek”, czujnik mocy gniazdka oraz czujniki temperatury i wilgotności pokoju) pokazują teraz pełne nazwy z Home Assistanta z nazwą urządzenia zamiast krótkiej nazwy z kafelka, a przy powtórkach automatycznie dopisują urządzenie, integrację lub `entity_id` — zachowując własne nazwy i zapisując tylko identyfikatory encji.
+- EN: **Distinct entity names across all Settings pickers:** entity lists in Settings (including heat pump roles, outdoor temperature, greeting, Energy tile, quick actions, people, pets, custom notices, shopping lists, energy/cost/price sensors, “Add tile”, socket power sensors, and room temperature/humidity pickers) now show full Home Assistant names with the device name instead of short tile labels, disambiguating remaining duplicates by device, integration or entity ID while keeping custom names and saving entity IDs only.
+- PL: **Czytelniejsze wiersze list wyboru:** długie etykiety na listach wyboru w Ustawieniach automatycznie powiększają wysokość swojego wiersza zamiast wylewać się poza jego obrys.
+- EN: **Cleaner picker rows:** long labels in Settings picker lists now expand their row height instead of overflowing.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.33
 
 - PL: **Jednoznaczne nazwy kalendarzy w Ustawieniach:** listy wyboru **Kalendarze** oraz **Kalendarze koszy** pokazują teraz pełne nazwy kalendarzy z Home Assistanta, a przy powtarzających się nazwach automatycznie dopisują nazwę urządzenia, integracji lub identyfikator encji — zachowując własne nazwy i zapisując tylko `entity_id`.

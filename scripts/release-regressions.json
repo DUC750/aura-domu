@@ -253,6 +253,12 @@
       "entity-names.test.mjs",
       "calendar-picker-names.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.34 PR #142 distinct entity names across Settings pickers": [
+      "settings-picker-names.test.mjs",
+      "calendar-picker-names.test.mjs",
+      "entity-names.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
