@@ -2,6 +2,7 @@
 // domu, sekcje Ochrony (kolejność, ukrycie, kamery na żywo, tylko słabe baterie), kolejność pokoi, wybór czujników energii.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import {cardWith, loadCard} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
@@ -158,6 +159,8 @@ test('kamery na żywo: zamknięcie usuwa wszystkie ramki i pozwala odtworzyć te
   c.stopLiveCameras();
   assert.equal(removed, 2);
   assert.equal(c.signatures['#security-cams'], undefined);
+  const src = fs.readFileSync('src/aura-domu.js', 'utf8');
+  assert.match(src, /\.cam:not\(:has\(img,iframe\)\) \.cam-label,\.cam:not\(:has\(img,iframe\)\) \.cam-label small/);
 });
 
 test('kolejność pokoi z Ustawień: przesunięcie zapisuje pozycje, reszta zostaje w swojej kolejności', () => {
