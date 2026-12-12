@@ -47,3 +47,18 @@ test('manual YAML names win and missing registry names use the existing fallback
   assert.equal(auto.labelFor(auto.row('light.no_name')), 'light.no_name');
   assert.equal(auto.labelFor(auto.row('light.blank')), 'light.blank');
 });
+
+test('numbered generic names keep the HA device prefix', () => {
+  const hass = makeHass({entities:[
+    {id:'binary_sensor.motion',name:'Hall Motion 2'},
+    {id:'sensor.energy',name:'Plug Energy 12'},
+    {id:'sensor.custom',name:'Plug Energy dd'},
+  ]});
+  hass.entities['binary_sensor.motion'].original_name = 'Motion 2';
+  hass.entities['sensor.energy'].original_name = 'Energy 12';
+  hass.entities['sensor.custom'].original_name = 'Energy dd';
+  const c = cardWith(hass);
+  assert.equal(c.labelFor(c.row('binary_sensor.motion')),'Hall Motion 2');
+  assert.equal(c.labelFor(c.row('sensor.energy')),'Plug Energy 12');
+  assert.equal(c.labelFor(c.row('sensor.custom')),'Energy dd');
+});

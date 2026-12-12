@@ -2161,7 +2161,7 @@ function drawing(key,room=false) {
 // zakładka Energia: końcowe „Energia / Energy / Energie…” w nazwie licznika urządzenia (np. „Pralka Energia”) nic nie mówi; reszta nazwy zostaje
 const ENERGY_SUFFIX = /[\s_·:\-–—]+(energy|energia|energie|energi|énergie|ενέργεια|энергия|พลังงาน)\s*$/iu;
 const energyLabel = text => { const t = String(text ?? '').replace(ENERGY_SUFFIX,'').trim(); return t || String(text ?? ''); };
-const GENERIC_NAME = /^(energy|energia|power|moc|consumption|zuzycie|motion|ruch|occupancy|obecnosc|presence|temperature|temperatura|humidity|wilgotnosc|battery|bateria|illuminance|voltage|napiecie|current|natezenie|signal|sygnal|contact|kontakt|door|drzwi|window|okno|switch|przelacznik|light|swiatlo|status|state|stan|sensor|czujnik)( d+)?$/;
+const GENERIC_NAME = /^(energy|energia|power|moc|consumption|zuzycie|motion|ruch|occupancy|obecnosc|presence|temperature|temperatura|humidity|wilgotnosc|battery|bateria|illuminance|voltage|napiecie|current|natezenie|signal|sygnal|contact|kontakt|door|drzwi|window|okno|switch|przelacznik|light|swiatlo|status|state|stan|sensor|czujnik)( \d+)?$/;
 const fold = value => String(value ?? '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l');
 const available = row => row && !['unknown','unavailable'].includes(row.state);
 const securityReading = (row, closed, opened) => !row || row.state === 'unavailable' ? 'unavailable'
