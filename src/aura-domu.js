@@ -6605,6 +6605,7 @@ class AuraDomu extends HTMLElement {
       this.revealTab();
     }
     if (page !== 'security') this.stopLiveCameras();
+    if (this.player) this.renderPlayer();
     if (this.enterSection && !this.playEnter) return;
     const named = rooms.filter(room=>room.id !== '__unassigned');
     if (page === 'home') {
@@ -6669,7 +6670,6 @@ class AuraDomu extends HTMLElement {
     if (page === 'climate') this.renderClimate(named);
     if (page === 'energy') this.renderEnergy(rows);
     if (page === 'media') this.renderMedia();
-    if (this.player) this.renderPlayer();
     if (page === 'security') this.renderSecurity();
     if (page === 'weather') this.renderWeather();
     if (page === 'calendar') { this.renderCalendar(); this.renderCalendarBins(); }
