@@ -58,7 +58,7 @@ test('stan domu: słabe baterie i czujniki bez odczytu (bez telefonów)', () => 
 });
 
 function security(extra = {}) {
-  const {AuraDomu, storage} = loadCard();
+  const {AuraDomu, storage, run} = loadCard();
   const c = new AuraDomu();
   c._hass = makeHass({entities:[{id:'person.a', state:'home'}, {id:'camera.front', state:'idle', attrs:{entity_picture:'/api/camera_proxy/camera.front?token=abc'}},
     pct('sensor.b1', 9), pct('sensor.b2', 90), pct('sensor.b3', 95)]});
@@ -66,7 +66,7 @@ function security(extra = {}) {
   c.applyLang();
   const html = {};
   c.setHTML = (sel, v) => { html[sel] = v; };
-  return {c, html, storage};
+  return {c, html, storage, run};
 }
 
 test('Ochrona: kamery przed domownikami, domownicy domyślnie ukryci przy widocznej zakładce Osoby, sekcje można przesuwać i włączać', () => {
@@ -120,7 +120,44 @@ test('kamery na żywo: strumień z HA tylko po włączeniu, ze stałym adresem',
   assert.match(html['#security-cams'], /camera_proxy\/camera\.front\?token=abc&amp;t=\d+/);
   storage.set('aura-domu:camlive', 'on');
   c.renderSecurity();
-  assert.match(html['#security-cams'], /camera_proxy_stream\/camera\.front\?token=abc"/);
+  assert.match(html['#security-cams'], /camera_proxy_stream\/camera\.front\?token=abc&quot;/);
+  assert.match(html['#security-cams'], /<iframe sandbox="allow-same-origin" tabindex="-1" aria-hidden="true"/);
+  const live = html['#security-cams'];
+  c.renderSecurity();
+  assert.equal(html['#security-cams'], live);
+  storage.set('aura-domu:camlive', 'off');
+  c.renderSecurity();
+  assert.doesNotMatch(html['#security-cams'], /iframe|camera_proxy_stream/);
+});
+
+test('kamery na żywo: wygaszacz i ukryta karta blokują ponowne otwarcie strumienia', () => {
+  const {c, html, storage, run} = security();
+  storage.set('aura-domu:camlive', 'on');
+  c.saverOn = true;
+  c.renderSecurity();
+  assert.doesNotMatch(html['#security-cams'], /iframe|camera_proxy_stream/);
+  c.saverOn = false;
+  run('document.hidden = true');
+  c.renderSecurity();
+  assert.doesNotMatch(html['#security-cams'], /iframe|camera_proxy_stream/);
+  run('document.hidden = false');
+  c.renderSecurity();
+  assert.match(html['#security-cams'], /camera_proxy_stream/);
+});
+
+test('kamery na żywo: zamknięcie usuwa wszystkie ramki i pozwala odtworzyć ten sam widok', () => {
+  const {c, html, storage} = security();
+  storage.set('aura-domu:camlive', 'on');
+  c.renderSecurity();
+  c.signatures['#security-cams'] = html['#security-cams'];
+  let removed = 0;
+  c.$ = sel => sel === '#security-cams' && {
+    querySelectorAll: selector => selector === 'iframe' ? [1,2].map(()=>({remove(){ removed++; }})) : []
+  };
+  c.stopLiveCameras();
+  c.stopLiveCameras();
+  assert.equal(removed, 2);
+  assert.equal(c.signatures['#security-cams'], undefined);
 });
 
 test('kolejność pokoi z Ustawień: przesunięcie zapisuje pozycje, reszta zostaje w swojej kolejności', () => {

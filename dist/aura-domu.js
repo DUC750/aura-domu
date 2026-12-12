@@ -417,7 +417,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .filters{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0}
 .search{flex:1 0 220px;max-width:100%}
 .result-count{color:var(--muted);font-size:12px;margin:0 0 12px}
-.entity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px}.tile.cam{padding:0;aspect-ratio:16/9;min-height:0;justify-content:flex-end;cursor:pointer;font:inherit}.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.cam-off{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;color:var(--muted);font-size:13px}.cam-off svg{width:26px;height:26px;opacity:.6}.cam-label{position:relative;z-index:1;width:100%;display:flex;align-items:center;gap:8px;padding:28px 16px 13px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,#000a)}.cam-label svg{width:16px;height:16px;flex:none}.cam-label small{margin-left:auto;font-weight:500;font-size:12px;color:#fff;opacity:.9}.cam[data-alert=true] .cam-label small{color:#ffb39b;opacity:1}.cam:not(:has(img)) .cam-label,.cam:not(:has(img)) .cam-label small{color:var(--ink);background:none}
+.entity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px}.tile.cam{padding:0;aspect-ratio:16/9;min-height:0;justify-content:flex-end;cursor:pointer;font:inherit}.cam iframe{border:0;pointer-events:none}.cam img,.cam iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.cam-off{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;color:var(--muted);font-size:13px}.cam-off svg{width:26px;height:26px;opacity:.6}.cam-label{position:relative;z-index:1;width:100%;display:flex;align-items:center;gap:8px;padding:28px 16px 13px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,#000a)}.cam-label svg{width:16px;height:16px;flex:none}.cam-label small{margin-left:auto;font-weight:500;font-size:12px;color:#fff;opacity:.9}.cam[data-alert=true] .cam-label small{color:#ffb39b;opacity:1}.cam:not(:has(img)) .cam-label,.cam:not(:has(img)) .cam-label small{color:var(--ink);background:none}
 .entity{min-height:72px;border-radius:18px;display:flex;align-items:center;min-width:0;overflow:hidden;transition:background .3s,box-shadow .3s}
 .lamp-ask{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 12px;padding:10px 14px;border-radius:16px;background:var(--low);box-shadow:inset 2px 2px 5px var(--inset),inset -2px -2px 5px var(--glint)}.lamp-ask>svg{width:20px;height:20px;color:var(--accent);flex:none}.lamp-ask p{margin:0;flex:1 1 200px;min-width:0;font-size:13px;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}.lamp-ask-btns{display:flex;gap:8px;margin-left:auto}
 .entity[data-on=true]{background:linear-gradient(90deg,var(--wash),transparent 60%),var(--convex)}
@@ -3089,7 +3089,10 @@ class AuraDomu extends HTMLElement {
     window.addEventListener('blur',this.onRingBlur);
     // spoczynek animacji: po chwili bez dotyku pętle animacji stają (tablet na ścianie nie liczy klatek całą dobę)
     this.onActivity ||= () => { if (!this.idle && Date.now() - (this.lastActivity || 0) < 1500) return; this.lastActivity = Date.now(); this.wake(); };
-    this.onVisibility ||= () => document.hidden ? this.setIdle(true) : this.wake();
+    this.onVisibility ||= () => {
+      if (document.hidden) { this.stopLiveCameras(); this.setIdle(true); }
+      else { this.wake(); if (this.ui.page === 'security') this.queue(); }
+    };
     for (const type of ['pointerdown','pointermove','keydown','wheel']) window.addEventListener(type,this.onActivity,{passive:true});
     document.addEventListener('visibilitychange',this.onVisibility);
     this.wake();
@@ -3104,6 +3107,7 @@ class AuraDomu extends HTMLElement {
   }
 
   disconnectedCallback() {
+    this.stopLiveCameras();
     this.navLabels?.disconnect();
     this.closePlayer();
     this.artWatch?.disconnect(); this.artWatch = null; this.artFit = null;
@@ -3554,6 +3558,8 @@ class AuraDomu extends HTMLElement {
     clearInterval(this.saverClock);
     // nie przy edycji pulpitu, w ukrytej karcie ani przy alarmie na ekranie
     if (on && (!el || !this.isConnected || document.hidden || this.haEditing() || this.ui.event?.priority)) { this.saverOn = false; this.saverKey = null; this.armSaver(); return; }
+    if (on) this.stopLiveCameras();
+    else if (this.saverOn && this.ui.page === 'security') this.queue();
     this.saverOn = Boolean(on);
     if (!on) this.saverKey = null;
     if (el) el.hidden = !on;
@@ -6509,6 +6515,7 @@ class AuraDomu extends HTMLElement {
       this.revealedTab = activeTab;
       this.revealTab();
     }
+    if (page !== 'security') this.stopLiveCameras();
     if (this.enterSection && !this.playEnter) return;
     const named = rooms.filter(room=>room.id !== '__unassigned');
     if (page === 'home') {
@@ -6575,8 +6582,6 @@ class AuraDomu extends HTMLElement {
     if (page === 'media') this.renderMedia();
     if (this.player) this.renderPlayer();
     if (page === 'security') this.renderSecurity();
-    // obraz na żywo tylko na otwartej zakładce Ochrona
-    else if (this.signatures['#security-cams']?.includes('camera_proxy_stream')) this.setHTML('#security-cams','');
     if (page === 'weather') this.renderWeather();
     if (page === 'calendar') { this.renderCalendar(); this.renderCalendarBins(); }
     if (page === 'bins') this.renderBins();
@@ -6850,15 +6855,30 @@ class AuraDomu extends HTMLElement {
     }).join('');
   }
   // podgląd odświeżany co 30 s (token z entity_picture HA zmienia się sam); stuknięcie = okno HA z obrazem na żywo
+  stopLiveCameras() {
+    if (!this.signatures['#security-cams']?.includes('camera_proxy_stream')) return;
+    this.$('#security-cams')?.querySelectorAll('iframe').forEach(frame=>frame.remove());
+    delete this.signatures['#security-cams'];
+  }
   cameraTile(item,note = '',alert = false,live = false) {
     const row = this.row(item.entity);
     if (!row) return this.entityTile(null,item);
     const name = escapeHTML(item.name ? this.displayText(item.name) : this.labelFor(row));
     const src = available(row) ? safePic(row.attrs.entity_picture) : '';
-    // na żywo: strumień MJPEG z HA (camera_proxy_stream) ze stałym adresem, żeby odświeżenie ekranu go nie przerywało
-    const pic = !src ? '' : live && src.includes('/api/camera_proxy/') ? src.replace('/api/camera_proxy/','/api/camera_proxy_stream/') : `${src}${src.includes('?') ? '&' : '?'}t=${Math.floor(Date.now() / 30000)}`;
+    let preview = '';
+    if (live && src.includes('/api/camera_proxy/')) {
+      // Removing an img alone can leave MJPEG running. Removing its document closes the request.
+      if (!this.saverOn && !document.hidden) {
+        const stream = src.replace('/api/camera_proxy/','/api/camera_proxy_stream/');
+        const image = `<img alt="" style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover" src="${escapeHTML(stream)}">`;
+        preview = `<iframe sandbox="allow-same-origin" tabindex="-1" aria-hidden="true" loading="lazy" srcdoc="${escapeHTML(image)}"></iframe>`;
+      }
+    } else if (src) {
+      const pic = `${src}${src.includes('?') ? '&' : '?'}t=${Math.floor(Date.now() / 30000)}`;
+      preview = `<img src="${escapeHTML(pic)}" alt="" loading="lazy" onerror="this.remove()">`;
+    }
     const off = !available(row) || row.state === 'off';
-    return `<button class="tile cam" data-act="details" data-id="${escapeHTML(row.id)}" data-alert="${alert}">${pic && !off ? `<img src="${escapeHTML(pic)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="cam-off">${icon('shield')}${escapeHTML(T(off ? 'Kamera wyłączona' : 'Brak podglądu'))}</span>`}<span class="cam-label">${icon('shield')}${name}<small>${escapeHTML(note || (row.state === 'idle' ? '' : this.stateText(row)))}</small></span></button>`;
+    return `<button class="tile cam" data-act="details" data-id="${escapeHTML(row.id)}" data-alert="${alert}">${src && !off ? preview : `<span class="cam-off">${icon('shield')}${escapeHTML(T(off ? 'Kamera wyłączona' : 'Brak podglądu'))}</span>`}<span class="cam-label">${icon('shield')}${name}<small>${escapeHTML(note || (row.state === 'idle' ? '' : this.stateText(row)))}</small></span></button>`;
   }
   // roleta / brama: ▲ ■ ▼ według możliwości encji (OPEN 1, CLOSE 2, STOP 8)
   coverTile(item) {
