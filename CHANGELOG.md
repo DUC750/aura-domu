@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.37
+
+- PL: **Zamykanie strumieni kamer na żywo poza widokiem:** podgląd MJPEG na zakładce **Ochrona** działa teraz w odizolowanym dokumencie (`iframe`), dzięki czemu strumień natychmiast się zamyka po wyjściu z Ochrony, ukryciu karty, włączeniu wygaszacza lub usunięciu karty z widoku — i wraca po powrocie na ekran (z zachowaniem czytelnego podpisu na kafelku).
+- EN: **Stop live camera streams when no longer visible:** live MJPEG previews on the **Security** tab now run inside a sandboxed document (`iframe`), so streams close immediately when leaving Security, hiding the tab, entering the screensaver or detaching the card — and resume cleanly when visible again (keeping the readable label gradient on live tiles).
+- PL: **Stabilniejsze subskrypcje ustawień po ponownym połączeniu:** poprawiono cykl życia subskrypcji ustawień użytkownika i systemu przy reconnect, odłączeniu karty i zmianie konta w Home Assistant, zapobiegając duplikatom subskrypcji oraz mieszaniu danych między kontami.
+- EN: **Cleaner preference subscriptions after reconnect:** improved the lifecycle of user and system preference subscriptions across WebSocket reconnects, card detaches and HA account switches, preventing duplicate subscriptions and stale callbacks from mixing data across accounts.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.36
 
 - PL: **Woda z panelu Energii Home Assistant:** liczniki wody skonfigurowane w *Ustawienia → Pulpity → Energia* pojawiają się teraz na zakładce **Energia** jako chip i kafelek **Woda dziś** z dziennym kosztem z ceny w HA (obsługa wielu liczników, litrów i galonów oraz pełna edycja pod trybikiem **Dostosuj**; zakładka Energia pojawia się również wtedy, gdy woda jest jedynym źródłem, a ręczne opcje wody w `energy_page` zachowują pierwszeństwo).

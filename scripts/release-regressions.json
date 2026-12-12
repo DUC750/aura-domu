@@ -274,6 +274,12 @@
       "home-reports.test.mjs",
       "tab-customise.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.37 PRs #134 #128 preference subscription lifecycle and live camera stream cleanup": [
+      "prefs.test.mjs",
+      "tester-notes.test.mjs",
+      "kiosk-screensaver.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
