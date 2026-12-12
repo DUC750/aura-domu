@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.19.35
+
+- PL: **Komunikaty na scenie Domu i przełącznik prognozy:** na komputerze i tablecie aktywne komunikaty pojawiają się teraz bezpośrednio w miejscu 5-dniowej prognozy na scenie Domu (skalując się od 1 do 4 wierszy, z przyciskiem „Pokaż wszystkie” przy większej liczbie), a po ich zamknięciu wraca prognoza. Pod trybikiem **Dostosuj** na Domu dodano przełącznik **Prognoza na 5 dni**, a w **Ustawienia → Komunikaty** wybór **Czas komunikatu AGD** (`15 min / 30 min / 1 godz. / Do zamknięcia`, z natychmiastowym czyszczeniem po otwarciu drzwiczek).
+- EN: **Home stage notices, forecast toggle and appliance notice duration:** on desktop and tablet screens, active notices now appear directly in the Home stage slot in place of the 5-day forecast (scaling smoothly from 1 to 4 rows, with a “Show all” button when there are more) and return to the forecast once dismissed. Home’s **Customise** gear bar gains a **5-day forecast** toggle, and **Settings → Notices** adds **Appliance notice duration** (`15 min / 30 min / 1 h / Until dismissed`, clearing right away when the appliance door opens).
+- PL: **Czytelne zamki z 3 przyciskami i na telefonach:** zamki z trzecim przyciskiem („Otwórz drzwi”) oraz zamki na wąskich ekranach telefonów układają przyciski w osobnym wierszu pod nazwą i stanem, żeby tekst nigdy nie znikał.
+- EN: **Readable 3-button and mobile lock tiles:** locks with three actions (“Unlock / Lock / Open door”) and locks on narrow phone screens now place their action buttons on their own row so the lock name and state stay clearly visible.
+- PL: **Płynniejszy wygaszacz ekranu:** otwarte okno odtwarzacza mediów zamyka się automatycznie przy starcie wygaszacza bez przerywania odtwarzania, dym w wygaszaczu **Horyzont** animuje się płynniej przy mniejszym obciążeniu przeglądarki, a niezmienione ikony pogody w wygaszaczu nie są niepotrzebnie przebudowywane co minutę.
+- EN: **Smoother screensaver:** an open media player dialog now closes automatically when the screensaver starts without interrupting playback, smoke in the **Horizon** screensaver animates with less layout work, and unchanged weather icons in the screensaver are reused instead of rebuilt every minute.
+- PL: **Tłumaczenia:** wszystkie 17 języków zaktualizowane bez braków (`1454/1454`).
+- EN: **Translations:** all 17 languages updated with zero missing strings (`1454/1454`).
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.34
 
 - PL: **Jednoznaczne nazwy encji na wszystkich listach w Ustawieniach:** listy wyboru encji (m.in. pompa ciepła, temperatura zewnętrzna, powitanie, kafelek Energii, szybkie akcje, domownicy, zwierzęta, własne komunikaty, listy zakupów, czujniki energii/kosztów/ceny, „Dodaj kafelek”, czujnik mocy gniazdka oraz czujniki temperatury i wilgotności pokoju) pokazują teraz pełne nazwy z Home Assistanta z nazwą urządzenia zamiast krótkiej nazwy z kafelka, a przy powtórkach automatycznie dopisują urządzenie, integrację lub `entity_id` — zachowując własne nazwy i zapisując tylko identyfikatory encji.

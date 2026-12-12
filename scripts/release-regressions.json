@@ -259,6 +259,14 @@
       "calendar-picker-names.test.mjs",
       "entity-names.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.35 PRs #144 #129 #132 #133, Home stage notices, forecast toggle and appliance notice duration": [
+      "lock-open-layout-141.test.mjs",
+      "kiosk-screensaver.test.mjs",
+      "home-forecast.test.mjs",
+      "notices-updates.test.mjs",
+      "tab-customise.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
