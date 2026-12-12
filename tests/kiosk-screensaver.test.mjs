@@ -135,6 +135,36 @@ test('wygaszacz: nie zasłania alarmu ani edycji pulpitu, dotyk (wake) go zamyka
   clearTimeout(c.saverTimer); clearTimeout(c.idleTimer); clearInterval(c.saverClock);
 });
 
+test('wygaszacz zamyka tylko okno odtwarzacza, bez poleceń do urządzenia', () => {
+  const {c} = card({screensaver:300, screensaver_style:'black'});
+  const el = {hidden:true, dataset:{}, innerHTML:''}, lock = {style:{overflowY:'hidden'}};
+  Object.defineProperty(c, 'isConnected', {get: () => true});
+  c.$ = sel => sel === '.saver' ? el : null;
+  const calls = [];
+  c._hass = {callService:(...args)=>calls.push(args)};
+  c.ui = {page:'media', event:{priority:true}};
+  const closed = [];
+  const player = {id:'media_player.radio', locks:[[lock,'auto']], dlg:{
+    close(){ closed.push('close'); }, remove(){ closed.push('remove'); }
+  }};
+  c.player = player;
+  try {
+    c.showSaver(true);
+    assert.equal(c.player, player);
+    c.ui.event = null;
+    c.showSaver(true);
+    assert.equal(el.hidden, false);
+    assert.equal(c.player, null);
+    assert.equal(lock.style.overflowY, 'auto');
+    c.showSaver(false);
+    assert.deepEqual(closed, ['close','remove']);
+    assert.deepEqual(calls, []);
+  } finally {
+    clearTimeout(c.saverTimer);
+    clearInterval(c.saverClock);
+  }
+});
+
 test('wygaszacz: czarny ekran nie pokazuje zegara', () => {
   const el = {hidden:true, dataset:{}, innerHTML:'x'};
   const {c} = card({screensaver:300, screensaver_style:'black'});

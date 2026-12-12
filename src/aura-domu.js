@@ -3478,6 +3478,7 @@ class AuraDomu extends HTMLElement {
     this.saverOn = Boolean(on);
     if (!on) this.saverKey = null;
     if (el) el.hidden = !on;
+    if (on && this.player) this.closePlayer();
     if (on) { this.drawSaver(); this.saverClock = setInterval(()=>this.drawSaver(),15000); } else this.armSaver();
   }
   saverShift(now,style) {
