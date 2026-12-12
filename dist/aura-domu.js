@@ -1081,6 +1081,23 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 /* ---------- zakładka Ogrzewanie ---------- */
 #heating .hp-scene{display:none}#heating[data-hp] .page-scene .scene-img,#heating[data-hp] .page-scene .wx-scene:not(.hp-scene){display:none}#heating[data-hp] .hp-scene{display:block}
 .hp-scene .hp-fan,.hp-art .fan{transform-box:fill-box;transform-origin:center}#heating[data-hp=on] .hp-scene .hp-fan,.boiler.heating .hp-art .fan{animation:orbit 2.8s linear infinite}
+/* wentylator: niewidoczne koło wokół piasty (.fan-box), więc obrót fill-box/center idzie dokładnie wokół piasty; łopatki zostają w pierścieniu */
+.hp-scene .fan-box,.hp-art .fan-box{fill:none;stroke:none}
+.hp-art .tint{fill:currentColor;fill-opacity:.065}.boiler.heating .hp-art .tint{color:var(--accent);fill-opacity:.2}
+/* powietrze zasysane przez jednostkę (chłodny kolor, płynie do wentylatora) i ciepło nad grzejnikiem w domu (ciepły kolor, unosi się).
+   Lekko: jedna animacja na grupę (stroke-dashoffset dziedziczą linie) i tylko kilka cykli po otwarciu zakładki albo starcie pompy,
+   potem linie stoją w kolorze pracy (animacje SVG liczą się na głównym wątku; wentylator dalej pokazuje pracę) */
+.hp-art .hp-air{opacity:.35}
+#heating[data-hp=on] .hp-scene .hp-air,.boiler.heating .hp-art .hp-air{stroke:var(--aqua);opacity:1;stroke-dasharray:14 10}
+.boiler.heating .hp-art .hp-air{stroke-dasharray:9 7}
+#heating[data-hp=on] .hp-scene .hp-airs,.boiler.heating .hp-art .hp-airs{animation:hp-air 1.6s linear 4}
+@keyframes hp-air{from{stroke-dashoffset:0}to{stroke-dashoffset:-48}}
+.hp-scene .hp-heats{transform-box:fill-box;transform-origin:50% 100%}
+#heating[data-hp=on] .hp-scene .hp-heat{stroke:var(--hot)}
+#heating[data-hp=on] .hp-scene .hp-heats{animation:hp-rise 2.4s ease-in-out 3}
+@keyframes hp-rise{0%{transform:translateY(4px);opacity:0}35%{opacity:1}100%{transform:translateY(-8px);opacity:0}}
+/* Animacje wyłączone, bezczynność albo ukryta karta: linie stoją w kolorze pracy, bez zatrzymania w połowie kreski */
+.aura:is([data-still],[data-anim-off]) :is(.hp-scene,.hp-art) :is(.hp-airs,.hp-heats){animation:none!important}.aura:is([data-still],[data-anim-off]) :is(.hp-scene,.hp-art) .hp-air{stroke-dasharray:none!important}
 .hp-scene .hp-flow{stroke-dasharray:5 7;opacity:.5}#heating[data-hp=on] .hp-scene .hp-flow{stroke:var(--hot);opacity:1;animation:current 1s linear infinite}
 .tile.heatpump.side{margin-top:0}
 #heating[data-system=rooms] .boiler-part{display:none}#heating[data-system=rooms] .radiator-part{transform:translateX(-150px)}
@@ -1088,7 +1105,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .heat-grid{display:grid;grid-template-columns:minmax(250px,.85fr) 1.7fr;gap:17px;align-items:start}
 .boiler{justify-content:flex-start}
 .boiler .card-body{justify-content:flex-start}
-.boiler-art{width:100%;max-width:210px;height:auto;color:var(--symbol);margin:4px auto 2px;overflow:visible}
+.boiler-art{width:100%;max-width:210px;height:auto;color:var(--symbol);margin:4px auto 2px;overflow:visible}.boiler-art.hp-art{max-width:258px}
 .boiler-art .flame{fill:transparent;stroke:var(--symbol);transform-box:fill-box;transform-origin:50% 100%}
 .boiler.heating .boiler-art .flame{fill:var(--hot);stroke:var(--hot);animation:flame 1.1s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px var(--hot))}
 .boiler-art .flow{stroke-dasharray:4 7;opacity:.4}
@@ -2865,10 +2882,11 @@ const boilerArt = `<svg class="boiler-art" viewBox="0 0 200 210" fill="none" str
   <circle class="pump" cx="150" cy="192" r="7"/><path class="pump" d="M150 186v12M144 192h12" opacity=".7"/>
 </svg>`;
 // #78 jednostka zewnętrzna pompy ciepła (karta na zakładce Ogrzewanie): wentylator kręci się, gdy grzeje
-const heatPumpArt = `<svg class="boiler-art hp-art" viewBox="0 0 200 210" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+const heatPumpArt = `<svg class="boiler-art hp-art" viewBox="-46 0 246 210" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <g class="hp-airs"><path class="hp-air" d="M-42 68q9-6 18 0t18 0"/><path class="hp-air" d="M-46 86q9-6 18 0t18 0"/><path class="hp-air" d="M-42 104q9-6 18 0t18 0"/></g>
   <rect x="18" y="30" width="164" height="112" rx="11"/><path d="M30 30v-5h140v5" opacity=".6"/>
   <circle cx="72" cy="86" r="40"/><circle cx="72" cy="86" r="33" opacity=".5"/>
-  <g class="fan"><circle cx="72" cy="86" r="5"/><path d="M72 81c-3-12 2-22 12-24 3 9-2 19-12 24Zm5 8c12-2 21 4 21 14-9 2-18-4-21-14Zm-9 1c-8 9-19 11-26 3 5-8 16-9 26-3Z"/></g>
+  <g transform="translate(72 86)"><g class="fan"><circle class="fan-box" r="33"/><circle r="5"/><path class="tint" d="M0-5c-3-12 2-22 12-24 3 9-2 19-12 24Z"/><path class="tint" d="M0-5c-3-12 2-22 12-24 3 9-2 19-12 24Z" transform="rotate(120)"/><path class="tint" d="M0-5c-3-12 2-22 12-24 3 9-2 19-12 24Z" transform="rotate(240)"/></g></g>
   <path d="M128 52h40m-40 11h40m-40 11h40m-40 11h40m-40 11h40m-40 11h40" opacity=".6"/>
   <path d="M30 142v10m140-10v10M18 152h164" opacity=".7"/>
   <path class="flow" d="M120 152v30h80M140 152v18h60"/>
@@ -2878,15 +2896,15 @@ const heatPumpScene = `<svg class="wx-scene illustration hp-scene" viewBox="0 0 
     <defs><radialGradient id="tab-light-heatpump"><stop stop-color="var(--scene-light)" stop-opacity=".49"/><stop offset=".55" stop-color="var(--scene-light)" stop-opacity=".14"/><stop offset="1" stop-color="var(--scene-light)" stop-opacity="0"/></radialGradient></defs>
     <circle class="glow" cx="334" cy="191" r="130" fill="url(#tab-light-heatpump)"/>
     <path class="far" d="M96 262h660m-560 0-24 30m470-30 30 30"/>
-    <path class="far" d="M168 168q18-12 36 0t36 0M156 194q18-12 36 0t36 0M168 220q18-12 36 0t36 0"/>
+    <g class="hp-airs"><path class="far hp-air" d="M168 168q18-12 36 0t36 0"/><path class="far hp-air" d="M156 194q18-12 36 0t36 0"/><path class="far hp-air" d="M168 220q18-12 36 0t36 0"/></g>
     <path class="surface" d="M548 262V108l86-52 86 52v154Z"/><path d="M536 114l98-60 98 60"/>
     <rect class="plane" x="604" y="128" width="60" height="50" rx="4"/><path d="M634 128v50m-30-25h60"/>
     <rect x="598" y="212" width="72" height="30" rx="5"/><path d="M612 216v22m15-22v22m15-22v22m15-22v22"/>
-    <path class="far" d="M614 202q-6-8 0-16m20 16q-6-8 0-16m20 16q-6-8 0-16"/>
+    <g class="hp-heats"><path class="far hp-heat" d="M614 202q-6-8 0-16"/><path class="far hp-heat" d="M634 202q-6-8 0-16"/><path class="far hp-heat" d="M654 202q-6-8 0-16"/></g>
     <path class="far" d="M240 270h258"/>
     <rect class="surface" x="262" y="132" width="214" height="118" rx="12"/><path d="M276 132v-6h186v6" opacity=".6"/>
     <circle cx="334" cy="191" r="46"/><circle cx="334" cy="191" r="38" opacity=".55"/>
-    <g class="hp-fan"><circle cx="334" cy="191" r="6"/><path class="tint" d="M334 185c-4-14 2-26 14-28 4 10-2 22-14 28Zm6 9c14-3 25 4 25 17-11 2-21-5-25-17Zm-11 1c-9 11-23 13-31 4 6-9 19-11 31-4Z"/></g>
+    <g transform="translate(334 191)"><g class="hp-fan"><circle class="fan-box" r="38"/><circle r="6"/><path class="tint" d="M0-6c-4-14 2-26 14-28 4 10-2 22-14 28Z"/><path class="tint" d="M0-6c-4-14 2-26 14-28 4 10-2 22-14 28Z" transform="rotate(120)"/><path class="tint" d="M0-6c-4-14 2-26 14-28 4 10-2 22-14 28Z" transform="rotate(240)"/></g></g>
     <path d="M402 152h56m-56 12h56m-56 12h56m-56 12h56m-56 12h56m-56 12h56" opacity=".6"/>
     <path d="M280 250v12m178-12v12"/>
     <path class="hp-flow" d="M476 212h72m-72 16h72"/>
