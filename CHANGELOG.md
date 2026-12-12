@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.38
+
+- PL: **Układ przycisków zamków według szerokości kafelka:** przyciski akcji na kafelkach zamków (zarówno 2-, jak i 3-przyciskowych) zawijają się teraz w nowy wiersz na podstawie rzeczywistej szerokości kafelka (`@container`), a nie szerokości całego okna — dzięki temu nazwa i stan zamka pozostają czytelne w wielokolumnowych siatkach na komputerach i tabletach oraz w dłuższych tłumaczeniach.
+- EN: **Tile-width lock button wrapping:** lock tile action buttons (both 2- and 3-button locks) now wrap onto their own row based on the actual tile width (`@container`) rather than the viewport width, keeping lock names and states readable across multi-column desktop/tablet grids and longer translations.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.37
 
 - PL: **Zamykanie strumieni kamer na żywo poza widokiem:** podgląd MJPEG na zakładce **Ochrona** działa teraz w odizolowanym dokumencie (`iframe`), dzięki czemu strumień natychmiast się zamyka po wyjściu z Ochrony, ukryciu karty, włączeniu wygaszacza lub usunięciu karty z widoku — i wraca po powrocie na ekran (z zachowaniem czytelnego podpisu na kafelku).

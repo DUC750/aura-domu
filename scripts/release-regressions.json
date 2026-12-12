@@ -280,6 +280,11 @@
       "tester-notes.test.mjs",
       "kiosk-screensaver.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.38 PR #146 lock tile container-query action layout": [
+      "lock-open-layout-141.test.mjs",
+      "tester-notes.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
