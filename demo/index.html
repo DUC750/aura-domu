@@ -14,7 +14,7 @@ const q = new URLSearchParams(location.search);
 // ?theme=light|dark ustawia motyw tylko dla tej strony (bez zapisu, żeby kilka ramek demo mogło mieć różne motywy)
 const forcedTheme = ['light', 'dark'].includes(q.get('theme')) ? q.get('theme') : null;
 if ((forcedTheme || localStorage.getItem('aura-domu:theme')) === 'dark') document.body.classList.add('dark');
-await import(q.get('src') || '../dist/aura-domu.js?v=0.19.40');
+await import(q.get('src') || '../dist/aura-domu.js?v=0.19.41');
 await import('./mdi-demo.js');
 
 const now = Date.now(), H = 3600e3, D = 864e5;

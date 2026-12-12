@@ -297,6 +297,15 @@
       "home-forecast.test.mjs",
       "energy-home-0184.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.41 PRs #151–#157 media sliders & refresh, todo cache, notice retry, timer & forecast cleanup, event detection": [
+      "media-range.test.mjs",
+      "media-enter.test.mjs",
+      "todo-refresh.test.mjs",
+      "notice-retry.test.mjs",
+      "resize-cleanup.test.mjs",
+      "forecast-cleanup.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [

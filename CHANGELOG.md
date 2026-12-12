@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.19.41
+
+- PL: **Płynniejsze suwaki i odświeżanie odtwarzacza mediów (#151, #152):** suwaki głośności i postępu w oknie odtwarzacza pozostają aktywne pod palcem podczas zmian metadanych, akcje odtwarzacza są bezpiecznie blokowane przy rozłączeniu z Home Assistantem, a otwarty odtwarzacz odświeża się także w trakcie animacji wejścia na zakładkę.
+- EN: **Smoother media player sliders and refresh (#151, #152):** volume and seek sliders in the media player dialog stay uninterrupted while metadata updates arrive, player actions are disabled when Home Assistant is offline, and an open player refreshes during tab entry animations.
+- PL: **Spójniejsze odświeżanie list zakupów (#153):** spóźnione odpowiedzi z Home Assistanta nie nadpisują już nowszego odczytu listy zakupów (`todo`) ani jej bieżącego stanu.
+- EN: **Safer shopping list cache updates (#153):** late responses from Home Assistant can no longer overwrite a newer shopping list (`todo`) refresh or stale state.
+- PL: **Niezawodniejsze subskrypcje komunikatów i prognozy pogody (#154, #156):** chwilowo nieudane subskrypcje powiadomień `persistent_notification` są automatycznie ponawiane po 30 s (z rozróżnieniem konta użytkownika), a nieaktualne subskrypcje prognozy pogody są zwalniane przy zmianie połączenia lub zniknięciu encji.
+- EN: **More reliable notice and weather forecast subscriptions (#154, #156):** temporarily failed `persistent_notification` subscriptions now retry automatically after 30 s (tracking the current HA user), and obsolete weather forecast subscriptions are released when the connection changes or the weather entity disappears.
+- PL: **Czystsze sprzątanie zasobów i lżejsze wykrywanie zdarzeń (#155, #157):** odłączenie karty czyści oczekujący timer przeliczania paska górnego (`topTimer`), a `observeEvents()` nie tworzy już zbędnych par tablicowych przy każdej aktualizacji stanów.
+- EN: **Cleaner disconnect handling and lighter event detection (#155, #157):** detaching the card now cancels pending top-bar resize timers (`topTimer`), and `observeEvents()` iterates state keys directly without allocating temporary `[id, state]` entry pairs on every update.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.40
 
 - PL: **Pigułki mediów obok siebie na scenie Domu (#149):** poszerzono lewą kolumnę sceny Domu w układzie z prognozą lub komunikatami, dzięki czemu pigułki statusu i skróty odtwarzaczy mediów znów mieszczą się wygodnie obok siebie na komputerze i tablecie.
