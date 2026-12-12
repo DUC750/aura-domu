@@ -306,6 +306,14 @@
       "resize-cleanup.test.mjs",
       "forecast-cleanup.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.42 auto-detect Soccer Live & Football Hub, PR #158 multi-tariff grid power, PR #160 per-tab section order": [
+      "sport-integrations.test.mjs",
+      "energy.test.mjs",
+      "audit.test.mjs",
+      "prefs.test.mjs",
+      "tab-customise.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [

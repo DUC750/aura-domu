@@ -11,7 +11,7 @@ So leerst du diese Kopie:
 
 Danach die App ganz schließen und neu öffnen.
 
-Hast du Aura domu von Hand installiert, ändere nach jedem Update auch die Zahl hinter `?v=` in der Ressource (Einstellungen → Dashboards → ⋮ → Ressourcen), z. B. `/local/aura-domu.js?v=0.19.41`.
+Hast du Aura domu von Hand installiert, ändere nach jedem Update auch die Zahl hinter `?v=` in der Ressource (Einstellungen → Dashboards → ⋮ → Ressourcen), z. B. `/local/aura-domu.js?v=0.19.42`.
 
 ## „Custom element doesn't exist: aura-domu“
 

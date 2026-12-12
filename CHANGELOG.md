@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.19.42
+
+- PL: **Automatyczne wykrywanie Soccer Live i Football Hub w zakładce Sport:** kluby dodane w **Soccer Live** (ESPN / API-Football) lub **Football Hub** (FotMob / API-Football) — w tym ligi spoza ESPN, takie jak polska **Ekstraklasa** — pojawiają się teraz w zakładce **Piłka / Sport** automatycznie, bez YAML-a i bez dublowania klubów obecnych już w Team Trackerze (z meczem na żywo, odliczaniem, tabelą, terminarzem, formą oraz notką źródła w *Ustawienia → Sport*).
+- EN: **Automatic Soccer Live and Football Hub detection on the Sport tab:** clubs configured in **Soccer Live** (ESPN / API-Football) or **Football Hub** (FotMob / API-Football) — including domestic leagues not on ESPN, such as the Polish **Ekstraklasa** — now appear on the **Football / Sport** tab automatically with zero YAML and without duplicating teams already tracked in Team Tracker (with live scores, countdowns, standings, fixtures, form and a source hint in *Settings → Sport*).
+- PL: **Niezależna kolejność sekcji na zakładkach (#145, #160):** tryb **Dostosuj** pozwala teraz niezależnie przesuwać całe sekcje (`▲` / `▼`) oraz przywracać ich domyślną kolejność osobno w **Pokojach**, **Roletach**, **Multimediach**, **Klimacie** i **Ochronie** (zapis na koncie HA, bez wpływu na Dom, kafelki i YAML; w Ochronie widoczność sekcji zostaje lokalna na urządzeniu).
+- EN: **Independent section ordering per tab (#145, #160):** **Customise** now lets you move sections (`▲` / `▼`) and reset section order independently on **Rooms**, **Covers**, **Media**, **Climate** and **Security** (saved to your HA account without affecting Home, tiles or YAML; Security section visibility stays device-local).
+- PL: **Poprawna moc sieci przy wielu taryfach (#150, #158):** każdy czujnik mocy sieci w panelu Energii HA jest teraz liczony raz w obrębie wielu taryf z zachowaniem kierunku (import/eksport), dzięki czemu druga taryfa bez własnego czujnika albo dzieląca ten sam czujnik nie powoduje już wyświetlania `—` ani podwojonej mocy.
+- EN: **Accurate grid power with multiple tariffs (#150, #158):** each configured grid power sensor in the HA Energy dashboard is now counted once across tariff entries while preserving import/export direction, so a second tariff without its own power sensor or sharing the same sensor no longer shows `—` or doubles the wattage.
+- PL: **Tłumaczenia:** wszystkie 17 języków zaktualizowane bez braków (`1461/1461`).
+- EN: **Translations:** all 17 languages updated with zero missing strings (`1461/1461`).
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.41
 
 - PL: **Płynniejsze suwaki i odświeżanie odtwarzacza mediów (#151, #152):** suwaki głośności i postępu w oknie odtwarzacza pozostają aktywne pod palcem podczas zmian metadanych, akcje odtwarzacza są bezpiecznie blokowane przy rozłączeniu z Home Assistantem, a otwarty odtwarzacz odświeża się także w trakcie animacji wejścia na zakładkę.
