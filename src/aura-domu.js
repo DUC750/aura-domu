@@ -3023,6 +3023,7 @@ class AuraDomu extends HTMLElement {
     if (!hass) return;
     const old = this._hass;
     this._hass = hass;
+    if (this.fcUnsubs?.length && (this.fcConn !== hass.connection || !hass.states?.[this.fcFor || this.fcFailed])) this.unsubscribeForecast();
     if (hass.connection !== old?.connection || hass.user?.id !== old?.user?.id) { this.startPrefs(); void this.loadEnergyPrefs(true); }
     this.applyLang();
     if (old?.states && old.states !== hass.states && old.connected !== false && hass.connected !== false && this.isConnected) this.observeEvents(old.states, hass.states || {});
@@ -10167,7 +10168,6 @@ class AuraDomu extends HTMLElement {
     if (this.fcFailed === `${w.id}` && this.fcConn === conn && Date.now() - this.fcFailedAt < 30e3) return;
     this.unsubscribeForecast();
     this.fcFor = w.id; this.fcConn = conn;
-    this.forecast = {};
     this.fcStarted = Date.now();
     const types = supportedTypes;
     const data = this.forecast;
@@ -10201,6 +10201,9 @@ class AuraDomu extends HTMLElement {
     (this.fcUnsubs || []).forEach(p=>p.then(u=>{ if (typeof u === 'function') u(); }).catch(()=>{}));
     this.fcUnsubs = [];
     this.fcFor = null;
+    this.fcConn = null;
+    this.fcFailed = null;
+    this.forecast = {};
   }
 
   // Sun tile: the next event (sunrise at night, sunset by day) as the big time, the other one once below; each with its day,
