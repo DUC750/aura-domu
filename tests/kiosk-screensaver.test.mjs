@@ -16,6 +16,16 @@ const tap = (c, act, mode) => {
   c.click({target:{closest:sel => sel === 'button' ? btn : null}, preventDefault(){}, stopPropagation(){}});
 };
 
+test('horyzont: animowany dym tylko w chłodne dni, oryginalna animacja poza wygaszaczem', () => {
+  const {run} = card();
+  assert.match(run("weatherScene('cloudy',false,11)"),/class="smoke"/);
+  assert.doesNotMatch(run("weatherScene('cloudy',false,12)"),/class="smoke"/);
+  const css = run('AURA_CSS');
+  assert.match(css,/\.wx-scene \.smoke\{[^}]*animation:smoke 4\.5s ease-in-out infinite/);
+  assert.match(css,/\.saver-hz-art \.wx-scene \.smoke\{animation-name:saver-smoke/);
+  assert.match(css,/@keyframes saver-smoke\{\s*from\{clip-path:inset/);
+});
+
 test('pełny ekran: domyślnie wyłączony, `kiosk: true` z YAML, wybór urządzenia ma pierwszeństwo', () => {
   assert.equal(card().c.kioskOn(), false);
   assert.equal(card({kiosk:true}).c.kioskOn(), true);

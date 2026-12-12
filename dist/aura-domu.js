@@ -1330,6 +1330,14 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .saver-hz-art{width:112%;margin-left:-6%;max-height:46vh;display:flex;align-items:flex-end;opacity:.85;pointer-events:none;transition:transform 2.4s ease}
 .saver-hz-art .wx-scene{width:100%;max-height:46vh;margin:0;color:#7c8a98}
 .saver-hz-art .wx-scene .cloud{fill:#141a24}
+/* Reveal the rising smoke without recalculating the SVG stroke on every frame. */
+@supports (clip-path:inset(0)){
+  .saver-hz-art .wx-scene .smoke{animation-name:saver-smoke}
+  @keyframes saver-smoke{
+    from{clip-path:inset(100% -3px -3px);opacity:.65;transform:translateY(0)}
+    to{clip-path:inset(-2px -3px -3px);opacity:0;transform:translateY(-16px)}
+  }
+}
 .saver-hz-art .wx-scene .window{fill:color-mix(in srgb,var(--hot) 50%,transparent);stroke:var(--accent);filter:drop-shadow(0 0 6px var(--hot))}
 .saver-oled{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding:24px;max-width:92vw}
 .saver-oled .saver-time{font-size:clamp(74px,16vw,156px);font-weight:200;color:#dce1e7}
