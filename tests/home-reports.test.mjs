@@ -188,7 +188,7 @@ test('gaz w kWh i w stopach sześciennych; bez metadanych jednostka z encji; nie
 
 test('gaz i urządzenia z YAML mają pierwszeństwo; pusta lista wyłącza urządzenia; ukryte w Aurze znikają', async () => {
   const own = await energy({config:{energy_page:{gas_today_m3:'sensor.gas', devices:[{name:'My kettle', power:'sensor.washer_power'}]}}});
-  assert.deepEqual(plain(own.c.energyExtras()), {gas:[], devices:[]});
+  assert.deepEqual(plain(own.c.energyExtras()), {gas:[], water:[], devices:[]});
   assert.match(own.body, /My kettle/);
   assert.doesNotMatch(own.body, /Server/);
   assert.doesNotMatch((await energy({config:{energy_page:{devices:[]}}})).body, /Server|Washer/);

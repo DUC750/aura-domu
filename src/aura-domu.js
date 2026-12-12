@@ -1602,7 +1602,7 @@ const EN = {
   'Najbliższy odbiór':'Next collection',
   'Brak nadchodzących odbiorów':'No upcoming collections',
   'Wygląd Aury':'Aura appearance',
-  'Woda wczoraj':'Water yesterday','Woda':'Water','Ścieki':'Sewerage','Odczyt':'Reading','dziś':'today','Dom pobiera teraz {p}':'The house is drawing {p}','Zużycie i koszty z liczników':'Usage and costs from your meters','Liczniki':'Meters',
+  'Woda wczoraj':'Water yesterday','Woda dziś':'Water today','Woda':'Water','Ścieki':'Sewerage','Odczyt':'Reading','dziś':'today','Dom pobiera teraz {p}':'The house is drawing {p}','Zużycie i koszty z liczników':'Usage and costs from your meters','Liczniki':'Meters',
   'Nie znalazłem w Home Assistant encji wpisanych w „energy_page”.':'None of the entities in “energy_page” were found in Home Assistant.','Dodaj sekcję „energy_page” w konfiguracji karty.':'Add an “energy_page” section to the card configuration.',
   // ochrona
   'Brak skonfigurowanych czujników ochrony':'No security sensors configured','Nieznane odczyty: {n}':'Unknown readings: {n}','Niedostępne odczyty: {n}':'Unavailable readings: {n}',
@@ -2960,6 +2960,8 @@ const costJoin = entries => {
   const value = entries.reduce((sum,x)=>sum + x.value,0);
   return Number.isFinite(value) ? {value,currency:entries[0].currency,estimate:entries.some(x=>x.estimate)} : null;
 };
+// ręczne opcje wody w `energy_page`: każda z nich wyłącza automatyczną wodę z panelu Energia HA
+const WATER_KEYS = ['water_yday','water_cost','sewer_cost','water_reading'];
 const money = (row) => {
   const v = Number(row?.state);
   if (!available(row) || !Number.isFinite(v)) return '—';
@@ -6385,7 +6387,7 @@ class AuraDomu extends HTMLElement {
       case 'security': return Boolean(this.securityConfig());
       case 'persons': return this.personCards().length > 0 || this.petCards().length > 0;
       case 'own1': case 'own2': case 'own3': case 'own4': case 'own5': return Boolean(this.ownTabs()[key]);
-      case 'energy': return Boolean(this.config?.energy_page || this.config?.energy || this.config?.power_entity || this.energySources() || this.pvForecast() || this.evList().length || this.energyExtras().gas.length || this.energyExtras().devices.length);
+      case 'energy': return Boolean(this.config?.energy_page || this.config?.energy || this.config?.power_entity || this.energySources() || this.pvForecast() || this.evList().length || this.energyExtras().gas.length || this.energyExtras().water.length || this.energyExtras().devices.length);
       default: return true;
     }
   }
@@ -7519,7 +7521,9 @@ class AuraDomu extends HTMLElement {
       // tylko prawidłowe listy: nietypowa odpowiedź nie może zatrzymać wczytywania Energii
       const p = await this._hass.callWS({type:'energy/get_prefs'}), list = v => (Array.isArray(v) ? v : []).filter(isObj);
       this.energyPrefs = isObj(p) ? {...p,energy_sources:list(p.energy_sources),device_consumption:list(p.device_consumption)} : null;
-      if (this.config?.energy_page?.costs !== false && this.energyGridCosts().some(flow=>!flow.stat_cost && (flow.entity_energy_price || costNumber(flow.number_energy_price) != null))) {
+      // HA liczy koszt sam, gdy podano cenę bez statystyki kosztu: nazwy tych czujników zwraca energy/info (prąd i woda)
+      const priced = flow => !flow.stat_cost && (flow.entity_energy_price || costNumber(flow.number_energy_price) != null);
+      if (this.config?.energy_page?.costs !== false && this.energyGridCosts().some(priced) || this.energyWaterSources().some(priced)) {
         try {
           const info = await this._hass.callWS({type:'energy/info'});
           this.energyCostSensors = isObj(info?.cost_sensors) ? info.cost_sensors : {};
@@ -7910,11 +7914,30 @@ class AuraDomu extends HTMLElement {
     return this.memo('energyExtras',()=>{
       const e = this.config?.energy_page || this.config?.energy || {}, P = this.energyPrefs || {}, text = v => typeof v === 'string' && v ? v : null, seen = new Set();
       const gas = e.gas_today_kwh || e.gas_today_m3 ? [] : [...new Set((Array.isArray(P.energy_sources) ? P.energy_sources : []).filter(x=>x?.type === 'gas').map(x=>text(x.stat_energy_from)).filter(Boolean))];
+      // woda z panelu Energia HA: ręczne opcje wody w `energy_page` mają pierwszeństwo (wtedy tylko dotychczasowy kafelek)
+      const water = WATER_KEYS.some(k=>e[k]) ? [] : this.energyWaterSources().map(x=>({stat:x.stat_energy_from,cost:costStat(x.stat_cost) || costStat(this.energyCostSensors?.[x.stat_energy_from])}));
       const devices = Array.isArray(e.devices) ? [] : (Array.isArray(P.device_consumption) ? P.device_consumption : [])
         .map(x=>({stat:text(x?.stat_consumption),name:text(x?.name),rate:text(x?.stat_rate)}))
         .filter(x=>x.stat && !this.row(x.stat)?.hidden && !seen.has(x.stat) && seen.add(x.stat));
-      return {gas,devices};
+      return {gas,water,devices};
     });
+  }
+  // liczniki wody z panelu Energia HA (bez duplikatów)
+  energyWaterSources() {
+    const seen = new Set();
+    return (this.energyPrefs?.energy_sources || []).filter(x=>x?.type === 'water' && costStat(x.stat_energy_from) && !seen.has(x.stat_energy_from) && seen.add(x.stat_energy_from));
+  }
+  // jak panel Energia HA: litry w systemie metrycznym, galony w imperialnym
+  waterVolume() { return this._hass?.config?.unit_system?.length === 'mi' ? 'gal' : 'L'; }
+  // woda dziś: suma liczników (brak jednego odczytu = „—”), koszt tylko gdy każdy licznik ma koszt w HA
+  waterToday(day) {
+    const list = this.energyExtras().water;
+    if (!list.length) return null;
+    const sum = ids => { let t = 0; for (const id of ids) { if (id == null || day[id] == null) return null; t += day[id]; } return t; };
+    const volume = sum(list.map(x=>x.stat)), costValue = sum(list.map(x=>x.cost)), currency = costCurrency(this._hass?.config?.currency);
+    let cost = null;
+    if (costValue != null && currency) try { cost = new Intl.NumberFormat(loc(),{style:'currency',currency}).format(costValue); } catch {}
+    return {text:volume == null ? '—' : format(volume,this.waterVolume()),cost};
   }
   gasVolume() { return this._hass?.config?.unit_system?.length === 'mi' ? 'ft³' : 'm³'; }
   // zużycie gazu dziś, osobno dla kWh i objętości; brak jednego odczytu daje „—”, a nie zaniżoną sumę
@@ -8080,11 +8103,12 @@ class AuraDomu extends HTMLElement {
     const src = this.energySources() || {grid:[],solar:[],battery:[]}, extras = this.energyExtras();
     if (!this._hass?.callWS || this.energyDayBusy) return;
     const day = this.dayKey(Date.now());
-    const stats = [...new Set([...extras.gas,...extras.devices.map(d=>d.stat),...src.grid.flatMap(g=>[...g.import,...g.export]),...src.solar.map(x=>x.stat),...src.battery.flatMap(b=>[b.charge,b.discharge]),src.home?.stat].filter(Boolean))];
+    const water = new Set(extras.water.map(x=>x.stat));
+    const stats = [...new Set([...extras.gas,...extras.water.flatMap(x=>[x.stat,x.cost]),...extras.devices.map(d=>d.stat),...src.grid.flatMap(g=>[...g.import,...g.export]),...src.solar.map(x=>x.stat),...src.battery.flatMap(b=>[b.charge,b.discharge]),src.home?.stat].filter(Boolean))];
     if (!stats.length || this.energyDayFor === day && Date.now() - this.energyDayAt < 5 * 60e3 && stats.every(id=>id in (this.energyDay || {}))) return;
     this.energyDayBusy = true;
     const res = {};
-    await Promise.all(stats.map(id=>Promise.resolve(this._hass.callWS({type:'recorder/statistic_during_period',statistic_id:id,calendar:{period:'day'},types:['change'],units:{energy:'kWh',volume:this.gasVolume()}}))
+    await Promise.all(stats.map(id=>Promise.resolve(this._hass.callWS({type:'recorder/statistic_during_period',statistic_id:id,calendar:{period:'day'},types:['change'],units:{energy:'kWh',volume:water.has(id) ? this.waterVolume() : this.gasVolume()}}))
       .then(r=>{ res[id] = Number.isFinite(Number(r?.change)) && r?.change != null ? Number(r.change) : null; }).catch(()=>{ res[id] = null; })));
     this.energyDay = res; this.energyDayFor = day; this.energyDayAt = Date.now(); this.energyDayBusy = false;
     this.queue();
@@ -8342,7 +8366,7 @@ class AuraDomu extends HTMLElement {
     }).join('');
   }
 
-  renderEnergyHero(energy, now, e, gasFromStats) {
+  renderEnergyHero(energy, now, e, gasFromStats, waterFromStats = null) {
     const power = this.watts(energy?.id) ?? now?.home;
     const meter = id => {
       const row = this.row(id);
@@ -8352,12 +8376,14 @@ class AuraDomu extends HTMLElement {
     const total = houseToday == null ? this.energyToday()?.home : null;
     const electricity = houseToday ?? (total == null ? null : format(total,'kWh'));
     const gas = meter(e.gas_today_kwh) ?? meter(e.gas_today_m3) ?? (gasFromStats === '—' ? null : gasFromStats);
-    const label = power != null ? 'Moc teraz' : electricity != null ? 'Prąd dziś' : gas != null ? 'Gaz dziś' : 'Energia';
-    const reading = power != null ? fmtW(power) : electricity ?? gas ?? T('Brak danych');
-    const single = reading.match(/^(.*?)(\s+(?:[kMGT]?[WJ](?:h)?|m³|ft³))$/u);
+    const water = waterFromStats && waterFromStats.text !== '—' ? waterFromStats.text : null;
+    const label = power != null ? 'Moc teraz' : electricity != null ? 'Prąd dziś' : gas != null ? 'Gaz dziś' : water != null ? 'Woda dziś' : 'Energia';
+    const reading = power != null ? fmtW(power) : electricity ?? gas ?? water ?? T('Brak danych');
+    const single = reading.match(/^(.*?)(\s+(?:[kMGT]?[WJ](?:h)?|m³|ft³|L|gal))$/u);
     const chip = (glyph,title,value) => `<span class="state-chip">${icon(glyph)}${escapeHTML(T(title))} · ${escapeHTML(value)}</span>`;
     const chips = [power != null && electricity != null && chip('bolt','Prąd dziś',electricity),
-      (power != null || electricity != null) && gas != null && chip('fire','Gaz dziś',gas)].filter(Boolean).join('');
+      (power != null || electricity != null) && gas != null && chip('fire','Gaz dziś',gas),
+      (power != null || electricity != null || gas != null) && water != null && chip('water','Woda dziś',water)].filter(Boolean).join('');
     this.setHTML('#energy-hero-copy',`<span class="date" data-electric="${power != null || electricity != null}" data-gas="${gas != null}" data-flow="${Math.round(power) > 0}">${escapeHTML(T(label))}</span>
       <span class="energy-main">${escapeHTML(single ? single[1] : reading)}${single ? `<small>${escapeHTML(single[2])}</small>` : ''}</span>
       <small class="note-line">${escapeHTML(T('Zużycie i koszty z liczników'))}</small>${chips ? `<div class="chips">${chips}</div>` : ''}`);
@@ -8482,9 +8508,10 @@ class AuraDomu extends HTMLElement {
     const tile = (glyph,label,value,lines,active = false,extra = '') => `<article class="tile${active ? ' active' : ''}"><span class="label">${icon(glyph)}${escapeHTML(T(label))}</span><div class="card-body"><span class="big-value">${escapeHTML(value)}</span>${extra}${lines.filter(Boolean).length ? `<div class="device-rows">${lines.filter(Boolean).map(([k,v])=>`<div><span>${escapeHTML(T(k))}</span><b>${escapeHTML(v)}</b></div>`).join('')}</div>` : ''}</div></article>`;
     const val = key => r(key) ? this.stateText(r(key)) : null;
     const extras = this.energyExtras();
-    if (extras.gas.length || extras.devices.length) void this.loadEnergyDay();
+    if (extras.gas.length || extras.water.length || extras.devices.length) void this.loadEnergyDay();
     const today = this.energyDayFor === this.dayKey(Date.now()) ? this.energyDay || {} : {};
     const gasFromStats = extras.gas.length ? this.gasToday(today) : null;
+    const waterFromStats = this.waterToday(today);
     const editing = this.tabEdit === 'energy';
     const cardItems = [
       // „Moc teraz” powtarza kafelek Dom z Przepływu energii, więc przy przepływie z mocą domu się nie pokazuje
@@ -8494,6 +8521,7 @@ class AuraDomu extends HTMLElement {
       (()=>{ const pv = this.pvForecastTile(); return pv && {key:'eng:pv_forecast',label:T('Prognoza PV'),html:pv}; })(),
       r('gas_today_kwh') && {key:'eng:gas_kwh',label:T('Gaz dziś'),html:tile('thermo','Gaz dziś',val('gas_today_kwh'),[r('gas_today_m3') && ['Objętość',val('gas_today_m3')],r('gas_cost') && ['Koszt',money(r('gas_cost'))],r('gas_rate') && ['Stawka',this.energyRate(r('gas_rate'))?.text ?? '—']])},
       extras.gas.length && {key:'eng:gas_stats',label:T('Gaz dziś'),html:tile('thermo','Gaz dziś',gasFromStats,[])},
+      waterFromStats && {key:'eng:water_stats',label:T('Woda dziś'),html:tile('water','Woda dziś',waterFromStats.text,[waterFromStats.cost && ['Koszt',waterFromStats.cost]])},
       r('water_yday') && {key:'eng:water_yday',label:T('Woda wczoraj'),html:tile('water','Woda wczoraj',val('water_yday'),[r('water_cost') && ['Woda',money(r('water_cost'))],r('sewer_cost') && ['Ścieki',money(r('sewer_cost'))],r('water_reading') && ['Odczyt',val('water_reading')]])},
     ].filter(Boolean);
     const cfgDevices = (e.devices || []).map(d=>{
@@ -8506,7 +8534,7 @@ class AuraDomu extends HTMLElement {
     const devItems = [...cfgDevices,...this.energyDeviceItems(today)];
     this.renderEnergyCosts(e);
     const now = this.energyNow();
-    this.renderEnergyHero(energy,now,e,gasFromStats);
+    this.renderEnergyHero(energy,now,e,gasFromStats,waterFromStats);
     void this.loadEnergyPrefs();
     // przepływ z panelu Energia: gdy dom ma fotowoltaikę, magazyn albo czujniki mocy w panelu, albo gdy nie ma własnej `energy_page`
     const src = this.energySources();
