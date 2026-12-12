@@ -457,3 +457,60 @@ test('Własna zakładka „Dostosuj”: rozmiar obrazka z trybiku oraz ruch pozi
   c.renderOwnTab('own1');
   assert.doesNotMatch(html['#own1-body'], /switch\.ogrod_2/);
 });
+
+test('Energia „Dostosuj”: kafelek „Woda dziś” (eng:water_stats) wspiera ukrywanie, przywracanie i ruch ◀ ▶ / ▲ ▼', () => {
+  const h = makeHass({
+    entities:[
+      {id:'sensor.prad_dzis', name:'Prąd dziś', state:'9.8', attrs:{unit_of_measurement:'kWh', device_class:'energy'}},
+      {id:'sensor.gaz_licznik', name:'Gaz', state:'120', attrs:{unit_of_measurement:'m³', device_class:'gas'}},
+      {id:'sensor.woda_licznik', name:'Woda', state:'450', attrs:{unit_of_measurement:'L', device_class:'water'}},
+    ],
+  });
+  const c = cardWith(h, {energy_page:{el_today:'sensor.prad_dzis'}});
+  c.energyPrefs = {
+    energy_sources:[
+      {type:'gas', stat_energy_from:'sensor.gaz_licznik'},
+      {type:'water', stat_energy_from:'sensor.woda_licznik', stat_cost:'sensor.woda_koszt'},
+    ],
+    device_consumption:[],
+  };
+  c.energyDayFor = c.dayKey(Date.now());
+  c.energyDay = {'sensor.gaz_licznik':3.2, 'sensor.woda_licznik':140, 'sensor.woda_koszt':0.42};
+  c.queue = () => {};
+  const html = {};
+  c.$ = sel => sel === '#energy-flow' ? {hidden:true} : null;
+  c.setHTML = (sel, v) => { html[sel] = v; };
+  c.renderPageScene = () => {};
+
+  const m = c.getModel();
+  c.ui.page = 'energy';
+  c.tabEdit = 'energy';
+  c.renderEnergy(m.rows);
+  const out = html['#energy-body'];
+
+  // Kontrolki ruchu poziomego (◀ ▶), pionowego (▲ ▼) i ukrywania na eng:water_stats
+  assert.match(out, /data-act="tab-tile-up" data-tab="energy" data-val="eng:water_stats"[^>]*>◀/);
+  assert.match(out, /data-act="tab-tile-down" data-tab="energy" data-val="eng:water_stats"[^>]*>▶/);
+  assert.match(out, /data-act="tab-tile-row-up" data-tab="energy" data-val="eng:water_stats"[^>]*>▲/);
+  assert.match(out, /data-act="tab-tile-row-down" data-tab="energy" data-val="eng:water_stats"[^>]*>▼/);
+  assert.match(out, /data-act="tab-tile-hide" data-tab="energy" data-val="eng:water_stats"/);
+
+  // Przesunięcie poziome (◀) i pionowe (▲, step = 2)
+  const grp = ['eng:el_today', 'eng:gas_stats', 'eng:water_stats'];
+  c.editTabTile('energy', 'up', 'eng:water_stats', grp);
+  assert.deepEqual(plain(c.uiPrefs().tab_tiles.energy.order), ['eng:el_today', 'eng:water_stats', 'eng:gas_stats']);
+  c.editTabTile('energy', 'up', 'eng:water_stats', ['eng:el_today', 'eng:gas_stats', 'eng:water_stats'], 2);
+  assert.deepEqual(plain(c.uiPrefs().tab_tiles.energy.order), ['eng:water_stats', 'eng:gas_stats', 'eng:el_today']);
+  c.renderEnergy(m.rows);
+  assert.ok(html['#energy-body'].indexOf('Woda dziś') < html['#energy-body'].indexOf('Prąd dziś'));
+
+  // Ukrywanie i przywracanie kafelka „Woda dziś”
+  c.editTabTile('energy', 'hide', 'eng:water_stats');
+  c.renderEnergy(m.rows);
+  assert.doesNotMatch(html['#energy-body'], /data-act="tab-tile-hide" data-tab="energy" data-val="eng:water_stats"/);
+  assert.match(html['#energy-body'], /data-act="tab-tile-show" data-tab="energy" data-val="eng:water_stats"/);
+
+  c.editTabTile('energy', 'show', 'eng:water_stats');
+  c.renderEnergy(m.rows);
+  assert.match(html['#energy-body'], /data-act="tab-tile-hide" data-tab="energy" data-val="eng:water_stats"/);
+});
