@@ -8210,7 +8210,18 @@ class AuraDomu extends HTMLElement {
     if (!src) return null;
     // suma źródeł jednego rodzaju: żadne nie ma czujnika = undefined; któreś bez czujnika albo bez odczytu = null (niepełne)
     const total = list => { if (!list.length || list.every(v=>v === undefined)) return undefined; let t = 0; for (const v of list) { if (v == null) return null; t += v; } return t; };
-    const grid = total(src.grid.map(g=>this.powerOf(g.power)));
+    // Tariffs can share live sensors. Count each once, keeping conflicting directions unknown.
+    const gridRates = new Map();
+    for (const {power} of src.grid) {
+      if (!power) continue;
+      const rates = power.from ? [{rate:power.from},{rate:power.to,inv:true}] : [power];
+      for (const p of rates) {
+        const prev = gridRates.get(p.rate);
+        if (prev === undefined) gridRates.set(p.rate,p);
+        else if (prev && !!prev.inv !== !!p.inv) gridRates.set(p.rate,null);
+      }
+    }
+    const grid = total(Array.from(gridRates.values(),p=>p ? this.powerOf(p) : null));
     // wycofane PV (#25): bez czujnika mocy, a jego licznik energii już nie istnieje w HA (zostaje tylko dla historii w panelu Energia)
     // (tylko gdy inne źródło PV ma czujnik mocy; samo PV bez czujnika dalej znaczy „brak pełnych danych”)
     const retired = x => !x.power && x.stat && !this._hass?.states?.[x.stat] && src.solar.some(y=>y.power);
