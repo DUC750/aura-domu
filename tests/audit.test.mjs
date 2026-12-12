@@ -49,9 +49,9 @@ test('P2-3 zmiana atrybutu decydującego o klasyfikacji przebudowuje model', () 
   assert.deepEqual(plain(c.auto.security_page.locks.map(l=>l.entity)), ['cover.x']);
 });
 
-test('P2-4 dwa źródła sieci, jedno bez czujnika mocy: brak pełnych danych zamiast fałszywej sumy', () => {
+test('P2-4 dwa źródła sieci, jedno bez odczytu mocy: brak pełnych danych zamiast fałszywej sumy', () => {
   const c = cardWith(makeHass({entities:[pw('sensor.g1', 500)]}));
-  c.energyPrefs = {energy_sources:[{type:'grid', stat_energy_from:'a', stat_rate:'sensor.g1', cost_adjustment_day:0}, {type:'grid', stat_energy_from:'b', cost_adjustment_day:0}]};
+  c.energyPrefs = {energy_sources:[{type:'grid', stat_energy_from:'a', stat_rate:'sensor.g1', cost_adjustment_day:0}, {type:'grid', stat_energy_from:'b', stat_rate:'sensor.g2', cost_adjustment_day:0}]};
   c.invalidate();
   assert.equal(c.energyNow().grid, null);
   assert.equal(c.energyNow().home, null);

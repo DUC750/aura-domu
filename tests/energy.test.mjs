@@ -14,6 +14,44 @@ function card(entities, sources, config = {}) {
   return c;
 }
 
+test('#150: live grid power is shared across tariffs without merging their energy statistics', () => {
+  const first = {type:'grid',stat_energy_from:'sensor.t1',stat_energy_to:'sensor.out1'};
+  const second = {type:'grid',stat_energy_from:'sensor.t2',stat_energy_to:'sensor.out2'};
+  const power_config = {stat_rate_from:'sensor.in',stat_rate_to:'sensor.out'};
+  for (const [buy,sell,expected] of [[930,0,930],[0,420,-420],[0,0,0]]) {
+    const entities = [pw('sensor.in',buy),pw('sensor.out',sell),pw('sensor.battery',0),...[first,second].flatMap(t=>
+      [t.stat_energy_from,t.stat_energy_to].map(id=>({id,state:'12',device:'meter'})))];
+    for (const sources of [[{...first,power_config}], [{...first,power_config},second],
+      [first,{...second,power_config}], [{...first,power_config},{...second,power_config}]]) {
+      const c = card(entities,[...sources,{type:'battery',stat_rate:'sensor.battery'}]);
+      const n = c.energyNow();
+      assert.equal(n.grid,expected);
+      assert.equal(n.home,expected);
+      assert.equal(c.energyDiagram(n).labels.grid,Math.abs(expected)+' W');
+      assert.deepEqual(Array.from(n.src.grid,g=>g.import[0]),sources.map(s=>s.stat_energy_from));
+      assert.deepEqual(Array.from(n.src.grid,g=>g.export[0]),sources.map(s=>s.stat_energy_to));
+    }
+  }
+});
+
+test('#150: count each power sensor once and keep independent grid readings signed', () => {
+  const a = {type:'grid',stat_rate:'sensor.a'}, b = {type:'grid',power_config:{stat_rate_inverted:'sensor.b'}};
+  const entities = [pw('sensor.a',1,'kW'),pw('sensor.b',300)];
+  assert.equal(card(entities,[a,a,b]).energyNow().grid,700);
+  assert.equal(card(entities,[a,a],{energy_page:{grid_power:'sensor.b'}}).energyNow().grid,1300);
+  const split = {type:'grid',power_config:{stat_rate_from:'sensor.a',stat_rate_to:'sensor.b'}};
+  assert.equal(card(entities,[split,a]).energyNow().grid,700);
+  assert.equal(card(entities,[a,{type:'grid',power_config:{stat_rate_inverted:'sensor.a'}}]).energyNow().grid,null);
+  assert.equal(card(entities,[a,{type:'grid',stat_energy_from:'sensor.tariff'}]).energyNow().grid,1000);
+  assert.equal(card([pw('sensor.a',500)],[split]).energyNow().grid,null);
+  assert.equal(card(entities,[{type:'grid'},{type:'grid'}]).energyNow().grid,undefined);
+  for (const state of ['unavailable','unknown']) {
+    const n = card([pw('sensor.a',500),pw('sensor.b',state)],[a,b]).energyNow();
+    assert.equal(n.grid,null);
+    assert.equal(n.home,null);
+  }
+});
+
 test('fotowoltaika bez magazynu (np. Enphase): dom = sieć + PV, kW na W, kierunek z konwencji HA', () => {
   const c = card([pw('sensor.grid_power', 500), pw('sensor.envoy_production', 3.2, 'kW')], [
     {type:'grid', stat_energy_from:'sensor.grid_in', stat_energy_to:'sensor.grid_out', stat_rate:'sensor.grid_power', cost_adjustment_day:0},
