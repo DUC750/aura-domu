@@ -9193,12 +9193,15 @@ class AuraDomu extends HTMLElement {
   }
   async loadTodo(id) {
     const cache = (this.todoCache ||= new Map()), row = this.row(id), prev = cache.get(id);
-    cache.set(id,{items:prev?.items || [],state:row?.state,busy:true});
+    const request = {items:prev?.items || [],state:row?.state,busy:true};
+    cache.set(id,request);
     try {
       const res = await this._hass.callWS({type:'todo/item/list',entity_id:id});
+      if (cache.get(id) !== request) return;
       const items = (Array.isArray(res?.items) ? res.items : []).filter(isObj).map(x=>({uid:String(x.uid ?? x.summary),summary:String(x.summary ?? ''),done:x.status === 'completed'})).filter(x=>x.summary);
-      cache.set(id,{items,state:this.row(id)?.state ?? row?.state,busy:false});
-    } catch { cache.set(id,{items:prev?.items || [],state:row?.state,busy:false}); }
+      if (this.row(id)?.state === request.state) request.items = items;
+    } catch { if (cache.get(id) !== request) return; }
+    request.busy = false;
     this.queue();
     if (this.editing?.type === 'todo') { delete this.signatures['.aura-dialog']; this.renderEditor(); }
   }
