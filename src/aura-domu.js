@@ -12137,8 +12137,8 @@ class AuraDomu extends HTMLElement {
   }
   observeEvents(previous,current) {
     const next = [];
-    for (const [id,state] of Object.entries(current)) {
-      const before = previous[id];
+    for (const id of Object.keys(current)) {
+      const state = current[id], before = previous[id];
       if (!before || before === state || before.state === state.state || !available(state)) continue;
       const domain = id.split('.')[0];
       const {device_class:deviceClass,friendly_name:name = id} = state.attributes || {};
