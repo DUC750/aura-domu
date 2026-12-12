@@ -11230,15 +11230,41 @@ class AuraDomu extends HTMLElement {
   startPrefs() {
     this.ensureStore();
     const conn = this._hass?.connection, key = this.prefsKey(), who = this.localKey();
-    if (!conn?.subscribeMessage || !this.isConnected || this.prefsConn === conn && this.prefsFor === who) return;
+    if (!conn?.subscribeMessage || !this.isConnected) return this.stopPrefs();
+    if (this.prefsConn === conn && this.prefsFor === who) return;
     this.stopPrefs();
     this.prefsConn = conn; this.prefsFor = who;
-    const sub = (scope,type) => Promise.resolve(conn.subscribeMessage(msg=>this.gotPrefs(scope,msg?.value),{type,key}))
-      .then(unsub=>{ if (this.prefsConn === conn) this.prefsUnsubs.push(unsub); else unsub(); });
-    sub('user','frontend/subscribe_user_data').then(()=>{ this.store.status = 'synced'; if (this.prefsDirty?.size && !this.prefsTimer && !this.prefsSaving) { this.prefsFailed = false; void this.savePrefs(); } this.queue(); }).catch(()=>{ this.store.status = 'local'; this.queue(); });
-    sub('system','frontend/subscribe_system_data').catch(()=>{});
+    // Each run owns a fresh list, even when HA reuses the same connection.
+    const unsubs = this.prefsUnsubs;
+    const current = () => this.prefsUnsubs === unsubs && this.localKey() === who;
+    const sub = async (scope,type) => {
+      let unsub, failed = false;
+      try {
+        unsub = await conn.subscribeMessage(msg=>{
+          if (!failed && current()) this.gotPrefs(scope,msg?.value);
+        },{type,key});
+      } catch {
+        failed = true;
+        if (scope === 'user' && current()) { this.store.status = 'local'; this.queue(); }
+        return;
+      }
+      const release = async () => { try { await unsub(); } catch {} };
+      if (!current()) return release();
+      unsubs.push(release);
+      if (scope !== 'user') return;
+      this.store.status = 'synced';
+      if (this.prefsDirty?.size && !this.prefsTimer && !this.prefsSaving) { this.prefsFailed = false; void this.savePrefs(); }
+      this.queue();
+    };
+    void sub('user','frontend/subscribe_user_data');
+    void sub('system','frontend/subscribe_system_data');
   }
-  stopPrefs() { (this.prefsUnsubs || []).forEach(u=>{ try { u(); } catch {} }); this.prefsUnsubs = []; this.prefsConn = null; }
+  stopPrefs() {
+    const unsubs = this.prefsUnsubs || [];
+    this.prefsUnsubs = [];
+    this.prefsConn = null;
+    unsubs.forEach(release=>release());
+  }
   gotPrefs(scope,value) {
     if (scope === 'user') this.prefsSeen = true;
     const store = this.ensureStore();
