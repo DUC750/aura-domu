@@ -1347,8 +1347,6 @@
     "Wybrane": "Scelto",
     "Ważność: {n}": "Importanza: {n}",
     "Dostępne aktualizacje: {n}": "Aggiornamenti disponibili: {n}",
-    "Koniec programu: do zamknięcia": "Fine programma: fino alla chiusura",
-    "Bez tego komunikat znika po 12 godz.": "Altrimenti l’avviso scompare dopo 12 h.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Solo per amministratori. Toccando si apre Impostazioni → Aggiornamenti.",
     "Aktualizacje": "Aggiornamenti",
     "Wygląd": "Aspetto",
@@ -1500,6 +1498,9 @@
     "Kula i orbita": "Sfera e anelli",
     "Stacja i pogoda": "Stazione e meteo",
     "Horyzont": "Orizzonte",
-    "Minimalny": "Minimale"
+    "Minimalny": "Minimale",
+    "Czas komunikatu AGD": "Durata avviso elettrodomestico",
+    "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Per quanto resta l’avviso di fine programma. Aprire lo sportello lo chiude subito.",
+    "Do zamknięcia": "Fino alla chiusura"
   }
 }

@@ -52,8 +52,9 @@ test('piktogramy pogody: wszystkie 15 stanów HA jako cienka linia 48×48 z pale
   assert.match(css, /--wx-sun:#e3a25e;--wx-bolt:#d9a43d/);
   assert.match(css, /\.stage-forecast\{[^}]*justify-self:start[^}]*background:none;border:0;box-shadow:none/);
   assert.match(css, /\.sf-day\[data-today=true\] \.sf-dow\{color:var\(--accent\)/);
-  // na telefonie (<=480px) 5-dniowa prognoza jest ukryta
-  assert.match(css, /@media\(max-width:480px\)\{[\s\S]*?\.stage\[data-forecast\] \.stage-forecast\{display:none!important\}/);
+  // na telefonie (<=480px) 5-dniowa prognoza i komunikaty w scenie są ukryte; na szerszych ekranach ukrywa się pasek #notices
+  assert.match(css, /@media\(max-width:480px\)\{[\s\S]*?:is\(\.stage-forecast,\.stage-notices\)\{display:none!important\}/);
+  assert.match(css, /@media\(min-width:481px\)\{[\s\S]*?#home\[data-stage-notices\] #notices\{display:none\}/);
 });
 
 test('Dom: prognoza pokazuje maksymalnie 5 dni, oznacza Dziś akcentem, zaokrągla max/min i chowa brakującą min', () => {
@@ -206,4 +207,113 @@ test('Dom: render() na zakładce Dom uruchamia subskrypcję dziennej prognozy po
   assert.equal(wxSubs[0].forecast_type, 'daily');
   c.unsubscribeForecast();
   c.unsubscribeNotices?.();
+});
+
+test('Dom: przełącznik 5-dniowej prognozy pod trybikiem „Dostosuj” i zapis na koncie HA', () => {
+  const hass = makeHass({
+    entities: [{id:'weather.dom', name:'Pogoda', state:'sunny', attrs:{temperature:20, supported_features:1}}],
+  });
+  const c = cardWith(hass, {});
+  c.queue = () => {};
+  c.snapshot = {mood:'calm'};
+  c.forecast = {daily: daysFromToday(5)};
+  assert.equal(c.homeForecastOn(), true);
+  assert.match(c.tabEditTools('home', []), /data-act="tab-forecast" data-val="home" aria-pressed="true"/);
+  assert.ok(c.stageForecastHTML(false).length > 0);
+
+  // kliknięcie wyłącza prognozę i zapisuje noforecast w tab_tiles.home
+  const btn = {dataset:{act:'tab-forecast', val:'home'}, closest: sel => sel === 'button' ? btn : null};
+  c.click({target:btn, preventDefault(){}, stopPropagation(){}});
+  assert.equal(c.homeForecastOn(), false);
+  assert.equal(c.stageForecastHTML(false), '');
+  assert.match(c.tabEditTools('home', []), /data-act="tab-forecast" data-val="home" aria-pressed="false"/);
+
+  // przywrócenie domyślnych włącza prognozę z powrotem
+  c.editTabTile('home', 'reset');
+  assert.equal(c.homeForecastOn(), true);
+  assert.ok(c.stageForecastHTML(false).length > 0);
+
+  // YAML home_forecast: false wyłącza prognozę
+  const off = cardWith(hass, {home_forecast:false});
+  off.snapshot = {mood:'calm'};
+  off.forecast = {daily: daysFromToday(5)};
+  assert.equal(off.homeForecastOn(), false);
+  assert.equal(off.stageForecastHTML(false), '');
+});
+
+test('Dom: komunikaty zastępują 5-dniową prognozę w scenie, skalują się 1→4 i po zamknięciu wraca prognoza', () => {
+  const hass = makeHass({
+    entities: [{id:'weather.dom', name:'Pogoda', state:'sunny', attrs:{temperature:20, supported_features:1}}],
+  });
+  const c = cardWith(hass, {});
+  c.queue = () => {};
+  c.tick = () => {};
+  c.ui = {page:'home', area:'', event:null};
+  c.snapshot = {mood:'calm', hue:30, tempo:6, caption:'Spokojnie', chips:[], brief:'Spokojnie', weather:'Słonecznie, 20°', power:''};
+  c.forecast = {daily: daysFromToday(5)};
+
+  const stageAttrs = new Set(), homeAttrs = new Set();
+  const fcEl = {hidden:true, innerHTML:''};
+  const snEl = {hidden:true, innerHTML:'', dataset:{}};
+  const stage = {dataset:{}, style:{setProperty(){}}, toggleAttribute(n, on) { if (on) stageAttrs.add(n); else stageAttrs.delete(n); }};
+  const homeEl = {toggleAttribute(n, on) { if (on) homeAttrs.add(n); else homeAttrs.delete(n); }};
+  const dummy = {hidden:false, textContent:'', innerHTML:'', dataset:{}, setAttribute(){}, classList:{toggle(){}, remove(){}, add(){}}, offsetWidth:0};
+  const map = {'.stage':stage, '#stage-forecast':fcEl, '#stage-notices':snEl, '#home':homeEl};
+  c.shadowRoot = {querySelector: sel => map[sel] || dummy, querySelectorAll: () => []};
+
+  const makeNotes = n => Array.from({length:n}, (_, i) => ({
+    key:`open:${i}`, glyph:'door', title:`Okno ${i + 1}`, text:'od 10 min', kind:'open', sev:i === 0 ? 'alert' : 'warn', go:'security', dismiss:`open:${i}`,
+  }));
+
+  // 0 komunikatów: widać prognozę, brak komunikatów w scenie
+  c.homeNotices = [];
+  c.renderStage();
+  assert.equal(fcEl.hidden, false);
+  assert.equal(snEl.hidden, true);
+  assert.equal(stageAttrs.has('data-forecast'), true);
+  assert.equal(stageAttrs.has('data-notices'), false);
+  assert.equal(homeAttrs.has('data-stage-notices'), false);
+
+  // 1 komunikat: prognoza znika, pojawia się 1 duży kafelek z przyciskiem Pokaż i ×
+  c.homeNotices = makeNotes(1);
+  c.renderStage();
+  assert.equal(fcEl.hidden, true);
+  assert.equal(snEl.hidden, false);
+  assert.equal(snEl.dataset.count, '1');
+  assert.equal(stageAttrs.has('data-forecast'), false);
+  assert.equal(stageAttrs.has('data-notices'), true);
+  assert.equal(homeAttrs.has('data-stage-notices'), true);
+  assert.match(snEl.innerHTML, /class="mini" data-go="security"/);
+  assert.match(snEl.innerHTML, /data-act="notice-off"/);
+
+  // 3 komunikaty: kompaktowe wiersze z klikalnym .sn-hit i przyciskiem mini-only dla trybu Mała
+  c.homeNotices = makeNotes(3);
+  c.renderStage();
+  assert.equal(snEl.dataset.count, '3');
+  assert.equal((snEl.innerHTML.match(/class="notice sn"/g) || []).length, 3);
+  assert.match(snEl.innerHTML, /class="sn-hit"/);
+  assert.match(snEl.innerHTML, /sn-more mini-only/);
+
+  // 6 komunikatów: maksymalnie 4 wiersze w scenie + widoczny przycisk „Pokaż wszystkie (6)”
+  c.homeNotices = makeNotes(6);
+  c.renderStage();
+  assert.equal(snEl.dataset.count, '4');
+  assert.equal((snEl.innerHTML.match(/class="notice sn"/g) || []).length, 4);
+  assert.match(snEl.innerHTML, /data-act="stage-notices-all"[^>]*>Pokaż wszystkie \(6\)/);
+  assert.doesNotMatch(snEl.innerHTML, /mini-only/);
+
+  // podczas zdarzenia na scenie (awake): oba znikają ze sceny, #home zdejmuje data-stage-notices
+  c.ui.event = {kind:'bell', title:'Dzwonek'};
+  c.renderStage();
+  assert.equal(snEl.hidden, true);
+  assert.equal(fcEl.hidden, true);
+  assert.equal(homeAttrs.has('data-stage-notices'), false);
+
+  // po zakończeniu zdarzenia i zamknięciu komunikatów: wraca 5-dniowa prognoza
+  c.ui.event = null;
+  c.homeNotices = [];
+  c.renderStage();
+  assert.equal(snEl.hidden, true);
+  assert.equal(fcEl.hidden, false);
+  assert.equal(stageAttrs.has('data-forecast'), true);
 });

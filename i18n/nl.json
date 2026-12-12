@@ -1347,8 +1347,6 @@
     "Wybrane": "Gekozen",
     "Ważność: {n}": "Belang: {n}",
     "Dostępne aktualizacje: {n}": "Updates beschikbaar: {n}",
-    "Koniec programu: do zamknięcia": "Programma klaar: tot wegklikken",
-    "Bez tego komunikat znika po 12 godz.": "Anders verdwijnt de melding na 12 uur.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Alleen voor beheerders. Tikken opent Instellingen → Updates.",
     "Aktualizacje": "Updates",
     "Wygląd": "Weergave",
@@ -1500,6 +1498,9 @@
     "Kula i orbita": "Bol en ringen",
     "Stacja i pogoda": "Station en weer",
     "Horyzont": "Horizon",
-    "Minimalny": "Minimaal"
+    "Minimalny": "Minimaal",
+    "Czas komunikatu AGD": "Duur van apparaatmelding",
+    "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Hoelang de melding van een afgelopen programma blijft staan. De deur openen wist hem direct.",
+    "Do zamknięcia": "Tot sluiten"
   }
 }

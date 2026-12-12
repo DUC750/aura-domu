@@ -1348,8 +1348,6 @@
     "Wybrane": "Ales",
     "Ważność: {n}": "Importanță: {n}",
     "Dostępne aktualizacje: {n}": "Actualizări disponibile: {n}",
-    "Koniec programu: do zamknięcia": "Program terminat: până la închidere",
-    "Bez tego komunikat znika po 12 godz.": "Altfel notificarea dispare după 12 h.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Doar pentru administratori. Atingerea deschide Setări → Actualizări.",
     "Aktualizacje": "Actualizări",
     "Wygląd": "Aspect",
@@ -1501,6 +1499,9 @@
     "Kula i orbita": "Sferă și inele",
     "Stacja i pogoda": "Stație și meteo",
     "Horyzont": "Orizont",
-    "Minimalny": "Minimal"
+    "Minimalny": "Minimal",
+    "Czas komunikatu AGD": "Durata notificării electrocasnic",
+    "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Cât timp rămâne notificarea de sfârșit de program. Deschiderea ușii o închide imediat.",
+    "Do zamknięcia": "Până la închidere"
   }
 }

@@ -1351,8 +1351,6 @@
     "Wybrane": "Zvolené",
     "Ważność: {n}": "Dôležitosť: {n}",
     "Dostępne aktualizacje: {n}": "Dostupné aktualizácie: {n}",
-    "Koniec programu: do zamknięcia": "Koniec programu: do zatvorenia",
-    "Bez tego komunikat znika po 12 godz.": "Inak upozornenie zmizne po 12 h.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Len pre správcov. Ťuknutie otvorí Nastavenia → Aktualizácie.",
     "Aktualizacje": "Aktualizácie",
     "Wygląd": "Vzhľad",
@@ -1504,6 +1502,9 @@
     "Kula i orbita": "Guľa a obežné dráhy",
     "Stacja i pogoda": "Stanica a počasie",
     "Horyzont": "Horizont",
-    "Minimalny": "Minimálny"
+    "Minimalny": "Minimálny",
+    "Czas komunikatu AGD": "Trvanie oznámenia spotrebiča",
+    "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Po akom čase zmizne oznámenie o konci programu. Otvorenie dvierok ho zatvorí hneď.",
+    "Do zamknięcia": "Do zavretia"
   }
 }

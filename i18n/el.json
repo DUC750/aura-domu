@@ -1347,8 +1347,6 @@
     "Wybrane": "Επιλεγμένο",
     "Ważność: {n}": "Σημασία: {n}",
     "Dostępne aktualizacje: {n}": "Διαθέσιμες ενημερώσεις: {n}",
-    "Koniec programu: do zamknięcia": "Τέλος προγράμματος: μέχρι να κλείσει",
-    "Bez tego komunikat znika po 12 godz.": "Αλλιώς η ειδοποίηση χάνεται μετά από 12 ώρες.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Μόνο για διαχειριστές. Το πάτημα ανοίγει Ρυθμίσεις → Ενημερώσεις.",
     "Aktualizacje": "Ενημερώσεις",
     "Wygląd": "Εμφάνιση",
@@ -1500,6 +1498,9 @@
     "Kula i orbita": "Σφαίρα και δακτύλιοι",
     "Stacja i pogoda": "Σταθμός και καιρός",
     "Horyzont": "Ορίζοντας",
-    "Minimalny": "Μινιμαλιστικό"
+    "Minimalny": "Μινιμαλιστικό",
+    "Czas komunikatu AGD": "Διάρκεια ειδοποίησης συσκευής",
+    "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Πόσο μένει η ειδοποίηση τέλους προγράμματος. Το άνοιγμα της πόρτας την κλείνει αμέσως.",
+    "Do zamknięcia": "Μέχρι κλείσιμο"
   }
 }

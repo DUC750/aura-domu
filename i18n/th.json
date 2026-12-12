@@ -1347,8 +1347,6 @@
     "Wybrane": "เลือกแล้ว",
     "Ważność: {n}": "ความสำคัญ: {n}",
     "Dostępne aktualizacje: {n}": "มีอัปเดต: {n}",
-    "Koniec programu: do zamknięcia": "โปรแกรมเสร็จ: จนกว่าจะปิด",
-    "Bez tego komunikat znika po 12 godz.": "มิฉะนั้นข้อความแจ้งจะหายไปหลัง 12 ชม.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "สำหรับผู้ดูแลระบบเท่านั้น แตะเพื่อเปิด การตั้งค่า → อัปเดต",
     "Aktualizacje": "อัปเดต",
     "Wygląd": "รูปลักษณ์",
@@ -1500,6 +1498,9 @@
     "Kula i orbita": "ลูกแก้วและวงแหวน",
     "Stacja i pogoda": "สถานีและสภาพอากาศ",
     "Horyzont": "ขอบฟ้า",
-    "Minimalny": "มินิมอล"
+    "Minimalny": "มินิมอล",
+    "Czas komunikatu AGD": "ระยะเวลาแจ้งเตือนเครื่องใช้ไฟฟ้า",
+    "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "ระยะเวลาที่แสดงแจ้งเตือนเมื่อจบโปรแกรม การเปิดประตูเครื่องจะปิดแจ้งเตือนทันที",
+    "Do zamknięcia": "จนกว่าจะปิด"
   }
 }

@@ -1350,8 +1350,6 @@
     "Usuń komunikat: {n}": "Удалить уведомление: {n}",
     "Nie udało się usunąć komunikatu.": "Не удалось удалить уведомление.",
     "Dostępne aktualizacje: {n}": "Доступны обновления: {n}",
-    "Koniec programu: do zamknięcia": "Программа завершена: до закрытия",
-    "Bez tego komunikat znika po 12 godz.": "Иначе уведомление исчезнет через 12 ч.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Только для администраторов. Нажатие открывает Настройки → Обновления.",
     "Aktualizacje": "Обновления",
     "Wygląd": "Внешний вид",
@@ -1503,6 +1501,9 @@
     "Kula i orbita": "Сфера и кольца",
     "Stacja i pogoda": "Станция и погода",
     "Horyzont": "Горизонт",
-    "Minimalny": "Минимальный"
+    "Minimalny": "Минимальный",
+    "Czas komunikatu AGD": "Длительность уведомления техники",
+    "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Сколько держится уведомление об окончании программы. Открытие дверцы сразу его закрывает.",
+    "Do zamknięcia": "До закрытия"
   }
 }

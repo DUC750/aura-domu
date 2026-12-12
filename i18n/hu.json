@@ -1382,8 +1382,6 @@
     "Informacja": "Infó",
     "Aktualizacje": "Frissítések",
     "Dostępne aktualizacje: {n}": "Elérhető frissítések: {n}",
-    "Koniec programu: do zamknięcia": "Program vége: zárásig megmarad",
-    "Bez tego komunikat znika po 12 godz.": "Enélkül a közlemény 12 óra után eltűnik.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Csak rendszergazdáknak. Koppintásra megnyílik: Beállítások → Frissítések.",
     "Ważne": "Fontos",
     "Wybrane": "Kiválasztva",
@@ -1500,6 +1498,9 @@
     "Kula i orbita": "Gömb és gyűrűk",
     "Stacja i pogoda": "Állomás és időjárás",
     "Horyzont": "Horizont",
-    "Minimalny": "Minimális"
+    "Minimalny": "Minimális",
+    "Czas komunikatu AGD": "Háztartási gép értesítés ideje",
+    "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Meddig marad látható a program vége értesítés. Az ajtó kinyitása azonnal bezárja.",
+    "Do zamknięcia": "Bezárásig"
   }
 }

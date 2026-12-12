@@ -1347,8 +1347,6 @@
     "Wybrane": "Gewählt",
     "Ważność: {n}": "Wichtigkeit: {n}",
     "Dostępne aktualizacje: {n}": "Updates verfügbar: {n}",
-    "Koniec programu: do zamknięcia": "Gerät fertig: bis zum Wegklicken",
-    "Bez tego komunikat znika po 12 godz.": "Sonst verschwindet der Hinweis nach 12 Std.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Nur für Administratoren. Antippen öffnet Einstellungen → Updates.",
     "Aktualizacje": "Updates",
     "Wygląd": "Aussehen",
@@ -1500,6 +1498,9 @@
     "Kula i orbita": "Kugel und Ringe",
     "Stacja i pogoda": "Station und Wetter",
     "Horyzont": "Horizont",
-    "Minimalny": "Minimal"
+    "Minimalny": "Minimal",
+    "Czas komunikatu AGD": "Dauer der Geräte-Meldung",
+    "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Wie lange die Meldung zum Programmende bleibt. Das Öffnen der Tür schließt sie sofort.",
+    "Do zamknięcia": "Bis zum Schließen"
   }
 }

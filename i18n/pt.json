@@ -1347,8 +1347,6 @@
     "Usuń komunikat: {n}": "Remover notificação: {n}",
     "Nie udało się usunąć komunikatu.": "Não foi possível remover a notificação.",
     "Dostępne aktualizacje: {n}": "Atualizações disponíveis: {n}",
-    "Koniec programu: do zamknięcia": "Programa terminado: até fechar",
-    "Bez tego komunikat znika po 12 godz.": "Caso contrário, o aviso desaparece após 12 h.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Só para administradores. Tocar abre Definições → Atualizações.",
     "Aktualizacje": "Atualizações",
     "Wygląd": "Aspeto",
@@ -1500,6 +1498,9 @@
     "Kula i orbita": "Esfera e anéis",
     "Stacja i pogoda": "Estação e tempo",
     "Horyzont": "Horizonte",
-    "Minimalny": "Minimalista"
+    "Minimalny": "Minimalista",
+    "Czas komunikatu AGD": "Duração do aviso do eletrodoméstico",
+    "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Quanto tempo fica o aviso de fim de programa. Abrir a porta fecha-o de imediato.",
+    "Do zamknięcia": "Até fechar"
   }
 }

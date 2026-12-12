@@ -1347,8 +1347,6 @@
     "Wybrane": "Choisi",
     "Ważność: {n}": "Importance : {n}",
     "Dostępne aktualizacje: {n}": "Mises à jour disponibles : {n}",
-    "Koniec programu: do zamknięcia": "Fin de programme : jusqu’à fermeture",
-    "Bez tego komunikat znika po 12 godz.": "Sinon l’alerte disparaît après 12 h.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Réservé aux administrateurs. Un appui ouvre Paramètres → Mises à jour.",
     "Aktualizacje": "Mises à jour",
     "Wygląd": "Apparence",
@@ -1500,6 +1498,9 @@
     "Kula i orbita": "Sphère et anneaux",
     "Stacja i pogoda": "Station et météo",
     "Horyzont": "Horizon",
-    "Minimalny": "Minimal"
+    "Minimalny": "Minimal",
+    "Czas komunikatu AGD": "Durée de la notification d’appareil",
+    "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Durée d’affichage de la fin de programme. L’ouverture de la porte l’efface aussitôt.",
+    "Do zamknięcia": "Jusqu’à fermeture"
   }
 }

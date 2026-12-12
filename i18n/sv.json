@@ -1312,8 +1312,6 @@
     "Wybrane": "Valt",
     "Ważność: {n}": "Vikt: {n}",
     "Dostępne aktualizacje: {n}": "Uppdateringar tillgängliga: {n}",
-    "Koniec programu: do zamknięcia": "Program klart: tills det stängs",
-    "Bez tego komunikat znika po 12 godz.": "Annars försvinner aviseringen efter 12 h.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Endast för administratörer. Ett tryck öppnar Inställningar → Uppdateringar.",
     "Aktualizacje": "Uppdateringar",
     "Wygląd": "Utseende",
@@ -1465,7 +1463,10 @@
     "Kula i orbita": "Klot och ringar",
     "Stacja i pogoda": "Station och väder",
     "Horyzont": "Horisont",
-    "Minimalny": "Minimal"
+    "Minimalny": "Minimal",
+    "Czas komunikatu AGD": "Visningstid för vitvarumeddelande",
+    "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Hur länge meddelandet om avslutat program visas. Att öppna luckan stänger det direkt.",
+    "Do zamknięcia": "Tills stängt"
   },
   "countries": {
     "Australia": "Australien",

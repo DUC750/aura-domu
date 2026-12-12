@@ -18,7 +18,7 @@ const setup = ({admin = true} = {}) => {
     ],
   });
   hass.user = {...(hass.user || {}), is_admin:admin};
-  hass.states['sensor.waschmaschine_state'].last_changed = ago(30);
+  hass.states['sensor.waschmaschine_state'].last_changed = ago(10);
   return hass;
 };
 const card = (config = {}, opts) => {
@@ -73,11 +73,30 @@ test('koniec programu: zostaje, gdy czujnik po kilku minutach wraca do „off”
   assert.ok(!kinds(c).includes('done'));
 });
 
-test('koniec programu: po 12 godz. znika, z opcją „do zamknięcia” zostaje do ×', () => {
+test('koniec programu: domyślnie znika po 30 min, wybór 15/30/60/Do zamknięcia, otwarcie drzwiczek zamyka od razu', () => {
   let c = card();
-  setState(c, 'sensor.waschmaschine_state', 'finished', 13 * 60);
+  assert.equal(c.doneMinutes(), 30);
+  setState(c, 'sensor.waschmaschine_state', 'finished', 31);
   assert.ok(!kinds(c).includes('done'));
+  setState(c, 'sensor.waschmaschine_state', 'finished', 20);
+  assert.ok(kinds(c).includes('done'));
+
+  // wybór 15 min: po 20 min znika
+  c.setPrefs(q=>{ q.ui.notice_done_min = 15; });
+  assert.equal(c.doneMinutes(), 15);
+  assert.ok(!kinds(c).includes('done'));
+  // wybór 1 godz.: po 45 min nadal jest, po 65 min znika
+  c.setPrefs(q=>{ q.ui.notice_done_min = 60; });
+  setState(c, 'sensor.waschmaschine_state', 'finished', 45);
+  assert.ok(kinds(c).includes('done'));
+  setState(c, 'sensor.waschmaschine_state', 'finished', 65);
+  assert.ok(!kinds(c).includes('done'));
+  // wybór Do zamknięcia (0) lub stary YAML done_keep:true zostaje do ×
+  c.setPrefs(q=>{ q.ui.notice_done_min = 0; });
+  assert.ok(kinds(c).includes('done'));
+
   c = card({notices:{done_keep:true}});
+  assert.equal(c.doneMinutes(), 0);
   setState(c, 'sensor.waschmaschine_state', 'finished', 13 * 60);
   assert.ok(kinds(c).includes('done'));
   setState(c, 'sensor.waschmaschine_state', 'off', 12 * 60);
@@ -85,8 +104,17 @@ test('koniec programu: po 12 godz. znika, z opcją „do zamknięcia” zostaje 
   assert.ok(d);
   c.dismissNotice(d.key);
   assert.ok(!kinds(c).includes('done'));
-  // Ustawienia: przełącznik źródła
-  c = card();
-  c.setPrefs(q=>{ q.ui.notice_done_keep = true; });
-  assert.equal(c.noticeOn('done_keep'), true);
+
+  // otwarcie drzwiczek AGD po zakończeniu programu natychmiast usuwa komunikat
+  const hass = setup();
+  hass.states['binary_sensor.waschmaschine_door'] = {entity_id:'binary_sensor.waschmaschine_door', state:'off', attributes:{device_class:'door'}, last_changed:ago(40)};
+  const wd = cardWith(hass, {rooms:[{id:'bad', name:'Bad', devices:[{type:'washer', name:'Waschmaschine', status:'sensor.waschmaschine_state', door:'binary_sensor.waschmaschine_door'}]}]});
+  wd.queue = () => {};
+  assert.ok(kinds(wd).includes('done'));
+  // otwarcie drzwiczek (state = on)
+  setState(wd, 'binary_sensor.waschmaschine_door', 'on', 1);
+  assert.ok(!kinds(wd).includes('done'));
+  // nawet po ponownym zamknięciu drzwiczek (zmiana po zakończeniu programu) komunikat nie wraca
+  setState(wd, 'binary_sensor.waschmaschine_door', 'off', 0);
+  assert.ok(!kinds(wd).includes('done'));
 });

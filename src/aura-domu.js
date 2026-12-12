@@ -158,9 +158,9 @@ button.state-chip{cursor:pointer;font:inherit;font-size:11px;min-height:28px}
 .weather{display:flex;align-items:center;gap:8px}
 .weather svg{width:16px;height:16px;color:var(--signal)}
 .weather:empty{display:none}
-.stage[data-forecast]{grid-template-columns:minmax(215px,.74fr) auto minmax(240px,1fr);column-gap:10px}
-.stage[data-forecast] .stage-copy{padding:34px 0 68px clamp(24px,3vw,41px)}
-.stage[data-forecast] .clock{font-size:clamp(54px,7.6vw,102px)}
+.stage:is([data-forecast],[data-notices]){grid-template-columns:minmax(215px,.74fr) auto minmax(240px,1fr);column-gap:10px}
+.stage:is([data-forecast],[data-notices]) .stage-copy{padding:34px 0 68px clamp(24px,3vw,41px)}
+.stage:is([data-forecast],[data-notices]) .clock{font-size:clamp(54px,7.6vw,102px)}
 .stage-forecast{position:relative;z-index:2;align-self:center;justify-self:start;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(50px,64px);gap:6px;padding:0 6px 96px;background:none;border:0;box-shadow:none;border-radius:16px;text-align:center;min-width:0;max-width:100%}
 .stage-forecast:hover .sf-day{transform:translateY(-1px)}
 .sf-day{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;transition:transform .2s ease}
@@ -170,6 +170,37 @@ button.state-chip{cursor:pointer;font:inherit;font-size:11px;min-height:28px}
 .sf-temps{display:flex;flex-direction:column;align-items:center;gap:1px;font-variant-numeric:tabular-nums;line-height:1.18}
 .sf-hi{font-size:14.5px;font-weight:600;color:var(--ink)}
 .sf-lo{font-size:12px;font-weight:450;color:var(--muted)}
+.stage-notices{position:relative;z-index:2;align-self:center;justify-self:start;display:flex;flex-direction:column;gap:8px;width:min(360px,100%);padding:12px 4px 58px;min-width:0}
+.stage-notices .sn{width:100%;min-width:0;animation:rise .28s ease both}
+.stage-notices[data-count='1'] .sn{min-height:76px;padding:14px 14px 14px 16px;gap:13px;border-radius:20px}
+.stage-notices[data-count='1'] .notice-ico{width:40px;height:40px;border-radius:13px}
+.stage-notices[data-count='1'] .notice-ico svg{width:20px;height:20px}
+.stage-notices[data-count='1'] .notice-txt b{font-size:15px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.stage-notices[data-count='1'] .notice-txt small{font-size:12.5px}
+.stage-notices[data-count='2']{gap:8px}
+.stage-notices[data-count='2'] .sn{min-height:56px;padding:10px 10px 10px 12px;gap:10px;border-radius:17px}
+.stage-notices[data-count='2'] .notice-ico{width:32px;height:32px;border-radius:10px}
+.stage-notices[data-count='2'] .notice-txt b{font-size:13.5px}
+.stage-notices[data-count='2'] .notice-txt small{font-size:11.5px;-webkit-line-clamp:1}
+.stage-notices[data-count='3'],.stage-notices[data-count='4']{gap:6px}
+.stage-notices[data-count='3'] .sn{min-height:42px;padding:6px 8px 6px 10px;gap:8px;border-radius:14px}
+.stage-notices[data-count='3'] .notice-ico{width:26px;height:26px;border-radius:9px}
+.stage-notices[data-count='3'] .notice-ico svg{width:14px;height:14px}
+.stage-notices[data-count='3'] .notice-txt b{font-size:12.5px}
+.stage-notices[data-count='3'] .notice-txt small{font-size:11px;-webkit-line-clamp:1}
+.stage-notices[data-count='3'] .round{width:28px;height:28px;font-size:14px}
+.stage-notices[data-count='4']{gap:5px}
+.stage-notices[data-count='4'] .sn{min-height:36px;padding:5px 7px 5px 9px;gap:7px;border-radius:13px}
+.stage-notices[data-count='4'] .notice-ico{width:24px;height:24px;border-radius:8px}
+.stage-notices[data-count='4'] .notice-ico svg{width:13px;height:13px}
+.stage-notices[data-count='4'] .notice-txt{flex-direction:row;align-items:baseline;gap:6px}
+.stage-notices[data-count='4'] .notice-txt b{font-size:12px}
+.stage-notices[data-count='4'] .notice-txt small{font-size:10.5px;white-space:nowrap;-webkit-line-clamp:1;flex-shrink:2;text-overflow:ellipsis}
+.stage-notices[data-count='4'] .round{width:26px;height:26px;font-size:13px}
+.sn-hit{flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;cursor:pointer}
+.sn-more{align-self:flex-start;min-height:28px;padding:4px 11px;font-size:11.5px;margin-top:1px}
+.sn-more.mini-only{display:none}
+.edit-tools .mini[aria-pressed=true]{color:var(--accent);background:var(--concave);border-color:transparent;box-shadow:var(--sunken-sm)}
 .orb-zone{position:relative;display:grid;place-items:center;min-height:377px;margin-right:10px;isolation:isolate}
 .orbit{position:absolute;width:min(93%,424px);aspect-ratio:1;pointer-events:none;overflow:visible;color:var(--muted);opacity:.59;transform:rotate(-14deg);transition:transform .8s cubic-bezier(.2,.75,.2,1),opacity .55s}
 .stage[data-awake=true] .orbit{transform:rotate(19deg) scale(1.07);opacity:.28}
@@ -1164,54 +1195,69 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
   .aura[data-mini] .stage-copy:not(.is-event) #summary{grid-column:1 / -1;margin-top:6px}
   .aura[data-mini] .stage-foot{left:26px;min-height:38px}
 }
+@media(min-width:481px){
+  .aura:not([data-header=hidden]) #home[data-stage-notices] #notices{display:none}
+}
 @media(min-width:951px){
-  .aura[data-fit] .stage[data-forecast] .clock{font-size:clamp(46px,min(7.6vw,calc(var(--stage-h) * .27)),102px)}
-  .aura[data-short] .stage[data-forecast]{grid-template-columns:minmax(210px,.82fr) auto minmax(180px,.82fr)}
-  .aura[data-short] .stage[data-forecast] .stage-copy{padding:14px 0 52px 32px}
+  .aura[data-fit] .stage:is([data-forecast],[data-notices]) .clock{font-size:clamp(46px,min(7.6vw,calc(var(--stage-h) * .27)),102px)}
+  .aura[data-short] .stage:is([data-forecast],[data-notices]){grid-template-columns:minmax(210px,.82fr) auto minmax(180px,.82fr)}
+  .aura[data-short] .stage:is([data-forecast],[data-notices]) .stage-copy{padding:14px 0 52px 32px}
   .aura[data-short] .stage-forecast{grid-auto-columns:minmax(44px,56px);gap:4px;padding:0 4px 68px}
   .aura[data-short] .stage-forecast .wx-ico{width:32px;height:32px}
   .aura[data-short] .stage-forecast .sf-day{gap:4px}
-  .aura[data-mini] .stage[data-forecast]{grid-template-columns:minmax(235px,.86fr) auto minmax(150px,.74fr)}
-  .aura[data-mini] .stage[data-forecast] .stage-copy{padding:12px 0 46px 26px}
-  .aura[data-mini] .stage[data-forecast] .clock{font-size:58px}
+  .aura[data-short] .stage-notices{width:min(330px,100%);padding:8px 4px 48px;gap:5px}
+  .aura[data-mini] .stage:is([data-forecast],[data-notices]){grid-template-columns:minmax(235px,.86fr) auto minmax(150px,.74fr)}
+  .aura[data-mini] .stage:is([data-forecast],[data-notices]) .stage-copy{padding:12px 0 46px 26px}
+  .aura[data-mini] .stage:is([data-forecast],[data-notices]) .clock{font-size:58px}
   .aura[data-mini] .stage-forecast{grid-auto-columns:minmax(40px,50px);gap:3px;padding:0 4px 54px}
   .aura[data-mini] .stage-forecast .sf-day{gap:2px}
   .aura[data-mini] .stage-forecast .sf-dow{font-size:10px}
   .aura[data-mini] .stage-forecast .wx-ico{width:26px;height:26px}
   .aura[data-mini] .stage-forecast .sf-hi{font-size:12.5px}
   .aura[data-mini] .stage-forecast .sf-lo{font-size:10.5px}
+  .aura[data-mini] .stage-notices{width:min(285px,100%);padding:6px 4px 42px;gap:4px}
+  .aura[data-mini] .stage-notices .sn{min-height:36px;padding:5px 7px 5px 9px;gap:7px;border-radius:13px}
+  .aura[data-mini] .stage-notices .notice-ico{width:24px;height:24px;border-radius:8px}
+  .aura[data-mini] .stage-notices .notice-ico svg{width:13px;height:13px}
+  .aura[data-mini] .stage-notices .notice-txt b{font-size:12px}
+  .aura[data-mini] .stage-notices .notice-txt small{font-size:10.5px;-webkit-line-clamp:1}
+  .aura[data-mini] .stage-notices .round{width:26px;height:26px;font-size:13px}
+  .aura[data-mini] .stage-notices .sn:nth-of-type(n+3){display:none}
+  .aura[data-mini] .stage-notices .sn-more.mini-only{display:inline-flex}
 }
 @media(min-width:760px) and (max-width:1080px){
-  .aura[data-nav=side] .stage[data-forecast]{grid-template-columns:.87fr 1.13fr;column-gap:0}
-  .aura[data-nav=side][data-short] .stage[data-forecast]{grid-template-columns:1.5fr .7fr}
-  .aura[data-nav=side][data-mini] .stage[data-forecast]{grid-template-columns:1fr 190px}
-  .aura[data-nav=side] .stage[data-forecast] .stage-copy{padding-bottom:10px}
-  .aura[data-nav=side] .stage[data-forecast] .orb-zone{min-height:190px}
-  .aura[data-nav=side][data-mini] .stage[data-forecast] .orb-zone{min-height:112px}
-  .aura[data-nav=side] .stage[data-forecast] .stage-forecast{grid-column:1 / -1;justify-self:stretch;grid-auto-columns:minmax(0,1fr);padding:0 24px 58px}
-  .aura[data-nav=side][data-mini] .stage[data-forecast] .stage-forecast{padding:0 24px 46px}
+  .aura[data-nav=side] .stage:is([data-forecast],[data-notices]){grid-template-columns:.87fr 1.13fr;column-gap:0}
+  .aura[data-nav=side][data-short] .stage:is([data-forecast],[data-notices]){grid-template-columns:1.5fr .7fr}
+  .aura[data-nav=side][data-mini] .stage:is([data-forecast],[data-notices]){grid-template-columns:1fr 190px}
+  .aura[data-nav=side] .stage:is([data-forecast],[data-notices]) .stage-copy{padding-bottom:10px}
+  .aura[data-nav=side] .stage:is([data-forecast],[data-notices]) .orb-zone{min-height:190px}
+  .aura[data-nav=side][data-mini] .stage:is([data-forecast],[data-notices]) .orb-zone{min-height:112px}
+  .aura[data-nav=side] .stage:is([data-forecast],[data-notices]) :is(.stage-forecast,.stage-notices){grid-column:1 / -1;justify-self:stretch;width:auto;padding:0 24px 58px}
+  .aura[data-nav=side] .stage[data-forecast] .stage-forecast{grid-auto-columns:minmax(0,1fr)}
+  .aura[data-nav=side][data-mini] .stage:is([data-forecast],[data-notices]) :is(.stage-forecast,.stage-notices){padding:0 24px 46px}
 }
 @media(max-width:950px){
-  .stage[data-forecast]{grid-template-columns:.87fr 1.13fr;column-gap:0}
-  .aura[data-short] .stage[data-forecast]{grid-template-columns:1.5fr .7fr}
-  .aura[data-mini] .stage[data-forecast]{grid-template-columns:1fr 190px}
-  .stage[data-forecast] .stage-copy{padding-bottom:10px}
-  .stage[data-forecast] .orb-zone{min-height:190px}
-  .aura[data-mini] .stage[data-forecast] .orb-zone{min-height:112px}
-  .stage[data-forecast] .stage-forecast{grid-column:1 / -1;justify-self:stretch;grid-auto-columns:minmax(0,1fr);padding:0 24px 60px}
-  .aura[data-mini] .stage[data-forecast] .stage-forecast{padding:0 22px 46px}
+  .stage:is([data-forecast],[data-notices]){grid-template-columns:.87fr 1.13fr;column-gap:0}
+  .aura[data-short] .stage:is([data-forecast],[data-notices]){grid-template-columns:1.5fr .7fr}
+  .aura[data-mini] .stage:is([data-forecast],[data-notices]){grid-template-columns:1fr 190px}
+  .stage:is([data-forecast],[data-notices]) .stage-copy{padding-bottom:10px}
+  .stage:is([data-forecast],[data-notices]) .orb-zone{min-height:190px}
+  .aura[data-mini] .stage:is([data-forecast],[data-notices]) .orb-zone{min-height:112px}
+  .stage:is([data-forecast],[data-notices]) :is(.stage-forecast,.stage-notices){grid-column:1 / -1;justify-self:stretch;width:auto;padding:0 24px 60px}
+  .stage[data-forecast] .stage-forecast{grid-auto-columns:minmax(0,1fr)}
+  .aura[data-mini] .stage:is([data-forecast],[data-notices]) :is(.stage-forecast,.stage-notices){padding:0 22px 46px}
 }
 @media(max-width:730px){
-  .stage[data-forecast] .orb-zone{min-height:185px}
-  .stage[data-forecast] .stage-forecast{padding:0 18px 56px}
+  .stage:is([data-forecast],[data-notices]) .orb-zone{min-height:185px}
+  .stage:is([data-forecast],[data-notices]) :is(.stage-forecast,.stage-notices){padding:0 18px 56px}
   .stage[data-forecast] .wx-ico{width:34px;height:34px}
 }
 @media(max-width:480px){
-  .stage[data-forecast]{grid-template-columns:1fr 112px}
-  .stage[data-forecast] .stage-copy{padding:14px 0 14px 15px}
-  .stage[data-forecast] .clock{font-size:44px}
-  .stage[data-forecast] .orb-zone{min-height:132px}
-  .stage[data-forecast] .stage-forecast{display:none!important}
+  .stage:is([data-forecast],[data-notices]){grid-template-columns:1fr 112px}
+  .stage:is([data-forecast],[data-notices]) .stage-copy{padding:14px 0 14px 15px}
+  .stage:is([data-forecast],[data-notices]) .clock{font-size:44px}
+  .stage:is([data-forecast],[data-notices]) .orb-zone{min-height:132px}
+  .stage:is([data-forecast],[data-notices]) :is(.stage-forecast,.stage-notices){display:none!important}
 }
 @media(min-width:951px) and (max-height:900px) and (orientation:landscape){
   .aura:not([data-header=full]) :is(.top){margin-bottom:6px}
@@ -1797,7 +1843,7 @@ const EN = {
   'Długo otwarte okna i drzwi':'Windows and doors left open','Po {n} min otwarcia':'After {n} min open','Koniec programu AGD':'Appliance finished','Pralka, suszarka, zmywarka, ekspres, piekarnik':'Washer, dryer, dishwasher, coffee machine, oven',
   'Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.':'The bar above "Now" shows only what needs attention and disappears when there is nothing. Saved: your HA account.',
   'Własne komunikaty':'Own notices','Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.':'A sensor or helper from HA, for example "Mail in the box", or a template sensor with a list of notices. The notice shows while it is on or has content.',
-  'od {n} min':'for {n} min','Informacja':'Info','Aktualizacje':'Updates','Dostępne aktualizacje: {n}':'Updates available: {n}','Koniec programu: do zamknięcia':'Appliance finished: keep until dismissed','Bez tego komunikat znika po 12 godz.':'Otherwise the notice disappears after 12 h.','Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.':'Only for administrators. Tapping opens Settings → Updates.','Ważne':'Important','Wybrane':'Chosen','Ważność: {n}':'Importance: {n}','od {n} godz.':'for {n} h','Usuń komunikat: {n}':'Dismiss notification: {n}','Nie udało się usunąć komunikatu.':'Could not dismiss the notification.',
+  'od {n} min':'for {n} min','Informacja':'Info','Aktualizacje':'Updates','Dostępne aktualizacje: {n}':'Updates available: {n}','Czas komunikatu AGD':'Appliance notice duration','Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.':'How long a finished-program notice stays. Opening the door clears it right away.','Do zamknięcia':'Until dismissed','Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.':'Only for administrators. Tapping opens Settings → Updates.','Ważne':'Important','Wybrane':'Chosen','Ważność: {n}':'Importance: {n}','od {n} godz.':'for {n} h','Usuń komunikat: {n}':'Dismiss notification: {n}','Nie udało się usunąć komunikatu.':'Could not dismiss the notification.',
   'Wygląd':'Appearance','Zaawansowane':'Advanced',
   'Dodaj kafelek':'Add tile','Ukryte kafelki':'Hidden tiles','Dodatkowe kafelki':'Extra tiles','Ukryj':'Hide',
   'Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.':'Move with arrows, hide or add a custom tile. Saved to your HA account.',
@@ -2017,6 +2063,7 @@ const cleanTabTileEntry = o => {
   if (show.length) out.show = show;
   if (add.length) out.add = add;
   if (o.noarea === true) out.noarea = true;
+  if (o.noforecast === true) out.noforecast = true;
   return Object.keys(out).length ? out : undefined;
 };
 const cleanTabTiles = v => {
@@ -2047,6 +2094,7 @@ const PREF_CLEAN = {
     : id === 'notice_sev' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,x])=>ENTITY_REF.test(k) && ['info','warn','alert'].includes(x)) ? v : undefined)
     : id === 'notice_seen' ? (Array.isArray(v) && v.length <= 40 && v.every(x=>typeof x === 'string' && x.length <= 200) ? v : undefined)
     : id === 'silent_hours' ? ([12,24,48].includes(v) ? v : undefined)
+    : id === 'notice_done_min' ? ([0,15,30,60].includes(v) ? v : undefined)
     : id === 'heat_hide' || id === 'heat_show' ? (Array.isArray(v) && v.every(x=>HEAT_TILES.includes(x)) ? [...new Set(v)] : undefined)
     : id === 'bins_today_until' ? (v === 'all' || typeof v === 'string' && /^([01]?\d|2[0-3]):[0-5]\d$/.test(v) ? v : undefined)
     : id === 'bin_kinds' ? cleanBinKinds(v)
@@ -3049,6 +3097,7 @@ class AuraDomu extends HTMLElement {
     this.unsubscribeForecast();
     this.unsubscribeNotices();
     clearTimeout(this.noticeTimer);
+    clearTimeout(this.doneNoticeTimer);
     for (const type of ['pointerdown','pointermove','keydown','wheel']) window.removeEventListener(type,this.onActivity);
     document.removeEventListener('visibilitychange',this.onVisibility);
     clearTimeout(this.idleTimer);
@@ -3131,7 +3180,10 @@ class AuraDomu extends HTMLElement {
   // tryb „Dostosuj” na zakładkach (zapis w koncie HA: kolejność, ukrycia i własne kafelki z encji)
   tabCustom(tab) {
     const c = OWN_TABS.includes(tab) ? this.ownTabs()[tab]?.tiles : this.uiPrefs().tab_tiles?.[tab];
-    return {order:Array.isArray(c?.order) ? [...c.order] : [],hide:Array.isArray(c?.hide) ? [...c.hide] : [],show:Array.isArray(c?.show) ? [...c.show] : [],add:Array.isArray(c?.add) ? [...c.add] : [],noarea:c?.noarea === true};
+    return {order:Array.isArray(c?.order) ? [...c.order] : [],hide:Array.isArray(c?.hide) ? [...c.hide] : [],show:Array.isArray(c?.show) ? [...c.show] : [],add:Array.isArray(c?.add) ? [...c.add] : [],noarea:c?.noarea === true,noforecast:c?.noforecast === true};
+  }
+  homeForecastOn() {
+    return !this.tabCustom('home').noforecast && this.config?.home_forecast !== false;
   }
   resolveTabGroup(tab,baseItems,{includeAdd = false} = {}) {
     const tc = this.tabCustom(tab), items = [...baseItems];
@@ -3165,9 +3217,11 @@ class AuraDomu extends HTMLElement {
       };
       if (act === 'reset') { delete all[tab]; done(); return; }
       const cur = cleanTabTileEntry(all[tab]) || {order:[],hide:[],show:[],add:[]};
-      const entry = {order:[...(cur.order || [])],hide:[...(cur.hide || [])],show:[...(cur.show || [])],add:[...(cur.add || [])],...(cur.noarea === true ? {noarea:true} : {})};
+      const entry = {order:[...(cur.order || [])],hide:[...(cur.hide || [])],show:[...(cur.show || [])],add:[...(cur.add || [])],...(cur.noarea === true ? {noarea:true} : {}),...(cur.noforecast === true ? {noforecast:true} : {})};
       if (act === 'noarea') {
         if (entry.noarea) delete entry.noarea; else entry.noarea = true;
+      } else if (act === 'noforecast') {
+        if (entry.noforecast) delete entry.noforecast; else entry.noforecast = true;
       } else if (act === 'add' && typeof key === 'string' && /^[a-z0-9_]+\.[a-z0-9_]+$/.test(key)) {
         if (!entry.add.includes(key) && entry.add.length < 30) {
           entry.add.push(key);
@@ -3280,9 +3334,10 @@ class AuraDomu extends HTMLElement {
     }
   }
   tabEditTools(tab,hiddenItems = []) {
-    const tc = this.tabCustom(tab), hasCustom = Boolean(tc.order.length || tc.hide.length || tc.show.length || tc.add.length || tc.noarea);
+    const tc = this.tabCustom(tab), hasCustom = Boolean(tc.order.length || tc.hide.length || tc.show.length || tc.add.length || tc.noarea || tc.noforecast);
+    const fcBtn = tab === 'home' && this.config?.home_forecast !== false ? `<button class="mini" data-act="tab-forecast" data-val="home" aria-pressed="${this.homeForecastOn()}">${icon('weather')}${escapeHTML(T('Prognoza na 5 dni'))}</button>` : '';
     return `<div class="edit-tools"><p class="edit-hint">${escapeHTML(T('Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.'))}</p>
-      <div class="device-actions"><button class="mini" data-act="tab-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${tc.add.length && !OWN_TABS.includes(tab) ? `<button class="mini" data-act="tab-area" data-val="${escapeHTML(tab)}" aria-pressed="${!tc.noarea}">${icon('rooms')}${escapeHTML(T(tc.noarea ? 'Pokaż nazwy obszarów' : 'Ukryj nazwy obszarów'))}</button>` : ''}${hasCustom && !OWN_TABS.includes(tab) ? `<button class="mini" data-act="tab-reset" data-val="${escapeHTML(tab)}">${icon('arrow')}${escapeHTML(T('Przywróć domyślne'))}</button>` : ''}<button class="mini" data-act="tab-edit" data-val="${escapeHTML(tab)}">${escapeHTML(T('Zakończ'))}</button></div>
+      <div class="device-actions"><button class="mini" data-act="tab-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${fcBtn}${tc.add.length && !OWN_TABS.includes(tab) ? `<button class="mini" data-act="tab-area" data-val="${escapeHTML(tab)}" aria-pressed="${!tc.noarea}">${icon('rooms')}${escapeHTML(T(tc.noarea ? 'Pokaż nazwy obszarów' : 'Ukryj nazwy obszarów'))}</button>` : ''}${hasCustom && !OWN_TABS.includes(tab) ? `<button class="mini" data-act="tab-reset" data-val="${escapeHTML(tab)}">${icon('arrow')}${escapeHTML(T('Przywróć domyślne'))}</button>` : ''}<button class="mini" data-act="tab-edit" data-val="${escapeHTML(tab)}">${escapeHTML(T('Zakończ'))}</button></div>
       ${hiddenItems.length ? `<p class="note-line">${escapeHTML(T('Ukryte kafelki'))}</p><div class="device-actions">${hiddenItems.map(it=>`<button class="mini" data-act="tab-tile-show" data-tab="${escapeHTML(tab)}" data-val="${escapeHTML(it.key)}">+ ${escapeHTML(it.label)}</button>`).join('')}</div>` : ''}</div>`;
   }
   wrapEditableTile(tab,item,index,total,groupKeys,{vertical = false} = {}) {
@@ -3385,7 +3440,7 @@ class AuraDomu extends HTMLElement {
     if (mode === 'full' || innerWidth <= 950 || innerWidth <= innerHeight) { this.fitKey = ''; set(null); return; }
     // przyklejone menu jest niższe i zmienia wysokość strony: mierzymy dopiero po powrocie na górę
     if (root.hasAttribute('data-stuck')) return;
-    const key = [innerWidth,innerHeight,this.zoomNow,this.navMode(),this.homeCols(),this.lang,this.$('#presets').hidden,this.signatures['#presets'],this.signatures['.notice-list'],this.signatures['.overview'],this.signatures['#summary'],Boolean(this.signatures['#stage-forecast'])].join('\u0000');
+    const key = [innerWidth,innerHeight,this.zoomNow,this.navMode(),this.homeCols(),this.lang,this.$('#presets').hidden,this.signatures['#presets'],this.signatures['.notice-list'],this.signatures['.overview'],this.signatures['#summary'],Boolean(this.signatures['#stage-forecast']),Boolean(this.signatures['#stage-notices'])].join('\u0000');
     if (!force && key === this.fitKey) return;
     this.fitKey = key;
     const stage = this.$('.stage'), tiles = [...this.$('.overview').children];
@@ -3647,6 +3702,7 @@ class AuraDomu extends HTMLElement {
       </header>
       <section id="home"><div class="stage" aria-label="${T('Status domu')}"><div class="stage-copy"><span class="date"></span><time class="clock" aria-label="${T('Aktualny czas')}"></time><h1 class="headline">${T('Dom')}</h1><p id="summary" aria-live="polite"></p></div>
         <button type="button" id="stage-forecast" class="stage-forecast" data-go="weather" aria-label="${escapeHTML(T('Prognoza na 5 dni'))}" hidden></button>
+        <div id="stage-notices" class="stage-notices" aria-live="polite" hidden></div>
         <div class="orb-zone"><div class="orbit-halo" aria-hidden="true"></div><svg class="orbit" viewBox="0 0 360 360" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".65">
           <circle cx="180" cy="180" r="97" opacity=".43"/><circle cx="180" cy="180" r="119" opacity=".86"/><circle cx="180" cy="180" r="139" class="track"/><circle cx="180" cy="180" r="153" opacity=".37"/>
           <ellipse cx="180" cy="180" rx="158" ry="75" transform="rotate(-32 180 180)" opacity=".66"/><ellipse cx="180" cy="180" rx="157" ry="86" transform="rotate(33 180 180)" opacity=".32"/>
@@ -4797,6 +4853,12 @@ class AuraDomu extends HTMLElement {
       if (act === 'ed-tabname') { const v = String(this.$('.tab-name')?.value || '').trim().slice(0,24); this.setPrefs(q=>{ const m = {...(isObj(q.ui.tab_names) ? q.ui.tab_names : {})}; if (v && v !== T(tabNames[ed.key])) m[ed.key] = v; else delete m[ed.key]; if (Object.keys(m).length) q.ui.tab_names = m; else delete q.ui.tab_names; }); this.$('.aura-dialog').close(); this.toast(T('Zapisano')); }
       return;
     }
+    if (ed.type === 'notices') {
+      const list = this.noticeList(this.getModel().rows);
+      if (!list.length) { this.$('.aura-dialog')?.close?.(); return; }
+      this.setHTML('.aura-dialog',`<h2>${T('Komunikaty')}</h2><div class="notice-list">${this.noticesHTML(list)}</div>${foot('')}`);
+      return;
+    }
     if (ed.type === 'batteries') {
       if (act === 'ed-batmute' && val) this.editEntity(val,o=>{ if (o.batmute) delete o.batmute; else o.batmute = true; });
       if (act === 'ed-batchip') this.setPrefs(q=>{
@@ -4876,6 +4938,12 @@ class AuraDomu extends HTMLElement {
       const own = this.uiPrefs().tab_names?.[ed.key] || '';
       this.setHTML('.aura-dialog',`<h2>${escapeHTML(T('Nazwa zakładki'))}</h2><p class="ed-sub">${escapeHTML(T(tabNames[ed.key]))}</p><form class="tab-name-form"><input class="ed-input tab-name" maxlength="24" value="${escapeHTML(own)}" placeholder="${escapeHTML(T(tabNames[ed.key]))}" autocomplete="off"></form>
         <p class="note-line">${T('Zapis: Twoje konto HA, wszystkie urządzenia. Puste pole przywraca nazwę domyślną.')}</p>${foot(`<button class="mini" data-act="ed-tabname">${T('Zapisz')}</button>`)}`);
+      return;
+    }
+    if (ed.type === 'notices') {
+      const list = this.noticeList(this.getModel().rows);
+      if (!list.length) { this.$('.aura-dialog')?.close?.(); return; }
+      this.setHTML('.aura-dialog',`<h2>${T('Komunikaty')}</h2><div class="notice-list">${this.noticesHTML(list)}</div>${foot('')}`);
       return;
     }
     if (ed.type === 'batteries') {
@@ -6078,6 +6146,14 @@ class AuraDomu extends HTMLElement {
   }
   saveDoneMemo() { try { localStorage.setItem('aura-domu:done-memo',JSON.stringify(this.doneMem || {})); } catch {} }
   noticeMinutes() { const n = Number(this.noticeCfg().open_minutes); return this.noticeCfg().open_minutes != null && Number.isFinite(n) && n >= 0 && n <= 1440 ? n : 5; }
+  // jak długo zostaje komunikat o końcu programu AGD (minuty; 0 = do zamknięcia przez × albo otwarcie drzwiczek)
+  doneMinutes() {
+    const u = this.uiPrefs().notice_done_min;
+    if ([0,15,30,60].includes(u)) return u;
+    if (this.noticeOn('done_keep')) return 0;
+    const c = Number(this.noticeCfg().done_minutes);
+    return this.noticeCfg().done_minutes != null && Number.isFinite(c) && c >= 0 && c <= 1440 ? Math.round(c) : 30;
+  }
   // własne komunikaty: YAML (encja albo {entity, text}) i wybór z Ustawień
   noticeEntities() {
     const yaml = (Array.isArray(this.noticeCfg().entities) ? this.noticeCfg().entities : []).map(e=>typeof e === 'string' ? {entity:e} : isObj(e) && typeof e.entity === 'string' ? e : null).filter(Boolean);
@@ -6176,6 +6252,7 @@ class AuraDomu extends HTMLElement {
       }
       // przekroczenie progu nie zmienia stanu w HA: odświeżenie w chwili, gdy okno „długo otwarte” ma się pojawić
       clearTimeout(this.noticeTimer);
+    clearTimeout(this.doneNoticeTimer);
       if (soon.length && this.isConnected) this.noticeTimer = setTimeout(()=>this.queue(),Math.min(...soon) + 1000);
     }
     if (this.noticeOn('ha')) for (const [id,n] of Object.entries(this.haNotes || {})) {
@@ -6183,21 +6260,33 @@ class AuraDomu extends HTMLElement {
       out.push({key:`ha:${id}`,glyph:'bell',title:title || T('Komunikat Home Assistanta'),text:text.length > 160 ? `${text.slice(0,157)}…` : text,at:Date.parse(n.created_at) || 0,kind:'ha',dismiss:true});
     }
     if (this.noticeOn('done')) {
-      const done = new Set(), memo = this.doneMemo(), keep = this.noticeOn('done_keep');
+      const done = new Set(), memo = this.doneMemo(), doneMin = this.doneMinutes(), doneSoon = [];
       let changed = false;
       for (const room of this.getModel().roomsCfg) for (const d of Array.isArray(room.devices) ? room.devices : []) {
         const r = isObj(d) && APPLIANCE_KINDS.some(([,k])=>k === d.type) && this.row(d.status);
         if (!r || done.has(r.id)) continue;
         done.add(r.id);
-        // koniec: zapamiętany; nowy program kasuje pamięć; stan „wyłączona/gotowa” po końcu zostawia komunikat
+        // koniec: zapamiętany; nowy program kasuje pamięć; otwarcie drzwiczek po końcu także zamyka komunikat
         let at;
         if (APPLIANCE_ENDED.test(fold(r.state))) { at = this.changedAt(r.id); if (at && memo[r.id] !== at) { memo[r.id] = at; changed = true; } }
         else if (memo[r.id] && !NOTICE_RUNNING.test(fold(r.state))) at = memo[r.id];
         else { if (memo[r.id]) { delete memo[r.id]; changed = true; } continue; }
+        const doorRow = d.door ? this.row(d.door) : null;
+        if (doorRow && available(doorRow) && (openingReading(doorRow) === 'open' || this.changedAt(doorRow.id) > at)) {
+          if (memo[r.id]) { delete memo[r.id]; changed = true; }
+          continue;
+        }
         const key = `done:${r.id}@${at}`;
-        if (!at || !keep && now - at > 12 * 36e5 || seen.has(key)) continue;
+        if (!at || seen.has(key)) continue;
+        if (doneMin > 0) {
+          const left = at + doneMin * 6e4 - now;
+          if (left <= 0) continue;
+          doneSoon.push(left);
+        }
         out.push({key,glyph:{coffee:'coffee',oven:'fire'}[d.type] || 'wash',title:T(APPLIANCE_DONE[d.type] || 'Pranie zakończone'),text:[room.name && this.displayText(room.name),this.time(at)].filter(Boolean).join(' · '),at,kind:'done',dismiss:true});
       }
+      clearTimeout(this.doneNoticeTimer);
+      if (doneSoon.length && this.isConnected) this.doneNoticeTimer = setTimeout(()=>this.queue(),Math.min(...doneSoon) + 1000);
       for (const [id,at] of Object.entries(memo)) if (!done.has(id) || !Number.isFinite(at) || now - at > 30 * 864e5) { delete memo[id]; changed = true; }
       if (changed) this.saveDoneMemo();
     }
@@ -6427,6 +6516,7 @@ class AuraDomu extends HTMLElement {
       // komunikaty: tylko to, co wymaga uwagi (pasek znika, gdy nic nie ma)
       if (this.noticeOn('ha')) this.subscribeNotices(); else this.unsubscribeNotices();
       const notes = this.noticeList(rows);
+      this.homeNotices = notes;
       this.$('#notices').hidden = !notes.length;
       this.setHTML('.notice-list',this.noticesHTML(notes));
       // pokoje na Domu: wybór i kolejność z Ustawień (zakładka Pokoje dalej pokazuje wszystkie)
@@ -6548,7 +6638,7 @@ class AuraDomu extends HTMLElement {
   time(at) { return new Intl.DateTimeFormat(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:this._hass?.config?.time_zone}).format(at); }
 
   stageForecastHTML(awake) {
-    if (awake || this.snapshot?.mood === 'alert') return '';
+    if (awake || this.snapshot?.mood === 'alert' || !this.homeForecastOn()) return '';
     const w = this.weatherRow();
     if (!w || !available(w)) return '';
     const daily = (this.forecast?.daily || []).slice(0,5);
@@ -6563,6 +6653,23 @@ class AuraDomu extends HTMLElement {
       const hasLo = d.templow != null && Number.isFinite(Number(d.templow));
       return `<span class="sf-day"${today ? ' data-today="true"' : ''}><span class="sf-dow">${escapeHTML(label)}</span>${weatherIcon(d.condition)}<span class="sf-temps"><b class="sf-hi">${escapeHTML(deg(d.temperature))}</b>${hasLo ? `<span class="sf-lo">${escapeHTML(deg(d.templow))}</span>` : ''}</span></span>`;
     }).join('');
+  }
+
+  stageNoticesHTML(notes,awake) {
+    if (awake || !Array.isArray(notes) || !notes.length) return '';
+    const shown = notes.slice(0,4), compact = shown.length >= 3;
+    const items = shown.map(n=>{
+      const dk = typeof n.dismiss === 'string' ? n.dismiss : n.key;
+      const ico = `<span class="notice-ico">${glyphs[n.glyph] ? icon(n.glyph) : `<ha-icon icon="${escapeHTML(n.glyph)}"></ha-icon>`}</span>`;
+      const txt = `<span class="notice-txt"><b>${escapeHTML(n.title)}</b>${n.text ? `<small>${escapeHTML(n.text)}</small>` : ''}</span>`;
+      const target = n.go ? `data-go="${escapeHTML(n.go)}"` : n.act ? `data-act="${escapeHTML(n.act)}" aria-haspopup="dialog"` : n.ha ? `data-act="notice-ha" data-val="${escapeHTML(n.ha)}"` : '';
+      const body = compact && target ? `<button type="button" class="sn-hit" ${target}>${ico}${txt}</button>`
+        : `${ico}${txt}${!compact && target ? `<button type="button" class="mini" ${target}>${T('Pokaż')}</button>` : ''}`;
+      const close = n.dismiss ? `<button type="button" class="round" data-act="notice-off" data-val="${escapeHTML(dk)}" aria-label="${escapeHTML(T(n.kind === 'ha' ? 'Usuń komunikat: {n}' : 'Ukryj: {n}',{n:n.title}))}" ${this.pending.has(`notice:${dk}`) ? 'disabled' : ''}>×</button>` : '';
+      return `<div class="notice sn" data-kind="${n.kind}"${n.sev ? ` data-sev="${n.sev}"` : ''}>${body}${close}</div>`;
+    }).join('');
+    const more = notes.length > 2 ? `<button type="button" class="quiet sn-more${notes.length <= 4 ? ' mini-only' : ''}" data-act="stage-notices-all" aria-haspopup="dialog">${escapeHTML(T('Pokaż wszystkie ({n})',{n:notes.length}))}</button>` : '';
+    return items + more;
   }
 
   renderStage() {
@@ -6587,7 +6694,18 @@ class AuraDomu extends HTMLElement {
     const media = status ? '' : this.mediaChips();
     this.setHTML('#summary',status ? escapeHTML(status) : chips + media || escapeHTML(s.brief));
     this.setHTML('#stage-weather',s.weather ? `${icon('weather')}${escapeHTML(s.weather)}` : '');
-    const forecast = this.stageForecastHTML(awake);
+    const notes = this.homeNotices || [];
+    const snHtml = this.stageNoticesHTML(notes,awake);
+    const snEl = this.$('#stage-notices');
+    if (snEl) {
+      snEl.hidden = !snHtml;
+      if (snHtml) snEl.dataset.count = String(Math.min(notes.length,4));
+      else delete snEl.dataset.count;
+      this.setHTML('#stage-notices',snHtml);
+      stage.toggleAttribute('data-notices',Boolean(snHtml));
+      this.$('#home')?.toggleAttribute?.('data-stage-notices',Boolean(snHtml));
+    }
+    const forecast = snHtml ? '' : this.stageForecastHTML(awake);
     const fcEl = this.$('#stage-forecast');
     if (fcEl) {
       fcEl.hidden = !forecast;
@@ -10838,7 +10956,6 @@ class AuraDomu extends HTMLElement {
     // komunikaty na Domu: źródła do wyłączenia i własne czujniki (np. poczta w skrzynce)
     const noticeSrc = [['ha','bell','Komunikaty Home Assistanta',T('Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.')],
       ['open','door','Długo otwarte okna i drzwi',T('Po {n} min otwarcia',{n:this.noticeMinutes()})],['battery','battery','Słabe baterie',T('Poniżej {n}% · wszystkie urządzenia z baterią',{n:this.batteryLow()})],['silent','sensor','Milczące czujniki',T('Czujnik na baterii nie zgłosił się ponad {n} godz.',{n:this.silentHours()})],['done','wash','Koniec programu AGD',T('Pralka, suszarka, zmywarka, ekspres, piekarnik')],
-      ['done_keep','check','Koniec programu: do zamknięcia',T('Bez tego komunikat znika po 12 godz.')],
       ...(this._hass?.user?.is_admin ? [['updates','settings','Aktualizacje',T('Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.')]] : [])];
     // własne komunikaty: każdy z przyciskiem ważności (Info → Ostrzeżenie → Ważne); bez wyboru pokazuje stopień automatyczny
     const SEV = {info:['Informacja','spark'],warn:['Ostrzeżenie','bell'],alert:['Ważne','bell']};
@@ -10852,6 +10969,7 @@ class AuraDomu extends HTMLElement {
       <div class="card-list">${noticeSrc.map(([k,g,l,n])=>{ const on = this.noticeOn(k); return `<div class="f1-row${on ? '' : ' done'}">${icon(g)}<div><b>${escapeHTML(T(l))}</b><small>${escapeHTML(n)}</small></div><button class="toggle" data-act="notice-src" data-val="${k}" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Ukryj: {n}' : 'Pokaż: {n}',{n:T(l)}))}">${icon('power')}</button></div>`; }).join('')}</div>
       ${line('Próg słabej baterii',T('Dla chipa i komunikatu na Domu (bez YAML).'),`<div class="modes">${[10,15,20,25].map(n=>`<button class="mini" data-act="bat-low" data-val="${n}" aria-pressed="${this.batteryLow() === n}">${n}%</button>`).join('')}</div>`)}
       ${line('Czas ciszy czujnika',T('Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.'),`<div class="modes">${[12,24,48].map(n=>`<button class="mini" data-act="silent-hrs" data-val="${n}" aria-pressed="${this.silentHours() === n}">${escapeHTML(T('{n} godz.',{n}))}</button>`).join('')}</div>`)}
+      ${line('Czas komunikatu AGD',T('Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.'),`<div class="modes">${[[15,T('{n} min',{n:15})],[30,T('{n} min',{n:30})],[60,T('{n} godz.',{n:1})],[0,T('Do zamknięcia')]].map(([n,lbl])=>`<button class="mini" data-act="done-min" data-val="${n}" aria-pressed="${this.doneMinutes() === n}">${escapeHTML(lbl)}</button>`).join('')}</div>`)}
       ${line('Własne komunikaty',T('Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.'),`${ownSev ? `<div class="card-list">${ownSev}</div>` : `<p class="note-line">${escapeHTML(T('Brak'))}</p>`}${pickBtn('notice_entities',strList(U.notice_entities).length ? T('Edytuj') : `+ ${T('Dodaj')}`)}`)}</div></article>`;
     // czujniki energii: własne z Ustawień, a bez nich te z panelu Energia HA (do odwrócenia kierunku)
     const E = this.prefs().energy, src = this.energySources() || {grid:[],solar:[],battery:[],home:null};
@@ -11363,7 +11481,7 @@ class AuraDomu extends HTMLElement {
       return;
     }
     const {go,room,group,index,act,id,step} = button.dataset;
-    if (go) this.navigate(go);
+    if (go) { if (this.editing?.type === 'notices') this.$('.aura-dialog')?.close?.(); this.navigate(go); }
     if (act === 'calendar-details') {
       this.calendarDetailsHidden = !this.hideCalendarDetails();
       try { localStorage.setItem('aura-domu:calendar-details-hidden',String(this.calendarDetailsHidden)); } catch {}
@@ -11450,6 +11568,8 @@ class AuraDomu extends HTMLElement {
     if (act === 'tab-add' && tabKeyOk(button.dataset.val)) { this.openPicker('tab_add',button.dataset.val); return; }
     if (act === 'tab-reset' && tabKeyOk(button.dataset.val)) { this.editTabTile(button.dataset.val,'reset'); return; }
     if (act === 'tab-area' && tabKeyOk(button.dataset.val)) { this.editTabTile(button.dataset.val,'noarea'); return; }
+    if (act === 'tab-forecast' && button.dataset.val === 'home') { this.editTabTile('home','noforecast'); return; }
+    if (act === 'stage-notices-all') { this.openEditor({type:'notices'}); return; }
     if (act === 'mute-alarm' && id) {
       const r = this.row(id);
       if (r?.domain === 'button') void this.call(id,'button','press',{entity_id:id},'Nie udało się wyciszyć syreny.');
@@ -11513,10 +11633,11 @@ class AuraDomu extends HTMLElement {
       const id = button.dataset.val, cur = button.closest('[data-sev]')?.dataset.sev, next = {info:'warn',warn:'alert',alert:'info'}[cur] || 'warn';
       this.setPrefs(q=>{ q.ui.notice_sev = {...(isObj(q.ui.notice_sev) ? q.ui.notice_sev : {}),[id]:next}; });
     }
-    if (act === 'notice-ha' && button.dataset.val === '/config/updates') this.openHaPage('/config/updates');
+    if (act === 'notice-ha' && button.dataset.val === '/config/updates') { if (this.editing?.type === 'notices') this.$('.aura-dialog')?.close?.(); this.openHaPage('/config/updates'); }
     if (act === 'notice-src' && ['ha','open','done','done_keep','updates','battery','silent'].includes(button.dataset.val)) { const k = button.dataset.val, on = this.noticeOn(k); this.setPrefs(q=>{ q.ui[`notice_${k}`] = !on; }); }
     if (act === 'bat-low' && [10,15,20,25].includes(Number(button.dataset.val))) this.setPrefs(q=>{ q.ui.battery_low = Number(button.dataset.val); });
     if (act === 'silent-hrs' && [12,24,48].includes(Number(button.dataset.val))) this.setPrefs(q=>{ q.ui.silent_hours = Number(button.dataset.val); });
+    if (act === 'done-min' && [0,15,30,60].includes(Number(button.dataset.val))) this.setPrefs(q=>{ q.ui.notice_done_min = Number(button.dataset.val); delete q.ui.notice_done_keep; });
     if (act === 'bin-today') this.setPrefs(q=>{ q.ui.bins_today_until = button.dataset.val; });
     if (act === 'ui-flag' && ['persons_address','bins_tab','pets_hidden','pollen_web'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
     if (act === 'ui-move' || act === 'ui-del') this.setPrefs(q=>{

@@ -1347,8 +1347,6 @@
     "Wybrane": "Valgt",
     "Ważność: {n}": "Vigtighed: {n}",
     "Dostępne aktualizacje: {n}": "Opdateringer tilgængelige: {n}",
-    "Koniec programu: do zamknięcia": "Program færdigt: indtil det lukkes",
-    "Bez tego komunikat znika po 12 godz.": "Ellers forsvinder beskeden efter 12 t.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Kun for administratorer. Tryk åbner Indstillinger → Opdateringer.",
     "Aktualizacje": "Opdateringer",
     "Wygląd": "Udseende",
@@ -1500,6 +1498,9 @@
     "Kula i orbita": "Kugle og ringe",
     "Stacja i pogoda": "Station og vejr",
     "Horyzont": "Horisont",
-    "Minimalny": "Minimal"
+    "Minimalny": "Minimal",
+    "Czas komunikatu AGD": "Varighed for hvidevarebesked",
+    "Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.": "Hvor længe beskeden om afsluttet program vises. Åbning af lågen lukker den straks.",
+    "Do zamknięcia": "Indtil lukket"
   }
 }
