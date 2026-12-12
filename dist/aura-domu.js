@@ -4548,6 +4548,7 @@ class AuraDomu extends HTMLElement {
       ev.stopPropagation();
       player.adjusting = null;
       void this.playerCommand(id,ev.target.dataset.cmd,ev.target.valueAsNumber);
+      this.queue();
     };
     dlg.onpointercancel = () => { player.adjusting = null; this.renderPlayer(); };
     this.renderPlayer();
@@ -4572,7 +4573,7 @@ class AuraDomu extends HTMLElement {
   // Polecenia i ich parametry wynikają z bieżącego stanu, również w chwili kliknięcia.
   playerActions(row) {
     const commands = {}, a = row.attrs, sf = Number(a.supported_features) || 0;
-    if (!available(row) || this.readOnly(row.id)) return commands;
+    if (this._hass?.connected === false || !available(row) || this.readOnly(row.id)) return commands;
     if (!this.mediaOn(row)) return sf & MF.on ? {turn_on:{}} : commands;
     if (sf & MF.shuffle) commands.shuffle_set = {shuffle:!a.shuffle};
     if (sf & MF.prev) commands.media_previous_track = {};
@@ -4638,7 +4639,11 @@ class AuraDomu extends HTMLElement {
       ${progress ? `<div class="mp-rail"><span></span>${range('media_seek','Pozycja',a.media_duration)}<span>${mediaTime(a.media_duration)}</span></div>` : ''}
       <div class="mp-keys">${button('shuffle_set','Odtwarzanie losowe','shuffle',!!a.shuffle)}${button('media_previous_track','Poprzedni','prev')}${button('media_play','Graj','play')}${button('media_pause','Wstrzymaj','pause')}${button('turn_on','Włącz','power')}${button('media_next_track','Następny','next')}${button('media_stop','Stop','stop')}${button('repeat_set',repeat,'repeat',a.repeat === 'one' || a.repeat === 'all',a.repeat === 'one' ? ' data-one' : '')}</div>
       ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>`;
-    if (p.html !== html) {
+    const track = JSON.stringify([a.media_content_id,title]);
+    const adjusting = p.adjusting?.dataset.cmd;
+    const cancelSeek = adjusting === 'media_seek' && p.track !== track;
+    if (p.html !== html || cancelSeek) {
+      if (adjusting && actions[adjusting] && !cancelSeek && p.features === a.supported_features) return;
       const focus = this.shadowRoot.activeElement?.dataset.cmd;
       p.html = html;
       p.adjusting = null;
@@ -4646,6 +4651,8 @@ class AuraDomu extends HTMLElement {
       dlg.innerHTML = html;
       if (focus) (dlg.querySelector('[data-cmd="'+focus+'"]') || dlg.querySelector('.mp-main') || dlg.querySelector('button')).focus({preventScroll:true});
     }
+    p.track = track;
+    p.features = a.supported_features;
     if (p.adjusting?.dataset.cmd !== 'volume_set') this.paintPlayerRange(dlg.querySelector('[data-cmd=volume_set]'),vol);
     // Bez znacznika czasu licz od ostatniej zmiany pozycji, utworu lub stanu.
     const marker = JSON.stringify([row.state,a.media_content_id,title,a.media_position]);
