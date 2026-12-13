@@ -362,20 +362,25 @@ hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', i
   }};
 el.setConfig({language: q.get('lang') || 'auto'});
 if (forcedTheme) el.themeMode = forcedTheme;
-let data, built;
+let data, built, pending;
 async function localize() {
   const lang = el.lang;
-  if (built === lang) return;
-  built = lang;
-  const labels = await demoLabels(lang);
-  if (el.lang !== lang) return;
-  data = build(lang, labels);
-  el.setConfig(data.config);
-  el.calFor = null;
-  hass = {...hass, connection: {...hass.connection}, states: data.S, user: {...hass.user, name: data.S['person.ania'].attributes.friendly_name}};
-  document.documentElement.lang = lang;
-  el.hass = hass;
-  if (!el.isConnected) document.getElementById('host').append(el);
+  if (pending?.lang === lang) return;
+  if (built !== lang) {
+    const request = pending = {lang};
+    const labels = await demoLabels(lang);
+    if (pending !== request) return;
+    pending = null;
+    if (el.lang !== lang) return;
+    built = lang;
+    data = build(lang, labels);
+    el.setConfig(data.config);
+    el.calFor = null;
+    hass = {...hass, connection: {...hass.connection}, states: data.S, user: {...hass.user, name: data.S['person.ania'].attributes.friendly_name}};
+    document.documentElement.lang = lang;
+    el.hass = hass;
+    if (!el.isConnected) document.getElementById('host').append(el);
+  } else pending = null;
   if (el.$('.top-right [data-pick=lang]')) return;
   const picker = el.pickOptions('lang');
   const button = document.createElement('button');
