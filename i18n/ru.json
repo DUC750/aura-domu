@@ -1511,6 +1511,7 @@
     "Przeciwmrozowy": "Антизамерзание",
     "Nie widzę w Home Assistant integracji sportowej z drużyną (Team Tracker, Soccer Live albo Football Hub).": "В Home Assistant не найдена спортивная интеграция с командой (Team Tracker, Soccer Live или Football Hub).",
     "Piłka nożna działa automatycznie z Team Tracker, Soccer Live albo Football Hub (HACS).": "Футбол работает автоматически с Team Tracker, Soccer Live или Football Hub (HACS).",
-    "Wykryte automatycznie z: {s} (zarządzanie w Home Assistant → Urządzenia i usługi).": "Обнаружено автоматически из: {s} (управление в Home Assistant → Устройства и службы)."
+    "Wykryte automatycznie z: {s} (zarządzanie w Home Assistant → Urządzenia i usługi).": "Обнаружено автоматически из: {s} (управление в Home Assistant → Устройства и службы).",
+    "Pokaż ten rodzaj odpadów": "Показывать этот вид отходов"
   }
 }

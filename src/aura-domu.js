@@ -1534,6 +1534,7 @@ const signalScenes = `
 /* ---------- język: polski (teksty w kodzie) albo angielski (słownik EN, klucz = polski tekst) ---------- */
 let LANG = 'pl';
 const EN = {
+  'Pokaż ten rodzaj odpadów':'Show this waste type',
   'Głośność':'Volume','Włącz dźwięk':'Unmute','Odtwarzanie losowe':'Shuffle','Powtarzanie wyłączone':'Repeat off','Powtarzaj wszystko':'Repeat all','Powtarzaj utwór':'Repeat one','Brak dostępnych elementów sterowania':'No controls available',
   'Wybierz ikonę':'Choose icon','Na pewno? Stuknij ponownie, aby usunąć':'Sure? Tap again to delete',
   'Własny obrazek':'Own picture','Szukaj ikony po angielsku, np. car':'Search icons in English, for example car','Brak wyników. Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.':'No results. You can also type any MDI icon by name, for example mdi:flower-tulip.',
@@ -2140,6 +2141,7 @@ const PREF_CLEAN = {
     : id === 'heat_hide' || id === 'heat_show' ? (Array.isArray(v) && v.every(x=>HEAT_TILES.includes(x)) ? [...new Set(v)] : undefined)
     : id === 'bins_today_until' ? (v === 'all' || typeof v === 'string' && /^([01]?\d|2[0-3]):[0-5]\d$/.test(v) ? v : undefined)
     : id === 'bin_kinds' ? cleanBinKinds(v)
+    : id === 'bin_hidden' ? (Array.isArray(v) && v.length ? [...new Set(v.filter(x=>typeof x === 'string' && x.trim() && x.length <= 512))].slice(0,120) : undefined)
     : id.startsWith('sections_') && SECTION_TABS.includes(id.slice(9)) ? (Array.isArray(v) && v.length && v.length <= 120 && v.every(k=>typeof k === 'string' && k.length && k.length <= 160 && !/[\u0000-\u001f]/.test(k)) ? [...new Set(v)] : undefined)
     : id === 'tab_tiles' ? cleanTabTiles(v)
     : id === 'own_tabs' ? cleanOwnTabs(v)
@@ -9950,12 +9952,19 @@ class AuraDomu extends HTMLElement {
     this.binBusy = false;
     this.queue();
   }
-  binCollections() {
+  binCollections(includeHidden = false) {
     const src = this.binSource();
     if (!src) return [];
     void this.loadBinCalendar();
-    const by = {};
-    const add = (k,txt) => { if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return; String(txt).split(',').map(x=>x.trim()).filter(Boolean).forEach(t=>{ const b = this.binKind(t); (by[k] ||= {})[b.key] = b; }); };
+    const by = {}, hidden = new Set(includeHidden ? [] : this.uiPrefs().bin_hidden);
+    const add = (k,txt) => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+      for (const t of String(txt).split(',').map(x=>x.trim())) {
+        if (!t || hidden.has(t)) continue;
+        const b = this.binKind(t);
+        (by[k] ||= Object.create(null))[includeHidden ? t : b.key] = b;
+      }
+    };
     const s = this.row(src.sensor);
     if (s) Object.entries(s.attrs).forEach(([k,v])=>add(k,v));
     // przy kilku kalendarzach wpis bez rozpoznanego rodzaju (np. „Odbiór”) bierze nazwę swojego kalendarza (np. „Zielony kosz”)
@@ -9965,7 +9974,10 @@ class AuraDomu extends HTMLElement {
     if (Array.isArray(this.binCal) && this.binCalFor === src.calendars.join(',')) this.binCal.forEach(ev=>{ const st = ev.start?.date || ev.start?.dateTime; if (st) add(String(st).slice(0,10),evText(ev)); });
     // własny harmonogram (bins.schedule): kolor, rodzaj, pierwszy odbiór i co ile dni, albo lista dat
     src.manual.forEach((item,i)=>{
+      const source = String(item.name || item.type || item.color || item.colour || '').trim();
+      if (hidden.has(source)) return;
       const b = this.binManual(item,i), days = [];
+      if (includeHidden) { b.src = source; b.manual = true; }
       const ymd = v => { const m = String(v ?? '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? Date.UTC(+m[1],+m[2] - 1,+m[3]) : null; };
       const key = t => new Date(t).toISOString().slice(0,10);
       const step = Math.round(Number(item.every) || Number(item.weeks) * 7 || 0);
@@ -9983,13 +9995,15 @@ class AuraDomu extends HTMLElement {
   binRel(n) { return n === 0 ? T('dziś') : n === 1 ? T('jutro') : T('za {n} dni',{n}); }
   binDate(k,opts) { const [y,m,d] = k.split('-').map(Number); return new Date(Date.UTC(y,m - 1,d,12)).toLocaleDateString(loc(),{...opts,timeZone:'UTC'}); }
   binWhat(bins) { return bins.length > 1 ? cap(andList(bins.map(b=>b.adj))) : bins[0].name; }
-  // waste types seen in the schedule (own schedule entries excluded, they have their own settings in YAML)
-  // plus types added in Settings that the calendar does not have right now (chip key = the word)
+  // Visibility follows the original type, even when several types share a colour or a keyword rule.
   binKindsList() { return this.memo('binKinds',()=>{
-    const seen = new Map(); this.binCollections().forEach(d=>d.bins.forEach(b=>{ if (!b.key.startsWith('manual-') && !seen.has(b.pkey || b.key)) seen.set(b.pkey || b.key,b); }));
+    const seen = new Map();
+    for (const d of this.binCollections(true)) for (const b of d.bins) if (b.src && !seen.has(b.src)) seen.set(b.src,b);
+    for (const src of this.uiPrefs().bin_hidden || []) if (!seen.has(src)) seen.set(src,this.binKind(src));
+    const rules = new Set([...seen.values()].map(b=>b.pkey));
     const own = this.uiPrefs().bin_kinds;
-    if (isObj(own)) Object.entries(own).forEach(([w,o])=>{ if (isObj(o) && o.word && !seen.has(w)) { const k = this.binKind(w), name = k.own && typeof o.name === 'string' && o.name ? k.name : cap(w); seen.set(w,{...k,name,adj:name,pkey:w,added:true}); } });
-    return [...seen.values()].slice(0,30);
+    if (isObj(own)) Object.entries(own).forEach(([w,o])=>{ if (isObj(o) && o.word && !rules.has(w) && !seen.has(w)) { const k = this.binKind(w), name = k.own && typeof o.name === 'string' && o.name ? k.name : cap(w); seen.set(w,{...k,name,adj:name,pkey:w,added:true}); } });
+    return [...seen.values()];
   }); }
   setBinKind(key,field,val) {
     if (!key || key.length > 80) return;
@@ -10004,18 +10018,20 @@ class AuraDomu extends HTMLElement {
   binKindsPref(line) {
     if (!this.tabAvailable('bins')) return '';
     const list = this.binKindsList(), own = isObj(this.uiPrefs().bin_kinds) ? this.uiPrefs().bin_kinds : {};
-    const pk = x => x.pkey || x.key, b = list.find(x=>pk(x) === this.binKindSel) || list[0];
-    const chips = list.map(x=>`<button class="bin-chip" data-act="bin-kind-sel" data-val="${escapeHTML(pk(x))}" aria-pressed="${x === b}"><span class="bin-dot" style="--bin:${x.col}">${binGlyph(x)}</span><span>${escapeHTML(x.name)}</span></button>`).join('');
+    const pk = x => x.pkey || x.key, b = list.find(x=>x.src === this.binKindSel) || list.find(x=>pk(x) === this.binKindSel) || list[0];
+    const hidden = new Set(this.uiPrefs().bin_hidden);
+    const chips = list.map(x=>`<button class="bin-chip" data-act="bin-kind-sel" data-src="${escapeHTML(x.src)}" data-val="${escapeHTML(pk(x))}" aria-pressed="${x === b}"><span class="bin-dot" style="--bin:${x.col}">${binGlyph(x)}</span><span>${escapeHTML(x.name)}${!x.added && x.name !== x.src ? ` · ${escapeHTML(x.src)}` : ''}</span></button>`).join('');
     const add = `<div class="ui-words bin-kind-add"><input class="ed-input bin-kind-new" maxlength="40" placeholder="${escapeHTML(T('Słowo z nazwy terminu, np. Bio'))}" aria-label="${escapeHTML(T('Dodaj rodzaj'))}"><button class="mini" data-act="bin-kind-add">+ ${escapeHTML(T('Dodaj rodzaj'))}</button></div>`;
     let edit = '';
     if (b) {
       const key = pk(b), o = isObj(own[key]) ? own[key] : null, orig = b.added ? key : this.binBase(b.src || b.name).name, n = escapeHTML(b.name), k = escapeHTML(key);
       const colName = (BIN_COLOURS.find(([c])=>c === String(o?.color || '').toLowerCase()) || [])[2];
       const cap1 = o?.word ? T('Słowo kluczowe: {n}',{n:key}) : T('W kalendarzu: {n}',{n:orig});
-      edit = `<div class="bin-kind-edit"><label class="bin-kind-field"><small>${escapeHTML(cap1)}${b.type && fold(b.type) !== fold(orig) ? ` · ${escapeHTML(cap(b.type))}` : ''}</small><input class="ed-input bin-kind-name" data-key="${k}" value="${escapeHTML(o?.name || '')}" placeholder="${escapeHTML(b.name)}" maxlength="40" aria-label="${escapeHTML(`${T('Nazwa')}: ${orig}`)}"></label>
+      const show = b.added ? '' : `<button class="mini" data-act="bin-kind-visible" data-src="${escapeHTML(b.src)}" aria-pressed="${!hidden.has(b.src)}">${T('Pokaż ten rodzaj odpadów')} · ${T(hidden.has(b.src) ? 'Nie' : 'Tak')}</button>`;
+      edit = b.manual ? `<div class="bin-kind-edit">${show}</div>` : `<div class="bin-kind-edit">${show}<label class="bin-kind-field"><small>${escapeHTML(cap1)}${b.type && fold(b.type) !== fold(orig) ? ` · ${escapeHTML(cap(b.type))}` : ''}</small><input class="ed-input bin-kind-name" data-key="${k}" value="${escapeHTML(o?.name || '')}" placeholder="${escapeHTML(b.name)}" maxlength="40" aria-label="${escapeHTML(`${T('Nazwa')}: ${orig}`)}"></label>
       <button class="mini" style="--bin:${b.col}" data-act="pick" data-pick="ui" data-id="bincol:${k}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T('Kolor')}: ${n}`)}"><span class="bin-swatch"></span>${escapeHTML(colName ? cap(T(colName)) : T('Kolor'))}</button>
       <button class="mini" data-act="pick" data-pick="ui" data-id="binicon:${k}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T('Ikona')}: ${n}`)}">${binGlyph(b)}${escapeHTML(T('Ikona'))}</button>
-      ${o ? `<button class="mini" data-act="bin-kind-reset" data-val="${k}" aria-label="${escapeHTML(T('Przywróć: {n}',{n:b.name}))}">× ${escapeHTML(T(o.word ? 'Usuń' : 'Przywróć domyślne'))}</button>` : ''}</div>`;
+      ${o || hidden.has(b.src) ? `<button class="mini" data-act="bin-kind-reset" data-val="${k}" data-src="${escapeHTML(b.src)}" aria-label="${escapeHTML(T('Przywróć: {n}',{n:b.name}))}">× ${escapeHTML(T(o?.word ? 'Usuń' : 'Przywróć domyślne'))}</button>` : ''}</div>`;
     }
     return line('Rodzaje odpadów',T('Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.'),`<div class="bin-kinds">${chips ? `<div class="bin-kind-pick">${chips}</div>` : ''}${edit}${add}</div>`);
   }
@@ -12103,8 +12119,22 @@ class AuraDomu extends HTMLElement {
     }
     if (['card-up','card-down','card-toggle'].includes(act)) this.editCards(act,button.dataset.val);
     if (act === 'bin-kind-add') { const w = String(this.$('.bin-kind-new')?.value || '').trim().toLowerCase().slice(0,40); if (!w) return; this.setPrefs(q=>{ const m = {...(isObj(q.ui.bin_kinds) ? q.ui.bin_kinds : {})}; m[w] = {...(isObj(m[w]) ? m[w] : {}),word:true}; q.ui.bin_kinds = m; }); this.binKindSel = w; return; }
-    if (act === 'bin-kind-sel') { this.binKindSel = button.dataset.val; this.queue(); requestAnimationFrame(()=>requestAnimationFrame(()=>this.$('.bin-kind-pick [aria-pressed=true]')?.focus({preventScroll:true}))); return; }
-    if (act === 'bin-kind-reset') { this.setPrefs(q=>{ const m = {...(isObj(q.ui.bin_kinds) ? q.ui.bin_kinds : {})}; delete m[button.dataset.val]; if (Object.keys(m).length) q.ui.bin_kinds = m; else delete q.ui.bin_kinds; }); return; }
+    if (act === 'bin-kind-sel') { this.binKindSel = button.dataset.src; this.queue(); requestAnimationFrame(()=>requestAnimationFrame(()=>this.$('.bin-kind-pick [aria-pressed=true]')?.focus({preventScroll:true}))); return; }
+    if (act === 'bin-kind-visible' || act === 'bin-kind-reset') {
+      const {src,val} = button.dataset;
+      this.setPrefs(q=>{
+        const hidden = new Set(q.ui.bin_hidden);
+        if (act === 'bin-kind-reset') {
+          if (q.ui.bin_kinds) {
+            delete q.ui.bin_kinds[val];
+            if (!Object.keys(q.ui.bin_kinds).length) delete q.ui.bin_kinds;
+          }
+          hidden.delete(src);
+        } else if (!hidden.delete(src)) hidden.add(src);
+        if (hidden.size) q.ui.bin_hidden = [...hidden]; else delete q.ui.bin_hidden;
+      });
+      return;
+    }
     if (act === 'cal-hide-save') { const v = String(this.$('.cal-hide')?.value || '').trim().slice(0,200); this.setPrefs(q=>{ if (v) q.ui.cal_hide = v; else delete q.ui.cal_hide; }); this.toast(T('Zapisano')); }
     if (act === 'notice-off' && button.dataset.val) this.dismissNotice(button.dataset.val);
     if (act === 'notice-sev' && ENTITY_REF.test(button.dataset.val || '')) {
