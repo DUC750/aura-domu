@@ -1,34 +1,45 @@
 name: Błąd / Bug report
-description: Coś nie działa albo wygląda źle
+description: Coś nie działa albo wygląda źle / Something does not work or looks wrong
 labels: [bug]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Możesz pisać po polsku albo po angielsku. / You can write in Polish or English.
   - type: textarea
     id: what
     attributes:
       label: Co się dzieje? / What happens?
-      description: Opisz problem i co powinno się stać. Zrzut ekranu bardzo pomaga.
+      description: |
+        Opisz problem i co powinno się stać. Zrzut ekranu bardzo pomaga.
+        Describe the problem and what should happen instead. A screenshot helps a lot.
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: Wersja Aura domu
-      placeholder: "0.9.0 (widać w konsoli przeglądarki: AURA-DOMU v…)"
+      label: Wersja Aura domu / Aura domu version
+      description: |
+        Widać ją w konsoli przeglądarki: AURA-DOMU v…
+        You can see it in the browser console: AURA-DOMU v…
+      placeholder: "0.19.45"
     validations:
       required: true
   - type: input
     id: ha
     attributes:
-      label: Wersja Home Assistant
-      placeholder: "2026.11.3"
+      label: Wersja Home Assistant / Home Assistant version
+      placeholder: "2026.12.1"
   - type: input
     id: browser
     attributes:
-      label: Urządzenie i przeglądarka / aplikacja
-      placeholder: "np. tablet Android, aplikacja HA; Chrome na PC"
+      label: Urządzenie i przeglądarka / aplikacja / Device and browser / app
+      placeholder: "np. tablet Android, aplikacja HA; Chrome na PC / e.g. Android tablet, HA app; Chrome on PC"
   - type: textarea
     id: config
     attributes:
-      label: Fragment konfiguracji karty
-      description: Bez haseł, tokenów i adresów. Wystarczy część, której dotyczy problem.
+      label: Fragment konfiguracji karty / Card configuration (part)
+      description: |
+        Bez haseł, tokenów i adresów. Wystarczy część, której dotyczy problem.
+        No passwords, tokens or addresses. The part related to the problem is enough.
       render: yaml

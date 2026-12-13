@@ -1,21 +1,29 @@
 name: Propozycja / Feature request
-description: Pomysł na nową zakładkę, urządzenie albo zmianę wyglądu
+description: Pomysł na nową zakładkę, urządzenie albo zmianę wyglądu / An idea for a new tab, device or look
 labels: [enhancement]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Możesz pisać po polsku albo po angielsku. / You can write in Polish or English.
   - type: textarea
     id: idea
     attributes:
       label: Co by się przydało? / What would help?
-      description: Opisz pomysł. Jeśli dotyczy konkretnej integracji lub urządzenia, napisz której.
+      description: |
+        Opisz pomysł. Jeśli dotyczy konkretnej integracji lub urządzenia, napisz której.
+        Describe the idea. If it is about a specific integration or device, say which one.
     validations:
       required: true
   - type: textarea
     id: why
     attributes:
-      label: Do czego tego użyjesz?
+      label: Do czego tego użyjesz? / What will you use it for?
   - type: textarea
     id: entities
     attributes:
-      label: Przykładowe encje (opcjonalnie)
-      description: Np. stan i atrybuty z Narzędzi deweloperskich → Stany, bez danych prywatnych.
+      label: Przykładowe encje (opcjonalnie) / Example entities (optional)
+      description: |
+        Np. stan i atrybuty z Narzędzi deweloperskich → Stany, bez danych prywatnych.
+        E.g. state and attributes from Developer tools → States, without private data.
       render: yaml
