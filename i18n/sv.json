@@ -1475,7 +1475,9 @@
     "Piłka nożna działa automatycznie z Team Tracker, Soccer Live albo Football Hub (HACS).": "Fotboll fungerar automatiskt med Team Tracker, Soccer Live eller Football Hub (HACS).",
     "Wykryte automatycznie z: {s} (zarządzanie w Home Assistant → Urządzenia i usługi).": "Automatiskt upptäckt från: {s} (hanteras i Home Assistant → Enheter och tjänster).",
     "Część centralnego ogrzewania": "Ingår i centralvärmen",
-    "Pokaż ten rodzaj odpadów": "Visa den här avfallstypen"
+    "Pokaż ten rodzaj odpadów": "Visa den här avfallstypen",
+    "Ręcznie": "Manuell",
+    "Boost": "Boost"
   },
   "countries": {
     "Australia": "Australien",

@@ -1510,6 +1510,8 @@
     "Piłka nożna działa automatycznie z Team Tracker, Soccer Live albo Football Hub (HACS).": "Το ποδόσφαιρο λειτουργεί αυτόματα με Team Tracker, Soccer Live ή Football Hub (HACS).",
     "Wykryte automatycznie z: {s} (zarządzanie w Home Assistant → Urządzenia i usługi).": "Αυτόματος εντοπισμός από: {s} (διαχείριση στο Home Assistant → Συσκευές και υπηρεσίες).",
     "Część centralnego ogrzewania": "Μέρος της κεντρικής θέρμανσης",
-    "Pokaż ten rodzaj odpadów": "Εμφάνιση αυτού του τύπου απορριμμάτων"
+    "Pokaż ten rodzaj odpadów": "Εμφάνιση αυτού του τύπου απορριμμάτων",
+    "Ręcznie": "Χειροκίνητα",
+    "Boost": "Boost"
   }
 }

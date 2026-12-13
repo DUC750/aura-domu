@@ -1510,6 +1510,8 @@
     "Piłka nożna działa automatycznie z Team Tracker, Soccer Live albo Football Hub (HACS).": "ฟุตบอลทำงานอัตโนมัติกับ Team Tracker, Soccer Live หรือ Football Hub (HACS)",
     "Wykryte automatycznie z: {s} (zarządzanie w Home Assistant → Urządzenia i usługi).": "ตรวจพบอัตโนมัติจาก: {s} (จัดการใน Home Assistant → อุปกรณ์และบริการ)",
     "Część centralnego ogrzewania": "เป็นส่วนหนึ่งของระบบทำความร้อนส่วนกลาง",
-    "Pokaż ten rodzaj odpadów": "แสดงขยะประเภทนี้"
+    "Pokaż ten rodzaj odpadów": "แสดงขยะประเภทนี้",
+    "Ręcznie": "ด้วยตนเอง",
+    "Boost": "บูสต์"
   }
 }

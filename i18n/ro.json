@@ -1511,6 +1511,8 @@
     "Piłka nożna działa automatycznie z Team Tracker, Soccer Live albo Football Hub (HACS).": "Fotbalul funcționează automat cu Team Tracker, Soccer Live sau Football Hub (HACS).",
     "Wykryte automatycznie z: {s} (zarządzanie w Home Assistant → Urządzenia i usługi).": "Detectat automat din: {s} (gestionat în Home Assistant → Dispozitive și servicii).",
     "Część centralnego ogrzewania": "Parte a sistemului de încălzire centrală",
-    "Pokaż ten rodzaj odpadów": "Afișează acest tip de deșeu"
+    "Pokaż ten rodzaj odpadów": "Afișează acest tip de deșeu",
+    "Ręcznie": "Manual",
+    "Boost": "Boost"
   }
 }

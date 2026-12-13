@@ -111,6 +111,10 @@ test('#93: kafelki termostatów pokazują przyciski preset_modes i wysyłają cl
   assert.match(vtHtml, /data-act="preset" data-val="comfort"[^>]*>[\s\S]*?Komfort/);
   assert.match(vtHtml, /data-act="preset" data-val="frost"[^>]*>[\s\S]*?Przeciwmrozowy/);
   assert.match(vtHtml, /data-act="preset" data-val="eco"[^>]*aria-pressed="true" disabled/);
+  // Versatile Thermostat: „boost” to Boost (nie „Turbo” z klimatyzacji), „none” to tryb ręczny (nie „Normalny”)
+  assert.match(vtHtml, /data-act="preset" data-val="boost"[^>]*>[\s\S]*?Boost<\/button>/);
+  assert.match(vtHtml, /data-act="preset" data-val="none"[^>]*>[\s\S]*?Ręcznie<\/button>/);
+  assert.doesNotMatch(vtHtml, /Turbo|Normalny/);
 
   // zwykły termostat bez preset_modes nie dostaje rzędu presetów
   assert.doesNotMatch(c.climateCard({entity:'climate.prosty'}), /preset-modes/);

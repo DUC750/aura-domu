@@ -1510,6 +1510,8 @@
     "Piłka nożna działa automatycznie z Team Tracker, Soccer Live albo Football Hub (HACS).": "Fußball funktioniert automatisch mit Team Tracker, Soccer Live oder Football Hub (HACS).",
     "Wykryte automatycznie z: {s} (zarządzanie w Home Assistant → Urządzenia i usługi).": "Automatisch erkannt aus: {s} (Verwaltung in Home Assistant → Geräte & Dienste).",
     "Część centralnego ogrzewania": "Teil der Zentralheizung",
-    "Pokaż ten rodzaj odpadów": "Abfallart anzeigen"
+    "Pokaż ten rodzaj odpadów": "Abfallart anzeigen",
+    "Ręcznie": "Manuell",
+    "Boost": "Boost"
   }
 }
