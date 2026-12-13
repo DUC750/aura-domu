@@ -10712,10 +10712,12 @@ class AuraDomu extends HTMLElement {
     const hide = String(this.uiPrefs().cal_hide || '').split(',').map(w=>fold(w)).filter(w=>w.length >= 2);
     return (this.calEvents || []).map(ev=>{
       const allDay = Boolean(ev.start?.date && !ev.start?.dateTime);
-      if (allDay) { const k = String(ev.start.date).slice(0,10), ke = String(ev.end?.date || ev.start.date).slice(0,10); return {...ev,allDay,k:k < today ? today : k,ke,t:null}; }
+      // #193: k0 is the real start day; k moves to today only for the list. An all-day event that ended yesterday
+      // (end is exclusive, so end = today) must not pass as a one-day event of today
+      if (allDay) { const k0 = String(ev.start.date).slice(0,10), ke = String(ev.end?.date || ev.start.date).slice(0,10); return {...ev,allDay,k0,k:k0 < today ? today : k0,ke,t:null}; }
       const t = Date.parse(ev.start?.dateTime), te = Date.parse(ev.end?.dateTime || ev.start?.dateTime);
       return {...ev,allDay,t,te,k:t < now ? today : this.dayKey(t)};
-    }).filter(ev=>!hide.some(w=>fold(ev.summary || '').includes(w))).filter(ev=>(ev.allDay ? ev.ke > today || ev.k === ev.ke && ev.k === today : ev.te > now && Number.isFinite(ev.t)) && this.dayDiff(ev.k) < this.calDays())
+    }).filter(ev=>!hide.some(w=>fold(ev.summary || '').includes(w))).filter(ev=>(ev.allDay ? ev.ke > today || ev.k0 === ev.ke && ev.k0 === today : ev.te > now && Number.isFinite(ev.t)) && this.dayDiff(ev.k) < this.calDays())
       .sort((a,b)=>a.k.localeCompare(b.k) || (a.allDay ? -1 : b.allDay ? 1 : a.t - b.t));
   }
   calColor(ev) { return /^#[0-9a-f]{3,8}$/i.test(String(ev.cal?.color || '')) ? ev.cal.color : CAL_COLORS[(ev.ci || 0) % CAL_COLORS.length]; }
