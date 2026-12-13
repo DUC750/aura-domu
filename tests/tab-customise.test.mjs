@@ -576,3 +576,59 @@ test('#145: security keeps device visibility and legacy order when resetting acc
   assert.ok(c.secSections().filter(s=>['windows','cameras'].includes(s.key)).every(s=>!s.on));
   assert.deepEqual(plain(c.tabCustom('security').add),['switch.fontanna']);
 });
+
+function roomClick(c, dataset) {
+  const bar = dataset.act.startsWith('tab-tile-');
+  const btn = {dataset, closest:sel=>sel === 'button' || bar && ['.tile-edit-item','.tile-edit-bar'].includes(sel) ? btn : null};
+  const get = c.$;
+  c.$ = sel=>sel === '#room-body' ? {contains:el=>el === btn} : get.call(c,sel);
+  try { c.click({target:btn, preventDefault(){}, stopPropagation(){}}); }
+  finally { c.$ = get; }
+}
+
+test('Room Customise: Add tile opens the picker and Reset only clears this room', () => {
+  const c = card(), val = 'room:salon';
+  c.ui = {page:'room',area:'salon'};
+  c.editMode = true;
+  const dlg = {showModal(){ this.open = true; }, querySelector:()=>null};
+  c.$ = sel=>sel === '.pick-dialog' ? dlg : null;
+  roomClick(c,{act:'tab-add',val});
+  assert.equal(dlg.open,true);
+  assert.equal(c.picking.kind,'tab_add');
+  assert.equal(c.picking.id,val);
+  assert.match(dlg.innerHTML,/data-val="sensor.ogrod_wilg"/);
+  c.editTabTile(val,'add','sensor.ogrod_wilg');
+  c.editTabTile('home','add','switch.fontanna');
+  roomClick(c,{act:'tab-reset',val});
+  assert.deepEqual(plain(c.tabCustom(val).add),[]);
+  assert.deepEqual(plain(c.tabCustom('home').add),['switch.fontanna']);
+});
+
+test('Room Customise: move and remove added tiles', () => {
+  const c = card(), tab = 'room:salon';
+  c.ui = {page:'room',area:'salon'};
+  c.editMode = true;
+  const ids = ['sensor.ogrod_wilg','switch.fontanna'];
+  for (const id of ids) c.editTabTile(tab,'add',id);
+  const keys = ids.map(id=>'ent:'+id);
+  roomClick(c,{act:'tab-tile-down',tab,val:keys[0],order:JSON.stringify(keys)});
+  assert.deepEqual(plain(c.tabCustom(tab).order),[keys[1],keys[0]]);
+  roomClick(c,{act:'tab-tile-hide',tab,val:keys[0]});
+  assert.deepEqual(plain(c.tabCustom(tab).add),[ids[1]]);
+});
+
+test('Room Customise: edit devices and room sensors, only toggle outside edit mode', () => {
+  const c = card(), id = 'light.salon', opened = [], toggled = [];
+  c.ui = {page:'room',area:'salon'};
+  c.openEditor = data=>opened.push(data);
+  c.toggle = entity=>toggled.push(entity);
+  c.editMode = true;
+  roomClick(c,{act:'toggle',id});
+  roomClick(c,{act:'edit',id});
+  roomClick(c,{act:'edit-room-sensor',kind:'humidity'});
+  assert.deepEqual(plain(opened),[{type:'entity',id},{type:'entity',id},{type:'room',room:'salon',kind:'humidity'}]);
+  assert.deepEqual(toggled,[]);
+  c.editMode = false;
+  roomClick(c,{act:'toggle',id});
+  assert.deepEqual(toggled,[id]);
+});
