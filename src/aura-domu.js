@@ -6682,7 +6682,7 @@ class AuraDomu extends HTMLElement {
     const binsMerged = this.binsInCalendar();
     // old links and bookmarks to the Bins tab open the Calendar tab, where the bins are now
     if (this.ui.page === 'bins' && binsMerged) { Object.assign(this.ui,{page:'calendar',area:''}); if (location.hash !== `#${pages.calendar}`) history.replaceState(null,'',`#${pages.calendar}`); }
-    const tabKey = this.ui.page === 'room' ? 'rooms' : this.ui.page;
+    const tabKey = this.ui.page;
     // an own tab opened from a link waits for the saved settings from HA before falling back to Home
     if (tabNames[tabKey] && !this.tabVisible(tabKey) && !(OWN_TABS.includes(tabKey) && !this.prefsSeen && this.prefsConn)) {
       this.stopSectionEnter();
