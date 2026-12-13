@@ -1516,7 +1516,9 @@
     "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "En rubrik delar flikens rutor i grupper. Sparas på ditt HA-konto.",
     "Własny obrazek w ciemnym motywie": "Egen bild i mörkt tema",
     "Wtopiony w tło": "Inblandad i bakgrunden",
-    "Bez zmian": "Som den är"
+    "Bez zmian": "Som den är",
+    "Wyczyść wszystkie": "Rensa alla",
+    "Wyczyszczono komunikaty: {n}": "Meddelanden rensade: {n}"
   },
   "countries": {
     "Australia": "Australien",

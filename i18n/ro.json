@@ -1552,7 +1552,9 @@
     "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Un titlu împarte plăcile acestei file în grupuri. Salvat în contul tău HA.",
     "Własny obrazek w ciemnym motywie": "Imagine proprie în tema întunecată",
     "Wtopiony w tło": "Topită în fundal",
-    "Bez zmian": "Neschimbată"
+    "Bez zmian": "Neschimbată",
+    "Wyczyść wszystkie": "Șterge tot",
+    "Wyczyszczono komunikaty: {n}": "Notificări șterse: {n}"
   },
   "demo": {
     "Sufit": "Plafonieră",

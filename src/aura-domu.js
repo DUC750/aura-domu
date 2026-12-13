@@ -207,6 +207,8 @@ button.state-chip{cursor:pointer;font:inherit;font-size:11px;min-height:28px}
 .sn-hit{flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;cursor:pointer}
 .sn-more{align-self:flex-start;min-height:28px;padding:4px 11px;font-size:11.5px;margin-top:1px}
 .sn-more.mini-only{display:none}
+.sn-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sn-tools .sn-more{margin-top:0}
 .edit-tools .mini[aria-pressed=true]{color:var(--accent);background:var(--concave);border-color:transparent;box-shadow:var(--sunken-sm)}
 .orb-zone{position:relative;display:grid;place-items:center;min-height:377px;margin-right:10px;isolation:isolate}
 .orbit{position:absolute;width:min(93%,424px);aspect-ratio:1;pointer-events:none;overflow:visible;color:var(--muted);opacity:.59;transform:rotate(-14deg);transition:transform .8s cubic-bezier(.2,.75,.2,1),opacity .55s}
@@ -1760,6 +1762,8 @@ const EN = {
   'Zaryglowane':'Locked',
   'Alarm':'Alarm',
   'Pokaż wszystkie ({n})':'Show all ({n})',
+  'Wyczyść wszystkie':'Clear all',
+  'Wyczyszczono komunikaty: {n}':'Notices cleared: {n}',
   'Pokaż tylko słabe':'Show only low',
   'Wszystkie baterie są naładowane.':'All batteries are fine.',
   'Sekcje ochrony':'Security sections',
@@ -4100,7 +4104,7 @@ class AuraDomu extends HTMLElement {
         </svg><div class="orb-contact" aria-hidden="true"></div><div class="scene" aria-hidden="true">${signalScenes}</div><button class="orb" data-act="orb" aria-label="${T('Pokaż zdarzenie lub stan domu')}" aria-pressed="false"></button><span class="orb-caption"></span></div>
         <div class="stage-foot"><span id="stage-weather" class="weather"></span><button data-act="power" class="quiet" hidden>${T('Pobór prądu')}</button><button data-act="close-event" class="quiet" hidden>${T('Zamknij podgląd')}</button></div><button class="close-x" data-act="close-event" aria-label="${T('Zamknij podgląd zdarzenia')}">×</button><span class="signal-progress" aria-hidden="true" hidden></span></div>
         <div class="presets" id="presets" role="group" aria-label="${T('Sceny')}" hidden></div>
-        <section class="section" id="notices" aria-labelledby="notices-heading" hidden><div class="section-head"><h2 id="notices-heading">${T('Komunikaty')}</h2></div><div class="notice-list" aria-live="polite"></div></section>
+        <section class="section" id="notices" aria-labelledby="notices-heading" hidden><div class="section-head"><h2 id="notices-heading">${T('Komunikaty')}</h2><span class="notice-clear-slot"></span></div><div class="notice-list" aria-live="polite"></div></section>
         <section class="section" aria-labelledby="now-heading"><div class="section-head"><h2 id="now-heading">${T('Teraz')}</h2><button class="mini cog" data-act="tab-edit" data-val="home" aria-pressed="false" aria-label="${escapeHTML(T('Dostosuj'))}" title="${escapeHTML(T('Dostosuj'))}">${icon('settings')}</button></div><div id="home-edit"></div><div class="overview"></div></section>
         <section class="section" id="home-rooms-sec"></section>
         <section class="section" id="activity" hidden><div class="section-head"><h2>${T('Ostatnie zdarzenia')}</h2></div><div class="activity"></div></section>
@@ -5273,7 +5277,7 @@ class AuraDomu extends HTMLElement {
     if (ed.type === 'notices') {
       const list = this.noticeList(this.getModel().rows);
       if (!list.length) { this.$('.aura-dialog')?.close?.(); return; }
-      this.setHTML('.aura-dialog',`<h2>${T('Komunikaty')}</h2><div class="notice-list">${this.noticesHTML(list)}</div>${foot('')}`);
+      this.setHTML('.aura-dialog',`<h2>${T('Komunikaty')}</h2><div class="notice-list">${this.noticesHTML(list)}</div>${foot(this.noticeClearHTML(list,'mini'))}`);
       return;
     }
     if (ed.type === 'batteries') {
@@ -5399,7 +5403,7 @@ class AuraDomu extends HTMLElement {
     if (ed.type === 'notices') {
       const list = this.noticeList(this.getModel().rows);
       if (!list.length) { this.$('.aura-dialog')?.close?.(); return; }
-      this.setHTML('.aura-dialog',`<h2>${T('Komunikaty')}</h2><div class="notice-list">${this.noticesHTML(list)}</div>${foot('')}`);
+      this.setHTML('.aura-dialog',`<h2>${T('Komunikaty')}</h2><div class="notice-list">${this.noticesHTML(list)}</div>${foot(this.noticeClearHTML(list,'mini'))}`);
       return;
     }
     if (ed.type === 'batteries') {
@@ -6773,6 +6777,22 @@ class AuraDomu extends HTMLElement {
     }
     this.setPrefs(q=>{ q.ui.notice_seen = [...strList(q.ui.notice_seen).filter(k=>k !== key),key].slice(-40); });
   }
+  // #199: „Wyczyść wszystkie” przy co najmniej 2 komunikatach z ×; pierwsze stuknięcie uzbraja (5 s), drugie czyści
+  noticeDismissKeys(list) { return (Array.isArray(list) ? list : []).filter(n=>n?.dismiss).map(n=>typeof n.dismiss === 'string' ? n.dismiss : n.key); }
+  noticeClearHTML(list,cls = 'quiet') {
+    if (this.noticeDismissKeys(list).length < 2) return '';
+    const armed = this.lockArm === 'notices-clear';
+    return `<button type="button" class="${cls} notice-clear${armed ? ' arm' : ''}" data-act="notice-clear">${escapeHTML(T(armed ? 'Stuknij ponownie' : 'Wyczyść wszystkie'))}</button>`;
+  }
+  // komunikaty HA usuwane pojedynczo (persistent_notification.dismiss), nie dismiss_all: Aura nie kasuje tych, których nie pokazuje
+  clearNotices() {
+    const keys = this.noticeDismissKeys(this.noticeList(this.getModel().rows));
+    if (!keys.length) return;
+    const own = keys.filter(k=>!k.startsWith('ha:'));
+    for (const k of keys) if (k.startsWith('ha:')) this.dismissNotice(k);
+    if (own.length) this.setPrefs(q=>{ const set = new Set(own); q.ui.notice_seen = [...strList(q.ui.notice_seen).filter(k=>!set.has(k)),...own].slice(-Math.max(40,own.length)); });
+    this.toast(T('Wyczyszczono komunikaty: {n}',{n:keys.length}));
+  }
   noticeList(rows) {
     const out = [], seen = new Set(strList(this.uiPrefs().notice_seen)), now = Date.now();
     const since = t => { const m = Math.max(0,Math.floor((now - t) / 6e4)); return m < 60 ? T('od {n} min',{n:Math.max(1,m)}) : T('od {n} godz.',{n:Math.floor(m / 60)}); };
@@ -7070,6 +7090,7 @@ class AuraDomu extends HTMLElement {
       this.homeNotices = notes;
       this.$('#notices').hidden = !notes.length;
       this.setHTML('.notice-list',this.noticesHTML(notes));
+      this.setHTML('.notice-clear-slot',this.noticeClearHTML(notes));
       this.$('#home-rooms-sec').hidden = !roomsBlock.html;
       this.setHTML('#home-rooms-sec',roomsBlock.html);
       this.setHTML('#room-signals',this.roomSignals(named));
@@ -7217,7 +7238,8 @@ class AuraDomu extends HTMLElement {
       return `<div class="notice sn" data-kind="${n.kind}"${n.sev ? ` data-sev="${n.sev}"` : ''}>${body}${close}</div>`;
     }).join('');
     const more = notes.length > 2 ? `<button type="button" class="quiet sn-more${notes.length <= 4 ? ' mini-only' : ''}" data-act="stage-notices-all" aria-haspopup="dialog">${escapeHTML(T('Pokaż wszystkie ({n})',{n:notes.length}))}</button>` : '';
-    return items + more;
+    const clear = this.noticeClearHTML(notes,'quiet sn-more');
+    return items + (more || clear ? `<div class="sn-tools">${more}${clear}</div>` : '');
   }
 
   renderStage() {
@@ -12860,6 +12882,10 @@ class AuraDomu extends HTMLElement {
     }
     if (act === 'cal-hide-save') { const v = String(this.$('.cal-hide')?.value || '').trim().slice(0,200); this.setPrefs(q=>{ if (v) q.ui.cal_hide = v; else delete q.ui.cal_hide; }); this.toast(T('Zapisano')); }
     if (act === 'notice-off' && button.dataset.val) this.dismissNotice(button.dataset.val);
+    if (act === 'notice-clear') {
+      if (this.lockArm !== 'notices-clear') { this.lockArm = 'notices-clear'; clearTimeout(this.lockArmTimer); this.lockArmTimer = setTimeout(()=>{ if (this.lockArm === 'notices-clear') { this.lockArm = null; this.queue(); } },5000); this.queue(); }
+      else { this.lockArm = null; clearTimeout(this.lockArmTimer); this.clearNotices(); }
+    }
     if (act === 'notice-sev' && ENTITY_REF.test(button.dataset.val || '')) {
       const id = button.dataset.val, cur = button.closest('[data-sev]')?.dataset.sev, next = {info:'warn',warn:'alert',alert:'info'}[cur] || 'warn';
       this.setPrefs(q=>{ q.ui.notice_sev = {...(isObj(q.ui.notice_sev) ? q.ui.notice_sev : {}),[id]:next}; });

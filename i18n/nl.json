@@ -1551,7 +1551,9 @@
     "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Een kop verdeelt de tegels van dit tabblad in groepen. Opgeslagen in je HA-account.",
     "Własny obrazek w ciemnym motywie": "Eigen afbeelding in donker thema",
     "Wtopiony w tło": "Opgaand in de achtergrond",
-    "Bez zmian": "Zoals hij is"
+    "Bez zmian": "Zoals hij is",
+    "Wyczyść wszystkie": "Alles wissen",
+    "Wyczyszczono komunikaty: {n}": "Meldingen gewist: {n}"
   },
   "demo": {
     "Sufit": "Plafondlamp",

@@ -1551,7 +1551,9 @@
     "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Un encabezado divide los mosaicos de esta pestaña en grupos. Se guarda en tu cuenta de HA.",
     "Własny obrazek w ciemnym motywie": "Imagen propia en el tema oscuro",
     "Wtopiony w tło": "Fundida con el fondo",
-    "Bez zmian": "Tal cual"
+    "Bez zmian": "Tal cual",
+    "Wyczyść wszystkie": "Borrar todo",
+    "Wyczyszczono komunikaty: {n}": "Avisos borrados: {n}"
   },
   "demo": {
     "Sufit": "Luz del techo",

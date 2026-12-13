@@ -1551,7 +1551,9 @@
     "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "A címsor csoportokra osztja a lap csempéit. Mentés: a HA-fiókodba.",
     "Własny obrazek w ciemnym motywie": "Saját kép sötét témában",
     "Wtopiony w tło": "Háttérbe olvasztva",
-    "Bez zmian": "Változatlanul"
+    "Bez zmian": "Változatlanul",
+    "Wyczyść wszystkie": "Összes törlése",
+    "Wyczyszczono komunikaty: {n}": "Törölt értesítések: {n}"
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

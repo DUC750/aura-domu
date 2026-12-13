@@ -1555,7 +1555,9 @@
     "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Nadpis rozdělí dlaždice této karty do skupin. Uloženo ve vašem účtu HA.",
     "Własny obrazek w ciemnym motywie": "Vlastní obrázek v tmavém motivu",
     "Wtopiony w tło": "Splývá s pozadím",
-    "Bez zmian": "Beze změn"
+    "Bez zmian": "Beze změn",
+    "Wyczyść wszystkie": "Vymazat vše",
+    "Wyczyszczono komunikaty: {n}": "Oznámení vymazána: {n}"
   },
   "demo": {
     "Sufit": "Stropní světlo",

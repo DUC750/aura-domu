@@ -1551,7 +1551,9 @@
     "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Un titre partage les tuiles de cet onglet en groupes. Enregistré dans votre compte HA.",
     "Własny obrazek w ciemnym motywie": "Image personnelle en thème sombre",
     "Wtopiony w tło": "Fondue dans le fond",
-    "Bez zmian": "Telle quelle"
+    "Bez zmian": "Telle quelle",
+    "Wyczyść wszystkie": "Tout effacer",
+    "Wyczyszczono komunikaty: {n}": "Notifications effacées : {n}"
   },
   "demo": {
     "Sufit": "Plafonnier",

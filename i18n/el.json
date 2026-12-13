@@ -1551,7 +1551,9 @@
     "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Η επικεφαλίδα χωρίζει τα πλακίδια αυτής της καρτέλας σε ομάδες. Αποθήκευση στον λογαριασμό σας HA.",
     "Własny obrazek w ciemnym motywie": "Δική σας εικόνα στο σκούρο θέμα",
     "Wtopiony w tło": "Ενσωματωμένη στο φόντο",
-    "Bez zmian": "Ως έχει"
+    "Bez zmian": "Ως έχει",
+    "Wyczyść wszystkie": "Εκκαθάριση όλων",
+    "Wyczyszczono komunikaty: {n}": "Ειδοποιήσεις που διαγράφηκαν: {n}"
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

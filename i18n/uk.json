@@ -1555,7 +1555,9 @@
     "Ukryj przy 0": "Ховати при 0",
     "Powyżej 0: „+” i kolor": "Вище 0: “+” і колір",
     "Chipy na kafelku (najwyżej 3)": "Чипи на плитці (до 3)",
-    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Чипи показують значення іншої сутності під значенням цієї плитки. Без показника вони зникають."
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Чипи показують значення іншої сутності під значенням цієї плитки. Без показника вони зникають.",
+    "Wyczyść wszystkie": "Очистити все",
+    "Wyczyszczono komunikaty: {n}": "Сповіщення очищено: {n}"
   },
   "demo": {
     "Sufit": "Стельове світло",

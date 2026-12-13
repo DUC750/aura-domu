@@ -1551,7 +1551,9 @@
     "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "En overskrift deler fanens felter i grupper. Gemt på din HA-konto.",
     "Własny obrazek w ciemnym motywie": "Eget billede i mørkt tema",
     "Wtopiony w tło": "Blandet ind",
-    "Bez zmian": "Som det er"
+    "Bez zmian": "Som det er",
+    "Wyczyść wszystkie": "Ryd alle",
+    "Wyczyszczono komunikaty: {n}": "Beskeder ryddet: {n}"
   },
   "demo": {
     "Sufit": "Loftlys",

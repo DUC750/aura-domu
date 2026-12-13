@@ -1551,7 +1551,9 @@
     "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Um cabeçalho divide os mosaicos deste separador em grupos. Guardado na sua conta HA.",
     "Własny obrazek w ciemnym motywie": "Imagem própria no tema escuro",
     "Wtopiony w tło": "Integrada no fundo",
-    "Bez zmian": "Tal como está"
+    "Bez zmian": "Tal como está",
+    "Wyczyść wszystkie": "Limpar tudo",
+    "Wyczyszczono komunikaty: {n}": "Avisos limpos: {n}"
   },
   "demo": {
     "Sufit": "Luz do teto",

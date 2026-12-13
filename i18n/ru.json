@@ -1554,7 +1554,9 @@
     "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Заголовок делит плитки этой вкладки на группы. Сохраняется в вашей учётной записи HA.",
     "Własny obrazek w ciemnym motywie": "Своя картинка в тёмной теме",
     "Wtopiony w tło": "Сливается с фоном",
-    "Bez zmian": "Без изменений"
+    "Bez zmian": "Без изменений",
+    "Wyczyść wszystkie": "Очистить все",
+    "Wyczyszczono komunikaty: {n}": "Уведомления очищены: {n}"
   },
   "demo": {
     "Sufit": "Потолочный свет",

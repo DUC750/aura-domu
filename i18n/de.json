@@ -1551,7 +1551,9 @@
     "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Eine Überschrift teilt die Kacheln dieses Tabs in Gruppen. Gespeichert in deinem HA-Konto.",
     "Własny obrazek w ciemnym motywie": "Eigenes Bild im dunklen Design",
     "Wtopiony w tło": "Eingeblendet",
-    "Bez zmian": "Unverändert"
+    "Bez zmian": "Unverändert",
+    "Wyczyść wszystkie": "Alle löschen",
+    "Wyczyszczono komunikaty: {n}": "Hinweise gelöscht: {n}"
   },
   "demo": {
     "Sufit": "Deckenlicht",
