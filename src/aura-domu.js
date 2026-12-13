@@ -1882,7 +1882,7 @@ const EN = {
   'Kalendarz koszy':'Bin calendar','Dzisiejszy odbiór':'Today’s collection','Cały dzień':'All day','do {t}':'until {t}','Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.':'After this time Aura shows the next collection instead of today’s.','Kalendarze koszy':'Bin calendars','Temperatura na zewnątrz':'Outdoor temperature','z prognozy pogody':'from the weather forecast','Dom i domownicy':'Home and household','Zamiast YAML. Zapis: Twoje konto HA, wszystkie urządzenia.':'Instead of YAML. Saved to your HA account, all devices.','Przyciski pod kulą na Domu: sceny, skrypty, światła, przełączniki. Nazwę zmienisz w oknie urządzenia.':'Buttons under the orb on Home: scenes, scripts, lights, switches. Change the name in the device window.','Teraz: wszystkie pokoje. Zakładka Pokoje zawsze pokazuje wszystkie.':'Now: all rooms. The Rooms tab always shows all of them.','Wybierz pokoje':'Choose rooms','Wybierz osoby':'Choose people','Wybierz kalendarze':'Choose calendars','To urządzenie jest w Aurze tylko do podglądu.':'This device is view-only in Aura.','Kalendarze':'Calendars','Szybkie akcje':'Quick actions','Pokoje na Domu':'Rooms on Home','Najwyżej {n} pozycji.':'At most {n} items.','Pozwól sterować':'Allow control','Tylko podgląd':'View only','Licz w ocenie Ochrony':'Count in Security status','Nie licz w ocenie Ochrony':'Don’t count in Security status','Wszystkie osoby z Home Assistant':'All people from Home Assistant','Wszystkie kalendarze':'All calendars','Zwykle wystarczy jeden. Kilka wybierz tylko, gdy gmina ma osobny kalendarz dla każdego kosza.':'One is usually enough. Pick several only if your council has a separate calendar for each bin.',
   'Ikona':'Icon','Np. urodziny, spotkanie. Oddziel przecinkami. Wydarzenie z którymkolwiek słowem w nazwie nie pokaże się w Aurze.':'For example birthday, meeting. Separate with commas. An event with any of these words in its name won’t show in Aura.','Ukryj wydarzenia ze słowami':'Hide events with these words','Zapisano':'Saved','Scena':'Scene','Relaks':'Relax','Film':'Movie','Dzień':'Day','Wyjście':'Leaving','Ciepło':'Warmth','Ogród':'Garden','Start':'Start',
   'Najprościej: wskaż czujniki kosztu z Home Assistant, np. koszt miesiąca z opustem albo prognozę rachunku. Zapis: Twoje konto HA.':'Easiest: choose cost sensors from Home Assistant, for example the month’s cost with a discount or a bill forecast. Saved to your HA account.','Bez czujników Aura liczy koszt sama: z ceny za kWh albo ze statystyk Home Assistant.':'Without sensors, Aura works out the cost itself: from the price per kWh or from Home Assistant statistics.','Prognoza rachunku':'Bill forecast','Liczone przez Aurę':'Worked out by Aura','Waluta (puste = z Home Assistant)':'Currency (empty = from Home Assistant)',
-  'Aktualna cena':'Current price','Najniższa cena':'Lowest price','Najwyższa cena':'Highest price',
+  'Aktualna cena':'Current price','Najniższa cena':'Lowest price','Najwyższa cena':'Highest price','Średnia cena':'Average price',
   'Czujnik mocy':'Power sensor',
   'Zegar':'Clock','24 h':'24 h','12 h (AM/PM)':'12 h (AM/PM)',
   'Czujnik':'Sensor','Zamek':'Lock','Ogień':'Fire','Gotowanie':'Cooking','Kąpiel':'Bath','Pranie':'Laundry',
@@ -8839,6 +8839,28 @@ class AuraDomu extends HTMLElement {
     }
     return out.some(h=>h.v != null) ? out : [];
   }
+  // zdarzenia Octopus nie mają jednostki: bierzemy ją z czujnika …_current_rate tego samego licznika;
+  // ta sama jednostka co cena na Domu (np. p/kWh albo gr/kWh według Ustawień)
+  priceFormat(row) {
+    const unitRow = row.attrs.unit_of_measurement ? row : this.row(row.id.replace(/^event\.(.+)_(?:current|next)_day_rates$/,'sensor.$1_current_rate')) || row;
+    const unit = String(unitRow.attrs.unit_of_measurement || (row.attrs.currency ? `${row.attrs.currency}/${row.attrs.unit || 'kWh'}` : '')).replace(/[<>&"'`]/g,'');
+    return v => this.energyRate({state:String(v),attrs:{unit_of_measurement:unit}})?.text ?? `${rateNumber.format(v)} ${unit}`.trim();
+  }
+  // #183: najniższa i najwyższa cena (z godziną) oraz średnia na dziś do kafelka „Cena prądu”: z cen godzinowych
+  // (ta sama encja albo źródło wykresu), a bez nich z atrybutów min_price / max_price / average_price (Ostrom i podobne)
+  priceDayStats(price) {
+    const src = price && this.priceSlots(price).length ? price : this.priceSource();
+    const hours = src ? this.priceHours(this.priceSlots(src),0).filter(h=>h.v != null) : [];
+    if (hours.length) {
+      const nf = this.priceFormat(src), lo = hours.reduce((a,b)=>b.v < a.v ? b : a), hi = hours.reduce((a,b)=>b.v > a.v ? b : a);
+      return {min:nf(lo.v),minAt:lo.t,max:nf(hi.v),maxAt:hi.t,avg:nf(hours.reduce((n,h)=>n + h.v,0) / hours.length)};
+    }
+    const a = price?.attrs || {}, num = k => a[k] != null && a[k] !== '' && Number.isFinite(Number(a[k])) ? Number(a[k]) : null;
+    const min = num('min_price'), max = num('max_price'), avg = num('average_price') ?? num('avg_price');
+    if (min == null && max == null && avg == null) return null;
+    const nf = this.priceFormat(price), at = k => Date.parse(a[k] ?? '') || null;
+    return {min:min == null ? null : nf(min),minAt:at('lowest_price_time'),max:max == null ? null : nf(max),maxAt:at('highest_price_time'),avg:avg == null ? null : nf(avg)};
+  }
   priceChart() {
     const row = this.priceSource();
     if (!row) return '';
@@ -8846,11 +8868,7 @@ class AuraDomu extends HTMLElement {
     const today = this.priceHours(slots,0), tomorrow = this.priceHours(slots,1);
     if (!today.length && !tomorrow.length) return '';
     const day = this.priceDay === 1 && tomorrow.length ? 1 : today.length ? 0 : 1, hours = day ? tomorrow : today;
-    // zdarzenia Octopus nie mają jednostki: bierzemy ją z czujnika …_current_rate tego samego licznika
-    const unitRow = row.attrs.unit_of_measurement ? row : this.row(row.id.replace(/^event\.(.+)_(?:current|next)_day_rates$/,'sensor.$1_current_rate')) || row;
-    const unit = String(unitRow.attrs.unit_of_measurement || (row.attrs.currency ? `${row.attrs.currency}/${row.attrs.unit || 'kWh'}` : '')).replace(/[<>&"'`]/g,'');
-    // ta sama jednostka co cena na Domu (np. p/kWh albo gr/kWh według Ustawień)
-    const nf = v => this.energyRate({state:String(v),attrs:{unit_of_measurement:unit}})?.text ?? `${rateNumber.format(v)} ${unit}`.trim();
+    const nf = this.priceFormat(row);
     const cur = slots.find(s=>s.t <= now && now < s.e);
     const stateNum = row.domain === 'sensor' && available(row) && Number.isFinite(Number(row.state)) ? Number(row.state) : null;
     const nowV = cur ? cur.v : stateNum;
@@ -8885,7 +8903,8 @@ class AuraDomu extends HTMLElement {
     const energy = this.powerRow(rows);
     const tariffs = [...new Set(this.energyGridCosts().map(flow=>flow.entity_energy_price).filter(Boolean))];
     const price = r('el_rate') || this.row(this.config?.price_entity) || (tariffs.length === 1 ? this.row(tariffs[0]) : null);
-    const rate = this.energyRate(price), next = this.energyRate(r('el_next'));
+    const rate = this.energyRate(price), next = this.energyRate(r('el_next')), stats = price ? this.priceDayStats(price) : null;
+    const withTime = (v,t) => v == null ? null : t ? `${v} · ${this.when(t)}` : v;
     const tile = (glyph,label,value,lines,active = false,extra = '',artwork = '') => `<article class="tile${active ? ' active' : ''}"><span class="label">${icon(glyph)}${escapeHTML(T(label))}</span><div class="card-body"><span class="big-value">${escapeHTML(value)}</span>${extra}${lines.filter(Boolean).length ? `<div class="device-rows">${lines.filter(Boolean).map(([k,v])=>`<div><span>${escapeHTML(T(k))}</span><b>${escapeHTML(v)}</b></div>`).join('')}</div>` : ''}</div>${artwork}</article>`;
     const val = key => r(key) ? this.stateText(r(key)) : null;
     const extras = this.energyExtras();
@@ -8898,7 +8917,9 @@ class AuraDomu extends HTMLElement {
       // „Moc teraz” powtarza kafelek Dom z Przepływu energii, więc przy przepływie z mocą domu się nie pokazuje
       energy && this.energyNow()?.home == null && {key:'eng:power',label:T('Moc teraz'),html:tile('bolt','Moc teraz',available(energy) ? this.stateText(energy) : '—',[],available(energy),this.spark())},
       r('el_today') && {key:'eng:el_today',label:T('Prąd dziś'),html:tile('power','Prąd dziś',val('el_today'),[r('el_cost') && ['Koszt',money(r('el_cost'))],r('el_yday_cost') && ['Wczoraj',money(r('el_yday_cost'))],r('el_standing') && ['Opłata stała',money(r('el_standing'))]])},
-      price && {key:'eng:price',label:T('Cena prądu'),html:tile('spark','Cena prądu',rate?.text ?? '—',[next && ['Następna',next.text],r('cheap_heating') && ['Tanie grzanie',this.stateText(r('cheap_heating'))]])},
+      price && {key:'eng:price',label:T('Cena prądu'),html:tile('spark','Cena prądu',rate?.text ?? '—',[next && ['Następna',next.text],
+        stats?.min && ['Najniższa cena',withTime(stats.min,stats.minAt)],stats?.max && ['Najwyższa cena',withTime(stats.max,stats.maxAt)],stats?.avg && ['Średnia cena',stats.avg],
+        r('cheap_heating') && ['Tanie grzanie',this.stateText(r('cheap_heating'))]],false,stats ? `<small class="note-line price-tile-now">${escapeHTML(T('Teraz'))}</small>` : '')},
       (()=>{ const pv = this.pvForecastTile(); return pv && {key:'eng:pv_forecast',label:T('Prognoza PV'),html:pv}; })(),
       r('gas_today_kwh') && {key:'eng:gas_kwh',label:T('Gaz dziś'),html:tile('fire','Gaz dziś',val('gas_today_kwh'),[r('gas_today_m3') && ['Objętość',val('gas_today_m3')],r('gas_cost') && ['Koszt',money(r('gas_cost'))],r('gas_rate') && ['Stawka',this.energyRate(r('gas_rate'))?.text ?? '—']],false,'',drawing('gas'))},
       extras.gas.length && {key:'eng:gas_stats',label:T('Gaz dziś'),html:tile('fire','Gaz dziś',gasFromStats,[],false,'',drawing('gas'))},
