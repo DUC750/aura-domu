@@ -2045,6 +2045,7 @@ const isSocketName = (row,device) => { const t = fold(`${row.name} ${oid(row)}`)
 // włącznik światła nazwany od pomieszczenia („Kuchnia”): rozpoznany po modelu / nazwie urządzenia w HA
 const LIGHT_DEVICE = /light[\s_-]?switch|wall[\s_-]?switch|lichtschalter|wandschalter|wlacznik[\s_-]?swiatla|lacznik[\s_-]?swiatla|lichtschakelaar|dimmer|sciemniacz|dimmschalter/;
 const isLightDevice = (row,device) => Boolean(device) && LIGHT_DEVICE.test(fold(`${device.model || ''} ${device.name || ''} ${device.name_by_user || ''}`)) && !notLight(row) && !SOCKET_NOT.test(fold(`${row.name} ${oid(row)}`));
+const fanDeviceType = row => /purif|oczysz|air|powietrz|core/.test(fold(`${row.name} ${row.id}`)) ? 'purifier' : 'fan';
 const isFanName = row => /(^|[\s_.])fan|wentyl/.test(fold(`${row.name} ${oid(row)}`));
 // ustawienia Aura w Home Assistant (dane użytkownika HA, wspólne dla jego urządzeń):
 // {v:1, entities:{<entity_id>:{…}}, rooms:{<id>:{…}}, cameras:{…}, energy:{…}}; nieznane pola zostają nietknięte
@@ -2092,7 +2093,7 @@ const ownIcon = v => OWN_ICON_MDI.test(v || '') ? `<ha-icon icon="${escapeHTML(v
 // picture on top of an own tab: one of the Aura tab pictures, none, or an own picture from the HA `www` folder
 const OWN_HEROES = ['rooms','climate','heating','covers','media','calendar','energy','security','persons','bins','football','settings'];
 const ownHeroOk = v => v === 'none' || OWN_HEROES.includes(v) || typeof v === 'string' && v.length <= 140 && OWN_ICON_IMG.test(v) && !v.includes('..');
-const OWN_GROUPS = [['lights','Światła','light'],['switches','Przełączniki','power'],['covers','Rolety i bramy','blinds'],['climate','','thermo'],['media','Multimedia','film'],['scenes','Sceny i skrypty','play'],['sensors','Czujniki','sensor'],['cameras','Kamery','shield'],['other','Inne','device']];
+const OWN_GROUPS = [['lights','Światła','light'],['switches','Przełączniki','power'],['fans','Wentylatory','fan'],['covers','Rolety i bramy','blinds'],['climate','','thermo'],['media','Multimedia','film'],['scenes','Sceny i skrypty','play'],['sensors','Czujniki','sensor'],['cameras','Kamery','shield'],['other','Inne','device']];
 const TAB_CUSTOM_KEYS = ['home','rooms','climate','covers','heating','media','weather','calendar','energy','security','persons','bins','f1','football',...OWN_TABS];
 const SECTION_TABS = ['rooms','climate','covers','media','security'];
 const tabKeyOk = k => TAB_CUSTOM_KEYS.includes(k) || /^room:[^\u0000-\u001f]{1,64}$/.test(k);
@@ -3270,6 +3271,7 @@ class AuraDomu extends HTMLElement {
   resolveTabGroup(tab,baseItems,{includeAdd = false} = {}) {
     const tc = this.tabCustom(tab), items = [...baseItems];
     if (includeAdd) for (const id of tc.add) {
+      if (tab === 'climate' && this.climateFans().has(id)) continue;
       const r = this.row(id), html = this.customEntityTile(id,{hideArea:tc.noarea});
       if (html) items.push({key:`ent:${id}`,label:r ? this.labelFor(r) : id,html,on:true,canShow:true,custom:true});
     }
@@ -3399,6 +3401,7 @@ class AuraDomu extends HTMLElement {
   // each type with the tile Aura already uses elsewhere (lights with dimmer, cover buttons, thermostat card, scenes with Start)
   ownTileGroup(row) {
     if (!row) return 'other';
+    if (this.climateFans().has(row.id)) return 'fans';
     if (this.isLight(row)) return 'lights';
     if (toggleDomains.has(row.domain)) return 'switches';
     if (row.domain === 'cover') return 'covers';
@@ -3412,6 +3415,7 @@ class AuraDomu extends HTMLElement {
   ownEntityTile(id) {
     const row = this.row(id), item = {entity:id}, grp = this.ownTileGroup(row);
     if (!row) return this.entityTile(null,item);
+    if (grp === 'fans') return this.entityTile(row,{...item,glyph:'fan'});
     if (grp === 'lights') return this.lampTile(item);
     if (grp === 'switches') return row.kind === 'socket' ? this.socketTile(item) : this.entityTile(row,item);
     if (grp === 'covers') return this.coverTile(item);
@@ -4423,6 +4427,7 @@ class AuraDomu extends HTMLElement {
     }
     if (kind === 'tab_add' && tabKeyOk(id)) {
       const taken = new Set(this.tabCustom(id).add);
+      if (id === 'climate') for (const key of this.climateFans().keys()) taken.add(key);
       const rows = this.getModel().rows.filter(r=>!r.hidden && !taken.has(r.id))
         .sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,1500);
       const opts = this.pickerList(rows,r=>[r.roomName && r.roomName !== T('Bez pokoju') ? this.displayText(r.roomName) : '',r.id].filter(Boolean).join(' · '));
@@ -5438,7 +5443,7 @@ class AuraDomu extends HTMLElement {
         if (toggleDomains.has(row.domain) && (['light','fan','other'].includes(row.kind) || row.kind === 'socket' && row.domain !== 'switch')) { if (row.kind !== 'other') cfg.lights.push(row.kind === 'fan' ? {...item,type:'fan'} : item); continue; }
         if (row.domain === 'light') cfg.lights.push(item);
         else if (row.domain === 'fan' && isFanName(row)) cfg.lights.push({...item,type:'fan'});
-        else if (row.domain === 'fan' || row.domain === 'humidifier') (cfg.devices ||= []).push({type:/purif|oczysz|air|powietrz|core/.test(fold(`${row.name} ${row.id}`)) ? 'purifier' : 'fan',name:item.name,entity:row.id});
+        else if (row.domain === 'fan' || row.domain === 'humidifier') (cfg.devices ||= []).push({type:fanDeviceType(row),name:item.name,entity:row.id});
         else if (row.domain === 'switch' && (lightSwitches.has(row.id) || isLightName(row) || isLightDevice(row,devices[registry[row.id]?.device_id]))) cfg.lights.push(item);
         else if (row.domain === 'switch' && isFanName(row) && row.kind !== 'socket') cfg.lights.push({...item,type:'fan'});
         else if (row.domain === 'switch' && (row.kind === 'socket' || isSocketName(row,devices[registry[row.id]?.device_id]))) cfg.sockets.push(item);
@@ -6641,6 +6646,7 @@ class AuraDomu extends HTMLElement {
   climateMerged(prefs = this.tabPrefs(),base = Array.isArray(this.config?.hidden_tabs) ? this.config.hidden_tabs : []) {
     if (!this.tabAvailable('heating') || (typeof prefs.heating === 'boolean' ? prefs.heating : base.includes('heating'))) return false;
     return this.memo('climateMerged',()=>{
+      if (this.climateFans().size) return false;
       const heat = new Set([...this.heatRooms().flatMap(r=>[r.climate,r.floor_climate]),this.heatCfg()?.source].filter(Boolean));
       return !this.getModel().rows.some(r=>r.domain === 'climate' && !r.vehicle && !r.hidden && (this.isAC(r) || !heat.has(r.id)));
     });
@@ -7723,6 +7729,30 @@ class AuraDomu extends HTMLElement {
       const note = [temp == null && humidity == null && T('Brak odczytu'),target != null && `${T('cel')} ${format(target,'°')}`,humidity != null && `${T('wilgotność')} ${format(humidity)}%`,heating && T('grzeje'),open.length && T('okno otwarte')].filter(Boolean).join(' · ');
       return `<button class="tile room${heating ? ' active' : ''}" data-room="${escapeHTML(room.id)}"><span class="label">${icon(glyph)}${escapeHTML(this.displayText(room.name))}</span><span><span class="value">${temp != null ? escapeHTML(format(temp,unit)) : '—'}</span>${note ? `<span class="note">${escapeHTML(note)}</span>` : ''}</span>${drawing(roomTileArt(room.name,glyph),true)}<span class="arrow">${icon('arrow')}</span></button>`;
   }
+  climateFans() {
+    return this.memo('climateFans',()=>{
+      const m = this.getModel(), items = new Map(), fans = new Map();
+      for (const room of m.roomsCfg) {
+        for (const item of [...listOf(room.lights),...listOf(room.devices)]) {
+          if (item.type === 'fan') items.set(item.entity,item);
+        }
+      }
+      for (const row of m.rows) {
+        if (row.domain !== 'fan' && row.domain !== 'switch') continue;
+        if (row.hidden || row.vehicle || row.kind && row.kind !== 'fan') continue;
+        const item = items.get(row.id);
+        if (!item) {
+          const e = this._hass.entities?.[row.id];
+          if (e?.entity_category || e?.hidden || e?.hidden_by || e?.disabled_by) continue;
+          if (!row.kind && m.autoRooms && row.room !== '__unassigned' && e) continue;
+          const detected = row.domain === 'fan' ? isFanName(row) || fanDeviceType(row) === 'fan' : isFanName(row) && !this.isLight(row);
+          if (!row.kind && !detected) continue;
+        }
+        fans.set(row.id,item || {entity:row.id});
+      }
+      return fans;
+    });
+  }
   renderClimate(rooms) {
     const unit = this.tempUnit(), editing = this.tabEdit === 'climate';
     const roomItems = rooms.map(room=>{ const html = this.climateRoomTile(room); return html ? {key:`room:${room.id}`,label:this.displayText(room.name),html,on:true,canShow:true} : null; }).filter(Boolean);
@@ -7760,11 +7790,16 @@ class AuraDomu extends HTMLElement {
     const cardGroup = this.resolveTabGroup('climate',climItems,{includeAdd:true});
     const acN = rest.filter(item=>this.isAC(this.row(item.entity))).length, rowsN = climItems.length;
     const cardsHTML = cardGroup.visible.length ? `<div class="cards">${(editing ? cardGroup.visible.map((it,i)=>this.wrapEditableTile('climate',it,i,cardGroup.visible.length,cardGroup.visible.map(x=>x.key))) : cardGroup.visible.map(it=>it.html)).join('')}</div>` : '';
-    const tools = editing ? this.tabEditTools('climate',[...roomGroup.hidden,...cardGroup.hidden]) : '';
+    const fans = this.tabGridItems('climate',[...this.climateFans()].map(([id,item])=>{
+      const row = this.row(id);
+      return {key:`fan:${id}`,label:this.labelFor(row),html:this.entityTile(row,{...item,glyph:'fan'})};
+    }),'entity-grid');
+    const tools = editing ? this.tabEditTools('climate',[...roomGroup.hidden,...cardGroup.hidden,...fans.hidden]) : '';
     const block2Title = rowsN ? (!acN ? 'Termostaty' : acN === rowsN ? 'Klimatyzacja' : 'Termostaty i klimatyzacja') : 'Dodatkowe kafelki';
     this.setHTML('#climate-body',tools + this.tabSections('climate',[
       {key:'rooms',label:'Pomieszczenia',html:this.block('Pomieszczenia','rooms',(tiles ? `<div class="rooms">${tiles}</div>` : '') + link,head)},
-      {key:'devices',label:block2Title,html:this.block(block2Title,'thermo',cardsHTML)}
+      {key:'devices',label:block2Title,html:this.block(block2Title,'thermo',cardsHTML)},
+      {key:'fans',label:'Wentylatory',html:this.block('Wentylatory','fan',fans.html)}
     ]));
   }
 
