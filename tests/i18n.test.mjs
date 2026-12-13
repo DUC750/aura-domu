@@ -19,7 +19,7 @@ function card(language, stored) {
 }
 
 test('kod języka HA trafia do dostępnego języka karty, nieznany do angielskiego', () => {
-  for (const [ha, want] of [['ro','ro'],['ro_RO','ro'],['ro-RO','ro'],['pl','pl'],['en-US','en'],['nl-BE','nl'],['nl','nl'],['da','da'],['da-DK','da'],['th','th'],['th-TH','th'],['de','de'],['de-AT','de'],['de_DE','de'],['fr','fr'],['fr-CA','fr'],['fr_FR','fr'],['cs','cs'],['cs-CZ','cs'],['sv','sv'],['sv-SE','sv'],['sv_SE','sv'],['it','it'],['it-IT','it'],['it_CH','it'],['el','el'],['el-GR','el'],['ru','ru'],['ru-RU','ru'],['pt','pt'],['pt-PT','pt'],['pt-BR','pt'],['sk','sk'],['sk-SK','sk'],['es','es'],['es-ES','es'],['es_MX','es'],['hu','hu'],['hu-HU','hu'],['hu_HU','hu']]) {
+  for (const [ha, want] of [['ro','ro'],['ro_RO','ro'],['ro-RO','ro'],['pl','pl'],['en-US','en'],['nl-BE','nl'],['nl','nl'],['da','da'],['da-DK','da'],['th','th'],['th-TH','th'],['de','de'],['de-AT','de'],['de_DE','de'],['fr','fr'],['fr-CA','fr'],['fr_FR','fr'],['cs','cs'],['cs-CZ','cs'],['sv','sv'],['sv-SE','sv'],['sv_SE','sv'],['it','it'],['it-IT','it'],['it_CH','it'],['el','el'],['el-GR','el'],['ru','ru'],['ru-RU','ru'],['pt','pt'],['pt-PT','pt'],['pt-BR','pt'],['sk','sk'],['sk-SK','sk'],['es','es'],['es-ES','es'],['es_MX','es'],['hu','hu'],['hu-HU','hu'],['hu_HU','hu'],['uk','uk'],['uk-UA','uk'],['uk_UA','uk']]) {
     assert.equal(card(ha).c.lang, want, ha);
   }
 });
@@ -240,6 +240,7 @@ test('liczebniki po zmianie języka, również gdy polskie formy są identyczne'
     ['pl','światło światła świateł','2011122222122'],
     ['cs','světlo světla světel','2011122222222'],
     ['sk','svetlo svetlá svetiel','2011122222222'],
+    ['uk','світильник світильники світильників','2011122220120'],
     ['ru','светильник светильника светильников','2011122220120'],
   ]) {
     run("setLang('" + lang + "')");
@@ -247,6 +248,9 @@ test('liczebniki po zmianie języka, również gdy polskie formy są identyczne'
   }
   assert.equal(run("plN(2,'rzecz','rzeczy','rzeczy')"),'2 пункта');
   assert.equal(run("setLang('cs'); plN(2,'dzień','dni','dni')"),'2 dny');
+  assert.equal(run("setLang('uk'); plN(3,'dzień','dni','dni')"),'3 дні');
+  assert.equal(run("setLang('uk'); plN(5,'dzień','dni','dni')"),'5 днів');
+  assert.equal(run("setLang('uk'); plN(2,'rzecz','rzeczy','rzeczy')"),'2 пункти');
   assert.equal(run("setLang('sk'); plN(2,'milczący czujnik','milczące czujniki','milczących czujników')"),'2 mlčiace senzory');
   assert.equal(run("setLang('ro'); plN(20,'kamera','kamery','kamer')"),'20 de camere');
 });
