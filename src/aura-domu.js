@@ -2299,22 +2299,41 @@ const entranceReading = row => row?.domain === 'lock' ? securityReading(row,'loc
 const format = (value, unit = '') => { const u = String(unit ?? '').replace(/[<>&"'`]/g,''); return value == null || value === '' || !Number.isFinite(Number(value)) ? '—' : `${number.format(Number(value)).replace(/^[-−‑](?=0(?:D0+)?$)/,'')}${u ? (u === '°' ? '' : ' ') + u : ''}`; };
 const PRINTER3D_RE = /drukark.*3d|druk[ _-]*3d|3d[ _-]+print|bambu|prusa|creality|voron|ender|anycubic|elegoo|klipper/;
 const ICON_ART = {light:'light',thermo:'climate',fire:'gas',water:'water',bolt:'energy',power:'plug',plug:'plug',battery:'battery',fan:'fan',wind:'fan',tv:'media',speaker:'media',film:'media',car:'car',lock:'shield',shield:'shield',door:'shield',blinds:'blinds',sun:'weather',rain:'weather',weather:'weather',bin:'bins'};
+// wzorce wspólne dla ikony (roomIcon) i tła kafelka pokoju (roomTileArtStyles) w obsługiwanych językach
+const ROOM_GARAGE_RE = /garaz|garag|garaj|carport|stellplatz|гараж|γκαραζ|โรงรถ/;
+const ROOM_WC_RE = /toalet|toilet|\bwc\b|\baseo\b|туалет|τουαλετα|สุขา/;
+const ROOM_DINING_RE = /jadal|dining|esszimmer|essbereich|essplatz|speisezimmer|eetkamer|eethoek|salle a manger|coin repas|comedor|sala da pranzo|tinello|sala de jantar|jidelna|jedalen|spisestue|spiseplads|matrum|matsal|matplats|etkezo|τραπεζαρια|столов|ห้องอาหาร|ห้องรับประทานอาหาร/;
+const ROOM_FRONT_RE = /front[ _-]+door|drzwi wejsci|wejscie|haustur|eingangstur|voordeur|porte d'entree/;
+const ROOM_KIDS_RE = /dziec|kid|child|nursery|kinder|bawialn|playroom|spielzimmer|speelkamer|babykamer|chambre d'enfants?|salle de jeux|cuarto de ninos|habitacion infantil|sala de juegos|cameretta|stanza dei bambini|quarto das? criancas|quarto infantil|camera copiilor|camera de joaca|detsk[ay]|herna\b|b[oø]rnev[aæ]relse|legerum|barnrum|lekrum|gyerekszoba|jatszoszoba|παιδικ|детск|игров|ห้องเด็ก/;
+const ROOM_BALCONY_RE = /balkon|balcon|taras|terras|terrace|terraz|terraco|patio|loggia|veranda|varanda|erkely|\baltan\b|балкон|террас|μπαλκονι|βεραντα|ระเบียง/;
+const ROOM_ENTRY_RE = /przedpok|korytar|korridor|\b(?:entry|entryway|hall|hallway|foyer|porch|vestibule|corridor)\b|\b(?:haus|vor)?flur\b|\bdiele\b|windfang|vorraum|eingang|\bhal\b|\bhol\b|\bgang\b|entree|\bentre\b|portaal|inkom|couloir|pasillo|recibidor|vestibulo|entrada|zaguan|ingresso|corridoio|entrata|disimpegno|corredor|coridor|intrare|antreu|predsin|chodba|\bvstup|zadver|indgang|forstue|forstuga|farstu|eloszoba|folyoso|bejarat|διαδρομος|εισοδος|χωλ|прихож|коридор|холл|тамбур|โถง|ทางเดิน/;
+const ROOM_YARD_RE = /ogrod|garden|backyard|outside|outdoor|garten|au(?:ss|ß)en|\btuin\b|achtertuin|voortuin|buiten|jardin|jardim|giardino|exterieur|exterior|gradina|\bcurte\b|zahrad|tradgard|uteplats|udend[oø]rs|baghave|forhave|\bkert\b|udvar|(?:^|[\s,._-])(?:сад|двор)(?:$|[\s,._-])|κηπος|αυλη|สวน/;
 const roomTileArtStyles = [
   [PRINTER3D_RE,'printer3d'],
   [/koci|kocia|kuwet|cat[ _-]+(?:corner|zone|room)|litter/,'catCorner'],
-  [/garaz|garage/,'garage'],
-  [/toalet|toilet|\bwc\b/,'wc'],
-  [/jadal|dining/,'dining'],
-  [/front[ _-]+door|drzwi wejsci|wejscie/,'front'],
+  [ROOM_GARAGE_RE,'garage'],
+  [ROOM_WC_RE,'wc'],
+  [ROOM_DINING_RE,'dining'],
+  [ROOM_FRONT_RE,'front'],
   [/biur|gabinet|office|study|arbeitszimmer|kantoor|ufficio|bureau/,'office'],
-  [/dziec|kid|child|nursery|kinder|bawialn|playroom/,'kids'],
-  [/balkon|balcon|taras|terrace|patio|loggia/,'balcony'],
+  [ROOM_KIDS_RE,'kids'],
+  [ROOM_BALCONY_RE,'balcony'],
   [/kotlown|boiler|heizungsraum|techniczn|maszynown/,'boiler'],
   [/strych|poddasz|attic|loft|dachboden|zolder/,'attic'],
   [/silown|gym|fitness/,'gym'],
-  [/przedpok|korytarz|\b(?:entry|hall|hallway)\b/,'entry'],
+  [ROOM_ENTRY_RE,'entry'],
   [/piwnic|basement|cellar/,'stairs'],
-  [/ogrod|garden|backyard|outside/,'yard'],
+  [ROOM_YARD_RE,'yard'],
+];
+const roomIconStyles = [
+  [[/salon|living|lounge|family|wohnzimmer|wohnstube|wohnraum|wohnbereich|woonkamer|huiskamer|zitkamer|leefruimte|sejour|salotto|soggiorno|sufragerie|obyvak|obyvac|dagligstue|opholdsstue|\bstuen?\b|vardagsrum|allrum|sallskapsrum|nappali|sala\s+(?:de\s+)?estar|sala\s+de\s+zi|camera\s+de\s+zi|\bsala\b(?!\s+(?:da\s+pranzo|de\s+(?:jantar|juegos|cine)|zabaw|gimnast|kinow))|σαλονι|καθιστικο|гостин|(?:^|[\s,._-])зал(?:$|[\s,._-])|ห้องนั่งเล่น|ห้องรับแขก/],'sofa'],
+  [[/\b(?:wohn|einbau)?kuch|\b(?:wohn|einbau)?kuech|kitchen|\bkeuken|cuisine|cocina|cucina|cozinha|bucatarie|k[oø]kken|\bkok(?:et)?\b|\bkonyha|κουζινα|кухн|ห้องครัว|ครัว/,ROOM_DINING_RE],'kitchen'],
+  [[/sypial|bed|schlafzimmer|schlafraum|slaapkamer|ouderslaapkamer|chambre|dormitorio|alcoba|camera da letto|camera matrimoniale|quarto|dormitor|loznice|spalna|sovev[aæ]relse|sovekammer|sovrum|haloszoba|υπνοδωματιο|κρεβατοκαμαρα|спальн|ห้องนอน/,ROOM_KIDS_RE],'bed'],
+  [[/lazien|bath|badezimmer|(?:gaste|dusch|voll|haupt)bad\b|\bbad\b|badkamer|badrum|badev[aæ]relse|dusch|douche|doccia|ducha|salle de bains?|salle d'eau|\bbano\b|bagno|banho|banheiro|\bbaie\b|koupelna|kupelna|sprch|furdoszoba|μπανιο|ντους|ванн|санузел|душев|ห้องน้ำ|ห้องอาบน้ำ/,ROOM_WC_RE],'bath'],
+  [[/pral|laundry|utility|waschkuch|waschkuech|waschraum|hauswirtschaft|\bhwr\b|wasruimte|waskamer|washok|bijkeuken|buanderie|laverie|lavadero|lavanderia|lavandaria|spalatorie|pradelna|vaskerum|bryggers|tvattstuga|tvattrum|mosokonyha|mososzoba|πλυσταριο|прачечн|постирочн|ห้องซักรีด|ซักล้าง/],'wash'],
+  [[ROOM_FRONT_RE,ROOM_ENTRY_RE],'door'],
+  [[ROOM_BALCONY_RE,ROOM_YARD_RE],'tree'],
+  [[ROOM_GARAGE_RE],'home'],
 ];
 function roomTileArt(name,glyph) {
   const plain = fold(name);
@@ -2322,8 +2341,7 @@ function roomTileArt(name,glyph) {
 }
 function roomIcon(name) {
   const plain = fold(name);
-  const styles = [[/salon|living|lounge|family/,'sofa'],[/kuch|kitchen|dining|jadal/,'kitchen'],[/sypial|bed|dziec|kid|child/,'bed'],[/lazien|bath|toilet|(^| )wc( |$)/,'bath'],[/pral|laundry|utility/,'wash'],[/hall|korytar|przedpok/,'door'],[/ogrod|garden|outside/,'tree'],[/garaz|garage/,'home']];
-  return styles.find(([match]) => match.test(plain))?.[1] || 'rooms';
+  return roomIconStyles.find(([matches]) => matches.some(re => re.test(plain)))?.[1] || 'rooms';
 }
 function presetIcon(name) {
   const plain = fold(name);
