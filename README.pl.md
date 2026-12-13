@@ -45,8 +45,6 @@ Znajdź **Aura domu** w Marketplace (dawniej HACS), zainstaluj ją i wykonaj [in
 
 Jeśli Aura domu Ci się przydaje, możesz [dodać gwiazdkę na GitHubie](https://github.com/krystianokris/aura-domu), aby ułatwić innym znalezienie projektu.
 
-
-
 Miękki, „wypukły” wygląd (neumorfizm), jasny i ciemny motyw, rysowane sceny zamiast zdjęć i kafelki, które przy wejściu na zakładkę wyłaniają się z wklęsłych dołków. Działa na komputerze, tablecie na ścianie i telefonie.
 
 > **Wersja beta, nowe funkcje pojawiają się często.** Czekam na opinie i pomysły — [zgłoś błąd albo zaproponuj zmianę](../../issues/new/choose). Interfejs jest **po polsku, angielsku, niemiecku, rumuńsku, holendersku, francusku, czesku, szwedzku, włosku, grecku, duńsku, tajsku, słowacku, rosyjsku, portugalsku, hiszpańsku i węgiersku**. Karta bierze język z profilu użytkownika HA, a gdy nie jest dostępny, używa angielskiego. Możesz też ustawić `language: pl`, `en`, `de`, `ro`, `nl`, `fr`, `cs`, `sv`, `it`, `el`, `da`, `th`, `sk`, `ru`, `pt`, `es` albo `hu` lub wybrać język na danym urządzeniu w **Ustawieniach**. Chcesz dodać swój język? Zobacz [przewodnik dla tłumaczy](i18n/README.md) (po angielsku).
@@ -58,7 +56,6 @@ Miękki, „wypukły” wygląd (neumorfizm), jasny i ciemny motyw, rysowane sce
 
 ### Dom
 Zegar, powitanie i **kula nastroju domu**: kolor zależy od temperatury w pokojach, tempo pulsowania od poboru prądu, czerwień oznacza alarm. Pod spodem sceny, kafelki *Teraz* (światła z „Zgaś wszystkie”, termostat, energia z wykresem, ochrona) i pokoje. Zdarzenia — dzwonek, wyciek, czad, koniec prania — pojawiają się na kuli. Gdy jutro jest odbiór śmieci albo trwa weekend F1, pokazuje się przypomnienie. Pasek **Komunikaty** nad *Teraz* pokazuje tylko to, co wymaga uwagi: komunikaty Home Assistanta (× usuwa je w HA), okna i drzwi otwarte dłużej niż 5 minut, koniec programu AGD i własne czujniki albo pomocników (np. „poczta w skrzynce”). Znika, gdy nic nie ma; każde źródło wyłączysz w **Ustawienia → Komunikaty na Domu**.
-
 
 ### Pokoje
 Kafelki pokoi z temperaturą i liczbą świateł (żarówka zapala lub gasi cały pokój). W pokoju sekcje **Światła** (z suwakiem jasności), **Klimat**, **Multimedia**, **Czujniki** i **Urządzenia** — pralka, suszarka, drukarka 3D, kuweta, karmnik, oczyszczacz… Na dole pasek do przełączania pokoi. Pokoje są pogrupowane według **pięter** (Parter, Piętro…) z liczbą świateł i zakresem temperatur, a zakładka Pokoje pokazuje wszystkie **rolety** z przyciskami Otwórz / Zamknij wszystkie. W pokoju jest też sekcja **Rolety i bramy** z ▲ ■ ▼.
@@ -223,6 +220,8 @@ Potem zostaje tylko poprawić nazwy, dopisać urządzenia (pralka, drukarka, kuw
 
 Jeśli Aura źle rozpozna urządzenie, użyj **Dostosuj** w jego pokoju albo znajdź je w **Ustawienia → Urządzenia w Aura**. Możesz zmienić nazwę, kategorię i pokój albo ukryć urządzenie. Nic nie zmienia się w Home Assistancie. Zmiany zapisują się na Twoim koncie użytkownika HA i działają na wszystkich Twoich urządzeniach.
 
+**Kolejność sekcji.** W trybie Dostosuj możesz niezależnie przesuwać i resetować sekcje na zakładkach Pokoje, Rolety, Multimedia, Klimat i Ochrona. Kolejność sekcji zapisuje się na Twoim koncie HA bez zmieniania Domu, kolejności pojedynczych kafelków ani YAML. Widoczność sekcji Ochrony pozostaje osobna dla każdego urządzenia.
+
 **Własne zakładki.** **Ustawienia → Zakładki w menu → Dodaj zakładkę** tworzy pustą zakładkę z własną nazwą i ikoną (najwyżej 5, domyślnie żadnej). Otwórz ją, stuknij koło zębate i dodaj kafelki dowolnych encji przez **Dodaj kafelek**. Aura układa je według rodzaju i używa zwykłych kafelków: światła ze ściemniaczem, przełączniki, rolety i bramy z przyciskami, termostaty, multimedia, sceny i skrypty uruchamiane jednym stuknięciem, czujniki i kamery. Strzałki zmieniają kolejność, **Usuń** zabiera kafelek. Ikony: ikony Aury, około 110 ikon Home Assistanta z wyszukiwaniem, dowolna ikona MDI po nazwie (`mdi:flower-tulip`) albo własny obrazek z folderu `www` w HA (`/local/…`). Obrazek na górze: jeden z obrazków Aury, brak albo własny. Nazwa, ikona, obrazek i kafelki zapisują się na Twoim koncie HA w osobnej sekcji, więc przetrwają aktualizacje, nowe urządzenie i wyczyszczenie pamięci przeglądarki. Przycisk obok zakładki w Ustawieniach zmienia nazwę, ikonę, obrazek albo ją usuwa.
 
 **Przełącznik ścienny, który steruje światłem:** wybierz kategorię **Światło**. Gdy Aura nie wie, gdzie go pokazać, poprosi o wybór pokoju. Niedokończone urządzenia są na liście **Do sprawdzenia**. Sam wybór pokoju nie robi światła ze zwykłego przełącznika.
@@ -327,7 +326,7 @@ Więcej przykładów:
 | `air_quality` | `{entities: [...]}` — czujniki jakości powietrza na zewnątrz dla zakładki Pogoda; domyślnie wykrywane z GIOŚ, Airly, Nettigo Air Monitor, Sensor.Community, WAQI, AirVisual, OpenWeatherMap…; `false` wyłącza. |
 | `kiosk` | `true` = pełny ekran: bez paska i menu bocznego Home Assistanta, gdy pulpit z Aurą jest otwarty (domyślnie wyłączony). Na danym urządzeniu można to zmienić w **Ustawienia → Pełny ekran**. `?disable_km` w adresie pokazuje menu. |
 | `screensaver` | Po ilu sekundach bez dotyku włączyć wygaszacz ekranu (10–86400, domyślnie wyłączony). Na danym urządzeniu: **Ustawienia → Wygaszacz ekranu**. |
-| `screensaver_style` | `clock` (kula i pierścienie, domyślnie), `station` (stacja i pogoda), `horizon` (horyzont), `oled` (minimalistyczny, czarny OLED) albo `black` (czarny ekran). |
+| `screensaver_style` | `clock` (kula i orbita, domyślnie), `station` (stacja i pogoda), `horizon` (horyzont), `oled` (minimalny, czarny OLED) albo `black` (czarny ekran). |
 | `home_columns` | Liczba kolumn na ekranie Dom na szerokim ekranie (`auto`, `3`, `4` albo `5`; domyślnie `auto`). Na danym urządzeniu można to zmienić w **Ustawienia → Ten ekran → Kolumny na Domu**. Na telefonie zawsze zostają 2 kolumny. |
 | `pollen` | `{entities: [...]}` — pyłki na zakładce Pogoda; domyślnie wykrywane z integracji pyłków w Home Assistant (DWD Pollenflug, Google Pollen, AccuWeather, Tomorrow.io, Polleninformation.at…). Bez nich Ustawienia → Dom i domownicy → Pyłki z internetu (albo `{web: true}`) pobiera pyłki z Open-Meteo dla lokalizacji domu (tylko Europa, wysyła zaokrągloną lokalizację do Open-Meteo, domyślnie wyłączone); `false` wyłącza. |
 | `idle_animations` | Po ilu sekundach bez dotyku zatrzymać animacje w pętli (domyślnie `120`; `0` = zawsze w ruchu; `false` = bez animacji w pętli). Dotyk, dzwonek albo alarm je budzi. Na danym urządzeniu można to zmienić w **Ustawienia → Animacje**. |
@@ -414,7 +413,7 @@ Przy instalacji przez Marketplace (dawniej HACS) zaktualizuj tam Aurę i odświe
 ## Pulpit na cały ekran
 Bez paska HA i menu bocznego — jak na zrzutach. Najprościej: **Ustawienia → Pełny ekran → Włączone** na tablecie (zapamiętuje to urządzenie) albo `kiosk: true` w konfiguracji karty (dla wszystkich ekranów). Nie potrzeba żadnego dodatku. Pasek i menu znikają tylko na pulpicie z Aurą; w trybie edycji pulpitu i z `?disable_km` w adresie są widoczne. Przycisk **Pokaż menu HA** w Ustawieniach przywraca menu.
 
-Na tablecie na ścianie przydaje się też **wygaszacz ekranu** (Ustawienia → Wygaszacz ekranu albo `screensaver: 300`). Do wyboru jest pięć stylów: **Kula i pierścienie**, **Stacja i pogoda**, **Horyzont**, **Minimalistyczny** (czarny OLED) oraz **Czarny ekran**. Wygaszacz włącza się po wybranym czasie bez dotyku. Stuknięcie go zamyka i nie przełącza niczego pod spodem; dzwonek i alarm też go zamykają. Napis co minutę lekko się przesuwa, żeby zapobiegać wypalaniu ekranu.
+Na tablecie na ścianie przydaje się też **wygaszacz ekranu** (Ustawienia → Wygaszacz ekranu albo `screensaver: 300`). Do wyboru jest pięć stylów: **Kula i orbita**, **Stacja i pogoda**, **Horyzont**, **Minimalny** (czarny OLED) oraz **Czarny ekran**. Wygaszacz włącza się po wybranym czasie bez dotyku. Stuknięcie go zamyka i nie przełącza niczego pod spodem; dzwonek i alarm też go zamykają. Napis co minutę lekko się przesuwa, żeby zapobiegać wypalaniu ekranu.
 
 Możesz też dalej używać dodatku [kiosk-mode](https://github.com/NemesisRE/kiosk-mode) z Marketplace (dawniej HACS) — wtedy dodaj na górze YAML pulpitu:
 ```yaml
