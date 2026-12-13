@@ -1513,6 +1513,7 @@
     "Nie widzę w Home Assistant integracji sportowej z drużyną (Team Tracker, Soccer Live albo Football Hub).": "V Home Assistante nevidím športovú integráciu s tímom (Team Tracker, Soccer Live alebo Football Hub).",
     "Piłka nożna działa automatycznie z Team Tracker, Soccer Live albo Football Hub (HACS).": "Futbal funguje automaticky s integráciami Team Tracker, Soccer Live alebo Football Hub (HACS).",
     "Wykryte automatycznie z: {s} (zarządzanie w Home Assistant → Urządzenia i usługi).": "Automaticky zistené z: {s} (správa v Home Assistant → Zariadenia a služby).",
-    "Część centralnego ogrzewania": "Súčasť ústredného kúrenia"
+    "Część centralnego ogrzewania": "Súčasť ústredného kúrenia",
+    "Pokaż ten rodzaj odpadów": "Zobraziť tento druh odpadu"
   }
 }
