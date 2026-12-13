@@ -228,7 +228,7 @@ test('fr, cs, sv, it: kompletne słowniki, nazwy, format liczb', async () => {
     assert.equal(l.locale, locale);
     assert.deepEqual(Object.keys(l.strings).sort(), Object.keys(tpl.strings).sort(), code);
     assert.equal(Object.values(l.strings).filter(v => !v).length, 0, code);
-    assert.deepEqual(Object.keys(l).filter(k => !['name','locale','and','wind','countries','few','strings'].includes(k)), [], code);
+    assert.deepEqual(Object.keys(l).filter(k => !['name','locale','and','wind','countries','few','strings','demo'].includes(k)), [], code);
     assert.equal(new Intl.NumberFormat(l.locale).format(21.5), code === 'th' ? '21.5' : '21,5');
   }
 });
