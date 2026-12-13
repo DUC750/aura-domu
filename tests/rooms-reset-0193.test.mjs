@@ -30,7 +30,7 @@ test('own YAML rooms keep the picker to the configured rooms', () => {
 test('energy cost settings stay open after re-render (reset needs a second tap)', () => {
   const {readFileSync} = process.getBuiltinModule('node:fs');
   const code = readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
-  assert.match(code, /const costOpen = Boolean\(this\.\$\('#energy-cost-settings > details'\)\?\.open\)/);
+  assert.match(code, /const costOpen = Boolean\(this\.\$\('#energy-cost-settings details'\)\?\.open\)/);
   assert.match(code, /<details class="tile wide-tile"\$\{costOpen \? ' open' : ''\}>/);
 });
 
