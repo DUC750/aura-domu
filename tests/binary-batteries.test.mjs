@@ -85,3 +85,95 @@ test('bez baterii binarnych wszystko jak dotąd', () => {
   assert.deepEqual(plain(c.allBatteries(c.getModel().rows).map(r=>r.id)), ['sensor.a','sensor.b']);
   assert.deepEqual(chip('bolt'), ['bolt', '1 słaba bateria', 'battery-list']);
 });
+
+function batteryList(language = 'de') {
+  const {c, html} = setup([
+    pct('sensor.left',1,{device:'left',platform:'hue',name:'Hue Links Batterie'}),
+    pct('sensor.right',39,{device:'right',platform:'hue',name:'Hue Rechts Batterie'}),
+    bin('binary_sensor.tado','on',{device:'bath',platform:'tado',name:'tado Bad (Cloud) Batteriestatus'}),
+  ],[{id:'left',name:'Hue Links',area:'bed'},{id:'right',name:'Hue Rechts',area:'bed'},{id:'bath',name:'tado Bad (Cloud)',area:'bath'}],
+  [{id:'bed',name:'Schlafzimmer'},{id:'bath',name:'Bad'}]);
+  c._hass.locale.language = language;
+  c.applyLang();
+  const reg = c._hass.entities;
+  reg['sensor.left'].original_name = reg['sensor.right'].original_name = 'Batterie';
+  reg['binary_sensor.tado'].original_name = 'Batteriestatus';
+  c.editing = {type:'batteries'};
+  const list = (all = true) => {
+    c.batDlgAll = all;
+    c.renderEditor();
+    return [...html['.aura-dialog'].matchAll(/<b>(.*?)<\/b><small>/g)].map(m=>m[1]);
+  };
+  return {c,reg,list,html};
+}
+
+test('#164: single tado battery and two Hue dimmers in one room, including the low-only view', () => {
+  const {c,list} = batteryList();
+  assert.deepEqual(list(),['tado Bad (Cloud) Batteriestatus','Hue Links Batterie','Hue Rechts Batterie']);
+  assert.deepEqual(list(false),['tado Bad (Cloud) Batteriestatus','Hue Links Batterie']);
+  assert.equal(c.labelFor(c.row('sensor.left')),'Batterie');
+  c.setPrefs(p=>{ p.ui.notice_battery = true; });
+  const rows = c.getModel().rows;
+  assert.match(c.noticeList(rows).find(n=>n.kind === 'battery').text,/tado Bad/);
+  c.overview(rows,c.getModel().rooms);
+  assert.match(c.snapshot.brief,/Hue Links/);
+});
+
+test('#164: use device names, then IDs if names still collide', () => {
+  const {c,reg,list} = batteryList('fr');
+  for (const id of ['sensor.left','sensor.right']) {
+    reg[id].original_name = 'Niveau';
+    c._hass.states[id].attributes.friendly_name = 'Niveau';
+  }
+  assert.deepEqual(list().slice(1),['Niveau · Hue Links','Niveau · Hue Rechts']);
+  c._hass.devices.right.name = 'Hue Links';
+  assert.deepEqual(list().slice(1),['Niveau · sensor.left','Niveau · sensor.right']);
+  delete c._hass.devices.left;
+  delete c._hass.devices.right;
+  assert.deepEqual(list().slice(1),['Niveau · sensor.left','Niveau · sensor.right']);
+});
+
+test('#164: preserve distinctive names, aliases and room context', () => {
+  const {c,reg,list} = batteryList('nl');
+  reg['sensor.left'].original_name = reg['sensor.right'].original_name = 'Afstandsbediening';
+  c._hass.devices.right.area_id = 'bath';
+  reg['binary_sensor.tado'].name = 'Thermostaat';
+  assert.deepEqual(list(),['Thermostaat','Afstandsbediening','Afstandsbediening']);
+  c.setPrefs(p=>{ p.entities['sensor.left'] = {name:'Mijn <dimmer>'}; });
+  assert.deepEqual(list(),['Thermostaat','Mijn &lt;dimmer&gt;','Afstandsbediening']);
+});
+
+test('#164: a single generic label can use a device even when HA omits the prefix', () => {
+  const {c,list} = batteryList('en');
+  const id = 'binary_sensor.tado';
+  c._hass.states[id].attributes.friendly_name = 'Batteriestatus';
+  c._hass.devices.bath.name_by_user = 'Bad <West>';
+  assert.match(list()[0],/Bad &lt;West&gt;/);
+  assert.equal(c.pickerNames([c.row(id)]).get(id),'Batteriestatus');
+});
+
+test('#164: manual security labels win and identically named devices use integration context', () => {
+  const {c,reg,list,html} = batteryList();
+  c.config.security_page = {batteries:[{entity:'binary_sensor.tado',name:'Heizkörper'},'sensor.left','sensor.right']};
+  reg['sensor.right'].platform = 'mqtt';
+  for (const id of ['sensor.left','sensor.right']) {
+    c._hass.states[id].attributes.friendly_name = 'Batterie';
+    delete reg[id].device_id;
+    reg[id].area_id = 'bed';
+  }
+  assert.deepEqual(list(),['Heizkörper','Batterie · hue','Batterie · mqtt']);
+  c.batAll = true;
+  c.renderSecurity();
+  const security = Object.values(html).filter(v=>v.includes('class="entity-name"')).join('');
+  assert.match(security,/Heizkörper/);
+  assert.match(security,/Batterie · hue/);
+  assert.match(security,/Batterie · mqtt/);
+});
+
+test('#164: keep duplicate aliases and use the full HA name as a qualifier', () => {
+  const {c,list} = batteryList('de');
+  c.setPrefs(p=>{
+    for (const id of ['sensor.left','sensor.right']) p.entities[id] = {name:'Dimmer'};
+  });
+  assert.deepEqual(list().slice(1),['Dimmer · Hue Links Batterie','Dimmer · Hue Rechts Batterie']);
+});
