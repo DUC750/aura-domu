@@ -633,7 +633,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .bat-line{display:flex;align-items:center;gap:10px}
 .bat-line>svg{width:20px;height:20px;flex:none;color:var(--bad)}
 .bat-line[data-warn=false]>svg{color:var(--good)}
-.bat-line>span{flex:1;min-width:0;display:grid}
+.bat-line>span{flex:1;min-width:0;display:grid;overflow-wrap:anywhere}
 .bat-line small{color:var(--muted)}
 .bat-line[data-muted=true]>svg,.bat-line[data-muted=true]>span{opacity:.55}
 .bat-line[data-muted=true]>svg{color:var(--muted)}
@@ -2279,6 +2279,10 @@ const ENERGY_SUFFIX = /[\s_·:\-–—]+(energy|energia|energie|energi|énergie|
 const energyLabel = text => { const t = String(text ?? '').replace(ENERGY_SUFFIX,'').trim(); return t || String(text ?? ''); };
 const GENERIC_NAME = /^(energy|energia|power|moc|consumption|zuzycie|motion|ruch|occupancy|obecnosc|presence|temperature|temperatura|humidity|wilgotnosc|battery|bateria|illuminance|voltage|napiecie|current|natezenie|signal|sygnal|contact|kontakt|door|drzwi|window|okno|switch|przelacznik|light|swiatlo|status|state|stan|sensor|czujnik)( \d+)?$/;
 const fold = value => String(value ?? '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l');
+const batteryLabels = new Set([EN,...Object.values(I18N).map(l=>l.strings)].flatMap(t=>{
+  const name = t?.Bateria, status = t?.Stan;
+  return name && status ? [fold(name),fold(name + status),fold(name + ' ' + status)] : name ? [fold(name)] : [];
+}));
 const available = row => row && !['unknown','unavailable'].includes(row.state);
 const securityReading = (row, closed, opened) => !row || row.state === 'unavailable' ? 'unavailable'
   : row.state === closed ? 'closed' : opened.includes(row.state) ? 'open' : 'unknown';
@@ -5095,9 +5099,10 @@ class AuraDomu extends HTMLElement {
       const rows = this.getModel().rows, thr = this.batteryLow(), mode = this.batteryChipMode();
       const all = this.allBatteries(rows), weak = all.filter(r=>this.batteryWeak(r,thr));
       const showAll = Boolean(this.batDlgAll || mode === 'all' && !weak.length), shown = showAll ? all : weak;
+      const names = this.batteryNames(all,true);
       const line = r => {
         const isLow = this.isBinBattery(r) ? r.state === 'on' : Math.round(Number(r.state)) < thr, muted = isLow && this.batteryMuted(r.id);
-        return `<div class="bat-line" data-warn="${isLow}" data-muted="${muted}">${icon('battery')}<span><b>${escapeHTML(this.labelFor(r))}</b><small>${escapeHTML(`${this.batteryText(r)} · ${this.displayText(r.roomName || this.haAreaName(r.id))}`)}</small></span>${isLow ? `<button class="mini" data-act="ed-batmute" data-val="${escapeHTML(r.id)}" aria-pressed="${muted}">${icon('eye')}${T(muted ? 'Wyciszona' : 'Wycisz')}</button>` : ''}</div>`;
+        return `<div class="bat-line" data-warn="${isLow}" data-muted="${muted}">${icon('battery')}<span><b>${escapeHTML(names.get(r.id))}</b><small>${escapeHTML(`${this.batteryText(r)} · ${this.displayText(r.roomName || this.haAreaName(r.id))}`)}</small></span>${isLow ? `<button class="mini" data-act="ed-batmute" data-val="${escapeHTML(r.id)}" aria-pressed="${muted}">${icon('eye')}${T(muted ? 'Wyciszona' : 'Wycisz')}</button>` : ''}</div>`;
       };
       const toggleAll = all.length > weak.length ? `<div class="modes"><button class="mini" data-act="ed-batall" aria-pressed="${showAll}">${icon('battery')}${escapeHTML(showAll ? T('Pokaż tylko słabe') : T('Pokaż wszystkie ({n})',{n:all.length}))}</button></div>` : '';
       this.setHTML('.aura-dialog',`<h2>${T(showAll ? 'Baterie' : 'Słabe baterie')}</h2><p class="ed-sub">${escapeHTML(showAll ? T('Wszystkie ({n}) · próg {p}%',{n:all.length,p:thr}) : T('Poniżej {n}%',{n:thr}))}</p>
@@ -5835,6 +5840,35 @@ class AuraDomu extends HTMLElement {
   // kolejność: słabe bez procentów na początku, potem procenty rosnąco, w porządku bez procentów na końcu
   batteryRank(r) { if (this.isBinBattery(r)) return r.state === 'on' ? -1 : 101; const v = Number(r?.state); return Number.isFinite(v) ? v : 999; }
   batteryText(r) { return this.isBinBattery(r) ? T(r.state === 'on' ? 'Niska' : 'OK') : `${Math.round(Number(r.state))}%`; }
+  batteryNames(rows, showRoom = false) {
+    const groups = new Map(), names = new Map();
+    for (const r of rows) {
+      const room = showRoom ? fold(this.displayText(r.roomName || this.haAreaName(r.id))) : '';
+      if (!groups.has(room)) groups.set(room,[]);
+      groups.get(room).push(r);
+    }
+    for (const group of groups.values()) {
+      const counts = new Map();
+      for (const r of group) {
+        const label = this.labelFor(r), key = fold(label);
+        names.set(r.id,label);
+        counts.set(key,(counts.get(key) || 0) + 1);
+      }
+      const options = group.map(r=>{
+        const entry = this._hass.entities?.[r.id], label = names.get(r.id), key = fold(label);
+        const device = this._hass.devices?.[entry?.device_id];
+        const generic = batteryLabels.has(key.replace(/ \d+$/,'')) || entry?.translation_key === 'battery' && !entry.name?.trim();
+        if (label === r.id && !device) return {...r,alias:label};
+        if (generic && device && key === fold(r.attrs.friendly_name)) {
+          return {...r,attrs:{...r.attrs,friendly_name:null}};
+        }
+        if (generic || counts.get(key) > 1 || label === r.id) return r;
+        return {...r,alias:label};
+      });
+      for (const [id,name] of this.pickerNames(options)) names.set(id,name);
+    }
+    return names;
+  }
   allBatteries(rows) {
     const reg = this._hass?.entities || {}, phones = new Set(this.personCards().map(p=>p.battery).filter(Boolean));
     const energySoc = new Set((this.energySources()?.battery || []).map(b=>b.soc).filter(Boolean));
@@ -6055,12 +6089,12 @@ class AuraDomu extends HTMLElement {
     if (binNext && binNext.n <= 1) chips.push(['bin',`${T(binNext.n === 0 ? 'Kosze dziś' : 'Kosze jutro')}: ${andList(binNext.bins.map(b=>b.adj))}`]);
     const chipMode = this.batteryChipMode(), weak = chipMode !== 'off' ? this.lowBatteries(rows).filter(r=>!this.batteryMuted(r.id)) : [], allBat = chipMode === 'all' && !weak.length ? this.allBatteries(rows) : [];
     const deaf = [...new Set([...security.filter(row=>!available(row)),...listOf(this.securityConfig()?.locks).map(i=>this.row(i.entity)).filter(r=>r && !available(r))])];
-    const few = list => `${list.slice(0,3).map(r=>this.labelFor(r)).join(', ')}${list.length > 3 ? ` ${T('i {n} więcej',{n:list.length - 3})}` : ''}`;
+    const few = (list,names) => `${list.slice(0,3).map(r=>names?.get(r.id) || this.labelFor(r)).join(', ')}${list.length > 3 ? ` ${T('i {n} więcej',{n:list.length - 3})}` : ''}`;
     if (weak.length) chips.push(['bolt',plN(weak.length,'słaba bateria','słabe baterie','słabych baterii'),'battery-list']);
     else if (allBat.length) chips.push(['battery',`${T('Baterie')} · ${this.batteryText(allBat[0])}`,'battery-list']);
     if (deaf.length) chips.push(['sensor',T('{n} bez odczytu',{n:deaf.length})]);
     const brief = [lights.some(available) && `${T('Światła')} · ${lightsOn.length} ${T('wł.')}`,mainHeats ? T('Ogrzewanie pracuje') : roomsCall && T('Pokoje proszą o ciepło'),urgent.length && T('Wykryto alarm'),
-      weak.length && `${cap(plN(weak.length,'słaba bateria','słabe baterie','słabych baterii'))}: ${few(weak)}`,deaf.length && `${T('Brak odczytu')}: ${few(deaf)}`].filter(Boolean).join(' / ');
+      weak.length && `${cap(plN(weak.length,'słaba bateria','słabe baterie','słabych baterii'))}: ${few(weak,this.batteryNames(weak))}`,deaf.length && `${T('Brak odczytu')}: ${few(deaf)}`].filter(Boolean).join(' / ');
     this.snapshot = {
       brief:brief || T('Stan urządzeń i pomieszczeń'), weather:weather ? [this.stateText(weather),(()=>{ const a = this.airSummary(); return a?.level != null ? `${T('jakość powietrza')}: ${T(AQ_LEVELS[a.level]).toLowerCase()}` : ''; })()].filter(Boolean).join(' · ') : '', power, chips, mood,
       hue:mood === 'alert' ? 6 : Math.round(210 + Math.min(1,Math.max(0,(avg - 16) / 6)) * 175) % 360,
@@ -6429,7 +6463,7 @@ class AuraDomu extends HTMLElement {
   noticeList(rows) {
     const out = [], seen = new Set(strList(this.uiPrefs().notice_seen)), now = Date.now();
     const since = t => { const m = Math.max(0,Math.floor((now - t) / 6e4)); return m < 60 ? T('od {n} min',{n:Math.max(1,m)}) : T('od {n} godz.',{n:Math.floor(m / 60)}); };
-    const few = list => `${list.slice(0,3).map(r=>this.labelFor(r)).join(', ')}${list.length > 3 ? ` ${T('i {n} więcej',{n:list.length - 3})}` : ''}`;
+    const few = (list,names) => `${list.slice(0,3).map(r=>names?.get(r.id) || this.labelFor(r)).join(', ')}${list.length > 3 ? ` ${T('i {n} więcej',{n:list.length - 3})}` : ''}`;
     if (this.noticeOn('open')) {
       const configured = listOf(this.securityConfig()?.windows).map(item=>this.row(item.entity)).filter(Boolean);
       const openings = configured.length ? configured : this.securityRows(rows).filter(row=>row.domain === 'binary_sensor' && openingClasses.has(row.attrs.device_class));
@@ -6498,7 +6532,7 @@ class AuraDomu extends HTMLElement {
         if (!seen.has(key)) {
           // najsłabsza w %, a gdy są tylko baterie bez procentów: „słaba” (ostrzeżenie, nie alarm)
           const pctBat = weakBat.find(r=>!this.isBinBattery(r)), minPct = pctBat ? Math.round(Number(pctBat.state)) : null;
-          out.push({key,glyph:'battery',title:`${cap(plN(weakBat.length,'słaba bateria','słabe baterie','słabych baterii'))} · ${minPct != null ? `${minPct}%` : T('Niska')}`,text:few(weakBat),at:first,kind:'battery',sev:minPct != null && minPct <= 10 ? 'alert' : 'warn',act:'battery-list',dismiss:true});
+          out.push({key,glyph:'battery',title:`${cap(plN(weakBat.length,'słaba bateria','słabe baterie','słabych baterii'))} · ${minPct != null ? `${minPct}%` : T('Niska')}`,text:few(weakBat,this.batteryNames(weakBat)),at:first,kind:'battery',sev:minPct != null && minPct <= 10 ? 'alert' : 'warn',act:'battery-list',dismiss:true});
         }
       }
     }
@@ -8949,10 +8983,11 @@ class AuraDomu extends HTMLElement {
     const sorted = batteries.sort((a,b)=>(a.row ? this.batteryRank(a.row) : 999) - (b.row ? this.batteryRank(b.row) : 999));
     const needs = sorted.filter(({row})=>!available(row) || this.batteryWeak(row)), shown = this.batAll ? sorted : needs;
     const batHead = `<button class="quiet" data-act="battery-list" aria-haspopup="dialog">${escapeHTML(T('Ekran główny'))}</button>` + (sorted.length > needs.length ? `<button class="quiet" data-act="bat-all" aria-pressed="${Boolean(this.batAll)}">${escapeHTML(this.batAll ? T('Pokaż tylko słabe') : T('Pokaż wszystkie ({n})',{n:sorted.length}))}</button>` : '');
+    const batteryNames = needs.length && this.batteryNames(sorted.map(b=>b.row).filter(Boolean));
     parts.batteries = needs.length ? this.block('Baterie czujników','bolt',this.grid(shown,({item,row})=>{
       const rep = row && available(row) ? this.deviceReportedAt(row.id) : 0;
       const state = row && available(row) && rep ? `${this.batteryText(row)} · ${T('Kontakt {t}',{t:this.when(rep)})}` : undefined;
-      return this.entityTile(row,{...item,type:'battery',warn:!available(row) || this.batteryWeak(row),...(state ? {state} : {})});
+      return this.entityTile(row,{...item,name:batteryNames.get(row?.id) || item.name,type:'battery',warn:!available(row) || this.batteryWeak(row),...(state ? {state} : {})});
     }),batHead) : '';
     if (!this.securityConfig()) body += `<p class="empty">${T('Dodaj sekcję „security_page” w konfiguracji karty.')}</p>`;
     // kamery w osobnym miejscu: zmiana czujnika obok nie przerywa obrazu na żywo
