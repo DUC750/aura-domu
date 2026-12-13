@@ -1,6 +1,13 @@
 <h1 align="center">Aura domu</h1>
 
-<p align="center"><b>Pulpit na cały ekran dla Home Assistanta</b><br>Dom, pokoje, klimat, ogrzewanie, pogoda, energia, ochrona, kosze, Formuła 1 i piłka nożna — w jednej karcie.</p>
+<h3 align="center">Twój inteligentny dom. Pięknie połączony.</h3>
+
+<p align="center">Gotowy do użycia, pełnoekranowy pulpit dla Home Assistanta.<br>Automatycznie wykrywa pokoje i urządzenia, a codzienne dostosowywanie nie wymaga pisania YAML.</p>
+
+<p align="center">
+  <a href="https://krystianokris.github.io/aura-domu/demo/"><img src="https://img.shields.io/badge/Zobacz_demo-176B87?style=for-the-badge" alt="Zobacz demo"></a>
+  <a href="#instalacja"><img src="https://img.shields.io/badge/Zacznij_tutaj-41BDF5?style=for-the-badge" alt="Rozpocznij instalację"></a>
+</p>
 
 <p align="center">
   <a href="https://github.com/krystianokris/aura-domu/releases"><img alt="Wydanie" src="https://img.shields.io/github/v/release/krystianokris/aura-domu?style=flat-square"></a>
@@ -11,9 +18,34 @@
 
 <p align="center"><a href="README.md">English</a> · <b>Polski</b> · <a href="https://krystianokris.github.io/aura-domu/demo/">Demo w przeglądarce</a></p>
 
-<p align="center"><a href="https://buymeacoffee.com/krystianokris"><img alt="Postaw mi kawę" src="https://img.shields.io/badge/Postaw%20mi%20kaw%C4%99-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" height="40"></a><br><sub>Aura domu jest darmowa, a wszystkie funkcje są dostępne dla każdego. Jeśli Ci się podoba, możesz postawić mi kawę. To całkowicie dobrowolne. Pomysły, zgłoszenia błędów i tłumaczenia pomagają tak samo. Dziękuję!</sub></p>
+<p align="center">
+  <a href="https://krystianokris.github.io/aura-domu/demo/"><img src="docs/screenshots/home.webp" alt="Ekran główny Aury domu z pokojami, pogodą i energią" width="100%"></a>
+</p>
 
-![Aura domu — strona główna](docs/screenshots/home.webp)
+<p align="center"><em>Wypróbuj interaktywne demo — bez instalacji i bez połączenia z Home Assistantem.</em></p>
+
+| Ciemny motyw | Telefon |
+|:---:|:---:|
+| <img src="docs/screenshots/home-dark.webp" alt="Pulpit w ciemnym motywie" width="100%"> | <img src="docs/screenshots/mobile.webp" alt="Pulpit na telefonie" width="230"> |
+
+## Dlaczego Aura domu?
+
+| | |
+|:---|:---|
+| **Gotowa na Twój dom** | Automatycznie wykrywa pokoje, urządzenia i obsługiwane funkcje Home Assistanta. Zakładki bez odpowiednich danych pozostają ukryte. |
+| **Pulpit po Twojemu** | Utwórz do pięciu własnych zakładek z nazwami, ikonami, obrazkami i kafelkami encji. Zmieniaj układ sekcji i ustawienia urządzeń w interfejsie. |
+| **Na każdy ekran** | Układ dopasowuje się do komputera, tabletu i telefonu. Wbudowany tryb pełnoekranowy oraz pięć stylów wygaszacza sprawdzają się na tabletach ściennych. |
+| **Wyjątkowy wygląd** | Animowane ilustracje, sceny pogodowe, kula nastroju domu oraz automatyczne jasne i ciemne motywy. |
+| **Twoje ustawienia na różnych urządzeniach** | Dostosowania urządzeń i własne zakładki są zapisane na koncie Home Assistanta, a ustawienia ekranu pozostają lokalne. |
+| **Dostępna dla wszystkich** | Projekt darmowy i open source, z interfejsem w 17 językach. |
+
+## Pierwsze kroki
+
+Znajdź **Aura domu** w Marketplace (dawniej HACS), zainstaluj ją i wykonaj [instrukcję dodawania pulpitu](#dodanie-pulpitu). Po dodaniu karta automatycznie wykrywa dom. Zaawansowana konfiguracja YAML jest opcjonalna.
+
+Jeśli Aura domu Ci się przydaje, możesz [dodać gwiazdkę na GitHubie](https://github.com/krystianokris/aura-domu), aby ułatwić innym znalezienie projektu.
+
+
 
 Miękki, „wypukły” wygląd (neumorfizm), jasny i ciemny motyw, rysowane sceny zamiast zdjęć i kafelki, które przy wejściu na zakładkę wyłaniają się z wklęsłych dołków. Działa na komputerze, tablecie na ścianie i telefonie.
 
@@ -27,9 +59,6 @@ Miękki, „wypukły” wygląd (neumorfizm), jasny i ciemny motyw, rysowane sce
 ### Dom
 Zegar, powitanie i **kula nastroju domu**: kolor zależy od temperatury w pokojach, tempo pulsowania od poboru prądu, czerwień oznacza alarm. Pod spodem sceny, kafelki *Teraz* (światła z „Zgaś wszystkie”, termostat, energia z wykresem, ochrona) i pokoje. Zdarzenia — dzwonek, wyciek, czad, koniec prania — pojawiają się na kuli. Gdy jutro jest odbiór śmieci albo trwa weekend F1, pokazuje się przypomnienie. Pasek **Komunikaty** nad *Teraz* pokazuje tylko to, co wymaga uwagi: komunikaty Home Assistanta (× usuwa je w HA), okna i drzwi otwarte dłużej niż 5 minut, koniec programu AGD i własne czujniki albo pomocników (np. „poczta w skrzynce”). Znika, gdy nic nie ma; każde źródło wyłączysz w **Ustawienia → Komunikaty na Domu**.
 
-| Jasny | Ciemny | Telefon |
-|---|---|---|
-| ![](docs/screenshots/home.webp) | ![](docs/screenshots/home-dark.webp) | ![](docs/screenshots/mobile.webp) |
 
 ### Pokoje
 Kafelki pokoi z temperaturą i liczbą świateł (żarówka zapala lub gasi cały pokój). W pokoju sekcje **Światła** (z suwakiem jasności), **Klimat**, **Multimedia**, **Czujniki** i **Urządzenia** — pralka, suszarka, drukarka 3D, kuweta, karmnik, oczyszczacz… Na dole pasek do przełączania pokoi. Pokoje są pogrupowane według **pięter** (Parter, Piętro…) z liczbą świateł i zakresem temperatur, a zakładka Pokoje pokazuje wszystkie **rolety** z przyciskami Otwórz / Zamknij wszystkie. W pokoju jest też sekcja **Rolety i bramy** z ▲ ■ ▼.
@@ -48,6 +77,8 @@ Temperatura i wilgotność każdego pokoju i wszystkie termostaty. **Klimatyzacj
 | Ogrzewanie w mieszkaniu (same głowice, bez kotła) |
 |---|
 | ![](docs/screenshots/heating-flat.webp) |
+
+Opcjonalny kafelek **pompy ciepła** pokazuje jednostkę zewnętrzną, stan pracy oraz dostępne odczyty, np. moc, modulację, temperaturę zasilania i powrotu, ciepłą wodę, zużycie energii, uzysk ciepła, COP, odszranianie i usterki. Włącz go w **Ustawienia → Pompa ciepła** i wskaż odpowiednie czujniki.
 
 ### Rolety
 Osobna zakładka (pojawia się, gdy dom ma rolety): każda roleta jako rysowane okno z roletą opuszczoną do prawdziwej pozycji, suwak pozycji i ▲ ■ ▼, pogrupowane po pokojach i piętrach, do tego **Otwórz wszystkie / 50% / Zamknij wszystkie**. Bramy i drzwi garażowe zostają na Ochronie, więc „Zamknij wszystkie” nigdy ich nie rusza. Na ekranie Dom pojawia się kafelek **Rolety** obok Świateł, Klimatu, Energii i Ochrony.
@@ -123,6 +154,12 @@ pets:                          # opcjonalnie; domyślnie lokalizatory zwierząt 
 ```
 
 ![Osoby](docs/screenshots/persons.webp)
+
+### Multimedia
+Osobna zakładka Multimedia z oknem odtwarzacza dla obsługiwanych głośników, soundbarów, odbiorników radiowych i amplitunerów. W zależności od funkcji urządzenia można wyświetlać okładkę i postęp odtwarzania, przewijać, regulować głośność, wyciszać oraz zmieniać kolejność losową i powtarzanie. Przyciski dostosowują się do możliwości zgłaszanych przez Home Assistanta.
+
+### Własne zakładki
+W **Ustawienia → Zakładki w menu → Dodaj zakładkę** utworzysz do pięciu własnych zakładek. Możesz nadać im nazwę, ikonę i opcjonalny obrazek nagłówka, a następnie dodawać i układać kafelki encji w trybie Dostosuj. Przydadzą się do ogrodu, warsztatu czy ulubionych urządzeń. Własne zakładki zapisują się na koncie Home Assistanta. Szczegóły znajdziesz w sekcji [Zmiana urządzeń bez YAML](#zmiana-urządzeń-bez-yaml).
 
 ### Ustawienia
 Motyw (jasny, ciemny, automatyczny — jasny od wschodu słońca, ciemny po zachodzie), **język** (jedna lista: jak w Home Assistant, Polski, English, Deutsch, Română, Nederlands, Français, Čeština, Svenska, Italiano, Ελληνικά, Dansk, ไทย, Slovenčina, Русский, Português, Español, Magyar), **animacje** (zawsze, stop po 2 min bez dotyku, wyłączone), **włączanie i wyłączanie zakładek** (zapamiętuje je każde urządzenie, jak motyw; `hidden_tabs` ustawia domyślne dla wszystkich), **gotowa konfiguracja** do skopiowania, **kopia ustawień** (do schowka albo jako plik `.json`, wczytanie z tekstu lub z pliku; kopia zapasowa Home Assistanta też je zawiera) i wejście do ustawień Home Assistanta.
@@ -290,7 +327,7 @@ Więcej przykładów:
 | `air_quality` | `{entities: [...]}` — czujniki jakości powietrza na zewnątrz dla zakładki Pogoda; domyślnie wykrywane z GIOŚ, Airly, Nettigo Air Monitor, Sensor.Community, WAQI, AirVisual, OpenWeatherMap…; `false` wyłącza. |
 | `kiosk` | `true` = pełny ekran: bez paska i menu bocznego Home Assistanta, gdy pulpit z Aurą jest otwarty (domyślnie wyłączony). Na danym urządzeniu można to zmienić w **Ustawienia → Pełny ekran**. `?disable_km` w adresie pokazuje menu. |
 | `screensaver` | Po ilu sekundach bez dotyku włączyć wygaszacz ekranu (10–86400, domyślnie wyłączony). Na danym urządzeniu: **Ustawienia → Wygaszacz ekranu**. |
-| `screensaver_style` | `clock` (zegar, data i pogoda, domyślnie) albo `black` (czarny ekran). |
+| `screensaver_style` | `clock` (kula i pierścienie, domyślnie), `station` (stacja i pogoda), `horizon` (horyzont), `oled` (minimalistyczny, czarny OLED) albo `black` (czarny ekran). |
 | `home_columns` | Liczba kolumn na ekranie Dom na szerokim ekranie (`auto`, `3`, `4` albo `5`; domyślnie `auto`). Na danym urządzeniu można to zmienić w **Ustawienia → Ten ekran → Kolumny na Domu**. Na telefonie zawsze zostają 2 kolumny. |
 | `pollen` | `{entities: [...]}` — pyłki na zakładce Pogoda; domyślnie wykrywane z integracji pyłków w Home Assistant (DWD Pollenflug, Google Pollen, AccuWeather, Tomorrow.io, Polleninformation.at…). Bez nich Ustawienia → Dom i domownicy → Pyłki z internetu (albo `{web: true}`) pobiera pyłki z Open-Meteo dla lokalizacji domu (tylko Europa, wysyła zaokrągloną lokalizację do Open-Meteo, domyślnie wyłączone); `false` wyłącza. |
 | `idle_animations` | Po ilu sekundach bez dotyku zatrzymać animacje w pętli (domyślnie `120`; `0` = zawsze w ruchu; `false` = bez animacji w pętli). Dotyk, dzwonek albo alarm je budzi. Na danym urządzeniu można to zmienić w **Ustawienia → Animacje**. |
@@ -409,6 +446,10 @@ Dziękuję osobom, które pomagają ulepszać Aurę domu:
 - **Sebastian Plesch** ([@phx2k5](https://github.com/phx2k5)): współtwórca Aury domu. Tworzy nowe funkcje i poprawki w pull requestach na GitHubie, uzupełnia tłumaczenia i zamienia pomysły oraz uwagi użytkowników w konkretne ulepszenia.
 - **Michael Dias**: za testowanie Aury, znajdowanie błędów, szczegółowe uwagi i świetne pomysły.
 - **Leszek Koźmiński**: za sugestie, podpowiedzi i pomysły, dzięki którym Aura jest lepsza.
+
+## Wsparcie projektu
+
+<p align="center"><a href="https://buymeacoffee.com/krystianokris"><img alt="Postaw mi kawę" src="https://img.shields.io/badge/Postaw%20mi%20kaw%C4%99-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" height="40"></a><br><sub>Aura domu jest darmowa, a wszystkie funkcje są dostępne dla każdego. Jeśli Ci się podoba, możesz postawić mi kawę. To całkowicie dobrowolne. Pomysły, zgłoszenia błędów i tłumaczenia pomagają tak samo. Dziękuję!</sub></p>
 
 ## Licencja
 [MIT](LICENSE)
