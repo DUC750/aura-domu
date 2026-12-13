@@ -2173,6 +2173,7 @@ const PREF_CLEAN = {
 const normPrefs = value => {
   const out = isObj(value) ? {...value} : {};
   delete out.screen; // lokalna część kopii nigdy nie trafia do konta HA
+  delete out.screenComplete;
   out.v = Number(out.v) > 1 ? Number(out.v) : 1;
   for (const k of PREF_SECTIONS) {
     const src = isObj(out[k]) ? out[k] : {}, sec = {};
@@ -11986,7 +11987,7 @@ class AuraDomu extends HTMLElement {
       const value = this.screenValue(k);
       if (value !== undefined) screen[k] = value;
     }
-    return JSON.stringify({...user,screen},null,2);
+    return JSON.stringify({...user,screen,screenComplete:true},null,2);
   }
   writeScreen(changes) {
     const before = new Map();
@@ -12034,7 +12035,14 @@ class AuraDomu extends HTMLElement {
       try {
         for (const k of screenKeys) if (Object.hasOwn(screen,k)) {
           const v = screen[k];
-          const value = isObj(v) ? {...this.screenValue(k),...v} : v;
+          let value = v;
+          // Pełna kopia zastępuje zapisane sekcje. W częściowej zachowujemy pominięte pola.
+          if (parsed.screenComplete !== true && isObj(v)) {
+            const current = this.screenValue(k);
+            value = {...current,...v};
+            const field = {cards:'on',secsections:'off','energy-costs':'devices'}[k];
+            if (field && v[field]) value[field] = {...current?.[field],...v[field]};
+          }
           changes.set(k,typeof value === 'string' ? value : JSON.stringify(value));
         }
       } catch { this.toast(T('Nie udało się zapisać ustawień tego ekranu.')); return false; }

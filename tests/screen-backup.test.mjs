@@ -99,3 +99,41 @@ test('partial screen data retains other tab choices and never reaches the HA wri
   assert.equal(writes[0].screen,undefined);
   assert.ok(writes[0].entities['light.a'].hidden);
 });
+
+const local = {
+  cards:{order:['lights'],on:{lights:true,energy:false}},
+  secsections:{order:['locks'],off:{locks:true,people:false}},
+  'energy-costs':{price:1,devices:{'sensor.a':'sensor.x','sensor.b':'sensor.y'}},
+  football:{spoil:true,crest:'logo'}, tabs:{rooms:true},
+};
+const subset = {
+  cards:{on:{lights:false}}, secsections:{off:{locks:false}},
+  'energy-costs':{devices:{'sensor.a':'sensor.z'}}, football:{spoil:false}, tabs:{energy:true},
+};
+function withScreen(values) {
+  const {c,storage} = setup();
+  for (const [k,v] of Object.entries(values)) storage.set('aura-domu:'+k,JSON.stringify(v));
+  return c;
+}
+
+test('partial screen import merges known nested maps and undo restores them', () => {
+  const c = withScreen(local);
+  assert.ok(c.importPrefs(JSON.stringify({...account,screen:subset})));
+  assert.deepEqual(JSON.parse(c.backupText()).screen,{
+    cards:{order:['lights'],on:{lights:false,energy:false}},
+    secsections:{order:['locks'],off:{locks:false,people:false}},
+    'energy-costs':{price:1,devices:{'sensor.a':'sensor.z','sensor.b':'sensor.y'}},
+    football:{spoil:false,crest:'logo'}, tabs:{rooms:true,energy:true},
+  });
+  c.undoImport();
+  assert.deepEqual(JSON.parse(c.backupText()).screen,local);
+});
+
+test('a full export replaces sparse maps without retaining stale entries and supports undo', () => {
+  const source = withScreen(subset), target = withScreen(local);
+  assert.ok(target.importPrefs(source.backupText()));
+  assert.equal(target.ensureStore().user.screenComplete,undefined);
+  assert.deepEqual(JSON.parse(target.backupText()).screen,subset);
+  target.undoImport();
+  assert.deepEqual(JSON.parse(target.backupText()).screen,local);
+});
