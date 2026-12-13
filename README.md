@@ -57,9 +57,6 @@ A soft neumorphic look, light and dark theme, drawn scenes instead of photos, an
 ### Home
 Clock, greeting and a **home mood orb**: its colour follows room temperatures, its pulse follows power draw, red means an alarm. Below: scenes, *Now* tiles — lights with "turn all off", thermostat, energy with a chart, security — and rooms. Events such as the doorbell, a leak, CO or finished laundry appear on the orb, and reminders show up when the bins go out tomorrow or an F1 weekend is on. A **Notices** bar above *Now* shows only what needs attention: Home Assistant notifications (× dismisses them in HA), windows and doors left open for more than 5 minutes, a finished appliance, and your own sensors or helpers (for example "mail in the box"). It disappears when there is nothing to show; each source can be switched off in **Settings → Notices on Home**.
 
-| Light | Dark | Phone |
-|---|---|---|
-| ![](docs/screenshots/home.webp) | ![](docs/screenshots/home-dark.webp) | ![](docs/screenshots/mobile.webp) |
 
 ### Rooms
 Room tiles with temperature and light count (the bulb switches the whole room). Inside a room: **Lights** (with brightness slider), **Climate**, **Media**, **Sensors** and **Devices** — washer, dryer, 3D printer, litter box, pet feeder, air purifier… plus a room switcher at the bottom. Rooms are grouped by **floor** (Ground floor, First floor…) with the lights on and the temperature range, and the Rooms tab shows all **blinds** with Open all / Close all. A room also has **Blinds and gates** with ▲ ■ ▼.
@@ -322,7 +319,7 @@ rooms:
 | `air_quality` | `{entities: [...]}` — outdoor air-quality sensors for the Weather tab; default: detected from GIOŚ, Airly, Nettigo Air Monitor, Sensor.Community, WAQI, AirVisual, OpenWeatherMap…; `false` turns it off. |
 | `kiosk` | `true` = full screen: no Home Assistant header or sidebar while the Aura dashboard is open (off by default). Can be overridden per device in **Settings → Full screen**. `?disable_km` in the address shows the menu. |
 | `screensaver` | Seconds without touch before the screensaver starts (10–86400, off by default). Per device: **Settings → Screensaver**. |
-| `screensaver_style` | `clock` (clock, date and weather, default) or `black` (black screen). |
+| `screensaver_style` | `clock` (orb and rings, default), `station` (station and weather), `horizon` (horizon), `oled` (minimal OLED black) or `black` (black screen). |
 | `home_columns` | Number of columns on the Home screen on wide displays (`auto`, `3`, `4` or `5`; default `auto`). Can be overridden per device in **Settings → This screen → Home screen columns**. Phones always keep 2 columns. |
 | `pollen` | `{entities: [...]}` — pollen for the Weather tab; default: detected from pollen integrations in Home Assistant (DWD Pollenflug, Google Pollen, AccuWeather, Tomorrow.io, Polleninformation.at…). Without them, Settings → Home and household → Pollen from the internet (or `{web: true}`) fetches pollen from Open-Meteo for the home location (Europe only, sends the rounded location to Open-Meteo, off by default); `false` turns it off. |
 | `idle_animations` | Seconds without touch after which looping animations stop (default `120`; `0` = always animate; `false` = no looping animations). A tap, a doorbell or an alarm wakes them up. Can be overridden per device in **Settings → Animations**. |
