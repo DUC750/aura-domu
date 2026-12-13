@@ -7114,7 +7114,7 @@ class AuraDomu extends HTMLElement {
     const warn = item.warn ?? (!available(row) || (row.domain === 'binary_sensor' && row.state === 'on' && (criticalClasses.has(row.attrs.device_class) || row.attrs.device_class === 'problem')));
     const glyph = this.prefs().entities[row.id]?.icon || item.glyph || (item.type && sensorGlyph[item.type]) || classGlyph(row) || glyphFor[row.domain];
     const off = !available(row);
-    return `<article class="entity${dimmable ? ' has-dim' : ''}${item.tileClass ? ' ' + item.tileClass : ''}" data-on="${isOn}" data-warn="${Boolean(warn) && !off}" data-off="${off}"><button class="entity-main" data-act="details" data-id="${id}" title="${id}">
+    return `<article class="entity${dimmable ? ' has-dim' : ''}${item.tileClass ? ' ' + item.tileClass : ''}" data-on="${isOn}" data-warn="${Boolean(warn) && !off}" data-off="${off}"><button class="entity-main" data-act="details" data-id="${item.open ? escapeHTML(item.open) : id}" title="${id}">
       <span class="entity-icon">${icon(glyph)}</span><span class="entity-text"><span class="entity-name">${label}</span><span class="entity-state">${escapeHTML(item.state || this.stateText(row))}</span></span></button>
       ${extra}${canToggle ? `<button class="toggle" data-act="toggle" data-id="${id}" aria-label="${T('Zasilanie')} · ${label}" aria-pressed="${row.state === 'on'}" ${this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}</button>` : ''}
       ${dimmable ? `<input class="dim" type="range" min="1" max="100" value="${Math.round(row.attrs.brightness / 2.55)}" data-id="${id}" aria-label="${T('Jasność')} · ${label}">` : ''}</article>`;
@@ -8977,6 +8977,60 @@ class AuraDomu extends HTMLElement {
     else if (key !== 'guard') this.toast(T('Ta sekcja jest ukryta. Pokażesz ją w „Dostosuj”.'));
   }
   camLive() { try { return localStorage.getItem('aura-domu:camlive') === 'on'; } catch { return false; } }
+  // #94: „Ostatni ruch” z historii HA (koniec ostatniego okresu „on”), bo po restarcie HA `last_changed` to chwila powrotu
+  // (unavailable → off). Jedno zapytanie dla wszystkich czujników ruchu, tylko na Ochronie; ponownie, gdy któryś zmieni stan.
+  motionHistory(ids) {
+    const key = [...ids].sort().join(','), h = this.motionHist;
+    if (!ids.length || !this._hass?.callWS || this.motionHistBusy) return;
+    const changed = h?.key === key && ids.some(id=>this.changedAt(id) > h.at);
+    if (h?.key === key && !(changed && Date.now() - h.at > 6e4)) return;
+    void this.loadMotionHistory(ids,key);
+  }
+  async loadMotionHistory(ids,key) {
+    this.motionHistBusy = true;
+    const at = Date.now();
+    let end = {}, failed = false;
+    try {
+      const res = await this._hass.callWS({type:'history/history_during_period',start_time:new Date(at - 7 * 864e5).toISOString(),entity_ids:ids,minimal_response:true,no_attributes:true,significant_changes_only:false});
+      const ts = p => (p?.lc ?? p?.lu) * 1000;
+      for (const id of ids) {
+        if (!Array.isArray(res?.[id]) || !res[id].length) continue;
+        const pts = res[id];
+        end[id] = 0;
+        for (let i = pts.length - 1; i >= 0; i--) {
+          if (pts[i]?.s !== 'on') continue;
+          const t = i + 1 < pts.length ? ts(pts[i + 1]) : ts(pts[i]);
+          if (Number.isFinite(t)) end[id] = t;
+          break;
+        }
+      }
+    } catch { end = {}; failed = true; }
+    this.motionHist = {key,at,end,failed};
+    this.motionHistBusy = false;
+    this.queue();
+  }
+  // czas ostatniego ruchu czujnika w stanie „off”: null = historia jeszcze się wczytuje, 0 = brak ruchu w ostatnich 7 dniach;
+  // bez historii (błąd, czujnik poza rejestratorem) albo po nowszej zmianie stanu zostaje `last_changed`
+  motionEndAt(id) {
+    const h = this.motionHist, at = this.changedAt(id);
+    if (!h || !h.key.split(',').includes(id)) return this._hass?.callWS ? null : at;
+    if (h.failed || at > h.at || !Object.hasOwn(h.end,id)) return at;
+    return h.end[id];
+  }
+  // #94: kamera z tego samego miejsca co czujnik ruchu: wpis kamery w YAML (motion/person), to samo urządzenie albo jedyna kamera w obszarze
+  motionCamera(id,cameras = []) {
+    const reg = this._hass?.entities || {}, devs = this._hass?.devices || {}, E = this.prefs().entities;
+    const ok = cam => { const r = this.row(cam?.entity); return r && available(r) ? r.id : null; };
+    const linked = cameras.find(c=>c?.motion === id || c?.person === id);
+    if (linked) return ok(linked);
+    const dev = reg[id]?.device_id;
+    if (dev) { const same = cameras.find(c=>reg[c?.entity]?.device_id === dev); if (same) return ok(same); }
+    const areaOf = x => { const own = isObj(E[x]) ? E[x].room : null, e = reg[x]; return own != null ? String(own) : e?.area_id || devs[e?.device_id]?.area_id || null; };
+    const area = areaOf(id);
+    if (!area) return null;
+    const here = cameras.filter(c=>c?.entity && areaOf(c.entity) === area);
+    return here.length === 1 ? ok(here[0]) : null;
+  }
   renderSecurity() {
     const cfg = this.securityConfig() || {};
     const groupOf = key => listOf(cfg[key]).map(item=>({item,row:this.row(item.entity)}));
@@ -9066,9 +9120,11 @@ class AuraDomu extends HTMLElement {
     }
     const secSensorTile = ({item,row,type}) => {
       if (!row || !available(row)) return this.entityTile(row,{...item,type});
-      if (type === 'motion' && row.state === 'off') {
-        const at = this.changedAt(row.id);
-        return this.entityTile(row,{...item,type,...(at ? {state:T('Ostatni ruch {t}',{t:this.when(at)})} : {})});
+      if (type === 'motion') {
+        const cam = this.motionCamera(row.id,cfg.cameras || []), open = cam ? {open:cam} : {};
+        if (row.state !== 'off') return this.entityTile(row,{...item,type,...open});
+        const at = this.motionEndAt(row.id);
+        return this.entityTile(row,{...item,type,...open,...(at ? {state:T('Ostatni ruch {t}',{t:this.when(at)})} : {})});
       }
       if (type === 'leak' || type === 'co') {
         if (row.state === 'on') {
@@ -9083,6 +9139,7 @@ class AuraDomu extends HTMLElement {
       }
       return this.entityTile(row,{...item,type});
     };
+    this.motionHistory(motion.filter(({row})=>row).map(({row})=>row.id));
     const sensorGrid = list => this.grid(list,secSensorTile);
     const typed = (list,type) => list.map(x=>({...x,type}));
     parts.people = this.block('Domownicy','person',people.length ? `<div class="entity-grid">${people.map(r=>this.personTile(r)).join('')}</div>` : '',people.length ? `<span class="floor-sum">${escapeHTML(T('W domu {n}/{m}',{n:people.filter(r=>this.atHome(r)).length,m:people.length}))}</span>` : '');

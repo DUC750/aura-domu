@@ -34,7 +34,7 @@ test('#94 pkt 5: przełącznik ukrywania nazw obszarów pod dodanymi kafelkami w
   assert.match(c.tabExtraBlock('energy', false), /<small>Technika<\/small>/);
 });
 
-test('#94 pkt 7 i 9: Ochrona pokazuje czas ostatniego ruchu i czas ostatniego kontaktu czujników bateryjnych', () => {
+test('#94 pkt 7 i 9: Ochrona pokazuje czas ostatniego ruchu i czas ostatniego kontaktu czujników bateryjnych', async () => {
   const hass = makeHass({
     areas:[{id:'hall', name:'Hol'}, {id:'bath', name:'Łazienka'}],
     devices:[{id:'d_smoke', area:'bath', name:'Shelly Smoke'}],
@@ -53,6 +53,10 @@ test('#94 pkt 7 i 9: Ochrona pokazuje czas ostatniego ruchu i czas ostatniego ko
   const c = cardWith(hass, {security_page:{motion:['binary_sensor.hall_motion'], co:['binary_sensor.bath_smoke'], batteries:['sensor.bath_smoke_battery']}});
   const html = {};
   c.setHTML = (k, v) => { html[k] = v; };
+  c.queue = () => {};
+  c.renderSecurity();
+  // historia bez tego czujnika: zostaje last_changed
+  await new Promise(r => setTimeout(r, 0));
   c.renderSecurity();
   const all = Object.values(html).join('');
   assert.match(all, /Ostatni ruch /);
