@@ -245,7 +245,6 @@
     "Obniż temperaturę": "Sänk temperaturen",
     "Podwyższ temperaturę": "Höj temperaturen",
     "Zgaszone": "Släckt",
-    "Brak urządzeń": "Inga enheter",
     "encja": "entitet",
     "encje": "entiteter",
     "encji": "entiteter",
@@ -1477,7 +1476,8 @@
     "Część centralnego ogrzewania": "Ingår i centralvärmen",
     "Pokaż ten rodzaj odpadów": "Visa den här avfallstypen",
     "Ręcznie": "Manuell",
-    "Boost": "Boost"
+    "Boost": "Boost",
+    "Gotowy na pierwsze urządzenie": "Redo för den första enheten"
   },
   "countries": {
     "Australia": "Australien",

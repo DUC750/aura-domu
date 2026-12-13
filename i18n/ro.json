@@ -281,7 +281,6 @@
     "Obniż temperaturę": "Scade temperatura",
     "Podwyższ temperaturę": "Crește temperatura",
     "Zgaszone": "Stinse",
-    "Brak urządzeń": "Fără dispozitive",
     "encja": "entitate",
     "encje": "entități",
     "encji": "entități",
@@ -1513,6 +1512,7 @@
     "Część centralnego ogrzewania": "Parte a sistemului de încălzire centrală",
     "Pokaż ten rodzaj odpadów": "Afișează acest tip de deșeu",
     "Ręcznie": "Manual",
-    "Boost": "Boost"
+    "Boost": "Boost",
+    "Gotowy na pierwsze urządzenie": "Pregătit pentru primul dispozitiv"
   }
 }

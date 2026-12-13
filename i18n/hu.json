@@ -319,7 +319,6 @@
     "Obniż temperaturę": "Hőmérséklet csökkentése",
     "Podwyższ temperaturę": "Hőmérséklet növelése",
     "Zgaszone": "Mind lekapcsolva",
-    "Brak urządzeń": "Nincs eszköz",
     "encja": "entitás",
     "encje": "entitás",
     "encji": "entitás",
@@ -1512,6 +1511,7 @@
     "Część centralnego ogrzewania": "A központi fűtés része",
     "Pokaż ten rodzaj odpadów": "Hulladéktípus megjelenítése",
     "Ręcznie": "Kézi",
-    "Boost": "Boost"
+    "Boost": "Boost",
+    "Gotowy na pierwsze urządzenie": "Készen áll az első eszközre"
   }
 }

@@ -284,7 +284,6 @@
     "Obniż temperaturę": "Znížiť teplotu",
     "Podwyższ temperaturę": "Zvýšiť teplotu",
     "Zgaszone": "Zhasnuté",
-    "Brak urządzeń": "Žiadne zariadenia",
     "encja": "entita",
     "encje": "entity",
     "encji": "entít",
@@ -1516,6 +1515,7 @@
     "Część centralnego ogrzewania": "Súčasť ústredného kúrenia",
     "Pokaż ten rodzaj odpadów": "Zobraziť tento druh odpadu",
     "Ręcznie": "Ručne",
-    "Boost": "Boost"
+    "Boost": "Boost",
+    "Gotowy na pierwsze urządzenie": "Pripravené na prvé zariadenie"
   }
 }

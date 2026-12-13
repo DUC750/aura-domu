@@ -280,7 +280,6 @@
     "Obniż temperaturę": "Temperatuur lager",
     "Podwyższ temperaturę": "Temperatuur hoger",
     "Zgaszone": "Alles uit",
-    "Brak urządzeń": "Geen apparaten",
     "encja": "entiteit",
     "encje": "entiteiten",
     "encji": "entiteiten",
@@ -1512,6 +1511,7 @@
     "Część centralnego ogrzewania": "Onderdeel van de centrale verwarming",
     "Pokaż ten rodzaj odpadów": "Deze afvalsoort tonen",
     "Ręcznie": "Handmatig",
-    "Boost": "Boost"
+    "Boost": "Boost",
+    "Gotowy na pierwsze urządzenie": "Klaar voor het eerste apparaat"
   }
 }

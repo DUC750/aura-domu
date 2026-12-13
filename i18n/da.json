@@ -280,7 +280,6 @@
     "Obniż temperaturę": "Sænk temperaturen",
     "Podwyższ temperaturę": "Hæv temperaturen",
     "Zgaszone": "Alt slukket",
-    "Brak urządzeń": "Ingen enheder",
     "encja": "entitet",
     "encje": "entiteter",
     "encji": "entiteter",
@@ -1512,6 +1511,7 @@
     "Część centralnego ogrzewania": "Del af centralvarmen",
     "Pokaż ten rodzaj odpadów": "Vis denne affaldstype",
     "Ręcznie": "Manuel",
-    "Boost": "Boost"
+    "Boost": "Boost",
+    "Gotowy na pierwsze urządzenie": "Klar til den første enhed"
   }
 }

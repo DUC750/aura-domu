@@ -280,7 +280,6 @@
     "Obniż temperaturę": "Baisser la température",
     "Podwyższ temperaturę": "Monter la température",
     "Zgaszone": "Tout éteint",
-    "Brak urządzeń": "Aucun appareil",
     "encja": "entité",
     "encje": "entités",
     "encji": "entités",
@@ -1512,6 +1511,7 @@
     "Część centralnego ogrzewania": "Fait partie du chauffage central",
     "Pokaż ten rodzaj odpadów": "Afficher ce type de déchet",
     "Ręcznie": "Manuel",
-    "Boost": "Boost"
+    "Boost": "Boost",
+    "Gotowy na pierwsze urządzenie": "Prêt pour le premier appareil"
   }
 }

@@ -283,7 +283,6 @@
     "Obniż temperaturę": "Понизить температуру",
     "Podwyższ temperaturę": "Повысить температуру",
     "Zgaszone": "Выключено",
-    "Brak urządzeń": "Нет устройств",
     "encja": "объект",
     "encje": "объекта",
     "encji": "объектов",
@@ -1515,6 +1514,7 @@
     "Część centralnego ogrzewania": "Часть центрального отопления",
     "Pokaż ten rodzaj odpadów": "Показывать этот вид отходов",
     "Ręcznie": "Вручную",
-    "Boost": "Буст"
+    "Boost": "Буст",
+    "Gotowy na pierwsze urządzenie": "Готово к первому устройству"
   }
 }

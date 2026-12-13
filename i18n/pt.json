@@ -280,7 +280,6 @@
     "Obniż temperaturę": "Baixar temperatura",
     "Podwyższ temperaturę": "Aumentar temperatura",
     "Zgaszone": "Todas apagadas",
-    "Brak urządzeń": "Sem dispositivos",
     "encja": "entidade",
     "encje": "entidades",
     "encji": "entidades",
@@ -1512,6 +1511,7 @@
     "Część centralnego ogrzewania": "Parte do aquecimento central",
     "Pokaż ten rodzaj odpadów": "Mostrar este tipo de resíduo",
     "Ręcznie": "Manual",
-    "Boost": "Boost"
+    "Boost": "Boost",
+    "Gotowy na pierwsze urządzenie": "Pronto para o primeiro dispositivo"
   }
 }

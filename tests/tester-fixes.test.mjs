@@ -30,7 +30,7 @@ test('pokój z niedostępnymi czujnikami i światłami: „Brak odczytu”, a w 
     {rooms:[{id:'a', name:'Bathroom', temperature:'sensor.t', lights:['light.l']}, {id:'b', name:'Empty'}]});
   const [a, b] = c.getModel().rooms;
   assert.equal(c.roomStatus(a).text, 'Brak odczytu');
-  assert.equal(c.roomStatus(b).text, 'Brak urządzeń');
+  assert.equal(c.roomStatus(b).text, 'Gotowy na pierwsze urządzenie');
   const html = {};
   c.setHTML = (sel, v) => { html[sel] = v; }; c.$ = () => ({});
   c.renderClimate(c.getModel().rooms);

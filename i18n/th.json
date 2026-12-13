@@ -280,7 +280,6 @@
     "Obniż temperaturę": "ลดอุณหภูมิ",
     "Podwyższ temperaturę": "เพิ่มอุณหภูมิ",
     "Zgaszone": "ปิดทั้งหมด",
-    "Brak urządzeń": "ไม่มีอุปกรณ์",
     "encja": "รายการ",
     "encje": "รายการ",
     "encji": "รายการ",
@@ -1512,6 +1511,7 @@
     "Część centralnego ogrzewania": "เป็นส่วนหนึ่งของระบบทำความร้อนส่วนกลาง",
     "Pokaż ten rodzaj odpadów": "แสดงขยะประเภทนี้",
     "Ręcznie": "ด้วยตนเอง",
-    "Boost": "บูสต์"
+    "Boost": "บูสต์",
+    "Gotowy na pierwsze urządzenie": "พร้อมสำหรับอุปกรณ์ชิ้นแรก"
   }
 }
