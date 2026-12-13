@@ -729,7 +729,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .sec-scene .camera-mount{fill:var(--high)}
 .sec-scene .entry-lamp{fill:var(--wash);stroke:var(--symbol)}
 .sec-hero .sec-big{font-size:clamp(34px,4.6vw,56px);font-weight:300;letter-spacing:-.06em;line-height:1.05}
-.alarm-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}.alarm-panel{padding:16px 18px;border-radius:22px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised);min-width:0}.alarm-panel[data-bad=true]{box-shadow:var(--raised),inset 0 0 0 2px var(--bad)}.alarm-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.alarm-ico{flex:none;width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:var(--concave);box-shadow:var(--sunken-sm);color:var(--good)}.alarm-ico svg{width:22px;height:22px}.alarm-panel:not([data-state=disarmed]) .alarm-ico{color:var(--accent)}.alarm-panel[data-warn=true] .alarm-ico{color:var(--warn)}.alarm-panel[data-bad=true] .alarm-ico{color:var(--bad)}.alarm-text{display:grid;gap:2px;min-width:0}.alarm-text b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.alarm-text small{color:var(--muted);font-size:12px}.alarm-state{font-size:21px;font-weight:500}.alarm-panel[data-bad=true] .alarm-state{color:var(--bad)}.alarm-panel[data-warn=true] .alarm-state{color:var(--warn)}.alarm-modes{gap:8px}.alarm-modes .preset{padding:9px 14px 9px 11px}.alarm-modes .preset:disabled[aria-pressed=true]{opacity:1}.alarm-panel .note-line{display:flex;align-items:center;gap:6px;margin:12px 0 0}.alarm-panel .note-line svg{width:15px;height:15px}.pin-show{margin:14px 0 12px;min-height:46px;display:grid;place-items:center;border-radius:16px;background:var(--concave);box-shadow:var(--sunken-sm);font-size:24px;letter-spacing:.3em;color:var(--ink)}.pin-show[data-empty=true]{font-size:14px;letter-spacing:0;color:var(--muted)}.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:0 auto}.pin-key{min-height:58px;border-radius:18px;font-size:22px;font-weight:500;color:var(--ink);background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised)}.pin-key:active{box-shadow:var(--sunken-sm);background:var(--concave)}.tile-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tile-chips .state-chip{background:var(--concave);box-shadow:var(--sunken-sm)}.tile-chips .state-chip.hot{color:var(--hot);font-weight:600}.tile-chips svg{width:13px;height:13px}.chip-row small{display:block;color:var(--muted);font-size:12px}.chip-opts{gap:6px;margin:4px 0 10px}.chip-opts .preset{padding:6px 10px;font-size:12px;min-height:32px}.pin-form{margin:14px 0 6px}.pin-ok{gap:7px}.pin-ok svg{width:16px;height:16px}.sec-hero[data-bad=true] .sec-big{color:var(--bad)}.sec-hero[data-warn=true] .sec-big{color:var(--warn)}
+.alarm-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}.alarm-panel{padding:16px 18px;border-radius:22px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised);min-width:0}.alarm-panel[data-bad=true]{box-shadow:var(--raised),inset 0 0 0 2px var(--bad)}.alarm-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.alarm-ico{flex:none;width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:var(--concave);box-shadow:var(--sunken-sm);color:var(--good)}.alarm-ico svg{width:22px;height:22px}.alarm-panel:not([data-state=disarmed]) .alarm-ico{color:var(--accent)}.alarm-panel[data-warn=true] .alarm-ico{color:var(--warn)}.alarm-panel[data-bad=true] .alarm-ico{color:var(--bad)}.alarm-text{display:grid;gap:2px;min-width:0}.alarm-text b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.alarm-text small{color:var(--muted);font-size:12px}.alarm-state{font-size:21px;font-weight:500}.alarm-panel[data-bad=true] .alarm-state{color:var(--bad)}.alarm-panel[data-warn=true] .alarm-state{color:var(--warn)}.alarm-modes{gap:8px}.alarm-modes .preset{padding:9px 14px 9px 11px}.alarm-modes .preset:disabled[aria-pressed=true]{opacity:1}.alarm-panel .note-line{display:flex;align-items:center;gap:6px;margin:12px 0 0}.alarm-panel .note-line svg{width:15px;height:15px}.pin-show{margin:14px 0 12px;min-height:46px;display:grid;place-items:center;border-radius:16px;background:var(--concave);box-shadow:var(--sunken-sm);font-size:24px;letter-spacing:.3em;color:var(--ink)}.pin-show[data-empty=true]{font-size:14px;letter-spacing:0;color:var(--muted)}.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:0 auto}.pin-key{display:grid;place-items:center;text-align:center;padding:0;min-height:58px;border-radius:18px;font-size:22px;font-weight:500;color:var(--ink);background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised)}.pin-key:active{box-shadow:var(--sunken-sm);background:var(--concave)}.tile-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tile-chips .state-chip{background:var(--concave);box-shadow:var(--sunken-sm)}.tile-chips .state-chip.hot{color:var(--hot);font-weight:600}.tile-chips svg{width:13px;height:13px}.chip-row small{display:block;color:var(--muted);font-size:12px}.chip-opts{gap:6px;margin:4px 0 10px}.chip-opts .preset{padding:6px 10px;font-size:12px;min-height:32px}.pin-form{margin:14px 0 6px}.pin-ok{gap:7px}.pin-ok svg{width:16px;height:16px}.sec-hero[data-bad=true] .sec-big{color:var(--bad)}.sec-hero[data-warn=true] .sec-big{color:var(--warn)}
 .sec-hero .note-line{margin:2px 0 0;max-width:34ch}
 .sec-hero .state-chip{cursor:pointer;border:0;font:inherit;font-size:12px}
 .sec-hero .state-chip.hot{color:var(--warn)}
@@ -3241,6 +3241,7 @@ class AuraDomu extends HTMLElement {
   }
 
   disconnectedCallback() {
+    if (this.padKeys) window.removeEventListener('keydown',this.padKeys);
     this.stopLiveCameras();
     this.navLabels?.disconnect();
     this.closePlayer();
@@ -4026,15 +4027,7 @@ class AuraDomu extends HTMLElement {
       // Enter: zur ersten passenden Kachel
       if (ev.key === 'Enter') { ev.preventDefault(); this.$('#settings-body article.tile:not(.search-miss)')?.scrollIntoView({block:'start',behavior:'smooth'}); }
     });
-    // #15: klawiatura fizyczna w okienku kodu: cyfry, Backspace, Enter
-    this.$('.aura-dialog').addEventListener('keydown', ev => {
-      if (this.editing?.type !== 'alarmpad' || ev.target.matches?.('.pin-text')) return;
-      const act = /^\d$/.test(ev.key) ? 'ed-pin' : ev.key === 'Backspace' ? 'ed-pin-del' : ev.key === 'Enter' ? 'ed-pin-ok' : '';
-      if (!act) return;
-      ev.preventDefault();
-      this.alarmPadAction(act,ev.key);
-    });
-    this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); this.padCode = ''; this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
+    this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
     this.picking = null;
     const pick = this.$('.pick-dialog');
     // po zamknięciu fokus wraca na przycisk, który otworzył okienko (nie każda przeglądarka robi to po dotknięciu)
@@ -7329,6 +7322,17 @@ class AuraDomu extends HTMLElement {
       this.padCode = '';
       this.openEditor({type:'alarmpad',id,service});
       this.$('.pin-text')?.focus?.();
+      // klawiatura fizyczna: cyfry, Backspace, Enter (na całym oknie: po przerysowaniu przycisków fokus wraca do strony)
+      this.padKeys ||= ev => {
+        const target = ev.composedPath?.()[0] || ev.target;
+        if (this.editing?.type !== 'alarmpad' || target?.matches?.('.pin-text') || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+        if (ev.key === 'Enter' && target?.closest?.('button:not(.pin-key)')) return;
+        const act = /^\d$/.test(ev.key) ? 'ed-pin' : ev.key === 'Backspace' ? 'ed-pin-del' : ev.key === 'Enter' ? 'ed-pin-ok' : '';
+        if (!act) return;
+        ev.preventDefault();
+        this.alarmPadAction(act,ev.key);
+      };
+      if (typeof window !== 'undefined') window.addEventListener('keydown',this.padKeys);
       return;
     }
     // bez kodu rozbrojenie wymaga drugiego stuknięcia (5 s)

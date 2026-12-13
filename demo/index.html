@@ -198,8 +198,18 @@ sens('sensor.magazyn_moc', -650, 'W', 'power', L('Magazyn moc', 'Battery power',
 // ?split_power: falownik z osobnymi dodatnimi czujnikami (pobór/oddawanie, ładowanie/rozładowanie), #87
 if (q.has('split_power')) { sens('sensor.falownik_pobor', 0, 'W', 'power', L('Falownik pobór z sieci', 'Inverter import power', 'Sieć – pobór (moc)')); sens('sensor.falownik_oddawanie', 510, 'W', 'power', L('Falownik oddawanie do sieci', 'Inverter export power', 'Sieć – oddawanie (moc)'));
   sens('sensor.falownik_ladowanie', 650, 'W', 'power', L('Falownik ładowanie', 'Inverter battery charging', 'Magazyn – ładowanie (moc)')); sens('sensor.falownik_rozladowanie', 0, 'W', 'power', L('Falownik rozładowanie', 'Inverter battery discharging', 'Magazyn – rozładowanie (moc)')); }
-// ?alarms: kilka sekcji alarmu (np. Jablotron), #87
-if (q.has('alarms')) { put('alarm_control_panel.dom', 'armed_home', {friendly_name: L('Dom', 'House')}); put('alarm_control_panel.garaz', 'armed_away', {friendly_name: L('Garaż', 'Garage')}); put('alarm_control_panel.obwod', 'disarmed', {friendly_name: L('Obwód', 'Perimeter')}); }
+// ?alarms: kilka central (np. Jablotron), #87; #15: tryby wg supported_features, kod demo 1234
+if (q.has('alarms')) {
+  put('alarm_control_panel.dom', 'armed_home', {friendly_name: L('Dom', 'House'), code_format: 'number', code_arm_required: false, supported_features: 1 | 2 | 4 | 32, changed_by: 'Ania'});
+  put('alarm_control_panel.garaz', 'armed_away', {friendly_name: L('Garaż', 'Garage'), code_format: null, supported_features: 2});
+  put('alarm_control_panel.obwod', 'disarmed', {friendly_name: L('Obwód', 'Perimeter'), code_format: 'number', code_arm_required: true, supported_features: 1 | 2});
+}
+// ?chips: kafelek „Najbliższy odjazd” dodany na Domu z chipami opóźnienia i peronu (#188)
+if (q.has('chips')) {
+  put('sensor.odjazd', '20:13', {friendly_name: L('Najbliższy odjazd', 'Next departure')});
+  sens('sensor.opoznienie', 14, 'min', 'duration', L('Opóźnienie', 'Delay'));
+  put('sensor.peron', '3', {friendly_name: L('Peron', 'Platform')});
+}
 sens('sensor.magazyn_soc', 72, '%', 'battery', L('Magazyn energii', 'Home battery'));
 // samochód elektryczny podłączony do ładowarki, ładowanie zakończone (w HA rozpoznawany sam; demo nie ma rejestru, więc energy_page.ev)
 put('device_tracker.auto', 'home', {friendly_name: L('Auto', 'Car', 'Samochód')});
@@ -320,6 +330,7 @@ let hass;
 const update = changes => { const states = {...hass.states}; for (const [id, patch] of Object.entries(changes)) states[id] = {...states[id], ...patch, attributes: {...states[id].attributes, ...(patch.attributes || {})}, last_changed: iso(Date.now())}; hass = {...hass, states}; el.hass = hass; };
 const ids = v => (Array.isArray(v) ? v : [v]).filter(Boolean);
 // own tab (#79, demo: ?own_tab): a tab created in Settings and filled with Customise
+const chipPrefs = {v: 1, ui: {tab_tiles: {home: {add: ['sensor.odjazd']}}}, entities: {'sensor.odjazd': {chips: [{e: 'sensor.opoznienie', zero: true, warn: true}, {e: 'sensor.peron'}]}}};
 const ownTabPrefs = () => ({v: 1, own: {own1: {name: data.garden, icon: 'mdi:flower', hero: 'covers',
   tiles: {add: ['light.kuchnia_led', 'switch.kuchnia_okap', 'cover.salon_taras', 'cover.brama', 'climate.sypialnia_klima', 'scene.wieczor', 'script.podlewanie', 'sensor.stacja_aqi', 'sensor.ogrod_wilgotnosc']}}}});
 hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', is_admin: true}, connected: true,
@@ -337,7 +348,7 @@ hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', i
     return {[msg.entity_ids[0]]: pts};
   },
   callApi: async (method, path) => { const id = String(path).match(/^calendars\/([^?]+)/)?.[1]; return id ? (data.cal[id] || []) : []; },
-  connection: {subscribeMessage: async (cb, msg) => { setTimeout(() => cb(msg.type === 'frontend/subscribe_user_data' ? {value: q.has('own_tab') ? ownTabPrefs() : undefined} : msg.type === 'persistent_notification/subscribe' ? {type:'current', notifications:{demo:{notification_id:'demo', ...data.notice, created_at:new Date(Date.now() - 5 * 6e4).toISOString()}}} : {forecast: msg.forecast_type === 'hourly' ? data.hourly : data.daily}), 30); return () => {}; }},
+  connection: {subscribeMessage: async (cb, msg) => { setTimeout(() => cb(msg.type === 'frontend/subscribe_user_data' ? {value: q.has('own_tab') ? ownTabPrefs() : q.has('chips') ? chipPrefs : undefined} : msg.type === 'persistent_notification/subscribe' ? {type:'current', notifications:{demo:{notification_id:'demo', ...data.notice, created_at:new Date(Date.now() - 5 * 6e4).toISOString()}}} : {forecast: msg.forecast_type === 'hourly' ? data.hourly : data.daily}), 30); return () => {}; }},
   callService: async (domain, service, data = {}) => {
     const c = {};
     for (const id of ids(data.entity_id)) {
@@ -355,6 +366,14 @@ hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', i
       if (domain === 'scene') c[id] = {state: iso(Date.now())};
       if (domain === 'cover') c[id] = service === 'open_cover' ? {state: 'open', attributes: {current_position: 100}} : service === 'close_cover' ? {state: 'closed', attributes: {current_position: 0}} : service === 'set_cover_position' ? {state: data.position > 0 ? 'open' : 'closed', attributes: {current_position: data.position}} : {};
       if (domain === 'lock') c[id] = {state: service === 'unlock' ? 'unlocked' : 'locked'};
+      // #15: centrala demo: kod 1234; uzbrajanie trwa chwilę („Uzbrajanie”), jak w prawdziwej centrali
+      if (domain === 'alarm_control_panel') {
+        const a = cur.attributes, codeNeeded = a.code_format && (service === 'alarm_disarm' || a.code_arm_required !== false);
+        if (codeNeeded && data.code !== '1234') throw new Error('Invalid code');
+        const target = service === 'alarm_disarm' ? 'disarmed' : service.replace('alarm_arm_', 'armed_');
+        c[id] = {state: target === 'disarmed' ? 'disarmed' : 'arming', attributes: {changed_by: 'Demo'}};
+        if (target !== 'disarmed') setTimeout(() => update({[id]: {state: target}}), 3000);
+      }
       if (domain === 'vacuum') c[id] = {state: {start: 'cleaning', pause: 'paused', return_to_base: 'returning'}[service] || cur.state};
       if (domain === 'media_player' && service === 'media_play_pause') c[id] = {state: cur.state === 'playing' ? 'paused' : 'playing'};
     }
