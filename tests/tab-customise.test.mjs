@@ -780,3 +780,39 @@ test('#191: własna zakładka „Dostosuj”: nagłówek grupy przesuwany ▲ �
   c.renderOwnTab('own1');
   assert.match(html['#own1-body'], /<h2>Zwei<\/h2>/);
 });
+
+test('#197: Ochrona „Dostosuj”: kamery z ◀ ▶ / ▲ ▼, zapis kolejności, ukrywanie i przywracanie', () => {
+  const h = home();
+  for (const [id, name] of [['camera.front','Front'], ['camera.garden','Garden'], ['camera.doorbell','Doorbell']])
+    h.states[id] = {entity_id:id, state:'idle', attributes:{friendly_name:name, entity_picture:`/api/camera_proxy/${id}`}, last_changed:'2026-12-13T10:00:00Z', last_updated:'2026-12-13T10:00:00Z'};
+  const c = cardWith(h, {security_page:{cameras:['camera.front','camera.garden','camera.doorbell']}});
+  c.queue = () => {};
+  const html = {};
+  c.setHTML = (k, v) => { html[k] = v; };
+  c.ui.page = 'security';
+  const order = () => [...(html['#security-cams'] || '').matchAll(/data-act="camera" data-id="(camera\.[a-z]+)"|data-id="(camera\.[a-z]+)"/g)].map(m=>m[1] || m[2]).filter((x,i,a)=>a.indexOf(x) === i);
+  c.renderSecurity();
+  assert.deepEqual(order(), ['camera.front','camera.garden','camera.doorbell']);
+  assert.doesNotMatch(html['#security-cams'], /tab-tile-up/);
+  c.secEdit = true;
+  c.renderSecurity();
+  const cams = html['#security-cams'];
+  assert.match(cams, /data-act="tab-tile-up" data-tab="security" data-val="cam:camera\.doorbell"[^>]*>◀/);
+  assert.match(cams, /data-act="tab-tile-row-up" data-tab="security" data-val="cam:camera\.doorbell"/);
+  assert.match(cams, /data-act="tab-tile-hide" data-tab="security" data-val="cam:camera\.garden"/);
+  const keys = ['cam:camera.front','cam:camera.garden','cam:camera.doorbell'];
+  c.editTabTile('security', 'up', 'cam:camera.doorbell', keys, 2);
+  assert.deepEqual(plain(c.tabCustom('security').order), ['cam:camera.doorbell','cam:camera.garden','cam:camera.front']);
+  c.renderSecurity();
+  assert.deepEqual(order(), ['camera.doorbell','camera.garden','camera.front']);
+  c.editTabTile('security', 'hide', 'cam:camera.garden');
+  c.renderSecurity();
+  assert.deepEqual(order(), ['camera.doorbell','camera.front']);
+  assert.match(html['#security-body'], /data-act="tab-tile-show" data-tab="security" data-val="cam:camera\.garden"/);
+  c.editTabTile('security', 'show', 'cam:camera.garden');
+  c.renderSecurity();
+  assert.deepEqual(order(), ['camera.doorbell','camera.garden','camera.front']);
+  c.editTabTile('security', 'reset');
+  c.renderSecurity();
+  assert.deepEqual(order(), ['camera.front','camera.garden','camera.doorbell']);
+});
