@@ -735,6 +735,8 @@ test('Dom „Dostosuj”: całą sekcję Pokoje można ukryć i przywrócić (ho
   c.tabEdit = 'home';
   c.render();
   assert.match(html['#home-rooms-sec'], /data-act="tab-tile-hide" data-tab="home" data-val="home:rooms"/);
+  // jeden blok w grupie: bez wyszarzonych ▲ ▼
+  assert.doesNotMatch(html['#home-rooms-sec'], /tab-tile-(up|down)/);
   c.editTabTile('home', 'hide', 'home:rooms');
   assert.deepEqual(plain(c.uiPrefs().tab_tiles.home.hide), ['home:rooms']);
   c.render();

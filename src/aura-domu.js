@@ -3678,7 +3678,8 @@ class AuraDomu extends HTMLElement {
     const cls = `${/\bac-tile\b/.test(head) ? ' ac-tile' : ''}${/\b(wide|wide-tile|ev-card)\b/.test(head) ? ' wide' : ''}`;
     const t = escapeHTML(tab), k = escapeHTML(item.key);
     const upLbl = escapeHTML(T('Przesuń wyżej: {n}',{n:item.label})), dnLbl = escapeHTML(T('Przesuń niżej: {n}',{n:item.label}));
-    const arrows = vertical
+    // a lone tile in its group (e.g. Rooms on Home) has nothing to swap with: no greyed-out arrows
+    const arrows = total < 2 ? '' : vertical
       ? `<button class="round" data-act="tab-tile-up" data-tab="${t}" data-val="${k}" data-order="${grp}" aria-label="${upLbl}" ${index === 0 ? 'disabled' : ''}>▲</button>
       <button class="round" data-act="tab-tile-down" data-tab="${t}" data-val="${k}" data-order="${grp}" aria-label="${dnLbl}" ${index === total - 1 ? 'disabled' : ''}>▼</button>`
       : `<button class="round" data-act="tab-tile-up" data-tab="${t}" data-val="${k}" data-order="${grp}" aria-label="${upLbl}" ${index === 0 ? 'disabled' : ''}>◀</button>
