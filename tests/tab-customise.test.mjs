@@ -370,6 +370,18 @@ test('tryb „Dostosuj” obejmuje wszystkie kafelki/bloki: pompa ciepła, EV, p
   c.renderEnergy(m.rows);
   assert.doesNotMatch(html['#energy-body'], /class="tile wide-tile ev-card"/);
   assert.match(html['#energy-body'], /data-act="tab-tile-show" data-tab="energy" data-val="ev:sensor\.auto_soc"/);
+  // #94: panel „Ustawienia kosztów energii” da się schować i przywrócić z listy ukrytych kafelków
+  assert.match(html['#energy-cost-settings'], /data-act="tab-tile-hide" data-tab="energy" data-val="eng:costsettings"/);
+  c.editTabTile('energy', 'hide', 'eng:costsettings');
+  c.renderEnergy(m.rows);
+  assert.equal(html['#energy-cost-settings'], '');
+  assert.match(html['#energy-body'], /data-act="tab-tile-show" data-tab="energy" data-val="eng:costsettings"/);
+  c.tabEdit = null; c.renderEnergy(m.rows);
+  assert.equal(html['#energy-cost-settings'], '');
+  c.editTabTile('energy', 'show', 'eng:costsettings');
+  c.renderEnergy(m.rows);
+  assert.match(html['#energy-cost-settings'], /^<details class="tile wide-tile"/);
+  c.tabEdit = 'energy';
 
   // Pogoda: jakość powietrza, pyłki, godziny i dni mają pionowe strzałki ▲ ▼ i ukrywanie
   c.tabEdit = 'weather';

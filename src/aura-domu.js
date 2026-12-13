@@ -8186,6 +8186,7 @@ class AuraDomu extends HTMLElement {
   renderEnergyCosts(e) {
     const plan = this.energyCostPlan(e);
     if (e.costs === false) {
+      this.costSettingsHidden = [];
       this.setHTML('#energy-cost-settings','');
       this.setHTML('#energy-cost-results','');
       return;
@@ -8200,8 +8201,8 @@ class AuraDomu extends HTMLElement {
       return `<div class="cost-stat"><span>${T(label)}</span><div class="modes">${opt('',haGrid && key !== 'cost' ? T('Z panelu Energia HA') : autoName ? `${T('Automatycznie')}: ${autoName}` : T('Automatycznie'))}${opt('none',T('Brak'))}${ids.map(id=>opt(id,this.row(id)?.name || id)).join('')}</div></div>`;
     };
     // przerysowanie (np. „Stuknij ponownie, aby wyzerować”) nie może zwijać otwartych ustawień
-    const costOpen = Boolean(this.$('#energy-cost-settings > details')?.open);
-    this.setHTML('#energy-cost-settings',`<details class="tile wide-tile"${costOpen ? ' open' : ''}><summary>${T('Ustawienia kosztów energii')}</summary>
+    const costOpen = Boolean(this.$('#energy-cost-settings details')?.open);
+    const settings = `<details class="tile wide-tile"${costOpen ? ' open' : ''}><summary>${T('Ustawienia kosztów energii')}</summary>
       <p class="note-line">${T('Najprościej: wskaż czujniki kosztu z Home Assistant, np. koszt miesiąca z opustem albo prognozę rachunku. Zapis: Twoje konto HA.')}</p>
       <div class="cost-sensors">${Object.entries(COST_SENSORS).map(([key,label])=>`<div class="ui-pref"><p>${escapeHTML(T(label))}</p>${this.pickButton('cost',`cost-pick`,key)}</div>`).join('')}</div>
       <p class="note-line">${T('Bez czujników Aura liczy koszt sama: z ceny za kWh albo ze statystyk Home Assistant.')}</p>
@@ -8214,7 +8215,11 @@ class AuraDomu extends HTMLElement {
       <small>${T('Stała cena daje szacunek. Do taryf dynamicznych użyj statystyki kosztu z HA.')}</small>
       <div class="cost-reset"><p class="note-line">${escapeHTML(plan.cfg.since ? T('Liczone od: {d}',{d:`${this.f1Day(plan.cfg.since)} ${this.time(plan.cfg.since)}`}) : T('Liczone od początku dnia i miesiąca.'))}</p>
       <p class="note-line">${T('Reset zaczyna liczenie kosztów i zużycia od teraz. Ceny, czujniki i historia w Home Assistant zostają.')}</p>
-      <div class="device-actions"><button class="mini${this.lockArm === 'cost-reset' ? ' arm' : ''}" type="button" data-act="cost-reset">${icon('arrow')}${T(this.lockArm === 'cost-reset' ? 'Stuknij ponownie, aby wyzerować' : 'Zeruj naliczanie')}</button>${plan.cfg.since ? `<button class="mini" type="button" data-act="cost-reset-undo">${T('Przywróć pełne okresy')}</button>` : ''}</div></div></details>`);
+      <div class="device-actions"><button class="mini${this.lockArm === 'cost-reset' ? ' arm' : ''}" type="button" data-act="cost-reset">${icon('arrow')}${T(this.lockArm === 'cost-reset' ? 'Stuknij ponownie, aby wyzerować' : 'Zeruj naliczanie')}</button>${plan.cfg.since ? `<button class="mini" type="button" data-act="cost-reset-undo">${T('Przywróć pełne okresy')}</button>` : ''}</div></div></details>`;
+    // #94: po ustawieniu kosztów panel można schować w trybie „Dostosuj” (i przywrócić z listy ukrytych kafelków)
+    const sg = this.tabStackItems('energy',[{key:'eng:costsettings',label:T('Ustawienia kosztów energii'),html:settings}]);
+    this.costSettingsHidden = sg.hidden;
+    this.setHTML('#energy-cost-settings',sg.html);
     if (!plan.enabled) { this.setHTML('#energy-cost-results',''); return; }
     void this.loadEnergyCosts(plan);
     const result = this.energyCostSummary(plan,e);
@@ -8889,7 +8894,7 @@ class AuraDomu extends HTMLElement {
     const flg = this.tabGridItems('energy',flowItems,'cards',{editing});
     const cg = this.tabGridItems('energy',cardItems,'cards',{includeAdd:true,editing});
     const dvg = this.tabGridItems('energy',devItems,'entity-grid',{editing});
-    const head = editing ? this.tabEditTools('energy',[...evg.hidden,...flg.hidden,...cg.hidden,...dvg.hidden]) : '';
+    const head = editing ? this.tabEditTools('energy',[...evg.hidden,...flg.hidden,...cg.hidden,...dvg.hidden,...(this.costSettingsHidden || [])]) : '';
     const body = evg.html + selectedPower + this.block('Przepływ energii','bolt',flg.html ? `${hint}${flg.html}` : '') + (prices ? `<section class="block">${prices}</section>` : '') + this.block('Liczniki','bolt',cg.html) + this.block('Urządzenia','device',dvg.html);
     this.setHTML('#energy-body',head + (body || `<p class="empty">${T(this.config?.energy_page || this.config?.energy ? 'Nie znalazłem w Home Assistant encji wpisanych w „energy_page”.' : 'Dodaj sekcję „energy_page” w konfiguracji karty.')}</p>`));
     // diagram w osobnym miejscu: odświeżenie kafli nie restartuje animacji, a liczby wpisujemy w istniejący rysunek
