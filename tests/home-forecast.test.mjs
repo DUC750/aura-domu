@@ -12,8 +12,10 @@ const ALL_CONDITIONS = [
 ];
 
 const daysFromToday = (count, startOffset = 0, overrides = []) => Array.from({length:count}, (_, i) => {
-  const d = new Date(Date.now() + (i + startOffset) * 864e5);
-  d.setUTCHours(12, 0, 0, 0);
+  // południe lokalnego dnia (karta bez time_zone liczy dni w strefie systemu): bez przeskoku daty w strefach UTC+ tuż po północy
+  const d = new Date();
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() + i + startOffset);
   return {
     datetime: d.toISOString(),
     condition: ALL_CONDITIONS[i % ALL_CONDITIONS.length],
