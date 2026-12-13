@@ -327,6 +327,18 @@
     "0.19.44 #175 synchronous tile artwork fit, PR #162 README presentation": [
       "tile-art-fit.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.45 PR #182 #179 #185 #184, #93 VT presets, #183 Ostrom prices, #94 small fixes": [
+      "hidden-rooms-navigation.test.mjs",
+      "room-glyph-176.test.mjs",
+      "home-and-presets-01940.test.mjs",
+      "price-chart.test.mjs",
+      "issue-94-small.test.mjs",
+      "tab-customise.test.mjs",
+      "home-forecast.test.mjs",
+      "screen-backup.test.mjs",
+      "demo-localization.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [

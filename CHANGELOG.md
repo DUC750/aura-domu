@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.19.45
+
+- PL: **Pokój otwiera się z Domu przy ukrytej zakładce Pokoje (#180, #182):** stuknięcie w pokój na Domu otwiera go także wtedy, gdy zakładka Pokoje jest ukryta.
+- EN: **Rooms open from Home when the Rooms tab is hidden (#180, #182):** tapping a room on Home now opens it even when the Rooms tab is hidden.
+- PL: **Lepsze ikony i tła pokoi w 17 językach (#176, #179):** ikona i rysunek pokoju korzystają z tych samych wzorców nazw, więc np. niemieckie, holenderskie i inne nazwy pokoi dostają właściwy obrazek.
+- EN: **Better room icons and backgrounds in 17 languages (#176, #179):** the room icon and the room drawing now use the same name patterns, so German, Dutch and other room names get the right picture.
+- PL: **Presety Versatile Thermostat (#93):** przyciski termostatu pokazują „Boost” zamiast „Turbo” i „Ręcznie” zamiast „Normalny” dla presetu `none`. Klimatyzacja bez zmian.
+- EN: **Versatile Thermostat presets (#93):** thermostat buttons show “Boost” instead of “Turbo” and “Manual” instead of “Normal” for the `none` preset. Air conditioners are unchanged.
+- PL: **Ceny prądu Ostrom (#183):** wykres cen czyta też atrybut `prices` zapisany jako słownik `{czas: cena}`.
+- EN: **Ostrom electricity prices (#183):** the price chart now also reads a `prices` attribute stored as a `{time: price}` map.
+- PL: **Drobne poprawki (#94):** długie komunikaty na pasku Komunikaty zawijają się do 2 linii; pusty pokój pokazuje „Gotowy na pierwsze urządzenie” zamiast „Brak urządzeń”; panel „Ustawienia kosztów energii” można ukryć w trybie **Dostosuj** na zakładce Energia.
+- EN: **Small fixes (#94):** long messages in the notices bar wrap to 2 lines; an empty room shows “Ready for the first device” instead of “No devices”; the “Energy cost settings” panel can be hidden in **Customise** mode on the Energy tab.
+- PL: **Kopia ustawień z ustawieniami tego ekranu (#181, #185):** przy kopii ustawień można dołączyć ustawienia tego ekranu (zostają tylko na tym urządzeniu, nie trafiają do HA), z możliwością cofnięcia importu.
+- EN: **Settings backup with this screen's settings (#181, #185):** a settings backup can now include this screen's settings (kept on this device only, never saved to HA), and an import can be undone.
+- PL: **Demo w wybranym języku (#184):** demo na żywo pokazuje przykładowe treści w wybranym języku.
+- EN: **Demo in your language (#184):** the live demo shows its sample content in the selected language.
+- PL: **Szablony zgłoszeń po polsku i angielsku (#178).**
+- EN: **Issue templates in Polish and English (#178).**
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.44
 
 - PL: **Brak migotania piktogramów na kafelkach (#175):** dopasowywanie rozmiaru ilustracji na kafelkach uruchamia się teraz synchronicznie na końcu renderowania (przed rysowaniem klatki i animacją wejścia zakładki) oraz po przeliczeniu układu Domu, a nieużywane kafelki są odpinane z `ResizeObserver` — koniec z miganiem ikon na iPadzie i w Safari.
