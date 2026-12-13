@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.19.46
+
+- PL: **„Ostatni ruch” po restarcie HA (#94):** kafelki ruchu na Ochronie pokazują prawdziwy czas ostatniego ruchu z historii HA, a nie chwilę restartu Home Assistanta.
+- EN: **“Last motion” after an HA restart (#94):** motion tiles on the Security tab show the real time of the last motion from the HA history, not the moment Home Assistant restarted.
+- PL: **Czujnik ruchu otwiera kamerę (#94):** stuknięcie w kafelek ruchu na Ochronie otwiera kamerę z tego samego miejsca (wpis kamery w YAML, to samo urządzenie albo jedyna kamera w tym obszarze). Bez pasującej kamery otwiera się okno czujnika jak dotąd.
+- EN: **Motion sensors open the camera (#94):** tapping a motion tile on the Security tab opens the camera from the same place (the camera entry in YAML, the same device, or the only camera in that area). Without a matching camera the sensor dialog opens as before.
+- PL: **Kafelek ceny prądu: najniższa, najwyższa i średnia (#183):** przy cenach dynamicznych kafelek „Cena prądu” na Energii pokazuje najniższą i najwyższą cenę dnia z godziną, średnią oraz etykietę „Teraz” przy aktualnej cenie.
+- EN: **Electricity price tile: low, high and average (#183):** with dynamic prices the “Electricity price” tile on the Energy tab shows today's lowest and highest price with the time, the average, and a “Now” label on the current price.
+- PL: **Menu z samymi ikonami (#186, #187):** w *Ustawienia → Menu → Wygląd menu* można wybrać **Tylko ikony**, żeby na telefonie mieściło się więcej zakładek. Wybór dotyczy tego ekranu i działa z menu górnym, bocznym i dolnym.
+- EN: **Icon-only menu (#186, #187):** in *Settings → Menu → Menu appearance* you can choose **Icons only** so more tabs fit on a phone. The choice applies to this screen and works with the top, side and bottom menu.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.45
 
 - PL: **Pokój otwiera się z Domu przy ukrytej zakładce Pokoje (#180, #182):** stuknięcie w pokój na Domu otwiera go także wtedy, gdy zakładka Pokoje jest ukryta.

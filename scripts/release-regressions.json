@@ -339,6 +339,14 @@
       "screen-backup.test.mjs",
       "demo-localization.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.46 #94 last motion from history and motion to camera, #183 price tile low/high/average, PR #187 icon-only menu": [
+      "motion-history-94.test.mjs",
+      "readability-94.test.mjs",
+      "price-tile-183.test.mjs",
+      "price-chart.test.mjs",
+      "screen-backup.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
