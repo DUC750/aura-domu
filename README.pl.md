@@ -96,7 +96,7 @@ Rysowana, animowana scena: słońce, księżyc z gwiazdami, chmury, deszcz, śni
 Najbliższe wydarzenia z kalendarzy Home Assistanta (Google, CalDAV, lokalny…) na 14 dni, pogrupowane po dniach: wydarzenia całodniowe i kilkudniowe, godzina i miejsce, kolor każdego kalendarza i znacznik *teraz*. Najbliższe dzisiejsze wydarzenie widać też na ekranie Dom. Listę najbliższych wydarzeń na Domu włączysz w **Ustawienia → Karty na Domu → Kalendarz** (albo dodając `calendar` do listy `overview` w YAML); karta bierze te same kalendarze co zakładka (**Ustawienia → Dom i domownicy → Wybierz kalendarze**). Karta sama bierze wszystkie encje `calendar.*` (oprócz harmonogramu koszy) — albo wybierz je w `calendar`.
 
 ### Energia, Ochrona, Kosze
-**Energia** — moc teraz, prąd, gaz i woda, cena, zużycie urządzeń. **Ochrona** — tryb ochrony, okna, wycieki, czad, ruch, kamery i baterie czujników (słabe na czerwono). **Kosze** — odbiory z [Waste Collection Schedule](https://github.com/mampfes/hacs_waste_collection_schedule): rysowane kosze w kolorach, „co wystawić”, kiedy i podpowiedź „wystaw w poniedziałek wieczorem”.
+**Energia** — moc teraz, prąd, gaz i woda, cena, zużycie urządzeń oraz diagram przepływu energii z fotowoltaiką, siecią, magazynem i samochodem elektrycznym, gdy dostępne są odpowiednie dane. **Ochrona** — tryb ochrony, okna, wycieki, czad, ruch, kamery i baterie czujników (słabe na czerwono). **Kosze** — odbiory z [Waste Collection Schedule](https://github.com/mampfes/hacs_waste_collection_schedule): rysowane kosze w kolorach, „co wystawić”, kiedy i podpowiedź „wystaw w poniedziałek wieczorem”.
 
 | Energia | Ochrona | Kosze |
 |---|---|---|
@@ -414,7 +414,7 @@ Przy instalacji przez Marketplace (dawniej HACS) zaktualizuj tam Aurę i odświe
 ## Pulpit na cały ekran
 Bez paska HA i menu bocznego — jak na zrzutach. Najprościej: **Ustawienia → Pełny ekran → Włączone** na tablecie (zapamiętuje to urządzenie) albo `kiosk: true` w konfiguracji karty (dla wszystkich ekranów). Nie potrzeba żadnego dodatku. Pasek i menu znikają tylko na pulpicie z Aurą; w trybie edycji pulpitu i z `?disable_km` w adresie są widoczne. Przycisk **Pokaż menu HA** w Ustawieniach przywraca menu.
 
-Na tablecie na ścianie przydaje się też **wygaszacz ekranu** (Ustawienia → Wygaszacz ekranu albo `screensaver: 300`): po wybranym czasie bez dotyku pokazuje duży zegar z datą i pogodą albo czarny ekran. Stuknięcie go zamyka i nie przełącza niczego pod spodem; dzwonek i alarm też go zamykają. Napis co minutę lekko się przesuwa, żeby nie wypalał ekranu.
+Na tablecie na ścianie przydaje się też **wygaszacz ekranu** (Ustawienia → Wygaszacz ekranu albo `screensaver: 300`). Do wyboru jest pięć stylów: **Kula i pierścienie**, **Stacja i pogoda**, **Horyzont**, **Minimalistyczny** (czarny OLED) oraz **Czarny ekran**. Wygaszacz włącza się po wybranym czasie bez dotyku. Stuknięcie go zamyka i nie przełącza niczego pod spodem; dzwonek i alarm też go zamykają. Napis co minutę lekko się przesuwa, żeby zapobiegać wypalaniu ekranu.
 
 Możesz też dalej używać dodatku [kiosk-mode](https://github.com/NemesisRE/kiosk-mode) z Marketplace (dawniej HACS) — wtedy dodaj na górze YAML pulpitu:
 ```yaml
