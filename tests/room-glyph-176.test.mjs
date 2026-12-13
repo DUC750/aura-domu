@@ -175,6 +175,7 @@ test('#176: roomIcon and roomTileArt agree across German, Polish, English and ot
     ['Sala da pranzo', 'kitchen', 'dining'],
     ['Sala de jantar', 'kitchen', 'dining'],
     ['Sala de estar', 'sofa', 'sofa'],
+    ['Sala gier', 'rooms', 'rooms'],
     ['Forstue', 'door', 'entry'],
     ['Spisestue', 'kitchen', 'dining'],
     ['Stue', 'sofa', 'sofa'],
