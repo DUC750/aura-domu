@@ -3532,6 +3532,14 @@ class AuraDomu extends HTMLElement {
       this.renderPageScene(key,'Teraz',rows.length ? T('{on} z {n} wł.',{on,n:rows.length}) : T('Kafelki: {n}',{n:tc.add.length}),'',[],on > 0);
     }
   }
+  // sekcja Pokoje na Domu jako blok trybiku „Dostosuj” (klucz home:rooms): da się ją ukryć i przywrócić z listy ukrytych kafelków
+  homeRoomsBlock(rooms,named,editing = this.tabEdit === 'home') {
+    const pick = strList(this.uiPrefs().home_rooms), pool = named.length ? named : rooms;
+    const picked = pick.length ? pick.map(id=>pool.find(r=>String(r.id) === id)).filter(Boolean) : pool;
+    const html = `<div class="section-head"><h2>${T('Pokoje')}</h2><button class="quiet" data-go="rooms">${T('Wszystkie pokoje')}</button></div><div class="rooms" id="home-rooms">${this.roomTiles(picked.length ? picked : pool)}</div>`;
+    const sg = this.tabStackItems('home',[{key:'home:rooms',label:T('Pokoje'),html}],{editing});
+    return {html:sg.html,hidden:sg.hidden};
+  }
   tabEditTools(tab,hiddenItems = []) {
     const tc = this.tabCustom(tab), hasCustom = Boolean(tc.order.length || tc.hide.length || tc.show.length || tc.add.length || tc.noarea || tc.noforecast);
     const fcBtn = tab === 'home' && this.config?.home_forecast !== false ? `<button class="mini" data-act="tab-forecast" data-val="home" aria-pressed="${this.homeForecastOn()}">${icon('weather')}${escapeHTML(T('Prognoza na 5 dni'))}</button>` : '';
@@ -3966,7 +3974,7 @@ class AuraDomu extends HTMLElement {
         <div class="presets" id="presets" role="group" aria-label="${T('Sceny')}" hidden></div>
         <section class="section" id="notices" aria-labelledby="notices-heading" hidden><div class="section-head"><h2 id="notices-heading">${T('Komunikaty')}</h2></div><div class="notice-list" aria-live="polite"></div></section>
         <section class="section" aria-labelledby="now-heading"><div class="section-head"><h2 id="now-heading">${T('Teraz')}</h2><button class="mini cog" data-act="tab-edit" data-val="home" aria-pressed="false" aria-label="${escapeHTML(T('Dostosuj'))}" title="${escapeHTML(T('Dostosuj'))}">${icon('settings')}</button></div><div id="home-edit"></div><div class="overview"></div></section>
-        <section class="section"><div class="section-head"><h2>${T('Pokoje')}</h2><button class="quiet" data-go="rooms">${T('Wszystkie pokoje')}</button></div><div class="rooms" id="home-rooms"></div></section>
+        <section class="section" id="home-rooms-sec"></section>
         <section class="section" id="activity" hidden><div class="section-head"><h2>${T('Ostatnie zdarzenia')}</h2></div><div class="activity"></div></section>
       </section>
       <section id="rooms" class="inner" hidden data-hero-size="${this.pageHeroSize('rooms')}">${this.pageHeroHeading('rooms','Pokoje')}${pageScene('rooms')}<div id="rooms-head"></div><div id="all-rooms"></div></section>
@@ -6896,7 +6904,9 @@ class AuraDomu extends HTMLElement {
         editBtn.setAttribute('aria-label',label);
         editBtn.setAttribute('title',label);
       }
-      this.setHTML('#home-edit',homeEditing ? this.tabEditTools('home',this.homeHidden || []) : '');
+      // pokoje na Domu: wybór i kolejność z Ustawień (zakładka Pokoje dalej pokazuje wszystkie); całą sekcję chowa „Dostosuj”
+      const roomsBlock = this.homeRoomsBlock(rooms,named,homeEditing);
+      this.setHTML('#home-edit',homeEditing ? this.tabEditTools('home',[...(this.homeHidden || []),...roomsBlock.hidden]) : '');
       const presets = this.presets(rows);
       this.$('#presets').hidden = !presets;
       this.setHTML('#presets',presets);
@@ -6906,10 +6916,8 @@ class AuraDomu extends HTMLElement {
       this.homeNotices = notes;
       this.$('#notices').hidden = !notes.length;
       this.setHTML('.notice-list',this.noticesHTML(notes));
-      // pokoje na Domu: wybór i kolejność z Ustawień (zakładka Pokoje dalej pokazuje wszystkie)
-      const pick = strList(this.uiPrefs().home_rooms), pool = named.length ? named : rooms;
-      const homeRooms = pick.length ? pick.map(id=>pool.find(r=>String(r.id) === id)).filter(Boolean) : pool;
-      this.setHTML('#home-rooms',this.roomTiles(homeRooms.length ? homeRooms : pool));
+      this.$('#home-rooms-sec').hidden = !roomsBlock.html;
+      this.setHTML('#home-rooms-sec',roomsBlock.html);
       this.setHTML('#room-signals',this.roomSignals(named));
       this.$('#activity').hidden = this.events.length === 0;
       this.setHTML('.activity',this.events.slice(0,6).map((event,i)=>`<button data-index="${i}"><span class="led"></span><span class="entry">${escapeHTML(event.title)}</span><time>${escapeHTML(this.time(event.at))}</time></button>`).join(''));

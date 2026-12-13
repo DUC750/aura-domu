@@ -705,3 +705,51 @@ test('#165: Climate Fans section tiles can be reordered, hidden and restored fro
   assert.match(html,/Wentylatory.*Pomieszczenia/s);
   clearTimeout(c.prefsTimer);
 });
+
+test('Dom „Dostosuj”: całą sekcję Pokoje można ukryć i przywrócić (home:rooms)', () => {
+  const {AuraDomu} = loadCard();
+  const c = new AuraDomu();
+  c.config = {rooms:[{id:'salon', name:'Salon', lights:['light.salon']}, {id:'sypialnia', name:'Sypialnia'}]};
+  c._hass = home();
+  c.applyLang();
+  const hiddenFlags = {};
+  const node = sel => ({
+    dataset:{}, style:{setProperty(){}, removeProperty(){}}, parentElement:{},
+    setAttribute(){}, removeAttribute(){}, toggleAttribute(){},
+    classList:{toggle(){}, remove(){}, add(){}},
+    querySelector:()=>node(), querySelectorAll:()=>[], insertBefore(){},
+    set hidden(v) { if (sel) hiddenFlags[sel] = v; }, get hidden() { return hiddenFlags[sel]; },
+  });
+  const root = node();
+  root.querySelector = sel => node(sel);
+  c.root = c.shadowRoot = root;
+  c.$ = sel => node(sel);
+  c.queue = c.tick = c.renderRing = c.renderStage = c.revealTab = c.fitHome = c.fitArt = c.playSectionEnter = c.scrollToCard = () => {};
+  const html = {};
+  c.setHTML = (key, value) => { html[key] = value; };
+  c.render();
+  assert.match(html['#home-rooms-sec'], /data-room="salon"/);
+  assert.doesNotMatch(html['#home-rooms-sec'], /tab-tile-hide/);
+  assert.equal(hiddenFlags['#home-rooms-sec'], false);
+
+  c.tabEdit = 'home';
+  c.render();
+  assert.match(html['#home-rooms-sec'], /data-act="tab-tile-hide" data-tab="home" data-val="home:rooms"/);
+  c.editTabTile('home', 'hide', 'home:rooms');
+  assert.deepEqual(plain(c.uiPrefs().tab_tiles.home.hide), ['home:rooms']);
+  c.render();
+  assert.equal(html['#home-rooms-sec'], '');
+  assert.equal(hiddenFlags['#home-rooms-sec'], true);
+  assert.match(html['#home-edit'], /data-act="tab-tile-show" data-tab="home" data-val="home:rooms"/);
+
+  c.tabEdit = null;
+  c.render();
+  assert.equal(html['#home-rooms-sec'], '');
+  assert.equal(hiddenFlags['#home-rooms-sec'], true);
+
+  c.editTabTile('home', 'show', 'home:rooms');
+  c.render();
+  assert.match(html['#home-rooms-sec'], /data-room="salon"/);
+  assert.equal(hiddenFlags['#home-rooms-sec'], false);
+  assert.equal(c.uiPrefs().tab_tiles?.home, undefined);
+});

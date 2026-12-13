@@ -31,7 +31,7 @@ function setup(hidden = []) {
 for (const hidden of [false,true]) {
   test('#180: Home tiles open rooms with the Rooms tab ' + (hidden ? 'hidden' : 'visible'), () => {
     const {c, html, location} = setup(hidden ? ['rooms'] : []);
-    assert.match(html['#home-rooms'], /data-room="den"/);
+    assert.match(html['#home-rooms-sec'], /data-room="den"/);
     c.click({target:{closest:sel=>sel === 'button' ? {dataset:{room:'den'}} : null}});
     assert.equal(c.ui.page, 'room');
     assert.equal(c.ui.area, 'den');
