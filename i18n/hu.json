@@ -1518,7 +1518,19 @@
     "Ręcznie": "Kézi",
     "Boost": "Boost",
     "Gotowy na pierwsze urządzenie": "Készen áll az első eszközre",
-    "Średnia cena": "Átlagár"
+    "Średnia cena": "Átlagár",
+    "Centrala alarmowa": "Riasztóközpont",
+    "Rozbrój": "Hatástalanítás",
+    "Własny": "Egyéni",
+    "Zmienione przez: {n}": "Módosította: {n}",
+    "Kod wpiszesz w okienku. Aura go nie zapisuje.": "A kódot egy kis ablakban adod meg. Az Aura nem menti el.",
+    "Centrala alarmowa nie przyjęła polecenia.": "A riasztóközpont elutasította a parancsot.",
+    "Uzbrój: {n}": "Élesítés: {n}",
+    "Wpisz kod": "Add meg a kódot",
+    "Wyczyść": "Törlés",
+    "Usuń cyfrę": "Számjegy törlése",
+    "Kod nie jest nigdzie zapisywany.": "A kód sehol sincs elmentve.",
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "A riasztóközpont elutasította a parancsot. Ellenőrizd a kódot."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

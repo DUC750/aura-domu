@@ -1518,7 +1518,19 @@
     "Ręcznie": "Handmatig",
     "Boost": "Boost",
     "Gotowy na pierwsze urządzenie": "Klaar voor het eerste apparaat",
-    "Średnia cena": "Gemiddelde prijs"
+    "Średnia cena": "Gemiddelde prijs",
+    "Centrala alarmowa": "Alarmcentrale",
+    "Rozbrój": "Uitschakelen",
+    "Własny": "Aangepast",
+    "Zmienione przez: {n}": "Gewijzigd door: {n}",
+    "Kod wpiszesz w okienku. Aura go nie zapisuje.": "Je voert de code in een klein venster in. Aura slaat hem niet op.",
+    "Centrala alarmowa nie przyjęła polecenia.": "De alarmcentrale weigerde de opdracht.",
+    "Uzbrój: {n}": "Inschakelen: {n}",
+    "Wpisz kod": "Voer de code in",
+    "Wyczyść": "Wissen",
+    "Usuń cyfrę": "Cijfer wissen",
+    "Kod nie jest nigdzie zapisywany.": "De code wordt nergens opgeslagen.",
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "De alarmcentrale weigerde de opdracht. Controleer de code."
   },
   "demo": {
     "Sufit": "Plafondlamp",

@@ -1521,7 +1521,19 @@
     "Ręcznie": "Вручную",
     "Boost": "Буст",
     "Gotowy na pierwsze urządzenie": "Готово к первому устройству",
-    "Średnia cena": "Средняя цена"
+    "Średnia cena": "Средняя цена",
+    "Centrala alarmowa": "Панель сигнализации",
+    "Rozbrój": "Снять с охраны",
+    "Własny": "Свой",
+    "Zmienione przez: {n}": "Изменил: {n}",
+    "Kod wpiszesz w okienku. Aura go nie zapisuje.": "Код вводится в небольшом окне. Aura его не сохраняет.",
+    "Centrala alarmowa nie przyjęła polecenia.": "Панель сигнализации отклонила команду.",
+    "Uzbrój: {n}": "Поставить на охрану: {n}",
+    "Wpisz kod": "Введите код",
+    "Wyczyść": "Очистить",
+    "Usuń cyfrę": "Удалить цифру",
+    "Kod nie jest nigdzie zapisywany.": "Код нигде не сохраняется.",
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "Панель сигнализации отклонила команду. Проверьте код."
   },
   "demo": {
     "Sufit": "Потолочный свет",

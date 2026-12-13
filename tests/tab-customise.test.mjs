@@ -589,6 +589,30 @@ test('#145: security keeps device visibility and legacy order when resetting acc
   assert.deepEqual(plain(c.tabCustom('security').add),['switch.fontanna']);
 });
 
+test('#15: Ochrona „Dostosuj”: centrala alarmowa jako sekcja do ukrycia i przesuwania', () => {
+  const {AuraDomu,storage} = loadCard(), c = new AuraDomu();
+  const h = home();
+  h.states['alarm_control_panel.dom'] = {entity_id:'alarm_control_panel.dom', state:'disarmed', attributes:{friendly_name:'Alarm', supported_features:3}, last_changed:'2026-11-30T10:00:00Z', last_updated:'2026-11-30T10:00:00Z'};
+  c.config = {security_page:{alarm:'alarm_control_panel.dom', windows:['binary_sensor.x']}};
+  c._hass = h;
+  c.queue = () => {};
+  storage.set('aura-domu:secsections',JSON.stringify({order:['locks','guard']}));
+  const keys = ()=>c.secSections().map(s=>s.key);
+  // nowa sekcja na górze także przy starej kolejności
+  assert.equal(keys()[0],'alarm');
+  c.editSec('sec-down','alarm');
+  assert.equal(keys()[1],'alarm');
+  c.editSec('sec-up','alarm');
+  assert.equal(keys()[0],'alarm');
+  c.editSec('sec-toggle','alarm');
+  assert.equal(c.secSections().find(s=>s.key === 'alarm').on,false);
+  // bez centrali sekcji nie ma na liście
+  const d = new AuraDomu();
+  d.config = {security_page:{windows:['binary_sensor.x']}};
+  d._hass = home();
+  assert.ok(!d.secSections().some(s=>s.key === 'alarm'));
+});
+
 function roomClick(c, dataset) {
   const bar = dataset.act.startsWith('tab-tile-');
   const btn = {dataset, closest:sel=>sel === 'button' || bar && ['.tile-edit-item','.tile-edit-bar'].includes(sel) ? btn : null};

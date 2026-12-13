@@ -1483,7 +1483,19 @@
     "Ręcznie": "Manuell",
     "Boost": "Boost",
     "Gotowy na pierwsze urządzenie": "Redo för den första enheten",
-    "Średnia cena": "Medelpris"
+    "Średnia cena": "Medelpris",
+    "Centrala alarmowa": "Larmpanel",
+    "Rozbrój": "Avlarma",
+    "Własny": "Anpassat",
+    "Zmienione przez: {n}": "Ändrat av: {n}",
+    "Kod wpiszesz w okienku. Aura go nie zapisuje.": "Du anger koden i ett litet fönster. Aura sparar den inte.",
+    "Centrala alarmowa nie przyjęła polecenia.": "Larmpanelen avvisade kommandot.",
+    "Uzbrój: {n}": "Larma på: {n}",
+    "Wpisz kod": "Ange koden",
+    "Wyczyść": "Rensa",
+    "Usuń cyfrę": "Radera siffra",
+    "Kod nie jest nigdzie zapisywany.": "Koden sparas ingenstans.",
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "Larmpanelen avvisade kommandot. Kontrollera koden."
   },
   "countries": {
     "Australia": "Australien",

@@ -1518,7 +1518,19 @@
     "Ręcznie": "Χειροκίνητα",
     "Boost": "Boost",
     "Gotowy na pierwsze urządzenie": "Έτοιμο για την πρώτη συσκευή",
-    "Średnia cena": "Μέση τιμή"
+    "Średnia cena": "Μέση τιμή",
+    "Centrala alarmowa": "Πίνακας συναγερμού",
+    "Rozbrój": "Αφόπλιση",
+    "Własny": "Προσαρμοσμένο",
+    "Zmienione przez: {n}": "Αλλαγή από: {n}",
+    "Kod wpiszesz w okienku. Aura go nie zapisuje.": "Τον κωδικό τον πληκτρολογείς σε ένα μικρό παράθυρο. Το Aura δεν τον αποθηκεύει.",
+    "Centrala alarmowa nie przyjęła polecenia.": "Ο πίνακας συναγερμού απέρριψε την εντολή.",
+    "Uzbrój: {n}": "Όπλιση: {n}",
+    "Wpisz kod": "Πληκτρολόγησε τον κωδικό",
+    "Wyczyść": "Καθαρισμός",
+    "Usuń cyfrę": "Διαγραφή ψηφίου",
+    "Kod nie jest nigdzie zapisywany.": "Ο κωδικός δεν αποθηκεύεται πουθενά.",
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "Ο πίνακας συναγερμού απέρριψε την εντολή. Έλεγξε τον κωδικό."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

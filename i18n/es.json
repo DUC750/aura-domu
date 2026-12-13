@@ -1518,7 +1518,19 @@
     "Ręcznie": "Manual",
     "Boost": "Boost",
     "Gotowy na pierwsze urządzenie": "Listo para el primer dispositivo",
-    "Średnia cena": "Precio medio"
+    "Średnia cena": "Precio medio",
+    "Centrala alarmowa": "Panel de alarma",
+    "Rozbrój": "Desarmar",
+    "Własny": "Personalizado",
+    "Zmienione przez: {n}": "Cambiado por: {n}",
+    "Kod wpiszesz w okienku. Aura go nie zapisuje.": "El código se introduce en una ventana pequeña. Aura no lo guarda.",
+    "Centrala alarmowa nie przyjęła polecenia.": "El panel de alarma rechazó la orden.",
+    "Uzbrój: {n}": "Armar: {n}",
+    "Wpisz kod": "Introduce el código",
+    "Wyczyść": "Borrar",
+    "Usuń cyfrę": "Borrar dígito",
+    "Kod nie jest nigdzie zapisywany.": "El código no se guarda en ningún sitio.",
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "El panel de alarma rechazó la orden. Revisa el código."
   },
   "demo": {
     "Sufit": "Luz del techo",

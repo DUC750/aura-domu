@@ -729,7 +729,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .sec-scene .camera-mount{fill:var(--high)}
 .sec-scene .entry-lamp{fill:var(--wash);stroke:var(--symbol)}
 .sec-hero .sec-big{font-size:clamp(34px,4.6vw,56px);font-weight:300;letter-spacing:-.06em;line-height:1.05}
-.sec-hero[data-bad=true] .sec-big{color:var(--bad)}.sec-hero[data-warn=true] .sec-big{color:var(--warn)}
+.alarm-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}.alarm-panel{padding:16px 18px;border-radius:22px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised);min-width:0}.alarm-panel[data-bad=true]{box-shadow:var(--raised),inset 0 0 0 2px var(--bad)}.alarm-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.alarm-ico{flex:none;width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:var(--concave);box-shadow:var(--sunken-sm);color:var(--good)}.alarm-ico svg{width:22px;height:22px}.alarm-panel:not([data-state=disarmed]) .alarm-ico{color:var(--accent)}.alarm-panel[data-warn=true] .alarm-ico{color:var(--warn)}.alarm-panel[data-bad=true] .alarm-ico{color:var(--bad)}.alarm-text{display:grid;gap:2px;min-width:0}.alarm-text b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.alarm-text small{color:var(--muted);font-size:12px}.alarm-state{font-size:21px;font-weight:500}.alarm-panel[data-bad=true] .alarm-state{color:var(--bad)}.alarm-panel[data-warn=true] .alarm-state{color:var(--warn)}.alarm-modes{gap:8px}.alarm-modes .preset{padding:9px 14px 9px 11px}.alarm-modes .preset:disabled[aria-pressed=true]{opacity:1}.alarm-panel .note-line{display:flex;align-items:center;gap:6px;margin:12px 0 0}.alarm-panel .note-line svg{width:15px;height:15px}.pin-show{margin:14px 0 12px;min-height:46px;display:grid;place-items:center;border-radius:16px;background:var(--concave);box-shadow:var(--sunken-sm);font-size:24px;letter-spacing:.3em;color:var(--ink)}.pin-show[data-empty=true]{font-size:14px;letter-spacing:0;color:var(--muted)}.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:0 auto}.pin-key{min-height:58px;border-radius:18px;font-size:22px;font-weight:500;color:var(--ink);background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised)}.pin-key:active{box-shadow:var(--sunken-sm);background:var(--concave)}.pin-form{margin:14px 0 6px}.pin-ok{gap:7px}.pin-ok svg{width:16px;height:16px}.sec-hero[data-bad=true] .sec-big{color:var(--bad)}.sec-hero[data-warn=true] .sec-big{color:var(--warn)}
 .sec-hero .note-line{margin:2px 0 0;max-width:34ch}
 .sec-hero .state-chip{cursor:pointer;border:0;font:inherit;font-size:12px}
 .sec-hero .state-chip.hot{color:var(--warn)}
@@ -1912,6 +1912,7 @@ const EN = {
   'Najwięcej: {list}':'Most: {list}','jutro: {l}':'tomorrow: {l}','Dziś brak pylenia':'No pollen in the air today','Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.':'No pollen data. Open-Meteo provides it only for Europe and during the pollen season.',
   'Pyłki z internetu':'Pollen from the internet','Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.':'For the Weather tab, when Home Assistant has no pollen integration (e.g. DWD). Aura then sends the approximate home location from Home Assistant to Open-Meteo. Europe only, during the pollen season.',
   'Sieć – pobór (moc)':'Grid – import power','Sieć – oddawanie (moc)':'Grid – export power','Magazyn – rozładowanie (moc)':'Battery – discharge power','Magazyn – ładowanie (moc)':'Battery – charge power','Osobne czujniki: pobór i oddawanie':'Separate sensors: import and export','Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.':'For inverters that report import and export (or charge and discharge) as two positive sensors. Aura works out the difference itself, no helper sensors needed.','Uzbrojone {n}/{m}':'Armed {n}/{m}',
+  'Centrala alarmowa':'Alarm panel','Rozbrój':'Disarm','Własny':'Custom','Zmienione przez: {n}':'Changed by: {n}','Kod wpiszesz w okienku. Aura go nie zapisuje.':'You enter the code in a small window. Aura does not save it.','Centrala alarmowa nie przyjęła polecenia.':'The alarm panel rejected the command.','Uzbrój: {n}':'Arm: {n}','Wpisz kod':'Enter the code','Wyczyść':'Clear','Usuń cyfrę':'Delete digit','Kod nie jest nigdzie zapisywany.':'The code is not saved anywhere.','Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.':'The alarm panel rejected the command. Check the code.',
 };
 // języki spoza kodu (i18n/<kod>.json): przy budowaniu w to miejsce trafiają słowniki {nazwa, locale, and, wind, plural,
 // countries, strings}; w src zostaje pusty obiekt. Tekst bez tłumaczenia w danym języku pokazuje się po angielsku.
@@ -3036,8 +3037,10 @@ const QUICK_ICONS = [['spark','Scena'],['light','Światło'],['sofa','Relaks'],[
 // ikony do wyboru w oknie urządzenia (zamiast ikony z rodzaju urządzenia); ikony z HA (mdi) nie są używane – Aura ma jeden styl
 const DEVICE_ICONS = [...QUICK_ICONS,['sensor','Czujnik'],['water','Woda'],['door','Drzwi'],['lock','Zamek'],['plug','Gniazdko'],['bolt','Energia'],['tv','Telewizor'],['speaker','Głośnik'],['car','Samochód'],['battery','Bateria'],['wind','Wiatr'],['fire','Ogień'],['kitchen','Gotowanie'],['bath','Kąpiel'],['wash','Pranie'],['clock','Zegar'],['calendar','Kalendarz'],['shield','Ochrona'],['person','Osoba'],['rain','Deszcz']];
 const QUICK_GLYPH = {light:'light',switch:'power',input_boolean:'power',fan:'fan',button:'spark',input_button:'spark',script:'play',scene:'spark'};
+// #15: tryby centrali (AlarmControlPanelEntityFeature: 1 w domu, 2 poza domem, 4 noc, 16 własny, 32 urlop): [stan, usługa, bit, ikona, nazwa]
+const ALARM_MODES = [['armed_home','alarm_arm_home',1,'home','W domu'],['armed_away','alarm_arm_away',2,'lock','Poza domem'],['armed_night','alarm_arm_night',4,'moon','Noc'],['armed_vacation','alarm_arm_vacation',32,'sun','Urlop'],['armed_custom_bypass','alarm_arm_custom_bypass',16,'shield','Własny']];
 const SEC_LISTS = ['windows','motion','leaks','co','batteries','locks','cameras'];
-const SEC_SECTIONS = {guard:['shield','Tryb ochrony'],cameras:['shield','Kamery'],locks:['lock','Zamki i bramy'],windows:['door','Okna'],leaks:['water','Wycieki i czad'],motion:['sensor','Ruch i obecność'],people:['person','Domownicy'],batteries:['bolt','Baterie czujników']};
+const SEC_SECTIONS = {alarm:['shield','Centrala alarmowa'],guard:['shield','Tryb ochrony'],cameras:['shield','Kamery'],locks:['lock','Zamki i bramy'],windows:['door','Okna'],leaks:['water','Wycieki i czad'],motion:['sensor','Ruch i obecność'],people:['person','Domownicy'],batteries:['bolt','Baterie czujników']};
 const CAL_COLORS = ['#e68768','#5b8def','#3fae7a','#b07ad6','#d4a13a','#4fb3bf'];
 const HOME_CARDS = {lights:['light','Światła'],climate:['thermo','Klimat'],energy:['bolt','Energia'],security:['shield','Ochrona'],covers:['blinds','Rolety'],calendar:['calendar','Kalendarz'],football:['ball','Piłka nożna'],bins:['bin','Kosze'],shopping:['bullets','Zakupy']};
 const deviceSkip = new Set(['type','name','switches','problems','camera','image','style','program','start','remote_start']);
@@ -3968,7 +3971,7 @@ class AuraDomu extends HTMLElement {
     this.saverKey = null;
     if (this.saverOn) { this.saverOn = false; clearInterval(this.saverClock); this.armSaver(); }
     // Enter w polu kreatora drużyn: jak „Dalej”, bez wysyłania formularza (to przeładowałoby stronę)
-    this.root.addEventListener('submit', ev => { if (ev.target.closest?.('.todo-form')) { ev.preventDefault(); const inp = this.$('.todo-new'), v = String(inp?.value || '').trim().slice(0,200); if (v) { inp.value = ''; void this.todoDo('add_item',{item:v}); } return; } if (ev.target.closest?.('.tab-name-form')) { ev.preventDefault(); (this.$('[data-act=ed-tabname]') || this.$('[data-act=ed-owntab-save]'))?.click(); return; } if (!ev.target.closest?.('.tt-form')) return; ev.preventDefault(); this.$('[data-act=tt-next]')?.click(); });
+    this.root.addEventListener('submit', ev => { if (ev.target.closest?.('.pin-form')) { ev.preventDefault(); void this.alarmSend(); return; } if (ev.target.closest?.('.todo-form')) { ev.preventDefault(); const inp = this.$('.todo-new'), v = String(inp?.value || '').trim().slice(0,200); if (v) { inp.value = ''; void this.todoDo('add_item',{item:v}); } return; } if (ev.target.closest?.('.tab-name-form')) { ev.preventDefault(); (this.$('[data-act=ed-tabname]') || this.$('[data-act=ed-owntab-save]'))?.click(); return; } if (!ev.target.closest?.('.tt-form')) return; ev.preventDefault(); this.$('[data-act=tt-next]')?.click(); });
     // górny pasek na komputerze: kółko myszy przewija zakładki w poziomie, strzałki pokazują się, gdy coś jest schowane
     // nasłuch na całej karcie (pasek bywa budowany od nowa po zmianie zakładek)
     this.root.addEventListener('wheel', ev => {
@@ -3999,7 +4002,15 @@ class AuraDomu extends HTMLElement {
       // Enter: zur ersten passenden Kachel
       if (ev.key === 'Enter') { ev.preventDefault(); this.$('#settings-body article.tile:not(.search-miss)')?.scrollIntoView({block:'start',behavior:'smooth'}); }
     });
-    this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
+    // #15: klawiatura fizyczna w okienku kodu: cyfry, Backspace, Enter
+    this.$('.aura-dialog').addEventListener('keydown', ev => {
+      if (this.editing?.type !== 'alarmpad' || ev.target.matches?.('.pin-text')) return;
+      const act = /^\d$/.test(ev.key) ? 'ed-pin' : ev.key === 'Backspace' ? 'ed-pin-del' : ev.key === 'Enter' ? 'ed-pin-ok' : '';
+      if (!act) return;
+      ev.preventDefault();
+      this.alarmPadAction(act,ev.key);
+    });
+    this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); this.padCode = ''; this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
     this.picking = null;
     const pick = this.$('.pick-dialog');
     // po zamknięciu fokus wraca na przycisk, który otworzył okienko (nie każda przeglądarka robi to po dotknięciu)
@@ -5047,6 +5058,7 @@ class AuraDomu extends HTMLElement {
   }
   editorAction(act,val) {
     const ed = this.editing, id = ed.id;
+    if (ed.type === 'alarmpad') { this.alarmPadAction(act,val); return; }
     if (ed.type === 'owntab') {
       const keep = () => { ed.name = String(this.$('.own-tab-name')?.value ?? ed.name ?? '').trim().slice(0,24); ed.q = String(this.$('.own-icon-search')?.value ?? ed.q ?? ''); ed.armDel = false; };
       const field = sel => String(this.$(sel)?.value || '').trim();
@@ -5144,6 +5156,7 @@ class AuraDomu extends HTMLElement {
     if (ed.type === 'teamtracker') { this.setHTML('.aura-dialog',this.ttDialog()); return; }
     if (ed.type === 'todo') { this.setHTML('.aura-dialog',this.todoDialog()); return; }
     if (ed.type === 'heatplan') { this.setHTML('.aura-dialog',this.hpDialog()); return; }
+    if (ed.type === 'alarmpad') { this.setHTML('.aura-dialog',this.alarmPadDialog()); return; }
     if (ed.type === 'owntab') {
       const saved = this.ownTabs()[ed.key], isNew = !saved, cur = ed.icon || 'spark', hero = ed.hero || 'rooms', q = ed.q || '';
       const pressed = v => `aria-pressed="${v === cur}"`;
@@ -7231,6 +7244,78 @@ class AuraDomu extends HTMLElement {
         + (canOpen ? lockBtn('open',armedOpen ? 'Stuknij ponownie' : 'Otwórz drzwi',st === 'open',armedOpen ? ' arm' : '') : '');
     return this.entityTile(row,{...item,glyph:'lock',toggle:false,warn:['unlocked','open','jammed'].includes(row.state)},`<span class="entity-extra lock-btns">${btn}</span>`);
   }
+  // #15: kod potrzebny, gdy centrala ma code_format: zawsze przy rozbrajaniu, przy uzbrajaniu chyba że code_arm_required = false
+  alarmNeedsCode(row,service) { return Boolean(row?.attrs?.code_format) && (service === 'alarm_disarm' || row.attrs.code_arm_required !== false); }
+  alarmModes(row) {
+    const sf = Number(row?.attrs?.supported_features) || 0, list = ALARM_MODES.filter(m=>(sf & m[2]) > 0);
+    // starsze integracje bez supported_features: „W domu” i „Poza domem”
+    return list.length ? list : ALARM_MODES.slice(0,2);
+  }
+  alarmTile(item) {
+    const row = this.row(item.entity);
+    if (!row || !available(row)) return this.entityTile(row,{...item,glyph:'shield',toggle:false});
+    const id = escapeHTML(row.id), st = row.state, busy = this.pending.has(`${row.id}:alarm`), armed = this.lockArm === `${row.id}:disarm`;
+    const name = item.name ? this.displayText(item.name) : this.labelFor(row), hot = st === 'triggered', moving = ['arming','pending','disarming'].includes(st);
+    const since = this.changedAt(row.id);
+    const note = [since && T('od {t}',{t:this.when(since)}),row.attrs.changed_by && T('Zmienione przez: {n}',{n:String(row.attrs.changed_by)})].filter(Boolean).join(' · ');
+    const btn = (service,glyph,label,pressed,cls = '') => `<button class="preset${cls}" data-act="alarm-mode" data-id="${id}" data-mode="${service}" aria-pressed="${pressed}" ${busy || pressed ? 'disabled' : ''}>${icon(glyph)}<span>${escapeHTML(T(label))}</span></button>`;
+    const modes = btn('alarm_disarm','power',armed ? 'Stuknij ponownie' : 'Rozbrój',st === 'disarmed',armed ? ' arm' : '')
+      + this.alarmModes(row).map(([state,service,,glyph,label])=>btn(service,glyph,label,st === state)).join('');
+    const code = this.alarmNeedsCode(row,'alarm_disarm') ? `<p class="note-line">${icon('lock')}${escapeHTML(T('Kod wpiszesz w okienku. Aura go nie zapisuje.'))}</p>` : '';
+    return `<article class="alarm-panel" data-entity="${id}" data-state="${escapeHTML(st)}" data-bad="${hot}" data-warn="${moving}">
+      <div class="alarm-head"><span class="alarm-ico">${icon('shield')}</span><span class="alarm-text"><b>${escapeHTML(name)}</b><span class="alarm-state">${escapeHTML(this.alarmLabel(st,[row]))}</span>${note ? `<small>${escapeHTML(note)}</small>` : ''}</span></div>
+      <div class="modes alarm-modes">${modes}</div>${code}</article>`;
+  }
+  async alarmMode(id,service) {
+    const row = this.row(id);
+    if (row?.domain !== 'alarm_control_panel' || !available(row) || this.pending.has(`${id}:alarm`)) return;
+    if (service !== 'alarm_disarm' && !this.alarmModes(row).some(m=>m[1] === service)) return;
+    if (this.secEdit && this.ui.page === 'security') return;
+    if (this.readOnly(id)) { this.toast(T('To urządzenie jest w Aurze tylko do podglądu.')); return; }
+    if (this.alarmNeedsCode(row,service)) {
+      this.padCode = '';
+      this.openEditor({type:'alarmpad',id,service});
+      this.$('.pin-text')?.focus?.();
+      return;
+    }
+    // bez kodu rozbrojenie wymaga drugiego stuknięcia (5 s)
+    if (service === 'alarm_disarm' && !this.armTap(`${id}:disarm`)) return;
+    await this.call(`${id}:alarm`,'alarm_control_panel',service,{entity_id:id},'Centrala alarmowa nie przyjęła polecenia.');
+  }
+  // okienko z klawiaturą: kod tylko w pamięci (this.padCode), na ekranie same kropki; czyszczony po wysłaniu i zamknięciu
+  alarmPadDialog() {
+    const ed = this.editing, row = this.row(ed.id), close = `<button class="mini" data-act="ed-close">${T('Zamknij')}</button>`;
+    if (!row) return `<h2>${T('Centrala alarmowa')}</h2><div class="ed-actions">${close}</div>`;
+    const mode = ALARM_MODES.find(m=>m[1] === ed.service), action = mode ? T('Uzbrój: {n}',{n:T(mode[4])}) : T('Rozbrój');
+    const text = row.attrs.code_format !== 'number', n = String(this.padCode || '').length, busy = this.pending.has(`${ed.id}:alarm`);
+    const key = (act,val,label,aria = '') => `<button class="pin-key" data-act="${act}" data-val="${val}"${aria ? ` aria-label="${escapeHTML(aria)}"` : ''} ${busy ? 'disabled' : ''}>${label}</button>`;
+    const pad = text
+      ? `<form class="pin-form"><input class="ed-input pin-text" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32" placeholder="${escapeHTML(T('Wpisz kod'))}" aria-label="${escapeHTML(T('Wpisz kod'))}" ${busy ? 'disabled' : ''}></form>`
+      : `<div class="pin-show" aria-live="polite" data-empty="${!n}">${n ? '●'.repeat(n) : escapeHTML(T('Wpisz kod'))}</div>
+        <div class="pin-pad" role="group" aria-label="${escapeHTML(T('Wpisz kod'))}">${[1,2,3,4,5,6,7,8,9].map(d=>key('ed-pin',d,d)).join('')}${key('ed-pin-clear','','C',T('Wyczyść'))}${key('ed-pin',0,0)}${key('ed-pin-del','','⌫',T('Usuń cyfrę'))}</div>`;
+    return `<h2>${escapeHTML(this.labelFor(row))}</h2><p class="ed-sub">${escapeHTML(action)}</p>${pad}
+      <p class="note-line">${escapeHTML(T('Kod nie jest nigdzie zapisywany.'))}</p>
+      <div class="ed-actions"><button class="mini pin-ok${mode ? '' : ' arm'}" data-act="ed-pin-ok" ${busy || !text && !n ? 'disabled' : ''}>${icon(mode ? mode[3] : 'power')}${escapeHTML(busy ? T('Chwilę…') : action)}</button>${close}</div>`;
+  }
+  alarmPadAction(act,val) {
+    const code = String(this.padCode || '');
+    if (act === 'ed-pin' && /^\d$/.test(String(val)) && code.length < 16) this.padCode = code + val;
+    if (act === 'ed-pin-del') this.padCode = code.slice(0,-1);
+    if (act === 'ed-pin-clear') this.padCode = '';
+    if (act === 'ed-pin-ok') { void this.alarmSend(); return; }
+    this.renderEditor();
+  }
+  async alarmSend() {
+    const ed = this.editing, row = this.row(ed?.id);
+    if (ed?.type !== 'alarmpad' || !row || this.pending.has(`${ed.id}:alarm`)) return;
+    const field = this.$('.pin-text'), code = row.attrs.code_format === 'number' ? String(this.padCode || '') : String(field?.value || '');
+    this.padCode = '';
+    if (field) field.value = '';
+    if (!code) { this.renderEditor(); return; }
+    const ok = await this.call(`${ed.id}:alarm`,'alarm_control_panel',ed.service,{entity_id:ed.id,code},'Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.');
+    if (this.editing !== ed) return;
+    if (ok) this.$('.aura-dialog').close(); else this.renderEditor();
+  }
   // domownicy: encje person.* (albo lista `people`), zdjęcie z profilu HA, stan: w domu / poza domem / strefa
   peopleRows() {
     const P = this.config?.people, own = strList(this.uiPrefs().people);
@@ -8984,8 +9069,13 @@ class AuraDomu extends HTMLElement {
     const known = Object.keys(SEC_SECTIONS), p = this.secPrefs();
     const autoOff = key => key === 'people' && this.tabVisible('persons');
     if (this.tabCustom('security').add.length) known.push('extra');
+    // #15: sekcja centrali tylko, gdy jest centrala; nowa stoi na górze, dopóki ktoś nie ustawi jej miejsca sam
+    const hasAlarm = listOf(this.securityConfig()?.alarms).length > 0;
+    if (!hasAlarm) known.splice(known.indexOf('alarm'),1);
     const base = [...new Set([...p.order.filter(k=>known.includes(k)),...known])];
-    return this.sectionKeys('security',base).map(key=>({key,on:typeof p.off[key] === 'boolean' ? !p.off[key] : !autoOff(key)}));
+    const saved = this.uiPrefs().sections_security, keys = this.sectionKeys('security',base);
+    if (hasAlarm && !p.order.includes('alarm') && !(Array.isArray(saved) && saved.includes('alarm'))) keys.splice(0,0,...keys.splice(keys.indexOf('alarm'),1));
+    return keys.map(key=>({key,on:typeof p.off[key] === 'boolean' ? !p.off[key] : !autoOff(key)}));
   }
   editSec(act,key) {
     const list = this.secSections(), i = list.findIndex(c=>c.key === key);
@@ -9144,6 +9234,8 @@ class AuraDomu extends HTMLElement {
       this.secOffline = offline.map(entry=>entry.item.entity);
       body += `<div class="weather-hero sec-hero" data-size="${heroSize}" data-bad="${bad}" data-warn="${warn}"><div class="wx-copy"><span class="date">${escapeHTML(T('Ochrona'))}</span><span class="wx-cond sec-big">${escapeHTML(big)}</span><small class="note-line">${escapeHTML([title,sub].filter(Boolean).join(' · '))}</small><div class="chips">${chips}</div></div>${scene}</div>`;
     }
+    // #15: każda centrala (albo sekcja, np. Jablotron) z przyciskami trybów; kod wpisuje się w okienku i nie jest zapisywany
+    parts.alarm = this.block('Centrala alarmowa','shield',alarmReading.length ? `<div class="alarm-panels">${alarmReading.map(({item})=>this.alarmTile(item)).join('')}</div>` : '');
     const guard = this.row(cfg.guard);
     if (guard) {
       const options = cfg.guard_options ? Object.keys(cfg.guard_options) : guard.attrs.options || [];
@@ -12457,6 +12549,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'tab-area' && tabKeyOk(button.dataset.val)) { this.editTabTile(button.dataset.val,'noarea'); return; }
     if (act === 'tab-forecast' && button.dataset.val === 'home') { this.editTabTile('home','noforecast'); return; }
     if (act === 'stage-notices-all') { this.openEditor({type:'notices'}); return; }
+    if (act === 'alarm-mode' && id) { void this.alarmMode(id,button.dataset.mode); return; }
     if (act === 'mute-alarm' && id) {
       const r = this.row(id);
       if (r?.domain === 'button') void this.call(id,'button','press',{entity_id:id},'Nie udało się wyciszyć syreny.');

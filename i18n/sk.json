@@ -1522,7 +1522,19 @@
     "Ręcznie": "Ručne",
     "Boost": "Boost",
     "Gotowy na pierwsze urządzenie": "Pripravené na prvé zariadenie",
-    "Średnia cena": "Priemerná cena"
+    "Średnia cena": "Priemerná cena",
+    "Centrala alarmowa": "Ústredňa alarmu",
+    "Rozbrój": "Odistiť",
+    "Własny": "Vlastný",
+    "Zmienione przez: {n}": "Zmenil: {n}",
+    "Kod wpiszesz w okienku. Aura go nie zapisuje.": "Kód zadáte v malom okne. Aura ho neukladá.",
+    "Centrala alarmowa nie przyjęła polecenia.": "Ústredňa alarmu príkaz odmietla.",
+    "Uzbrój: {n}": "Zabezpečiť: {n}",
+    "Wpisz kod": "Zadajte kód",
+    "Wyczyść": "Vymazať",
+    "Usuń cyfrę": "Zmazať číslicu",
+    "Kod nie jest nigdzie zapisywany.": "Kód sa nikde neukladá.",
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "Ústredňa alarmu príkaz odmietla. Skontrolujte kód."
   },
   "demo": {
     "Sufit": "Stropné svetlo",

@@ -1518,7 +1518,19 @@
     "Ręcznie": "Manuell",
     "Boost": "Boost",
     "Gotowy na pierwsze urządzenie": "Bereit für das erste Gerät",
-    "Średnia cena": "Durchschnittspreis"
+    "Średnia cena": "Durchschnittspreis",
+    "Centrala alarmowa": "Alarmzentrale",
+    "Rozbrój": "Unscharf schalten",
+    "Własny": "Benutzerdefiniert",
+    "Zmienione przez: {n}": "Geändert von: {n}",
+    "Kod wpiszesz w okienku. Aura go nie zapisuje.": "Den Code gibst du in einem kleinen Fenster ein. Aura speichert ihn nicht.",
+    "Centrala alarmowa nie przyjęła polecenia.": "Die Alarmzentrale hat den Befehl abgelehnt.",
+    "Uzbrój: {n}": "Scharf schalten: {n}",
+    "Wpisz kod": "Code eingeben",
+    "Wyczyść": "Löschen",
+    "Usuń cyfrę": "Ziffer löschen",
+    "Kod nie jest nigdzie zapisywany.": "Der Code wird nirgends gespeichert.",
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "Die Alarmzentrale hat den Befehl abgelehnt. Prüfe den Code."
   },
   "demo": {
     "Sufit": "Deckenlicht",

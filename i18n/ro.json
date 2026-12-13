@@ -1519,7 +1519,19 @@
     "Ręcznie": "Manual",
     "Boost": "Boost",
     "Gotowy na pierwsze urządzenie": "Pregătit pentru primul dispozitiv",
-    "Średnia cena": "Preț mediu"
+    "Średnia cena": "Preț mediu",
+    "Centrala alarmowa": "Centrală de alarmă",
+    "Rozbrój": "Dezarmează",
+    "Własny": "Personalizat",
+    "Zmienione przez: {n}": "Modificat de: {n}",
+    "Kod wpiszesz w okienku. Aura go nie zapisuje.": "Codul îl introduci într-o fereastră mică. Aura nu îl salvează.",
+    "Centrala alarmowa nie przyjęła polecenia.": "Centrala de alarmă a refuzat comanda.",
+    "Uzbrój: {n}": "Armează: {n}",
+    "Wpisz kod": "Introdu codul",
+    "Wyczyść": "Șterge",
+    "Usuń cyfrę": "Șterge cifra",
+    "Kod nie jest nigdzie zapisywany.": "Codul nu este salvat nicăieri.",
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "Centrala de alarmă a refuzat comanda. Verifică codul."
   },
   "demo": {
     "Sufit": "Plafonieră",

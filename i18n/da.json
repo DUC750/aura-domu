@@ -1518,7 +1518,19 @@
     "Ręcznie": "Manuel",
     "Boost": "Boost",
     "Gotowy na pierwsze urządzenie": "Klar til den første enhed",
-    "Średnia cena": "Gennemsnitspris"
+    "Średnia cena": "Gennemsnitspris",
+    "Centrala alarmowa": "Alarmpanel",
+    "Rozbrój": "Frakobl",
+    "Własny": "Brugerdefineret",
+    "Zmienione przez: {n}": "Ændret af: {n}",
+    "Kod wpiszesz w okienku. Aura go nie zapisuje.": "Du indtaster koden i et lille vindue. Aura gemmer den ikke.",
+    "Centrala alarmowa nie przyjęła polecenia.": "Alarmpanelet afviste kommandoen.",
+    "Uzbrój: {n}": "Tilkobl: {n}",
+    "Wpisz kod": "Indtast koden",
+    "Wyczyść": "Ryd",
+    "Usuń cyfrę": "Slet ciffer",
+    "Kod nie jest nigdzie zapisywany.": "Koden gemmes ingen steder.",
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "Alarmpanelet afviste kommandoen. Kontrollér koden."
   },
   "demo": {
     "Sufit": "Loftlys",

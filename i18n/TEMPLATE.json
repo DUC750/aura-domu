@@ -1491,6 +1491,18 @@
     "Magazyn – ładowanie (moc)": "Battery – charge power",
     "Osobne czujniki: pobór i oddawanie": "Separate sensors: import and export",
     "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "For inverters that report import and export (or charge and discharge) as two positive sensors. Aura works out the difference itself, no helper sensors needed.",
-    "Uzbrojone {n}/{m}": "Armed {n}/{m}"
+    "Uzbrojone {n}/{m}": "Armed {n}/{m}",
+    "Centrala alarmowa": "Alarm panel",
+    "Rozbrój": "Disarm",
+    "Własny": "Custom",
+    "Zmienione przez: {n}": "Changed by: {n}",
+    "Kod wpiszesz w okienku. Aura go nie zapisuje.": "You enter the code in a small window. Aura does not save it.",
+    "Centrala alarmowa nie przyjęła polecenia.": "The alarm panel rejected the command.",
+    "Uzbrój: {n}": "Arm: {n}",
+    "Wpisz kod": "Enter the code",
+    "Wyczyść": "Clear",
+    "Usuń cyfrę": "Delete digit",
+    "Kod nie jest nigdzie zapisywany.": "The code is not saved anywhere.",
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "The alarm panel rejected the command. Check the code."
   }
 }

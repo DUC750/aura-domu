@@ -1518,7 +1518,19 @@
     "Ręcznie": "Manuel",
     "Boost": "Boost",
     "Gotowy na pierwsze urządzenie": "Prêt pour le premier appareil",
-    "Średnia cena": "Prix moyen"
+    "Średnia cena": "Prix moyen",
+    "Centrala alarmowa": "Centrale d’alarme",
+    "Rozbrój": "Désarmer",
+    "Własny": "Personnalisé",
+    "Zmienione przez: {n}": "Modifié par : {n}",
+    "Kod wpiszesz w okienku. Aura go nie zapisuje.": "Le code se saisit dans une petite fenêtre. Aura ne l’enregistre pas.",
+    "Centrala alarmowa nie przyjęła polecenia.": "La centrale d’alarme a refusé la commande.",
+    "Uzbrój: {n}": "Armer : {n}",
+    "Wpisz kod": "Saisir le code",
+    "Wyczyść": "Effacer",
+    "Usuń cyfrę": "Effacer un chiffre",
+    "Kod nie jest nigdzie zapisywany.": "Le code n’est enregistré nulle part.",
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "La centrale d’alarme a refusé la commande. Vérifiez le code."
   },
   "demo": {
     "Sufit": "Plafonnier",

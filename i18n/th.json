@@ -1518,7 +1518,19 @@
     "Ręcznie": "ด้วยตนเอง",
     "Boost": "บูสต์",
     "Gotowy na pierwsze urządzenie": "พร้อมสำหรับอุปกรณ์ชิ้นแรก",
-    "Średnia cena": "ราคาเฉลี่ย"
+    "Średnia cena": "ราคาเฉลี่ย",
+    "Centrala alarmowa": "แผงควบคุมสัญญาณกันขโมย",
+    "Rozbrój": "ปลดการเฝ้าระวัง",
+    "Własny": "กำหนดเอง",
+    "Zmienione przez: {n}": "เปลี่ยนโดย: {n}",
+    "Kod wpiszesz w okienku. Aura go nie zapisuje.": "ใส่รหัสในหน้าต่างเล็ก Aura ไม่บันทึกรหัส",
+    "Centrala alarmowa nie przyjęła polecenia.": "แผงสัญญาณกันขโมยปฏิเสธคำสั่ง",
+    "Uzbrój: {n}": "เปิดเฝ้าระวัง: {n}",
+    "Wpisz kod": "ใส่รหัส",
+    "Wyczyść": "ล้าง",
+    "Usuń cyfrę": "ลบตัวเลข",
+    "Kod nie jest nigdzie zapisywany.": "รหัสไม่ถูกบันทึกไว้ที่ใด",
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "แผงสัญญาณกันขโมยปฏิเสธคำสั่ง ตรวจสอบรหัส"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",
