@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.19.43
+
+- PL: **Sekcja Wentylatory w zakładce Klimat (#165, #173):** wentylatory (`fan.*` bez oczyszczaczy oraz przełączniki rozpoznane lub oznaczone jako wentylator) mają teraz na zakładce **Klimat** własną sekcję **Wentylatory** z pełną obsługą trybiku **Dostosuj** (ukrywanie, kolejność kafelków i kolejność sekcji) oraz osobną grupę we własnych zakładkach; zakładka Klimat zostaje widoczna obok Ogrzewania, gdy w domu są wentylatory.
+- EN: **Dedicated Fans section on the Climate tab (#165, #173):** fans (native `fan.*` excluding air purifiers, and switches detected or classified as fans) now have their own **Fans** section on the **Climate** tab with full **Customise** support (hiding, tile order and section order), plus a separate group on custom tabs; Climate stays visible alongside Heating whenever fans are present.
+- PL: **Wykluczanie osobnych grzejników z centralnego ogrzewania (#159, #172):** w edytorze urządzenia grzewczego doszedł wybór **Część centralnego ogrzewania** (*Automatycznie / Tak / Nie*, zapis na koncie HA) — wykluczenie osobnego grzejnika elektrycznego zostawia go w pokoju i w Klimacie, ale usuwa z zakładki Ogrzewanie, akcji grupowych i statusu grzania na ekranie Dom.
+- EN: **Exclude standalone heaters from central heating (#159, #172):** the heater device editor now has a **Part of central heating** choice (*Automatic / Yes / No*, saved to your HA account) — excluding a standalone space heater keeps it in its room and on Climate while removing it from Heating circuits, group actions and Home heating status.
+- PL: **Ukrywanie wybranych rodzajów odpadów (#174):** w *Ustawienia → Kosze → Rodzaje odpadów* doszedł przełącznik **Pokaż ten rodzaj odpadów**, który pozwala ukryć pojedynczy typ dokładnie po jego nazwie ze źródła (np. `Restmüll` bez ukrywania `Restmüll-50%`) na ekranie Dom, w przypomnieniach, zakładce Kosze i w Kalendarzu.
+- EN: **Hide individual waste collection types (#174):** *Settings → Bins → Waste types* now includes a **Show this waste type** toggle to hide a single waste type by its exact source name (for example hiding `Restmüll` while keeping `Restmüll-50%`) across Home, reminders, Bins and the Calendar waste section.
+- PL: **Czytelniejsze nazwy baterii (#164, #171):** ogólne lub powtarzające się nazwy baterii (np. *Batterie*, *Batteriestatus*) są automatycznie doprecyzowywane nazwą urządzenia lub integracji niezależnie od języka HA w oknie baterii, na Domu, w komunikatach i w Ochronie, z zachowaniem własnych nazw.
+- EN: **Clearer battery names (#164, #171):** generic or duplicate battery sensor labels (such as *Batterie* or *Batteriestatus*) are now automatically disambiguated with their device or integration name regardless of HA language across the Batteries dialog, Home summary, notices and Security, while preserving custom names.
+- PL: **Naprawa przycisków w trybie „Dostosuj” pokoju (#167, #170):** w trybie edycji pokoju ponownie działają przyciski **+ Dodaj kafelek**, **Przywróć domyślne** oraz przesuwanie i usuwanie dodanych kafelków.
+- EN: **Room Customise actions fixed (#167, #170):** **+ Add tile**, **Reset** and moving or removing added tiles work properly again in room Customise mode.
+- PL: **Płynniejszy rysunek i animacja pompy ciepła (#161, #163):** wentylator pompy ciepła obraca się dokładnie wokół piasty bez wychodzenia poza pierścień, łopatki na kafelku dostają kolor akcentu podczas grzania, a zasysane powietrze i ciepło nad grzejnikiem mają lekkie, skończone animacje respektujące wyłączone animacje.
+- EN: **Improved heat pump artwork and animation (#161, #163):** the heat pump fan now spins cleanly around its hub inside the ring, the tile blades tint while heating, and intake air and radiator warmth play lightweight finite animations that respect disabled animations.
+- PL: **Tłumaczenia (#168):** poprawiono 39 tłumaczeń niderlandzkich (`nl.json`) i zaktualizowano wszystkie 17 języków bez braków (`1463/1463`).
+- EN: **Translations (#168):** improved 39 Dutch translations (`nl.json`) and updated all 17 languages with zero missing strings (`1463/1463`).
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.42
 
 - PL: **Automatyczne wykrywanie Soccer Live i Football Hub w zakładce Sport:** kluby dodane w **Soccer Live** (ESPN / API-Football) lub **Football Hub** (FotMob / API-Football) — w tym ligi spoza ESPN, takie jak polska **Ekstraklasa** — pojawiają się teraz w zakładce **Piłka / Sport** automatycznie, bez YAML-a i bez dublowania klubów obecnych już w Team Trackerze (z meczem na żywo, odliczaniem, tabelą, terminarzem, formą oraz notką źródła w *Ustawienia → Sport*).

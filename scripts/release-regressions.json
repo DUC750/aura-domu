@@ -314,6 +314,15 @@
       "prefs.test.mjs",
       "tab-customise.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.43 PRs #163 #168 #170 #171 #172 #173 #174 heat pump art, Dutch i18n, room customise, battery names, central heating, Climate fans, bin visibility": [
+      "heat-pump-art.test.mjs",
+      "tab-customise.test.mjs",
+      "binary-batteries.test.mjs",
+      "central-heating.test.mjs",
+      "climate-fans.test.mjs",
+      "bin-visibility.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
