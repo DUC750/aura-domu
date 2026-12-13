@@ -115,3 +115,60 @@ test('piktogramy: ręcznie dodane kafelki dobierają pasujący rysunek, a neutra
   c.setPrefs(p => { p.entities['sensor.plain_count'] = {icon:'fire'}; });
   assert.match(c.customEntityTile('sensor.plain_count'), /<svg class="tile-art"/);
 });
+
+test('#175: render() dopasowuje piktogramy synchronicznie przed animacją i nie zostawia odłączonych kafelków w ResizeObserver', () => {
+  const {AuraDomu, run} = loadCard();
+  const observed = new Set(), unobserved = [];
+  run(`
+    document.createRange = () => ({selectNodeContents(){}, getClientRects(){ return []; }});
+    globalThis.ResizeObserver = class {
+      observe(el) { globalThis.__obs.add(el); }
+      unobserve(el) { globalThis.__obs.delete(el); globalThis.__unobs.push(el); }
+      disconnect() { globalThis.__obs.clear(); }
+    };
+  `);
+  const g = run('globalThis');
+  g.__obs = observed;
+  g.__unobs = unobserved;
+
+  const makeArtTile = () => {
+    const props = new Map(), attrs = new Map();
+    const art = {
+      style:{setProperty:(k,v)=>props.set(k,v), removeProperty:k=>props.delete(k)},
+      setAttribute:(k,v)=>attrs.set(k,v), removeAttribute:k=>attrs.delete(k),
+      contains:el=>el === art || el === path,
+      querySelectorAll:()=>[path],
+    };
+    const path = {getBoundingClientRect(){ const k = Number(props.get('--art-k') ?? 1); return rect(226 - 134 * k,220 - 94 * k,226,220); }};
+    const btn = {tagName:'BUTTON', childNodes:[], parentElement:null, closest:()=>null, matches:sel=>sel.includes('button'), getBoundingClientRect:()=>rect(20,180,200,214)};
+    const tile = {closest:()=>null, offsetParent:{}, clientWidth:226, clientHeight:220, className:'tile card', textContent:'Wohnkomfort', contains:()=>true, querySelectorAll:()=>[btn]};
+    art.parentElement = tile;
+    btn.parentElement = tile;
+    return {tile, art, attrs};
+  };
+
+  let cur = makeArtTile();
+  const c = new AuraDomu();
+  Object.defineProperty(c, 'isConnected', {get:()=>true});
+  c.root = {dataset:{}, style:{setProperty(){}, removeProperty(){}}, toggleAttribute(){}, removeAttribute(){}};
+  c.shadowRoot = {querySelectorAll:sel=>sel === '.tile > .tile-art' ? [cur.art] : []};
+  c.fitArt();
+  assert.equal(cur.attrs.get('data-fit'), 'off');
+  assert.equal(observed.size, 1);
+
+  // po przerenderowaniu (np. nowe waty na Energii) powstają nowe węzły DOM: stary kafelek jest odpinany, nowy dopasowany od razu
+  const first = cur.tile;
+  cur = makeArtTile();
+  c.fitArt();
+  assert.equal(cur.attrs.get('data-fit'), 'off');
+  assert.equal(observed.size, 1);
+  assert.ok(observed.has(cur.tile));
+  assert.deepEqual(unobserved, [first]);
+
+  // render() wywołuje fitArt() synchronicznie (bez odkładania na kolejny rAF) i przed playSectionEnter()
+  const src = fs.readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  const fitPos = src.indexOf('cancelAnimationFrame(this.artFrame); this.artFrame = null; this.fitArt();');
+  const enterPos = src.indexOf('if (this.playEnter) { this.playEnter = false; this.playSectionEnter(page); }');
+  assert.ok(fitPos > 0 && enterPos > fitPos, 'fitArt() powinno biec synchronicznie przed playSectionEnter()');
+  assert.doesNotMatch(src, /artFrame = requestAnimationFrame\(\(\)=>this\.fitArt\(\)\);\s*\n\s*\}/);
+});

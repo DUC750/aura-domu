@@ -3173,7 +3173,8 @@ class AuraDomu extends HTMLElement {
     this.stopLiveCameras();
     this.navLabels?.disconnect();
     this.closePlayer();
-    this.artWatch?.disconnect(); this.artWatch = null; this.artFit = null;
+    cancelAnimationFrame(this.artFrame); this.artFrame = null;
+    this.artWatch?.disconnect(); this.artWatch = null; this.artFit = null; this.artObserved = null;
     this.stopPrefs();
     this.topObserver?.disconnect();
     clearTimeout(this.topTimer);
@@ -3532,15 +3533,22 @@ class AuraDomu extends HTMLElement {
   // Rysunek (tile-art) w rogu kafelka nie może leżeć pod przyciskami, chipami ani tekstem.
   // Gdy brakuje miejsca (wąski kafelek, długie teksty, kilka chipów), rysunek maleje, a w ostateczności znika.
   fitArt() {
-    if (!this.root || !this.isConnected) return;
+    if (!this.root || !this.isConnected || !this.shadowRoot?.querySelectorAll) return;
     this.artFit ||= new WeakMap();
+    const arts = [...this.shadowRoot.querySelectorAll('.tile > .tile-art')];
+    if (globalThis.ResizeObserver) {
+      this.artWatch ||= new ResizeObserver(()=>{ cancelAnimationFrame(this.artFrame); this.artFrame = requestAnimationFrame(()=>this.fitArt()); });
+      this.artObserved ||= new Set();
+      const live = new Set(arts.map(a=>a.parentElement).filter(Boolean));
+      for (const old of this.artObserved) if (!live.has(old)) { this.artWatch.unobserve(old); this.artObserved.delete(old); }
+      for (const tile of live) if (!this.artObserved.has(tile)) { this.artWatch.observe(tile); this.artObserved.add(tile); }
+    }
+    if (!arts.length) return;
     const box = rects => rects.reduce((a,c)=>c.width || c.height ? {l:Math.min(a.l,c.left),t:Math.min(a.t,c.top),r:Math.max(a.r,c.right),b:Math.max(a.b,c.bottom)} : a,{l:1e9,t:1e9,r:-1e9,b:-1e9});
-    const range = document.createRange();
-    for (const art of this.shadowRoot.querySelectorAll('.tile > .tile-art')) {
+    const range = document.createRange?.();
+    for (const art of arts) {
       const tile = art.parentElement;
-      // kafelek może zmienić szerokość bez nowego renderu (np. pięć kart w rzędzie po dopasowaniu Domu)
-      if (globalThis.ResizeObserver) { this.artWatch ||= new ResizeObserver(()=>{ cancelAnimationFrame(this.artFrame); this.artFrame = requestAnimationFrame(()=>this.fitArt()); }); this.artWatch.observe(tile); }
-      if (!tile.offsetParent) continue;
+      if (!tile?.offsetParent) continue;
       const key = `${tile.clientWidth}x${tile.clientHeight}|${tile.className}|${tile.textContent}`;
       if (this.artFit.get(art) === key) continue;
       art.removeAttribute('data-fit'); art.style.removeProperty('--art-k');
@@ -3553,7 +3561,7 @@ class AuraDomu extends HTMLElement {
         const r = el.getBoundingClientRect();
         if (!r.width || !r.height || inCtl(el)) continue;
         if (el.matches(ctl) || el.tagName.toLowerCase() === 'svg') { parts.push(r); continue; }
-        if ([...el.childNodes].some(n=>n.nodeType === 3 && n.textContent.trim())) {
+        if (range && [...el.childNodes].some(n=>n.nodeType === 3 && n.textContent.trim())) {
           for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { range.selectNodeContents(n); parts.push(...range.getClientRects()); }
         }
       }
@@ -3660,7 +3668,7 @@ class AuraDomu extends HTMLElement {
       this.kioskMain = document.querySelector('home-assistant')?.shadowRoot?.querySelector('home-assistant-main') || null;
       this.kioskMain?.addEventListener('hass-toggle-menu',this.onKioskMenu,true);
     }
-    if (this.root && this.isConnected) { this.observeTop(); this.fitHome(true); }
+    if (this.root && this.isConnected) { this.observeTop(); this.fitHome(true); this.fitArt(); }
   }
   // wygaszacz: wybór tego urządzenia, potem `screensaver` (sekundy) z YAML; domyślnie wyłączony
   saverPref() { try { const v = localStorage.getItem('aura-domu:saver'); return v === 'off' || SAVER_TIMES.includes(Number(v)) ? v : null; } catch { return null; } }
@@ -4008,7 +4016,7 @@ class AuraDomu extends HTMLElement {
     const head = this.headerOffset();
     this.root.style.setProperty('--aura-top',`${head / (this.zoomNow || 1)}px`);
     // kiosk-mode i podobne dodatki chowają pasek HA chwilę po wczytaniu — mierzymy jeszcze raz po 1,5 i 5 s
-    if (!this.topRecheck) { this.topRecheck = [1500,5000].map(ms=>setTimeout(()=>{ if (this.isConnected) { this.observeTop(); this.fitHome(true); } },ms)); }
+    if (!this.topRecheck) { this.topRecheck = [1500,5000].map(ms=>setTimeout(()=>{ if (this.isConnected) { this.observeTop(); this.fitHome(true); this.fitArt(); } },ms)); }
     this.topObserver = new IntersectionObserver(([e])=>{ this.root?.toggleAttribute('data-stuck',!e.isIntersecting && e.boundingClientRect.top < head + 1); },{rootMargin:`-${head}px 0px 0px 0px`,threshold:0});
     this.topObserver.observe(mark);
   }
@@ -6816,9 +6824,11 @@ class AuraDomu extends HTMLElement {
     if (this.editing) this.renderEditor();
     if (this.saverOn) this.drawSaver();
     this.shadowRoot.querySelectorAll('[data-act="covers"]').forEach(b=>b.classList.toggle('arm',this.lockArm === `covers:${b.dataset.cmd}`));
+    // dopasuj piktogramy synchronicznie przed namalowaniem klatki i przed animacją wejścia,
+    // żeby odświeżenie np. watów na Energii nie powodowało 1-klatkowego mignięcia ukrytych rysunków (#175)
+    cancelAnimationFrame(this.artFrame); this.artFrame = null; this.fitArt();
     if (this.playEnter) { this.playEnter = false; this.playSectionEnter(page); }
     if (this.idle) this.shadowRoot.querySelectorAll('svg').forEach(svg=>{ try { svg.pauseAnimations?.(); } catch {} });
-    cancelAnimationFrame(this.artFrame); this.artFrame = requestAnimationFrame(()=>this.fitArt());
   }
 
   // czy w poziomym pasku coś jest schowane z lewej / prawej (strzałki na komputerze)
