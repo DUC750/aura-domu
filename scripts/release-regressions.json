@@ -347,6 +347,12 @@
       "price-chart.test.mjs",
       "screen-backup.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.47 #15 alarm panel with PIN keypad, #188 chips on added tiles": [
+      "alarm-panel-15.test.mjs",
+      "home-tile-chips-188.test.mjs",
+      "tab-customise.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
@@ -366,6 +372,12 @@
     "Wybrane czujniki mocy",
     "Prognoza niedostępna w Home Assistant.",
     "Temperatura domu",
-    "Średnia wybranych"
+    "Średnia wybranych",
+    "Centrala alarmowa",
+    "Rozbrój",
+    "Wpisz kod",
+    "Kod nie jest nigdzie zapisywany.",
+    "Chipy",
+    "Dodaj chip"
   ]
 }

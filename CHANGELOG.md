@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.47
+
+- PL: **Centrala alarmowa na Ochronie (#15):** nowa sekcja „Centrala alarmowa” z kafelkiem dla każdej centrali `alarm_control_panel` (także kilku central lub sekcji, np. Jablotron). Kafelek pokazuje stan i tylko te tryby, które centrala obsługuje: W domu, Poza domem, Noc, Urlop, Własny. Gdy centrala wymaga kodu, otwiera się okienko z klawiaturą; na ekranie widać same kropki, a kod nie jest nigdzie zapisywany. Bez kodu rozbrojenie wymaga drugiego stuknięcia. Sekcja pokazuje się tylko wtedy, gdy jest centrala, i można ją ukryć lub przesunąć w trybie **Dostosuj**.
+- EN: **Alarm panel on the Security tab (#15):** a new “Alarm panel” section with a tile for each `alarm_control_panel` (also several panels or sections, e.g. Jablotron). The tile shows the state and only the modes the panel supports: Home, Away, Night, Vacation, Custom. When the panel needs a code, a small keypad window opens; the screen shows dots only and the code is never saved. Without a code, disarming needs a second tap. The section only appears when there is an alarm panel, and it can be hidden or moved in **Customise** mode.
+- PL: **Chipy na dodanych kafelkach (#188):** kafelek dodany w trybie **Dostosuj** może pokazywać do 3 chipów z wartościami innych encji pod swoją wartością, np. opóźnienie obok najbliższego odjazdu. Ustawia się je przyciskiem **Chipy** przy kafelku; dla każdego chipu można wybrać „Ukryj przy 0” oraz „+” i ciepły kolor powyżej 0. Chip bez odczytu znika.
+- EN: **Chips on added tiles (#188):** a tile added in **Customise** mode can show up to 3 chips with values of other entities below its value, for example a delay next to the next departure. Set them with the **Chips** button on the tile; for each chip you can choose “Hide at 0” and “+” with a warm colour above 0. A chip without a reading disappears.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.46
 
 - PL: **„Ostatni ruch” po restarcie HA (#94):** kafelki ruchu na Ochronie pokazują prawdziwy czas ostatniego ruchu z historii HA, a nie chwilę restartu Home Assistanta.
