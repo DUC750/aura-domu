@@ -1548,7 +1548,10 @@
     "np. Otwarte": "p. ej. Abierto",
     "Podaj nazwę nagłówka": "Escribe un nombre para el encabezado",
     "Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.": "Grupo vacío. Mueve mosaicos aquí con las flechas o con «Mover a…».",
-    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Un encabezado divide los mosaicos de esta pestaña en grupos. Se guarda en tu cuenta de HA."
+    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Un encabezado divide los mosaicos de esta pestaña en grupos. Se guarda en tu cuenta de HA.",
+    "Własny obrazek w ciemnym motywie": "Imagen propia en el tema oscuro",
+    "Wtopiony w tło": "Fundida con el fondo",
+    "Bez zmian": "Tal cual"
   },
   "demo": {
     "Sufit": "Luz del techo",

@@ -1548,7 +1548,10 @@
     "np. Otwarte": "z. B. Offen",
     "Podaj nazwę nagłówka": "Gib einen Namen für die Überschrift ein",
     "Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.": "Leere Gruppe. Verschiebe Kacheln mit den Pfeilen oder mit „Verschieben nach…“ hierher.",
-    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Eine Überschrift teilt die Kacheln dieses Tabs in Gruppen. Gespeichert in deinem HA-Konto."
+    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Eine Überschrift teilt die Kacheln dieses Tabs in Gruppen. Gespeichert in deinem HA-Konto.",
+    "Własny obrazek w ciemnym motywie": "Eigenes Bild im dunklen Design",
+    "Wtopiony w tło": "Eingeblendet",
+    "Bez zmian": "Unverändert"
   },
   "demo": {
     "Sufit": "Deckenlicht",

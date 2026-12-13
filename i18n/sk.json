@@ -1552,7 +1552,10 @@
     "np. Otwarte": "napr. Otvorené",
     "Podaj nazwę nagłówka": "Zadajte názov nadpisu",
     "Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.": "Prázdna skupina. Presuňte sem dlaždice šípkami alebo tlačidlom „Presunúť do…“.",
-    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Nadpis rozdelí dlaždice tejto karty do skupín. Uložené vo vašom účte HA."
+    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Nadpis rozdelí dlaždice tejto karty do skupín. Uložené vo vašom účte HA.",
+    "Własny obrazek w ciemnym motywie": "Vlastný obrázok v tmavom motíve",
+    "Wtopiony w tło": "Splýva s pozadím",
+    "Bez zmian": "Bez zmien"
   },
   "demo": {
     "Sufit": "Stropné svetlo",

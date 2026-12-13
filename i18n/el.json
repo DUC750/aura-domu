@@ -1548,7 +1548,10 @@
     "np. Otwarte": "π.χ. Ανοιχτά",
     "Podaj nazwę nagłówka": "Γράψτε όνομα επικεφαλίδας",
     "Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.": "Κενή ομάδα. Μετακινήστε πλακίδια εδώ με τα βέλη ή με «Μετακίνηση σε…».",
-    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Η επικεφαλίδα χωρίζει τα πλακίδια αυτής της καρτέλας σε ομάδες. Αποθήκευση στον λογαριασμό σας HA."
+    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Η επικεφαλίδα χωρίζει τα πλακίδια αυτής της καρτέλας σε ομάδες. Αποθήκευση στον λογαριασμό σας HA.",
+    "Własny obrazek w ciemnym motywie": "Δική σας εικόνα στο σκούρο θέμα",
+    "Wtopiony w tło": "Ενσωματωμένη στο φόντο",
+    "Bez zmian": "Ως έχει"
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

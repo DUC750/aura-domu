@@ -1551,7 +1551,10 @@
     "np. Otwarte": "напр. Открыто",
     "Podaj nazwę nagłówka": "Введите название заголовка",
     "Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.": "Пустая группа. Переместите сюда плитки стрелками или кнопкой «Переместить в…».",
-    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Заголовок делит плитки этой вкладки на группы. Сохраняется в вашей учётной записи HA."
+    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Заголовок делит плитки этой вкладки на группы. Сохраняется в вашей учётной записи HA.",
+    "Własny obrazek w ciemnym motywie": "Своя картинка в тёмной теме",
+    "Wtopiony w tło": "Сливается с фоном",
+    "Bez zmian": "Без изменений"
   },
   "demo": {
     "Sufit": "Потолочный свет",

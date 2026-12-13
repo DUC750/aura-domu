@@ -1548,7 +1548,10 @@
     "np. Otwarte": "เช่น เปิด",
     "Podaj nazwę nagłówka": "ใส่ชื่อหัวข้อ",
     "Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.": "กลุ่มว่าง ย้ายไทล์มาที่นี่ด้วยลูกศรหรือปุ่ม \"ย้ายไปที่…\"",
-    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "หัวข้อแบ่งไทล์ของแท็บนี้เป็นกลุ่ม บันทึกในบัญชี HA ของคุณ"
+    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "หัวข้อแบ่งไทล์ของแท็บนี้เป็นกลุ่ม บันทึกในบัญชี HA ของคุณ",
+    "Własny obrazek w ciemnym motywie": "รูปของคุณในธีมมืด",
+    "Wtopiony w tło": "กลืนกับพื้นหลัง",
+    "Bez zmian": "ตามเดิม"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

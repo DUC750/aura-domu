@@ -1548,7 +1548,10 @@
     "np. Otwarte": "p. ex. Ouvert",
     "Podaj nazwę nagłówka": "Saisissez un nom de titre",
     "Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.": "Groupe vide. Déplacez des tuiles ici avec les flèches ou avec « Déplacer vers… ».",
-    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Un titre partage les tuiles de cet onglet en groupes. Enregistré dans votre compte HA."
+    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Un titre partage les tuiles de cet onglet en groupes. Enregistré dans votre compte HA.",
+    "Własny obrazek w ciemnym motywie": "Image personnelle en thème sombre",
+    "Wtopiony w tło": "Fondue dans le fond",
+    "Bez zmian": "Telle quelle"
   },
   "demo": {
     "Sufit": "Plafonnier",

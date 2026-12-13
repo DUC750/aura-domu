@@ -1548,7 +1548,10 @@
     "np. Otwarte": "ex. Aberto",
     "Podaj nazwę nagłówka": "Escreva um nome para o cabeçalho",
     "Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.": "Grupo vazio. Mova mosaicos para aqui com as setas ou com «Mover para…».",
-    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Um cabeçalho divide os mosaicos deste separador em grupos. Guardado na sua conta HA."
+    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Um cabeçalho divide os mosaicos deste separador em grupos. Guardado na sua conta HA.",
+    "Własny obrazek w ciemnym motywie": "Imagem própria no tema escuro",
+    "Wtopiony w tło": "Integrada no fundo",
+    "Bez zmian": "Tal como está"
   },
   "demo": {
     "Sufit": "Luz do teto",

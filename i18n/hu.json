@@ -1548,7 +1548,10 @@
     "np. Otwarte": "pl. Nyitva",
     "Podaj nazwę nagłówka": "Adj nevet a címsornak",
     "Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.": "Üres csoport. Helyezz ide csempéket a nyilakkal vagy az „Áthelyezés ide…” gombbal.",
-    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "A címsor csoportokra osztja a lap csempéit. Mentés: a HA-fiókodba."
+    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "A címsor csoportokra osztja a lap csempéit. Mentés: a HA-fiókodba.",
+    "Własny obrazek w ciemnym motywie": "Saját kép sötét témában",
+    "Wtopiony w tło": "Háttérbe olvasztva",
+    "Bez zmian": "Változatlanul"
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",
