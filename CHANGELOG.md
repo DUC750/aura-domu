@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.19.49
+
+- PL: **„Wyczyść wszystkie” dla komunikatów na Domu (#199):** przy co najmniej dwóch komunikatach pojawia się przycisk „Wyczyść wszystkie”. Pierwsze stuknięcie prosi o potwierdzenie, drugie usuwa komunikaty. Komunikaty Home Assistanta są usuwane w HA jeden po drugim (tylko te, które pokazuje Aura), a komunikaty Aury wracają dopiero przy zmianie stanu, tak jak po ×.
+- EN: **“Clear all” for notices on Home (#199):** with two or more notices a “Clear all” button appears. The first tap asks you to confirm, the second clears the notices. Home Assistant notifications are dismissed in HA one by one (only the ones Aura shows), and Aura's own notices come back only when the state changes, just like with ×.
+- PL: **Kolejność kamer na Ochronie (#197):** w trybie **Dostosuj** kamery można przesuwać strzałkami, ukrywać i przywracać z listy ukrytych kafelków.
+- EN: **Camera order on the Security tab (#197):** in **Customise** mode cameras can be moved with the arrows, hidden, and restored from the list of hidden tiles.
+- PL: **Nazwa zaworu, odkurzacza i wentylatora (#196):** kafelek pokazuje nazwę ustawioną w ustawieniach urządzenia w Aurze, a nie nazwę domyślną.
+- EN: **Valve, vacuum and fan names (#196):** the tile shows the name set in the device settings in Aura, not the default name.
+- PL: **Nowy język: ukraiński (#198).**
+- EN: **New language: Ukrainian (#198).**
+- PL: W trybie **Dostosuj** kafelek, który jest sam w swojej grupie (np. Pokoje na Domu), nie pokazuje już wyszarzonych strzałek.
+- EN: In **Customise** mode a tile that is alone in its group (for example Rooms on Home) no longer shows greyed-out arrows.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.48
 
 - PL: **Nagłówki na własnych zakładkach (#191):** w trybie **Dostosuj** własnej zakładki przycisk „Dodaj nagłówek” dzieli kafelki na nazwane grupy, np. „Otwarte” i „Zamknięte”. Nagłówek można przemianować, przesunąć razem z jego kafelkami, ukryć albo usunąć (kafelki przechodzą wtedy do grupy wyżej). Kafelki przechodzą między grupami strzałkami albo przyciskiem „Przenieś do…”. Bez nagłówków zakładka wygląda jak dotąd.

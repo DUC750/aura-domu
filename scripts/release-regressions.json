@@ -361,6 +361,13 @@
       "calendar-allday-193.test.mjs",
       "own-tab-picture-194.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.49 #196 device tile names, #197 camera order in Customise, #198 Ukrainian, #199 clear all notices": [
+      "room-valves-89.test.mjs",
+      "tab-customise.test.mjs",
+      "picker.test.mjs",
+      "notices-clear-199.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
@@ -392,6 +399,8 @@
     "Bez nagłówka",
     "Własny obrazek w ciemnym motywie",
     "Wtopiony w tło",
-    "Bez zmian"
+    "Bez zmian",
+    "Wyczyść wszystkie",
+    "Wyczyszczono komunikaty: {n}"
   ]
 }
