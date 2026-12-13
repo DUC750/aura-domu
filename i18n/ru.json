@@ -1533,7 +1533,14 @@
     "Wyczyść": "Очистить",
     "Usuń cyfrę": "Удалить цифру",
     "Kod nie jest nigdzie zapisywany.": "Код нигде не сохраняется.",
-    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "Панель сигнализации отклонила команду. Проверьте код."
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "Панель сигнализации отклонила команду. Проверьте код.",
+    "Chipy": "Метки",
+    "Chipy: {n}": "Метки: {n}",
+    "Dodaj chip": "Добавить метку",
+    "Ukryj przy 0": "Скрывать при 0",
+    "Powyżej 0: „+” i kolor": "Больше 0: «+» и цвет",
+    "Chipy na kafelku (najwyżej 3)": "Метки на плитке (не более 3)",
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Метки показывают значение другой сущности под значением этой плитки. Без показаний они исчезают."
   },
   "demo": {
     "Sufit": "Потолочный свет",

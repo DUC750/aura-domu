@@ -1503,6 +1503,13 @@
     "Wyczyść": "Clear",
     "Usuń cyfrę": "Delete digit",
     "Kod nie jest nigdzie zapisywany.": "The code is not saved anywhere.",
-    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "The alarm panel rejected the command. Check the code."
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "The alarm panel rejected the command. Check the code.",
+    "Chipy": "Chips",
+    "Chipy: {n}": "Chips: {n}",
+    "Dodaj chip": "Add chip",
+    "Ukryj przy 0": "Hide at 0",
+    "Powyżej 0: „+” i kolor": "Above 0: “+” and colour",
+    "Chipy na kafelku (najwyżej 3)": "Chips on the tile (up to 3)",
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Chips show the value of another entity below the value of this tile. They disappear without a reading."
   }
 }

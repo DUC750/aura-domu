@@ -1530,7 +1530,14 @@
     "Wyczyść": "Cancella",
     "Usuń cyfrę": "Cancella cifra",
     "Kod nie jest nigdzie zapisywany.": "Il codice non viene salvato da nessuna parte.",
-    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "La centrale d’allarme ha rifiutato il comando. Controlla il codice."
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "La centrale d’allarme ha rifiutato il comando. Controlla il codice.",
+    "Chipy": "Chip",
+    "Chipy: {n}": "Chip: {n}",
+    "Dodaj chip": "Aggiungi chip",
+    "Ukryj przy 0": "Nascondi a 0",
+    "Powyżej 0: „+” i kolor": "Sopra 0: «+» e colore",
+    "Chipy na kafelku (najwyżej 3)": "Chip sul riquadro (al massimo 3)",
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "I chip mostrano il valore di un’altra entità sotto il valore di questo riquadro. Senza lettura scompaiono."
   },
   "demo": {
     "Sufit": "Plafoniera",

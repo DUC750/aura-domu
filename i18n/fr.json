@@ -1530,7 +1530,14 @@
     "Wyczyść": "Effacer",
     "Usuń cyfrę": "Effacer un chiffre",
     "Kod nie jest nigdzie zapisywany.": "Le code n’est enregistré nulle part.",
-    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "La centrale d’alarme a refusé la commande. Vérifiez le code."
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "La centrale d’alarme a refusé la commande. Vérifiez le code.",
+    "Chipy": "Pastilles",
+    "Chipy: {n}": "Pastilles : {n}",
+    "Dodaj chip": "Ajouter une pastille",
+    "Ukryj przy 0": "Masquer à 0",
+    "Powyżej 0: „+” i kolor": "Au-dessus de 0 : « + » et couleur",
+    "Chipy na kafelku (najwyżej 3)": "Pastilles sur la tuile (3 au maximum)",
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Les pastilles affichent la valeur d’une autre entité sous la valeur de cette tuile. Sans relevé, elles disparaissent."
   },
   "demo": {
     "Sufit": "Plafonnier",

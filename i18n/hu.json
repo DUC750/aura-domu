@@ -1530,7 +1530,14 @@
     "Wyczyść": "Törlés",
     "Usuń cyfrę": "Számjegy törlése",
     "Kod nie jest nigdzie zapisywany.": "A kód sehol sincs elmentve.",
-    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "A riasztóközpont elutasította a parancsot. Ellenőrizd a kódot."
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "A riasztóközpont elutasította a parancsot. Ellenőrizd a kódot.",
+    "Chipy": "Címkék",
+    "Chipy: {n}": "Címkék: {n}",
+    "Dodaj chip": "Címke hozzáadása",
+    "Ukryj przy 0": "Elrejtés 0-nál",
+    "Powyżej 0: „+” i kolor": "0 felett: „+” és szín",
+    "Chipy na kafelku (najwyżej 3)": "Címkék a csempén (legfeljebb 3)",
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "A címkék egy másik entitás értékét mutatják a csempe értéke alatt. Mért érték nélkül eltűnnek."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

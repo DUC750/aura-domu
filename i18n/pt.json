@@ -1530,7 +1530,14 @@
     "Wyczyść": "Limpar",
     "Usuń cyfrę": "Apagar dígito",
     "Kod nie jest nigdzie zapisywany.": "O código não é guardado em lado nenhum.",
-    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "A central de alarme rejeitou o comando. Verifique o código."
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "A central de alarme rejeitou o comando. Verifique o código.",
+    "Chipy": "Etiquetas",
+    "Chipy: {n}": "Etiquetas: {n}",
+    "Dodaj chip": "Adicionar etiqueta",
+    "Ukryj przy 0": "Ocultar em 0",
+    "Powyżej 0: „+” i kolor": "Acima de 0: «+» e cor",
+    "Chipy na kafelku (najwyżej 3)": "Etiquetas no mosaico (até 3)",
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "As etiquetas mostram o valor de outra entidade sob o valor deste mosaico. Sem leitura desaparecem."
   },
   "demo": {
     "Sufit": "Luz do teto",

@@ -1531,7 +1531,14 @@
     "Wyczyść": "Șterge",
     "Usuń cyfrę": "Șterge cifra",
     "Kod nie jest nigdzie zapisywany.": "Codul nu este salvat nicăieri.",
-    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "Centrala de alarmă a refuzat comanda. Verifică codul."
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "Centrala de alarmă a refuzat comanda. Verifică codul.",
+    "Chipy": "Etichete",
+    "Chipy: {n}": "Etichete: {n}",
+    "Dodaj chip": "Adaugă etichetă",
+    "Ukryj przy 0": "Ascunde la 0",
+    "Powyżej 0: „+” i kolor": "Peste 0: „+” și culoare",
+    "Chipy na kafelku (najwyżej 3)": "Etichete pe dală (cel mult 3)",
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Etichetele arată valoarea altei entități sub valoarea acestei dale. Fără citire dispar."
   },
   "demo": {
     "Sufit": "Plafonieră",

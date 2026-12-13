@@ -1530,7 +1530,14 @@
     "Wyczyść": "Borrar",
     "Usuń cyfrę": "Borrar dígito",
     "Kod nie jest nigdzie zapisywany.": "El código no se guarda en ningún sitio.",
-    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "El panel de alarma rechazó la orden. Revisa el código."
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "El panel de alarma rechazó la orden. Revisa el código.",
+    "Chipy": "Chips",
+    "Chipy: {n}": "Chips: {n}",
+    "Dodaj chip": "Añadir chip",
+    "Ukryj przy 0": "Ocultar en 0",
+    "Powyżej 0: „+” i kolor": "Por encima de 0: «+» y color",
+    "Chipy na kafelku (najwyżej 3)": "Chips en el mosaico (máximo 3)",
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Los chips muestran el valor de otra entidad bajo el valor de este mosaico. Sin lectura desaparecen."
   },
   "demo": {
     "Sufit": "Luz del techo",

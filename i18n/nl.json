@@ -1530,7 +1530,14 @@
     "Wyczyść": "Wissen",
     "Usuń cyfrę": "Cijfer wissen",
     "Kod nie jest nigdzie zapisywany.": "De code wordt nergens opgeslagen.",
-    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "De alarmcentrale weigerde de opdracht. Controleer de code."
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "De alarmcentrale weigerde de opdracht. Controleer de code.",
+    "Chipy": "Chips",
+    "Chipy: {n}": "Chips: {n}",
+    "Dodaj chip": "Chip toevoegen",
+    "Ukryj przy 0": "Verbergen bij 0",
+    "Powyżej 0: „+” i kolor": "Boven 0: “+” en kleur",
+    "Chipy na kafelku (najwyżej 3)": "Chips op de tegel (maximaal 3)",
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Chips tonen de waarde van een andere entiteit onder de waarde van deze tegel. Zonder meting verdwijnen ze."
   },
   "demo": {
     "Sufit": "Plafondlamp",

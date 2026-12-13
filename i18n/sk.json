@@ -1534,7 +1534,14 @@
     "Wyczyść": "Vymazať",
     "Usuń cyfrę": "Zmazať číslicu",
     "Kod nie jest nigdzie zapisywany.": "Kód sa nikde neukladá.",
-    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "Ústredňa alarmu príkaz odmietla. Skontrolujte kód."
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "Ústredňa alarmu príkaz odmietla. Skontrolujte kód.",
+    "Chipy": "Štítky",
+    "Chipy: {n}": "Štítky: {n}",
+    "Dodaj chip": "Pridať štítok",
+    "Ukryj przy 0": "Skryť pri 0",
+    "Powyżej 0: „+” i kolor": "Nad 0: „+“ a farba",
+    "Chipy na kafelku (najwyżej 3)": "Štítky na dlaždici (najviac 3)",
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Štítky ukazujú hodnotu inej entity pod hodnotou tejto dlaždice. Bez údaja zmiznú."
   },
   "demo": {
     "Sufit": "Stropné svetlo",

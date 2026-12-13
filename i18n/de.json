@@ -1530,7 +1530,14 @@
     "Wyczyść": "Löschen",
     "Usuń cyfrę": "Ziffer löschen",
     "Kod nie jest nigdzie zapisywany.": "Der Code wird nirgends gespeichert.",
-    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "Die Alarmzentrale hat den Befehl abgelehnt. Prüfe den Code."
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "Die Alarmzentrale hat den Befehl abgelehnt. Prüfe den Code.",
+    "Chipy": "Chips",
+    "Chipy: {n}": "Chips: {n}",
+    "Dodaj chip": "Chip hinzufügen",
+    "Ukryj przy 0": "Bei 0 ausblenden",
+    "Powyżej 0: „+” i kolor": "Über 0: „+“ und Farbe",
+    "Chipy na kafelku (najwyżej 3)": "Chips auf der Kachel (höchstens 3)",
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Chips zeigen den Wert einer anderen Entität unter dem Wert dieser Kachel. Ohne Messwert verschwinden sie."
   },
   "demo": {
     "Sufit": "Deckenlicht",

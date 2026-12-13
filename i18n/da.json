@@ -1530,7 +1530,14 @@
     "Wyczyść": "Ryd",
     "Usuń cyfrę": "Slet ciffer",
     "Kod nie jest nigdzie zapisywany.": "Koden gemmes ingen steder.",
-    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "Alarmpanelet afviste kommandoen. Kontrollér koden."
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "Alarmpanelet afviste kommandoen. Kontrollér koden.",
+    "Chipy": "Chips",
+    "Chipy: {n}": "Chips: {n}",
+    "Dodaj chip": "Tilføj chip",
+    "Ukryj przy 0": "Skjul ved 0",
+    "Powyżej 0: „+” i kolor": "Over 0: “+” og farve",
+    "Chipy na kafelku (najwyżej 3)": "Chips på flisen (højst 3)",
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Chips viser værdien af en anden enhed under værdien på denne flise. Uden måling forsvinder de."
   },
   "demo": {
     "Sufit": "Loftlys",

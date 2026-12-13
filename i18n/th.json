@@ -1530,7 +1530,14 @@
     "Wyczyść": "ล้าง",
     "Usuń cyfrę": "ลบตัวเลข",
     "Kod nie jest nigdzie zapisywany.": "รหัสไม่ถูกบันทึกไว้ที่ใด",
-    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "แผงสัญญาณกันขโมยปฏิเสธคำสั่ง ตรวจสอบรหัส"
+    "Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.": "แผงสัญญาณกันขโมยปฏิเสธคำสั่ง ตรวจสอบรหัส",
+    "Chipy": "ป้ายข้อมูล",
+    "Chipy: {n}": "ป้ายข้อมูล: {n}",
+    "Dodaj chip": "เพิ่มป้ายข้อมูล",
+    "Ukryj przy 0": "ซ่อนเมื่อเป็น 0",
+    "Powyżej 0: „+” i kolor": "มากกว่า 0: “+” และสี",
+    "Chipy na kafelku (najwyżej 3)": "ป้ายข้อมูลบนไทล์ (สูงสุด 3)",
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "ป้ายข้อมูลแสดงค่าของเอนทิตีอื่นใต้ค่าของไทล์นี้ ถ้าไม่มีค่าอ่านจะหายไป"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",
