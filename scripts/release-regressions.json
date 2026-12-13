@@ -353,6 +353,14 @@
       "home-tile-chips-188.test.mjs",
       "tab-customise.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.48 #191 own headers on custom tabs, #192 hide Rooms on Home, #193 all-day event from yesterday, #194 own banner picture in dark theme": [
+      "own-tab-headers-191.test.mjs",
+      "tab-customise.test.mjs",
+      "hidden-rooms-navigation.test.mjs",
+      "calendar-allday-193.test.mjs",
+      "own-tab-picture-194.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
@@ -378,6 +386,12 @@
     "Wpisz kod",
     "Kod nie jest nigdzie zapisywany.",
     "Chipy",
-    "Dodaj chip"
+    "Dodaj chip",
+    "Dodaj nagłówek",
+    "Przenieś do…",
+    "Bez nagłówka",
+    "Własny obrazek w ciemnym motywie",
+    "Wtopiony w tło",
+    "Bez zmian"
   ]
 }

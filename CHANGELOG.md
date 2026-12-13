@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.19.48
+
+- PL: **Nagłówki na własnych zakładkach (#191):** w trybie **Dostosuj** własnej zakładki przycisk „Dodaj nagłówek” dzieli kafelki na nazwane grupy, np. „Otwarte” i „Zamknięte”. Nagłówek można przemianować, przesunąć razem z jego kafelkami, ukryć albo usunąć (kafelki przechodzą wtedy do grupy wyżej). Kafelki przechodzą między grupami strzałkami albo przyciskiem „Przenieś do…”. Bez nagłówków zakładka wygląda jak dotąd.
+- EN: **Headers on your own tabs (#191):** in **Customise** mode on your own tab, “Add header” splits the tiles into named groups, for example “Open” and “Closed”. A header can be renamed, moved together with its tiles, hidden or removed (its tiles then go to the group above). Tiles move between groups with the arrows or with “Move to…”. Without headers the tab looks as before.
+- PL: **Ukrycie sekcji Pokoje na Domu (#192):** w trybie **Dostosuj** na Domu całą sekcję Pokoje można ukryć i przywrócić z listy ukrytych kafelków.
+- EN: **Hide the Rooms section on Home (#192):** in **Customise** mode on Home the whole Rooms section can be hidden, and restored from the list of hidden tiles.
+- PL: **Kalendarz (#193):** wydarzenie całodniowe, które skończyło się wczoraj, nie pokazuje się już pod „Dziś”.
+- EN: **Calendar (#193):** an all-day event that ended yesterday no longer shows under Today.
+- PL: **Własny obrazek na górze zakładki (#194):** w ciemnym motywie można wybrać „Wtopiony w tło” (jak dotąd) albo „Bez zmian”. Tekst na obrazku nie znika już po zmianie obrazka.
+- EN: **Own picture at the top of a tab (#194):** in the dark theme you can choose “Blended in” (as before) or “As it is”. The text on the picture no longer disappears after you change the picture.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.47
 
 - PL: **Centrala alarmowa na Ochronie (#15):** nowa sekcja „Centrala alarmowa” z kafelkiem dla każdej centrali `alarm_control_panel` (także kilku central lub sekcji, np. Jablotron). Kafelek pokazuje stan i tylko te tryby, które centrala obsługuje: W domu, Poza domem, Noc, Urlop, Własny. Gdy centrala wymaga kodu, otwiera się okienko z klawiaturą; na ekranie widać same kropki, a kod nie jest nigdzie zapisywany. Bez kodu rozbrojenie wymaga drugiego stuknięcia. Sekcja pokazuje się tylko wtedy, gdy jest centrala, i można ją ukryć lub przesunąć w trybie **Dostosuj**.
