@@ -1508,6 +1508,7 @@
     "Przeciwmrozowy": "Hors-gel",
     "Nie widzę w Home Assistant integracji sportowej z drużyną (Team Tracker, Soccer Live albo Football Hub).": "Je ne trouve aucune intégration sportive avec une équipe dans Home Assistant (Team Tracker, Soccer Live ou Football Hub).",
     "Piłka nożna działa automatycznie z Team Tracker, Soccer Live albo Football Hub (HACS).": "Le football fonctionne automatiquement avec Team Tracker, Soccer Live ou Football Hub (HACS).",
-    "Wykryte automatycznie z: {s} (zarządzanie w Home Assistant → Urządzenia i usługi).": "Détecté automatiquement depuis : {s} (gestion dans Home Assistant → Appareils et services)."
+    "Wykryte automatycznie z: {s} (zarządzanie w Home Assistant → Urządzenia i usługi).": "Détecté automatiquement depuis : {s} (gestion dans Home Assistant → Appareils et services).",
+    "Część centralnego ogrzewania": "Fait partie du chauffage central"
   }
 }

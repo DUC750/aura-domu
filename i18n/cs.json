@@ -1512,6 +1512,7 @@
     "Przeciwmrozowy": "Protimrazová",
     "Nie widzę w Home Assistant integracji sportowej z drużyną (Team Tracker, Soccer Live albo Football Hub).": "V Home Assistantu nevidím sportovní integraci s týmem (Team Tracker, Soccer Live nebo Football Hub).",
     "Piłka nożna działa automatycznie z Team Tracker, Soccer Live albo Football Hub (HACS).": "Fotbal funguje automaticky s integracemi Team Tracker, Soccer Live nebo Football Hub (HACS).",
-    "Wykryte automatycznie z: {s} (zarządzanie w Home Assistant → Urządzenia i usługi).": "Automaticky zjištěno z: {s} (správa v Home Assistant → Zařízení a služby)."
+    "Wykryte automatycznie z: {s} (zarządzanie w Home Assistant → Urządzenia i usługi).": "Automaticky zjištěno z: {s} (správa v Home Assistant → Zařízení a služby).",
+    "Część centralnego ogrzewania": "Součást ústředního topení"
   }
 }

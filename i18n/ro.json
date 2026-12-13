@@ -1509,6 +1509,7 @@
     "Przeciwmrozowy": "Antiîngheț",
     "Nie widzę w Home Assistant integracji sportowej z drużyną (Team Tracker, Soccer Live albo Football Hub).": "Nu găsesc o integrare sportivă cu o echipă în Home Assistant (Team Tracker, Soccer Live sau Football Hub).",
     "Piłka nożna działa automatycznie z Team Tracker, Soccer Live albo Football Hub (HACS).": "Fotbalul funcționează automat cu Team Tracker, Soccer Live sau Football Hub (HACS).",
-    "Wykryte automatycznie z: {s} (zarządzanie w Home Assistant → Urządzenia i usługi).": "Detectat automat din: {s} (gestionat în Home Assistant → Dispozitive și servicii)."
+    "Wykryte automatycznie z: {s} (zarządzanie w Home Assistant → Urządzenia i usługi).": "Detectat automat din: {s} (gestionat în Home Assistant → Dispozitive și servicii).",
+    "Część centralnego ogrzewania": "Parte a sistemului de încălzire centrală"
   }
 }

@@ -1683,6 +1683,7 @@ const EN = {
   'Komfort':'Comfort','Przeciwmrozowy':'Frost','termostat główny':'main thermostat','Auto: {s} wraca do swojego harmonogramu. Pokoje bez zmian.':'Auto: {s} returns to its own schedule. Rooms unchanged.','Komfort: {s} {a}°, pozostałe pokoje {b}°.':'Comfort: {s} {a}°, other rooms {b}°.',
   'Eco: {s} oszczędnie, pozostałe pokoje {b}°.':'Eco: {s} economy, other rooms {b}°.','Boost: wszystkie pokoje +{b}° od obecnej zadanej, bez automatycznego powrotu.':'Boost: all rooms +{b}° above their current target, no automatic return.',
   '{m} ustawiony':'{m} set','Termostat nie przyjął zmiany.':'The thermostat rejected the change.','Termostat':'Thermostat','Wyłączone':'Off','instalacja na żywo':'live system','Kocioł':'Boiler','Czuwa':'Standby','Żądanie ciepła':'Heat demand','TAK – grzeje':'YES – heating','Nie – czuwa':'No – standby',
+  'Część centralnego ogrzewania':'Part of central heating',
   'Aktywne obiegi':'Active circuits','Pompa obiegowa':'Circulation pump','pracuje':'running','stop':'stopped','grzejnik':'radiator','Podłogówka':'Floor heating','włączona':'on','wył.':'off','Dodaj pokoje w „heating_page → rooms”.':'Add rooms under “heating_page → rooms”.',
   'Pompa ciepła':'Heat pump','Stan pracy':'Operating state','Modulacja':'Modulation','Temperatura zasilania':'Flow temperature','Temperatura powrotu':'Return temperature','Zadana temperatura zasilania':'Flow target','Ciepła woda':'Hot water','Ciepło dziś':'Heat today','Wydajność (COP)':'Efficiency (COP)','Odszranianie':'Defrost','Grzałka elektryczna':'Electric backup heater','Usterka':'Fault','aktywne':'active','nie':'no','COP dziś (wyliczony)':'COP today (calculated)','według pompy ciepła':'from the heat pump','Praca pompy ciepła dziś':'Heat pump runtime today','Nie pokazuj':'Do not show',
   'Wybierz czujniki pompy ciepła w Ustawieniach.':'Choose the heat pump sensors in Settings.','Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.':'Only if you heat with a heat pump. The Heating tab then gets a tile with its data.','Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.':'Choose which sensor shows what. Rows without a sensor do not appear on the Heating tab.',
@@ -2067,6 +2068,7 @@ const sameMembers = (a,b) => {
 const ENTITY_REF = /^[a-z0-9_]+\.[a-z0-9_]+(#[a-z0-9_]+)?$/;
 const prim = v => typeof v === 'boolean' || typeof v === 'number' && Number.isFinite(v) || typeof v === 'string' && v.length <= 200;
 const PREF_FIELD = {
+  central_heat:v=>typeof v === 'boolean',
   hidden:v=>typeof v === 'boolean',vehicle:v=>typeof v === 'boolean',readonly:v=>typeof v === 'boolean',confirm:v=>typeof v === 'boolean',presets:v=>Array.isArray(v) && v.length <= 4 && v.every(n=>Number.isInteger(n) && n >= 0 && n <= 100),nosec:v=>typeof v === 'boolean',nolamp:v=>typeof v === 'boolean',batmute:v=>typeof v === 'boolean',power:v=>typeof v === 'string' && ENTITY_REF.test(v),icon:v=>typeof v === 'string' && DEVICE_ICONS.some(([g])=>g === v),name:v=>typeof v === 'string' && v.trim().length > 0 && v.length <= 60,
   kind:v=>['shade','awning','window','gate','door','damper','other','light','fan','socket','tv','soundbar','speaker','radio','receiver'].includes(v),room:v=>typeof v === 'string' && v.length > 0 && v.length <= 64,
   temperature:v=>typeof v === 'string' && ENTITY_REF.test(v),humidity:v=>typeof v === 'string' && ENTITY_REF.test(v),
@@ -2136,7 +2138,7 @@ const cleanTabTiles = v => {
   return Object.keys(out).length ? out : undefined;
 };
 const PREF_CLEAN = {
-  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','nosec','power','icon','batmute','nolamp']) : undefined,
+  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','nosec','power','icon','batmute','nolamp','central_heat']) : undefined,
   rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','pos','hidden']) : undefined,
   cameras:(id,v)=>id.length <= 300 && typeof v === 'string' && /^camera\.[a-z0-9_]+$/.test(v) ? v : undefined,
   energy:(id,v)=>['grid_power','solar_power','battery_power','battery_soc','home_power','usage_energy','invert',...SPLIT_POWER_KEYS].includes(id) ? (refList(v) ? v : undefined)
@@ -5031,6 +5033,9 @@ class AuraDomu extends HTMLElement {
       // głowica pod termostatem-nakładką (#93) jest schowana sama: „Pokaż” zapisuje hidden: false, „Ukryj” wraca do domyślnego
       this.editEntity(id,o=>{ if (!now) { if (wrap) delete o.hidden; else o.hidden = true; } else if (home || wrap) o.hidden = false; else delete o.hidden; });
     }
+    if (act === 'ed-central-heat' && this.row(id)?.domain === 'climate' && ['','yes','no'].includes(val)) {
+      this.editEntity(id,o=>{ if (val) o.central_heat = val === 'yes'; else delete o.central_heat; });
+    }
     if (act === 'ed-kind') this.editEntity(id,o=>{ if (val) o.kind = val; else delete o.kind; });
     if (act === 'ed-ro') this.editEntity(id,o=>{ if (o.readonly) delete o.readonly; else o.readonly = true; });
     if (act === 'ed-preset') this.editEntity(id,o=>{ const n = Number(button.dataset.val), cur = Array.isArray(o.presets) ? o.presets : [...COVER_PRESETS]; if (button.dataset.val === 'reset') { delete o.presets; return; } const next = cur.includes(n) ? cur.filter(x=>x !== n) : cur.length >= 4 ? cur : [...cur,n]; o.presets = next.sort((a,b)=>a - b); });
@@ -5144,6 +5149,7 @@ class AuraDomu extends HTMLElement {
     const hint = text => `<p class="ed-need" role="status">${escapeHTML(T(text))}</p>`;
     this.setHTML('.aura-dialog',`<h2>${escapeHTML(this.labelFor(row))}</h2><p class="ed-sub">${escapeHTML(row.id)}${now ? ` · ${escapeHTML(T('Rozpoznane: {k}',{k:T(KIND_LABEL[now] || now)}))}` : ''}</p>
       <p class="note-line">${T('Nazwa w Aura domu')}</p><input class="ed-input ed-name" data-id="${escapeHTML(row.id)}" value="${escapeHTML(own.name || '')}" placeholder="${escapeHTML(row.name)}" maxlength="60" aria-label="${escapeHTML(T('Nazwa w Aura domu'))}">
+      ${this.canHeat(row) || own.central_heat != null ? `<p class="note-line">${T('Część centralnego ogrzewania')}</p><div class="modes">${btn('ed-central-heat',T('Automatycznie'),'',own.central_heat == null)}${btn('ed-central-heat',T('Tak'),'yes',own.central_heat === true)}${btn('ed-central-heat',T('Nie'),'no',own.central_heat === false)}</div>` : ''}
       ${kinds.length ? `<p class="note-line">${T('Kategoria')}</p><div class="modes">${btn('ed-kind',T('Automatycznie'),'',!row.kind)}${kinds.map(k=>btn('ed-kind',T(KIND_LABEL[k]),k,row.kind === k)).join('')}</div>${cover && now === 'vehicle' && row.kind ? hint('Części samochodu są zawsze chronione. Jeśli to nie jest część samochodu, wybierz „To nie jest samochód”.') : ''}${cover && ['gate','door'].includes(now) && row.kind && row.kind !== now ? hint('Dla bezpieczeństwa Aura nadal chroni to urządzenie jak bramę lub drzwi. Wskazuje na to Home Assistant albo konfiguracja karty. Jeśli to na pewno roleta, popraw klasę w Home Assistant, listę „locks” albo „type”.') : ''}${needs === 'kind' ? hint('Aura nie wie, czym jest to urządzenie. Wybierz kategorię „Światło” albo „Wentylator”, żeby pokazać je w pokoju.') : ''}` : ''}
       <p class="note-line">${T('Ikona')}</p>${this.pickButton('devicon','devicon-pick',row.id)}
       ${row.domain === 'switch' && this.socketPowerOptions(row.id).length > 1 ? `<p class="note-line">${T('Czujnik mocy')}</p>${this.pickButton('sockpow','sockpow-pick',row.id)}` : ''}
@@ -5397,7 +5403,7 @@ class AuraDomu extends HTMLElement {
     const sec = {windows:[],leaks:[],co:[],motion:[],batteries:[]}, secDevices = new Set();
     const heat = [];
     const rooms = [], spare = [];
-    const isAC = row => (row.attrs.hvac_modes || []).some(m=>['cool','dry','fan_only'].includes(m));
+    const entities = this.prefs().entities;
     const list = [...areas.values()].sort((a,b)=>collator.compare(a.name,b.name));
     const cams = [], locks = [];
     const floors = this._hass?.floors || {};
@@ -5438,7 +5444,8 @@ class AuraDomu extends HTMLElement {
         else if (row.domain === 'switch' && (row.kind === 'socket' || isSocketName(row,devices[registry[row.id]?.device_id]))) cfg.sockets.push(item);
         else if (row.domain === 'climate') {
           cfg.climate.push(item);
-          if ((row.attrs.hvac_modes || []).includes('heat') && !isAC(row)) heat.push({row,area});
+          const central = entities[row.id]?.central_heat;
+          if (central == null ? (row.attrs.hvac_modes || []).includes('heat') && !this.isAC(row) : central && this.canHeat(row)) heat.push({row,area});
         }
         else if (row.domain === 'media_player') { if (!camDevs.has(registry[row.id]?.device_id)) cfg.media.push(item); }
         else if (row.domain === 'vacuum') (cfg.devices ||= []).push({type:'vacuum',name:item.name,entity:row.id});
@@ -5556,6 +5563,9 @@ class AuraDomu extends HTMLElement {
         const room = rooms.find(r=>r.id === area.id);
         return {name:area.name,climate:main.row.id,sub:short(main.row,area.name),...(fl ? {floor_climate:fl.row.id} : {}),...(room?.humidity ? {humidity:room.humidity} : {})};
       });
+      for (const {row,area} of heat) {
+        if (entities[row.id]?.central_heat && !hRooms.some(r=>r.climate === row.id || r.floor_climate === row.id)) hRooms.push({name:area.name,climate:row.id,sub:short(row,area.name)});
+      }
       heating = {source:pick.row.id,source_name:short(pick.row,pick.area.name),rooms:hRooms};
       // w HA nie ma kotła ani innego źródła ciepła (mieszkanie, ciepło sieciowe): zakładka bez karty kotła.
       // Zapisane w `system`, żeby skopiowany YAML działał tak samo; z kotłem YAML zostaje bez zmian
@@ -5570,7 +5580,7 @@ class AuraDomu extends HTMLElement {
     const out = {rooms:m.roomsCfg};
     if (this.config?.labels) out.labels = this.config.labels;
     const sec = this.config?.security_page || this.config?.security || a.security_page;
-    const heat = this.config?.heating_page || a.heating_page;
+    const heat = this.heatCfg();
     if (sec) out.security_page = sec;
     if (heat) out.heating_page = heat;
     return out;
@@ -6012,7 +6022,7 @@ class AuraDomu extends HTMLElement {
   overview(rows,rooms) {
     const lights = rows.filter(row => this.isLight(row));
     const lightsOn = lights.filter(row=>row.state === 'on');
-    const climate = rows.filter(row=>row.domain === 'climate' && available(row) && !row.vehicle);
+    const climate = rows.filter(row=>row.domain === 'climate' && available(row) && !row.vehicle && this.prefs().entities[row.id]?.central_heat !== false);
     const climateRow = this.mainClimate();
     const energy = this.powerRow(rows);
     const priceId = this.config?.price_entity || this.config?.energy_page?.el_rate;
@@ -6063,11 +6073,11 @@ class AuraDomu extends HTMLElement {
       if (srcT.length) avg = srcT.reduce((a,b)=>a + b,0) / srcT.length;
     }
     const h = this.hour();
-    const mood = urgent.length ? 'alert' : (h >= 23 || h < 6) && !lightsOn.length ? 'night' : climateRow?.attrs.hvac_action === 'heating' || (watts ?? 0) > 1500 ? 'active' : 'calm';
+    const mainHeats = climateRow?.attrs.hvac_action === 'heating' && this.prefs().entities[climateRow.id]?.central_heat !== false;
+    const mood = urgent.length ? 'alert' : (h >= 23 || h < 6) && !lightsOn.length ? 'night' : mainHeats || (watts ?? 0) > 1500 ? 'active' : 'calm';
     const chips = [];
     if (urgent.length) chips.push(['shield',`${T('Wykryto alarm')}: ${urgent.slice(0,3).map(r=>this.labelFor(r)).join(', ')}${urgent.length > 3 ? ` ${T('i {n} więcej',{n:urgent.length - 3})}` : ''}`]);
     if (lights.some(available)) chips.push(['light',`${lightsOn.length} ${T('wł.')}`]);
-    const mainHeats = climateRow?.attrs.hvac_action === 'heating';
     const roomsCall = !mainHeats && climate.some(row=>row !== climateRow && (row.attrs.hvac_action === 'heating' || Number(row.attrs.valve_open_percent) > 0));
     if (houseT.mode === 'thermostat') { if (temperature != null) chips.push(['thermo',`${format(temperature,unit)}${mainHeats ? ` · ${T('grzeje')}` : roomsCall ? ` · ${T('pokoje proszą o ciepło')}` : ''}`]); }
     else if (houseT.value != null) chips.push(['thermo',`${format(houseT.value,unit)} · ${houseT.mode === 'room' ? houseT.room.name : T('średnia')}${mainHeats ? ` · ${T('grzeje')}` : roomsCall ? ` · ${T('pokoje proszą o ciepło')}` : ''}`]);
@@ -7542,6 +7552,7 @@ class AuraDomu extends HTMLElement {
     if (rows.length && ac === rows.length) { const on = rows.filter(row=>available(row) && row.state !== 'off'); if (on.length && on.every(row=>row.state === 'heat')) return 'Ogrzewanie'; }
     return !rows.length ? 'Klimat' : !ac ? 'Ogrzewanie' : ac === rows.length ? 'Klimatyzacja' : 'Ogrzewanie i klimatyzacja';
   }
+  canHeat(row) { return row?.domain === 'climate' && (row.attrs.hvac_modes || []).some(m=>m === 'heat' || m === 'heat_cool'); }
   isAC(row) { return row?.domain === 'climate' && (row.attrs.hvac_modes || []).some(m=>['cool','dry','fan_only'].includes(m)); }
   // klimatyzacja: przyciski powstają z tego, co HA podaje dla danej encji (tryby, nawiew, kierunki, presety)
   acControls(row) {
@@ -10598,11 +10609,39 @@ class AuraDomu extends HTMLElement {
   }
 
   /* ---------- zakładka Ogrzewanie (jak w Home Pulse: kocioł, obiegi, tryby, czas pracy) ---------- */
-  heatCfg() { const p = this.config?.heating_page || (this.getModel() && this.auto?.heating_page); return p && p.source ? p : null; }
+  heatCfg() {
+    return this.memo('heatCfg',()=>{
+      const p = this.config?.heating_page, auto = this.auto?.heating_page, entities = this.prefs().entities;
+      const excluded = id => entities[id]?.central_heat === false;
+      if (!p) {
+        if (auto || !this.heatPumpOn()) return auto || null;
+        return Object.keys(entities).some(id=>id.startsWith('climate.') && excluded(id)) ? {source:null,system:'rooms',rooms:[]} : null;
+      }
+      if (!p.source) return null;
+      if (!Object.values(entities).some(e=>e.central_heat != null)) return p;
+      const rooms = [];
+      for (const r of Array.isArray(p.rooms) ? p.rooms : []) {
+        const floor = excluded(r.floor_climate) ? undefined : r.floor_climate;
+        if (!excluded(r.climate)) rooms.push(floor === r.floor_climate ? r : {...r,floor_climate:undefined});
+        else if (floor) rooms.push({...r,climate:floor,floor_climate:undefined,sub:undefined});
+      }
+      for (const r of auto?.rooms || []) {
+        for (const id of [r.climate,r.floor_climate]) {
+          if (entities[id]?.central_heat && id !== p.source && !rooms.some(x=>x.climate === id || x.floor_climate === id)) rooms.push({name:r.name,climate:id});
+        }
+      }
+      const cfg = {...p,rooms};
+      if (excluded(p.boiler)) delete cfg.boiler;
+      if (!excluded(p.source)) return cfg;
+      if (!rooms.length && !this.heatPumpOn()) return null;
+      return {...cfg,source:null,source_name:undefined,system:'rooms'};
+    });
+  }
   heatRooms() { return Array.isArray(this.heatCfg()?.rooms) ? this.heatCfg().rooms : []; }
   // rodzaj instalacji (`heating_page.system`): `boiler` — kocioł, obiegi i czas pracy kotła (domyślnie, jak dotąd);
   // `rooms` — same termostaty pokojowe bez kotła (mieszkanie); `auto` — wybór jak w konfiguracji automatycznej
   heatSystem() {
+    if (this.heatCfg()?.source === null) return 'rooms';
     // kolejność: `system` we własnym YAML → wybór „Rodzaj domu” w Ustawieniach (konto HA) → konfiguracja automatyczna
     const own = this.config?.heating_page?.system != null && this.config.heating_page.system !== '', home = this.homeType();
     if (!own && home !== 'auto') return home === 'apartment' ? 'rooms' : 'boiler';
@@ -10632,8 +10671,10 @@ class AuraDomu extends HTMLElement {
   heatSourceIn(registry,byId,rows) {
     const ep = this.config?.energy_page || {};
     if (ep.gas_today_kwh || ep.gas_cost || !rows.length) return true;
+    const entities = this.prefs().entities;
     for (const e of Object.values(registry || {})) {
       const id = e?.entity_id || '', pf = e?.platform || '';
+      if (entities[id]?.central_heat === false) continue;
       if (HEAT_SOURCE_ANY.test(pf) || HEAT_SOURCE_CLIMATE.test(pf) && /^(climate|water_heater)\./.test(id)) return true;
       if (/^(binary_sensor|sensor|switch)\./.test(id) && !e.disabled_by && HEAT_SOURCE_NAME.test(fold(`${id} ${byId?.get(id)?.name || ''}`))) return true;
     }
@@ -10642,6 +10683,7 @@ class AuraDomu extends HTMLElement {
   // stan „grzeje”: własny czujnik kotła, bez niego moc pompy ciepła (gdy jest wybrana), na końcu termostat główny
   heatBoilerId() {
     const p = this.heatCfg();
+    if (!p) return null;
     if (p.boiler && this.row(p.boiler)) return p.boiler;
     const hp = this.heatPumpEntity('power');
     return hp && this.row(hp) ? hp : p.source;
@@ -10955,9 +10997,11 @@ class AuraDomu extends HTMLElement {
     await this.call('hp','automation',this.row(aid)?.state === 'on' ? 'turn_off' : 'turn_on',{entity_id:aid},'Nie udało się przełączyć planu.');
   }
   async heatHistory() {
-    if (!this._hass?.callWS || Date.now() - (this.heatHistAt || 0) < 300000) return;
+    const id = this.heatBoilerId();
+    if (id !== this.heatHistId) { this.heatHistId = id; this.heatHistAt = 0; this.heatRunMs = null; }
+    if (!id || !this._hass?.callWS || Date.now() - (this.heatHistAt || 0) < 300000) return;
     this.heatHistAt = Date.now();
-    const id = this.heatBoilerId(), domain = id.split('.')[0], min = this.heatOnMin();
+    const domain = id.split('.')[0], min = this.heatOnMin();
     const start = new Date(); start.setHours(0,0,0,0);
     try {
       const res = await this._hass.callWS({type:'history/history_during_period',start_time:start.toISOString(),entity_ids:[id],minimal_response:false,no_attributes:false,significant_changes_only:false});
@@ -10967,9 +11011,10 @@ class AuraDomu extends HTMLElement {
         const t0 = Math.max(start.getTime(),(p.lu ?? p.lc) * 1000), t1 = i + 1 < list.length ? (list[i + 1].lu ?? list[i + 1].lc) * 1000 : Date.now();
         if (this.heatOnState(domain,p.s,p.a || {},min)) ms += Math.max(0,t1 - t0);
       });
+      if (id !== this.heatHistId) return;
       this.heatRunMs = list.length ? ms : null;
       this.queue();
-    } catch { this.heatRunMs = null; }
+    } catch { if (id === this.heatHistId) this.heatRunMs = null; }
   }
 
   heatRoomItems(rooms,states,unit,subOf,showWait = false) {
