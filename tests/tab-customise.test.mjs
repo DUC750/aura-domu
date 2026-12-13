@@ -632,3 +632,40 @@ test('Room Customise: edit devices and room sensors, only toggle outside edit mo
   roomClick(c,{act:'toggle',id});
   assert.deepEqual(toggled,[id]);
 });
+
+test('#165: Climate Fans section tiles can be reordered, hidden and restored from Customise', () => {
+  const c = cardWith(makeHass({
+    areas:[{id:'salon',name:'Salon'}],
+    entities:[
+      {id:'fan.a',name:'Wentylator A',area:'salon',state:'on'},
+      {id:'fan.b',name:'Wentylator B',area:'salon',state:'off'},
+      {id:'fan.c',name:'Wentylator C',area:'salon',state:'off'},
+      {id:'sensor.salon_t',name:'Temp',area:'salon',state:'21',attrs:{device_class:'temperature',unit_of_measurement:'°C'}},
+    ],
+  }));
+  c.queue = c.renderPageScene = () => {};
+  let html = '';
+  c.setHTML = (sel,value)=>{ if (sel === '#climate-body') html = value; };
+  const draw = () => { c.renderClimate(c.getModel().rooms); return html; };
+  c.tabEdit = 'climate';
+  draw();
+  assert.match(html,/data-act="section-up" data-val="fans"/);
+  assert.match(html,/data-act="tab-tile-down" data-tab="climate" data-val="fan:fan\.a"/);
+  assert.match(html,/data-act="tab-tile-row-down" data-tab="climate" data-val="fan:fan\.a"/);
+  assert.match(html,/Wentylator A.*Wentylator B.*Wentylator C/s);
+  const group = ['fan:fan.a','fan:fan.b','fan:fan.c'];
+  c.editTabTile('climate','down','fan:fan.a',group);
+  draw();
+  assert.match(html,/Wentylator B.*Wentylator A.*Wentylator C/s);
+  c.editTabTile('climate','hide','fan:fan.c');
+  draw();
+  assert.doesNotMatch(html,/data-id="fan\.c"/);
+  assert.match(html,/data-act="tab-tile-show" data-tab="climate" data-val="fan:fan\.c"/);
+  c.editTabTile('climate','show','fan:fan.c');
+  draw();
+  assert.match(html,/data-id="fan\.c"/);
+  c.moveSection('climate','fans',-1,['rooms','fans']);
+  draw();
+  assert.match(html,/Wentylatory.*Pomieszczenia/s);
+  clearTimeout(c.prefsTimer);
+});
