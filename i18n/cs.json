@@ -1012,6 +1012,8 @@
     "Twoje zmiany": "Vaše změny",
     "Domyślne dla domu": "Výchozí pro domácnost",
     "Ukryte, przemianowane i ręcznie wybrane urządzenia zapisują się na Twoim koncie Home Assistanta i działają na każdym Twoim urządzeniu. Kopia przenosi je na inne konto, np. tabletu na ścianie. Karta nie zmienia niczego w Home Assistant.": "Skrytá, přejmenovaná a ručně přiřazená zařízení se ukládají k vašemu účtu Home Assistanta a platí na všech vašich zařízeních. Pomocí zálohy je můžete přenést na jiný účet, například na nástěnný tablet. Karta nemění nastavení zařízení v Home Assistantu.",
+    "Zapisuj i przywracaj też ustawienia tego ekranu. Nie są synchronizowane z kontem HA.": "Zálohovat a obnovovat také nastavení této obrazovky. S účtem HA se nesynchronizuje.",
+    "Nie udało się zapisać ustawień tego ekranu.": "Nastavení této obrazovky se nepodařilo uložit.",
     "Kopia ustawień": "Zálohovat nastavení",
     "Zapisz jako plik": "Uložit jako soubor",
     "Wczytaj z pliku": "Načíst ze souboru",

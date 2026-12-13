@@ -1008,6 +1008,8 @@
     "Twoje zmiany": "Dine ændringer",
     "Domyślne dla domu": "Standardindstillinger for hjemmet",
     "Ukryte, przemianowane i ręcznie wybrane urządzenia zapisują się na Twoim koncie Home Assistanta i działają na każdym Twoim urządzeniu. Kopia przenosi je na inne konto, np. tabletu na ścianie. Karta nie zmienia niczego w Home Assistant.": "Skjulte, omdøbte og manuelt valgte enheder gemmes på din Home Assistant-konto og gælder på alle dine enheder. En sikkerhedskopi kan overføre dem til en anden konto, f.eks. en vægtablet. Kortet ændrer aldrig noget i Home Assistant.",
+    "Zapisuj i przywracaj też ustawienia tego ekranu. Nie są synchronizowane z kontem HA.": "Medtag også denne skærms indstillinger ved sikkerhedskopiering og gendannelse. De synkroniseres ikke med din HA-konto.",
+    "Nie udało się zapisać ustawień tego ekranu.": "Kunne ikke gemme indstillingerne for denne skærm.",
     "Kopia ustawień": "Sikkerhedskopiér indstillinger",
     "Zapisz jako plik": "Gem som fil",
     "Wczytaj z pliku": "Gendan fra fil",

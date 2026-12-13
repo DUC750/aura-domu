@@ -1013,6 +1013,8 @@
     "Twoje zmiany": "As tuas alterações",
     "Domyślne dla domu": "Predefinições da casa",
     "Ukryte, przemianowane i ręcznie wybrane urządzenia zapisują się na Twoim koncie Home Assistanta i działają na każdym Twoim urządzeniu. Kopia przenosi je na inne konto, np. tabletu na ścianie. Karta nie zmienia niczego w Home Assistant.": "Os dispositivos ocultos, renomeados e escolhidos manualmente são guardados na tua conta do Home Assistant e aplicam-se a todos os teus dispositivos. Uma cópia de segurança transfere-os para outra conta, como um tablet de parede. O cartão nunca altera nada no Home Assistant.",
+    "Zapisuj i przywracaj też ustawienia tego ekranu. Nie są synchronizowane z kontem HA.": "Incluir também as definições deste ecrã na cópia de segurança e no restauro. Não são sincronizadas com a sua conta HA.",
+    "Nie udało się zapisać ustawień tego ekranu.": "Não foi possível guardar as definições deste ecrã.",
     "Kopia ustawień": "Copiar como texto",
     "Zapisz jako plik": "Guardar como ficheiro",
     "Wczytaj z pliku": "Carregar de ficheiro",
