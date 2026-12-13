@@ -6591,7 +6591,7 @@ class AuraDomu extends HTMLElement {
     if (!status.length && room.cfg?.devices?.length) {
       const device = room.cfg.devices.find(d=>this.row(d.status)) || room.cfg.devices[0];
       const st = this.row(device.status);
-      const name = this.displayText(device.name || T('Urządzenie'));
+      const name = this.displayText(this.row(device.entity)?.alias || device.name || T('Urządzenie'));
       status.push(st ? `${name}: ${this.stateText(st)}` : name);
     }
     // pokój ma urządzenia, ale chwilowo nic nie odpowiada (np. bramka po aktualizacji): „brak odczytu”; pusty pokój (#94) nie brzmi jak błąd
@@ -8015,7 +8015,7 @@ class AuraDomu extends HTMLElement {
     const cmd = (svc,label,glyph,ok = true) => `<button class="mini" data-act="vacuum" data-cmd="${svc}" data-id="${id}" ${!on || !ok || this.pending.has(`${row.id}:${svc}`) ? 'disabled' : ''}>${icon(glyph)}${escapeHTML(T(label))}</button>`;
     const actions = (row.state === 'cleaning' ? (can(4) ? cmd('pause','Wstrzymaj','power') : '') : can(8192) ? cmd('start','Sprzątaj','arrow') : '')
       + (can(16) ? cmd('return_to_base','Do stacji','home',row.state !== 'docked' && row.state !== 'returning') : '');
-    return `<article class="tile${busy ? ' active' : ''}"><span class="label">${icon('vacuum')}${escapeHTML(device.name ? this.displayText(device.name) : this.labelFor(row))}</span>
+    return `<article class="tile${busy ? ' active' : ''}"><span class="label">${icon('vacuum')}${escapeHTML(row.alias ? this.displayText(row.alias) : device.name ? this.displayText(device.name) : this.labelFor(row))}</span>
       <div class="card-body"><span class="big-value">${escapeHTML(this.stateText(row))}</span>${rows ? `<div class="device-rows">${rows}</div>` : ''}${actions ? `<div class="device-actions">${actions}</div>` : ''}</div></article>`;
   }
 
@@ -8057,7 +8057,7 @@ class AuraDomu extends HTMLElement {
     }).join('') + (valve ? this.valveButton(valve) : '') + (main && !appliance ? `<button class="mini" data-act="details" data-id="${escapeHTML(main.id)}">${icon('more')}${escapeHTML(T('Więcej'))}</button>` : '');
     const glyph = deviceGlyph[device.type] || (main?.domain === 'humidifier' ? 'water' : 'device');
     const program = appliance && !busy ? this.programPicker(device) : '';
-    return `<article class="tile${busy ? ' active' : ''}"><span class="label">${icon(glyph)}${escapeHTML(this.displayText(device.name || T('Urządzenie')))}</span>
+    return `<article class="tile${busy ? ' active' : ''}"><span class="label">${icon(glyph)}${escapeHTML(this.displayText(main?.alias || device.name || T('Urządzenie')))}</span>
       <div class="card-body"><span class="big-value">${escapeHTML(status ? this.applianceState(status) : '—')}</span>${problems.length ? `<small class="warn">Problem: ${escapeHTML(problems.map(r=>this.labelFor(r)).join(', '))}</small>` : ''}
       ${rowsHTML ? `<div class="device-rows">${rowsHTML}</div>` : ''}${program}${actions ? `<div class="device-actions">${actions}</div>` : ''}</div></article>`;
   }

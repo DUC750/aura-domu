@@ -53,3 +53,16 @@ test('valve that can only be opened has no Close button, unavailable valve is di
   assert.doesNotMatch(body, /data-id="valve\.only_open" data-confirm/);
   assert.match(body, /data-id="valve\.offline" data-confirm="1" aria-pressed="false" disabled/);
 });
+
+// #196: własna nazwa z ustawień urządzenia (Ustawienia → zawór → nazwa) jest na kafelku zaworu i w opisie pokoju
+test('valve tile shows the name set in device settings (#196)', () => {
+  const {c, render} = setup(zones);
+  const empty = {v:1, entities:{}, rooms:{}, cameras:{}, energy:{}};
+  c.store = {user:{...empty, entities:{'valve.zone_1':{name:'Front lawn'}}}, system:{...empty}, status:'local'};
+  c.storeFor = c.localKey(); c.prefsCache = null; c.invalidate();
+  const tiles = render().split('<article').slice(1);
+  const z1 = tiles.find(t=>t.includes('valve.zone_1')), z2 = tiles.find(t=>t.includes('valve.zone_2'));
+  assert.match(z1, /<\/svg>Front lawn<\/span>|>Front lawn</);
+  assert.doesNotMatch(z1, />Zone 1</);
+  assert.match(z2, />Zone 2</);
+});
