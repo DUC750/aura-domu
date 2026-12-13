@@ -1331,6 +1331,11 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .mini.cog svg{width:17px;height:17px}
 /* Rozmiar ilustracji jest ustawieniem widoku na tym urządzeniu. */
 .page-hero-head{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.aura[data-nav-icons] .nav-ico{display:block;line-height:0}
+.aura[data-nav-icons] .nav-ico svg{width:21px;height:21px}
+.aura[data-nav-icons] .nav-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.aura[data-nav-icons][data-nav] .nav button{min-height:44px;align-content:center}
+.aura[data-nav-icons]:not([data-nav=bottom]) .nav button{flex:none;min-width:44px;padding:8px}
 .nav-ico ha-icon{--mdc-icon-size:21px;display:block}.nav-ico .own-img,.f1-row>.own-img{width:21px;height:21px;object-fit:contain;border-radius:4px}.f1-row>ha-icon{--mdc-icon-size:18px;color:var(--muted);flex:none}.own-icon ha-icon{--mdc-icon-size:20px;display:flex}.own-icon .own-img,.own-icon-now .own-img{width:20px;height:20px;object-fit:contain}.own-icon-now{display:inline-flex;vertical-align:middle;margin-left:6px;color:var(--accent)}.own-icon-now svg{width:18px;height:18px}.own-icon-now ha-icon{--mdc-icon-size:18px}.own-mdi{padding:4px 2px}.own-icon-row{display:flex;align-items:center;gap:10px;margin:4px 0 10px}.own-icon-row .own-icon-now{margin:0;width:36px;height:36px;border-radius:12px;justify-content:center;align-items:center;background:var(--convex);border:1px solid var(--edge)}.own-icon-row .own-icon-now svg{width:20px;height:20px}.own-icon-row .own-icon-now ha-icon{--mdc-icon-size:20px}.own-icon-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.own-path{display:flex;gap:8px;align-items:center;margin:6px 0 14px}.own-path .ed-input{flex:1;min-width:0;margin:0}.own-path .mini{flex:none}.own-heroes{margin-bottom:8px}.own-heroes{flex-wrap:wrap}.aura-dialog .note-line a{color:var(--accent)}.own-hero-pic{object-fit:cover}
 .own-icons{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.own-icons .round[aria-pressed=true]{background:var(--concave);border-color:transparent;color:var(--accent);box-shadow:var(--sunken-sm),inset 0 0 0 1px color-mix(in srgb,var(--hot) 32%,transparent)}.own-empty{display:grid;gap:10px;justify-items:start}.own-tab-pref{margin-top:14px}
 .page-hero-head .page-title{min-width:0}
@@ -1702,7 +1707,7 @@ const EN = {
   'Rodzaj domu':'Home type','Dom z kotłem':'House with boiler','Mieszkanie bez kotła':'Flat without boiler','Zakładka Ogrzewanie ma ten sam układ. Dom: kocioł i czas pracy kotła. Mieszkanie: przegląd pokoi zamiast kotła.':'The Heating tab keeps the same layout. House: boiler and boiler run time. Flat: room overview instead of the boiler.',
   'Termostaty':'Thermostats','Ogrzewanie i klimatyzacja':'Heating and air conditioning','Klimatyzacja':'Air conditioning','Brak świateł. Przełącznik ścienny oznaczysz jako „Światło” w oknie urządzenia.':'No lights. You can mark a wall switch as “Light” in its device window.','Światła niedostępne':'Lights unavailable','niedostępne: {n}':'unavailable: {n}','Pokoje grzeją':'Rooms heating','Przegląd':'Overview','średnia temperatura pokoi':'average room temperature','Średnia zadana':'Average target','Najchłodniej':'Coldest',
   // ustawienia
-  'Jasny':'Light','Ciemny':'Dark','Automatyczny':'Automatic','Automatyczny motyw: jasny od wschodu słońca, ciemny po zachodzie.':'Automatic theme: light from sunrise, dark after sunset.','Ten ekran':'This screen','Te ustawienia zapamiętuje to urządzenie. Inne ekrany mają własny wybór.':'These settings are remembered on this device. Other screens keep their own choice.','Język':'Language','Jakość powietrza':'Air quality','jakość powietrza':'air quality','Bardzo dobra':'Very good','Dostateczna':'Sufficient','Zła':'Poor','Bardzo zła':'Very poor','Indeks':'Index','Menu':'Menu','Górne':'Top','Boczne':'Side','Dolne':'Bottom','Więcej':'More','Zwiń':'Close','Animacje':'Animations','Zawsze':'Always','Stop po {n} min bez dotyku':'Stop after {n} min without touch','Stop po {n} s bez dotyku':'Stop after {n} s without touch','Jak w Home Assistant':'Same as Home Assistant','Pulpit':'Dashboard',
+  'Jasny':'Light','Ciemny':'Dark','Automatyczny':'Automatic','Automatyczny motyw: jasny od wschodu słońca, ciemny po zachodzie.':'Automatic theme: light from sunrise, dark after sunset.','Ten ekran':'This screen','Te ustawienia zapamiętuje to urządzenie. Inne ekrany mają własny wybór.':'These settings are remembered on this device. Other screens keep their own choice.','Język':'Language','Jakość powietrza':'Air quality','jakość powietrza':'air quality','Bardzo dobra':'Very good','Dostateczna':'Sufficient','Zła':'Poor','Bardzo zła':'Very poor','Indeks':'Index','Menu':'Menu','Wygląd menu':'Menu appearance','Standardowy':'Standard','Tylko ikony':'Icons only','Górne':'Top','Boczne':'Side','Dolne':'Bottom','Więcej':'More','Zwiń':'Close','Animacje':'Animations','Zawsze':'Always','Stop po {n} min bez dotyku':'Stop after {n} min without touch','Stop po {n} s bez dotyku':'Stop after {n} s without touch','Jak w Home Assistant':'Same as Home Assistant','Pulpit':'Dashboard',
   'Pokoje i urządzenia zmieniasz w konfiguracji karty (lista „rooms”).':'Rooms and devices are set in the card configuration (the “rooms” list).','Pulpit może zmieniać tylko administrator.':'Only an administrator can change the dashboard.','Edytuj pulpit':'Edit dashboard','Pokaż menu HA':'Show HA menu',
   'Konto':'Account','administrator':'administrator','użytkownik':'user','Połączenie':'Connection','Połączono':'Connected','Wersja HA':'HA version','Urządzenia, integracje, użytkownicy i pozostałe pulpity ustawia się w Home Assistant.':'Devices, integrations, users and other dashboards are managed in Home Assistant.',
   'Otwórz ustawienia Home Assistant':'Open Home Assistant settings','widoczna w menu':'shown in the menu','ukryta':'hidden','brak danych w Home Assistant':'no data in Home Assistant','Ukryj zakładkę {n}':'Hide the {n} tab','Pokaż zakładkę {n}':'Show the {n} tab','Zakładki w menu':'Menu tabs',
@@ -3044,7 +3049,7 @@ const costCurrency = value => {
 const costStat = value => typeof value === 'string' && /^[a-z0-9_]+[.:][a-z0-9_.:-]+$/i.test(value.trim()) ? value.trim() : null;
 // Kopia ekranu obejmuje tylko ustawienia, bez pamięci podręcznej i danych konta.
 const screenOptions = {
-  theme:['auto','light','dark'], lang:langCodes(), nav:['top','side','bottom'], anim:['on','idle','off'],
+  theme:['auto','light','dark'], lang:langCodes(), nav:['top','side','bottom'], 'nav-style':['standard','icons'], anim:['on','idle','off'],
   header:HEADER_MODES, scale:SCALES.map(String), 'home-cols':HOME_COLS, clock:['12','24'],
   roommenu:['on','off'], kiosk:['on','off'], saver:['off',...SAVER_TIMES.map(String)], 'saver-style':[...SAVER_STYLES,'aura'],
   sechero:Object.keys(heroSizes), camlive:['on','off'], 'calendar-details-hidden':['true','false'],
@@ -3276,6 +3281,9 @@ class AuraDomu extends HTMLElement {
   memo(key,fn) { const c = this.getModel().cache; if (!c.has(key)) c.set(key,fn()); return c.get(key); }
 
   // animacje: `idle_animations` (sekundy bez dotyku, domyślnie 120; 0 = zawsze; false = bez pętli) albo wybór urządzenia w Ustawieniach
+  navIcons() {
+    try { return localStorage.getItem('aura-domu:nav-style') === 'icons'; } catch { return false; }
+  }
   navMode() {
     let v = null;
     try { v = localStorage.getItem('aura-domu:nav'); } catch {}
@@ -6758,6 +6766,12 @@ class AuraDomu extends HTMLElement {
     this.theme = this.resolveTheme();
     this.root.dataset.theme = this.theme;
     this.root.dataset.nav = this.navMode();
+    const icons = this.navIcons();
+    if (('navIcons' in this.root.dataset) !== icons) {
+      this.root.toggleAttribute('data-nav-icons',icons);
+      this.observeNavLabels();
+      this.revealedTab = null;
+    }
     this.applyScreen();
     this.$('#brand').textContent = this.displayText(this.config?.title || 'Aura domu');
     const online = Boolean(this._hass && this._hass.connected !== false);
@@ -6800,7 +6814,7 @@ class AuraDomu extends HTMLElement {
       more.toggleAttribute('aria-current',inMore && !this.navOpen);
       if (inMore && !this.navOpen) more.setAttribute('aria-current','page');
       more.setAttribute('aria-expanded',String(Boolean(this.navOpen)));
-      more.querySelector('.nav-txt').textContent = this.navOpen ? T('Zwiń') : inMore ? OWN_TABS.includes(tab) ? this.tabLabel(tab) : T({...tabNames,home:'Dom',settings:'Ustawienia'}[tab] || 'Więcej') : T('Więcej');
+      more.title = more.querySelector('.nav-txt').textContent = this.navOpen ? T('Zwiń') : inMore ? OWN_TABS.includes(tab) ? this.tabLabel(tab) : T({...tabNames,home:'Dom',settings:'Ustawienia'}[tab] || 'Więcej') : T('Więcej');
     }
     const activeTab = this.$(`.nav [data-go=${tab}]`);
     if (activeTab !== this.revealedTab) {
@@ -6911,7 +6925,7 @@ class AuraDomu extends HTMLElement {
         target.parentElement.toggleAttribute('data-clipped',Boolean(fits && intersectionRatio < 1));
       }
     },{root:nav,rootMargin:'0px -10px',threshold:1});
-    nav.querySelectorAll('[data-go] .nav-txt').forEach(label=>this.navLabels.observe(label));
+    nav.querySelectorAll(this.navIcons() ? '[data-go] .nav-ico' : '[data-go] .nav-txt').forEach(label=>this.navLabels.observe(label));
   }
   // aktywna zakładka zawsze widoczna w przewijanym pasku (także po obróceniu ekranu)
   revealTab(again = false) {
@@ -11607,7 +11621,7 @@ class AuraDomu extends HTMLElement {
     const mode = (key,label,glyph) => `<button class="preset" data-act="theme-mode" data-mode="${key}" aria-pressed="${this.themeMode === key}">${icon(glyph)}${T(label)}</button>`;
     const row = (k,v) => `<div><span>${escapeHTML(T(k))}</span><b>${escapeHTML(v)}</b></div>`;
     const tile = (glyph,title,body) => `<article class="tile"><span class="label">${icon(glyph)}${escapeHTML(T(title))}</span><div class="card-body">${body}</div></article>`;
-    const navNow = this.navMode();
+    const navNow = this.navMode(), navStyle = this.navIcons() ? 'icons' : 'standard';
     const navBtn = (key,label,glyph) => `<button class="preset" data-act="nav-mode" data-mode="${key}" aria-pressed="${navNow === key}">${icon(glyph)}${T(label)}</button>`;
     const animNow = this.animMode();
     this.renderPageScene('settings','Wygląd Aury',T('Ten ekran'),'',[
@@ -11627,6 +11641,7 @@ class AuraDomu extends HTMLElement {
       <p class="note-line set-label">${T('Język')}</p>${this.pickButton('lang','lang-pick')}
       <p class="note-line set-label">${T('Zegar')}</p><div class="modes">${[['auto','Jak w Home Assistant'],['24','24 h'],['12','12 h (AM/PM)']].map(([k,l])=>`<button class="preset" data-act="clock-mode" data-mode="${k}" aria-pressed="${this.clockMode() === k}">${icon('clock')}${escapeHTML(T(l))}</button>`).join('')}</div>
       <p class="note-line set-label">${T('Menu')}</p><div class="modes">${navBtn('top','Górne','arrow')}${navBtn('side','Boczne','rooms')}${navBtn('bottom','Dolne','more')}</div>
+      <p class="note-line set-label">${T('Wygląd menu')}</p><div class="modes">${[['standard','Standardowy'],['icons','Tylko ikony']].map(([k,l])=>`<button class="preset" data-act="nav-style" data-mode="${k}" aria-pressed="${navStyle === k}">${T(l)}</button>`).join('')}</div>
       <p class="note-line set-label">${T('Animacje')}</p><div class="modes">${anim('on','Zawsze','spark')}${anim('idle',this.idleDelay() < 6e4 ? T('Stop po {n} s bez dotyku',{n:Math.round(this.idleDelay() / 1000)}) : T('Stop po {n} min bez dotyku',{n:number.format(this.idleDelay() / 6e4)}),'clock')}${anim('off','Wyłączone','power')}</div>
       <p class="note-line set-label">${T('Pełny ekran (bez paska i menu Home Assistanta)')}</p><div class="modes">${['on','off'].map(k=>`<button class="preset" data-act="kiosk-mode" data-mode="${k}" aria-pressed="${this.kioskOn() === (k === 'on')}">${icon(k === 'on' ? 'spark' : 'power')}${T(k === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>
       <p class="note-line">${T('Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.')}</p>
@@ -12219,7 +12234,7 @@ class AuraDomu extends HTMLElement {
   /* ---------- nawigacja ---------- */
   // ustawienia tego ekranu (motyw, język, menu, animacje, zakładki) wracają do domyślnych; ustawienia konta HA bez zmian
   resetScreen() {
-    for (const k of ['theme','lang','nav','anim','tabs','taborder','header','scale','home-cols','cards','roommenu','mediapins','kiosk','saver','saver-style']) try { localStorage.removeItem(`aura-domu:${k}`); } catch {}
+    for (const k of ['theme','lang','nav','nav-style','anim','tabs','taborder','header','scale','home-cols','cards','roommenu','mediapins','kiosk','saver','saver-style']) try { localStorage.removeItem(`aura-domu:${k}`); } catch {}
     this.pageHeroSizes = undefined;
     for (const page of resizableHeroTabs) {
       try { localStorage.removeItem(`aura-domu:hero-size:${page}`); } catch {}
@@ -12369,8 +12384,8 @@ class AuraDomu extends HTMLElement {
     }
     if (act === 'nav-more') { this.navOpen = !this.navOpen; this.queue(); }
     if (act === 'clock-mode') { try { localStorage.setItem('aura-domu:clock',button.dataset.mode); } catch {} this.tick?.(); this.queue(); }
-    if (act === 'nav-mode') {
-      try { localStorage.setItem('aura-domu:nav',button.dataset.mode); } catch {}
+    if (act === 'nav-mode' || act === 'nav-style') {
+      try { localStorage.setItem(act === 'nav-mode' ? 'aura-domu:nav' : 'aura-domu:nav-style',button.dataset.mode); } catch {}
       this.revealedTab = null;
       this.queue();
     }

@@ -129,6 +129,32 @@ test('partial screen import merges known nested maps and undo restores them', ()
   assert.deepEqual(JSON.parse(c.backupText()).screen,local);
 });
 
+test('navigation appearance is local, independent of position, validated and reversible', () => {
+  const {c,storage} = setup();
+  assert.equal(c.navIcons(),false);
+  for (const mode of ['top','side','bottom']) {
+    storage.set('aura-domu:nav',mode);
+    for (const style of ['icons','standard']) {
+      const button = {dataset:{act:'nav-style',mode:style},closest:()=>null};
+      c.click({target:{closest:s=>s === 'button' ? button : null},preventDefault(){},stopPropagation(){}});
+      assert.equal(c.navMode(),mode);
+      assert.equal(c.navIcons(),style === 'icons');
+      assert.equal(JSON.parse(c.backupText()).screen['nav-style'],style);
+    }
+  }
+  assert.equal(c.importPrefs(JSON.stringify({...account,screen:{'nav-style':'bad'}})),false);
+  const icons = JSON.stringify({...account,screen:{'nav-style':'icons'}});
+  assert.ok(c.importPrefs(icons));
+  assert.equal(c.navIcons(),true);
+  assert.equal(c.navMode(),'bottom');
+  c.undoImport();
+  assert.equal(c.navIcons(),false);
+  assert.ok(c.importPrefs(icons));
+  c.resetScreen();
+  assert.equal(storage.has('aura-domu:nav-style'),false);
+  assert.equal(c.navIcons(),false);
+});
+
 test('a full export replaces sparse maps without retaining stale entries and supports undo', () => {
   const source = withScreen(subset), target = withScreen(local);
   assert.ok(target.importPrefs(source.backupText()));
