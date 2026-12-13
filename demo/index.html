@@ -21,8 +21,21 @@ const now = Date.now(), H = 3600e3, D = 864e5;
 const iso = t => new Date(t).toISOString();
 const day = n => new Date(now + n * D).toLocaleDateString('en-CA');
 const hour = new Date().getHours();
-function build(lang) {
-const L = (pl, en) => lang === 'en' ? en : pl;
+async function demoLabels(lang) {
+  if (lang === 'pl' || lang === 'en') return {};
+  try {
+    const response = await fetch(`../i18n/${lang}.json`);
+    const {strings, demo} = await response.json();
+    return {...strings, ...demo, F1: 'F1', AQI: 'AQI', 'm³': 'm³'};
+  } catch { return {}; }
+}
+
+function build(lang, labels) {
+const L = (pl, en, ...keys) => {
+  if (lang === 'pl') return pl;
+  if (!keys.length) return labels[pl] || en;
+  return keys.every(k => labels[k]) ? keys.map(k => labels[k]).join(' · ') : en;
+};
 const S = {};
 const put = (id, state, attributes = {}) => { S[id] = {entity_id: id, state: String(state), attributes, last_changed: iso(now - 20 * 60e3), last_updated: iso(now)}; };
 const sens = (id, v, unit, dc, name) => put(id, v, {unit_of_measurement: unit, device_class: dc, friendly_name: name});
@@ -66,11 +79,11 @@ const cal = {
     {summary: L('Przegląd projektu', 'Project review'), start: {dateTime: atT(3, 14)}, end: {dateTime: atT(3, 15, 30)}},
   ],
 };
-put('media_player.salon_tv', 'playing', {friendly_name: L('Telewizor', 'TV'), media_title: L('Formuła 1 · kwalifikacje', 'Formula 1 · qualifying'), supported_features: 152463});
+put('media_player.salon_tv', 'playing', {friendly_name: L('Telewizor', 'TV'), media_title: L('Formuła 1 · kwalifikacje', 'Formula 1 · qualifying', 'F1', 'Kwalifikacje'), supported_features: 152463});
 put('media_player.kuchnia_glosnik', 'paused', {friendly_name: L('Głośnik', 'Speaker'), media_title: L('Poranne radio', 'Morning radio'), supported_features: 152463});
 
 // --- jakość powietrza (stacja w stylu GIOŚ) ---
-put('sensor.stacja_aqi', 'good', {friendly_name: L('Indeks jakości powietrza', 'Air quality index'), device_class: 'enum', options: ['very_good', 'good', 'moderate', 'sufficient', 'bad', 'very_bad']});
+put('sensor.stacja_aqi', 'good', {friendly_name: L('Indeks jakości powietrza', 'Air quality index', 'Jakość powietrza', 'AQI'), device_class: 'enum', options: ['very_good', 'good', 'moderate', 'sufficient', 'bad', 'very_bad']});
 sens('sensor.stacja_pm2_5', 18.4, 'µg/m³', 'pm25', 'PM2.5');
 sens('sensor.stacja_pm10', 31.2, 'µg/m³', 'pm10', 'PM10');
 sens('sensor.stacja_no2', 22.5, 'µg/m³', 'nitrogen_dioxide', 'NO₂');
@@ -79,10 +92,10 @@ sens('sensor.stacja_so2', 3.6, 'µg/m³', 'sulphur_dioxide', 'SO₂');
 if (q.has('own_tab')) put('script.podlewanie', 'off', {friendly_name: L('Podlej ogród', 'Water the garden')});
 if (q.has('own_tab')) put('sensor.ogrod_wilgotnosc', '41', {friendly_name: L('Wilgotność gleby', 'Soil moisture'), unit_of_measurement: '%', device_class: 'moisture'});
 // --- rolety, brama, zamek, domownicy ---
-put('cover.salon_roleta', 'open', {friendly_name: L('Roleta', 'Blind'), current_position: 60, supported_features: 15});
-put('cover.salon_taras', 'open', {friendly_name: L('Roleta tarasowa', 'Patio blind'), current_position: 100, supported_features: 15});
-put('cover.sypialnia_roleta', 'closed', {friendly_name: L('Roleta', 'Blind'), current_position: 0, supported_features: 15});
-put('cover.dziecko_roleta', 'open', {friendly_name: L('Roleta', 'Blind'), current_position: 35, supported_features: 15});
+put('cover.salon_roleta', 'open', {friendly_name: L('Roleta', 'Blind'), device_class: 'blind', current_position: 60, supported_features: 15});
+put('cover.salon_taras', 'open', {friendly_name: L('Roleta tarasowa', 'Patio blind'), device_class: 'blind', current_position: 100, supported_features: 15});
+put('cover.sypialnia_roleta', 'closed', {friendly_name: L('Roleta', 'Blind'), device_class: 'blind', current_position: 0, supported_features: 15});
+put('cover.dziecko_roleta', 'open', {friendly_name: L('Roleta', 'Blind'), device_class: 'blind', current_position: 35, supported_features: 15});
 put('cover.brama', 'closed', {friendly_name: L('Brama wjazdowa', 'Driveway gate'), device_class: 'gate', supported_features: 11});
 put('lock.drzwi_wejsciowe', 'locked', {friendly_name: L('Drzwi wejściowe', 'Front door')});
 put('person.ania', 'home', {friendly_name: L('Ania', 'Anna'), device_trackers: ['device_tracker.telefon_ani']});
@@ -90,35 +103,36 @@ put('person.tomek', 'home', {friendly_name: L('Tomek', 'Tom'), device_trackers: 
 put('person.zosia', 'home', {friendly_name: L('Zosia', 'Sophie')});
 put('person.babcia', L('Praca', 'Work'), {friendly_name: L('Babcia', 'Grandma'), device_trackers: ['device_tracker.telefon_babci']});
 // --- telefony z aplikacją Home Assistant (zakładka Osoby): bateria, stan ładowania, adres z geokodowania ---
-const geo = (id, street, no, city, country) => put(id, `${street} ${no}, ${city}, ${country}`, {friendly_name: 'Geocoded location', Thoroughfare: street, 'Sub Thoroughfare': no, Locality: city, Country: country});
+const countryName = lang === 'pl' ? 'Polska' : new Intl.DisplayNames([lang], {type:'region'}).of('GB');
+const geo = (id, street, no, city, country) => put(id, `${street} ${no}, ${city}, ${country}`, {friendly_name: L('Lokalizacja', 'Geocoded location'), Thoroughfare: street, 'Sub Thoroughfare': no, Locality: city, Country: country});
 put('device_tracker.telefon_ani', 'home', {source_type: 'gps'});
 sens('sensor.telefon_ani_battery_level', 78, '%', 'battery', L('Bateria', 'Battery'));
 put('sensor.telefon_ani_battery_state', 'discharging', {});
-geo('sensor.telefon_ani_geocoded_location', L('Ogrodowa', 'Garden Lane'), '12', L('Kraków', 'Oxford'), L('Polska', 'United Kingdom'));
+geo('sensor.telefon_ani_geocoded_location', L('Ogrodowa', 'Garden Lane'), '12', L('Kraków', 'Oxford'), countryName);
 put('device_tracker.telefon_tomka', 'home', {source_type: 'gps'});
 sens('sensor.telefon_tomka_battery_level', 23, '%', 'battery', L('Bateria', 'Battery'));
 put('sensor.telefon_tomka_battery_state', 'charging', {});
-geo('sensor.telefon_tomka_geocoded_location', L('Ogrodowa', 'Garden Lane'), '12', L('Kraków', 'Oxford'), L('Polska', 'United Kingdom'));
+geo('sensor.telefon_tomka_geocoded_location', L('Ogrodowa', 'Garden Lane'), '12', L('Kraków', 'Oxford'), countryName);
 put('device_tracker.telefon_babci', 'not_home', {source_type: 'gps', battery_level: 64});
-geo('sensor.telefon_babci_geocoded_location', L('Rynek Główny', 'High Street'), '3', L('Kraków', 'Oxford'), L('Polska', 'United Kingdom'));
+geo('sensor.telefon_babci_geocoded_location', L('Rynek Główny', 'High Street'), '3', L('Kraków', 'Oxford'), countryName);
 // --- zwierzęta (zakładka Osoby): kot z lokalizatorem GPS i pies z klapką ---
-put('device_tracker.mruczek', 'not_home', {friendly_name: L('Mruczek Tracker', 'Whiskers Tracker'), source_type: 'gps', latitude: 50.06, longitude: 19.94, battery_level: 72});
+put('device_tracker.mruczek', 'not_home', {friendly_name: lang === 'pl' ? 'Mruczek Tracker' : lang === 'en' ? 'Whiskers Tracker' : 'Whiskers', source_type: 'gps', latitude: 50.06, longitude: 19.94, battery_level: 72});
 put('binary_sensor.burek', 'on', {friendly_name: L('Burek', 'Rex'), device_class: 'presence'});
 sens('sensor.ania_heart_rate', 64, 'bpm', null, L('Tętno', 'Heart rate'));
 sens('sensor.ania_oxygen_saturation', 98, '%', null, 'SpO₂');
 sens('sensor.ania_daily_steps', 6240, null, null, L('Kroki', 'Steps'));
 put('camera.wejscie', 'idle', {friendly_name: L('Wejście', 'Entrance'), entity_picture: 'cam-entrance.svg'});
-put('camera.salon', 'idle', {friendly_name: L('Kamera salon', 'Living room camera'), entity_picture: 'cam-living.svg'});
+put('camera.salon', 'idle', {friendly_name: L('Kamera salon', 'Living room camera', 'Salon', 'kamera'), entity_picture: 'cam-living.svg'});
 
 // --- czujniki pokojowe ---
-sens('sensor.salon_temperatura', 21.6, '°C', 'temperature', L('Salon temperatura', 'Living room temperature'));
-sens('sensor.salon_wilgotnosc', 46, '%', 'humidity', L('Salon wilgotność', 'Living room humidity'));
-sens('sensor.kuchnia_temperatura', 22.4, '°C', 'temperature', L('Kuchnia temperatura', 'Kitchen temperature'));
-sens('sensor.kuchnia_wilgotnosc', 41, '%', 'humidity', L('Kuchnia wilgotność', 'Kitchen humidity'));
-sens('sensor.dziecko_temperatura', 21.2, '°C', 'temperature', L('Pokój dziecka temperatura', "Kids' room temperature"));
-sens('sensor.dziecko_wilgotnosc', 52, '%', 'humidity', L('Pokój dziecka wilgotność', "Kids' room humidity"));
-sens('sensor.lazienka_temperatura', 23.8, '°C', 'temperature', L('Łazienka temperatura', 'Bathroom temperature'));
-sens('sensor.lazienka_wilgotnosc', 64, '%', 'humidity', L('Łazienka wilgotność', 'Bathroom humidity'));
+sens('sensor.salon_temperatura', 21.6, '°C', 'temperature', L('Salon temperatura', 'Living room temperature', 'Salon', 'Temperatura'));
+sens('sensor.salon_wilgotnosc', 46, '%', 'humidity', L('Salon wilgotność', 'Living room humidity', 'Salon', 'Wilgotność'));
+sens('sensor.kuchnia_temperatura', 22.4, '°C', 'temperature', L('Kuchnia temperatura', 'Kitchen temperature', 'Kuchnia', 'Temperatura'));
+sens('sensor.kuchnia_wilgotnosc', 41, '%', 'humidity', L('Kuchnia wilgotność', 'Kitchen humidity', 'Kuchnia', 'Wilgotność'));
+sens('sensor.dziecko_temperatura', 21.2, '°C', 'temperature', L('Pokój dziecka temperatura', "Kids' room temperature", 'Pokój dziecka', 'Temperatura'));
+sens('sensor.dziecko_wilgotnosc', 52, '%', 'humidity', L('Pokój dziecka wilgotność', "Kids' room humidity", 'Pokój dziecka', 'Wilgotność'));
+sens('sensor.lazienka_temperatura', 23.8, '°C', 'temperature', L('Łazienka temperatura', 'Bathroom temperature', 'Łazienka', 'Temperatura'));
+sens('sensor.lazienka_wilgotnosc', 64, '%', 'humidity', L('Łazienka wilgotność', 'Bathroom humidity', 'Łazienka', 'Wilgotność'));
 sens('sensor.salon_pm25', 8, 'µg/m³', 'pm25', L('Pyły PM2.5', 'PM2.5'));
 sens('sensor.oczyszczacz_filtr', 72, '%', null, L('Filtr', 'Filter'));
 
@@ -133,67 +147,69 @@ put('climate.sypialnia_klima', 'cool', {friendly_name: L('Klimatyzacja', 'Air co
 put('sensor.pralka_status', L('Pranie', 'Washing'), {friendly_name: L('Pralka', 'Washer')});
 put('sensor.pralka_pozostalo', '42', {unit_of_measurement: 'min', friendly_name: L('Pozostało', 'Remaining')});
 put('sensor.pralka_temperatura', '40', {unit_of_measurement: '°C', friendly_name: L('Temperatura', 'Temperature')});
-put('sensor.suszarka_status', L('Gotowa', 'Ready'), {friendly_name: L('Suszarka', 'Dryer')});
+put('sensor.suszarka_status', L('Gotowa', 'Ready', 'Gotowe'), {friendly_name: L('Suszarka', 'Dryer')});
 
 // --- ochrona ---
 put('select.ochrona', 'Home', {friendly_name: L('Tryb ochrony', 'Security mode'), options: ['Home', 'Away', 'Disarmed']});
-for (const [id, name] of [['salon', L('Salon', 'Living room')], ['kuchnia', L('Kuchnia', 'Kitchen')], ['dziecko', L('Pokój dziecka', "Kids' room")]]) bin(`binary_sensor.${id}_okno`, false, 'window', `${L(L('Okno', 'Window'), 'Window')} · ${name}`);
+for (const [id, name] of [['salon', L('Salon', 'Living room')], ['kuchnia', L('Kuchnia', 'Kitchen')], ['dziecko', L('Pokój dziecka', "Kids' room")]]) bin(`binary_sensor.${id}_okno`, false, 'window', `${L('Okno', 'Window')} · ${name}`);
 for (const [id, name] of [['kuchnia', L('Pod zlewem', 'Under the sink')], ['pralnia', L('Pralka', 'Washer')], ['lazienka', L('Prysznic', 'Shower')]]) bin(`binary_sensor.${id}_zalanie`, false, 'moisture', name);
 bin('binary_sensor.czujnik_czadu', false, 'carbon_monoxide', L('Czujnik czadu', 'CO detector'));
 bin('binary_sensor.lazienka_ruch', true, 'occupancy', L('Łazienka', 'Bathroom'));
 bin('binary_sensor.korytarz_ruch', false, 'motion', L('Korytarz', 'Hallway'));
-bin('binary_sensor.wejscie_ruch', false, 'motion', L('Wejście · ruch', 'Entrance · motion'));
-bin('binary_sensor.wejscie_osoba', false, 'occupancy', L('Wejście · osoba', 'Entrance · person'));
-for (const [id, v] of [['okno_kuchnia', 87], ['okno_salon', 64], ['czujnik_czadu', 92], ['zalanie_pralka', 15]]) sens(`sensor.${id}_bateria`, v, '%', 'battery', id);
+bin('binary_sensor.wejscie_ruch', false, 'motion', L('Wejście · ruch', 'Entrance · motion', 'Wejście', 'Ruch'));
+bin('binary_sensor.wejscie_osoba', false, 'occupancy', L('Wejście · osoba', 'Entrance · person', 'Wejście', 'Osoba'));
+for (const [id, v, sensor] of [['okno_kuchnia', 87, 'kuchnia_okno'], ['okno_salon', 64, 'salon_okno'], ['czujnik_czadu', 92, 'czujnik_czadu'], ['zalanie_pralka', 15, 'pralnia_zalanie']]) {
+  sens(`sensor.${id}_bateria`, v, '%', 'battery', `${S['binary_sensor.' + sensor].attributes.friendly_name} · ${L('Bateria', 'Battery')}`);
+}
 
 // --- energia ---
-sens('sensor.dom_moc', 1240, 'W', 'power', L('Pobór mocy', 'Power draw'));
+sens('sensor.dom_moc', 1240, 'W', 'power', L('Pobór mocy', 'Power draw', 'Pobór prądu'));
 sens('sensor.prad_dzis', 9.8, 'kWh', 'energy', L('Prąd dziś', 'Electricity today'));
 sens('sensor.gaz_dzis', 18.4, 'kWh', 'energy', L('Gaz dziś', 'Gas today'));
 // ?heat_pump: pompa ciepła (#78) z przykładowymi danymi na zakładce Ogrzewanie
 if (q.has('heat_pump')) {
-  put('sensor.pc_stan', 'heating', {device_class: 'enum', friendly_name: L('Pompa ciepła Stan', 'Heat pump Status')});
-  sens('sensor.pc_moc', 1450, 'W', 'power', L('Pompa ciepła Moc', 'Heat pump Power'));
-  sens('sensor.pc_modulacja', 46, '%', undefined, L('Pompa ciepła Modulacja', 'Heat pump Modulation'));
-  sens('sensor.pc_zasilanie', 34.5, '°C', 'temperature', L('Pompa ciepła Zasilanie', 'Heat pump Flow temperature'));
-  sens('sensor.pc_powrot', 29.8, '°C', 'temperature', L('Pompa ciepła Powrót', 'Heat pump Return temperature'));
-  sens('sensor.pc_zasilanie_zadane', 35, '°C', 'temperature', L('Pompa ciepła Zasilanie zadane', 'Heat pump Flow setpoint'));
+  put('sensor.pc_stan', 'heating', {device_class: 'enum', friendly_name: L('Pompa ciepła Stan', 'Heat pump Status', 'Pompa ciepła', 'Stan')});
+  sens('sensor.pc_moc', 1450, 'W', 'power', L('Pompa ciepła Moc', 'Heat pump Power', 'Pompa ciepła', 'Moc'));
+  sens('sensor.pc_modulacja', 46, '%', undefined, L('Pompa ciepła Modulacja', 'Heat pump Modulation', 'Pompa ciepła', 'Modulacja'));
+  sens('sensor.pc_zasilanie', 34.5, '°C', 'temperature', L('Pompa ciepła Zasilanie', 'Heat pump Flow temperature', 'Pompa ciepła', 'Temperatura zasilania'));
+  sens('sensor.pc_powrot', 29.8, '°C', 'temperature', L('Pompa ciepła Powrót', 'Heat pump Return temperature', 'Pompa ciepła', 'Temperatura powrotu'));
+  sens('sensor.pc_zasilanie_zadane', 35, '°C', 'temperature', L('Pompa ciepła Zasilanie zadane', 'Heat pump Flow setpoint', 'Pompa ciepła', 'Zadana temperatura zasilania'));
   put('water_heater.pc_cwu', 'eco', {friendly_name: L('Ciepła woda', 'Hot water'), current_temperature: 48, temperature: 50, operation_mode: 'eco'});
-  sens('sensor.pc_prad_dzis', 7.8, 'kWh', 'energy', L('Pompa ciepła Prąd dziś', 'Heat pump Electricity today'));
-  sens('sensor.pc_cieplo_dzis', 31.2, 'kWh', 'energy', L('Pompa ciepła Ciepło dziś', 'Heat pump Heat today'));
-  bin('binary_sensor.pc_odszranianie', false, undefined, L('Pompa ciepła Odszranianie', 'Heat pump Defrost'));
-  bin('binary_sensor.pc_grzalka', false, undefined, L('Pompa ciepła Grzałka', 'Heat pump Backup heater'));
-  bin('binary_sensor.pc_usterka', false, 'problem', L('Pompa ciepła Usterka', 'Heat pump Fault'));
+  sens('sensor.pc_prad_dzis', 7.8, 'kWh', 'energy', L('Pompa ciepła Prąd dziś', 'Heat pump Electricity today', 'Pompa ciepła', 'Prąd dziś'));
+  sens('sensor.pc_cieplo_dzis', 31.2, 'kWh', 'energy', L('Pompa ciepła Ciepło dziś', 'Heat pump Heat today', 'Pompa ciepła', 'Ciepło dziś'));
+  bin('binary_sensor.pc_odszranianie', false, undefined, L('Pompa ciepła Odszranianie', 'Heat pump Defrost', 'Pompa ciepła', 'Odszranianie'));
+  bin('binary_sensor.pc_grzalka', false, undefined, L('Pompa ciepła Grzałka', 'Heat pump Backup heater', 'Pompa ciepła', 'Grzałka elektryczna'));
+  bin('binary_sensor.pc_usterka', false, 'problem', L('Pompa ciepła Usterka', 'Heat pump Fault', 'Pompa ciepła', 'Usterka'));
 }
-sens('sensor.gaz_m3', 1.7, 'm³', 'gas', L('Gaz dziś m³', 'Gas today m³'));
+sens('sensor.gaz_m3', 1.7, 'm³', 'gas', L('Gaz dziś m³', 'Gas today m³', 'Gaz dziś', 'm³'));
 sens('sensor.woda_wczoraj', 210, 'L', 'water', L('Woda wczoraj', 'Water yesterday'));
-sens('sensor.pralka_energia', 0.8, 'kWh', 'energy', L('Pralka dziś', 'Washer today'));
-sens('sensor.pralka_moc', 410, 'W', 'power', L('Pralka moc', 'Washer power'));
-sens('sensor.lodowka_energia', 1.1, 'kWh', 'energy', L('Lodówka dziś', 'Fridge today'));
+sens('sensor.pralka_energia', 0.8, 'kWh', 'energy', L('Pralka dziś', 'Washer today', 'Pralka', 'Dziś'));
+sens('sensor.pralka_moc', 410, 'W', 'power', L('Pralka moc', 'Washer power', 'Pralka', 'Moc'));
+sens('sensor.lodowka_energia', 1.1, 'kWh', 'energy', L('Lodówka dziś', 'Fridge today', 'Lodówka', 'Dziś'));
 // fotowoltaika i magazyn energii (panel Energia HA): dom = sieć + PV + magazyn = −510 + 2400 − 650 = 1240 W
-sens('sensor.siec_moc', -510, 'W', 'power', L('Sieć moc', 'Grid power'));
-sens('sensor.pv_moc', 2.4, 'kW', 'power', L('Fotowoltaika moc', 'Solar power'));
+sens('sensor.siec_moc', -510, 'W', 'power', L('Sieć moc', 'Grid power', 'Sieć – moc'));
+sens('sensor.pv_moc', 2.4, 'kW', 'power', L('Fotowoltaika moc', 'Solar power', 'Panele – moc'));
 // prognoza PV jak z Forecast.Solar (Aura rozpoznaje te nazwy także bez rejestru)
-sens('sensor.energy_production_today', 18.4, 'kWh', 'energy', L('Prognoza produkcji dziś', 'Estimated energy production - today'));
-sens('sensor.energy_production_today_remaining', 6.8, 'kWh', 'energy', L('Prognoza produkcji reszta dnia', 'Estimated energy production - remaining today'));
-sens('sensor.energy_production_tomorrow', 21.7, 'kWh', 'energy', L('Prognoza produkcji jutro', 'Estimated energy production - tomorrow'));
-sens('sensor.power_production_now', 2600, 'W', 'power', L('Prognoza mocy teraz', 'Estimated power production - now'));
-sens('sensor.magazyn_moc', -650, 'W', 'power', L('Magazyn moc', 'Battery power'));
+sens('sensor.energy_production_today', 18.4, 'kWh', 'energy', L('Prognoza produkcji dziś', 'Estimated energy production - today', 'Prognoza PV na dziś'));
+sens('sensor.energy_production_today_remaining', 6.8, 'kWh', 'energy', L('Prognoza produkcji reszta dnia', 'Estimated energy production - remaining today', 'Prognoza PV', 'Pozostało'));
+sens('sensor.energy_production_tomorrow', 21.7, 'kWh', 'energy', L('Prognoza produkcji jutro', 'Estimated energy production - tomorrow', 'Prognoza PV na jutro'));
+sens('sensor.power_production_now', 2600, 'W', 'power', L('Prognoza mocy teraz', 'Estimated power production - now', 'Moc teraz wg prognozy'));
+sens('sensor.magazyn_moc', -650, 'W', 'power', L('Magazyn moc', 'Battery power', 'Magazyn – moc'));
 // ?split_power: falownik z osobnymi dodatnimi czujnikami (pobór/oddawanie, ładowanie/rozładowanie), #87
-if (q.has('split_power')) { sens('sensor.falownik_pobor', 0, 'W', 'power', L('Falownik pobór z sieci', 'Inverter import power')); sens('sensor.falownik_oddawanie', 510, 'W', 'power', L('Falownik oddawanie do sieci', 'Inverter export power'));
-  sens('sensor.falownik_ladowanie', 650, 'W', 'power', L('Falownik ładowanie', 'Inverter battery charging')); sens('sensor.falownik_rozladowanie', 0, 'W', 'power', L('Falownik rozładowanie', 'Inverter battery discharging')); }
+if (q.has('split_power')) { sens('sensor.falownik_pobor', 0, 'W', 'power', L('Falownik pobór z sieci', 'Inverter import power', 'Sieć – pobór (moc)')); sens('sensor.falownik_oddawanie', 510, 'W', 'power', L('Falownik oddawanie do sieci', 'Inverter export power', 'Sieć – oddawanie (moc)'));
+  sens('sensor.falownik_ladowanie', 650, 'W', 'power', L('Falownik ładowanie', 'Inverter battery charging', 'Magazyn – ładowanie (moc)')); sens('sensor.falownik_rozladowanie', 0, 'W', 'power', L('Falownik rozładowanie', 'Inverter battery discharging', 'Magazyn – rozładowanie (moc)')); }
 // ?alarms: kilka sekcji alarmu (np. Jablotron), #87
 if (q.has('alarms')) { put('alarm_control_panel.dom', 'armed_home', {friendly_name: L('Dom', 'House')}); put('alarm_control_panel.garaz', 'armed_away', {friendly_name: L('Garaż', 'Garage')}); put('alarm_control_panel.obwod', 'disarmed', {friendly_name: L('Obwód', 'Perimeter')}); }
 sens('sensor.magazyn_soc', 72, '%', 'battery', L('Magazyn energii', 'Home battery'));
 // samochód elektryczny podłączony do ładowarki, ładowanie zakończone (w HA rozpoznawany sam; demo nie ma rejestru, więc energy_page.ev)
-put('device_tracker.auto', 'home', {friendly_name: L('Auto', 'Car')});
-sens('sensor.auto_bateria', 58, '%', 'battery', L('Auto bateria', 'Car battery'));
-sens('sensor.auto_ladowanie_moc', 0, 'kW', 'power', L('Auto moc ładowania', 'Car charging power'));
-sens('sensor.auto_zasieg', 236, 'km', 'distance', L('Auto zasięg', 'Car range'));
-put('binary_sensor.auto_laduje', 'off', {friendly_name: L('Auto ładuje', 'Car charging'), device_class: 'battery_charging'});
+put('device_tracker.auto', 'home', {friendly_name: L('Auto', 'Car', 'Samochód')});
+sens('sensor.auto_bateria', 58, '%', 'battery', L('Auto bateria', 'Car battery', 'Samochód', 'Bateria'));
+sens('sensor.auto_ladowanie_moc', 0, 'kW', 'power', L('Auto moc ładowania', 'Car charging power', 'Samochód', 'Ładowanie', 'Moc'));
+sens('sensor.auto_zasieg', 236, 'km', 'distance', L('Auto zasięg', 'Car range', 'Samochód', 'Zasięg'));
+put('binary_sensor.auto_laduje', 'off', {friendly_name: L('Auto ładuje', 'Car charging', 'Samochód', 'Ładowanie'), device_class: 'battery_charging'});
 
 // --- pogoda i słońce ---
-put('weather.home', hour >= 7 && hour < 17 ? 'partlycloudy' : 'cloudy', {friendly_name: L('Dom', 'Home'), temperature: 7.4, temperature_unit: '°C', humidity: 71, dew_point: 2.3, pressure: 1016, pressure_unit: 'hPa', wind_speed: 14, wind_speed_unit: 'km/h', wind_bearing: 230, cloud_coverage: 55, uv_index: 1.2, precipitation_unit: 'mm', supported_features: 3, attribution: L('Dane przykładowe', 'Sample data')});
+put('weather.home', hour >= 7 && hour < 17 ? 'partlycloudy' : 'cloudy', {friendly_name: L('Dom', 'Home'), temperature: 7.4, temperature_unit: '°C', humidity: 71, dew_point: 2.3, pressure: 1016, pressure_unit: 'hPa', wind_speed: 14, wind_speed_unit: 'km/h', wind_bearing: 230, cloud_coverage: 55, uv_index: 1.2, precipitation_unit: 'mm', supported_features: 3, attribution: L('Dane przykładowe', 'Sample data', 'Dane demonstracyjne')});
 const night = hour < 7 || hour >= 17;
 put('sun.sun', night ? 'below_horizon' : 'above_horizon', {next_rising: iso(new Date().setHours(hour >= 7 ? 31 : 7, 18, 0, 0)), next_setting: iso(new Date().setHours(16, 24, 0, 0) + (hour >= 17 ? D : 0))});
 const conds = ['partlycloudy', 'cloudy', 'cloudy', 'rainy', 'rainy', 'cloudy', 'partlycloudy', 'sunny'];
@@ -201,20 +217,20 @@ const hourly = Array.from({length: 26}, (_, i) => { const t = new Date(now + i *
 const daily = [['partlycloudy', 9, 3, 0.2], ['rainy', 8, 4, 6.5], ['cloudy', 7, 2, 0], ['sunny', 10, 1, 0], ['partlycloudy', 11, 4, 0], ['rainy', 9, 5, 3.1]].map(([c, hi, lo, p], i) => ({datetime: new Date(now + i * D).toISOString(), condition: c, temperature: hi, templow: lo, precipitation: p}));
 
 // --- kosze (Waste Collection Schedule) ---
-put('sensor.waste_collection_schedule_bin', 'Black jutro', {friendly_name: L('Odbiór odpadów', 'Waste collection'), ...(q.has('bins_today') ? {[day(0)]: 'Green'} : {}), [day(1)]: 'Black, Brown', [day(8)]: 'Green', [day(15)]: 'Black', [day(22)]: 'Green, Brown'});
+put('sensor.waste_collection_schedule_bin', L('Czarny · jutro', 'Black · tomorrow', 'czarny', 'jutro'), {friendly_name: L('Odbiór odpadów', 'Waste collection'), ...(q.has('bins_today') ? {[day(0)]: 'Green'} : {}), [day(1)]: 'Black, Brown', [day(8)]: 'Green', [day(15)]: 'Black', [day(22)]: 'Green, Brown'});
 
 // --- sceny ---
-for (const [id, name] of [['wieczor', L('Wieczór', 'Evening')], ['film', L('Film', 'Movie')], ['dobranoc', L('Dobranoc', 'Good night')], ['wyjscie', L('Wyjście', 'Away')]]) put(`scene.${id}`, iso(now - (id === 'wieczor' ? 2 : 30) * H), {friendly_name: name});
+for (const [id, name] of [['wieczor', L('Wieczór', 'Evening')], ['film', L('Film', 'Movie')], ['dobranoc', L('Dobranoc', 'Good night')], ['wyjscie', L('Wyjście', 'Away', 'Poza domem')]]) put(`scene.${id}`, iso(now - (id === 'wieczor' ? 2 : 30) * H), {friendly_name: name});
 
 // --- piłka nożna (Team Tracker, ESPN) — przykładowe drużyny ---
 const fbAt = (days, h, m = 0) => { const t = new Date(); t.setDate(t.getDate() + days); t.setHours(h, m, 0, 0); return t.toISOString(); };
 const fbTeam = {sport: 'soccer', league: 'EPL', league_name: 'Premier League', team_abbr: 'NCL', team_name: 'Northfield', team_colors: ['#d4553f', '#ffffff'], team_homeaway: 'home'};
-put('sensor.team_tracker_northfield', 'PRE', {...fbTeam, friendly_name: 'Northfield', date: new Date(Date.now() + (1 * 3600 + 39 * 60 + 57) * 1000).toISOString(), kickoff_in: 'in 2 hours', venue: 'Riverside Park',
+put('sensor.team_tracker_northfield', 'PRE', {...fbTeam, friendly_name: 'Northfield', date: new Date(Date.now() + (1 * 3600 + 39 * 60 + 57) * 1000).toISOString(), kickoff_in: L('Za 2 godziny', 'in 2 hours'), venue: 'Riverside Park',
   opponent_abbr: 'HBR', opponent_name: 'Harbour City', opponent_colors: ['#5b8fd6', '#ffffff']});
 // drugi sport (fikcyjna drużyna futbolu amerykańskiego), mecz na żywo: pasek drużyn i informacje na żywo w zakładce Sport
 put('sensor.team_tracker_riverton', 'IN', {sport: 'football', league: 'NFL', league_name: 'NFL', friendly_name: 'Riverton Hawks', team_abbr: 'RVH', team_name: 'Riverton Hawks', team_id: '31', team_homeaway: 'home',
-  opponent_abbr: 'PHB', opponent_name: 'Port Harbor', opponent_id: '32', team_score: '17', opponent_score: '13', clock: '6:42 - 3rd', team_record: '9-4', date: fbAt(0, new Date().getHours() - 1),
-  down_distance_text: '3rd & 4 at PHB 38', possession: '31', last_play: '12-yard pass', team_win_probability: 0.64});
+  opponent_abbr: 'PHB', opponent_name: 'Port Harbor', opponent_id: '32', team_score: '17', opponent_score: '13', clock: lang === 'en' ? '6:42 - 3rd' : '6:42 · Q3', team_record: '9-4', date: fbAt(0, new Date().getHours() - 1),
+  down_distance_text: L('Trzecia próba, 4 jardy na linii PHB 38', '3rd & 4 at PHB 38'), possession: '31', last_play: L('Podanie na 12 jardów', '12-yard pass'), team_win_probability: 0.64});
 put('sensor.football_standings', '20', {friendly_name: L('Tabela ligi', 'League table'), round: 15, standings: [
   {rank: 1, team: 'Northfield', abbreviation: 'NCL', played: 15, points: 36}, {rank: 2, team: 'Harbour City', abbreviation: 'HBR', played: 15, points: 34},
   {rank: 3, team: 'Kingsbridge', abbreviation: 'KBR', played: 15, points: 32}, {rank: 4, team: 'Ashford United', abbreviation: 'ASU', played: 15, points: 27}, {rank: 5, team: 'Millbrook', abbreviation: 'MIL', played: 15, points: 25}]});
@@ -237,23 +253,23 @@ put('sensor.f1_driver_standings', '22', {round: '22', driver_standings: [drv(1, 
 put('sensor.f1_constructor_standings', '22', {round: '22', constructor_standings: [['mclaren', 'McLaren', 768], ['mercedes', 'Mercedes', 441], ['red_bull', 'Red Bull', 410], ['ferrari', 'Ferrari', 378], ['williams', 'Williams', 121]].map(([id, name, pts], i) => ({position: String(i + 1), points: String(pts), Constructor: {constructorId: id, name}}))});
 put('sensor.f1_last_race_results', 'Verstappen', {round: '22', circuit_country: 'Qatar', results: [{position: '1', driver: {code: 'VER'}, constructor: {name: 'Red Bull'}, time: '1:24:38.241'}, {position: '2', driver: {code: 'PIA'}, constructor: {name: 'McLaren'}, time: '+7.995'}, {position: '3', driver: {code: 'SAI'}, constructor: {name: 'Williams'}, time: '+22.665'}]});
 // własne komunikaty z szablonu (demo: ?own_notices)
-put('sensor.moje_komunikaty', '2', {friendly_name: L('Moje komunikaty', 'My notices'), notices: [{title: L('Ostrzeżenie przed burzą', 'Storm warning'), text: L('Porywy do 90 km/h, dziś do 18:00', 'Gusts up to 90 km/h, today until 18:00'), severity: 'alert', icon: 'storm'}, {title: L('Brama otwarta', 'Gate open'), text: L('Od 14 min', 'For 14 min'), severity: 'warning', icon: 'lock'}]});
+put('sensor.moje_komunikaty', '2', {friendly_name: L('Moje komunikaty', 'My notices', 'Własne komunikaty'), notices: [{title: L('Ostrzeżenie przed burzą', 'Storm warning'), text: L('Porywy do 90 km/h, dziś do 18:00', 'Gusts up to 90 km/h, today until 18:00'), severity: 'alert', icon: 'storm'}, {title: L('Brama otwarta', 'Gate open'), text: L('Od 14 min', 'For 14 min'), severity: 'warning', icon: 'lock'}]});
 put('sensor.f1_weather', '27', {circuit_locality: 'Yas Island', race_temperature: 27, race_weather_code: 1, race_precipitation_probability: 0, race_wind_speed: 4.2});
 
 const config = {
   type: 'custom:aura-domu', demo: true, language: q.get('lang') || 'auto', nav: q.get('nav') || 'top', title: 'Aura domu', weather_entity: 'weather.home', climate_entity: 'climate.salon', power_entity: 'sensor.dom_moc',
-  scenes: [{entity: 'scene.wieczor', name: L('Wieczór', 'Evening')}, {entity: 'scene.film', name: L('Film', 'Movie')}, {entity: 'scene.dobranoc', name: L('Dobranoc', 'Good night')}, {entity: 'scene.wyjscie', name: L('Wyjście', 'Away')}],
+  scenes: [{entity: 'scene.wieczor', name: L('Wieczór', 'Evening')}, {entity: 'scene.film', name: L('Film', 'Movie')}, {entity: 'scene.dobranoc', name: L('Dobranoc', 'Good night')}, {entity: 'scene.wyjscie', name: L('Wyjście', 'Away', 'Poza domem')}],
   rooms: [
     {id: 'salon', floor: L('Parter', 'Ground floor'), name: L('Salon', 'Living room'), subtitle: L('Ciepłe światło. Dobry odpoczynek.', 'Warm light. Good rest.'), temperature: 'sensor.salon_temperatura', humidity: 'sensor.salon_wilgotnosc',
       lights: [{entity: 'light.salon_sufit', name: L('Sufit', 'Ceiling')}, {entity: 'switch.salon_lampa', name: L('Lampa podłogowa', 'Floor lamp')}, {entity: 'switch.salon_tv_swiatlo', name: L('Światło TV', 'TV light')}],
       sockets: [{entity: 'switch.salon_gniazdko_lampa', name: L('Lampa do czytania', 'Reading lamp')}, {entity: 'switch.salon_gniazdko_tv', name: L('Gniazdko TV', 'TV socket')}],
-      climate: [{entity: 'climate.salon', name: L('Termostat', 'Thermostat')}], media: [{entity: 'media_player.salon_tv', name: L('Telewizor', 'TV')}], covers: [{entity: 'cover.salon_roleta', name: L('Roleta', 'Blind')}, {entity: 'cover.salon_taras', name: L('Roleta tarasowa', 'Patio blind')}], cameras: [{entity: 'camera.salon', name: L('Kamera', 'Camera')}],
+      climate: [{entity: 'climate.salon', name: L('Termostat', 'Thermostat')}], media: [{entity: 'media_player.salon_tv', name: L('Telewizor', 'TV')}], covers: [{entity: 'cover.salon_roleta', name: L('Roleta', 'Blind')}, {entity: 'cover.salon_taras', name: L('Roleta tarasowa', 'Patio blind')}], cameras: [{entity: 'camera.salon', name: L('Kamera', 'Camera', 'kamera')}],
       sensors: [{entity: 'sensor.salon_pm25', name: L('Pyły PM2.5', 'PM2.5'), type: 'pm'}, {entity: 'binary_sensor.salon_okno', name: L('Okno', 'Window'), type: 'window'}],
       devices: [{type: 'purifier', name: L('Oczyszczacz', 'Air purifier'), entity: 'fan.oczyszczacz', pm25: 'sensor.salon_pm25', filter: 'sensor.oczyszczacz_filtr'}, {type: 'vacuum', name: L('Robot sprzątający', 'Robot vacuum'), entity: 'vacuum.robot'}]},
     {id: 'kuchnia', floor: L('Parter', 'Ground floor'), name: L('Kuchnia', 'Kitchen'), subtitle: L('Serce domu.', 'Heart of the home.'), temperature: 'sensor.kuchnia_temperatura', humidity: 'sensor.kuchnia_wilgotnosc',
       lights: [{entity: 'switch.kuchnia_glowne', name: L('Światło główne', 'Main light')}, {entity: 'light.kuchnia_led', name: L('LED blat', 'Worktop LED')}, {entity: 'switch.kuchnia_okap', name: L('Okap', 'Cooker hood')}],
       climate: [{entity: 'climate.kuchnia_glowica', name: L('Głowica', 'Radiator valve')}], media: [{entity: 'media_player.kuchnia_glosnik', name: L('Głośnik', 'Speaker')}],
-      sensors: [{entity: 'binary_sensor.kuchnia_okno', name: L('Okno', 'Window'), type: 'window'}, {entity: 'binary_sensor.kuchnia_zalanie', name: L('Wyciek pod zlewem', 'Leak under the sink'), type: 'leak'}],
+      sensors: [{entity: 'binary_sensor.kuchnia_okno', name: L('Okno', 'Window'), type: 'window'}, {entity: 'binary_sensor.kuchnia_zalanie', name: L('Wyciek pod zlewem', 'Leak under the sink', 'Wyciek', 'Pod zlewem'), type: 'leak'}],
       devices: [{type: 'dishwasher', name: L('Zmywarka', 'Dishwasher'), status: 'sensor.zmywarka_status', remaining: 'sensor.zmywarka_pozostalo', progress: 'sensor.zmywarka_postep'}]},
     {id: 'sypialnia', floor: L('Piętro', 'First floor'), name: L('Sypialnia', 'Bedroom'), subtitle: L('Cisza i spokój.', 'Peace and quiet.'), temperature: 'climate.sypialnia_klima',
       lights: [{entity: 'switch.sypialnia_glowne', name: L('Światło', 'Light')}, {entity: 'light.sypialnia_nocna', name: L('Lampka nocna', 'Bedside lamp')}],
@@ -263,25 +279,25 @@ const config = {
       climate: [{entity: 'climate.dziecko_glowica', name: L('Głowica', 'Radiator valve')}], covers: [{entity: 'cover.dziecko_roleta', name: L('Roleta', 'Blind')}], sensors: [{entity: 'binary_sensor.dziecko_okno', name: L('Okno', 'Window'), type: 'window'}]},
     {id: 'lazienka', floor: L('Piętro', 'First floor'), name: L('Łazienka', 'Bathroom'), subtitle: L('Świeże powietrze.', 'Fresh air.'), temperature: 'sensor.lazienka_temperatura', humidity: 'sensor.lazienka_wilgotnosc',
       lights: [{entity: 'switch.lazienka_glowne', name: L('Światło', 'Light')}, {entity: 'switch.lazienka_wentylator', name: L('Wentylator', 'Extractor fan'), type: 'fan'}],
-      sensors: [{entity: 'binary_sensor.lazienka_ruch', name: L('Obecność', 'Presence'), type: 'motion'}, {entity: 'binary_sensor.lazienka_zalanie', name: L('Wyciek · prysznic', 'Leak · shower'), type: 'leak'}]},
+      sensors: [{entity: 'binary_sensor.lazienka_ruch', name: L('Obecność', 'Presence'), type: 'motion'}, {entity: 'binary_sensor.lazienka_zalanie', name: L('Wyciek · prysznic', 'Leak · shower', 'Wyciek', 'Prysznic'), type: 'leak'}]},
     {id: 'pralnia', floor: L('Parter', 'Ground floor'), name: L('Pralnia', 'Laundry'), subtitle: L('Pranie pod kontrolą.', 'Laundry under control.'),
-      sensors: [{entity: 'binary_sensor.pralnia_zalanie', name: L('Wyciek · pralka', 'Leak · washer'), type: 'leak'}],
+      sensors: [{entity: 'binary_sensor.pralnia_zalanie', name: L('Wyciek · pralka', 'Leak · washer', 'Wyciek', 'Pralka'), type: 'leak'}],
       devices: [{type: 'washer', name: L('Pralka', 'Washer'), status: 'sensor.pralka_status', remaining: 'sensor.pralka_pozostalo', temperature: 'sensor.pralka_temperatura'}, {type: 'dryer', name: L('Suszarka', 'Dryer'), status: 'sensor.suszarka_status'}]},
   ],
-  climate: [{entity: 'climate.salon', name: L('Termostat · salon', 'Thermostat · living room')}, {entity: 'climate.sypialnia_klima', name: L('Klimatyzacja · sypialnia', 'Air conditioner · bedroom')}],
+  climate: [{entity: 'climate.salon', name: L('Termostat · salon', 'Thermostat · living room', 'Termostat', 'Salon')}, {entity: 'climate.sypialnia_klima', name: L('Klimatyzacja · sypialnia', 'Air conditioner · bedroom', 'Klimatyzacja', 'Sypialnia')}],
   // ?heating=rooms: mieszkanie bez kotła (same głowice), do zrzutu ekranu zakładki Ogrzewanie w mieszkaniu
   heating_page: {...(q.get('heating') === 'rooms' ? {system: 'rooms'} : {}), ...(q.get('heat_hide') ? {hide_tiles: q.get('heat_hide').split(',')} : {}), ...(q.has('boiler_control') ? {boiler: 'switch.kociol', boiler_control: true} : {}), source: 'climate.salon', source_name: L('Termostat', 'Thermostat'), ...(q.get('heat_pump') === 'auto' ? {heat_pump: {}} : q.has('heat_pump') ? {heat_pump: {status: 'sensor.pc_stan', power: 'sensor.pc_moc', modulation: 'sensor.pc_modulacja', flow_temp: 'sensor.pc_zasilanie', return_temp: 'sensor.pc_powrot', flow_target: 'sensor.pc_zasilanie_zadane', hot_water: 'water_heater.pc_cwu', energy_today: 'sensor.pc_prad_dzis', heat_today: 'sensor.pc_cieplo_dzis', defrost: 'binary_sensor.pc_odszranianie', aux_heater: 'binary_sensor.pc_grzalka', fault: 'binary_sensor.pc_usterka'}} : {boiler_name: L('Kocioł', 'Boiler')}), comfort: {main: 22, rooms: 21.5}, eco: {rooms: 18}, boost: 1,
     rooms: q.has('no_rooms') ? [] : [{name: L('Salon', 'Living room'), climate: 'climate.salon', sub: L('Termostat', 'Thermostat'), humidity: 'sensor.salon_wilgotnosc'}, {name: L('Kuchnia', 'Kitchen'), climate: 'climate.kuchnia_glowica', humidity: 'sensor.kuchnia_wilgotnosc'}, {name: L('Pokój dziecka', "Kids' room"), climate: 'climate.dziecko_glowica', humidity: 'sensor.dziecko_wilgotnosc'}]},
-  energy_page: {...(q.has('split_power') ? {grid_import_power: 'sensor.falownik_pobor', grid_export_power: 'sensor.falownik_oddawanie', battery_charge_power: 'sensor.falownik_ladowanie', battery_discharge_power: 'sensor.falownik_rozladowanie'} : {}), power: 'sensor.dom_moc', ev: [{name: L('Auto', 'Car'), soc: 'sensor.auto_bateria', power: 'sensor.auto_ladowanie_moc', range: 'sensor.auto_zasieg', charging: 'binary_sensor.auto_laduje'}], el_today: 'sensor.prad_dzis', ...(q.has('heat_pump') ? {} : {gas_today_kwh: 'sensor.gaz_dzis', gas_today_m3: 'sensor.gaz_m3'}), water_yday: 'sensor.woda_wczoraj',
+  energy_page: {...(q.has('split_power') ? {grid_import_power: 'sensor.falownik_pobor', grid_export_power: 'sensor.falownik_oddawanie', battery_charge_power: 'sensor.falownik_ladowanie', battery_discharge_power: 'sensor.falownik_rozladowanie'} : {}), power: 'sensor.dom_moc', ev: [{name: L('Auto', 'Car', 'Samochód'), soc: 'sensor.auto_bateria', power: 'sensor.auto_ladowanie_moc', range: 'sensor.auto_zasieg', charging: 'binary_sensor.auto_laduje'}], el_today: 'sensor.prad_dzis', ...(q.has('heat_pump') ? {} : {gas_today_kwh: 'sensor.gaz_dzis', gas_today_m3: 'sensor.gaz_m3'}), water_yday: 'sensor.woda_wczoraj',
     devices: [{name: L('Pralka', 'Washer'), today: 'sensor.pralka_energia', power: 'sensor.pralka_moc'}, {name: L('Lodówka', 'Fridge'), today: 'sensor.lodowka_energia'}]},
-  security_page: {...(q.has('alarms') ? {alarm: ['alarm_control_panel.dom', 'alarm_control_panel.garaz', 'alarm_control_panel.obwod']} : {}), guard: q.has('alarms') ? undefined : 'select.ochrona', guard_options: {Home: {name: L('W domu', 'Home'), desc: L('czujniki wejścia czuwają', 'entry sensors armed')}, Away: {name: L('Poza domem', 'Away'), desc: L('pełna ochrona', 'full protection')}, Disarmed: {name: L('Wyłączona', 'Off'), desc: L('ochrona wyłączona', 'protection off')}},
-    windows: [{entity: 'binary_sensor.salon_okno', name: L('Okno · salon', 'Window · living room')}, {entity: 'binary_sensor.kuchnia_okno', name: L('Okno · kuchnia', 'Window · kitchen')}, {entity: 'binary_sensor.dziecko_okno', name: L('Okno · pokój dziecka', "Window · kids' room")}],
+  security_page: {...(q.has('alarms') ? {alarm: ['alarm_control_panel.dom', 'alarm_control_panel.garaz', 'alarm_control_panel.obwod']} : {}), guard: q.has('alarms') ? undefined : 'select.ochrona', guard_options: {Home: {name: L('W domu', 'Home'), desc: L('czujniki wejścia czuwają', 'entry sensors armed')}, Away: {name: L('Poza domem', 'Away'), desc: L('pełna ochrona', 'full protection')}, Disarmed: {name: L('Wyłączona', 'Off', 'Wyłączone'), desc: L('ochrona wyłączona', 'protection off')}},
+    windows: [{entity: 'binary_sensor.salon_okno', name: L('Okno · salon', 'Window · living room', 'Okno', 'Salon')}, {entity: 'binary_sensor.kuchnia_okno', name: L('Okno · kuchnia', 'Window · kitchen', 'Okno', 'Kuchnia')}, {entity: 'binary_sensor.dziecko_okno', name: L('Okno · pokój dziecka', "Window · kids' room", 'Okno', 'Pokój dziecka')}],
     leaks: [{entity: 'binary_sensor.kuchnia_zalanie', name: L('Pod zlewem', 'Under the sink')}, {entity: 'binary_sensor.pralnia_zalanie', name: L('Pralka', 'Washer')}, {entity: 'binary_sensor.lazienka_zalanie', name: L('Prysznic', 'Shower')}],
     co: [{entity: 'binary_sensor.czujnik_czadu', name: L('Czujnik czadu', 'CO detector')}],
     motion: [{entity: 'binary_sensor.lazienka_ruch', name: L('Łazienka', 'Bathroom')}, {entity: 'binary_sensor.korytarz_ruch', name: L('Korytarz', 'Hallway')}],
     locks: [{entity: 'lock.drzwi_wejsciowe', name: L('Drzwi wejściowe', 'Front door')}, {entity: 'cover.brama', name: L('Brama wjazdowa', 'Driveway gate')}],
     cameras: [{name: L('Wejście', 'Entrance'), entity: 'camera.wejscie', motion: 'binary_sensor.wejscie_ruch', person: 'binary_sensor.wejscie_osoba'}],
-    batteries: [{entity: 'sensor.okno_kuchnia_bateria', name: L('Okno · kuchnia', 'Window · kitchen')}, {entity: 'sensor.okno_salon_bateria', name: L('Okno · salon', 'Window · living room')}, {entity: 'sensor.czujnik_czadu_bateria', name: L('Czujnik czadu', 'CO detector')}, {entity: 'sensor.zalanie_pralka_bateria', name: L('Wyciek · pralka', 'Leak · washer')}]},
+    batteries: [{entity: 'sensor.okno_kuchnia_bateria', name: L('Okno · kuchnia', 'Window · kitchen', 'Okno', 'Kuchnia')}, {entity: 'sensor.okno_salon_bateria', name: L('Okno · salon', 'Window · living room', 'Okno', 'Salon')}, {entity: 'sensor.czujnik_czadu_bateria', name: L('Czujnik czadu', 'CO detector')}, {entity: 'sensor.zalanie_pralka_bateria', name: L('Wyciek · pralka', 'Leak · washer', 'Wyciek', 'Pralka')}]},
   persons: ['person.ania', 'person.tomek', 'person.zosia', 'person.babcia'].map(entity => entity === 'person.ania'
     ? {entity, health: [{entity: 'sensor.ania_heart_rate', name: L('Tętno', 'Heart rate')}, {entity: 'sensor.ania_oxygen_saturation', name: 'SpO₂'}, {entity: 'sensor.ania_daily_steps', name: L('Kroki', 'Steps'), icon: 'steps'}]}
     : {entity}),
@@ -291,7 +307,12 @@ const config = {
   bins: {types: {czarny: L('odpady zmieszane', 'general waste'), 'brązowy': L('bio', 'food & garden'), zielony: L('recykling', 'recycling')}, ...(q.get('bins_until') ? {today_until: q.get('bins_until')} : {})},
 };
 
-return {S, config, hourly, daily, cal};
+const notice = {
+  title: L('Nowe urządzenie', 'New device discovered'),
+  message: lang === 'en' ? 'We found a Zigbee **window sensor**. [Set it up](/config/integrations).'
+    : `${L('Wykryto czujnik okna Zigbee.', 'Zigbee window sensor detected.')} [${L('Skonfiguruj', 'Set it up')}](/config/integrations).`,
+};
+return {S, config, hourly, daily, cal, notice, garden: L('Ogród i taras', 'Garden and patio')};
 }
 
 const el = document.createElement('aura-domu');
@@ -299,7 +320,7 @@ let hass;
 const update = changes => { const states = {...hass.states}; for (const [id, patch] of Object.entries(changes)) states[id] = {...states[id], ...patch, attributes: {...states[id].attributes, ...(patch.attributes || {})}, last_changed: iso(Date.now())}; hass = {...hass, states}; el.hass = hass; };
 const ids = v => (Array.isArray(v) ? v : [v]).filter(Boolean);
 // own tab (#79, demo: ?own_tab): a tab created in Settings and filled with Customise
-const ownTabPrefs = () => ({v: 1, own: {own1: {name: el.lang === 'en' ? 'Garden and patio' : 'Ogród i taras', icon: 'mdi:flower', hero: 'covers',
+const ownTabPrefs = () => ({v: 1, own: {own1: {name: data.garden, icon: 'mdi:flower', hero: 'covers',
   tiles: {add: ['light.kuchnia_led', 'switch.kuchnia_okap', 'cover.salon_taras', 'cover.brama', 'climate.sypialnia_klima', 'scene.wieczor', 'script.podlewanie', 'sensor.stacja_aqi', 'sensor.ogrod_wilgotnosc']}}}});
 hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', is_admin: true}, connected: true,
   config: {time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone, unit_system: {temperature: '°C'}, version: 'demo'},
@@ -316,7 +337,7 @@ hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', i
     return {[msg.entity_ids[0]]: pts};
   },
   callApi: async (method, path) => { const id = String(path).match(/^calendars\/([^?]+)/)?.[1]; return id ? (data.cal[id] || []) : []; },
-  connection: {subscribeMessage: async (cb, msg) => { setTimeout(() => cb(msg.type === 'frontend/subscribe_user_data' ? {value: q.has('own_tab') ? ownTabPrefs() : undefined} : msg.type === 'persistent_notification/subscribe' ? {type:'current', notifications:{demo:{notification_id:'demo', title:'New device discovered', message:'We found a Zigbee **window sensor**. [Set it up](/config/integrations).', created_at:new Date(Date.now() - 5 * 6e4).toISOString()}}} : {forecast: msg.forecast_type === 'hourly' ? data.hourly : data.daily}), 30); return () => {}; }},
+  connection: {subscribeMessage: async (cb, msg) => { setTimeout(() => cb(msg.type === 'frontend/subscribe_user_data' ? {value: q.has('own_tab') ? ownTabPrefs() : undefined} : msg.type === 'persistent_notification/subscribe' ? {type:'current', notifications:{demo:{notification_id:'demo', ...data.notice, created_at:new Date(Date.now() - 5 * 6e4).toISOString()}}} : {forecast: msg.forecast_type === 'hourly' ? data.hourly : data.daily}), 30); return () => {}; }},
   callService: async (domain, service, data = {}) => {
     const c = {};
     for (const id of ids(data.entity_id)) {
@@ -339,25 +360,41 @@ hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', i
     }
     update(c);
   }};
-let data = build('pl');
-el.setConfig(data.config);
-if (el.lang === 'en') { data = build('en'); el.setConfig(data.config); }
+el.setConfig({language: q.get('lang') || 'auto'});
 if (forcedTheme) el.themeMode = forcedTheme;
-hass.states = data.S;
-hass.user.name = el.lang === 'en' ? 'Anna' : 'Ania';
-document.documentElement.lang = el.lang;
-el.hass = hass;
-// przełącznik języka w Ustawieniach: wymyślony dom też zmienia język
-let built = el.lang;
-setInterval(() => {
-  if (el.lang === built) return;
-  built = el.lang; data = build(built);
-  el.setConfig(data.config);
-  hass = {...hass, states: data.S, user: {...hass.user, name: built === 'en' ? 'Anna' : 'Ania'}};
-  el.hass = hass;
-  document.documentElement.lang = built;
-}, 400);
-document.getElementById('host').append(el);
+let data, built, pending;
+async function localize() {
+  const lang = el.lang;
+  if (pending?.lang === lang) return;
+  if (built !== lang) {
+    const request = pending = {lang};
+    const labels = await demoLabels(lang);
+    if (pending !== request) return;
+    pending = null;
+    if (el.lang !== lang) return;
+    built = lang;
+    data = build(lang, labels);
+    el.setConfig(data.config);
+    el.calFor = null;
+    hass = {...hass, connection: {...hass.connection}, states: data.S, user: {...hass.user, name: data.S['person.ania'].attributes.friendly_name}};
+    document.documentElement.lang = lang;
+    el.hass = hass;
+    if (!el.isConnected) document.getElementById('host').append(el);
+  } else pending = null;
+  if (el.$('.top-right [data-pick=lang]')) return;
+  const picker = el.pickOptions('lang');
+  const button = document.createElement('button');
+  button.className = 'mini';
+  button.dataset.act = 'pick';
+  button.dataset.pick = 'lang';
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.title = picker.title;
+  button.setAttribute('aria-label', picker.title + ' · ' + picker.options.find(([id]) => id === lang)[1]);
+  button.textContent = lang.toUpperCase();
+  el.$('#connection').after(button);
+}
+await localize();
+setInterval(localize, 400);
 window.auraDemo = {el, update};
 </script>
 </body>

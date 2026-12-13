@@ -13,7 +13,9 @@
 <div class="phone"><iframe id="f" title="Aura domu"></iframe></div>
 <script>
   const q = new URLSearchParams(location.search);
-  document.getElementById('f').src = `./?theme=${q.get('theme') || 'light'}${location.hash}`;
+  q.delete('src');
+  if (!q.has('theme')) q.set('theme', 'light');
+  document.getElementById('f').src = `./?${q}${location.hash}`;
 </script>
 </body>
 </html>
