@@ -323,6 +323,10 @@
       "climate-fans.test.mjs",
       "bin-visibility.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.44 #175 synchronous tile artwork fit, PR #162 README presentation": [
+      "tile-art-fit.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [

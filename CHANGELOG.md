@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.44
+
+- PL: **Brak migotania piktogramów na kafelkach (#175):** dopasowywanie rozmiaru ilustracji na kafelkach uruchamia się teraz synchronicznie na końcu renderowania (przed rysowaniem klatki i animacją wejścia zakładki) oraz po przeliczeniu układu Domu, a nieużywane kafelki są odpinane z `ResizeObserver` — koniec z miganiem ikon na iPadzie i w Safari.
+- EN: **No more flickering tile icons (#175):** tile artwork sizing now runs synchronously at the end of `render()` (before paint and tab entry animations) and after Home layout updates, and detached tiles are cleaned up from `ResizeObserver`, fixing icon flicker on iPad and Safari.
+- PL: **Odświeżona prezentacja README (#162):** zaktualizowano `README.md` i `README.pl.md` o czytelniejsze otwarcie, szybkie linki do live demo i instalacji, podgląd trybu jasnego, ciemnego i telefonu, skrót najważniejszych funkcji oraz opisy pompy ciepła, przepływu energii, Multimediów, własnych zakładek, kolejności sekcji i wszystkich pięciu stylów wygaszacza.
+- EN: **Refreshed README presentation (#162):** updated `README.md` and `README.pl.md` with a clearer introduction, prominent live demo and setup links, light/dark/mobile previews, a feature overview table, and descriptions for heat pumps, energy flow, Media, custom tabs, section ordering and all five screensaver styles.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.43
 
 - PL: **Sekcja Wentylatory w zakładce Klimat (#165, #173):** wentylatory (`fan.*` bez oczyszczaczy oraz przełączniki rozpoznane lub oznaczone jako wentylator) mają teraz na zakładce **Klimat** własną sekcję **Wentylatory** z pełną obsługą trybiku **Dostosuj** (ukrywanie, kolejność kafelków i kolejność sekcji) oraz osobną grupę we własnych zakładkach; zakładka Klimat zostaje widoczna obok Ogrzewania, gdy w domu są wentylatory.
