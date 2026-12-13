@@ -1502,7 +1502,18 @@
     "Ukryj przy 0": "Dölj vid 0",
     "Powyżej 0: „+” i kolor": "Över 0: ”+” och färg",
     "Chipy na kafelku (najwyżej 3)": "Brickor på rutan (högst 3)",
-    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Brickor visar värdet för en annan entitet under värdet på den här rutan. Utan avläsning försvinner de."
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Brickor visar värdet för en annan entitet under värdet på den här rutan. Utan avläsning försvinner de.",
+    "Dodaj nagłówek": "Lägg till rubrik",
+    "Nazwa nagłówka": "Rubrikens namn",
+    "Usuń nagłówek": "Ta bort rubrik",
+    "Nagłówek": "Rubrik",
+    "Przenieś do…": "Flytta till…",
+    "Przenieś: {n}": "Flytta: {n}",
+    "Bez nagłówka": "Utan rubrik",
+    "np. Otwarte": "t.ex. Öppet",
+    "Podaj nazwę nagłówka": "Skriv ett namn på rubriken",
+    "Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.": "Tom grupp. Flytta hit rutor med pilarna eller med \"Flytta till…\".",
+    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "En rubrik delar flikens rutor i grupper. Sparas på ditt HA-konto."
   },
   "countries": {
     "Australia": "Australien",

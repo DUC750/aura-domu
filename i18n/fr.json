@@ -1537,7 +1537,18 @@
     "Ukryj przy 0": "Masquer à 0",
     "Powyżej 0: „+” i kolor": "Au-dessus de 0 : « + » et couleur",
     "Chipy na kafelku (najwyżej 3)": "Pastilles sur la tuile (3 au maximum)",
-    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Les pastilles affichent la valeur d’une autre entité sous la valeur de cette tuile. Sans relevé, elles disparaissent."
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Les pastilles affichent la valeur d’une autre entité sous la valeur de cette tuile. Sans relevé, elles disparaissent.",
+    "Dodaj nagłówek": "Ajouter un titre",
+    "Nazwa nagłówka": "Nom du titre",
+    "Usuń nagłówek": "Supprimer le titre",
+    "Nagłówek": "Titre",
+    "Przenieś do…": "Déplacer vers…",
+    "Przenieś: {n}": "Déplacer : {n}",
+    "Bez nagłówka": "Sans titre",
+    "np. Otwarte": "p. ex. Ouvert",
+    "Podaj nazwę nagłówka": "Saisissez un nom de titre",
+    "Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.": "Groupe vide. Déplacez des tuiles ici avec les flèches ou avec « Déplacer vers… ».",
+    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Un titre partage les tuiles de cet onglet en groupes. Enregistré dans votre compte HA."
   },
   "demo": {
     "Sufit": "Plafonnier",

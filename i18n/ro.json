@@ -1538,7 +1538,18 @@
     "Ukryj przy 0": "Ascunde la 0",
     "Powyżej 0: „+” i kolor": "Peste 0: „+” și culoare",
     "Chipy na kafelku (najwyżej 3)": "Etichete pe dală (cel mult 3)",
-    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Etichetele arată valoarea altei entități sub valoarea acestei dale. Fără citire dispar."
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Etichetele arată valoarea altei entități sub valoarea acestei dale. Fără citire dispar.",
+    "Dodaj nagłówek": "Adaugă titlu",
+    "Nazwa nagłówka": "Numele titlului",
+    "Usuń nagłówek": "Elimină titlul",
+    "Nagłówek": "Titlu",
+    "Przenieś do…": "Mută în…",
+    "Przenieś: {n}": "Mută: {n}",
+    "Bez nagłówka": "Fără titlu",
+    "np. Otwarte": "ex. Deschis",
+    "Podaj nazwę nagłówka": "Scrie un nume pentru titlu",
+    "Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.": "Grup gol. Mută aici plăci cu săgețile sau cu „Mută în…”.",
+    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Un titlu împarte plăcile acestei file în grupuri. Salvat în contul tău HA."
   },
   "demo": {
     "Sufit": "Plafonieră",

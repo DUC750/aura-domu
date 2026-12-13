@@ -1537,7 +1537,18 @@
     "Ukryj przy 0": "Nascondi a 0",
     "Powyżej 0: „+” i kolor": "Sopra 0: «+» e colore",
     "Chipy na kafelku (najwyżej 3)": "Chip sul riquadro (al massimo 3)",
-    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "I chip mostrano il valore di un’altra entità sotto il valore di questo riquadro. Senza lettura scompaiono."
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "I chip mostrano il valore di un’altra entità sotto il valore di questo riquadro. Senza lettura scompaiono.",
+    "Dodaj nagłówek": "Aggiungi intestazione",
+    "Nazwa nagłówka": "Nome intestazione",
+    "Usuń nagłówek": "Rimuovi intestazione",
+    "Nagłówek": "Intestazione",
+    "Przenieś do…": "Sposta in…",
+    "Przenieś: {n}": "Sposta: {n}",
+    "Bez nagłówka": "Senza intestazione",
+    "np. Otwarte": "es. Aperto",
+    "Podaj nazwę nagłówka": "Inserisci un nome per l'intestazione",
+    "Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.": "Gruppo vuoto. Sposta qui i riquadri con le frecce o con «Sposta in…».",
+    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Un'intestazione divide i riquadri di questa scheda in gruppi. Salvato nel tuo account HA."
   },
   "demo": {
     "Sufit": "Plafoniera",

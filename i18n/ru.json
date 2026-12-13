@@ -1540,7 +1540,18 @@
     "Ukryj przy 0": "Скрывать при 0",
     "Powyżej 0: „+” i kolor": "Больше 0: «+» и цвет",
     "Chipy na kafelku (najwyżej 3)": "Метки на плитке (не более 3)",
-    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Метки показывают значение другой сущности под значением этой плитки. Без показаний они исчезают."
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Метки показывают значение другой сущности под значением этой плитки. Без показаний они исчезают.",
+    "Dodaj nagłówek": "Добавить заголовок",
+    "Nazwa nagłówka": "Название заголовка",
+    "Usuń nagłówek": "Удалить заголовок",
+    "Nagłówek": "Заголовок",
+    "Przenieś do…": "Переместить в…",
+    "Przenieś: {n}": "Переместить: {n}",
+    "Bez nagłówka": "Без заголовка",
+    "np. Otwarte": "напр. Открыто",
+    "Podaj nazwę nagłówka": "Введите название заголовка",
+    "Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.": "Пустая группа. Переместите сюда плитки стрелками или кнопкой «Переместить в…».",
+    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Заголовок делит плитки этой вкладки на группы. Сохраняется в вашей учётной записи HA."
   },
   "demo": {
     "Sufit": "Потолочный свет",

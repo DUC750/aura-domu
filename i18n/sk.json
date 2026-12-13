@@ -1541,7 +1541,18 @@
     "Ukryj przy 0": "Skryť pri 0",
     "Powyżej 0: „+” i kolor": "Nad 0: „+“ a farba",
     "Chipy na kafelku (najwyżej 3)": "Štítky na dlaždici (najviac 3)",
-    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Štítky ukazujú hodnotu inej entity pod hodnotou tejto dlaždice. Bez údaja zmiznú."
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Štítky ukazujú hodnotu inej entity pod hodnotou tejto dlaždice. Bez údaja zmiznú.",
+    "Dodaj nagłówek": "Pridať nadpis",
+    "Nazwa nagłówka": "Názov nadpisu",
+    "Usuń nagłówek": "Odstrániť nadpis",
+    "Nagłówek": "Nadpis",
+    "Przenieś do…": "Presunúť do…",
+    "Przenieś: {n}": "Presunúť: {n}",
+    "Bez nagłówka": "Bez nadpisu",
+    "np. Otwarte": "napr. Otvorené",
+    "Podaj nazwę nagłówka": "Zadajte názov nadpisu",
+    "Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.": "Prázdna skupina. Presuňte sem dlaždice šípkami alebo tlačidlom „Presunúť do…“.",
+    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Nadpis rozdelí dlaždice tejto karty do skupín. Uložené vo vašom účte HA."
   },
   "demo": {
     "Sufit": "Stropné svetlo",

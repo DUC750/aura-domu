@@ -1537,7 +1537,18 @@
     "Ukryj przy 0": "ซ่อนเมื่อเป็น 0",
     "Powyżej 0: „+” i kolor": "มากกว่า 0: “+” และสี",
     "Chipy na kafelku (najwyżej 3)": "ป้ายข้อมูลบนไทล์ (สูงสุด 3)",
-    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "ป้ายข้อมูลแสดงค่าของเอนทิตีอื่นใต้ค่าของไทล์นี้ ถ้าไม่มีค่าอ่านจะหายไป"
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "ป้ายข้อมูลแสดงค่าของเอนทิตีอื่นใต้ค่าของไทล์นี้ ถ้าไม่มีค่าอ่านจะหายไป",
+    "Dodaj nagłówek": "เพิ่มหัวข้อ",
+    "Nazwa nagłówka": "ชื่อหัวข้อ",
+    "Usuń nagłówek": "ลบหัวข้อ",
+    "Nagłówek": "หัวข้อ",
+    "Przenieś do…": "ย้ายไปที่…",
+    "Przenieś: {n}": "ย้าย: {n}",
+    "Bez nagłówka": "ไม่มีหัวข้อ",
+    "np. Otwarte": "เช่น เปิด",
+    "Podaj nazwę nagłówka": "ใส่ชื่อหัวข้อ",
+    "Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.": "กลุ่มว่าง ย้ายไทล์มาที่นี่ด้วยลูกศรหรือปุ่ม \"ย้ายไปที่…\"",
+    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "หัวข้อแบ่งไทล์ของแท็บนี้เป็นกลุ่ม บันทึกในบัญชี HA ของคุณ"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

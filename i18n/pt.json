@@ -1537,7 +1537,18 @@
     "Ukryj przy 0": "Ocultar em 0",
     "Powyżej 0: „+” i kolor": "Acima de 0: «+» e cor",
     "Chipy na kafelku (najwyżej 3)": "Etiquetas no mosaico (até 3)",
-    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "As etiquetas mostram o valor de outra entidade sob o valor deste mosaico. Sem leitura desaparecem."
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "As etiquetas mostram o valor de outra entidade sob o valor deste mosaico. Sem leitura desaparecem.",
+    "Dodaj nagłówek": "Adicionar cabeçalho",
+    "Nazwa nagłówka": "Nome do cabeçalho",
+    "Usuń nagłówek": "Remover cabeçalho",
+    "Nagłówek": "Cabeçalho",
+    "Przenieś do…": "Mover para…",
+    "Przenieś: {n}": "Mover: {n}",
+    "Bez nagłówka": "Sem cabeçalho",
+    "np. Otwarte": "ex. Aberto",
+    "Podaj nazwę nagłówka": "Escreva um nome para o cabeçalho",
+    "Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.": "Grupo vazio. Mova mosaicos para aqui com as setas ou com «Mover para…».",
+    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Um cabeçalho divide os mosaicos deste separador em grupos. Guardado na sua conta HA."
   },
   "demo": {
     "Sufit": "Luz do teto",

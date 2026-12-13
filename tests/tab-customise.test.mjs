@@ -753,3 +753,30 @@ test('Dom „Dostosuj”: całą sekcję Pokoje można ukryć i przywrócić (ho
   assert.equal(hiddenFlags['#home-rooms-sec'], false);
   assert.equal(c.uiPrefs().tab_tiles?.home, undefined);
 });
+
+test('#191: własna zakładka „Dostosuj”: nagłówek grupy przesuwany ▲ ▼, ukrywany i przywracany, kafelki z ◀ ▶ i „Przenieś do…”', () => {
+  const c = cardWith(makeHass({entities:[{id:'sensor.a', name:'A', state:'1'}, {id:'sensor.b', name:'B', state:'2'}]}), {});
+  c.queue = () => {};
+  const html = {};
+  c.setHTML = (sel, v) => { html[sel] = v; };
+  c.$ = () => null;
+  c.renderPageScene = () => {};
+  c.setPrefs(q => { q.own.own1 = {name:'T', tiles:{add:['sensor.a', 'sensor.b']}}; });
+  c.ownSepEdit('own1', 'add', '', 'Eins');
+  c.ownSepEdit('own1', 'add', '', 'Zwei');
+  c.ownSepEdit('own1', 'move-to', 'ent:sensor.b', 's2');
+  c.tabEdit = 'own1';
+  c.renderOwnTab('own1');
+  const b = html['#own1-body'];
+  assert.match(b, /data-act="own-sep-up" data-tab="own1" data-val="sep:s1"[^>]*disabled/);
+  assert.match(b, /data-act="own-sep-down" data-tab="own1" data-val="sep:s1"/);
+  assert.match(b, /data-act="tab-tile-hide" data-tab="own1" data-val="sep:s2"/);
+  assert.match(b, /data-act="tab-tile-up" data-tab="own1" data-val="ent:sensor\.b"/);
+  assert.match(b, /data-act="own-sep-moveto" data-tab="own1" data-val="ent:sensor\.a"/);
+  c.editTabTile('own1', 'hide', 'sep:s2');
+  c.renderOwnTab('own1');
+  assert.match(html['#own1-body'], /data-act="tab-tile-show" data-tab="own1" data-val="sep:s2"/);
+  c.editTabTile('own1', 'show', 'sep:s2');
+  c.renderOwnTab('own1');
+  assert.match(html['#own1-body'], /<h2>Zwei<\/h2>/);
+});

@@ -1537,7 +1537,18 @@
     "Ukryj przy 0": "Bei 0 ausblenden",
     "Powyżej 0: „+” i kolor": "Über 0: „+“ und Farbe",
     "Chipy na kafelku (najwyżej 3)": "Chips auf der Kachel (höchstens 3)",
-    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Chips zeigen den Wert einer anderen Entität unter dem Wert dieser Kachel. Ohne Messwert verschwinden sie."
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Chips zeigen den Wert einer anderen Entität unter dem Wert dieser Kachel. Ohne Messwert verschwinden sie.",
+    "Dodaj nagłówek": "Überschrift hinzufügen",
+    "Nazwa nagłówka": "Name der Überschrift",
+    "Usuń nagłówek": "Überschrift entfernen",
+    "Nagłówek": "Überschrift",
+    "Przenieś do…": "Verschieben nach…",
+    "Przenieś: {n}": "Verschieben: {n}",
+    "Bez nagłówka": "Ohne Überschrift",
+    "np. Otwarte": "z. B. Offen",
+    "Podaj nazwę nagłówka": "Gib einen Namen für die Überschrift ein",
+    "Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.": "Leere Gruppe. Verschiebe Kacheln mit den Pfeilen oder mit „Verschieben nach…“ hierher.",
+    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Eine Überschrift teilt die Kacheln dieses Tabs in Gruppen. Gespeichert in deinem HA-Konto."
   },
   "demo": {
     "Sufit": "Deckenlicht",

@@ -1537,7 +1537,18 @@
     "Ukryj przy 0": "Ocultar en 0",
     "Powyżej 0: „+” i kolor": "Por encima de 0: «+» y color",
     "Chipy na kafelku (najwyżej 3)": "Chips en el mosaico (máximo 3)",
-    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Los chips muestran el valor de otra entidad bajo el valor de este mosaico. Sin lectura desaparecen."
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Los chips muestran el valor de otra entidad bajo el valor de este mosaico. Sin lectura desaparecen.",
+    "Dodaj nagłówek": "Añadir encabezado",
+    "Nazwa nagłówka": "Nombre del encabezado",
+    "Usuń nagłówek": "Quitar encabezado",
+    "Nagłówek": "Encabezado",
+    "Przenieś do…": "Mover a…",
+    "Przenieś: {n}": "Mover: {n}",
+    "Bez nagłówka": "Sin encabezado",
+    "np. Otwarte": "p. ej. Abierto",
+    "Podaj nazwę nagłówka": "Escribe un nombre para el encabezado",
+    "Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.": "Grupo vacío. Mueve mosaicos aquí con las flechas o con «Mover a…».",
+    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "Un encabezado divide los mosaicos de esta pestaña en grupos. Se guarda en tu cuenta de HA."
   },
   "demo": {
     "Sufit": "Luz del techo",

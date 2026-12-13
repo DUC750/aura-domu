@@ -1537,7 +1537,18 @@
     "Ukryj przy 0": "Skjul ved 0",
     "Powyżej 0: „+” i kolor": "Over 0: “+” og farve",
     "Chipy na kafelku (najwyżej 3)": "Chips på flisen (højst 3)",
-    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Chips viser værdien af en anden enhed under værdien på denne flise. Uden måling forsvinder de."
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Chips viser værdien af en anden enhed under værdien på denne flise. Uden måling forsvinder de.",
+    "Dodaj nagłówek": "Tilføj overskrift",
+    "Nazwa nagłówka": "Overskriftens navn",
+    "Usuń nagłówek": "Fjern overskrift",
+    "Nagłówek": "Overskrift",
+    "Przenieś do…": "Flyt til…",
+    "Przenieś: {n}": "Flyt: {n}",
+    "Bez nagłówka": "Uden overskrift",
+    "np. Otwarte": "f.eks. Åben",
+    "Podaj nazwę nagłówka": "Skriv et navn til overskriften",
+    "Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.": "Tom gruppe. Flyt felter hertil med pilene eller med \"Flyt til…\".",
+    "Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.": "En overskrift deler fanens felter i grupper. Gemt på din HA-konto."
   },
   "demo": {
     "Sufit": "Loftlys",
