@@ -8741,6 +8741,8 @@ class AuraDomu extends HTMLElement {
     let slots = [...parse(list('raw_today')),...parse(list('raw_tomorrow'))];
     if (!slots.length) slots = [...parse(list('prices_today')),...parse(list('prices_tomorrow'))];
     if (!slots.length) slots = parse(list('prices'));
+    // Ostrom (#183): prices jako słownik {czas ISO: cena}
+    if (!slots.length && isObj(a.prices)) slots = parse(Object.entries(a.prices).map(([time,price])=>({time,price: typeof price === 'number' ? price : null})));
     if (!slots.length) slots = parse(list('forecasts'));
     if (!slots.length && list('rates').length) {
       slots = parse(list('rates'));

@@ -94,3 +94,16 @@ test('stała cena (taryfa bez zmian): bez kolorów i bez powtórzonych min. i ma
   assert.doesNotMatch(html, /price-bar (cheap|dear)/);
   assert.match(html, /28,85 p\/kWh/);
 });
+
+test('#183 Ostrom: prices jako słownik {czas ISO: cena}, przedziały godzinowe', () => {
+  const c0 = card([]); const d0 = c0.dayStart(0);
+  const prices = Object.fromEntries(slotsFrom(d0, 24, 60, i => 0.3 + i / 100).map(s => [iso(s.t), Number(s.v.toFixed(4))]));
+  prices['zepsuty'] = 0.5; prices[iso(d0 + 24 * 3600e3)] = 'brak';
+  const c = card([{id:'sensor.ostrom_energy_spotpreis', name:'Ostrom Spotpreis', state:'0.3572', attrs:{unit_of_measurement:'€/kWh', average_price:0.41, prices}}]);
+  const slots = c.priceSlots(c.row('sensor.ostrom_energy_spotpreis'));
+  assert.equal(slots.length, 24);
+  assert.equal(slots[0].t, d0);
+  assert.equal(slots[23].e - slots[23].t, 3600e3);
+  assert.equal(slots[5].v, 0.35);
+  assert.match(c.priceChart(), /class="price-col"/);
+});
