@@ -1736,6 +1736,7 @@ const EN = {
   'ukryte':'hidden','nazwa':'name','kategoria':'category','samochód':'car',
   'Nic tu jeszcze nie zmieniono.':'Nothing changed yet.','Brak ukrytych urządzeń.':'No hidden devices.','Nic do sprawdzenia.':'Nothing to check.','{n} więcej — zawęź wyszukiwanie':'{n} more — refine the search','Zapis':'Saved in','Twoje konto HA · wszystkie Twoje urządzenia':'Your HA account · all your devices','Tylko ta przeglądarka':'This browser only','Twoje zmiany':'Your changes','Domyślne dla domu':'Home defaults',
   'Ukryte, przemianowane i ręcznie wybrane urządzenia zapisują się na Twoim koncie Home Assistanta i działają na każdym Twoim urządzeniu. Kopia przenosi je na inne konto, np. tabletu na ścianie. Karta nie zmienia niczego w Home Assistant.':'Hidden, renamed and manually chosen devices are saved on your Home Assistant account and apply on all your devices. A backup copy moves them to another account, such as a wall tablet. The card never changes anything in Home Assistant.',
+  'Zapisuj i przywracaj też ustawienia tego ekranu. Nie są synchronizowane z kontem HA.':'Also back up and restore settings for this screen. They do not sync with your HA account.','Nie udało się zapisać ustawień tego ekranu.':'Could not save settings for this screen.',
   'Kopia ustawień':'Copy as text','Zapisz jako plik':'Save as file','Wczytaj z pliku':'Restore from file','Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.':'Home Assistant backups (Settings → System → Backups) include these settings too, so automatic HA backups protect them with no extra setup.','Kopie zapasowe HA':'HA backups','Zapisano plik z kopią ustawień.':'Settings backup file saved.','Nie udało się zapisać pliku. Użyj „Kopia ustawień”.':'Could not save the file. Use “Copy as text”.','Nie udało się odczytać pliku.':'Could not read the file.','Wczytaj kopię':'Restore from text','Wklej kopię ustawień':'Paste the settings backup','Wczytaj':'Restore','Skopiowano kopię ustawień do schowka':'Settings backup copied to the clipboard',
   'To nie jest kopia ustawień Aura domu.':'This is not an Aura domu settings backup.','Ustawienia wczytane.':'Settings restored.','Nie udało się zapisać ustawień w Home Assistant. Zostały w tej przeglądarce.':'Could not save settings to Home Assistant. They are kept in this browser.',
   'Przeglądarka nie pozwala na schowek. Zaznacz tekst poniżej i skopiuj ręcznie.':'The browser blocks the clipboard. Select the text below and copy it manually.',
@@ -2175,6 +2176,8 @@ const PREF_CLEAN = {
 };
 const normPrefs = value => {
   const out = isObj(value) ? {...value} : {};
+  delete out.screen; // lokalna część kopii nigdy nie trafia do konta HA
+  delete out.screenComplete;
   out.v = Number(out.v) > 1 ? Number(out.v) : 1;
   for (const k of PREF_SECTIONS) {
     const src = isObj(out[k]) ? out[k] : {}, sec = {};
@@ -3039,6 +3042,40 @@ const costCurrency = value => {
   return unit === '£' ? 'GBP' : unit === '€' ? 'EUR' : /^zł$/i.test(unit) ? 'PLN' : /^(?!XXX$)[A-Z]{3}$/.test(unit) ? unit : null;
 };
 const costStat = value => typeof value === 'string' && /^[a-z0-9_]+[.:][a-z0-9_.:-]+$/i.test(value.trim()) ? value.trim() : null;
+// Kopia ekranu obejmuje tylko ustawienia, bez pamięci podręcznej i danych konta.
+const screenOptions = {
+  theme:['auto','light','dark'], lang:langCodes(), nav:['top','side','bottom'], anim:['on','idle','off'],
+  header:HEADER_MODES, scale:SCALES.map(String), 'home-cols':HOME_COLS, clock:['12','24'],
+  roommenu:['on','off'], kiosk:['on','off'], saver:['off',...SAVER_TIMES.map(String)], 'saver-style':[...SAVER_STYLES,'aura'],
+  sechero:Object.keys(heroSizes), camlive:['on','off'], 'calendar-details-hidden':['true','false'],
+  ...Object.fromEntries(resizableHeroTabs.map(k=>['hero-size:'+k,Object.keys(heroSizes)])),
+};
+const screenList = (v,ok) => Array.isArray(v) && v.every(ok) && new Set(v).size === v.length;
+const screenFields = (v,rules) => isObj(v) && Object.entries(v).every(([k,x])=>Object.hasOwn(rules,k) && rules[k](x));
+const screenFlags = (v,keys) => isObj(v) && Object.entries(v).every(([k,x])=>keys.includes(k) && typeof x === 'boolean');
+const screenLayout = (v,keys,flag) => screenFields(v,{
+  order:x=>screenList(x,k=>keys.includes(k)), [flag]:x=>screenFlags(x,keys),
+});
+const screenStat = x => x === null || x === '' || typeof x === 'string' && costStat(x) === x;
+const screenObjects = {
+  tabs:v=>screenFlags(v,Object.keys(tabNames)),
+  taborder:v=>screenList(v,k=>typeof k === 'string' && Object.hasOwn(tabNames,k)),
+  cards:v=>screenLayout(v,Object.keys(HOME_CARDS),'on'),
+  secsections:v=>screenLayout(v,[...Object.keys(SEC_SECTIONS),'extra'],'off'),
+  mediapins:v=>screenList(v,id=>typeof id === 'string' && /^media_player\.[a-z0-9_]+$/.test(id)) && v.length <= MEDIA_PINS,
+  football:v=>screenFields(v,{
+    team:x=>typeof x === 'string' && ENTITY_REF.test(x), crest:x=>x === 'logo', spoil:x=>typeof x === 'boolean',
+    off:x=>screenList(x,k=>typeof k === 'string' && /^[\p{L}\p{N} _-]{1,80}$/u.test(k)),
+  }),
+  'energy-costs':v=>screenFields(v,{
+    price:x=>x === null || Number.isFinite(x) && x >= 0, currency:x=>x === null || typeof x === 'string' && costCurrency(x) === x,
+    grid:screenStat, home:screenStat, cost:screenStat, since:x=>Number.isSafeInteger(x) && x > 0 && x <= Date.now(),
+    devices:x=>isObj(x) && Object.entries(x).every(([meter,cost])=>costStat(meter) && typeof cost === 'string' && costStat(cost)),
+  }),
+};
+const screenKeys = [...Object.keys(screenOptions),...Object.keys(screenObjects)];
+const validScreenValue = (k,v) => Object.hasOwn(screenOptions,k) ? screenOptions[k].includes(v) : screenObjects[k](v);
+
 const costJoin = entries => {
   if (!entries.length || entries.some(x=>!x) || new Set(entries.map(x=>x.currency)).size !== 1) return null;
   const value = entries.reduce((sum,x)=>sum + x.value,0);
@@ -11653,16 +11690,16 @@ class AuraDomu extends HTMLElement {
       ${this.showGen ? `<pre class="gen-yaml">${escapeHTML(yaml)}</pre>` : ''}</div></article>`;
     this.genYaml = yaml;
     const store = this.ensureStore(), own = prefsCount(store.user), home = prefsCount(store.system);
-    const exportText = JSON.stringify(store.user,null,2);
-    this.prefsExport = exportText;
     const aura = `<article class="tile wide-tile"><span class="label">${icon('settings')}${T('Ustawienia Aura domu')}</span><div class="card-body">
       <div class="device-rows">${row('Zapis',T(store.status === 'synced' ? 'Twoje konto HA · wszystkie Twoje urządzenia' : 'Tylko ta przeglądarka'))}${row('Twoje zmiany',String(own))}${home ? row('Domyślne dla domu',String(home)) : ''}</div>
       <p class="note-line">${T('Ukryte, przemianowane i ręcznie wybrane urządzenia zapisują się na Twoim koncie Home Assistanta i działają na każdym Twoim urządzeniu. Kopia przenosi je na inne konto, np. tabletu na ścianie. Karta nie zmienia niczego w Home Assistant.')}</p>
       <p class="note-line">${T('Aktualizacja Aura domu zachowuje ustawienia z tej karty i konfigurację YAML pulpitu. Nadpisuje tylko plik aura-domu.js, więc nie zmieniaj go ręcznie.')}</p>
+      <p class="note-line">${T('Zapisuj i przywracaj też ustawienia tego ekranu. Nie są synchronizowane z kontem HA.')}</p>
+      <div class="modes">${['on','off'].map(k=>`<button class="preset" data-act="prefs-screen" data-mode="${k}" aria-pressed="${(this.backupScreen !== false) === (k === 'on')}">${T(k === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>
       <div class="device-actions"><button class="mini" data-act="prefs-export" aria-pressed="${this.prefsPanel === 'export'}">${icon('arrow')}${T('Kopia ustawień')}</button><button class="mini" data-act="prefs-import" aria-pressed="${this.prefsPanel === 'import'}">${icon('arrow')}${T('Wczytaj kopię')}</button><button class="mini" data-act="prefs-download">${icon('arrow')}${T('Zapisz jako plik')}</button><button class="mini" data-act="prefs-file">${icon('arrow')}${T('Wczytaj z pliku')}</button><input type="file" class="prefs-file-in" accept=".json,application/json" hidden>${this.prefsUndo ? `<button class="mini" data-act="prefs-undo">${icon('arrow')}${T('Cofnij wczytanie')}</button>` : ''}</div>
       <p class="note-line">${T('Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.')}</p>
       ${this._hass?.user?.is_admin ? `<div class="device-actions"><button class="mini" data-act="ha-backup">${icon('settings')}${T('Kopie zapasowe HA')}</button></div>` : ''}
-      ${this.prefsPanel === 'export' ? `<pre class="gen-yaml">${escapeHTML(exportText)}</pre>` : ''}
+      ${this.prefsPanel === 'export' ? `<pre class="gen-yaml">${escapeHTML(this.prefsExport)}</pre>` : ''}
       ${this.prefsPanel === 'import' ? `<textarea class="prefs-in gen-yaml" rows="6" spellcheck="false" aria-label="${escapeHTML(T('Wklej kopię ustawień'))}" placeholder="{ &quot;v&quot;: 1, … }"></textarea><div class="device-actions"><button class="mini" data-act="prefs-apply">${icon('spark')}${T('Wczytaj')}</button></div>` : ''}
     </div></article>`;
     const devMode = this.devFilter || 'changed';
@@ -11764,7 +11801,7 @@ class AuraDomu extends HTMLElement {
     } catch {}
   }
   ensureStore() {
-    if (this.store && this.storeFor !== this.localKey()) { this.store = null; this.prefsDirty = new Map(); this.prefsCache = null; }
+    if (this.store && this.storeFor !== this.localKey()) { this.prefsUndo = false; this.screenUndo = null; this.store = null; this.prefsDirty = new Map(); this.prefsCache = null; }
     if (!this.store) {
       this.storeFor = this.localKey();
       this.store = {user:this.localPrefs(),system:normPrefs(null),status:'local'};
@@ -11964,6 +12001,50 @@ class AuraDomu extends HTMLElement {
     }
     this.queue();
   }
+  screenValue(k) {
+    let v = localStorage.getItem('aura-domu:'+k);
+    if (v !== null && Object.hasOwn(screenObjects,k)) {
+      try { v = JSON.parse(v); } catch { return undefined; }
+    }
+    return validScreenValue(k,v) ? v : undefined;
+  }
+  backupText() {
+    const user = this.ensureStore().user;
+    if (this.backupScreen === false) return JSON.stringify(user,null,2);
+    const screen = {};
+    for (const k of screenKeys) {
+      const value = this.screenValue(k);
+      if (value !== undefined) screen[k] = value;
+    }
+    return JSON.stringify({...user,screen,screenComplete:true},null,2);
+  }
+  writeScreen(changes) {
+    const before = new Map();
+    const write = (k,v) => v === null ? localStorage.removeItem('aura-domu:'+k) : localStorage.setItem('aura-domu:'+k,v);
+    try {
+      for (const [k,v] of changes) {
+        const old = localStorage.getItem('aura-domu:'+k);
+        write(k,v);
+        before.set(k,old);
+      }
+      return before;
+    } catch {
+      for (const [k,v] of before) try { write(k,v); } catch {}
+      this.toast(T('Nie udało się zapisać ustawień tego ekranu.'));
+      return null;
+    }
+  }
+  refreshScreen() {
+    try { const t = localStorage.getItem('aura-domu:theme'); this.themeMode = screenOptions.theme.includes(t) ? t : 'auto'; } catch {}
+    this.pageHeroSizes = this.calendarDetailsHidden = this.energyCostData = undefined;
+    this.navOpen = false;
+    this.revealedTab = null;
+    this.applyLang();
+    for (const page of resizableHeroTabs) this.applyPageHeroSize(page);
+    this.wake();
+    this.applyKiosk();
+    this.invalidate(); this.queue();
+  }
   // wczytanie kopii: najpierw sprawdzenie struktury (każda sekcja musi być obiektem), potem zastąpienie całości;
   // poprzednie ustawienia zostają w przeglądarce do cofnięcia; pusta kopia przy istniejących ustawieniach — po drugim stuknięciu
   importPrefs(text) {
@@ -11973,19 +12054,49 @@ class AuraDomu extends HTMLElement {
     if (!isObj(parsed) || !PREF_SECTIONS.some(k=>k in parsed) || PREF_SECTIONS.some(k=>k in parsed && !isObj(parsed[k]))) { this.toast(T('To nie jest kopia ustawień Aura domu.')); return false; }
     const given = PREF_SECTIONS.reduce((n,k)=>n + Object.keys(parsed[k] || {}).length,0), next = normPrefs(parsed), kept = prefsCount(next);
     if (given && !kept) { this.toast(T('Kopia nie zawiera poprawnych ustawień.')); return false; }
+    const changes = new Map();
+    if (this.backupScreen !== false && Object.hasOwn(parsed,'screen')) {
+      const screen = parsed.screen;
+      if (!isObj(screen) || screenKeys.some(k=>Object.hasOwn(screen,k) && !validScreenValue(k,screen[k]))) {
+        this.toast(T('To nie jest kopia ustawień Aura domu.'));
+        return false;
+      }
+      try {
+        for (const k of screenKeys) if (Object.hasOwn(screen,k)) {
+          const v = screen[k];
+          let value = v;
+          // Pełna kopia zastępuje zapisane sekcje. W częściowej zachowujemy pominięte pola.
+          if (parsed.screenComplete !== true && isObj(v)) {
+            const current = this.screenValue(k);
+            value = {...current,...v};
+            const field = {cards:'on',secsections:'off','energy-costs':'devices'}[k];
+            if (field && v[field]) value[field] = {...current?.[field],...v[field]};
+          }
+          changes.set(k,typeof value === 'string' ? value : JSON.stringify(value));
+        }
+      } catch { this.toast(T('Nie udało się zapisać ustawień tego ekranu.')); return false; }
+    }
     const now = prefsCount(this.ensureStore().user);
     if (!kept && now && !this.armTap('prefs-empty')) { this.toast(T('Kopia jest pusta. Stuknij „Wczytaj” ponownie, aby usunąć {n}.',{n:plN(now,'ustawienie','ustawienia','ustawień')})); return false; }
-    try { localStorage.setItem(`${this.localKey()}:backup`,JSON.stringify(this.store.user)); } catch {}
+    const previous = this.writeScreen(changes);
+    if (!previous) return false;
+    try { localStorage.setItem(`${this.localKey()}:backup`,JSON.stringify(this.store.user)); } catch {
+      this.writeScreen(previous);
+      this.toast(T('Nie udało się zapisać ustawień tego ekranu.'));
+      return false;
+    }
+    this.screenUndo = previous;
     this.prefsUndo = true;
     this.setPrefs(()=>next,true);
+    if (changes.size) this.refreshScreen();
     this.prefsPanel = null;
     this.toast(given > kept ? T('Wczytano {n}, pominięto błędne: {m}.',{n:kept,m:given - kept}) : T('Ustawienia wczytane.'));
     return true;
   }
   // kopia jako plik .json do pobrania (obok kopiowania do schowka)
   downloadPrefs() {
-    const text = this.prefsExport || JSON.stringify(this.ensureStore().user,null,2);
     try {
+      const text = this.backupText();
       const url = URL.createObjectURL(new Blob([text],{type:'application/json'}));
       const a = document.createElement('a');
       a.href = url; a.download = `aura-domu-${new Date().toISOString().slice(0,10)}.json`;
@@ -12012,7 +12123,10 @@ class AuraDomu extends HTMLElement {
     let prev = null;
     try { prev = JSON.parse(localStorage.getItem(`${this.localKey()}:backup`) || 'null'); } catch {}
     if (!isObj(prev)) return;
+    if (this.screenUndo?.size && !this.writeScreen(this.screenUndo)) return;
     this.setPrefs(()=>normPrefs(prev),true);
+    if (this.screenUndo?.size) this.refreshScreen();
+    this.screenUndo = null;
     try { localStorage.removeItem(`${this.localKey()}:backup`); } catch {}
     this.prefsUndo = false;
     this.toast(T('Przywrócono ustawienia sprzed wczytania kopii.'));
@@ -12217,7 +12331,20 @@ class AuraDomu extends HTMLElement {
     if (act === 'hp-toggle') void this.hpToggle();
     if (act === 'gen-toggle') { this.showGen = !this.showGen; this.queue(); }
     if (act === 'gen-copy') void this.copyText(this.genYaml);
-    if (act === 'prefs-export') { this.prefsPanel = this.prefsPanel === 'export' ? null : 'export'; if (this.prefsPanel) void this.copyText(this.prefsExport || '{}','Skopiowano kopię ustawień do schowka',()=>{}); this.queue(); }
+    if (act === 'prefs-screen') {
+      this.backupScreen = button.dataset.mode === 'on';
+      if (this.prefsPanel === 'export') this.prefsPanel = null;
+      this.queue();
+    }
+    if (act === 'prefs-export') {
+      if (this.prefsPanel === 'export') this.prefsPanel = null;
+      else {
+        try { this.prefsExport = this.backupText(); } catch { this.toast(T('Nie udało się zapisać ustawień tego ekranu.')); return; }
+        this.prefsPanel = 'export';
+        void this.copyText(this.prefsExport,'Skopiowano kopię ustawień do schowka',()=>{});
+      }
+      this.queue();
+    }
     if (act === 'prefs-import') { this.prefsPanel = this.prefsPanel === 'import' ? null : 'import'; this.queue(); }
     if (act === 'prefs-apply') this.importPrefs(this.$('.prefs-in')?.value);
     if (act === 'prefs-download') this.downloadPrefs();

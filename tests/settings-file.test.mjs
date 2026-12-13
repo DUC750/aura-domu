@@ -73,7 +73,7 @@ test('zapis do pliku: plik .json z datą i treścią kopii', () => {
   const hass = makeHass({}); hass.user = {id:'u1', is_admin:true};
   const c = new AuraDomu(); c.config = {}; c._hass = hass; c.applyLang();
   const toasts = []; c.toast = m => toasts.push(m);
-  c.prefsExport = '{"v":1}';
+  c.backupText = () => '{"v":1}';
   c.downloadPrefs();
   const dl = JSON.parse(run('JSON.stringify(__dl)'));
   assert.deepEqual(dl[0].blob, {parts:['{"v":1}'], type:'application/json'});

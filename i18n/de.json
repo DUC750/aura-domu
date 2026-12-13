@@ -821,6 +821,8 @@
     "Twoje zmiany": "Deine Änderungen",
     "Domyślne dla domu": "Standardeinstellungen für das Zuhause",
     "Ukryte, przemianowane i ręcznie wybrane urządzenia zapisują się na Twoim koncie Home Assistanta i działają na każdym Twoim urządzeniu. Kopia przenosi je na inne konto, np. tabletu na ścianie. Karta nie zmienia niczego w Home Assistant.": "Ausgeblendete, umbenannte und manuell zugeordnete Geräte werden in deinem Home-Assistant-Konto gespeichert und gelten auf allen deinen Geräten. Mit einer Sicherung kannst du sie in ein anderes Konto übertragen, etwa auf ein Wandtablet. Die Karte verändert keine Geräteeinstellungen in Home Assistant.",
+    "Zapisuj i przywracaj też ustawienia tego ekranu. Nie są synchronizowane z kontem HA.": "Einstellungen dieses Bildschirms mitsichern und wiederherstellen. Sie werden nicht mit deinem HA-Konto synchronisiert.",
+    "Nie udało się zapisać ustawień tego ekranu.": "Die Einstellungen dieses Bildschirms konnten nicht gespeichert werden.",
     "Kopia ustawień": "Als Text kopieren",
     "Wczytaj kopię": "Aus Text laden",
     "Wklej kopię ustawień": "Einstellungssicherung einfügen",

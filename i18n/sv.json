@@ -972,6 +972,8 @@
     "Twoje zmiany": "Dina ändringar",
     "Domyślne dla domu": "Standardvärden för hemmet",
     "Ukryte, przemianowane i ręcznie wybrane urządzenia zapisują się na Twoim koncie Home Assistanta i działają na każdym Twoim urządzeniu. Kopia przenosi je na inne konto, np. tabletu na ścianie. Karta nie zmienia niczego w Home Assistant.": "Dolda, namnändrade och manuellt valda enheter sparas på ditt Home Assistant-konto och gäller på alla dina enheter. En säkerhetskopia flyttar dem till ett annat konto, till exempel på en väggmonterad surfplatta. Kortet ändrar ingenting i Home Assistant.",
+    "Zapisuj i przywracaj też ustawienia tego ekranu. Nie są synchronizowane z kontem HA.": "Säkerhetskopiera och återställ även inställningarna för den här skärmen. De synkroniseras inte med ditt HA-konto.",
+    "Nie udało się zapisać ustawień tego ekranu.": "Det gick inte att spara inställningarna för den här skärmen.",
     "Kopia ustawień": "Säkerhetskopiera inställningar",
     "Zapisz jako plik": "Spara som fil",
     "Wczytaj z pliku": "Läs in från fil",

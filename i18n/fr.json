@@ -1007,6 +1007,8 @@
     "Twoje zmiany": "Vos changements",
     "Domyślne dla domu": "Valeurs par défaut de la maison",
     "Ukryte, przemianowane i ręcznie wybrane urządzenia zapisują się na Twoim koncie Home Assistanta i działają na każdym Twoim urządzeniu. Kopia przenosi je na inne konto, np. tabletu na ścianie. Karta nie zmienia niczego w Home Assistant.": "Les appareils masqués, renommés et choisis manuellement sont enregistrés dans votre compte Home Assistant et s’appliquent sur tous vos appareils. Une copie de sauvegarde permet de les transférer à un autre compte, comme une tablette murale. La carte ne modifie jamais rien dans Home Assistant.",
+    "Zapisuj i przywracaj też ustawienia tego ekranu. Nie są synchronizowane z kontem HA.": "Sauvegarder et restaurer aussi les réglages de cet écran. Ils ne sont pas synchronisés avec votre compte HA.",
+    "Nie udało się zapisać ustawień tego ekranu.": "Impossible d’enregistrer les réglages de cet écran.",
     "Kopia ustawień": "Sauvegarder les réglages",
     "Zapisz jako plik": "Enregistrer en fichier",
     "Wczytaj z pliku": "Restaurer depuis un fichier",

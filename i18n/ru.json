@@ -1014,6 +1014,8 @@
     "Twoje zmiany": "Ваши изменения",
     "Domyślne dla domu": "По умолчанию для дома",
     "Ukryte, przemianowane i ręcznie wybrane urządzenia zapisują się na Twoim koncie Home Assistanta i działają na każdym Twoim urządzeniu. Kopia przenosi je na inne konto, np. tabletu na ścianie. Karta nie zmienia niczego w Home Assistant.": "Скрытые, переименованные и выбранные вручную устройства сохраняются в вашей учётной записи Home Assistant и применяются на всех ваших устройствах. Резервная копия позволяет перенести их на другую учётную запись, например на настенный планшет. Карточка ничего не меняет в самом Home Assistant.",
+    "Zapisuj i przywracaj też ustawienia tego ekranu. Nie są synchronizowane z kontem HA.": "Сохранять и восстанавливать также настройки этого экрана. Они не синхронизируются с учётной записью HA.",
+    "Nie udało się zapisać ustawień tego ekranu.": "Не удалось сохранить настройки этого экрана.",
     "Kopia ustawień": "Копировать как текст",
     "Zapisz jako plik": "Сохранить как файл",
     "Wczytaj z pliku": "Загрузить из файла",
