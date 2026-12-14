@@ -93,6 +93,9 @@ Rysowana, animowana scena: słońce, księżyc z gwiazdami, chmury, deszcz, śni
 Najbliższe wydarzenia z kalendarzy Home Assistanta (Google, CalDAV, lokalny…) na 14 dni, pogrupowane po dniach: wydarzenia całodniowe i kilkudniowe, godzina i miejsce, kolor każdego kalendarza i znacznik *teraz*. Najbliższe dzisiejsze wydarzenie widać też na ekranie Dom. Listę najbliższych wydarzeń na Domu włączysz w **Ustawienia → Karty na Domu → Kalendarz** (albo dodając `calendar` do listy `overview` w YAML); karta bierze te same kalendarze co zakładka (**Ustawienia → Dom i domownicy → Wybierz kalendarze**). Karta sama bierze wszystkie encje `calendar.*` (oprócz harmonogramu koszy) — albo wybierz je w `calendar`.
 
 ### Energia, Ochrona, Kosze
+
+**Akcje w Ochronie.** Wybierz **Ochrona → Dostosuj → Dodaj akcję**, aby dodać encję Home Assistant typu `input_button` lub `button`. Jeśli zakładka Ochrona jest niedostępna, zacznij od **Ustawienia → Urządzenia → Ochrona**. W trybie Dostosuj przycisk **Edytuj** pozwala zmienić nazwę i ikonę oraz włączyć potwierdzenie drugim stuknięciem. Strzałki przy kafelkach zmieniają kolejność akcji. Przycisk **Start** wysyła pojedyncze polecenie do Home Assistant. Kafelek nie pokazuje stanu urządzenia po wykonaniu polecenia.
+
 **Energia** — moc teraz, prąd, gaz i woda, cena, zużycie urządzeń oraz diagram przepływu energii z fotowoltaiką, siecią, magazynem i samochodem elektrycznym, gdy dostępne są odpowiednie dane. **Ochrona** — tryb ochrony, okna, wycieki, czad, ruch, kamery i baterie czujników (słabe na czerwono). **Kosze** — odbiory z [Waste Collection Schedule](https://github.com/mampfes/hacs_waste_collection_schedule): rysowane kosze w kolorach, „co wystawić”, kiedy i podpowiedź „wystaw w poniedziałek wieczorem”.
 
 | Energia | Ochrona | Kosze |

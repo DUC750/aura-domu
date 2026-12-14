@@ -48,6 +48,10 @@
     "Slovakia": "Slowakije"
   },
   "strings": {
+    "Akcje": "Acties",
+    "Dodaj akcję": "Actie toevoegen",
+    "Pytaj przed uruchomieniem": "Bevestigen vóór uitvoering",
+    "Edytuj akcję": "Actie bewerken",
     "Wybierz ikonę": "Pictogram kiezen",
     "Na pewno? Stuknij ponownie, aby usunąć": "Zeker? Tik nogmaals om te verwijderen",
     "Własny obrazek": "Eigen afbeelding",

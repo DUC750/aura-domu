@@ -51,6 +51,10 @@
     "rzeczy": "пункта"
   },
   "strings": {
+    "Akcje": "Действия",
+    "Dodaj akcję": "Добавить действие",
+    "Pytaj przed uruchomieniem": "Подтверждать перед запуском",
+    "Edytuj akcję": "Изменить действие",
     "Wybierz ikonę": "Выбрать значок",
     "Na pewno? Stuknij ponownie, aby usunąć": "Точно? Нажмите ещё раз, чтобы удалить",
     "Własny obrazek": "Своя картинка",

@@ -48,6 +48,10 @@
     "Slovakia": "Szlovákia"
   },
   "strings": {
+    "Akcje": "Műveletek",
+    "Dodaj akcję": "Művelet hozzáadása",
+    "Pytaj przed uruchomieniem": "Megerősítés végrehajtás előtt",
+    "Edytuj akcję": "Művelet szerkesztése",
     "Wybierz ikonę": "Ikon kiválasztása",
     "Na pewno? Stuknij ponownie, aby usunąć": "Biztos? Koppints újra a törléshez",
     "Własny obrazek": "Saját kép",

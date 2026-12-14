@@ -52,6 +52,10 @@
     "rzeczy": "položky"
   },
   "strings": {
+    "Akcje": "Akce",
+    "Dodaj akcję": "Přidat akci",
+    "Pytaj przed uruchomieniem": "Potvrdit před spuštěním",
+    "Edytuj akcję": "Upravit akci",
     "Wybierz ikonę": "Vybrat ikonu",
     "Na pewno? Stuknij ponownie, aby usunąć": "Opravdu? Klepněte znovu pro smazání",
     "Własny obrazek": "Vlastní obrázek",

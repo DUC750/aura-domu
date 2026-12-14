@@ -48,6 +48,10 @@
     "Slovakia": "Slowakei"
   },
   "strings": {
+    "Akcje": "Aktionen",
+    "Dodaj akcję": "Aktion hinzufügen",
+    "Pytaj przed uruchomieniem": "Vor dem Ausführen bestätigen",
+    "Edytuj akcję": "Aktion bearbeiten",
     "Wybierz ikonę": "Symbol auswählen",
     "Na pewno? Stuknij ponownie, aby usunąć": "Sicher? Zum Löschen nochmal tippen",
     "Własny obrazek": "Eigenes Bild",

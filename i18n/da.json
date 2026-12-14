@@ -48,6 +48,10 @@
     "Slovakia": "Slovakiet"
   },
   "strings": {
+    "Akcje": "Handlinger",
+    "Dodaj akcję": "Tilføj handling",
+    "Pytaj przed uruchomieniem": "Bekræft før udførelse",
+    "Edytuj akcję": "Rediger handling",
     "Wybierz ikonę": "Vælg ikon",
     "Na pewno? Stuknij ponownie, aby usunąć": "Sikker? Tryk igen for at slette",
     "Własny obrazek": "Eget billede",
