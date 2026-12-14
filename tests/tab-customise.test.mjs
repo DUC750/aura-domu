@@ -864,3 +864,41 @@ test('#200: Dom: po ukryciu wszystkich kafelków „Teraz” sekcja z trybikiem 
   assert.equal(flags['.overview^'], true);
   assert.equal(html['#home-edit'], '');
 });
+
+test('#166: Pokój „Dostosuj”: wirtualne urządzenia z ◀ ▶, ukrywaniem i przywracaniem', () => {
+  const {AuraDomu, location} = loadCard(), c = new AuraDomu();
+  location.pathname = '/aura-domu/dom';
+  Object.defineProperty(c, 'isConnected', {value:true});
+  c.config = {};
+  c._hass = makeHass({language:'en', areas:[{id:'garden', name:'Garden'}], entities:[
+    {id:'sensor.ph', name:'Acidity', area:'garden', state:'7.2'},
+    {id:'sensor.chlorine', name:'Chlorine', area:'garden', state:'1.1'},
+  ]});
+  const html = {};
+  c.setHTML = (k, v) => { html[k] = v; };
+  c.queue = c.toast = () => {};
+  c.applyLang();
+  c.virtualStorageKey = c.virtualDashboardKey();
+  const a = 'virtual:' + 'a'.repeat(32), b = 'virtual:' + 'b'.repeat(32);
+  c.receiveVirtualDevices({v:1, devices:{
+    [a]:{name:'Pool', room:'garden', icon:'water', status:'', rows:[{entity:'sensor.ph', label:'pH'}]},
+    [b]:{name:'Tablets', room:'garden', icon:'clock', status:'', rows:[{entity:'sensor.chlorine', label:''}]},
+  }});
+  const render = () => { c.ui.area = 'garden'; c.renderRoom(c.getModel().rooms); return html['#room-body']; };
+  const order = () => [...render().matchAll(/<b>(?:[^<]*)<\/b>|label">.*?<\/svg>(Pool|Tablets)/g)].map(m=>m[1]).filter(Boolean);
+  assert.deepEqual(order(), ['Pool','Tablets']);
+  c.editMode = true;
+  const body = render();
+  assert.match(body, new RegExp(`data-act="tab-tile-down" data-tab="room:garden" data-val="${a}"[^>]*>▶`));
+  assert.match(body, new RegExp(`data-act="tab-tile-hide" data-tab="room:garden" data-val="${b}"`));
+  c.editTabTile('room:garden', 'down', a, [a, b], 1);
+  c.editMode = false;
+  assert.deepEqual(order(), ['Tablets','Pool']);
+  c.editTabTile('room:garden', 'hide', b);
+  assert.deepEqual(order(), ['Pool']);
+  c.editMode = true;
+  assert.match(render(), new RegExp(`data-act="tab-tile-show" data-tab="room:garden" data-val="${b}"`));
+  c.editTabTile('room:garden', 'show', b);
+  c.editMode = false;
+  assert.deepEqual(order(), ['Tablets','Pool']);
+});
