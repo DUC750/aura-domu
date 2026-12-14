@@ -1593,6 +1593,7 @@ const EN = {
   'Wyciszona bateria nie liczy się do chipa na ekranie głównym. Nadal widać ją w zakładce Ochrona.':'A muted battery is not counted in the chip on the home screen. It still shows on the Security tab.',
   'Widoczny':'Visible','Adres na zakładce Osoby':'Address on the People tab','Ulica i miasto z aplikacji HA na telefonie. Domyślnie ukryte, bo pulpit mogą widzieć goście.':'Street and town from the HA app on the phone. Hidden by default, because guests may see the dashboard.',
   'Osoby':'People','Zwierzęta':'Pets','Bateria lokalizatora':'Tracker battery','Naładuj albo wymień baterię':'Charge it or change the battery','Pokaż na mapie':'Show on map','Wybierz zwierzęta':'Choose pets','Widoczne':'Visible','Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.':'GPS tracker or cat flap, shown on the People tab like a household member. Without a choice: pet trackers found in HA.','osoba':'person','osób':'people','Bateria telefonu':'Phone battery','Ładuje się':'Charging','od {t}':'since {t}','Brak czujnika lokalizacji':'No location sensor','W domu: {n}':'At home: {n}','Poza domem: {n}':'Away: {n}','Włącz w aplikacji HA: {s}':'Enable in the HA app: {s}','Brak osób w Home Assistant.':'No people in Home Assistant.',
+  'Preferowane urządzenie':'Preferred device','Aplikacja Companion':'Companion app','Lokalizacja dostępna':'Location available','Brak odczytu lokalizacji':'Location unavailable','Urządzenie niedostępne':'Device unavailable',
   'Czas trwania':'Duration',
   'Program':'Programme','Wybierz program':'Choose a programme','Włącz zdalny start na urządzeniu, aby uruchomić program z Aury.':'Turn on remote start on the appliance to start a programme from Aura.',
   'Ekspres do kawy':'Coffee machine','Piekarnik':'Oven','Kawa gotowa':'Coffee is ready','Pieczenie zakończone':'Baking finished',
@@ -2178,6 +2179,15 @@ const cleanTabTiles = v => {
   }
   return Object.keys(out).length ? out : undefined;
 };
+const personDevicePref = id => `person_device:${id}`;
+const personDeviceIdOk = v => typeof v === 'string' && /^(?:device:[a-zA-Z0-9_-]{1,128}|device_tracker\.[a-z0-9_]{1,255})$/.test(v);
+const personLocationAttrs = a => isObj(a) && ('Thoroughfare' in a || 'Locality' in a);
+const personTrackerBatteryValue = (a,strict = false) => {
+  const raw = a?.battery_level ?? a?.battery;
+  if (strict && typeof raw !== 'number' && !(typeof raw === 'string' && raw.trim())) return null;
+  const v = Number(raw);
+  return Number.isFinite(v) && raw !== '' ? Math.round(v) : null;
+};
 const PREF_CLEAN = {
   entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','nosec','power','icon','batmute','nolamp','central_heat','chips']) : undefined,
   rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','pos','hidden']) : undefined,
@@ -2193,6 +2203,7 @@ const PREF_CLEAN = {
     : id === 'cal_hide' ? (typeof v === 'string' && v.length <= 200 ? v : undefined)
     : id === 'heat_pump' ? (['on','off'].includes(v) ? v : undefined)
     : id.startsWith('heat_pump_') ? (HP_KEYS.includes(id.slice(10)) && typeof v === 'string' && (v === 'none' || ENTITY_REF.test(v) && !v.includes('#')) ? v : undefined)
+    : id.startsWith('person_device:') ? (/^person_device:person\.[a-z0-9_]{1,255}$/.test(id) && personDeviceIdOk(v) ? v : undefined)
     : id === 'notice_sev' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,x])=>ENTITY_REF.test(k) && ['info','warn','alert'].includes(x)) ? v : undefined)
     : id === 'notice_seen' ? (Array.isArray(v) && v.length <= 40 && v.every(x=>typeof x === 'string' && x.length <= 200) ? v : undefined)
     : id === 'silent_hours' ? ([12,24,48].includes(v) ? v : undefined)
@@ -3178,6 +3189,11 @@ class AuraDomu extends HTMLElement {
       if ((attrs.friendly_name || row.entityName || id) !== row.name) return false;
       if (available(row) !== available(s)) return false;
       const a = row.attrs || {};
+      if (m.cache.has('personCards') && a !== attrs && (
+        row.domain === 'person' && (a.source !== attrs.source || String(strList(a.device_trackers)) !== String(strList(attrs.device_trackers))) ||
+        row.domain === 'device_tracker' && (personTrackerBatteryValue(a,true) != null) !== (personTrackerBatteryValue(attrs,true) != null) ||
+        row.domain === 'sensor' && personLocationAttrs(a) !== personLocationAttrs(attrs)
+      )) m.cache.delete('personCards');
       // Membership affects which rows are hidden, even if the registry did not change.
       if (row.domain === 'light' && a.entity_id !== attrs.entity_id && this.roomPrefs('@options').group_members === true &&
           !sameMembers(Array.isArray(a.entity_id) ? a.entity_id : [],Array.isArray(attrs.entity_id) ? attrs.entity_id : [])) return false;
@@ -4602,6 +4618,13 @@ class AuraDomu extends HTMLElement {
   calendarOptions(rows) { return this.pickerList(rows); }
   // {title, value, options:[[wartość, nazwa]]}; nazwy kodujemy dopiero przy wyświetlaniu
   pickOptions(kind,id) {
+    if (kind === 'person-device') {
+      const p = this.personCards().find(p=>p.row.id === id);
+      if (!p?.devicePicker) return null;
+      const labels = p.devices.map(d=>this.personDeviceLabel(d));
+      return {title:T('Preferowane urządzenie'),value:p.selectedDevice?.id || '',clearCurrent:Boolean(p.savedDevice && !p.selectedDevice),
+        options:[['',T('Automatycznie')],...p.devices.map((d,i)=>[d.id,labels.indexOf(labels[i]) === labels.lastIndexOf(labels[i]) ? labels[i] : `${labels[i]} · ${d.tracker}`])]};
+    }
     // program AGD: lista z encji select (np. Home Connect), nazwy przetłumaczone przez Home Assistant
     if (kind === 'program') {
       const sel = this.row(id), list = sel && available(sel) && Array.isArray(sel.attrs.options) ? sel.attrs.options.map(String) : [];
@@ -4719,7 +4742,9 @@ class AuraDomu extends HTMLElement {
     const p = this.pickOptions(kind,id), dlg = this.$('.pick-dialog');
     if (!p || !dlg || dlg.open) return;
     this.picking = {kind,id,selected:p.multi ? new Set(p.selected) : null};
-    if (dlg.dataset) dlg.dataset.back = kind === 'lang' ? '.lang-pick' : kind === 'media' ? `.media-kind[data-id="${id.replace(/["\\]/g,'')}"]` : kind === 'energy' ? `[data-act=energy-add][data-key=${id}]` : kind === 'price' ? '.price-pick' : kind === 'cost' ? `[data-pick=cost][data-id=${id}]` : kind === 'ui' ? `[data-pick=ui][data-id="${id.replace(/["\\]/g,m=>`\\${m}`)}"]` : kind === 'tab_add' ? `[data-act=tab-add][data-val="${id.replace(/["\\]/g,m=>`\\${m}`)}"]` : kind === 'sockpow' ? '.sockpow-pick' : kind === 'devicon' ? '.devicon-pick' : kind === 'chip' ? '.chip-add' : '.ed-room';
+    if (dlg.dataset) dlg.dataset.back = kind === 'person-device'
+      ? `[data-pick="person-device"][data-id="${CSS.escape(id)}"]`
+      : kind === 'lang' ? '.lang-pick' : kind === 'media' ? `.media-kind[data-id="${id.replace(/["\\]/g,'')}"]` : kind === 'energy' ? `[data-act=energy-add][data-key=${id}]` : kind === 'price' ? '.price-pick' : kind === 'cost' ? `[data-pick=cost][data-id=${id}]` : kind === 'ui' ? `[data-pick=ui][data-id="${id.replace(/["\\]/g,m=>`\\${m}`)}"]` : kind === 'tab_add' ? `[data-act=tab-add][data-val="${id.replace(/["\\]/g,m=>`\\${m}`)}"]` : kind === 'sockpow' ? '.sockpow-pick' : kind === 'devicon' ? '.devicon-pick' : kind === 'chip' ? '.chip-add' : '.ed-room';
     dlg.innerHTML = `<div class="pick-head"><h2 id="pick-title">${escapeHTML(p.title)}</h2><button class="round" data-act="pick-close" aria-label="${escapeHTML(T('Zamknij'))}">×</button></div>
       ${p.search || p.options.length > 12 ? `<input class="ed-input pick-search" type="search" placeholder="${escapeHTML(T('Szukaj urządzenia…'))}" aria-label="${escapeHTML(T('Szukaj urządzenia…'))}">` : ''}<div class="pick-list" role="group" aria-labelledby="pick-title">${p.options.map(([v,name])=>`<button class="pick-opt" data-act="pick-set" data-val="${escapeHTML(v)}" aria-pressed="${p.multi ? p.selected.includes(v) : v === p.value}"><span>${escapeHTML(name)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`).join('')}</div>${p.multi && kind === 'energy' ? `<p class="note-line pick-note">${T('Wybierz czujnik zbiorczy albo jego składowe, żeby nie liczyć poboru dwa razy.')}</p>` : ''}`;
     // wiele czujników: zaznaczenie zapisuje się od razu, „Zakończ wybór” u góry tylko zamyka okno
@@ -4762,7 +4787,11 @@ class AuraDomu extends HTMLElement {
     }
     this.closePicker();
     // tylko wartość z aktualnej listy (pokój mógł w międzyczasie zniknąć), a ponowny wybór tego samego nic nie zapisuje
-    if (!p || val === p.value || !p.options.some(([v])=>v === val)) return;
+    if (!p || (val === p.value && !p.clearCurrent) || !p.options.some(([v])=>v === val)) return;
+    if (pick.kind === 'person-device') this.setPrefs(q=>{
+      const key = personDevicePref(pick.id);
+      if (val) q.ui[key] = val; else delete q.ui[key];
+    });
     if (pick.kind === 'lang') {
       this.setLangPref(val);
       // zmiana języka buduje kartę od nowa: fokus wraca na przycisk języka
@@ -7647,21 +7676,39 @@ class AuraDomu extends HTMLElement {
     if (typeof src === 'string' && src.startsWith('device_tracker.') && !trackers.includes(src)) trackers.unshift(src);
     // najpierw tracker aplikacji (GPS), potem pozostałe (np. router)
     trackers.sort((a,b)=>Number(R[b]?.platform === 'mobile_app') - Number(R[a]?.platform === 'mobile_app'));
-    const out = {tracker:trackers[0] || ''};
-    const sensors = id => Object.values(R).filter(e=>e?.device_id === id && typeof e.entity_id === 'string' && e.entity_id.startsWith('sensor.') && S[e.entity_id] && !e.disabled_by).map(e=>e.entity_id);
-    const pick = (list,test) => list.find(test) || '';
+    const auto = {tracker:trackers[0] || ''}, groups = new Map(), sensorGroups = new Map();
     for (const t of trackers) {
-      const dev = R[t]?.device_id, list = dev ? sensors(dev) : [], obj = t.split('.')[1];
-      const named = suffix => S[`sensor.${obj}_${suffix}`] ? `sensor.${obj}_${suffix}` : '';
-      const battery = pick(list,id=>/_battery_level$/.test(id)) || pick(list,id=>S[id].attributes?.device_class === 'battery' && S[id].attributes?.unit_of_measurement === '%') || named('battery_level');
-      const state = pick(list,id=>/_battery_state$/.test(id)) || named('battery_state');
-      const location = pick(list,id=>/_geocoded_location$/.test(id)) || pick(list,id=>{ const a = S[id].attributes || {}; return 'Thoroughfare' in a || 'Locality' in a; }) || named('geocoded_location');
-      if (!out.battery && battery) out.battery = battery;
-      if (!out.battery_state && state) out.battery_state = state;
-      if (!out.location && location) out.location = location;
-      if (out.battery && out.location) break;
+      const dev = R[t]?.device_id, id = dev ? `device:${dev}` : t;
+      if (!groups.has(id)) groups.set(id,{id,dev,tracker:t,trackers:[]});
+      const device = groups.get(id);
+      if (!device.trackers.includes(t)) device.trackers.push(t);
+      if (dev && !sensorGroups.has(dev)) {
+        const index = this.memo('personDeviceSensors',()=>{
+          const byDevice = new Map();
+          for (const e of Object.values(R)) {
+            if (!e?.device_id || e.disabled_by || typeof e.entity_id !== 'string' || !e.entity_id.startsWith('sensor.')) continue;
+            if (!byDevice.has(e.device_id)) byDevice.set(e.device_id,[]);
+            byDevice.get(e.device_id).push(e.entity_id);
+          }
+          return byDevice;
+        });
+        const list = (index.get(dev) || []).filter(id=>S[id]);
+        sensorGroups.set(dev,{
+          battery:list.find(id=>/_battery_level$/.test(id)) || list.find(id=>S[id].attributes?.device_class === 'battery' && S[id].attributes?.unit_of_measurement === '%'),
+          battery_state:list.find(id=>/_battery_state$/.test(id)),
+          location:list.find(id=>/_geocoded_location$/.test(id)) || list.find(id=>personLocationAttrs(S[id].attributes)),
+        });
+      }
+      const detected = sensorGroups.get(dev);
+      // Automatic used to stop at the first combination of battery and location, even without a charging sensor.
+      const automatic = !(auto.battery && auto.location);
+      for (const [field,suffix] of [['battery','battery_level'],['battery_state','battery_state'],['location','geocoded_location']]) {
+        const sensor = `sensor.${t.split('.')[1]}_${suffix}`, found = detected?.[field] || (S[sensor] ? sensor : '');
+        if (automatic && !auto[field] && found) auto[field] = found;
+        if (!device[field] && found && !R[found]?.disabled_by && (!R[found]?.device_id || R[found].device_id === dev)) device[field] = found;
+      }
     }
-    return out;
+    return {...auto,devices:[...groups.values()]};
   }
   personAddressOn(item) {
     if (item?.location === false) return false;
@@ -7672,23 +7719,59 @@ class AuraDomu extends HTMLElement {
   personInfo(item) {
     const row = this.row(item.entity);
     if (!row || (row.hidden && !Array.isArray(this.config?.persons))) return null;
-    const auto = this.personPhone(row);
-    const ref = key => item[key] === false ? '' : typeof item[key] === 'string' ? item[key] : auto[key] || '';
+    const {devices,...auto} = this.personPhone(row);
+    const useDevice = key => item[key] !== false && typeof item[key] !== 'string';
+    const savedDevice = row.domain === 'person' && this.uiPrefs()[personDevicePref(row.id)];
+    const selectedDevice = savedDevice ? devices.find(d=>d.id === savedDevice || d.trackers.includes(savedDevice)) : undefined;
+    const source = selectedDevice || auto;
+    const candidates = devices.filter(d=>personDeviceIdOk(d.id) && (
+      d === selectedDevice || useDevice('battery') && (d.battery || d.trackers.some(id=>this.personTrackerBattery(this.row(id),true))) ||
+      item.battery !== false && useDevice('battery_state') && (d.battery_state || d.battery) || useDevice('location') && d.location
+    ));
+    const devicePicker = row.domain === 'person' && (useDevice('battery') || item.battery !== false && useDevice('battery_state') || useDevice('location')) &&
+      (candidates.length > 1 || Boolean(savedDevice));
+    const ref = key => item[key] === false ? '' : typeof item[key] === 'string' ? item[key] : source[key] || '';
     const health = listOf(item.health).filter(h=>this.row(h.entity));
     return {row,item,name:typeof item.name === 'string' && item.name ? this.displayText(item.name) : row.alias ? this.displayText(row.alias) : this.displayText(row.attrs.friendly_name || this.labelFor(row)),
-      battery:ref('battery'),battery_state:ref('battery_state'),location:ref('location'),tracker:auto.tracker,health};
+      battery:ref('battery'),battery_state:ref('battery_state'),location:ref('location'),tracker:source.tracker,health,
+      savedDevice,selectedDevice,devicePicker,devices:candidates};
+  }
+  personTrackerBattery(t,strict = false) {
+    const pct = personTrackerBatteryValue(t?.attrs,strict);
+    return t && pct != null ? {pct,id:t.id} : null;
   }
   // bateria w %: czujnik, a bez niego atrybut battery_level trackera
   personBattery(p) {
     if (p.item.battery === false) return null;
     const b = this.row(p.battery);
-    if (b && available(b) && Number.isFinite(Number(b.state))) return {pct:Math.round(Number(b.state)),id:b.id};
-    const t = this.row(p.tracker), v = Number(t?.attrs?.battery_level ?? t?.attrs?.battery);
-    return t && Number.isFinite(v) && (t.attrs.battery_level ?? t.attrs.battery) !== '' ? {pct:Math.round(v),id:t.id} : null;
+    if (b && available(b) && Number.isFinite(Number(b.state)) && (!p.selectedDevice || String(b.state ?? '').trim())) return {pct:Math.round(Number(b.state)),id:b.id};
+    if (!p.selectedDevice) return this.personTrackerBattery(this.row(p.tracker));
+    for (const id of p.selectedDevice.trackers) {
+      const row = this.row(id), fallback = available(row) && this.personTrackerBattery(row,true);
+      if (fallback) return fallback;
+    }
+    return null;
   }
   personCharging(p) {
-    const s = this.row(p.battery_state)?.state, b = this.row(p.battery)?.attrs || {};
-    return s === 'charging' || s === 'full' || b.is_charging === true || b['Is Charging'] === true;
+    const s = this.row(p.battery_state)?.state, charging = s === 'charging' || s === 'full';
+    if (p.selectedDevice && (p.item.battery_state === false || typeof p.item.battery_state === 'string')) return charging;
+    const battery = this.row(p.selectedDevice ? p.selectedDevice.battery : p.battery);
+    const b = (!p.selectedDevice || available(battery) ? battery?.attrs : null) || {};
+    return charging || b.is_charging === true || b['Is Charging'] === true;
+  }
+  personDeviceName(d) {
+    const device = this._hass?.devices?.[d.dev], tracker = this.row(d.tracker);
+    return this.displayText(device?.name_by_user || device?.name || (tracker ? this.labelFor(tracker) : d.tracker));
+  }
+  personDeviceLabel(d) {
+    const platform = this._hass?.entities?.[d.tracker]?.platform;
+    const battery = this.personBattery({item:{},battery:d.battery,selectedDevice:d});
+    const location = this.row(d.location);
+    const online = battery || available(location) || [d.battery_state,...d.trackers].some(id=>available(this.row(id)));
+    return [this.personDeviceName(d),platform === 'mobile_app' ? T('Aplikacja Companion') : platform,
+      battery && `${T('Bateria')} ${format(Math.max(0,Math.min(100,battery.pct)),'%')}`,
+      available(location) ? T('Lokalizacja dostępna') : d.location ? T('Brak odczytu lokalizacji') : T('Brak czujnika lokalizacji'),
+      !online && T('Urządzenie niedostępne')].filter(Boolean).join(' · ');
   }
   // adres „Ulica 12, Miasto” z atrybutów czujnika geokodowania (Android i iOS), a bez nich jego stan
   personAddress(p) {
@@ -7754,6 +7837,11 @@ class AuraDomu extends HTMLElement {
     const since = this.config?.persons_since === true ? this.personSince(row) : '';
     const head = `<button class="person-head" data-act="details" data-id="${escapeHTML(row.id)}" title="${escapeHTML(row.id)}"><span class="entity-icon person-ava">${ava}</span><span class="person-txt"><span class="person-name">${escapeHTML(p.name)}</span></span></button>`;
     const lines = [];
+    if (p.devicePicker) {
+      const title = T('Preferowane urządzenie');
+      const choice = p.selectedDevice ? this.personDeviceName(p.selectedDevice) : T('Automatycznie');
+      lines.push(`<button class="person-line" data-act="pick" data-pick="person-device" data-id="${escapeHTML(row.id)}" aria-haspopup="dialog" aria-label="${escapeHTML(`${title}: ${choice}`)}">${icon('device')}<span class="pl-txt"><b>${escapeHTML(title)}</b><small>${escapeHTML(choice)}</small></span></button>`);
+    }
     const bat = this.personBattery(p);
     if (bat) {
       const pct = Math.max(0,Math.min(100,bat.pct)), level = pct <= 15 ? 'low' : pct <= 35 ? 'mid' : 'ok', charging = this.personCharging(p);
