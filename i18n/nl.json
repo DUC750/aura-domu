@@ -1590,7 +1590,19 @@
     "Poprzedni miesiąc": "Vorige maand",
     "Następny miesiąc": "Volgende maand",
     "Brak wydarzeń tego dnia": "Geen afspraken op deze dag",
-    "Widok kalendarza": "Agendaweergave"
+    "Widok kalendarza": "Agendaweergave",
+    "Szczyt mocy": "Vermogenspiek",
+    "Bieżący okres": "Huidig interval",
+    "Prognoza na koniec okresu": "Prognose voor het interval",
+    "Poprzedni okres": "Vorig interval",
+    "Najwyższy w miesiącu": "Hoogste deze maand",
+    "Limit mocy": "Vermogenslimiet",
+    "Limit mocy (kW)": "Vermogenslimiet (kW)",
+    "Do końca okresu": "Interval eindigt over",
+    "w normie": "onder de limiet",
+    "blisko limitu": "dicht bij de limiet",
+    "powyżej limitu": "boven de limiet",
+    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "Voor tarieven die het hoogste gemiddelde vermogen in een interval aanrekenen, bijv. 15 min. Kies sensoren uit Home Assistant in kW: Aura toont ze alleen, de berekening blijft in HA."
   },
   "demo": {
     "Sufit": "Plafondlamp",

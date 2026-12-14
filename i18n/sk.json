@@ -1594,7 +1594,19 @@
     "Poprzedni miesiąc": "Predchádzajúci mesiac",
     "Następny miesiąc": "Nasledujúci mesiac",
     "Brak wydarzeń tego dnia": "V tento deň žiadne udalosti",
-    "Widok kalendarza": "Zobrazenie kalendára"
+    "Widok kalendarza": "Zobrazenie kalendára",
+    "Szczyt mocy": "Špička výkonu",
+    "Bieżący okres": "Aktuálny interval",
+    "Prognoza na koniec okresu": "Predpoveď pre interval",
+    "Poprzedni okres": "Minulý interval",
+    "Najwyższy w miesiącu": "Maximum v mesiaci",
+    "Limit mocy": "Limit výkonu",
+    "Limit mocy (kW)": "Limit výkonu (kW)",
+    "Do końca okresu": "Interval končí o",
+    "w normie": "pod limitom",
+    "blisko limitu": "blízko limitu",
+    "powyżej limitu": "nad limitom",
+    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "Pre tarify, ktoré účtujú najvyšší priemerný výkon v intervale, napr. 15 min. Vyber senzory z Home Assistantu v kW: Aura ich len zobrazuje, výpočet zostáva v HA."
   },
   "demo": {
     "Sufit": "Stropné svetlo",

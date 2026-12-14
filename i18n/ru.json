@@ -1593,7 +1593,19 @@
     "Poprzedni miesiąc": "Предыдущий месяц",
     "Następny miesiąc": "Следующий месяц",
     "Brak wydarzeń tego dnia": "В этот день нет событий",
-    "Widok kalendarza": "Вид календаря"
+    "Widok kalendarza": "Вид календаря",
+    "Szczyt mocy": "Пик мощности",
+    "Bieżący okres": "Текущий интервал",
+    "Prognoza na koniec okresu": "Прогноз на интервал",
+    "Poprzedni okres": "Прошлый интервал",
+    "Najwyższy w miesiącu": "Максимум за месяц",
+    "Limit mocy": "Лимит мощности",
+    "Limit mocy (kW)": "Лимит мощности (кВт)",
+    "Do końca okresu": "Интервал закончится через",
+    "w normie": "ниже лимита",
+    "blisko limitu": "близко к лимиту",
+    "powyżej limitu": "выше лимита",
+    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "Для тарифов с оплатой за наибольшую среднюю мощность в интервале, например 15 мин. Выберите датчики Home Assistant в кВт: Aura только показывает их, расчёт остаётся в HA."
   },
   "demo": {
     "Sufit": "Потолочный свет",

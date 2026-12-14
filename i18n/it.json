@@ -1590,7 +1590,19 @@
     "Poprzedni miesiąc": "Mese precedente",
     "Następny miesiąc": "Mese successivo",
     "Brak wydarzeń tego dnia": "Nessun evento in questo giorno",
-    "Widok kalendarza": "Vista calendario"
+    "Widok kalendarza": "Vista calendario",
+    "Szczyt mocy": "Picco di potenza",
+    "Bieżący okres": "Intervallo in corso",
+    "Prognoza na koniec okresu": "Previsione per l’intervallo",
+    "Poprzedni okres": "Intervallo precedente",
+    "Najwyższy w miesiącu": "Massimo del mese",
+    "Limit mocy": "Limite di potenza",
+    "Limit mocy (kW)": "Limite di potenza (kW)",
+    "Do końca okresu": "L’intervallo termina tra",
+    "w normie": "sotto il limite",
+    "blisko limitu": "vicino al limite",
+    "powyżej limitu": "oltre il limite",
+    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "Per le tariffe che addebitano la potenza media più alta in un intervallo, ad es. 15 min. Scegli sensori di Home Assistant in kW: Aura li mostra soltanto, il calcolo resta in HA."
   },
   "demo": {
     "Sufit": "Plafoniera",

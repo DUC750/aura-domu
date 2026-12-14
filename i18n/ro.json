@@ -1591,7 +1591,19 @@
     "Poprzedni miesiąc": "Luna anterioară",
     "Następny miesiąc": "Luna următoare",
     "Brak wydarzeń tego dnia": "Niciun eveniment în această zi",
-    "Widok kalendarza": "Vizualizare calendar"
+    "Widok kalendarza": "Vizualizare calendar",
+    "Szczyt mocy": "Vârf de putere",
+    "Bieżący okres": "Intervalul curent",
+    "Prognoza na koniec okresu": "Prognoză pentru interval",
+    "Poprzedni okres": "Intervalul anterior",
+    "Najwyższy w miesiącu": "Maximul lunii",
+    "Limit mocy": "Limită de putere",
+    "Limit mocy (kW)": "Limită de putere (kW)",
+    "Do końca okresu": "Intervalul se termină în",
+    "w normie": "sub limită",
+    "blisko limitu": "aproape de limită",
+    "powyżej limitu": "peste limită",
+    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "Pentru tarifele care facturează cea mai mare putere medie dintr-un interval, de ex. 15 min. Alege senzori din Home Assistant în kW: Aura doar îi afișează, calculul rămâne în HA."
   },
   "demo": {
     "Sufit": "Plafonieră",

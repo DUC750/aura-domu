@@ -1590,7 +1590,19 @@
     "Poprzedni miesiąc": "Forrige måned",
     "Następny miesiąc": "Næste måned",
     "Brak wydarzeń tego dnia": "Ingen begivenheder denne dag",
-    "Widok kalendarza": "Kalendervisning"
+    "Widok kalendarza": "Kalendervisning",
+    "Szczyt mocy": "Effekttop",
+    "Bieżący okres": "Aktuelt interval",
+    "Prognoza na koniec okresu": "Prognose for intervallet",
+    "Poprzedni okres": "Sidste interval",
+    "Najwyższy w miesiącu": "Højeste i måneden",
+    "Limit mocy": "Effektgrænse",
+    "Limit mocy (kW)": "Effektgrænse (kW)",
+    "Do końca okresu": "Intervallet slutter om",
+    "w normie": "under grænsen",
+    "blisko limitu": "tæt på grænsen",
+    "powyżej limitu": "over grænsen",
+    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "Til tariffer, der afregner efter den højeste gennemsnitlige effekt i et interval, f.eks. 15 min. Vælg sensorer fra Home Assistant i kW: Aura viser dem kun, beregningen bliver i HA."
   },
   "demo": {
     "Sufit": "Loftlys",
