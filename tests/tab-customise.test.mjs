@@ -322,6 +322,7 @@ test('tryb „Dostosuj” obejmuje wszystkie kafelki/bloki: pompa ciepła, EV, p
       {id:'sensor.pv_moc', name:'PV moc', state:'2400', attrs:{unit_of_measurement:'W', device_class:'power'}},
       {id:'sensor.prad_dzis', name:'Prąd dziś', state:'9.8', attrs:{unit_of_measurement:'kWh', device_class:'energy'}},
       {id:'sensor.pralka_dzis', name:'Pralka dziś', state:'0.8', attrs:{unit_of_measurement:'kWh', device_class:'energy'}},
+      {id:'sensor.szczyt_moc', name:'Szczyt mocy', state:'4.2', attrs:{unit_of_measurement:'kW', device_class:'power'}},
       {id:'sensor.auto_soc', name:'Auto bateria', state:'73', attrs:{unit_of_measurement:'%', device_class:'battery'}},
       {id:'sensor.auto_moc', name:'Auto moc', state:'7.4', attrs:{unit_of_measurement:'kW', device_class:'power'}},
       {id:'sensor.auto_stan', name:'Auto stan', state:'charging'},
@@ -335,7 +336,7 @@ test('tryb „Dostosuj” obejmuje wszystkie kafelki/bloki: pompa ciepła, EV, p
   });
   const c = cardWith(h, {
     heating_page:{source:'climate.salon', heat_pump:{power:'sensor.pc_moc', flow_temp:'sensor.pc_zasilanie'}, rooms:[{name:'Salon', climate:'climate.salon'}, {name:'Kuchnia', climate:'climate.kuchnia'}]},
-    energy_page:{power:'sensor.dom_moc', el_today:'sensor.prad_dzis', ev:[{name:'Tesla', soc:'sensor.auto_soc', power:'sensor.auto_moc', charging:'sensor.auto_stan', card:true}], devices:[{name:'Pralka', today:'sensor.pralka_dzis'}]},
+    energy_page:{power:'sensor.dom_moc', el_today:'sensor.prad_dzis', ev:[{name:'Tesla', soc:'sensor.auto_soc', power:'sensor.auto_moc', charging:'sensor.auto_stan', card:true}], devices:[{name:'Pralka', today:'sensor.pralka_dzis'}], peak:{current:'sensor.szczyt_moc', limit:10}},
     air_quality:{entities:['sensor.stacja_pm25']},
     pollen:{entities:['sensor.pollenflug_birke_124']},
     persons:['person.ania'],
@@ -363,9 +364,17 @@ test('tryb „Dostosuj” obejmuje wszystkie kafelki/bloki: pompa ciepła, EV, p
   // Energia: karta EV, przepływ energii i urządzenia mają kontrolki edycji i dają się ukryć
   c.tabEdit = 'energy';
   c.renderEnergy(m.rows);
-  for (const key of ['ev:sensor.auto_soc', 'flow:home', 'flow:grid', 'flow:solar', 'edev:sensor.pralka_dzis']) {
+  for (const key of ['ev:sensor.auto_soc', 'eng:peak', 'flow:home', 'flow:grid', 'flow:solar', 'edev:sensor.pralka_dzis']) {
     assert.match(html['#energy-body'], new RegExp(`data-act="tab-tile-hide" data-tab="energy" data-val="${key.replace('.', '\\.')}"`), key);
   }
+  // #42: kafelek „Szczyt mocy” da się schować i przywrócić
+  c.editTabTile('energy', 'hide', 'eng:peak');
+  c.renderEnergy(m.rows);
+  assert.doesNotMatch(html['#energy-body'], /class="tile peak-tile/);
+  assert.match(html['#energy-body'], /data-act="tab-tile-show" data-tab="energy" data-val="eng:peak"/);
+  c.editTabTile('energy', 'show', 'eng:peak');
+  c.renderEnergy(m.rows);
+  assert.match(html['#energy-body'], /class="tile peak-tile/);
   c.editTabTile('energy', 'hide', 'ev:sensor.auto_soc');
   c.renderEnergy(m.rows);
   assert.doesNotMatch(html['#energy-body'], /class="tile wide-tile ev-card"/);
