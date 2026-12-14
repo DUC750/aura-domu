@@ -158,3 +158,204 @@ test('People: the address is hidden by default and turned on in Settings or YAML
   // a person with its own location in YAML always shows it
   assert.match(render({persons:[{entity:'person.ben', location:'sensor.bens_phone_geocoded_location'}]}), /80331 München/);
 });
+
+const preference = 'person_device:person.anna';
+const workTracker = 'device_tracker.work_phone';
+const workLocation = 'sensor.work_geocoded_location';
+const secondPixelTracker = 'device_tracker.pixel_app_2';
+
+function linkedPhones() {
+  const h = phone();
+  h.states['person.anna'].attributes.device_trackers.push(workTracker,secondPixelTracker);
+  Object.assign(h.states,{
+    [workTracker]:st(workTracker,'not_home',{friendly_name:'Work tracker',battery_level:37}),
+    [workLocation]:st(workLocation,'Work street, Work town'),
+    'sensor.work_battery_state':st('sensor.work_battery_state','charging'),
+    [secondPixelTracker]:st(secondPixelTracker,'home'),
+  });
+  Object.assign(h.entities,{
+    [workTracker]:{entity_id:workTracker,device_id:'work',platform:'mobile_app'},
+    [workLocation]:{entity_id:workLocation,device_id:'work'},
+    'sensor.work_battery_state':{entity_id:'sensor.work_battery_state',device_id:'work'},
+    [secondPixelTracker]:{entity_id:secondPixelTracker,device_id:'dev1',platform:'mobile_app'},
+  });
+  h.devices = {dev1:{name:'Pixel 8'},work:{name:'Phone',name_by_user:'Work <phone>'}};
+  return h;
+}
+
+function preferredCard(h = linkedPhones(),config = {}) {
+  const c = cardWith(h,config);
+  c.queue = () => {};
+  c.toast = () => {};
+  return c;
+}
+
+const anna = c => c.personCards().find(p=>p.row.id === 'person.anna');
+const options = c => c.pickOptions('person-device','person.anna');
+const choose = (c,val) => {
+  c.picking = {kind:'person-device',id:'person.anna'};
+  c.choosePicked(val);
+};
+const renderPeople = c => {
+  const html = {};
+  c.setHTML = (key,value) => { html[key] = value; };
+  c.renderPersons();
+  return html;
+};
+
+test('preferred devices are deduplicated and restricted to a person’s eligible trackers', () => {
+  const c = preferredCard();
+  const p = anna(c), picker = options(c);
+  assert.deepEqual([...picker.options.map(([id])=>id)],['','device:dev1','device:work']);
+  assert.equal(p.tracker,'device_tracker.pixel_8','Companion app remains first');
+  assert.equal(c.personBattery(p).pct,84);
+  assert.equal(c.pickOptions('person-device','person.ben'),null);
+  assert.match(picker.options[2][1],/Work <phone>.*37 %.*Standort verfügbar/);
+  assert.doesNotMatch(picker.options[2][1],/Work street|Work town/);
+  const html = renderPeople(c)['#persons-body'];
+  assert.match(html,/data-pick="person-device" data-id="person\.anna"/);
+  assert.doesNotMatch(html,/data-pick="person-device" data-id="person\.ben"|Work street|Musterstraße/);
+  const noTracker = preferredCard(phone(),{persons:[{entity:'person.ben'}]});
+  noTracker.hass = {...noTracker._hass,states:{...noTracker._hass.states,'person.ben':st('person.ben','not_home')}};
+  assert.equal(noTracker.personCards()[0].tracker,'');
+  assert.equal(noTracker.pickOptions('person-device','person.ben'),null);
+});
+
+test('manual selection switches only display sources and Automatic still combines sensors in tracker order', () => {
+  const h = linkedPhones();
+  delete h.states['sensor.pixel_8_geocoded_location'];
+  h.states['sensor.work_battery_state'].state = 'not_charging';
+  const c = preferredCard(h,{persons_address:true});
+  assert.equal(anna(c).location,workLocation,'Automatic combines data across trackers');
+  assert.equal(c.personCharging(anna(c)),true);
+  const original = renderPeople(c)['#persons-scene-copy'];
+
+  choose(c,'device:dev1');
+  assert.equal(options(c).value,'device:dev1');
+  assert.equal(anna(c).location,'','Pixel has no location, so the work phone is not used');
+  assert.equal(c.personBattery(anna(c)).pct,84);
+  choose(c,'device:work');
+  const p = anna(c);
+  assert.equal(c.personBattery(p).pct,37);
+  assert.equal(p.battery,'');
+  assert.equal(c.personCharging(p),false);
+  assert.equal(c.personAddress(p).street,'Work street');
+  assert.equal(c.atHome(p.row),true);
+  assert.equal(p.row.attrs.source,'device_tracker.pixel_8');
+  assert.equal(renderPeople(c)['#persons-scene-copy'],original);
+  assert.equal(c.personBattery(c.personCards()[1]).pct,9);
+  c.hass = {...h,states:{...h.states,[workTracker]:st(workTracker,'not_home',{battery_level:41})}};
+  assert.equal(c.personBattery(anna(c)).pct,41);
+  choose(c,'');
+  assert.equal(c.uiPrefs()[preference],undefined);
+  assert.equal(c.personBattery(anna(c)).pct,84);
+});
+
+test('manual selection survives offline devices and registry delays, with Automatic available when a tracker is removed', () => {
+  const h = linkedPhones(), c = preferredCard(h);
+  choose(c,'device:work');
+  const states = {...h.states};
+  for (const id of [workTracker,workLocation,'sensor.work_battery_state']) states[id] = {...states[id],state:'unavailable'};
+  c.hass = {...h,states};
+  assert.equal(options(c).value,'device:work');
+  assert.match(options(c).options[2][1],/Gerät nicht verfügbar/);
+  assert.equal(c.personBattery(anna(c)),null);
+  assert.equal(c.personAddress(anna(c)),null);
+  assert.equal(c.personCharging(anna(c)),false);
+
+  c.hass = {...h,entities:{}};
+  assert.equal(options(c).value,'','a device ID cannot be resolved until the registry is loaded');
+  assert.equal(c.uiPrefs()[preference],'device:work');
+  c.hass = h;
+  assert.equal(options(c).value,'device:work');
+  assert.equal(c.personBattery(anna(c)).pct,37);
+
+  const changed = {...h.states['person.anna'],attributes:{...h.states['person.anna'].attributes,device_trackers:['device_tracker.pixel_8']}};
+  c.hass = {...h,states:{...h.states,'person.anna':changed}};
+  assert.deepEqual([...options(c).options.map(([id])=>id)],['','device:dev1']);
+  assert.equal(options(c).value,'');
+  assert.equal(c.personBattery(anna(c)).pct,84);
+  choose(c,'');
+  assert.equal(options(c),null,'after clearing the old choice the single-device layout returns');
+});
+
+test('tracker IDs remain usable when registry data arrives, disabled sensors cannot qualify a device', () => {
+  const h = linkedPhones();
+  const routerBattery = 'sensor.router_anna_battery_level';
+  h.states[routerBattery] = st(routerBattery,'98');
+  h.entities[routerBattery] = {entity_id:routerBattery,disabled_by:'user'};
+  const c = preferredCard({...h,entities:{[routerBattery]:h.entities[routerBattery]}});
+  assert.deepEqual([...options(c).options.map(([id])=>id)],['','device_tracker.pixel_8',workTracker]);
+  choose(c,workTracker);
+  assert.equal(c.personBattery(anna(c)).pct,37);
+  c.hass = h;
+  assert.equal(options(c).value,'device:work');
+  assert.equal(c.uiPrefs()[preference],workTracker);
+});
+
+test('location-only and battery-only devices remain selectable without borrowing data', () => {
+  const h = linkedPhones(), bike = 'device_tracker.bike';
+  h.states['person.anna'].attributes.device_trackers.push(bike);
+  h.states[bike] = st(bike,'not_home',{friendly_name:'Bike',battery:null});
+  h.states['sensor.bike_geocoded_location'] = st('sensor.bike_geocoded_location','Bike street, Town');
+  delete h.states[workLocation];
+  const c = preferredCard(h);
+  choose(c,bike);
+  assert.equal(anna(c).location,'sensor.bike_geocoded_location');
+  assert.equal(c.personBattery(anna(c)),null);
+  assert.equal(c.personCharging(anna(c)),false);
+  choose(c,'device:work');
+  assert.equal(c.personBattery(anna(c)).pct,37);
+  assert.equal(c.personAddress(anna(c)),null);
+});
+
+test('YAML overrides take priority per field and the selector does not reveal addresses', () => {
+  const item = {entity:'person.anna',battery:'sensor.pixel_8_battery_level',battery_state:false};
+  const c = preferredCard(linkedPhones(),{persons:[item]});
+  choose(c,'device:work');
+  const p = anna(c);
+  assert.equal(p.battery,item.battery);
+  assert.equal(c.personBattery(p).pct,84);
+  assert.equal(c.personCharging(p),false);
+  assert.equal(p.location,workLocation);
+  assert.doesNotMatch(renderPeople(c)['#persons-body'],/Work street|Musterstraße/);
+  assert.equal(options(preferredCard(linkedPhones(),{persons:[{...item, location:false}]})),null);
+  const override = preferredCard(linkedPhones(),{persons:[{...item,battery:false,battery_state:'sensor.pixel_8_battery_state',location:'sensor.pixel_8_geocoded_location'}]});
+  assert.equal(options(override),null);
+  assert.equal(anna(override).location,'sensor.pixel_8_geocoded_location');
+  assert.equal(c.personAddressOn(p.item),false);
+  assert.equal(preferredCard(linkedPhones(),{persons:false}).personCards().length,0);
+});
+
+test('account preferences round-trip independently, support restore and undo, and reject malformed entries', async () => {
+  const h = linkedPhones(), c = preferredCard(h);
+  let written;
+  h.callWS = async msg => {
+    if (msg.type === 'frontend/set_user_data') written = msg.value;
+    return {};
+  };
+  choose(c,'device:work');
+  c.setPrefs(p=>{
+    p.ui['person_device:person.ben'] = 'device_tracker.bens_phone';
+    p.ui['person_device:person.bad'] = ['device:work'];
+    p.ui['person_device:person.large'] = 'device:' + 'x'.repeat(129);
+    p.ui['person_device:sensor.other'] = 'device:work';
+  });
+  await c.savePrefs();
+  assert.equal(written.ui[preference],'device:work');
+  assert.equal(written.ui['person_device:person.ben'],'device_tracker.bens_phone');
+  assert.deepEqual(Object.keys(written.ui).sort(),[preference,'person_device:person.ben']);
+  const reloaded = preferredCard();
+  assert.ok(reloaded.importPrefs(c.backupText()));
+  assert.equal(options(reloaded).value,'device:work');
+  assert.ok(reloaded.importPrefs('{"ui":{"persons_address":false}}'));
+  assert.equal(options(reloaded).value,'');
+  reloaded.undoImport();
+  assert.equal(options(reloaded).value,'device:work');
+  reloaded.wake = () => {};
+  reloaded.resetScreen();
+  assert.equal(options(reloaded).value,'device:work','screen reset does not delete account preferences');
+  choose(reloaded,'');
+  assert.equal(reloaded.uiPrefs()['person_device:person.ben'],'device_tracker.bens_phone');
+  await reloaded.savePrefs();
+});
