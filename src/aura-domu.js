@@ -3042,7 +3042,7 @@ const CLASS_GLYPHS = {
 const classGlyph = row => CLASS_GLYPHS[row?.domain]?.[row?.attrs?.device_class] || '';
 const sensorGlyph = {window:'door',door:'door',leak:'water',motion:'sensor',co:'shield',battery:'bolt',pm:'fan',aq:'fan',temperature:'thermo',humidity:'water'};
 const deviceGlyph = {valve:'water',washer:'wash',dryer:'wash',dishwasher:'wash',coffee:'coffee',oven:'fire',vacuum:'vacuum',purifier:'fan',printer:'device',pet_feeder:'device',litter_box:'device'};
-const deviceLabels = {door:'Drzwi',start_time:'Start',duration:'Czas trwania',status:'Stan',stage:'Etap',remaining:'Pozostało',progress:'Postęp',end_time:'Koniec',layer:'Warstwa',total_layers:'Warstw',task:'Zadanie',nozzle:'Dysza',nozzle_target:'Dysza · cel',bed:'Stół',bed_target:'Stół · cel',pm25:'PM2.5',filter:'Filtr',portions:'Porcje',visits:'Wizyty dziś',weight:'Waga kota',duration:'Czas wizyty',uses:'Użycia',last:'Ostatnia porcja',battery:'Bateria',bin_full:'Pojemnik',water_full:'Zbiornik wody',program:'Program',temperature:'Temperatura',entity:'Urządzenie'};
+const deviceLabels = {door:'Drzwi',start_time:'Start',duration:'Czas trwania',status:'Stan',stage:'Etap',remaining:'Pozostało',progress:'Postęp',end_time:'Koniec',layer:'Warstwa',total_layers:'Warstw',task:'Zadanie',nozzle:'Dysza',nozzle_target:'Dysza · cel',bed:'Stół',bed_target:'Stół · cel',pm25:'PM2.5',filter:'Filtr',portions:'Porcje',visits:'Wizyty dziś',weight:'Waga kota',uses:'Użycia',last:'Ostatnia porcja',battery:'Bateria',bin_full:'Pojemnik',water_full:'Zbiornik wody',program:'Program',temperature:'Temperatura',entity:'Urządzenie'};
 const deviceActions = {clean:'Czyszczenie',feed:'Nakarm',pause:'Wstrzymaj',resume:'Wznów',stop:'Zatrzymaj',power:'Zasilanie',light:'Światło'};
 const HEADER_MODES = ['auto','full','compact','hidden'];
 const SCALES = [80,90,100,110,120];
@@ -6326,7 +6326,8 @@ class AuraDomu extends HTMLElement {
         const d = devs[dev] || {}, label = fold(`${d.name_by_user || ''} ${d.name || ''} ${d.model || ''} ${list.map(r=>r.id).join(' ')}`);
         const hc = list.some(r=>/^home_connect/.test(registry[r.id]?.platform || ''));
         const kind = APPLIANCE_KINDS.find(([re])=>re.test(label))?.[1] || (hc ? HC_MODELS.find(([re])=>re.test(fold(d.model || '').replace(/\s+/g,'')))?.[1] : '');
-        if (!kind) continue;
+        // #219: robot sprzątający ze stacją myjącą (Dreame: „wash”, „washing”) to nie pralka
+        if (!kind || cleaners.has(dev)) continue;
         const tk = r => String(registry[r.id]?.translation_key || '');
         const sens = list.filter(r=>r.domain === 'sensor');
         const pick = re => sens.find(r=>re.test(fold(`${r.id.split('.')[1]} ${tk(r)} ${r.name}`)));
@@ -6346,7 +6347,7 @@ class AuraDomu extends HTMLElement {
         // sterowanie (Home Connect i podobne): wybór programu, start przez „aktywny program”, stop, drzwi, zgoda na zdalny start
         const by = (domain,keys,re,not) => list.find(r=>r.domain === domain && r !== not && keys.includes(tk(r))) || (re ? list.find(r=>r.domain === domain && r !== not && re.test(fold(`${r.id.split('.')[1]} ${tk(r)} ${r.name}`))) : null);
         const start = by('select',['active_program'],/active_program|aktives_programm|aktywny_program/) || by('button',['start','start_program','start_stop'],/(^|_)(start|starten|uruchom)(_program|_programm)?$/);
-        const program = by('select',['selected_program','program','programs','program_select','washer_program','dryer_program','dishwasher_program'],/selected_program|ausgewahltes_programm|wybrany_program|(^|_)(program|programm|programme)(_|$)/,start);
+        const program = by('select',['selected_program','program','programs','program_select','washer_program','dryer_program','dishwasher_program'],/selected_program|ausgewahltes_programm|wybrany_program|(^|[_ ])(program|programm|programme)([_ ]|$)/,start);
         const stop = by('button',['stop_program','stop','cancel_program'],/stop_program|programm_stoppen|zatrzymaj_program|(^|_)(stop|stopp|stoppen|cancel|abbrechen)$/);
         const pause = by('button',['pause_program'],/pause_program|programm_pausieren/), resume = by('button',['resume_program'],/resume_program|programm_fortsetzen/);
         const door = list.find(r=>r.domain === 'binary_sensor' && (tk(r) === 'door' || r.attrs.device_class === 'door'));
@@ -8680,7 +8681,9 @@ class AuraDomu extends HTMLElement {
       // AGD w spoczynku: koniec, pozostały czas i postęp są niedostępne do startu programu, więc ich nie pokazujemy
       if (appliance && !busy && !available(row)) return '';
       const text = row.domain === 'binary_sensor' && openingClasses.has(row.attrs.device_class) ? this.stateText(row) : row.domain === 'binary_sensor' ? T(row.state === 'on' ? (key === 'bin_full' ? 'Pełny' : key === 'water_full' ? 'Pełny' : 'Tak') : (key === 'bin_full' || key === 'water_full') ? 'OK' : 'Nie') : this.stateText(row);
-      return line(deviceLabels[key] ? T(deviceLabels[key]) : key,text);
+      // #219: kuweta ma własny opis czasu (wizyta), AGD — czas trwania programu
+      const name = key === 'duration' && device.type === 'litter_box' ? 'Czas wizyty' : deviceLabels[key];
+      return line(name ? T(name) : key,text);
     }).join('');
     const problems = listOf(device.problems).map(item=>this.row(item.entity)).filter(row=>row?.state === 'on');
     const actions = [
