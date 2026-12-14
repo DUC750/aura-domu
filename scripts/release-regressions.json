@@ -393,6 +393,15 @@
       "energy-peak-42.test.mjs",
       "tab-customise.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.54 #219 appliance detection fixes": [
+      "appliances-219.test.mjs",
+      "appliances.test.mjs"
+    ],
+    "0.19.54 #40 own consumers in the energy flow and extra readings on device tiles": [
+      "energy-flow-devices-40.test.mjs",
+      "tab-customise.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
@@ -445,6 +454,8 @@
     "Encja limitu mocy",
     "Koniec okresu",
     "Długość okresu (min)",
-    "Próg ostrzeżenia (%)"
+    "Próg ostrzeżenia (%)",
+    "Odbiorniki na diagramie",
+    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami."
   ]
 }

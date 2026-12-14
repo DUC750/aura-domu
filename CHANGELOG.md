@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.19.54
+
+- PL: **Własne odbiorniki na diagramie przepływu energii (#40):** urządzenia takie jak grzałka PV (np. Ohmpilot) pokazujesz jako osobne gałęzie domu. Wybierzesz je w **Ustawienia → Czujniki energii → Odbiorniki na diagramie** albo w YAML `energy_page.flow_devices` (nazwa, czujnik mocy, ikona). Na diagramie mieszczą się 4, każdy ma też kafelek w bloku **Przepływ energii** (ukrywanie i przesuwanie w trybie **Dostosuj**).
+- EN: **Own consumers in the energy flow diagram (#40):** devices such as a PV heating rod (e.g. Ohmpilot) show as separate branches of the home. Pick them in **Settings → Energy sensors → Consumers in the diagram** or in YAML `energy_page.flow_devices` (name, power sensor, icon). The diagram fits 4, and each one also gets a tile in the **Energy flow** block (hide and move it in **Customise** mode).
+- PL: **Dodatkowy odczyt na kafelkach urządzeń energii (#40):** np. temperatura wody pod mocą grzałki. Stuknij kafelek urządzenia i dodaj chipy (jak na kafelkach Domu) albo wpisz `extra` w `energy_page.devices`.
+- EN: **Extra readings on energy device tiles (#40):** for example the water temperature under the heating rod's power. Tap a device tile and add chips (like on Home tiles), or set `extra` in `energy_page.devices`.
+- PL: **Poprawki wykrywania AGD w trybie Auto (#219):** wybór programu piekarnika działa też, gdy nazwa encji to np. „Programm”; pralki, zmywarki i suszarki pokazują „Czas trwania” zamiast „Czas wizyty”; robot sprzątający ze stacją myjącą (np. Dreame) nie pojawia się już jako pralka.
+- EN: **Appliance detection fixes in Auto mode (#219):** the oven programme picker also works when the entity is named e.g. "Programm"; washers, dishwashers and dryers show "Duration" instead of "Visit length"; a robot vacuum with a self-wash base (e.g. Dreame) no longer shows up as a washer.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.53
 
 - PL: **Szczyt mocy na zakładce Energia (#42):** dla taryf mocowych (opłata za najwyższą średnią moc w okresie, np. 15 min). Nowy kafelek w bloku **Liczniki** pokazuje prognozę albo średnią bieżącego okresu, pasek do limitu z progiem ostrzeżenia (zielony, ostrzeżenie, powyżej limitu), poprzedni okres, najwyższy w miesiącu i czas do końca okresu. Wszystko liczy Home Assistant, Aura tylko pokazuje czujniki. Ustawisz to w **Ustawienia → Czujniki energii → Szczyt mocy** (czujniki w W, kW albo MW, limit jako liczba w kW albo encja, długość okresu, próg ostrzeżenia, opcjonalnie czujnik końca okresu) albo w YAML `energy_page.peak`. Kafelek ukryjesz i przesuniesz w trybie **Dostosuj**.
