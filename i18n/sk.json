@@ -1253,6 +1253,8 @@
     "Kalendarze koszy": "Kalendáre odpadu",
     "Zwykle wystarczy jeden. Kilka wybierz tylko, gdy gmina ma osobny kalendarz dla każdego kosza.": "Zvyčajne stačí jeden. Viac vyberte len vtedy, keď má obec pre každý kôš vlastný kalendár.",
     "Temperatura na zewnątrz": "Vonkajšia teplota",
+    "Źródło pogody": "Zdroj počasia",
+    "Prognoza dla zakładki Pogoda, Domu i Ogrzewania, np. inna stacja albo inny dostawca. Automatycznie: pierwsza dostępna pogoda z HA.": "Predpoveď pre kartu Počasie, Domov a Kúrenie, napr. iná stanica alebo iný poskytovateľ. Automaticky: prvé dostupné počasie z HA.",
     "z prognozy pogody": "z predpovede počasia",
     "Dom i domownicy": "Domov a členovia",
     "Zamiast YAML. Zapis: Twoje konto HA, wszystkie urządzenia.": "Namiesto YAML. Uloženie: váš účet HA, všetky zariadenia.",

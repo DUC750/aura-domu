@@ -1368,6 +1368,8 @@
     "Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.": "Після цього часу Aura показує наступний вивіз замість сьогоднішнього.",
     "Kalendarze koszy": "Календарі вивезення сміття",
     "Temperatura na zewnątrz": "Температура надворі",
+    "Źródło pogody": "Джерело погоди",
+    "Prognoza dla zakładki Pogoda, Domu i Ogrzewania, np. inna stacja albo inny dostawca. Automatycznie: pierwsza dostępna pogoda z HA.": "Прогноз для вкладки Погода, Дому та Опалення, наприклад інша станція або інший постачальник. Автоматично: перша доступна погода з HA.",
     "z prognozy pogody": "з прогнозу погоди",
     "Dom i domownicy": "Дім і домашні",
     "Zamiast YAML. Zapis: Twoje konto HA, wszystkie urządzenia.": "Замість YAML. Зберігається в обліковому записі HA, на всіх пристроях.",

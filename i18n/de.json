@@ -1056,6 +1056,8 @@
     "Kalendarze koszy": "Müllkalender",
     "Zwykle wystarczy jeden. Kilka wybierz tylko, gdy gmina ma osobny kalendarz dla każdego kosza.": "Meist reicht einer. Mehrere nur wählen, wenn deine Gemeinde für jede Tonne einen eigenen Kalender hat.",
     "Temperatura na zewnątrz": "Außentemperatur",
+    "Źródło pogody": "Wetterquelle",
+    "Prognoza dla zakładki Pogoda, Domu i Ogrzewania, np. inna stacja albo inny dostawca. Automatycznie: pierwsza dostępna pogoda z HA.": "Vorhersage für den Tab Wetter, Zuhause und Heizung, z. B. eine andere Station oder ein anderer Anbieter. Automatisch: das erste verfügbare Wetter aus HA.",
     "z prognozy pogody": "aus der Wettervorhersage",
     "Dom i domownicy": "Zuhause und Bewohner",
     "Zamiast YAML. Zapis: Twoje konto HA, wszystkie urządzenia.": "Statt YAML. Gespeichert in deinem HA-Konto, auf allen Geräten.",

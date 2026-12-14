@@ -1255,6 +1255,8 @@
     "Kalendarze koszy": "Ημερολόγια απορριμμάτων",
     "Zwykle wystarczy jeden. Kilka wybierz tylko, gdy gmina ma osobny kalendarz dla każdego kosza.": "Συνήθως αρκεί ένα. Επιλέξτε περισσότερα μόνο αν ο δήμος έχει ξεχωριστό ημερολόγιο για κάθε κάδο.",
     "Temperatura na zewnątrz": "Εξωτερική θερμοκρασία",
+    "Źródło pogody": "Πηγή καιρού",
+    "Prognoza dla zakładki Pogoda, Domu i Ogrzewania, np. inna stacja albo inny dostawca. Automatycznie: pierwsza dostępna pogoda z HA.": "Πρόγνωση για την καρτέλα Καιρός, το Σπίτι και τη Θέρμανση, π.χ. άλλος σταθμός ή πάροχος. Αυτόματα: ο πρώτος διαθέσιμος καιρός από το HA.",
     "z prognozy pogody": "από την πρόγνωση καιρού",
     "Dom i domownicy": "Σπίτι και μέλη",
     "Zamiast YAML. Zapis: Twoje konto HA, wszystkie urządzenia.": "Αντί για YAML. Αποθήκευση: ο λογαριασμός σας HA, όλες οι συσκευές.",

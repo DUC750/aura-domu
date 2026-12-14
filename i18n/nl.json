@@ -1251,6 +1251,8 @@
     "Kalendarze koszy": "Afvalkalenders",
     "Zwykle wystarczy jeden. Kilka wybierz tylko, gdy gmina ma osobny kalendarz dla każdego kosza.": "Meestal is één genoeg. Kies er alleen meer als je gemeente per container een eigen kalender heeft.",
     "Temperatura na zewnątrz": "Buitentemperatuur",
+    "Źródło pogody": "Weerbron",
+    "Prognoza dla zakładki Pogoda, Domu i Ogrzewania, np. inna stacja albo inny dostawca. Automatycznie: pierwsza dostępna pogoda z HA.": "Voorspelling voor het tabblad Weer, Thuis en Verwarming, bijvoorbeeld een ander station of een andere aanbieder. Automatisch: het eerste beschikbare weer in HA.",
     "z prognozy pogody": "uit de weersverwachting",
     "Dom i domownicy": "Huis en bewoners",
     "Zamiast YAML. Zapis: Twoje konto HA, wszystkie urządzenia.": "In plaats van YAML. Opgeslagen in je HA-account, op alle apparaten.",

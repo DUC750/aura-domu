@@ -1255,6 +1255,8 @@
     "Kalendarze koszy": "ปฏิทินถังขยะ",
     "Zwykle wystarczy jeden. Kilka wybierz tylko, gdy gmina ma osobny kalendarz dla każdego kosza.": "ปกติแค่ปฏิทินเดียวก็พอ เลือกหลายอันเฉพาะเมื่อแต่ละถังมีปฏิทินแยกกัน",
     "Temperatura na zewnątrz": "อุณหภูมิภายนอก",
+    "Źródło pogody": "แหล่งข้อมูลสภาพอากาศ",
+    "Prognoza dla zakładki Pogoda, Domu i Ogrzewania, np. inna stacja albo inny dostawca. Automatycznie: pierwsza dostępna pogoda z HA.": "พยากรณ์สำหรับแท็บสภาพอากาศ หน้าหลัก และระบบทำความร้อน เช่น สถานีหรือผู้ให้บริการอื่น อัตโนมัติ: สภาพอากาศแรกที่ใช้ได้ใน HA",
     "z prognozy pogody": "จากพยากรณ์อากาศ",
     "Dom i domownicy": "บ้านและสมาชิกในบ้าน",
     "Zamiast YAML. Zapis: Twoje konto HA, wszystkie urządzenia.": "ใช้แทน YAML บันทึกในบัญชี HA ของคุณ ใช้ได้กับทุกอุปกรณ์",

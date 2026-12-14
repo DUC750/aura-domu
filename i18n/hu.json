@@ -1305,6 +1305,8 @@
     "Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.": "Ezen idő után az Aura a következő elszállítást mutatja a mai helyett.",
     "Kalendarze koszy": "Kukasziállítási naptárak",
     "Temperatura na zewnątrz": "Kinti hőmérséklet",
+    "Źródło pogody": "Időjárás forrása",
+    "Prognoza dla zakładki Pogoda, Domu i Ogrzewania, np. inna stacja albo inny dostawca. Automatycznie: pierwsza dostępna pogoda z HA.": "Előrejelzés az Időjárás lapra, a Kezdőlapra és a Fűtésre, pl. másik állomás vagy szolgáltató. Automatikus: az első elérhető időjárás a HA-ból.",
     "z prognozy pogody": "az időjárás-előrejelzésből",
     "Dom i domownicy": "Otthon és lakók",
     "Zamiast YAML. Zapis: Twoje konto HA, wszystkie urządzenia.": "YAML helyett. Mentés: a HA-fiókodba, minden eszközön.",

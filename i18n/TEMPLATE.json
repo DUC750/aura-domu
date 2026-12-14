@@ -1340,6 +1340,8 @@
     "Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.": "After this time Aura shows the next collection instead of today’s.",
     "Kalendarze koszy": "Bin calendars",
     "Temperatura na zewnątrz": "Outdoor temperature",
+    "Źródło pogody": "Weather source",
+    "Prognoza dla zakładki Pogoda, Domu i Ogrzewania, np. inna stacja albo inny dostawca. Automatycznie: pierwsza dostępna pogoda z HA.": "Forecast for the Weather tab, Home and Heating, for example another station or provider. Automatic: the first available weather in HA.",
     "z prognozy pogody": "from the weather forecast",
     "Dom i domownicy": "Home and household",
     "Zamiast YAML. Zapis: Twoje konto HA, wszystkie urządzenia.": "Instead of YAML. Saved to your HA account, all devices.",

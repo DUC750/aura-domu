@@ -1262,6 +1262,8 @@
     "Kalendarze koszy": "Календари вывоза мусора",
     "Zwykle wystarczy jeden. Kilka wybierz tylko, gdy gmina ma osobny kalendarz dla każdego kosza.": "Обычно хватает одного. Выбирайте несколько, только если у коммунальной службы отдельный календарь для каждого бака.",
     "Temperatura na zewnątrz": "Температура на улице",
+    "Źródło pogody": "Источник погоды",
+    "Prognoza dla zakładki Pogoda, Domu i Ogrzewania, np. inna stacja albo inny dostawca. Automatycznie: pierwsza dostępna pogoda z HA.": "Прогноз для вкладки Погода, Дома и Отопления, например другая станция или другой поставщик. Автоматически: первая доступная погода из HA.",
     "z prognozy pogody": "из прогноза погоды",
     "Dom i domownicy": "Дом и домочадцы",
     "Zamiast YAML. Zapis: Twoje konto HA, wszystkie urządzenia.": "Вместо YAML. Сохраняется в вашей учётной записи HA для всех устройств.",

@@ -1251,6 +1251,8 @@
     "Kalendarze koszy": "Calendriers des collectes",
     "Zwykle wystarczy jeden. Kilka wybierz tylko, gdy gmina ma osobny kalendarz dla każdego kosza.": "Un seul suffit en général. Choisissez-en plusieurs seulement si votre commune a un calendrier par bac.",
     "Temperatura na zewnątrz": "Température extérieure",
+    "Źródło pogody": "Source météo",
+    "Prognoza dla zakładki Pogoda, Domu i Ogrzewania, np. inna stacja albo inny dostawca. Automatycznie: pierwsza dostępna pogoda z HA.": "Prévisions pour l’onglet Météo, l’Accueil et le Chauffage, par exemple une autre station ou un autre fournisseur. Automatique : la première météo disponible dans HA.",
     "z prognozy pogody": "de la prévision météo",
     "Dom i domownicy": "Maison et habitants",
     "Zamiast YAML. Zapis: Twoje konto HA, wszystkie urządzenia.": "Au lieu du YAML. Enregistré dans votre compte HA, sur tous les appareils.",
