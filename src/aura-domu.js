@@ -1567,6 +1567,14 @@ const signalScenes = `
 /* ---------- język: polski (teksty w kodzie) albo angielski (słownik EN, klucz = polski tekst) ---------- */
 let LANG = 'pl';
 const EN = {
+  'Wirtualne urządzenie':'Virtual device','Wirtualne urządzenia':'Virtual devices','Dodaj wirtualne urządzenie':'Add virtual device',
+  'Wirtualne urządzenia zmienia tylko administrator.':'Only an administrator can edit virtual devices.',
+  'Do konfiguracji wirtualnych urządzeń potrzebny jest dostęp do wspólnego magazynu Home Assistant (od wersji 2025.12).':'Configuring virtual devices requires a connection to shared storage in Home Assistant 2025.12 or later.',
+  'Ten pokój nie istnieje':'This room no longer exists','Główny stan':'Primary status','Dodaj encję':'Add entity','Zmień encję':'Change entity','Etykieta wiersza':'Row label',
+  'Zachowaj mój szkic':'Keep my draft','Wybierz pokój i co najmniej jedną encję.':'Choose a room and at least one entity.',
+  'Nieprawidłowa kopia wirtualnych urządzeń.':'Invalid virtual device backup.',
+  'Wspólna konfiguracja się zmieniła. Szkic nie został zapisany.':'The shared configuration changed. Your draft was not saved.',
+  'Nie udało się zapisać wirtualnych urządzeń. Szkic został zachowany.':'Could not save virtual devices. Your draft was kept.',
   'Pokaż ten rodzaj odpadów':'Show this waste type',
   'Głośność':'Volume','Włącz dźwięk':'Unmute','Odtwarzanie losowe':'Shuffle','Powtarzanie wyłączone':'Repeat off','Powtarzaj wszystko':'Repeat all','Powtarzaj utwór':'Repeat one','Brak dostępnych elementów sterowania':'No controls available',
   'Wybierz ikonę':'Choose icon','Na pewno? Stuknij ponownie, aby usunąć':'Sure? Tap again to delete',
@@ -3091,6 +3099,66 @@ const QUICK_DOMAINS = ['scene','script','light','switch','input_boolean','fan','
 const QUICK_ICONS = [['spark','Scena'],['light','Światło'],['sofa','Relaks'],['film','Film'],['moon','Noc'],['sun','Dzień'],['bed','Sen'],['out','Wyjście'],['home','Dom'],['power','Zasilanie'],['fan','Wentylator'],['blinds','Rolety'],['thermo','Ciepło'],['tree','Ogród'],['bell','Dzwonek'],['play','Start']];
 // ikony do wyboru w oknie urządzenia (zamiast ikony z rodzaju urządzenia); ikony z HA (mdi) nie są używane – Aura ma jeden styl
 const DEVICE_ICONS = [...QUICK_ICONS,['sensor','Czujnik'],['water','Woda'],['door','Drzwi'],['lock','Zamek'],['plug','Gniazdko'],['bolt','Energia'],['tv','Telewizor'],['speaker','Głośnik'],['car','Samochód'],['battery','Bateria'],['wind','Wiatr'],['fire','Ogień'],['kitchen','Gotowanie'],['bath','Kąpiel'],['wash','Pranie'],['clock','Zegar'],['calendar','Kalendarz'],['shield','Ochrona'],['person','Osoba'],['rain','Deszcz']];
+const VIRTUAL_DEVICE = Symbol('virtual device');
+const VIRTUAL_DEVICE_LIMIT = 40, VIRTUAL_ROW_LIMIT = 12, VIRTUAL_NAME_LIMIT = 60;
+const virtualIdOk = id => typeof id === 'string' && /^virtual:[a-f0-9]{32}$/.test(id);
+const virtualEntityOk = id => typeof id === 'string' && id.length <= 255 && ENTITY_REF.test(id) && !id.includes('#');
+const virtualTextOk = text => typeof text === 'string' && text.length <= VIRTUAL_NAME_LIMIT && !/[\u0000-\u001f]/.test(text);
+const virtualIconOk = value => value === 'device' || DEVICE_ICONS.some(([key])=>key === value);
+const cleanVirtualDevice = value => {
+  if (!isObj(value) || !virtualTextOk(value.name) || !value.name.trim() ||
+      typeof value.room !== 'string' || value.room.length > 64 || !value.room.trim() ||
+      !virtualIconOk(value.icon) || (value.status != null && value.status !== '' && !virtualEntityOk(value.status)) ||
+      !Array.isArray(value.rows) || !value.rows.length || value.rows.length > VIRTUAL_ROW_LIMIT) return null;
+  const seen = new Set([value.status]), rows = [];
+  for (const row of value.rows) {
+    if (!isObj(row) || !virtualEntityOk(row.entity) || seen.has(row.entity) || (row.label != null && !virtualTextOk(row.label))) return null;
+    seen.add(row.entity);
+    rows.push({entity:row.entity,label:row.label?.trim() || ''});
+  }
+  return {name:value.name.trim(),room:value.room,icon:value.icon,status:value.status || '',rows};
+};
+const virtualWrites = new Set();
+const virtualStorage = {
+  // prefsKey() strips punctuation. Use a separate key and keep the full dashboard segment.
+  key() {
+    const segment = location.pathname.split('/')[1] || 'lovelace';
+    try { return `aura-domu.virtual-devices:${encodeURIComponent(decodeURIComponent(segment))}`; }
+    catch { return null; }
+  },
+  data: value => value == null ? {v:1,devices:{}} : isObj(value) && value.v === 1 && isObj(value.devices) ? value : null,
+  subscribe(conn,key,receive) {
+    return conn.subscribeMessage(msg=>receive(msg?.value),{type:'frontend/subscribe_system_data',key});
+  },
+  async update(hass,key,id,base,next,active) {
+    if (!hass?.user?.is_admin || hass.connected === false || !active()) return {status:'error'};
+    if (virtualWrites.has(key)) return {status:'busy'};
+    virtualWrites.add(key);
+    const read = async () => {
+      const {value} = await hass.callWS({type:'frontend/get_system_data',key});
+      return this.data(value);
+    };
+    const target = data => id ? data.devices[id] : data.devices;
+    const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+    try {
+      const latest = await read();
+      if (!latest || !active()) return {status:'error'};
+      if (!same(target(latest),base)) return {status:'conflict',current:target(latest)};
+      const devices = id ? {...latest.devices} : next;
+      if (id) {
+        if (next === undefined) delete devices[id];
+        else devices[id] = next;
+      }
+      if (Object.keys(devices).length > VIRTUAL_DEVICE_LIMIT) return {status:'limit'};
+      await hass.callWS({type:'frontend/set_system_data',key,value:{...latest,devices}});
+      const confirmed = await read();
+      if (!confirmed || !active()) return {status:'error'};
+      if (!same(target(confirmed),next)) return {status:'conflict',current:target(confirmed)};
+      return {status:'saved'};
+    } catch { return {status:'error'}; }
+    finally { virtualWrites.delete(key); }
+  },
+};
 const QUICK_GLYPH = {light:'light',switch:'power',input_boolean:'power',fan:'fan',button:'spark',input_button:'spark',script:'play',scene:'spark'};
 // #15: tryby centrali (AlarmControlPanelEntityFeature: 1 w domu, 2 poza domem, 4 noc, 16 własny, 32 urlop): [stan, usługa, bit, ikona, nazwa]
 const ALARM_MODES = [['armed_home','alarm_arm_home',1,'home','W domu'],['armed_away','alarm_arm_away',2,'lock','Poza domem'],['armed_night','alarm_arm_night',4,'moon','Noc'],['armed_vacation','alarm_arm_vacation',32,'sun','Urlop'],['armed_custom_bypass','alarm_arm_custom_bypass',16,'shield','Własny']];
@@ -3163,13 +3231,17 @@ class AuraDomu extends HTMLElement {
     this.targets = new Map();
     this.powerLog = [];
     this.signatures = {};
-    this.onPop = () => this.fromHash();
+    this.onPop = () => {
+      if (this.virtualStorageKey !== this.virtualDashboardKey()) this.startPrefs();
+      this.fromHash();
+    };
     this.themeMode = 'auto';
     try { const t = localStorage.getItem('aura-domu:theme'); this.themeMode = ['light','dark','auto'].includes(t) ? t : 'auto'; } catch {}
   }
 
   setConfig(config) {
     this.config = config || {};
+    if (this.isConnected && this.virtualStorageKey !== this.virtualDashboardKey()) this.startPrefs();
     this.applyLang();
     this.invalidate();
     this.queue();
@@ -3181,6 +3253,7 @@ class AuraDomu extends HTMLElement {
     this._hass = hass;
     if (this.fcUnsubs?.length && (this.fcConn !== hass.connection || !hass.states?.[this.fcFor || this.fcFailed])) this.unsubscribeForecast();
     if (hass.connection !== old?.connection || hass.user?.id !== old?.user?.id) { this.startPrefs(); void this.loadEnergyPrefs(true); }
+    else if (this.isConnected && this.virtualStorageKey !== this.virtualDashboardKey()) this.startPrefs();
     this.applyLang();
     if (old?.states && old.states !== hass.states && old.connected !== false && hass.connected !== false && this.isConnected) this.observeEvents(old.states, hass.states || {});
     // rejestry, obszary, użytkownik: pełna przebudowa; same stany: aktualizacja wierszy w miejscu (bez przeliczania pokoi)
@@ -4215,6 +4288,10 @@ class AuraDomu extends HTMLElement {
     });
     this.root.addEventListener('keydown', ev => { if (ev.key === 'Escape' && this.navOpen) { this.navOpen = false; this.queue(); requestAnimationFrame(()=>this.$('.nav-more')?.focus({preventScroll:true})); } });
     this.root.addEventListener('input', ev => { if (ev.target.matches('.own-icon-search')) { this.filterOwnIcons(); return; } if (ev.target.matches('.cover-pos')) ev.target.style.setProperty('--pos',ev.target.value); if (ev.target.matches('.dev-search')) { this.devQuery = ev.target.value; this.renderDevList(); } else if (ev.target.matches('.set-search')) { this.setQuery = ev.target.value; this.applySettingsSearch(); }
+      if (ev.target.matches('.virtual-fields input') && this.editing?.type === 'virtual-device') {
+        this.captureVirtualDraft();
+        this.renderVirtualPreview();
+      }
       // okno wyboru: filtr po nazwie i id encji (bez przebudowy listy, zaznaczenia zostają)
       if (ev.target.matches('.pick-search')) { const q = fold(ev.target.value); for (const b of ev.target.parentNode?.querySelectorAll?.('.pick-opt') || []) b.hidden = Boolean(q) && !fold(`${b.textContent} ${b.dataset.val}`).includes(q); } });
     this.root.addEventListener('keydown', ev => {
@@ -4224,6 +4301,7 @@ class AuraDomu extends HTMLElement {
       if (ev.key === 'Enter') { ev.preventDefault(); this.$('#settings-body article.tile:not(.search-miss)')?.scrollIntoView({block:'start',behavior:'smooth'}); }
     });
     this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
+    this.$('.aura-dialog').addEventListener('cancel',ev=>{ if (this.editing?.saving) ev.preventDefault(); });
     this.picking = null;
     const pick = this.$('.pick-dialog');
     // po zamknięciu fokus wraca na przycisk, który otworzył okienko (nie każda przeglądarka robi to po dotknięciu)
@@ -4494,7 +4572,21 @@ class AuraDomu extends HTMLElement {
     // puste obszary HA wchodzą jako pokoje dopiero wtedy, gdy ktoś przeniósł do nich urządzenie
     const target = new Set(Object.values(this.prefs().entities).filter(o=>isObj(o) && o.room != null && !o.hidden).map(o=>String(o.room)));
     const roomsCfg = own ? this.withAutoSockets(this.config.rooms,areas) : [...this.auto.rooms,...this.auto.spare.filter(r=>target.has(String(r.id)))];
-    const allRooms = roomsCfg.length ? this.sortRooms(this.applyRoomPrefs(roomsCfg.filter(r=>r && r.id && !r.link && !r.hidden),byId)) : null;
+    const editedRooms = roomsCfg.length ? this.applyRoomPrefs(roomsCfg.filter(r=>r && r.id && !r.link && !r.hidden),byId) : [];
+    if (!own && this.virtualStorageKey === this.virtualDashboardKey() && this.virtualDefinitions) {
+      const byRoom = new Map(editedRooms.map(room=>[String(room.id),room]));
+      const spare = new Map(this.auto.spare.map(room=>[String(room.id),room]));
+      for (const [virtualId,device] of Object.entries(this.virtualDefinitions)) {
+        let room = byRoom.get(device.room);
+        if (!room && spare.has(device.room)) {
+          room = {...spare.get(device.room),[VIRTUAL_DEVICE]:true};
+          editedRooms.push(room);
+          byRoom.set(device.room,room);
+        }
+        if (room) room.devices = [...(room.devices || []),{...device,[VIRTUAL_DEVICE]:virtualId}];
+      }
+    }
+    const allRooms = roomsCfg.length || editedRooms.length ? this.sortRooms(editedRooms) : null;
     this.allRooms = allRooms || [];
     const configured = allRooms ? allRooms.filter(r=>!this.roomOff(r)) : null;
     let rooms;
@@ -4508,7 +4600,7 @@ class AuraDomu extends HTMLElement {
         for (const item of listOf(cfg.lights)) add(item.entity);
         for (const id of room.lightIds) this.lightIds.add(id);
         for (const key of ['sockets','climate','media','sensors','cameras','covers']) for (const item of listOf(cfg[key])) add(item.entity);
-        for (const device of cfg.devices || []) for (const [key,value] of Object.entries(device)) {
+        for (const device of (cfg.devices || []).filter(device=>!device[VIRTUAL_DEVICE])) for (const [key,value] of Object.entries(device)) {
           if (key === 'switches') listOf(value).forEach(item=>add(item.entity));
           else if (key === 'problems') listOf(value).forEach(item=>add(item.entity));
           else if (!deviceSkip.has(key)) add(value);
@@ -4642,6 +4734,7 @@ class AuraDomu extends HTMLElement {
   calendarOptions(rows) { return this.pickerList(rows); }
   // {title, value, options:[[wartość, nazwa]]}; nazwy kodujemy dopiero przy wyświetlaniu
   pickOptions(kind,id) {
+    if (kind === 'virtual-device') return this.virtualPickOptions(id);
     if (kind === 'person-device') {
       const p = this.personCards().find(p=>p.row.id === id);
       if (!p?.devicePicker) return null;
@@ -4779,6 +4872,7 @@ class AuraDomu extends HTMLElement {
       : kind === 'lang' ? '.lang-pick' : kind === 'media' ? `.media-kind[data-id="${id.replace(/["\\]/g,'')}"]` : kind === 'energy' ? `[data-act=energy-add][data-key=${id}]` : kind === 'price' ? '.price-pick' : kind === 'cost' ? `[data-pick=cost][data-id=${id}]` : kind === 'ui' ? `[data-pick=ui][data-id="${id.replace(/["\\]/g,m=>`\\${m}`)}"]` : kind === 'tab_add' ? `[data-act=tab-add][data-val="${id.replace(/["\\]/g,m=>`\\${m}`)}"]` : kind === 'sockpow' ? '.sockpow-pick' : kind === 'devicon' ? '.devicon-pick' : kind === 'chip' ? '.chip-add' : '.ed-room';
     if (kind === 'security_action') dlg.dataset.back = '[data-pick="security_action"]';
     if (kind === 'security_action_icon') dlg.dataset.back = '[data-act="ed-sec-action-icon"]';
+    if (p.back && dlg.dataset) dlg.dataset.back = p.back;
     dlg.innerHTML = `<div class="pick-head"><h2 id="pick-title">${escapeHTML(p.title)}</h2><button class="round" data-act="pick-close" aria-label="${escapeHTML(T('Zamknij'))}">×</button></div>
       ${p.search || p.options.length > 12 ? `<input class="ed-input pick-search" type="search" placeholder="${escapeHTML(T('Szukaj urządzenia…'))}" aria-label="${escapeHTML(T('Szukaj urządzenia…'))}">` : ''}<div class="pick-list" role="group" aria-labelledby="pick-title">${p.options.map(([v,name])=>`<button class="pick-opt" data-act="pick-set" data-val="${escapeHTML(v)}" aria-pressed="${p.multi ? p.selected.includes(v) : v === p.value}"><span>${escapeHTML(name)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`).join('')}</div>${p.multi && kind === 'energy' ? `<p class="note-line pick-note">${T('Wybierz czujnik zbiorczy albo jego składowe, żeby nie liczyć poboru dwa razy.')}</p>` : ''}`;
     // wiele czujników: zaznaczenie zapisuje się od razu, „Zakończ wybór” u góry tylko zamyka okno
@@ -4823,6 +4917,7 @@ class AuraDomu extends HTMLElement {
     this.closePicker();
     // tylko wartość z aktualnej listy (pokój mógł w międzyczasie zniknąć), a ponowny wybór tego samego nic nie zapisuje
     if (!p || (val === p.value && !p.clearCurrent) || !p.options.some(([v])=>v === val)) return;
+    if (p.apply) { p.apply(val); return; }
     if (pick.kind === 'person-device') this.setPrefs(q=>{
       const key = personDevicePref(pick.id);
       if (val) q.ui[key] = val; else delete q.ui[key];
@@ -5321,6 +5416,7 @@ class AuraDomu extends HTMLElement {
   }
   editorAction(act,val) {
     const ed = this.editing, id = ed.id;
+    if (ed.type === 'virtual-device' || ed.type === 'virtual-backup') { void this.virtualEditorAction(act,val); return; }
     if (ed.type === 'alarmpad') { this.alarmPadAction(act,val); return; }
     if (ed.type === 'securityAction') {
       if (!this.securityActions()[id]) return;
@@ -5476,6 +5572,7 @@ class AuraDomu extends HTMLElement {
     if (!ed || !dlg) return;
     const btn = (act,label,val = '',pressed = null,glyph = '') => `<button class="preset" data-act="${act}" data-val="${escapeHTML(val)}"${pressed == null ? '' : ` aria-pressed="${pressed}"`}>${glyph ? icon(glyph) : ''}${escapeHTML(label)}</button>`;
     const foot = extra => `<div class="ed-actions">${extra}<button class="mini" data-act="ed-close">${T('Zamknij')}</button></div>`;
+    if (ed.type === 'virtual-device' || ed.type === 'virtual-backup') { this.renderVirtualEditor(ed,foot); return; }
     if (ed.type === 'teamtracker') { this.setHTML('.aura-dialog',this.ttDialog()); return; }
     if (ed.type === 'todo') { this.setHTML('.aura-dialog',this.todoDialog()); return; }
     if (ed.type === 'heatplan') { this.setHTML('.aura-dialog',this.hpDialog()); return; }
@@ -5633,7 +5730,7 @@ class AuraDomu extends HTMLElement {
     const list = Array.isArray(this.config?.rooms) ? this.config.rooms : this.auto?.rooms || [];
     return String(list.find(r=>r && String(r.id) === String(id))?.[kind] || '');
   }
-  roomEditTools(room) {
+  roomEditTools(room,hiddenVirtual = []) {
     const cfg = room.cfg || {}, E = this.prefs().entities, tabKey = `room:${room.id}`, tc = this.tabCustom(tabKey);
     const hasCustom = Boolean(tc.order.length || tc.add.length);
     const sensor = (kind,label,glyph) => { const ref = String(cfg[kind] || ''), r = this.row(ref.split('#')[0]); return `<button class="mini" data-act="edit-room-sensor" data-kind="${kind}">${icon(glyph)}<span>${escapeHTML(T(label))}: ${escapeHTML(r ? this.labelFor(r) : '—')}${ref ? `<small>${escapeHTML(ref)}</small>` : ''}</span></button>`; };
@@ -5641,8 +5738,236 @@ class AuraDomu extends HTMLElement {
     const hidden = this.getModel().rows.filter(r=>r.hidden && (listed.has(r.id) || String(E[r.id]?.room ?? r.room) === String(room.id)));
     return `<div class="edit-tools"><p class="edit-hint">${T('Stuknij urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. Zmiany działają tylko w Aura domu.')}</p>
       <div class="device-actions">${sensor('temperature','Czujnik temperatury','thermo')}${sensor('humidity','Czujnik wilgotności','water')}<button class="mini" data-act="tab-add" data-val="${escapeHTML(tabKey)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${hasCustom ? `<button class="mini" data-act="tab-reset" data-val="${escapeHTML(tabKey)}">${icon('arrow')}${escapeHTML(T('Przywróć domyślne'))}</button>` : ''}</div>
-      ${hidden.length ? `<p class="note-line">${T('Ukryte w tym pokoju')}</p><div class="device-actions">${hidden.map(r=>`<button class="mini" data-act="edit" data-id="${escapeHTML(r.id)}">${icon('power')}${escapeHTML(this.labelFor(r))}</button>`).join('')}</div>` : ''}</div>`;
+      ${this.canManageVirtual() ? `<div class="device-actions"><button class="mini" data-act="virtual-new" data-val="${escapeHTML(room.id)}" aria-haspopup="dialog">+ ${T('Dodaj wirtualne urządzenie')}</button></div>` : ''}
+      ${hidden.length ? `<p class="note-line">${T('Ukryte w tym pokoju')}</p><div class="device-actions">${hidden.map(r=>`<button class="mini" data-act="edit" data-id="${escapeHTML(r.id)}">${icon('power')}${escapeHTML(this.labelFor(r))}</button>`).join('')}</div>` : ''}
+      ${hiddenVirtual.length ? `<p class="note-line">${T('Ukryte kafelki')}</p><div class="device-actions">${hiddenVirtual.map(d=>`<button class="mini" data-act="tab-tile-show" data-tab="${escapeHTML(tabKey)}" data-val="${escapeHTML(d.key)}">+ ${escapeHTML(d.label)}</button>`).join('')}</div>` : ''}</div>`;
   }
+  virtualDashboardKey() {
+    return Array.isArray(this.config?.rooms) ? null : virtualStorage.key();
+  }
+  canManageVirtual() {
+    return Boolean(this.virtualDashboardKey() && this.virtualStorageKey === this.virtualDashboardKey() &&
+      this.virtualStorageStatus === 'ready' && this._hass?.user?.is_admin === true && this._hass.connected !== false &&
+      this.prefsConn && this._hass.connection === this.prefsConn && typeof this._hass.callWS === 'function');
+  }
+  virtualEditorScope() { return JSON.stringify([this.virtualStorageKey,this._hass?.user?.id]); }
+  receiveVirtualDevices(value) {
+    const data = virtualStorage.data(value);
+    this.virtualStorageStatus = data ? 'ready' : 'unavailable';
+    this.virtualRecords = data?.devices || null;
+    this.virtualDefinitions = Object.fromEntries(Object.entries(this.virtualRecords || {}).slice(0,VIRTUAL_DEVICE_LIMIT)
+      .map(([id,device])=>[id,virtualIdOk(id) ? cleanVirtualDevice(device) : null]).filter(([,device])=>device));
+    this.invalidate();
+    this.queue();
+  }
+  virtualSettings() {
+    if (!this.virtualDashboardKey()) return '';
+    const manage = this.canManageVirtual();
+    const available = this.virtualStorageKey === this.virtualDashboardKey() && this.virtualStorageStatus === 'ready';
+    const rows = available ? Object.entries(this.virtualDefinitions || {}) : [];
+    if (!manage && available && !rows.length && this._hass?.connected !== false) return '';
+    const title = T('Wirtualne urządzenia');
+    const listing = rows.map(([id,d])=>{
+      const room = this._hass?.areas?.[d.room];
+      return `<div class="f1-row">${icon(d.icon)}<div><b>${escapeHTML(d.name)}</b><small>${escapeHTML(room ? this.displayText(room.name || d.room) : T('Ten pokój nie istnieje'))}</small></div>
+        ${manage ? `<button class="mini" data-act="virtual-edit" data-val="${escapeHTML(id)}" aria-haspopup="dialog">${T('Edytuj')}</button>` : ''}</div>`;
+    }).join('');
+    const message = available && this._hass?.connected !== false ? T('Wirtualne urządzenia zmienia tylko administrator.')
+      : T('Do konfiguracji wirtualnych urządzeń potrzebny jest dostęp do wspólnego magazynu Home Assistant (od wersji 2025.12).');
+    return `<p class="note-line set-label">${escapeHTML(title)}</p>${listing ? `<div class="card-list">${listing}</div>` : ''}
+      ${manage ? `<div class="device-actions"><button class="mini" data-act="virtual-new" aria-haspopup="dialog">+ ${T('Dodaj wirtualne urządzenie')}</button><button class="mini" data-act="virtual-backup" aria-haspopup="dialog">${T('Kopia ustawień')}</button></div>`
+        : `<p class="note-line">${escapeHTML(message)}</p>`}`;
+  }
+  openVirtualEditor(id,room = '') {
+    if (!this.canManageVirtual()) return;
+    if (id && (!virtualIdOk(id) || !Object.hasOwn(this.virtualDefinitions,id))) return;
+    if (!id && Object.keys(this.virtualRecords).length >= VIRTUAL_DEVICE_LIMIT) {
+      this.toast(T('Najwyżej {n} pozycji.',{n:VIRTUAL_DEVICE_LIMIT})); return;
+    }
+    const areas = this._hass.areas || {}, rooms = Object.keys(areas);
+    const draft = id ? structuredClone(this.virtualDefinitions[id])
+      : {name:'',room:Object.hasOwn(areas,room) ? room : rooms.length === 1 ? rooms[0] : '',icon:'device',status:'',rows:[]};
+    const newId = () => `virtual:${Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')}`;
+    this.openEditor({type:'virtual-device',scope:this.virtualEditorScope(),id:id || newId(),base:id ? this.virtualRecords[id] : undefined,draft});
+  }
+  virtualPickOptions(field) {
+    const ed = this.editing;
+    if (ed?.type !== 'virtual-device' || ed.saving || !this.canManageVirtual()) return null;
+    const d = ed.draft, back = `[data-act="ed-virtual-pick"][data-val="${CSS.escape(field)}"]`;
+    let title, value, options, apply;
+    if (field === 'room') {
+      title = T('Pokój');
+      value = d.room;
+      options = Object.entries(this._hass.areas || {}).map(([id,a])=>[id,this.displayText(a.name || id)]).sort((a,b)=>collator.compare(a[1],b[1]));
+      apply = next=>{ d.room = next; };
+    } else if (field === 'icon') {
+      title = T('Ikona');
+      value = d.icon;
+      options = [['device',T('Urządzenie')],...DEVICE_ICONS.map(([key,label])=>[key,T(label)])];
+      apply = next=>{ d.icon = next; };
+    } else {
+      const index = /^row:\d+$/.test(field) ? Number(field.slice(4)) : -1;
+      if (field !== 'status' && field !== 'add' && !d.rows[index]) return null;
+      if (field === 'add' && d.rows.length >= VIRTUAL_ROW_LIMIT) return null;
+      const used = new Set(d.rows.map(row=>row.entity));
+      if (field !== 'status' && d.status) used.add(d.status);
+      value = field === 'status' ? d.status : d.rows[index]?.entity || '';
+      used.delete(value);
+      title = T(field === 'status' ? 'Główny stan' : field === 'add' ? 'Dodaj encję' : 'Zmień encję');
+      options = this.pickerList(this.getModel().rows.filter(r=>virtualEntityOk(r.id) && !used.has(r.id)),r=>this.displayText(r.roomName));
+      if (field === 'status') options.unshift(['',T('Brak')]);
+      apply = next=>{
+        if (field === 'status') d.status = next;
+        else if (field === 'add') d.rows.push({entity:next,label:''});
+        else d.rows[index].entity = next;
+      };
+    }
+    return {title,value,options,back,search:true,apply:next=>{
+      apply(next);
+      ed.arm = false;
+      this.renderEditor();
+    }};
+  }
+  captureVirtualDraft() {
+    const ed = this.editing;
+    if (ed?.type !== 'virtual-device' || ed.saving) return;
+    const name = this.$('.virtual-name'), labels = this.$('.virtual-fields')?.querySelectorAll('[data-virtual-label]');
+    if (name) ed.draft.name = name.value;
+    for (const input of labels || []) {
+      const row = ed.draft.rows[Number(input.dataset.virtualLabel)];
+      if (row) row.label = input.value;
+    }
+  }
+  renderVirtualPreview() {
+    if (!this.$('#virtual-preview')) return;
+    const d = this.editing.draft;
+    this.setHTML('#virtual-preview',this.deviceCard({...d,name:d.name.trim() || T('Urządzenie'),[VIRTUAL_DEVICE]:this.editing.id},{preview:true}));
+  }
+  renderVirtualEditor(ed,foot) {
+    const message = ed.message ? `<p class="note-line" role="status">${escapeHTML(T(ed.message))}</p>` : '';
+    const button = (action,text,value = '',disabled = false) => `<button class="mini" data-act="ed-virtual-${action}" data-val="${escapeHTML(value)}"${disabled ? ' disabled' : ''}>${escapeHTML(T(text))}</button>`;
+    const saveDisabled = ed.saving || Boolean(ed.conflict);
+    const save = button('save',ed.arm === 'restore' ? 'Stuknij ponownie' : 'Zapisz','',saveDisabled);
+    const retry = ed.conflict ? button('rebase','Zachowaj mój szkic') : '';
+    if (ed.type === 'virtual-backup') {
+      this.setHTML('.aura-dialog',`<h2>${T('Kopia ustawień')} · ${T('Wirtualne urządzenia')}</h2>${message}
+        <label class="ed-label">${T('Kopia ustawień')}<textarea class="ed-input gen-yaml virtual-backup" rows="8" spellcheck="false"${ed.saving ? ' disabled' : ''}>${escapeHTML(ed.text)}</textarea></label>
+        ${foot(`${retry}${button('copy','Kopiuj')}${button('restore',ed.arm === 'restore' ? 'Stuknij ponownie' : 'Wczytaj kopię','',saveDisabled)}`)}`);
+      return;
+    }
+    const d = ed.draft, area = this._hass.areas?.[d.room];
+    const labelOf = id => {
+      const row = this.row(id);
+      return row ? this.labelFor(row) : `${T('Brak encji')} · ${id}`;
+    };
+    const pick = (field,label,disabled = false) => `<button class="preset" data-act="ed-virtual-pick" data-val="${field}" aria-haspopup="dialog"${disabled || ed.saving ? ' disabled' : ''}>${escapeHTML(label)}</button>`;
+    const roomLabel = area ? this.displayText(area.name || d.room) : d.room ? T('Ten pokój nie istnieje') : T('Wybierz pokój…');
+    const iconLabel = DEVICE_ICONS.find(([key])=>key === d.icon)?.[1] || 'Urządzenie';
+    const rows = d.rows.map((row,i)=>`<div class="card-list"><div class="modes">
+        ${pick(`row:${i}`,labelOf(row.entity))}${this.sectionArrows('ed-virtual',String(i),labelOf(row.entity),i,d.rows.length)}
+        ${button('remove','Usuń',String(i),ed.saving)}</div>
+        <label class="ed-label">${T('Etykieta wiersza')}<input class="ed-input" data-virtual-label="${i}" maxlength="${VIRTUAL_NAME_LIMIT}" value="${escapeHTML(row.label)}" autocomplete="off"${ed.saving ? ' disabled' : ''}></label>
+      </div>`).join('');
+    this.setHTML('.aura-dialog',`<h2>${T(ed.base ? 'Wirtualne urządzenia' : 'Dodaj wirtualne urządzenie')}</h2>${message}
+      <div class="card-list virtual-fields">
+        <label class="ed-label">${T('Nazwa')}<input class="ed-input virtual-name" maxlength="${VIRTUAL_NAME_LIMIT}" value="${escapeHTML(d.name)}" autocomplete="off"${ed.saving ? ' disabled' : ''}></label>
+        <p class="note-line">${T('Pokój')}</p>${pick('room',roomLabel)}
+        <p class="note-line">${T('Ikona')}</p>${pick('icon',T(iconLabel))}
+        <p class="note-line">${T('Główny stan')}</p>${pick('status',d.status ? labelOf(d.status) : T('Brak'))}
+        ${rows}${pick('add',T('Dodaj encję'),d.rows.length >= VIRTUAL_ROW_LIMIT)}
+      </div><div id="virtual-preview"></div>
+      ${foot(`${retry}${ed.base ? button('delete',ed.arm === 'delete' ? 'Stuknij ponownie' : 'Usuń','',saveDisabled) : ''}${save}`)}`);
+    delete this.signatures['#virtual-preview'];
+    this.renderVirtualPreview();
+  }
+  async virtualEditorAction(act,val) {
+    const ed = this.editing;
+    if (!ed || !act.startsWith('ed-virtual-') || ed.saving) return;
+    if (ed.type === 'virtual-device') this.captureVirtualDraft();
+    else {
+      const typed = this.$('.virtual-backup')?.value ?? ed.text;
+      if (typed !== ed.text) ed.arm = '';
+      ed.text = typed;
+    }
+    if (!this.canManageVirtual() || ed.scope !== this.virtualEditorScope()) {
+      ed.message = 'Nie udało się zapisać wirtualnych urządzeń. Szkic został zachowany.';
+      this.renderEditor();
+      return;
+    }
+    const action = act.slice('ed-virtual-'.length), arm = ed.arm;
+    ed.arm = '';
+    if (action === 'pick') { this.openPicker('virtual-device',val); return; }
+    if (action === 'copy') { void this.copyText(ed.text,'Skopiowano kopię ustawień do schowka',()=>{}); return; }
+    if (action === 'rebase' && ed.conflict) {
+      ed.base = ed.conflict.current;
+      ed.conflict = null;
+      ed.message = '';
+      this.renderEditor();
+      return;
+    }
+    if (['remove','up','down'].includes(action)) {
+      const i = Number(val), rows = ed.draft.rows;
+      if (!Number.isInteger(i) || i < 0 || i >= rows.length) return;
+      if (action === 'remove') rows.splice(i,1);
+      else {
+        const to = i + (action === 'up' ? -1 : 1);
+        if (to < 0 || to >= rows.length) return;
+        [rows[i],rows[to]] = [rows[to],rows[i]];
+      }
+      this.renderEditor();
+      return;
+    }
+    if (ed.conflict || !['save','delete','restore'].includes(action)) return;
+    let next;
+    if (action === 'save') {
+      const source = this.row(ed.draft.status || ed.draft.rows[0]?.entity);
+      const name = ed.draft.name.trim() || (this.labelFor(source) || T('Wirtualne urządzenie')).slice(0,VIRTUAL_NAME_LIMIT);
+      next = cleanVirtualDevice({...ed.draft,name});
+      if (!next || !Object.hasOwn(this._hass.areas || {},next.room)) {
+        ed.message = 'Wybierz pokój i co najmniej jedną encję.';
+        this.renderEditor();
+        return;
+      }
+    }
+    if (action === 'restore') {
+      let backup;
+      try { if (ed.text.length <= 256000) backup = JSON.parse(ed.text); } catch {}
+      const values = backup?.v === 1 && isObj(backup.devices) ? Object.entries(backup.devices) : null;
+      if (values && values.length <= VIRTUAL_DEVICE_LIMIT) {
+        const cleaned = values.map(([id,value])=>[id,virtualIdOk(id) ? cleanVirtualDevice(value) : null]);
+        if (cleaned.every(([,value])=>value)) next = Object.fromEntries(cleaned);
+      }
+      if (!next) {
+        ed.message = 'Nieprawidłowa kopia wirtualnych urządzeń.';
+        this.renderEditor();
+        return;
+      }
+    }
+    if ((action === 'delete' || action === 'restore') && arm !== action) {
+      ed.arm = action;
+      this.renderEditor();
+      return;
+    }
+    const hass = this._hass, key = this.virtualStorageKey, user = hass.user.id, conn = hass.connection;
+    const active = () => this.editing === ed && this.canManageVirtual() && this.virtualStorageKey === key &&
+      this._hass.user.id === user && this._hass.connection === conn;
+    ed.saving = true;
+    ed.message = '';
+    this.renderEditor();
+    const result = await virtualStorage.update(hass,key,ed.id,ed.base,next,active);
+    ed.saving = false;
+    if (this.editing !== ed) return;
+    if (result.status === 'saved') {
+      this.$('.aura-dialog')?.close();
+      this.toast(T(action === 'delete' ? 'Usunięto' : 'Zapisano'));
+      return;
+    }
+    if (result.status === 'conflict') ed.conflict = result;
+    ed.message = result.status === 'conflict' ? 'Wspólna konfiguracja się zmieniła. Szkic nie został zapisany.'
+      : 'Nie udało się zapisać wirtualnych urządzeń. Szkic został zachowany.';
+    this.renderEditor();
+  }
+
   // Ustawienia → Urządzenia w Aura: zmienione / ukryte / do sprawdzenia albo wyszukiwanie po nazwie
   renderDevList() {
     if (!this.$('#dev-list')) return;
@@ -6033,7 +6358,11 @@ class AuraDomu extends HTMLElement {
   // konfiguracja, która faktycznie działa: własna albo dobrana automatycznie
   effective() {
     const m = this.getModel(), a = this.auto || {};
-    const out = {rooms:m.roomsCfg};
+    const out = {rooms:m.roomsCfg.filter(r=>!r[VIRTUAL_DEVICE]).map(r=>{
+      if (!r.devices?.some(d=>d[VIRTUAL_DEVICE])) return r;
+      const {devices,...room} = r, physical = devices.filter(d=>!d[VIRTUAL_DEVICE]);
+      return physical.length ? {...room,devices:physical} : room;
+    })};
     if (this.config?.labels) out.labels = this.config.labels;
     const sec = this.config?.security_page || this.config?.security || a.security_page;
     const heat = this.heatCfg();
@@ -7287,7 +7616,8 @@ class AuraDomu extends HTMLElement {
     if (page === 'persons') this.renderPersons();
     if (page === 'f1') this.renderF1();
     if (page === 'football') this.renderFootball();
-    if (this.editing) this.renderEditor();
+    if (this.editing?.type === 'virtual-device') this.renderVirtualPreview();
+    else if (this.editing && this.editing.type !== 'virtual-backup') this.renderEditor();
     if (this.saverOn) this.drawSaver();
     this.shadowRoot.querySelectorAll('[data-act="covers"]').forEach(b=>b.classList.toggle('arm',this.lockArm === `covers:${b.dataset.cmd}`));
     // dopasuj piktogramy synchronicznie przed namalowaniem klatki i przed animacją wejścia,
@@ -8115,7 +8445,7 @@ class AuraDomu extends HTMLElement {
     const roomEditLabel = escapeHTML(T(this.editMode ? 'Zakończ' : 'Dostosuj'));
     this.setHTML('.room-banner',`${room.cfg ? `<button class="mini cog room-edit" data-act="edit-mode" aria-pressed="${Boolean(this.editMode)}" aria-label="${roomEditLabel}" title="${roomEditLabel}">${icon('settings')}</button>` : ''}<button class="quiet back" data-go="rooms">← ${T('Pokoje')}</button><h1 class="page-title">${escapeHTML(this.displayText(room.name))}</h1><p>${escapeHTML(this.displayText(cfg.subtitle || ''))}</p><div class="chips">${chips}</div>${drawing(roomTileArt(room.name,roomIcon(room.name)),true)}`);
 
-    let body = '';
+    let body = '', hiddenVirtual = [];
     if (room.cfg) {
       const lightItems = listOf(cfg.lights);
       const allBtn = lights.length ? `<button class="mini" data-act="room" data-id="${escapeHTML(room.id)}" aria-pressed="${on > 0}" ${this.pending.has(`room:${room.id}`) ? 'disabled' : ''}>${icon('power')}${T(on ? 'Zgaś wszystkie' : 'Zapal wszystkie')}</button>` : '';
@@ -8133,8 +8463,12 @@ class AuraDomu extends HTMLElement {
       const others = this.getModel().rows.filter(r=>r.kind === 'other' && toggleDomains.has(r.domain) && !shown.has(r.id) && !(isObj(E[r.id]) && E[r.id].hidden)
         && String(isObj(E[r.id]) && E[r.id].room ? E[r.id].room : r.room) === String(room.id));
       body += this.block('Inne','power',this.lampAsk(others.map(r=>({entity:r.id}))) + this.grid(others.map(r=>({entity:r.id})),item=>this.entityTile(this.row(item.entity),{...item,glyph:'power'})));
-      const devices = (cfg.devices || []).map(device=>this.deviceCard(device)).join('');
-      body += this.block('Urządzenia','device',devices ? `<div class="cards">${devices}</div>` : '');
+      const editing = Boolean(this.editMode), tab = `room:${room.id}`;
+      const devices = (cfg.devices || []).filter(device=>!device[VIRTUAL_DEVICE]).map(device=>this.deviceCard(device)).join('');
+      const virtual = this.tabGridItems(tab,(cfg.devices || []).filter(d=>d[VIRTUAL_DEVICE])
+        .map(d=>({key:d[VIRTUAL_DEVICE],label:d.name,html:this.deviceCard(d,{editing})})),'cards',{editing});
+      body += this.block('Urządzenia','device',`${devices ? `<div class="cards">${devices}</div>` : ''}${virtual.html}`);
+      hiddenVirtual = virtual.hidden;
       body += this.tabExtraBlock(`room:${room.id}`,Boolean(this.editMode));
       if (!body) body = `<p class="empty">${T('Ten pokój nie ma jeszcze przypisanych urządzeń w konfiguracji karty.')}</p>`;
     } else {
@@ -8144,7 +8478,7 @@ class AuraDomu extends HTMLElement {
       body += this.block('Kamery','shield',this.cams(this.pickCameras(room.rows.filter(row=>row.domain === 'camera')).map(({row,name})=>({entity:row.id,name}))));
       if (!body) body = `<p class="empty">${T('Dodaj listę „rooms” w konfiguracji karty, aby wybrać urządzenia tego pokoju.')}</p>`;
     }
-    if (room.cfg && this.editMode) body = this.roomEditTools(room) + body;
+    if (room.cfg && this.editMode) body = this.roomEditTools(room,hiddenVirtual) + body;
     this.setHTML('#room-body',body);
     this.setHTML('.room-strip',rooms.filter(r=>r.id !== '__unassigned').map(r=>{
       const lit = this.roomLights(r).some(row=>row.state === 'on');
@@ -8260,22 +8594,26 @@ class AuraDomu extends HTMLElement {
     }
     return this.stateText(row);
   }
-  deviceCard(device) {
+  deviceCard(device,{editing = false,preview = false} = {}) {
     if (device.type === 'vacuum') return this.vacuumCard(device);
     const status = this.row(device.status) || this.row(device.entity);
     const main = this.row(device.entity);
     const appliance = ['washer','dryer','dishwasher','coffee','oven'].includes(device.type);
     const valve = main?.domain === 'valve' ? main : null;
     // AGD: „on” (Miele), „programmed”, „initial” (LG) itp. to gotowość, nie praca
-    const busy = valve ? ['open','opening'].includes(valve.state) : status && available(status) && !/^(off|idle|standby|finished|zakonczony|gotowa|gotowy|ready|none|unknown|inactive|program_ended|end|delayedstart|delayed_start|stop|stopped|power_off|poweroff)$/i.test(fold(status.state))
-      && !(appliance && /^(on|programmed|waiting_to_start|initial|reservation|not_connected|failure|service|program_interrupted)$/.test(fold(status.state)));
-    const rowsHTML = Object.entries(device).filter(([key,value])=>!deviceSkip.has(key) && key !== 'status' && key !== 'entity' && !deviceActions[key] && typeof value === 'string').map(([key,id])=>{
+    const busy = !device[VIRTUAL_DEVICE] && (valve ? ['open','opening'].includes(valve.state) : status && available(status) && !/^(off|idle|standby|finished|zakonczony|gotowa|gotowy|ready|none|unknown|inactive|program_ended|end|delayedstart|delayed_start|stop|stopped|power_off|poweroff)$/i.test(fold(status.state))
+      && !(appliance && /^(on|programmed|waiting_to_start|initial|reservation|not_connected|failure|service|program_interrupted)$/.test(fold(status.state))));
+    const line = (label,state) => `<div><span>${escapeHTML(label)}</span><b>${escapeHTML(state)}</b></div>`;
+    const rowsHTML = device[VIRTUAL_DEVICE] ? device.rows.map(({entity,label})=>{
+      const row = this.row(entity);
+      return line(label || (row ? this.labelFor(row) : T('Brak encji')),available(row) ? this.stateText(row) : T('Brak odczytu'));
+    }).join('') : Object.entries(device).filter(([key,value])=>!deviceSkip.has(key) && key !== 'status' && key !== 'entity' && !deviceActions[key] && typeof value === 'string').map(([key,id])=>{
       const row = this.row(id);
       if (!row || ['button','switch','light','select'].includes(row.domain)) return '';
       // AGD w spoczynku: koniec, pozostały czas i postęp są niedostępne do startu programu, więc ich nie pokazujemy
       if (appliance && !busy && !available(row)) return '';
       const text = row.domain === 'binary_sensor' && openingClasses.has(row.attrs.device_class) ? this.stateText(row) : row.domain === 'binary_sensor' ? T(row.state === 'on' ? (key === 'bin_full' ? 'Pełny' : key === 'water_full' ? 'Pełny' : 'Tak') : (key === 'bin_full' || key === 'water_full') ? 'OK' : 'Nie') : this.stateText(row);
-      return `<div><span>${escapeHTML(deviceLabels[key] ? T(deviceLabels[key]) : key)}</span><b>${escapeHTML(text)}</b></div>`;
+      return line(deviceLabels[key] ? T(deviceLabels[key]) : key,text);
     }).join('');
     const problems = listOf(device.problems).map(item=>this.row(item.entity)).filter(row=>row?.state === 'on');
     const actions = [
@@ -8288,11 +8626,17 @@ class AuraDomu extends HTMLElement {
       if (powerDomains.has(row.domain)) return `<button class="mini" data-act="toggle" data-id="${id}" aria-pressed="${row.state === 'on'}" ${!['on','off'].includes(row.state) || this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}${escapeHTML(this.displayText(name))}</button>`;
       return '';
     }).join('') + (valve ? this.valveButton(valve) : '') + (main && !appliance ? `<button class="mini" data-act="details" data-id="${escapeHTML(main.id)}">${icon('more')}${escapeHTML(T('Więcej'))}</button>` : '');
-    const glyph = deviceGlyph[device.type] || (main?.domain === 'humidifier' ? 'water' : 'device');
+    const glyph = device[VIRTUAL_DEVICE] ? device.icon : deviceGlyph[device.type] || (main?.domain === 'humidifier' ? 'water' : 'device');
     const program = appliance && !busy ? this.programPicker(device) : '';
-    return `<article class="tile${busy ? ' active' : ''}"><span class="label">${icon(glyph)}${escapeHTML(this.displayText(main?.alias || device.name || T('Urządzenie')))}</span>
-      <div class="card-body"><span class="big-value">${escapeHTML(status ? this.applianceState(status) : '—')}</span>${problems.length ? `<small class="warn">Problem: ${escapeHTML(problems.map(r=>this.labelFor(r)).join(', '))}</small>` : ''}
-      ${rowsHTML ? `<div class="device-rows">${rowsHTML}</div>` : ''}${program}${actions ? `<div class="device-actions">${actions}</div>` : ''}</div></article>`;
+    const statusText = device[VIRTUAL_DEVICE] ? (device.status ? (available(status) ? this.stateText(status) : T('Brak odczytu')) : '') : status ? this.applianceState(status) : '—';
+    const virtualAction = device[VIRTUAL_DEVICE] && !preview && (editing && this.canManageVirtual() ?
+      `<button class="mini" data-act="virtual-edit" data-val="${escapeHTML(device[VIRTUAL_DEVICE])}">${icon('settings')}${T('Edytuj')}</button>` :
+      status ? `<button class="mini" data-act="details" data-id="${escapeHTML(status.id)}">${icon('more')}${T('Więcej')}</button>` : '');
+    const controls = actions || virtualAction;
+    const name = device[VIRTUAL_DEVICE] ? device.name : this.displayText(main?.alias || device.name || T('Urządzenie'));
+    return `<article class="tile${busy ? ' active' : ''}"><span class="label">${icon(glyph)}${escapeHTML(name)}</span>
+      <div class="card-body">${statusText || !device[VIRTUAL_DEVICE] ? `<span class="big-value">${escapeHTML(statusText)}</span>` : ''}${problems.length ? `<small class="warn">Problem: ${escapeHTML(problems.map(r=>this.labelFor(r)).join(', '))}</small>` : ''}
+      ${rowsHTML ? `<div class="device-rows">${rowsHTML}</div>` : ''}${program}${controls ? `<div class="device-actions">${controls}</div>` : ''}</div></article>`;
   }
   // zawór (valve.*): jeden przycisk otwórz/zamknij, zawsze na dwa stuknięcia (zawór wody lub gazu nie przełącza się przypadkiem)
   valveButton(row) {
@@ -12415,7 +12759,7 @@ class AuraDomu extends HTMLElement {
       <p class="note-line">${T('Wyszukaj urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. W pokoju to samo zrobisz przyciskiem „Dostosuj”.')}</p>
       <div class="dev-tools"><input class="ed-input dev-search" type="search" placeholder="${escapeHTML(T('Szukaj urządzenia…'))}" aria-label="${escapeHTML(T('Szukaj urządzenia…'))}">
       <div class="modes">${[['changed','Zmienione'],['hidden','Ukryte'],['check','Do sprawdzenia']].map(([k,l])=>`<button class="preset" data-act="dev-filter" data-mode="${k}" aria-pressed="${devMode === k}">${T(l)}</button>`).join('')}</div></div>
-      <div id="dev-list" class="dev-list"></div></div></article>`;
+      <div id="dev-list" class="dev-list"></div>${this.virtualSettings()}</div></article>`;
     // tekst wpisany w pola importu i wyszukiwania przeżywa odświeżenie ekranu
     const typed = this.$('.prefs-in')?.value, before = this.signatures['#settings-body'];
     // sekcje Energia i Ogrzewanie noszą nazwę, którą użytkownik nadał zakładce (np. „HVAC”); bez własnej nazwy bez zmian
@@ -12573,23 +12917,30 @@ class AuraDomu extends HTMLElement {
   }
   startPrefs() {
     this.ensureStore();
-    const conn = this._hass?.connection, key = this.prefsKey(), who = this.localKey();
+    const conn = this._hass?.connection, key = this.prefsKey(), who = this.localKey(), sharedKey = this.virtualDashboardKey();
     if (!conn?.subscribeMessage || !this.isConnected) return this.stopPrefs();
-    if (this.prefsConn === conn && this.prefsFor === who) return;
+    if (this.prefsConn === conn && this.prefsFor === who && this.virtualStorageKey === sharedKey) return;
     this.stopPrefs();
     this.prefsConn = conn; this.prefsFor = who;
+    this.virtualStorageKey = sharedKey;
+    this.virtualStorageStatus = 'loading';
+    this.virtualRecords = this.virtualDefinitions = null;
     // Each run owns a fresh list, even when HA reuses the same connection.
     const unsubs = this.prefsUnsubs;
     const current = () => this.prefsUnsubs === unsubs && this.localKey() === who;
-    const sub = async (scope,type) => {
+    const sub = async (scope,subscribe) => {
       let unsub, failed = false;
       try {
-        unsub = await conn.subscribeMessage(msg=>{
-          if (!failed && current()) this.gotPrefs(scope,msg?.value);
-        },{type,key});
+        unsub = await subscribe(value=>{
+          if (failed || !current()) return;
+          if (scope === 'virtual') {
+            if (this.virtualDashboardKey() === sharedKey) this.receiveVirtualDevices(value);
+          } else this.gotPrefs(scope,value);
+        });
       } catch {
         failed = true;
         if (scope === 'user' && current()) { this.store.status = 'local'; this.queue(); }
+        if (scope === 'virtual' && current()) { this.virtualStorageStatus = 'unavailable'; this.queue(); }
         return;
       }
       const release = async () => { try { await unsub(); } catch {} };
@@ -12600,8 +12951,9 @@ class AuraDomu extends HTMLElement {
       if (this.prefsDirty?.size && !this.prefsTimer && !this.prefsSaving) { this.prefsFailed = false; void this.savePrefs(); }
       this.queue();
     };
-    void sub('user','frontend/subscribe_user_data');
-    void sub('system','frontend/subscribe_system_data');
+    void sub('user',receive=>conn.subscribeMessage(msg=>receive(msg?.value),{type:'frontend/subscribe_user_data',key}));
+    void sub('system',receive=>conn.subscribeMessage(msg=>receive(msg?.value),{type:'frontend/subscribe_system_data',key}));
+    if (sharedKey) void sub('virtual',receive=>virtualStorage.subscribe(conn,sharedKey,receive));
   }
   stopPrefs() {
     const unsubs = this.prefsUnsubs || [];
@@ -13128,7 +13480,13 @@ class AuraDomu extends HTMLElement {
     if (act === 'pick-set') this.choosePicked(button.dataset.val,button);
     if (act === 'pick-save') this.savePowerSelection();
     if (act === 'pick-close') this.closePicker();
-    if (act === 'ed-close') this.$('.aura-dialog').close();
+    if (act === 'ed-close' && !this.editing?.saving) this.$('.aura-dialog').close();
+    if (act === 'virtual-new') { this.openVirtualEditor('',button.dataset.val); return; }
+    if (act === 'virtual-edit') { this.openVirtualEditor(button.dataset.val); return; }
+    if (act === 'virtual-backup' && this.canManageVirtual()) {
+      this.openEditor({type:'virtual-backup',scope:this.virtualEditorScope(),base:this.virtualRecords,text:JSON.stringify({v:1,devices:this.virtualDefinitions},null,2)});
+      return;
+    }
     if (act === 'ed-ha') { const id = button.dataset.val || this.editing?.id; this.$('.aura-dialog').close(); if (id) this.details(id); }
     if (act && act.startsWith('ed-') && this.editing) this.editorAction(act,button.dataset.val);
     if (act === 'tab-toggle') this.toggleTab(button.dataset.tab);
