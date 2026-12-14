@@ -29,7 +29,7 @@ function delayedPrefs() {
   const {AuraDomu, storage} = loadCard();
   const card = new AuraDomu(), subs = [];
   Object.defineProperty(card,'isConnected',{value:true});
-  card.config = {};
+  card.config = {rooms:[]};
   card.queue = card.loadEnergyPrefs = () => {};
   const connection = () => ({subscribeMessage(cb,msg) {
     return new Promise((resolve,reject)=>{
@@ -145,6 +145,7 @@ test('subskrypcja danych użytkownika i domu, klucz osobny dla pulpitu', async (
   assert.deepEqual(plain(subs.map(s=>s.msg)), [
     {type:'frontend/subscribe_user_data', key:'aura-domu.aura-domu'},
     {type:'frontend/subscribe_system_data', key:'aura-domu.aura-domu'},
+    {type:'frontend/subscribe_system_data', key:'aura-domu.virtual-devices:aura-domu'},
   ]);
   assert.equal(card.store.status, 'synced');
 });

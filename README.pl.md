@@ -209,6 +209,12 @@ Samo `type: custom:aura-domu` wystarczy, żeby zobaczyć cały pulpit. Karta bud
 
 > Przypisz urządzenia do obszarów (**Ustawienia → Obszary**), a pokoje ułożą się same.
 
+### Wirtualne urządzenia
+
+Od wersji Home Assistant 2025.12 administrator może w trybie automatycznym wybrać **Ustawienia → Urządzenia w Aura → Dodaj wirtualne urządzenie**. Wybierz pokój i ikonę, dodaj wiersze z encjami i opcjonalnie ustaw główny stan. Na przykład w jednym kafelku szklarni można pokazać temperaturę i wilgotność. Użyj **Dostosuj**, aby zmienić własny widok. Automatycznie wykryte kafelki pozostają domyślnie widoczne. Aura zachowuje odwołania do brakujących encji i pokojów, aby można było później poprawić konfigurację.
+
+Definicje są wspólne dla użytkowników tego samego pulpitu. Administratorzy mogą je edytować, usuwać i zapisywać w kopii w sekcji **Urządzenia w Aura**. Osobista kopia ustawień Aury obejmuje indywidualne zmiany z trybu **Dostosuj**. Zapis wspólnych ustawień wymaga połączenia z Home Assistantem. Jeśli Aura wykryje zmianę innego administratora, zachowa Twój szkic do sprawdzenia przed ponownym zapisem. Wspólny magazyn Home Assistanta nie zapewnia atomowej ochrony przed konfliktami.
+
 ### Gotowa konfiguracja
 W zakładce **Ustawienia → Gotowa konfiguracja** zobaczysz wszystko, co karta dobrała, jako YAML:
 

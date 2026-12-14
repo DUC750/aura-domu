@@ -210,6 +210,12 @@ views:
 
 **Settings → Ready-made configuration** shows everything the card picked as YAML: **Copy** it and paste it into the dashboard editor (**Edit dashboard → ⋮ → Raw configuration editor**). Then just rename things, add devices (washer, printer, litter box…) and remove what you don't need.
 
+### Virtual devices
+
+On Home Assistant 2025.12 or later, an admin can open **Settings → Devices in Aura → Add virtual device** in auto mode. Choose a room and icon, add entity rows, and optionally choose a primary status. For example, group temperature and humidity sensors in a greenhouse tile and use **Customise** to adjust your personal view. Auto-discovered tiles stay visible by default. Aura keeps references to missing entities and rooms so you can edit the device when needed.
+
+All users of the same dashboard share the definitions. Admins can edit, remove, and back them up in **Devices in Aura**. Personal Aura backups cover personal Customise settings. Shared saves require a connection to Home Assistant. If Aura detects another admin's edit, it keeps your draft and lets you review it before saving again. Home Assistant's shared storage has no atomic conflict protection.
+
 ## Change devices without YAML
 
 If Aura gets a device wrong, open **Customise** in its room, or find it in **Settings → Devices in Aura**. You can change its name, category and room, or hide it. This does not change anything in Home Assistant. The changes are saved to your HA user account and apply on all your devices.
