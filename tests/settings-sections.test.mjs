@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import {cardWith} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
-const plain = v => JSON.parse(JSON.stringify(v));
 
 const setup = ({language = 'pl', heating = true} = {}) => {
   const hass = makeHass({
@@ -34,10 +33,9 @@ const secSplit = out => {
   return Object.fromEntries(matches.map(([, k, body]) => [k, body]));
 };
 
-test('Ustawienia: 6 sekcji i skróty w ustalonej kolejności oraz właściwe kafelki w każdej sekcji', () => {
+test('Ustawienia: 6 sekcji w ustalonej kolejności (bez rzędu skrótów) oraz właściwe kafelki w każdej sekcji', () => {
   const {out} = setup();
-  const jumps = [...out.matchAll(/data-act="settings-jump" data-val="([^"]+)"/g)].map(m => m[1]);
-  assert.deepEqual(jumps, ['appearance', 'home', 'energy', 'heating', 'devices', 'advanced']);
+  assert.doesNotMatch(out, /settings-jump|settings-links/, 'zwinięte nagłówki sekcji zastępują rząd skrótów');
 
   const secs = secSplit(out);
   assert.deepEqual(Object.keys(secs), ['appearance', 'home', 'energy', 'heating', 'devices', 'advanced']);
@@ -49,7 +47,7 @@ test('Ustawienia: 6 sekcji i skróty w ustalonej kolejności oraz właściwe kaf
   assert.match(secs.advanced, />Zaawansowane<\/h2>[\s\S]*Ustawienia Aura domu[\s\S]*Gotowa konfiguracja[\s\S]*settings-bottom[\s\S]*Pulpit[\s\S]*Home Assistant/);
 });
 
-test('Ustawienia po angielsku: przetłumaczone nagłówki i przyciski skrótów', () => {
+test('Ustawienia po angielsku: przetłumaczone nagłówki sekcji', () => {
   const {out} = setup({language:'en'});
   const secs = secSplit(out);
   assert.match(secs.appearance, />Appearance<\/h2>/);
@@ -58,21 +56,6 @@ test('Ustawienia po angielsku: przetłumaczone nagłówki i przyciski skrótów'
   assert.match(secs.heating, />Heating<\/h2>/);
   assert.match(secs.devices, />Devices<\/h2>/);
   assert.match(secs.advanced, />Advanced<\/h2>/);
-});
-
-test('Ustawienia: kliknięcie skrótu przewija do odpowiedniej sekcji', () => {
-  const {c} = setup();
-  const calls = [];
-  c.$ = sel => ({
-    focus(opts) { calls.push(['focus', sel, opts]); },
-    scrollIntoView(opts) { calls.push(['scroll', sel, opts]); },
-  });
-  const btn = {dataset:{act:'settings-jump', val:'heating'}, closest:()=>null};
-  c.click({target:{closest:s => s === 'button' ? btn : null}, composedPath:()=>[btn], preventDefault(){}, stopPropagation(){}});
-  assert.deepEqual(plain(calls), [
-    ['focus', '#settings-body [data-settings-section="heating"]', {preventScroll:true}],
-    ['scroll', '#settings-body [data-settings-section="heating"]', {block:'start'}],
-  ]);
 });
 
 test('wyszukiwarka w Ustawieniach ukrywa puste sekcje i znajduje sekcję po nagłówku', () => {

@@ -23,28 +23,27 @@ const settings = (language, tabNames) => {
   return html['#settings-body'];
 };
 const heads = out => Object.fromEntries([...out.matchAll(/<h2 class="settings-sec-head" id="set-sec-([^"]+)">(?:<svg[\s\S]*?<\/svg>|<[^>]*>)*([^<]*)<\/h2>/g)].map(([, k, t]) => [k, t.trim()]));
-const jumps = out => Object.fromEntries([...out.matchAll(/data-act="settings-jump" data-val="([^"]+)">([\s\S]*?)<\/button>/g)].map(([, k, t]) => [k, t.replace(/<[^>]*>[\s\S]*?<\/svg>|<[^>]*>/g, '').trim()]));
 
 test('Settings: section names unchanged without own tab names', () => {
   const out = settings('en');
-  assert.equal(jumps(out).heating, 'Heating');
-  assert.equal(jumps(out).energy, 'Energy');
+  assert.equal(heads(out).heating, 'Heating');
+  assert.equal(heads(out).energy, 'Energy');
   assert.match(out, /id="set-sec-heating">[\s\S]*?Heating<\/h2>/);
 });
 
-test('Settings: renamed Heating / Energy tab renames its Settings section and shortcut', () => {
+test('Settings: renamed Heating / Energy tab renames its Settings section', () => {
   const out = settings('en', {heating:'HVAC', energy:'Power <b>'});
-  assert.equal(jumps(out).heating, 'HVAC');
+  assert.equal(heads(out).heating, 'HVAC');
   assert.match(out, /id="set-sec-heating">[\s\S]*?HVAC<\/h2>/);
   assert.match(out, /id="set-sec-energy">[\s\S]*?Power &lt;b&gt;<\/h2>/, 'escaped');
-  assert.equal(jumps(out).home, 'Home', 'other sections keep their names');
-  assert.equal(jumps(out).appearance, 'Appearance');
+  assert.equal(heads(out).home, 'Home', 'other sections keep their names');
+  assert.equal(heads(out).appearance, 'Appearance');
 });
 
 test('Settings: an own name of an unrelated tab does not touch the sections', () => {
   const out = settings('en', {climate:'Comfy', rooms:'Zimmer'});
-  assert.equal(jumps(out).heating, 'Heating');
-  assert.equal(jumps(out).home, 'Home');
+  assert.equal(heads(out).heating, 'Heating');
+  assert.equal(heads(out).home, 'Home');
 });
 
 const ac = (id, state, extra = {}) => ({id, name:id, state, attrs:{hvac_modes:['off','heat','cool','dry','fan_only'], current_temperature:21, temperature:22, ...extra}});
