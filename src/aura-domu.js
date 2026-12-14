@@ -245,6 +245,15 @@ button.state-chip{cursor:pointer;font:inherit;font-size:11px;min-height:28px}
 .orb-caption{position:absolute;bottom:55px;left:0;right:0;text-align:center;color:var(--muted);font-size:11px;letter-spacing:.06em;pointer-events:none;transition:opacity .3s}
 .stage[data-mood=alert] .orb-caption{color:var(--bad);font-weight:600}
 .stage[data-awake=true] .orb-caption{opacity:0}
+.bloom{--orb-hue:30;position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none;overflow:hidden}
+.bloom>*{grid-area:1 / 1}
+.bloom-pit{width:min(48vw,230px);aspect-ratio:1;border-radius:50%;background:var(--base);box-shadow:var(--sunken);opacity:0;animation:bloom-pit 3s ease forwards}
+.bloom .bloom-orb{position:relative;width:min(34vw,165px);opacity:0;pointer-events:none;outline:0;animation:bloom-rise 3s cubic-bezier(.2,1.25,.4,1) forwards}
+.bloom b{width:8px;height:13px;border-radius:2px;background:var(--c);opacity:0;animation:bloom-bit 2.3s cubic-bezier(.12,.75,.3,1) var(--d) forwards}
+.bloom b:nth-child(3n){height:8px;border-radius:50%}
+@keyframes bloom-pit{0%{transform:scale(.2);opacity:0}16%{transform:scale(1);opacity:1}72%{opacity:1}100%{transform:scale(1.12);opacity:0}}
+@keyframes bloom-rise{0%,14%{transform:translateY(26%) scale(.15);opacity:0;filter:brightness(.6)}42%{transform:translateY(-9%) scale(1.1);opacity:1;filter:brightness(1.25)}58%{transform:none;filter:none}84%{opacity:1}100%{transform:translateY(-14%) scale(.88);opacity:0}}
+@keyframes bloom-bit{0%{transform:translate(0,0) rotate(0);opacity:1}72%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 .scene{position:absolute;inset:7% 8% 12%;display:grid;place-items:center;color:var(--signal);z-index:1;pointer-events:none}
 .scene svg{grid-area:1/1;width:min(100%,340px);height:auto;visibility:hidden;opacity:0;transform:scale(.78) translateX(12px);overflow:visible}
 .scene :is(path,circle,rect,line,polyline){vector-effect:non-scaling-stroke}
@@ -4045,6 +4054,33 @@ class AuraDomu extends HTMLElement {
     while (level < 2 && parseFloat(getComputedStyle(stage).height) > want + 1) set(want,++level);
   }
   animPref() { try { const v = localStorage.getItem('aura-domu:anim'); return ['on','idle','off'].includes(v) ? v : null; } catch { return null; } }
+  // mała niespodzianka: z wklęśnięcia wyłania się kula, potem konfetti (7 stuknięć w kulę albo 27 listopada)
+  bloom() {
+    const host = this.$('.aura');
+    if (!host || this.$('.bloom')) return;
+    const tints = ['var(--accent)','#f4b860','#e8735a','#7cc4a4','#7aa7e0','#c99ae0','#f6d365'], rnd = (a,b) => a + Math.random() * (b - a);
+    const bits = Array.from({length:56},(_,i)=>`<b style="--c:${tints[i % tints.length]};--x:${rnd(-48,48).toFixed(1)}vw;--y:${rnd(-46,38).toFixed(1)}vh;--r:${Math.round(rnd(-540,540))}deg;--d:${rnd(.85,1.15).toFixed(2)}s"></b>`).join('');
+    const box = document.createElement('div');
+    box.className = 'bloom';
+    box.setAttribute('aria-hidden','true');
+    box.innerHTML = `<i class="bloom-pit"></i><i class="orb bloom-orb"></i>${bits}`;
+    host.append(box);
+    setTimeout(()=>box.remove(),3400);
+  }
+  bloomTap() {
+    const now = Date.now();
+    this.bloomTaps = (this.bloomTaps || []).filter(t=>now - t < 3000).concat(now);
+    if (this.bloomTaps.length < 7) return false;
+    this.bloomTaps = [];
+    this.bloom();
+    return true;
+  }
+  bloomDay() {
+    const d = new Date();
+    if (d.getMonth() !== 10 || d.getDate() !== 27 || this.bloomTimer) return;
+    try { if (localStorage.getItem('aura-domu:bloom') === String(d.getFullYear())) return; localStorage.setItem('aura-domu:bloom',String(d.getFullYear())); } catch { return; }
+    this.bloomTimer = setTimeout(()=>this.bloom(),1500);
+  }
   animMode() { const c = this.config?.idle_animations; return this.animPref() || (c === false ? 'off' : c === 0 ? 'on' : 'idle'); }
   idleDelay() { const c = Number(this.config?.idle_animations); return Number.isFinite(c) && c > 0 ? c * 1000 : 120000; }
   setIdle(still) {
@@ -7714,6 +7750,7 @@ class AuraDomu extends HTMLElement {
       this.setHTML('#all-rooms',fg.html);
     }
     if (page === 'room') this.renderRoom(rooms);
+    if (page === 'home') this.bloomDay();
     if (page === 'settings') this.renderSettings(named,rows);
     if (page === 'covers') this.renderCovers();
     if (OWN_TABS.includes(page)) this.renderOwnTab(page);
@@ -14090,6 +14127,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'energy-del') { const key = button.dataset.key, eid = button.dataset.id; this.setPrefs(p=>{ const rest = strList(p.energy[key]).filter(x=>x !== eid); if (rest.length) p.energy[key] = rest; else delete p.energy[key]; }); }
     if (act === 'pv-forecast') { this.setPrefs(p=>{ if (p.energy.forecast === false) delete p.energy.forecast; else p.energy.forecast = false; }); }
     if (act === 'energy-flip') { const eid = button.dataset.id; this.setPrefs(p=>{ const now = strList(p.energy.invert), on = now.includes(eid); const next = on ? now.filter(x=>x !== eid) : [...now,eid].slice(-10); if (next.length) p.energy.invert = next; else delete p.energy.invert; }); }
+    if (act === 'orb' && this.bloomTap()) { if (this.ui.event) this.showEvent(null); return; }
     if (act === 'orb') this.ui.event ? this.showEvent(null) : this.showEvent(this.events[0] || {title:T('Stan domu'),text:this.snapshot.brief,kind:'status'});
     if (act === 'power' && this.snapshot.power) this.showEvent({text:T('Chwilowy pobór mocy domu'),kind:'energy',livePower:true});
     if (act === 'close-event') this.showEvent(null);
