@@ -1367,6 +1367,8 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 [data-hero-size="hidden"] .sizeable-hero :is(.chips,.note-line,.f1-cd,.f1-badge,.f1-eye){display:none}
 [data-hero-size="hidden"] .sizeable-hero :is(.page-scene-value,.energy-main,.wx-temp,.f1-name){font-size:clamp(16px,3.8vw,21px);line-height:1.2;letter-spacing:-.035em}
 [data-hero-size="hidden"] .sizeable-hero .wx-cond{font-size:14px;letter-spacing:normal;color:var(--muted)}
+.sizeable-hero.own-hero-image-only{grid-template-columns:minmax(0,1fr);min-height:0}
+[data-hero-size="hidden"] .sizeable-hero.own-hero-image-only{display:none}
 @media(max-width:540px){
   [data-hero-size="small"] .sizeable-hero :is(.wx-copy,.f1-copy){padding:14px 0 14px 16px}
   [data-hero-size="small"] .sizeable-hero .state-chip{font-size:10.5px;white-space:normal}
@@ -1792,6 +1794,7 @@ const EN = {
   'Ustaw kolejność pokoi na każdym piętrze. Zapis: Twoje konto HA.':'Set the order of rooms on each floor. Saved to your HA account.',
   'Otwórz drzwi':'Open door',
   'Obrazek na górze':'Picture at the top','Własny obrazek w ciemnym motywie':'Own picture in the dark theme','Wtopiony w tło':'Blended in','Bez zmian':'As it is',
+  'Tekst nagłówka':'Header text','Własny tekst':'Custom text','Bez tekstu':'No text','Wpisz tekst nagłówka':'Enter header text',
   'Duży':'Large',
   'Mały':'Small',
   'Ukryty':'Hidden',
@@ -2118,6 +2121,9 @@ const ownIcon = v => OWN_ICON_MDI.test(v || '') ? `<ha-icon icon="${escapeHTML(v
 // picture on top of an own tab: one of the Aura tab pictures, none, or an own picture from the HA `www` folder
 const OWN_HEROES = ['rooms','climate','heating','covers','media','calendar','energy','security','persons','bins','football','settings'];
 const ownHeroOk = v => v === 'none' || OWN_HEROES.includes(v) || typeof v === 'string' && v.length <= 140 && OWN_ICON_IMG.test(v) && !v.includes('..');
+const OWN_HERO_TEXT_MODES = {auto:'Automatycznie',custom:'Własny tekst',none:'Bez tekstu'};
+const ownHeroTextModeOk = v => typeof v === 'string' && Object.hasOwn(OWN_HERO_TEXT_MODES,v);
+const OWN_HERO_TEXT_MAX = 80;
 const OWN_GROUPS = [['lights','Światła','light'],['switches','Przełączniki','power'],['fans','Wentylatory','fan'],['covers','Rolety i bramy','blinds'],['climate','','thermo'],['media','Multimedia','film'],['scenes','Sceny i skrypty','play'],['sensors','Czujniki','sensor'],['cameras','Kamery','shield'],['other','Inne','device']];
 const TAB_CUSTOM_KEYS = ['home','rooms','climate','covers','heating','media','weather','calendar','energy','security','persons','bins','f1','football',...OWN_TABS];
 const SECTION_TABS = ['rooms','climate','covers','media','security'];
@@ -2127,11 +2133,13 @@ const tabKeyOk = k => TAB_CUSTOM_KEYS.includes(k) || /^room:[^\u0000-\u001f]{1,6
 const cleanOwnTab = t => {
   if (!isObj(t)) return undefined;
   const e = {};
-  for (const [k,v] of Object.entries(t).slice(0,30)) if (!['name','icon','hero','tiles','__proto__','constructor','prototype'].includes(k) && JSON.stringify(v ?? null).length <= 2000) e[k] = v;
+  for (const [k,v] of Object.entries(t).slice(0,30)) if (!['name','icon','hero','hero_text_mode','hero_text','tiles','__proto__','constructor','prototype'].includes(k) && JSON.stringify(v ?? null).length <= 2000) e[k] = v;
   // an icon this version does not know (e.g. added by a newer Aura) is kept and drawn as the default icon
   e.icon = ownIconOk(t.icon) || typeof t.icon === 'string' && /^[a-z0-9_:-]{1,60}$/.test(t.icon) ? t.icon : 'spark';
   if (typeof t.name === 'string' && t.name.trim() && t.name.length <= 24 && !/[\u0000-\u001f]/.test(t.name)) e.name = t.name.trim();
   if (ownHeroOk(t.hero)) e.hero = t.hero;
+  if (ownHeroTextModeOk(t.hero_text_mode)) e.hero_text_mode = t.hero_text_mode;
+  if (typeof t.hero_text === 'string') e.hero_text = t.hero_text.replace(/[\u0000-\u001f\u007f]+/g,' ').trim().slice(0,OWN_HERO_TEXT_MAX).replace(/[\uD800-\uDBFF]$/u,'').trimEnd();
   const tiles = cleanTabTileEntry(t.tiles);
   if (tiles) e.tiles = tiles;
   return e;
@@ -3526,10 +3534,13 @@ class AuraDomu extends HTMLElement {
   }
   renderOwnTab(key) {
     const editing = this.tabEdit === key, tc = this.tabCustom(key);
-    const hero = this.ownTabs()[key]?.hero || 'none';
+    const tab = this.ownTabs()[key], hero = tab?.hero || 'none';
     // tabs from the bundle45 test build had no picture setting: no picture, as they looked then
-    const asis = this.ownTabs()[key]?.hero_dark === 'asis' ? ' own-hero-asis' : '';
-    const heroHTML = hero === 'none' ? '' : `<div class="weather-hero illustrated-hero page-scene sizeable-hero" data-scene="${OWN_HEROES.includes(hero) ? hero : 'own'}"><div class="wx-copy" id="${key}-scene-copy"></div>${OWN_HEROES.includes(hero) ? illustrateTab(hero) : `<img class="wx-scene illustration scene-img own-hero-pic${asis}" src="${escapeHTML(hero)}" alt="" draggable="false">`}</div>`;
+    const asis = tab?.hero_dark === 'asis' ? ' own-hero-asis' : '';
+    const textMode = tab?.hero_text_mode || 'auto', text = tab?.hero_text;
+    const showCopy = textMode === 'auto' || textMode === 'custom' && Boolean(text);
+    const copy = showCopy ? `<div class="wx-copy" id="${key}-scene-copy"></div>` : '';
+    const heroHTML = hero === 'none' ? '' : `<div class="weather-hero illustrated-hero page-scene sizeable-hero${showCopy ? '' : ' own-hero-image-only'}" data-scene="${OWN_HEROES.includes(hero) ? hero : 'own'}">${copy}${OWN_HEROES.includes(hero) ? illustrateTab(hero) : `<img class="wx-scene illustration scene-img own-hero-pic${asis}" src="${escapeHTML(hero)}" alt="" draggable="false">`}</div>`;
     // #194: a new picture brings an empty text box, so the text is written again even when it did not change
     if (this.signatures[`#${key}-hero`] !== heroHTML) delete this.signatures[`#${key}-scene-copy`];
     this.setHTML(`#${key}-hero`,heroHTML);
@@ -3550,9 +3561,11 @@ class AuraDomu extends HTMLElement {
     }
     if (!tc.add.length && !editing) body = `<div class="own-empty"><p class="empty">${escapeHTML(T('Ta zakładka jest jeszcze pusta. Dodaj kafelki z dowolnych urządzeń, scen albo czujników z Home Assistant.'))}</p><div class="device-actions"><button class="mini" data-act="tab-add" data-val="${key}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button></div></div>`;
     this.setHTML(`#${key}-body`,body);
-    if (hero !== 'none') {
+    if (hero !== 'none' && textMode === 'auto') {
       const rows = tc.add.map(id=>this.row(id)).filter(r=>r && available(r) && toggleDomains.has(r.domain) && ['on','off'].includes(r.state)), on = rows.filter(r=>r.state === 'on').length;
       this.renderPageScene(key,'Teraz',rows.length ? T('{on} z {n} wł.',{on,n:rows.length}) : T('Kafelki: {n}',{n:tc.add.length}),'',[],on > 0);
+    } else if (hero !== 'none' && showCopy) {
+      this.setHTML(`#${key}-scene-copy`,`<strong class="page-scene-value">${escapeHTML(text)}</strong>`);
     }
   }
   // sekcja Pokoje na Domu jako blok trybiku „Dostosuj” (klucz home:rooms): da się ją ukryć i przywrócić z listy ukrytych kafelków
@@ -5235,19 +5248,31 @@ class AuraDomu extends HTMLElement {
     const ed = this.editing, id = ed.id;
     if (ed.type === 'alarmpad') { this.alarmPadAction(act,val); return; }
     if (ed.type === 'owntab') {
-      const keep = () => { ed.name = String(this.$('.own-tab-name')?.value ?? ed.name ?? '').trim().slice(0,24); ed.q = String(this.$('.own-icon-search')?.value ?? ed.q ?? ''); ed.armDel = false; };
+      const keep = () => {
+        ed.name = String(this.$('.own-tab-name')?.value ?? ed.name ?? '').trim().slice(0,24);
+        ed.q = String(this.$('.own-icon-search')?.value ?? ed.q ?? '');
+        ed.heroText = this.$('.own-hero-text')?.value ?? ed.heroText;
+        ed.armDel = false;
+      };
       const field = sel => String(this.$(sel)?.value || '').trim();
       if (act === 'ed-owntab-pick') { keep(); ed.pick = !ed.pick; this.renderEditor(); }
       if (act === 'ed-owntab-icon' && ownIconOk(val)) { keep(); ed.icon = val; ed.pick = false; this.renderEditor(); }
       if (act === 'ed-owntab-img') { const v = field('.own-icon-img'); if (ownIconOk(v) && OWN_ICON_IMG.test(v)) { keep(); ed.icon = v; this.renderEditor(); } else this.toast(T('Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png')); }
       if (act === 'ed-owntab-hero' && ownHeroOk(val)) { keep(); ed.hero = val; this.renderEditor(); }
       if (act === 'ed-owntab-herodark' && ['blend','asis'].includes(val)) { keep(); ed.heroDark = val; this.renderEditor(); }
+      if (act === 'ed-owntab-herotext' && ownHeroTextModeOk(val)) { keep(); ed.heroTextMode = val; this.renderEditor(); }
       if (act === 'ed-owntab-heroimg') { const v = field('.own-hero-img'); if (ownHeroOk(v) && v !== 'none' && !OWN_HEROES.includes(v)) { keep(); ed.hero = v; this.renderEditor(); } else this.toast(T('Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png')); }
       if (act === 'ed-owntab-save') {
         keep();
         const key = ed.key, n = ed.name, isNew = !this.ownTabs()[key];
-        // only name, icon and picture change: tiles and any setting a newer Aura added stay as they are
-        this.ownSave(q=>{ const t = {...(isObj(q.own[key]) ? q.own[key] : {}),icon:ed.icon || 'spark',hero:ed.hero || 'rooms'}; if (n) t.name = n; else delete t.name; if (ed.heroDark === 'asis') t.hero_dark = 'asis'; else delete t.hero_dark; q.own[key] = t; });
+        this.ownSave(q=>{
+          const t = {...q.own[key],icon:ed.icon || 'spark',hero:ed.hero || 'rooms'};
+          if (n) t.name = n; else delete t.name;
+          if (ed.heroDark === 'asis') t.hero_dark = 'asis'; else delete t.hero_dark;
+          if (ed.heroTextMode !== undefined) t.hero_text_mode = ed.heroTextMode;
+          if (ed.heroText !== undefined) t.hero_text = ed.heroText;
+          q.own[key] = t;
+        });
         if (isNew) {
           // a slot deleted earlier may still be hidden on this screen: a new tab is always visible
           const prefs = this.tabPrefs();
@@ -5377,6 +5402,9 @@ class AuraDomu extends HTMLElement {
         .map(([k,l])=>`<button class="preset" data-act="ed-owntab-hero" data-val="${k}" aria-pressed="${k === hero}">${escapeHTML(T(l))}</button>`).join('');
       const ownImg = OWN_ICON_IMG.test(cur) ? cur : '', ownHero = ownHeroOk(hero) && hero !== 'none' && !OWN_HEROES.includes(hero) ? hero : '';
       const iconName = OWN_ICON_MDI.test(cur) ? cur : ownImg ? T('Własny obrazek') : T((DEVICE_ICONS.find(([g])=>g === cur) || [,'Ikona'])[1]);
+      const textMode = ed.heroTextMode || 'auto';
+      const textInput = dlg.open && this.$('.own-hero-text');
+      const textFocused = textInput && this.shadowRoot.activeElement === textInput;
       this.setHTML('.aura-dialog',`<h2>${escapeHTML(T(isNew ? 'Nowa zakładka' : 'Własna zakładka'))}</h2><p class="ed-sub">${escapeHTML(T('Nazwa i ikona w menu'))}</p>
         <form class="tab-name-form"><input class="ed-input own-tab-name" maxlength="24" value="${escapeHTML(ed.name ?? saved?.name ?? '')}" placeholder="${escapeHTML(T('Np. Ogród'))}" autocomplete="off" aria-label="${escapeHTML(T('Nazwa zakładki'))}"></form>
         <p class="note-line">${escapeHTML(T('Ikona'))}</p>
@@ -5390,7 +5418,17 @@ class AuraDomu extends HTMLElement {
         <p class="note-line">${escapeHTML(T('Obrazek na górze'))}</p><div class="modes own-heroes">${heroes}</div>
         <div class="own-path"><input class="ed-input own-hero-img" value="${escapeHTML(ownHero)}" placeholder="/local/obrazek.png" autocomplete="off" spellcheck="false" aria-label="${escapeHTML(T('Własny obrazek na górze'))}"><button class="mini" data-act="ed-owntab-heroimg" aria-pressed="${Boolean(ownHero)}">${escapeHTML(T('Użyj'))}</button></div>${ownHero ? `
         <p class="note-line">${escapeHTML(T('Własny obrazek w ciemnym motywie'))}</p><div class="modes">${[['blend','Wtopiony w tło'],['asis','Bez zmian']].map(([k,l])=>`<button class="preset" data-act="ed-owntab-herodark" data-val="${k}" aria-pressed="${(ed.heroDark || 'blend') === k}">${escapeHTML(T(l))}</button>`).join('')}</div>` : ''}
+        ${hero !== 'none' ? `<p class="note-line">${escapeHTML(T('Tekst nagłówka'))}</p><div class="modes" role="group" aria-label="${escapeHTML(T('Tekst nagłówka'))}">${Object.entries(OWN_HERO_TEXT_MODES).map(([k,l])=>btn('ed-owntab-herotext',T(l),k,textMode === k)).join('')}</div>
+        ${textMode === 'custom' ? `<input class="ed-input own-hero-text" maxlength="${OWN_HERO_TEXT_MAX}" value="${escapeHTML(ed.heroText)}" placeholder="${escapeHTML(T('Wpisz tekst nagłówka'))}" aria-label="${escapeHTML(T('Tekst nagłówka'))}">` : ''}` : ''}
         <p class="note-line">${escapeHTML(T('Zapis: Twoje konto HA, wszystkie urządzenia.'))}</p>${foot(`${isNew ? '' : `<button class="mini${ed.armDel ? ' arm' : ''}" data-act="ed-owntab-del">${escapeHTML(T(ed.armDel ? 'Na pewno? Stuknij ponownie, aby usunąć' : 'Usuń zakładkę'))}</button>`}<button class="mini" data-act="ed-owntab-save">${escapeHTML(T(isNew ? 'Utwórz' : 'Zapisz'))}</button>`)}`);
+      const nextTextInput = textInput && this.$('.own-hero-text');
+      if (nextTextInput && nextTextInput !== textInput) {
+        nextTextInput.value = textInput.value;
+        if (textFocused) {
+          nextTextInput.focus({preventScroll:true});
+          nextTextInput.setSelectionRange(textInput.selectionStart,textInput.selectionEnd,textInput.selectionDirection);
+        }
+      }
       this.filterOwnIcons();
       return;
     }
@@ -12871,7 +12909,11 @@ class AuraDomu extends HTMLElement {
     if (act === 'tab-toggle') this.toggleTab(button.dataset.tab);
     if (act === 'tab-up' || act === 'tab-down') this.moveTab(act,button.dataset.val);
     if (act === 'own-tab-new') { const key = OWN_TABS.find(k=>!this.ownTabs()[k]); if (key) this.openEditor({type:'owntab',key,icon:'spark',hero:'rooms'}); return; }
-    if (act === 'own-tab-edit' && this.ownTabs()[button.dataset.val]) { const t = this.ownTabs()[button.dataset.val]; this.openEditor({type:'owntab',key:button.dataset.val,icon:t.icon,hero:t.hero || 'none',name:t.name || '',heroDark:t.hero_dark === 'asis' ? 'asis' : 'blend'}); return; }
+    if (act === 'own-tab-edit' && this.ownTabs()[button.dataset.val]) {
+      const t = this.ownTabs()[button.dataset.val];
+      this.openEditor({type:'owntab',key:button.dataset.val,icon:t.icon,hero:t.hero || 'none',name:t.name || '',heroDark:t.hero_dark === 'asis' ? 'asis' : 'blend',heroTextMode:t.hero_text_mode,heroText:t.hero_text});
+      return;
+    }
     if (act === 'header-mode' || act === 'screen-scale') {
       try { localStorage.setItem(act === 'header-mode' ? 'aura-domu:header' : 'aura-domu:scale',button.dataset.mode); } catch {}
       this.queue();
