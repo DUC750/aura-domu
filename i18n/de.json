@@ -1553,7 +1553,8 @@
     "Wtopiony w tło": "Eingeblendet",
     "Bez zmian": "Unverändert",
     "Wyczyść wszystkie": "Alle löschen",
-    "Wyczyszczono komunikaty: {n}": "Hinweise gelöscht: {n}"
+    "Wyczyszczono komunikaty: {n}": "Hinweise gelöscht: {n}",
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Alle Kacheln sind ausgeblendet. Tippe auf das Zahnrad, um sie anzuzeigen."
   },
   "demo": {
     "Sufit": "Deckenlicht",

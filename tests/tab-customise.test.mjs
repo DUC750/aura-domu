@@ -818,3 +818,49 @@ test('#197: Ochrona „Dostosuj”: kamery z ◀ ▶ / ▲ ▼, zapis kolejnośc
   c.renderSecurity();
   assert.deepEqual(order(), ['camera.front','camera.garden','camera.doorbell']);
 });
+
+test('#200: Dom: po ukryciu wszystkich kafelków „Teraz” sekcja z trybikiem zostaje, z podpowiedzią', () => {
+  const {AuraDomu} = loadCard();
+  const c = new AuraDomu();
+  c.config = {rooms:[{id:'salon', name:'Salon', lights:['light.salon']}]};
+  c._hass = home();
+  c.applyLang();
+  const flags = {};
+  const node = sel => {
+    const parent = {set hidden(v) { flags[`${sel}^`] = v; }, get hidden() { return flags[`${sel}^`]; }};
+    return {
+      dataset:{}, style:{setProperty(){}, removeProperty(){}}, parentElement:parent,
+      setAttribute(){}, removeAttribute(){}, toggleAttribute(){},
+      classList:{toggle(){}, remove(){}, add(){}},
+      querySelector:()=>node(), querySelectorAll:()=>[], insertBefore(){},
+      set hidden(v) { if (sel) flags[sel] = v; }, get hidden() { return flags[sel]; },
+    };
+  };
+  const root = node();
+  root.querySelector = sel => node(sel);
+  c.root = c.shadowRoot = root;
+  c.$ = sel => node(sel);
+  c.queue = c.tick = c.renderRing = c.renderStage = c.revealTab = c.fitHome = c.fitArt = c.playSectionEnter = c.scrollToCard = () => {};
+  const html = {};
+  c.setHTML = (key, value) => { html[key] = value; };
+  c.render();
+  assert.equal(flags['.overview^'], false);
+  const keys = c.homeCards().map(x=>x.key);
+  c.setPrefs(q=>{ q.ui.tab_tiles = {home:{hide:keys}}; });
+  c.render();
+  assert.equal(c.overviewCount, 0);
+  // sekcja „Teraz” (z trybikiem w nagłówku) zostaje widoczna i mówi, jak wrócić
+  assert.equal(flags['.overview^'], false);
+  assert.match(html['#home-edit'], /home-all-hidden[^>]*>Wszystkie kafelki są ukryte\. Stuknij trybik, aby je pokazać\.</);
+  c.tabEdit = 'home';
+  c.render();
+  assert.match(html['#home-edit'], /data-act="tab-tile-show" data-tab="home"/);
+  // bez niczego do pokazania ani przywrócenia sekcja dalej znika
+  c.tabEdit = null;
+  c.homeCards = () => [];
+  c.setPrefs(q=>{ delete q.ui.tab_tiles; });
+  c.overview = () => { c.homeHidden = []; c.overviewCount = 0; return ''; };
+  c.render();
+  assert.equal(flags['.overview^'], true);
+  assert.equal(html['#home-edit'], '');
+});

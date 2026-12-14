@@ -1553,7 +1553,8 @@
     "Wtopiony w tło": "Blandet ind",
     "Bez zmian": "Som det er",
     "Wyczyść wszystkie": "Ryd alle",
-    "Wyczyszczono komunikaty: {n}": "Beskeder ryddet: {n}"
+    "Wyczyszczono komunikaty: {n}": "Beskeder ryddet: {n}",
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Alle fliser er skjult. Tryk på tandhjulet for at vise dem."
   },
   "demo": {
     "Sufit": "Loftlys",

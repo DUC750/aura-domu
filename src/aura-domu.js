@@ -1763,6 +1763,7 @@ const EN = {
   'Alarm':'Alarm',
   'Pokaż wszystkie ({n})':'Show all ({n})',
   'Wyczyść wszystkie':'Clear all',
+  'Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.':'All tiles are hidden. Tap the cog to show them.',
   'Wyczyszczono komunikaty: {n}':'Notices cleared: {n}',
   'Pokaż tylko słabe':'Show only low',
   'Wszystkie baterie są naładowane.':'All batteries are fine.',
@@ -7070,7 +7071,6 @@ class AuraDomu extends HTMLElement {
       const homeEditing = this.tabEdit === 'home';
       this.setHTML('.overview',this.overview(rows,named));
       this.$('.overview').dataset.n = String(this.overviewCount || 4);
-      this.$('.overview').parentElement.hidden = !this.overviewCount && !homeEditing;
       const editBtn = this.$('#home [data-act=tab-edit][data-val=home]');
       if (editBtn) {
         const label = T(homeEditing ? 'Zakończ' : 'Dostosuj');
@@ -7080,7 +7080,10 @@ class AuraDomu extends HTMLElement {
       }
       // pokoje na Domu: wybór i kolejność z Ustawień (zakładka Pokoje dalej pokazuje wszystkie); całą sekcję chowa „Dostosuj”
       const roomsBlock = this.homeRoomsBlock(rooms,named,homeEditing);
-      this.setHTML('#home-edit',homeEditing ? this.tabEditTools('home',[...(this.homeHidden || []),...roomsBlock.hidden]) : '');
+      // #200: sekcja „Teraz” znika tylko wtedy, gdy nie ma czego pokazać ani przywrócić; trybik zostaje, gdy wszystko ukryto
+      const homeHiddenAll = [...(this.homeHidden || []),...roomsBlock.hidden];
+      this.$('.overview').parentElement.hidden = !this.overviewCount && !homeEditing && !homeHiddenAll.length;
+      this.setHTML('#home-edit',homeEditing ? this.tabEditTools('home',homeHiddenAll) : !this.overviewCount && homeHiddenAll.length ? `<p class="note-line home-all-hidden">${escapeHTML(T('Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.'))}</p>` : '');
       const presets = this.presets(rows);
       this.$('#presets').hidden = !presets;
       this.setHTML('#presets',presets);

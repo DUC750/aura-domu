@@ -1553,7 +1553,8 @@
     "Wtopiony w tło": "Fondue dans le fond",
     "Bez zmian": "Telle quelle",
     "Wyczyść wszystkie": "Tout effacer",
-    "Wyczyszczono komunikaty: {n}": "Notifications effacées : {n}"
+    "Wyczyszczono komunikaty: {n}": "Notifications effacées : {n}",
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Toutes les tuiles sont masquées. Touchez la roue dentée pour les afficher."
   },
   "demo": {
     "Sufit": "Plafonnier",

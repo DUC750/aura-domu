@@ -1553,7 +1553,8 @@
     "Wtopiony w tło": "Ενσωματωμένη στο φόντο",
     "Bez zmian": "Ως έχει",
     "Wyczyść wszystkie": "Εκκαθάριση όλων",
-    "Wyczyszczono komunikaty: {n}": "Ειδοποιήσεις που διαγράφηκαν: {n}"
+    "Wyczyszczono komunikaty: {n}": "Ειδοποιήσεις που διαγράφηκαν: {n}",
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Όλα τα πλακίδια είναι κρυμμένα. Πατήστε το γρανάζι για να εμφανιστούν."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

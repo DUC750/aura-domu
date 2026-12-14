@@ -1557,7 +1557,8 @@
     "Chipy na kafelku (najwyżej 3)": "Чипи на плитці (до 3)",
     "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Чипи показують значення іншої сутності під значенням цієї плитки. Без показника вони зникають.",
     "Wyczyść wszystkie": "Очистити все",
-    "Wyczyszczono komunikaty: {n}": "Сповіщення очищено: {n}"
+    "Wyczyszczono komunikaty: {n}": "Сповіщення очищено: {n}",
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Усі плитки приховано. Торкніться шестірні, щоб показати їх."
   },
   "demo": {
     "Sufit": "Стельове світло",

@@ -1518,7 +1518,8 @@
     "Wtopiony w tło": "Inblandad i bakgrunden",
     "Bez zmian": "Som den är",
     "Wyczyść wszystkie": "Rensa alla",
-    "Wyczyszczono komunikaty: {n}": "Meddelanden rensade: {n}"
+    "Wyczyszczono komunikaty: {n}": "Meddelanden rensade: {n}",
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Alla rutor är dolda. Tryck på kugghjulet för att visa dem."
   },
   "countries": {
     "Australia": "Australien",

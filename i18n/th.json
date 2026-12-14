@@ -1553,7 +1553,8 @@
     "Wtopiony w tło": "กลืนกับพื้นหลัง",
     "Bez zmian": "ตามเดิม",
     "Wyczyść wszystkie": "ล้างทั้งหมด",
-    "Wyczyszczono komunikaty: {n}": "ล้างการแจ้งเตือนแล้ว: {n}"
+    "Wyczyszczono komunikaty: {n}": "ล้างการแจ้งเตือนแล้ว: {n}",
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "ไทล์ทั้งหมดถูกซ่อนอยู่ แตะไอคอนเฟืองเพื่อแสดง"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

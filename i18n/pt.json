@@ -1553,7 +1553,8 @@
     "Wtopiony w tło": "Integrada no fundo",
     "Bez zmian": "Tal como está",
     "Wyczyść wszystkie": "Limpar tudo",
-    "Wyczyszczono komunikaty: {n}": "Avisos limpos: {n}"
+    "Wyczyszczono komunikaty: {n}": "Avisos limpos: {n}",
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Todos os blocos estão ocultos. Toque na engrenagem para os mostrar."
   },
   "demo": {
     "Sufit": "Luz do teto",
