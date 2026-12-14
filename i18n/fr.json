@@ -1602,7 +1602,12 @@
     "w normie": "sous la limite",
     "blisko limitu": "proche de la limite",
     "powyżej limitu": "au-dessus de la limite",
-    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "Pour les tarifs qui facturent la puissance moyenne la plus élevée sur un intervalle, p. ex. 15 min. Choisissez des capteurs Home Assistant en kW : Aura les affiche seulement, le calcul reste dans HA."
+    "Encja limitu mocy": "Entité de limite de puissance",
+    "Koniec okresu": "Fin de l’intervalle",
+    "Długość okresu (min)": "Durée de l’intervalle (min)",
+    "Próg ostrzeżenia (%)": "Seuil d’avertissement (%)",
+    "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Valeur incorrecte. Le réglage précédent est conservé.",
+    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Choisissez la puissance moyenne ou une prévision de HA (W, kW, MW). Pour les intervalles décalés, choisissez un capteur de fin d’intervalle."
   },
   "demo": {
     "Sufit": "Plafonnier",

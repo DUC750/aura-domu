@@ -1602,7 +1602,12 @@
     "w normie": "ต่ำกว่าขีดจำกัด",
     "blisko limitu": "ใกล้ขีดจำกัด",
     "powyżej limitu": "เกินขีดจำกัด",
-    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "สำหรับอัตราค่าไฟที่คิดตามกำลังไฟเฉลี่ยสูงสุดในแต่ละช่วง เช่น 15 นาที เลือกเซนเซอร์จาก Home Assistant ที่เป็น kW: Aura แค่แสดงค่า การคำนวณยังอยู่ใน HA"
+    "Encja limitu mocy": "เอนทิตีขีดจำกัดกำลังไฟ",
+    "Koniec okresu": "เวลาสิ้นสุดช่วง",
+    "Długość okresu (min)": "ระยะเวลาต่อช่วง (นาที)",
+    "Próg ostrzeżenia (%)": "เกณฑ์การเตือน (%)",
+    "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "ค่าไม่ถูกต้อง ยังคงใช้การตั้งค่าเดิม",
+    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "เลือกกำลังไฟเฉลี่ยหรือค่าคาดการณ์จาก HA (W, kW, MW) หากช่วงเวลาเริ่มไม่ตรงรอบ ให้เลือกเซ็นเซอร์เวลาสิ้นสุดช่วง"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

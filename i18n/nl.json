@@ -1602,7 +1602,12 @@
     "w normie": "onder de limiet",
     "blisko limitu": "dicht bij de limiet",
     "powyżej limitu": "boven de limiet",
-    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "Voor tarieven die het hoogste gemiddelde vermogen in een interval aanrekenen, bijv. 15 min. Kies sensoren uit Home Assistant in kW: Aura toont ze alleen, de berekening blijft in HA."
+    "Encja limitu mocy": "Entiteit voor vermogenslimiet",
+    "Koniec okresu": "Einde van interval",
+    "Długość okresu (min)": "Intervalduur (min)",
+    "Próg ostrzeżenia (%)": "Waarschuwingsdrempel (%)",
+    "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Ongeldige waarde. De vorige instelling blijft behouden.",
+    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Kies het gemiddelde vermogen of een prognose uit HA (W, kW, MW). Kies bij verschoven intervallen een sensor voor het einde van het interval."
   },
   "demo": {
     "Sufit": "Plafondlamp",

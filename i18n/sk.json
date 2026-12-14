@@ -1606,7 +1606,12 @@
     "w normie": "pod limitom",
     "blisko limitu": "blízko limitu",
     "powyżej limitu": "nad limitom",
-    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "Pre tarify, ktoré účtujú najvyšší priemerný výkon v intervale, napr. 15 min. Vyber senzory z Home Assistantu v kW: Aura ich len zobrazuje, výpočet zostáva v HA."
+    "Encja limitu mocy": "Entita limitu výkonu",
+    "Koniec okresu": "Koniec intervalu",
+    "Długość okresu (min)": "Dĺžka intervalu (min)",
+    "Próg ostrzeżenia (%)": "Prah upozornenia (%)",
+    "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Neplatná hodnota. Predchádzajúce nastavenie sa zachovalo.",
+    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Vyberte priemerný výkon alebo predpoveď z HA (W, kW, MW). Pri posunutých intervaloch vyberte snímač konca intervalu."
   },
   "demo": {
     "Sufit": "Stropné svetlo",

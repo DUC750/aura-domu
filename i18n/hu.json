@@ -1598,11 +1598,16 @@
     "Najwyższy w miesiącu": "Havi maximum",
     "Limit mocy": "Teljesítménykorlát",
     "Limit mocy (kW)": "Teljesítménykorlát (kW)",
-    "Do końca okresu": "Az időszak vége",
+    "Do końca okresu": "Az időszak végéig",
     "w normie": "a korlát alatt",
     "blisko limitu": "közel a korláthoz",
     "powyżej limitu": "a korlát felett",
-    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "Olyan díjszabásokhoz, amelyek egy időszak legmagasabb átlagteljesítménye alapján számláznak, pl. 15 perc. Válassz kW-os érzékelőket a Home Assistantból: az Aura csak megjeleníti őket, a számítás a HA-ban marad."
+    "Encja limitu mocy": "A teljesítménykorlát entitása",
+    "Koniec okresu": "Időszak vége",
+    "Długość okresu (min)": "Időszak hossza (perc)",
+    "Próg ostrzeżenia (%)": "Figyelmeztetési küszöb (%)",
+    "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Érvénytelen érték. A korábbi beállítás megmaradt.",
+    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Válassz átlagteljesítményt vagy előrejelzést a HA-ból (W, kW, MW). Eltolt időszakokhoz válassz az időszak végét jelző érzékelőt."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

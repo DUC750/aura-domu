@@ -1602,7 +1602,12 @@
     "w normie": "under grænsen",
     "blisko limitu": "tæt på grænsen",
     "powyżej limitu": "over grænsen",
-    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "Til tariffer, der afregner efter den højeste gennemsnitlige effekt i et interval, f.eks. 15 min. Vælg sensorer fra Home Assistant i kW: Aura viser dem kun, beregningen bliver i HA."
+    "Encja limitu mocy": "Enhed for effektgrænse",
+    "Koniec okresu": "Intervallets slutning",
+    "Długość okresu (min)": "Intervallængde (min.)",
+    "Próg ostrzeżenia (%)": "Advarselsgrænse (%)",
+    "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Ugyldig værdi. Den tidligere indstilling er bevaret.",
+    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Vælg gennemsnitseffekt eller en prognose fra HA (W, kW, MW). Ved forskudte intervaller skal du vælge en sensor for intervallets sluttidspunkt."
   },
   "demo": {
     "Sufit": "Loftlys",

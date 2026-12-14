@@ -392,6 +392,29 @@ notices:
     - {entity: sensor.ostrzezenia_dwd, attribute: warnings, severity: warning, icon: mdi:weather-lightning}
 ```
 
+### Szczyt mocy
+
+W **Ustawieniach → Czujniki energii → Szczyt mocy** wybierz co najmniej jeden czujnik z Home Assistant ze średnią mocą od początku okresu (`current`) lub prognozowaną średnią na koniec okresu (`forecast`). Kafelek w zakładce **Energia** pokazuje przede wszystkim prognozę. Gdy jej brakuje, pokazuje bieżącą średnią. Możesz dodać średnią z poprzedniego okresu (`last`) i największą średnią w tym miesiącu (`month_max`). Wartości oblicza HA. Moc chwilowa i suma zużytej energii to inne pomiary.
+
+Użyj encji `sensor`, `number` lub `input_number` z jednostką W, kW lub MW. Podaj dodatni limit w kW albo wybierz encję limitu, która ma pierwszeństwo. Ostrzeżenie pojawia się od ustawionego progu (5–100%, domyślnie 80%). Kolor czerwony oznacza przekroczenie limitu. Brak odczytu, błędna wartość lub brak jednostki daje **—**. Ujemna moc zachowuje znak i nie ma paska. Aura nie oblicza opłat ani nie steruje urządzeniami.
+
+Ustaw długość okresu w pełnych minutach (1–1440, domyślnie 15). Okresy zaczynają się codziennie od północy w strefie HA (UTC, gdy jej brak). Przy przesunięciu, cyklach ciągłych przez północ lub zmianie czasu wybierz czujnik **Koniec okresu** z datą i godziną w formacie ISO 8601 z przesunięciem lub Z. Jeśli termin minął, brakuje go lub jest odleglejszy niż jeden okres, zobaczysz **—**. Zegar odświeża pozostały czas co 10 sekund, zaokrąglając go w górę do minut.
+
+Opcjonalny przykład YAML. Pomiń nieużywane pola. Liczbowy `limit` (np. `10`) podaj w kW, a `warn_at` jako ułamek. Ustawienia konta mają pierwszeństwo przed YAML dla każdego pola. Wyczyść pole, aby przywrócić wartość domyślną. `peak: false` wyłącza kafelek również przy zapisanych ustawieniach.
+
+```yaml
+energy_page:
+  peak:
+    current: sensor.interval_average
+    forecast: sensor.interval_forecast
+    last: sensor.previous_average
+    month_max: sensor.monthly_peak
+    limit: input_number.power_limit
+    warn_at: 0.8
+    interval: 15
+    interval_end: sensor.interval_end
+```
+
 ### Koszty energii
 Otwórz **Energia → Ustawienia kosztów energii**, aby wpisać stałą cenę za kWh, walutę i opcjonalne identyfikatory poboru z sieci, zużycia domu lub narastającego kosztu. Aura automatycznie odczytuje skonfigurowane źródła sieci w HA Energy. Zapisane statystyki kosztu HA oraz jawnie wskazane statystyki mają pierwszeństwo przed szacunkiem. Cenę dynamiczną, np. Octopus Agile, Aura pokazuje, gdy odczyt jest dostępny. Nie wycenia nią wcześniejszego zużycia.
 

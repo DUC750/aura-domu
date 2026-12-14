@@ -1833,7 +1833,12 @@ const EN = {
   'Z panelu Energia HA':'From the HA Energy dashboard',
   'Szczyt mocy':'Power peak','Bieżący okres':'Current interval','Prognoza na koniec okresu':'Forecast for the interval','Poprzedni okres':'Last interval','Najwyższy w miesiącu':'Highest this month',
   'Limit mocy':'Power limit','Limit mocy (kW)':'Power limit (kW)','Do końca okresu':'Interval ends in','w normie':'below limit','blisko limitu':'close to limit','powyżej limitu':'over limit',
-  'Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.':'For tariffs that charge for the highest average power in an interval, e.g. 15 min. Choose sensors from Home Assistant in kW: Aura only shows them, the calculation stays in HA.',
+  'Encja limitu mocy':'Power limit entity',
+  'Koniec okresu':'Interval end',
+  'Długość okresu (min)':'Interval length (min)',
+  'Próg ostrzeżenia (%)':'Warning threshold (%)',
+  'Nieprawidłowa wartość. Zachowano poprzednie ustawienie.':'Invalid value. Previous setting kept.',
+  'Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.':'Select average power or a forecast from HA (W, kW, MW). For offset intervals, select an interval end sensor.',
   'Brak':'None',
   'Aktualizacja Aura domu zachowuje ustawienia z tej karty i konfigurację YAML pulpitu. Nadpisuje tylko plik aura-domu.js, więc nie zmieniaj go ręcznie.':'Updating Aura domu keeps the settings from this card and your dashboard YAML. It only replaces the aura-domu.js file, so don’t edit that file by hand.',
   'Piłka nożna':'Football',
@@ -2228,8 +2233,8 @@ const PREF_CLEAN = {
   rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','pos','hidden']) : undefined,
   cameras:(id,v)=>id.length <= 300 && typeof v === 'string' && /^camera\.[a-z0-9_]+$/.test(v) ? v : undefined,
   energy:(id,v)=>['grid_power','solar_power','battery_power','battery_soc','home_power','usage_energy','invert',...SPLIT_POWER_KEYS].includes(id) ? (refList(v) ? v : undefined)
-    : id.startsWith('peak_') && Object.hasOwn(PEAK_KEYS,id.slice(5)) ? (typeof v === 'string' && ENTITY_REF.test(v) && !v.includes('#') ? v : undefined)
-    : id === 'peak_limit' ? (peakLimitOk(v) ? v : undefined)
+    : id.startsWith('peak_') && Object.hasOwn(PEAK_KEYS,id.slice(5)) ? (peakRef(v,id.slice(5)) || undefined)
+    : id.startsWith('peak_') && Object.hasOwn(PEAK_FIELDS,id.slice(5)) ? (PEAK_FIELDS[id.slice(5)].valid(v) ? v : undefined)
     : id === 'ev' ? (v === false ? v : Array.isArray(v) && v.length <= 10 && v.every(x=>isObj(x) && ['soc','power','range','charging'].every(k=>x[k] == null || typeof x[k] === 'string' && ENTITY_REF.test(x[k])) && (x.name == null || typeof x.name === 'string' && x.name.length <= 60)) ? v : undefined)
     : prim(v) ? v : undefined,
   // ustawienia z menu zamiast YAML: domownicy, kalendarze, kosze, czujnik na zewnątrz, pokoje na Domu, szybkie akcje
@@ -3092,10 +3097,28 @@ const ENERGY_KEYS = {grid_power:{label:'Sieć – moc',glyph:'pylon',max:10},sol
   usage_energy:{label:'Zużycie na karcie Energia',glyph:'bolt',max:10,multi:true,kwh:true}};
 // osobne czujniki w Ustawieniach zaraz pod swoim zwykłym czujnikiem (sieć, magazyn)
 // #42: szczyt mocy (taryfy mocowe, np. najwyższa średnia z 15 min): Aura tylko pokazuje czujniki z HA i niczego nie liczy.
-// YAML `energy_page.peak: {current, forecast, last, month_max, limit, warn_at, interval}`; w Ustawieniach płaskie pola `peak_*`
-// (proste wartości, więc starsze wersje Aury zostawiają je nietknięte), które wygrywają z YAML jak przy czujnikach energii
-const PEAK_KEYS = {current:'Bieżący okres',forecast:'Prognoza na koniec okresu',last:'Poprzedni okres',month_max:'Najwyższy w miesiącu'};
+// #42: płaskie ustawienia konta mają pierwszeństwo przed energy_page.peak.
+const PEAK_KEYS = {current:'Bieżący okres',forecast:'Prognoza na koniec okresu',last:'Poprzedni okres',month_max:'Najwyższy w miesiącu',limit_entity:'Encja limitu mocy',interval_end:'Koniec okresu'};
+const peakRef = (v,key) => typeof v === 'string' && (key !== 'interval_end' || v.startsWith('sensor.')) && /^(sensor|number|input_number)\.[a-z0-9_]+$/.test(v) ? v : null;
+const peakNumber = v => typeof v === 'number' ? v : typeof v === 'string' && /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(v.trim()) ? Number(v) : NaN;
 const peakLimitOk = v => typeof v === 'number' && Number.isFinite(v) && v > 0 && v <= 1e5;
+const PEAK_FIELDS = {
+  limit:{label:'Limit mocy (kW)',valid:peakLimitOk},
+  interval:{label:'Długość okresu (min)',valid:v=>Number.isInteger(v) && v >= 1 && v <= 1440,default:15},
+  warn_at:{label:'Próg ostrzeżenia (%)',valid:v=>Number.isFinite(v) && v >= 0.05 && v <= 1,default:0.8,scale:100},
+};
+// Wielkość liter ma znaczenie: mW to miliwat, MW to megawat.
+const peakUnit = row => {
+  const u = String(row?.attrs.unit_of_measurement ?? '').trim();
+  return ['W','w','kW','KW','kw','MW'].includes(u) ? POWER_UNIT[u.toLowerCase()] : null;
+};
+const peakEnd = row => {
+  const s = row?.state;
+  if (!available(row) || typeof s !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)$/.test(s)) return NaN;
+  const date = new Date(s.slice(0,10));
+  return Number.isFinite(+date) && date.toISOString().startsWith(s.slice(0,10)) ? Date.parse(s) : NaN;
+};
+
 const ENERGY_ORDER = ['grid_power','grid_import_power','grid_export_power','solar_power','battery_power','battery_discharge_power','battery_charge_power','battery_soc','home_power','usage_energy'];
 Object.assign(ENERGY_KEYS,SPLIT_POWER);
 // Prognoza PV (#38): czujniki z Forecast.Solar, Open-Meteo Solar Forecast i Solcast, po translation_key albo końcówce
@@ -4297,6 +4320,7 @@ class AuraDomu extends HTMLElement {
     });
     this.root.addEventListener('scroll', ev => { if (ev.target?.classList?.contains('nav')) this.navEdges(); }, {capture:true,passive:true});
     this.root.addEventListener('focusout', ev => {
+      if (this.peakSettingsPending && ev.target.matches?.('[data-peak-field]')) this.queue();
       if (!this.navOpen) return;
       const nav = this.$('.nav');
       if (nav?.contains(ev.target) && !nav.contains(ev.relatedTarget)) { this.navOpen = false; this.queue(); }
@@ -4360,7 +4384,7 @@ class AuraDomu extends HTMLElement {
       if (ev.target.matches('.hp-time') && /^\d\d:\d\d/.test(ev.target.value)) { const o = this.hpTarget(ev.target.dataset.room || ''); if (o) o[ev.target.dataset.k] = ev.target.value.slice(0,5); return; }
       if (ev.target.matches('.ed-name')) { const v = ev.target.value.trim(); this.editEntity(ev.target.dataset.id,o=>{ if (v) o.name = v; else delete o.name; }); return; }
       if (ev.target.matches('.prefs-file-in')) { void this.readPrefsFile(ev.target); return; }
-      if (ev.target.matches('.peak-limit')) { const v = ev.target.value.trim(), n = Number(v.replace(',','.')); this.setPrefs(p=>{ if (v && peakLimitOk(n)) p.energy.peak_limit = n; else delete p.energy.peak_limit; }); return; }
+      if (ev.target.matches('[data-peak-field]')) { this.savePeakField(ev.target); return; }
       if (ev.target.matches('.bin-kind-name')) { this.setBinKind(ev.target.dataset.key,'name',ev.target.value.trim().slice(0,40)); return; }
       if (this.editMode && this.ui.page === 'room') return;
       if (ev.target.matches('.dim')) void this.dim(ev.target.dataset.id,Number(ev.target.value));
@@ -4492,6 +4516,13 @@ class AuraDomu extends HTMLElement {
     this.applyKiosk();
     const now = new Date();
     const timeZone = this._hass?.config?.time_zone;
+    if (this.ui.page === 'energy') {
+      const node = this.$('.peak-left');
+      if (node) {
+        const left = this.peakLeft(this.peakConfig(),now.getTime());
+        if (node.textContent !== left) node.textContent = left;
+      }
+    }
     this.$('.clock').textContent = new Intl.DateTimeFormat(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12() ?? false,timeZone}).format(now);
     if (!this.ui.event) this.$('.date').textContent = new Intl.DateTimeFormat(loc(),{weekday:'long',day:'numeric',month:'long',timeZone}).format(now);
   }
@@ -4835,11 +4866,17 @@ class AuraDomu extends HTMLElement {
       return {title:T(COST_SENSORS[id]),value:typeof own === 'string' && opts.some(([v])=>v === own) ? own : '',options:[['',T(id === 'cost_forecast' ? 'Brak' : 'Liczone przez Aurę')],...opts]};
     }
     if (kind === 'peak' && Object.hasOwn(PEAK_KEYS,id)) {
-      const own = this.prefs().energy[`peak_${id}`], e = this.config?.energy_page || this.config?.energy, yaml = isObj(e) && isObj(e.peak) ? this.row(e.peak[id]) : null;
-      const rows = this.getModel().rows.filter(r=>r.domain === 'sensor' && !r.hidden && (r.attrs.device_class === 'power' || fold(r.attrs.unit_of_measurement || '') in POWER_UNIT))
-        .sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,300);
-      const opts = this.pickerList(rows,r=>available(r) ? fmtW(this.peakW(r.id)) : T('Brak odczytu'));
-      return {title:T(PEAK_KEYS[id]),value:typeof own === 'string' && opts.some(([v])=>v === own) ? own : '',options:[['',yaml ? `YAML: ${this.labelFor(yaml)}` : T('Brak')],...opts]};
+      const own = this.prefs().energy[`peak_${id}`], e = this.config?.energy_page || this.config?.energy;
+      const fallback = id === 'limit_entity' ? this.prefs().energy.peak_limit ?? e?.peak?.limit : e?.peak?.[id];
+      const yaml = peakRef(fallback,id), end = id === 'interval_end';
+      const rows = this.getModel().rows.filter(r=>!r.hidden && peakRef(r.id) && (end ? r.domain === 'sensor' && (r.attrs.device_class === 'timestamp' || Number.isFinite(peakEnd(r))) : peakUnit(r)));
+      const opts = this.pickerList(rows,r=>{
+        if (!end) return fmtW(this.peakW(r.id));
+        const at = peakEnd(r);
+        return Number.isFinite(at) ? this.when(at) : T('Brak odczytu');
+      });
+      if (own && !opts.some(([v])=>v === own)) opts.unshift([own,`${own} · ${T('Brak odczytu')}`]);
+      return {title:T(PEAK_KEYS[id]),back:`[data-pick=peak][data-id=${id}]`,value:own || '',options:[['',yaml ? `YAML: ${this.row(yaml) ? this.labelFor(this.row(yaml)) : yaml}` : T('Brak')],...opts]};
     }
     if (kind === 'price') {
       const own = this.prefs().energy.price_chart, auto = this.priceSource({auto:true});
@@ -4895,7 +4932,7 @@ class AuraDomu extends HTMLElement {
     this.picking = {kind,id,selected:p.multi ? new Set(p.selected) : null};
     if (dlg.dataset) dlg.dataset.back = kind === 'person-device'
       ? `[data-pick="person-device"][data-id="${CSS.escape(id)}"]`
-      : kind === 'lang' ? '.lang-pick' : kind === 'media' ? `.media-kind[data-id="${id.replace(/["\\]/g,'')}"]` : kind === 'energy' ? `[data-act=energy-add][data-key=${id}]` : kind === 'price' ? '.price-pick' : kind === 'peak' ? `[data-pick=peak][data-id=${id}]` : kind === 'cost' ? `[data-pick=cost][data-id=${id}]` : kind === 'ui' ? `[data-pick=ui][data-id="${id.replace(/["\\]/g,m=>`\\${m}`)}"]` : kind === 'tab_add' ? `[data-act=tab-add][data-val="${id.replace(/["\\]/g,m=>`\\${m}`)}"]` : kind === 'sockpow' ? '.sockpow-pick' : kind === 'devicon' ? '.devicon-pick' : kind === 'chip' ? '.chip-add' : '.ed-room';
+      : kind === 'lang' ? '.lang-pick' : kind === 'media' ? `.media-kind[data-id="${id.replace(/["\\]/g,'')}"]` : kind === 'energy' ? `[data-act=energy-add][data-key=${id}]` : kind === 'price' ? '.price-pick' : kind === 'cost' ? `[data-pick=cost][data-id=${id}]` : kind === 'ui' ? `[data-pick=ui][data-id="${id.replace(/["\\]/g,m=>`\\${m}`)}"]` : kind === 'tab_add' ? `[data-act=tab-add][data-val="${id.replace(/["\\]/g,m=>`\\${m}`)}"]` : kind === 'sockpow' ? '.sockpow-pick' : kind === 'devicon' ? '.devicon-pick' : kind === 'chip' ? '.chip-add' : '.ed-room';
     if (kind === 'security_action') dlg.dataset.back = '[data-pick="security_action"]';
     if (kind === 'security_action_icon') dlg.dataset.back = '[data-act="ed-sec-action-icon"]';
     if (p.back && dlg.dataset) dlg.dataset.back = p.back;
@@ -9275,39 +9312,75 @@ class AuraDomu extends HTMLElement {
     const e = this.config?.energy_page || this.config?.energy || {};
     if (!isObj(e) || e.peak === false) return null;
     const yaml = isObj(e.peak) ? e.peak : {}, E = this.prefs().energy;
-    const ref = v => typeof v === 'string' && ENTITY_REF.test(v) && !v.includes('#') ? v : null;
-    const num = (v,min,max) => { const n = typeof v === 'string' && v.trim() ? Number(v) : v; return typeof n === 'number' && Number.isFinite(n) && n >= min && n <= max ? n : null; };
-    const cfg = Object.fromEntries(Object.keys(PEAK_KEYS).map(k=>[k,ref(E[`peak_${k}`]) || ref(yaml[k])]));
+    const cfg = {};
+    for (const k of Object.keys(PEAK_KEYS)) {
+      if (k !== 'limit_entity') cfg[k] = E[`peak_${k}`] || peakRef(yaml[k],k);
+    }
     if (!cfg.current && !cfg.forecast) return null;
-    // limit: liczba w kW albo encja (np. input_number); z Ustawień tylko liczba
-    cfg.limit = peakLimitOk(E.peak_limit) ? E.peak_limit : ref(yaml.limit) || num(yaml.limit,1e-3,1e5);
-    cfg.warn = num(yaml.warn_at,0.05,1) ?? 0.8;
-    cfg.interval = Math.round(num(yaml.interval,1,1440) ?? 15);
+    // Błędne odwołanie nie może udawać celowego braku prognozy lub czasu końca.
+    cfg.hasCurrent = !!(cfg.current || yaml.current);
+    cfg.hasForecast = !!(cfg.forecast || yaml.forecast);
+    cfg.invalidEnd = !!yaml.interval_end && !cfg.interval_end;
+    const field = k => {
+      const n = E[`peak_${k}`] ?? peakNumber(yaml[k]);
+      return PEAK_FIELDS[k].valid(n) ? n : PEAK_FIELDS[k].default;
+    };
+    cfg.limit = E.peak_limit_entity || E.peak_limit || peakRef(yaml.limit) || field('limit');
+    cfg.warn = field('warn_at');
+    cfg.interval = field('interval');
     return cfg;
   }
-  // moc szczytu w W: liczba z YAML i czujnik bez jednostki to kW, jak w opisie `peak`
   peakW(v) {
-    if (typeof v === 'number') return v * 1000;
-    const row = this.row(v);
-    if (!available(row) || !Number.isFinite(Number(row.state))) return null;
-    const unit = fold(row.attrs.unit_of_measurement || 'kW');
-    return unit in POWER_UNIT ? Number(row.state) * POWER_UNIT[unit] : null;
+    if (typeof v === 'number') return peakLimitOk(v) ? v * 1000 : null;
+    const row = this.row(peakRef(v)), unit = peakUnit(row);
+    if (!available(row) || !unit) return null;
+    const watts = peakNumber(row.state) * unit;
+    return Number.isFinite(watts) ? watts : null;
+  }
+  peakLeft(p,now) {
+    if (!p || p.invalidEnd) return '—';
+    let left;
+    if (p.interval_end) {
+      left = Math.ceil((peakEnd(this.row(p.interval_end)) - now) / 60000);
+      if (!(left > 0 && left <= p.interval)) return '—';
+    } else {
+      const timeZone = this._hass?.config?.time_zone || 'UTC';
+      try {
+        if (this.peakClock?.zone !== timeZone) {
+          const fmt = new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone});
+          this.peakClock = {zone:timeZone,fmt};
+        }
+        const [h,m] = this.peakClock.fmt.format(now).split(':').map(Number);
+        const minutes = h * 60 + m;
+        left = Math.min(1440 - minutes,p.interval - minutes % p.interval);
+      } catch { return '—'; }
+    }
+    return T('{n} min',{n:number.format(left)});
   }
   // kafelek „Szczyt mocy”: duża liczba = prognoza (albo bieżący okres), pasek do limitu z kreską progu ostrzeżenia
   peakTile(now = Date.now()) {
     const p = this.peakConfig();
     if (!p) return '';
     const cur = this.peakW(p.current), fc = p.forecast ? this.peakW(p.forecast) : null, limit = p.limit == null ? null : this.peakW(p.limit);
-    const main = fc ?? cur;
-    const level = main == null || !(limit > 0) ? '' : main > limit ? 'alert' : main >= limit * p.warn ? 'warn' : 'ok';
-    // okresy liczone od północy czasu lokalnego (15 min: :00, :15, :30, :45)
-    const d = new Date(now), since = (d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60) % p.interval;
-    const left = Math.max(1,Math.ceil(p.interval - since));
-    const what = T(fc != null ? 'Prognoza na koniec okresu' : 'Bieżący okres'), state = {ok:'w normie',warn:'blisko limitu',alert:'powyżej limitu'}[level];
-    const lines = [fc != null && p.current && ['Bieżący okres',fmtW(cur)],p.last && ['Poprzedni okres',fmtW(this.peakW(p.last))],p.month_max && ['Najwyższy w miesiącu',fmtW(this.peakW(p.month_max))],
-      limit > 0 && ['Limit mocy',fmtW(limit)],['Do końca okresu',T('{n} min',{n:left})]].filter(Boolean);
+    const forecast = fc != null || !p.hasCurrent, main = forecast ? fc : cur;
+    // Zachowaj znak przepływu. Brak prognozy lub ujemna moc nie potwierdzają bezpiecznego poboru.
+    let level = '';
+    if (main != null && main >= 0 && limit > 0) {
+      if (main > limit) level = 'alert';
+      else if (main / limit >= p.warn) level = 'warn';
+      else if ((!p.hasForecast || fc != null) && (!p.hasCurrent || cur != null)) level = 'ok';
+    }
+    const what = T(forecast ? 'Prognoza na koniec okresu' : 'Bieżący okres'), state = {ok:'w normie',warn:'blisko limitu',alert:'powyżej limitu'}[level];
+    const lines = [
+      p.hasForecast && !forecast && ['Prognoza na koniec okresu','—'],
+      forecast && p.hasCurrent && ['Bieżący okres',fmtW(cur)],
+      p.last && ['Poprzedni okres',fmtW(this.peakW(p.last))],
+      p.month_max && ['Najwyższy w miesiącu',fmtW(this.peakW(p.month_max))],
+      p.limit != null && ['Limit mocy',limit > 0 ? fmtW(limit) : '—'],
+      ['Do końca okresu',this.peakLeft(p,now),'peak-left'],
+    ].filter(Boolean);
     const bar = level ? `<span class="peak-bar" role="img" aria-label="${escapeHTML(`${what}: ${fmtW(main)} / ${fmtW(limit)} · ${T(state)}`)}"><i style="width:${Math.min(100,Math.max(0,main / limit * 100)).toFixed(1)}%"></i><b style="left:${(p.warn * 100).toFixed(1)}%"></b></span>` : '';
-    return `<article class="tile peak-tile${level ? ` peak-${level}` : ''}"><span class="label">${icon('pylon')}${escapeHTML(T('Szczyt mocy'))}</span><div class="card-body"><span class="big-value">${escapeHTML(fmtW(main))}</span><small class="note-line peak-what">${escapeHTML(`${what} · ${T('{n} min',{n:p.interval})}`)}${state ? ` · <b>${escapeHTML(T(state))}</b>` : ''}</small>${bar}<div class="device-rows">${lines.map(([k,v])=>`<div><span>${escapeHTML(T(k))}</span><b>${escapeHTML(v)}</b></div>`).join('')}</div></div></article>`;
+    return `<article class="tile peak-tile${level ? ` peak-${level}` : ''}"><span class="label">${icon('pylon')}${escapeHTML(T('Szczyt mocy'))}</span><div class="card-body"><span class="big-value">${escapeHTML(fmtW(main))}</span><small class="note-line peak-what">${escapeHTML(`${what} · ${T('{n} min',{n:number.format(p.interval)})}`)}${state ? ` · <b>${escapeHTML(T(state))}</b>` : ''}</small>${bar}<div class="device-rows">${lines.map(([k,v,cls])=>`<div><span>${escapeHTML(T(k))}</span><b${cls ? ` class="${cls}"` : ''}>${escapeHTML(v)}</b></div>`).join('')}</div></div></article>`;
   }
   // samochody elektryczne: `energy_page.ev` (lista {name, soc, power, range, charging}), ustawienia Aura (energy.ev),
   // a domyślnie rozpoznane auta (czujnik baterii %, moc ładowania, zasięg, stan ładowania) i ładowarki znanych integracji.
@@ -12770,13 +12843,31 @@ class AuraDomu extends HTMLElement {
   }
 
   /* ---------- zakładka Ustawienia (jak w Home Pulse: wyjście do HA tylko stąd) ---------- */
-  // #42: czujniki szczytu mocy bez YAML (Zapis: konto HA); limit tylko jako liczba w kW, encję limitu podaje się w YAML
+  // #42: limit mocy w ustawieniach konta HA lub YAML — liczba w kW albo encja.
+  savePeakField(input) {
+    const k = input.dataset.peakField;
+    if (!Object.hasOwn(PEAK_FIELDS,k)) return;
+    const field = PEAK_FIELDS[k], raw = input.value.trim(), value = peakNumber(raw.replace(',','.')) / (field.scale || 1);
+    if (raw && !field.valid(value)) {
+      input.setAttribute('aria-invalid','true');
+      this.toast(T('Nieprawidłowa wartość. Zachowano poprzednie ustawienie.'));
+      return;
+    }
+    input.removeAttribute('aria-invalid');
+    this.setPrefs(p=>{ if (raw) p.energy[`peak_${k}`] = value; else delete p.energy[`peak_${k}`]; });
+  }
   peakSettingsHTML() {
-    const E = this.prefs().energy, e = this.config?.energy_page || this.config?.energy, yamlLimit = isObj(e) && isObj(e.peak) ? e.peak.limit : null;
+    const E = this.prefs().energy, yaml = (this.config?.energy_page || this.config?.energy)?.peak;
     const rows = Object.entries(PEAK_KEYS).map(([k,label])=>`<div class="ui-pref"><p>${escapeHTML(T(label))}</p>${this.pickButton('peak','peak-pick',k)}</div>`).join('');
-    const hint = typeof yamlLimit === 'number' || typeof yamlLimit === 'string' && yamlLimit.trim() ? `YAML: ${yamlLimit}` : '';
-    return `<p>${T('Szczyt mocy')}</p><p class="note-line">${T('Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.')}</p>
-      <div class="cost-sensors">${rows}<div class="ui-pref"><p>${T('Limit mocy (kW)')}</p><input class="ed-input peak-limit" type="number" min="0" step="any" inputmode="decimal" value="${escapeHTML(peakLimitOk(E.peak_limit) ? String(E.peak_limit) : '')}" placeholder="${escapeHTML(hint)}" aria-label="${escapeHTML(T('Limit mocy (kW)'))}"></div></div>`;
+    const fields = Object.entries(PEAK_FIELDS).map(([k,field])=>{
+      const display = n => field.valid(n) ? (n * (field.scale || 1)).toLocaleString(loc(),{useGrouping:false,maximumSignificantDigits:15}) : '';
+      const value = yaml?.[k];
+      const hint = value != null ? `YAML: ${display(peakNumber(value)) || peakRef(value) || '—'}` : display(field.default);
+      const label = escapeHTML(T(field.label));
+      return `<div class="ui-pref"><p>${label}</p><input class="ed-input peak-limit" data-peak-field="${k}" type="text" inputmode="${k === 'interval' ? 'numeric' : 'decimal'}" value="${display(E[`peak_${k}`])}" placeholder="${escapeHTML(hint)}" aria-label="${label}"${k === 'limit' && E.peak_limit_entity ? ' disabled' : ''}></div>`;
+    }).join('');
+    return `<p>${T('Szczyt mocy')}</p><p class="note-line">${T('Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.')}</p>
+      <div class="cost-sensors">${rows}${fields}</div>`;
   }
   renderSettings(rooms,rows) {
     const user = this._hass?.user;
@@ -12992,9 +13083,12 @@ class AuraDomu extends HTMLElement {
       ${section('devices','Urządzenia','device',devicesSec)}
       ${section('advanced','Zaawansowane','tune',advancedSec)}
     </div>`;
+    // Defer only replacement of the focused field's container until focusout.
+    const changed = settingsHTML !== before;
+    this.peakSettingsPending = changed && !!this.shadowRoot?.activeElement?.matches?.('[data-peak-field]');
     // The empty device list can temporarily shorten Settings and clamp the scroll position (#203).
-    const scrollBoxes = settingsHTML !== before ? this.captureScrollPositions() : null;
-    this.setHTML('#settings-body',settingsHTML);
+    const scrollBoxes = changed && !this.peakSettingsPending ? this.captureScrollPositions() : null;
+    if (!this.peakSettingsPending) this.setHTML('#settings-body',settingsHTML);
     if (typed != null && this.$('.prefs-in') && !this.$('.prefs-in').value) this.$('.prefs-in').value = typed;
     if (this.signatures['#settings-body'] !== before) { delete this.signatures['#dev-list']; const box = this.$('.dev-search'); if (box) box.value = this.devQuery || ''; }
     this.renderDevList();

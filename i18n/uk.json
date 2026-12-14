@@ -1606,7 +1606,12 @@
     "w normie": "нижче ліміту",
     "blisko limitu": "близько до ліміту",
     "powyżej limitu": "вище ліміту",
-    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "Для тарифів з оплатою за найвищу середню потужність в інтервалі, наприклад 15 хв. Оберіть датчики Home Assistant у кВт: Aura лише показує їх, розрахунок залишається в HA."
+    "Encja limitu mocy": "Сутність ліміту потужності",
+    "Koniec okresu": "Кінець інтервалу",
+    "Długość okresu (min)": "Тривалість інтервалу (хв)",
+    "Próg ostrzeżenia (%)": "Поріг попередження (%)",
+    "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Недійсне значення. Збережено попереднє налаштування.",
+    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Виберіть середню потужність або прогноз із HA (Вт, кВт, МВт). Для зміщених інтервалів виберіть датчик часу завершення інтервалу."
   },
   "demo": {
     "Sufit": "Стельове світло",

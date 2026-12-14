@@ -1567,7 +1567,12 @@
     "w normie": "under gränsen",
     "blisko limitu": "nära gränsen",
     "powyżej limitu": "över gränsen",
-    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "För tariffer som debiterar den högsta medeleffekten i ett intervall, t.ex. 15 min. Välj sensorer från Home Assistant i kW: Aura visar dem bara, beräkningen sker i HA."
+    "Encja limitu mocy": "Entitet för effektgräns",
+    "Koniec okresu": "Intervallets slut",
+    "Długość okresu (min)": "Intervallängd (min)",
+    "Próg ostrzeżenia (%)": "Varningsgräns (%)",
+    "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Ogiltigt värde. Den tidigare inställningen behålls.",
+    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Välj medeleffekt eller en prognos från HA (W, kW, MW). För förskjutna intervall väljer du en sensor för intervallets sluttid."
   },
   "countries": {
     "Australia": "Australien",
