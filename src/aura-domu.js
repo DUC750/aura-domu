@@ -472,6 +472,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .flow-svg .lb{font-size:12.5px;font-weight:500;fill:currentColor;text-anchor:middle}
 .flow-svg .sub{font-size:10.5px;font-weight:400;fill:var(--muted);text-anchor:middle}
 .flow-svg.has-devs{max-width:680px}
+@media (max-width:600px){.flow-svg.has-devs .lb{font-size:15px}.flow-svg.has-devs .sub{font-size:12.5px}}
 .flow-dev .label ha-icon{--mdc-icon-size:17px;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs);color:var(--muted)}
 .flow-dev.active .label ha-icon{color:var(--accent)}
 .aura-dialog{border:1px solid var(--edge);border-radius:22px;background:var(--convex);box-shadow:var(--raised);color:var(--ink);padding:20px;width:min(470px,calc(100vw / var(--aura-zoom,1) - 30px));max-height:calc(100vh / var(--aura-zoom,1) - 40px);overflow:auto;box-sizing:border-box}
