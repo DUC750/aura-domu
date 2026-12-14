@@ -1557,7 +1557,19 @@
     "Bez zmian": "Без изменений",
     "Wyczyść wszystkie": "Очистить все",
     "Wyczyszczono komunikaty: {n}": "Уведомления очищены: {n}",
-    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Все плитки скрыты. Нажмите на шестерёнку, чтобы показать их."
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Все плитки скрыты. Нажмите на шестерёнку, чтобы показать их.",
+    "Szczyt mocy": "Пик мощности",
+    "Bieżący okres": "Текущий интервал",
+    "Prognoza na koniec okresu": "Прогноз на интервал",
+    "Poprzedni okres": "Прошлый интервал",
+    "Najwyższy w miesiącu": "Максимум за месяц",
+    "Limit mocy": "Лимит мощности",
+    "Limit mocy (kW)": "Лимит мощности (кВт)",
+    "Do końca okresu": "Интервал закончится через",
+    "w normie": "ниже лимита",
+    "blisko limitu": "близко к лимиту",
+    "powyżej limitu": "выше лимита",
+    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "Для тарифов с оплатой за наибольшую среднюю мощность в интервале, например 15 мин. Выберите датчики Home Assistant в кВт: Aura только показывает их, расчёт остаётся в HA."
   },
   "demo": {
     "Sufit": "Потолочный свет",

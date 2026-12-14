@@ -1554,7 +1554,19 @@
     "Bez zmian": "Tal como está",
     "Wyczyść wszystkie": "Limpar tudo",
     "Wyczyszczono komunikaty: {n}": "Avisos limpos: {n}",
-    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Todos os blocos estão ocultos. Toque na engrenagem para os mostrar."
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Todos os blocos estão ocultos. Toque na engrenagem para os mostrar.",
+    "Szczyt mocy": "Pico de potência",
+    "Bieżący okres": "Intervalo atual",
+    "Prognoza na koniec okresu": "Previsão para o intervalo",
+    "Poprzedni okres": "Intervalo anterior",
+    "Najwyższy w miesiącu": "Máximo do mês",
+    "Limit mocy": "Limite de potência",
+    "Limit mocy (kW)": "Limite de potência (kW)",
+    "Do końca okresu": "O intervalo termina em",
+    "w normie": "abaixo do limite",
+    "blisko limitu": "perto do limite",
+    "powyżej limitu": "acima do limite",
+    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "Para tarifas que cobram a potência média mais alta num intervalo, p. ex. 15 min. Escolha sensores do Home Assistant em kW: o Aura apenas os mostra, o cálculo fica no HA."
   },
   "demo": {
     "Sufit": "Luz do teto",

@@ -1558,7 +1558,19 @@
     "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Чипи показують значення іншої сутності під значенням цієї плитки. Без показника вони зникають.",
     "Wyczyść wszystkie": "Очистити все",
     "Wyczyszczono komunikaty: {n}": "Сповіщення очищено: {n}",
-    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Усі плитки приховано. Торкніться шестірні, щоб показати їх."
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Усі плитки приховано. Торкніться шестірні, щоб показати їх.",
+    "Szczyt mocy": "Пік потужності",
+    "Bieżący okres": "Поточний інтервал",
+    "Prognoza na koniec okresu": "Прогноз на інтервал",
+    "Poprzedni okres": "Попередній інтервал",
+    "Najwyższy w miesiącu": "Максимум за місяць",
+    "Limit mocy": "Ліміт потужності",
+    "Limit mocy (kW)": "Ліміт потужності (кВт)",
+    "Do końca okresu": "Інтервал завершиться через",
+    "w normie": "нижче ліміту",
+    "blisko limitu": "близько до ліміту",
+    "powyżej limitu": "вище ліміту",
+    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "Для тарифів з оплатою за найвищу середню потужність в інтервалі, наприклад 15 хв. Оберіть датчики Home Assistant у кВт: Aura лише показує їх, розрахунок залишається в HA."
   },
   "demo": {
     "Sufit": "Стельове світло",

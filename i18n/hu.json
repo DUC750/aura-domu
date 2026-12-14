@@ -1554,7 +1554,19 @@
     "Bez zmian": "Változatlanul",
     "Wyczyść wszystkie": "Összes törlése",
     "Wyczyszczono komunikaty: {n}": "Törölt értesítések: {n}",
-    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Minden csempe rejtve van. Koppints a fogaskerékre a megjelenítésükhöz."
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Minden csempe rejtve van. Koppints a fogaskerékre a megjelenítésükhöz.",
+    "Szczyt mocy": "Teljesítménycsúcs",
+    "Bieżący okres": "Aktuális időszak",
+    "Prognoza na koniec okresu": "Előrejelzés az időszakra",
+    "Poprzedni okres": "Előző időszak",
+    "Najwyższy w miesiącu": "Havi maximum",
+    "Limit mocy": "Teljesítménykorlát",
+    "Limit mocy (kW)": "Teljesítménykorlát (kW)",
+    "Do końca okresu": "Az időszak vége",
+    "w normie": "a korlát alatt",
+    "blisko limitu": "közel a korláthoz",
+    "powyżej limitu": "a korlát felett",
+    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "Olyan díjszabásokhoz, amelyek egy időszak legmagasabb átlagteljesítménye alapján számláznak, pl. 15 perc. Válassz kW-os érzékelőket a Home Assistantból: az Aura csak megjeleníti őket, a számítás a HA-ban marad."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

@@ -1519,7 +1519,19 @@
     "Bez zmian": "Som den är",
     "Wyczyść wszystkie": "Rensa alla",
     "Wyczyszczono komunikaty: {n}": "Meddelanden rensade: {n}",
-    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Alla rutor är dolda. Tryck på kugghjulet för att visa dem."
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Alla rutor är dolda. Tryck på kugghjulet för att visa dem.",
+    "Szczyt mocy": "Effekttopp",
+    "Bieżący okres": "Pågående intervall",
+    "Prognoza na koniec okresu": "Prognos för intervallet",
+    "Poprzedni okres": "Senaste intervall",
+    "Najwyższy w miesiącu": "Högsta i månaden",
+    "Limit mocy": "Effektgräns",
+    "Limit mocy (kW)": "Effektgräns (kW)",
+    "Do końca okresu": "Intervallet slutar om",
+    "w normie": "under gränsen",
+    "blisko limitu": "nära gränsen",
+    "powyżej limitu": "över gränsen",
+    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "För tariffer som debiterar den högsta medeleffekten i ett intervall, t.ex. 15 min. Välj sensorer från Home Assistant i kW: Aura visar dem bara, beräkningen sker i HA."
   },
   "countries": {
     "Australia": "Australien",

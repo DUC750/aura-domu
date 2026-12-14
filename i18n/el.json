@@ -1554,7 +1554,19 @@
     "Bez zmian": "Ως έχει",
     "Wyczyść wszystkie": "Εκκαθάριση όλων",
     "Wyczyszczono komunikaty: {n}": "Ειδοποιήσεις που διαγράφηκαν: {n}",
-    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Όλα τα πλακίδια είναι κρυμμένα. Πατήστε το γρανάζι για να εμφανιστούν."
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Όλα τα πλακίδια είναι κρυμμένα. Πατήστε το γρανάζι για να εμφανιστούν.",
+    "Szczyt mocy": "Αιχμή ισχύος",
+    "Bieżący okres": "Τρέχον διάστημα",
+    "Prognoza na koniec okresu": "Πρόβλεψη για το διάστημα",
+    "Poprzedni okres": "Προηγούμενο διάστημα",
+    "Najwyższy w miesiącu": "Μέγιστο του μήνα",
+    "Limit mocy": "Όριο ισχύος",
+    "Limit mocy (kW)": "Όριο ισχύος (kW)",
+    "Do końca okresu": "Το διάστημα λήγει σε",
+    "w normie": "κάτω από το όριο",
+    "blisko limitu": "κοντά στο όριο",
+    "powyżej limitu": "πάνω από το όριο",
+    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "Για τιμολόγια που χρεώνουν τη μέγιστη μέση ισχύ σε ένα διάστημα, π.χ. 15 λεπτά. Επίλεξε αισθητήρες από το Home Assistant σε kW: το Aura απλώς τους εμφανίζει, ο υπολογισμός μένει στο HA."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

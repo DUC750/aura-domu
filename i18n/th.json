@@ -1554,7 +1554,19 @@
     "Bez zmian": "ตามเดิม",
     "Wyczyść wszystkie": "ล้างทั้งหมด",
     "Wyczyszczono komunikaty: {n}": "ล้างการแจ้งเตือนแล้ว: {n}",
-    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "ไทล์ทั้งหมดถูกซ่อนอยู่ แตะไอคอนเฟืองเพื่อแสดง"
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "ไทล์ทั้งหมดถูกซ่อนอยู่ แตะไอคอนเฟืองเพื่อแสดง",
+    "Szczyt mocy": "กำลังไฟสูงสุด",
+    "Bieżący okres": "ช่วงปัจจุบัน",
+    "Prognoza na koniec okresu": "คาดการณ์สำหรับช่วงนี้",
+    "Poprzedni okres": "ช่วงก่อนหน้า",
+    "Najwyższy w miesiącu": "สูงสุดของเดือน",
+    "Limit mocy": "ขีดจำกัดกำลังไฟ",
+    "Limit mocy (kW)": "ขีดจำกัดกำลังไฟ (kW)",
+    "Do końca okresu": "ช่วงนี้สิ้นสุดใน",
+    "w normie": "ต่ำกว่าขีดจำกัด",
+    "blisko limitu": "ใกล้ขีดจำกัด",
+    "powyżej limitu": "เกินขีดจำกัด",
+    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "สำหรับอัตราค่าไฟที่คิดตามกำลังไฟเฉลี่ยสูงสุดในแต่ละช่วง เช่น 15 นาที เลือกเซนเซอร์จาก Home Assistant ที่เป็น kW: Aura แค่แสดงค่า การคำนวณยังอยู่ใน HA"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

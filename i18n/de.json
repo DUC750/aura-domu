@@ -1554,7 +1554,19 @@
     "Bez zmian": "Unverändert",
     "Wyczyść wszystkie": "Alle löschen",
     "Wyczyszczono komunikaty: {n}": "Hinweise gelöscht: {n}",
-    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Alle Kacheln sind ausgeblendet. Tippe auf das Zahnrad, um sie anzuzeigen."
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Alle Kacheln sind ausgeblendet. Tippe auf das Zahnrad, um sie anzuzeigen.",
+    "Szczyt mocy": "Leistungsspitze",
+    "Bieżący okres": "Laufendes Intervall",
+    "Prognoza na koniec okresu": "Prognose fürs Intervall",
+    "Poprzedni okres": "Letztes Intervall",
+    "Najwyższy w miesiącu": "Höchstwert im Monat",
+    "Limit mocy": "Leistungsgrenze",
+    "Limit mocy (kW)": "Leistungsgrenze (kW)",
+    "Do końca okresu": "Intervall endet in",
+    "w normie": "unter der Grenze",
+    "blisko limitu": "nahe an der Grenze",
+    "powyżej limitu": "über der Grenze",
+    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "Für Tarife, die nach der höchsten Durchschnittsleistung in einem Intervall abrechnen, z. B. 15 Min. Wähle Sensoren aus Home Assistant in kW: Aura zeigt sie nur an, gerechnet wird in HA."
   },
   "demo": {
     "Sufit": "Deckenlicht",

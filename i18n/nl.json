@@ -1554,7 +1554,19 @@
     "Bez zmian": "Zoals hij is",
     "Wyczyść wszystkie": "Alles wissen",
     "Wyczyszczono komunikaty: {n}": "Meldingen gewist: {n}",
-    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Alle tegels zijn verborgen. Tik op het tandwiel om ze te tonen."
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Alle tegels zijn verborgen. Tik op het tandwiel om ze te tonen.",
+    "Szczyt mocy": "Vermogenspiek",
+    "Bieżący okres": "Huidig interval",
+    "Prognoza na koniec okresu": "Prognose voor het interval",
+    "Poprzedni okres": "Vorig interval",
+    "Najwyższy w miesiącu": "Hoogste deze maand",
+    "Limit mocy": "Vermogenslimiet",
+    "Limit mocy (kW)": "Vermogenslimiet (kW)",
+    "Do końca okresu": "Interval eindigt over",
+    "w normie": "onder de limiet",
+    "blisko limitu": "dicht bij de limiet",
+    "powyżej limitu": "boven de limiet",
+    "Dla taryf z opłatą za najwyższą średnią moc w okresie, np. 15 min. Wskaż czujniki z Home Assistant w kW: Aura je tylko pokazuje, liczenie zostaje w HA.": "Voor tarieven die het hoogste gemiddelde vermogen in een interval aanrekenen, bijv. 15 min. Kies sensoren uit Home Assistant in kW: Aura toont ze alleen, de berekening blijft in HA."
   },
   "demo": {
     "Sufit": "Plafondlamp",
