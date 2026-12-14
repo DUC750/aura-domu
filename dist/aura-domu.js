@@ -12843,7 +12843,7 @@ class AuraDomu extends HTMLElement {
   }
 
   /* ---------- zakładka Ustawienia (jak w Home Pulse: wyjście do HA tylko stąd) ---------- */
-  // #42: czujniki szczytu mocy bez YAML (Zapis: konto HA); limit tylko jako liczba w kW, encję limitu podaje się w YAML
+  // #42: limit mocy w ustawieniach konta HA lub YAML — liczba w kW albo encja.
   savePeakField(input) {
     const k = input.dataset.peakField;
     if (!Object.hasOwn(PEAK_FIELDS,k)) return;
@@ -12860,7 +12860,7 @@ class AuraDomu extends HTMLElement {
     const E = this.prefs().energy, yaml = (this.config?.energy_page || this.config?.energy)?.peak;
     const rows = Object.entries(PEAK_KEYS).map(([k,label])=>`<div class="ui-pref"><p>${escapeHTML(T(label))}</p>${this.pickButton('peak','peak-pick',k)}</div>`).join('');
     const fields = Object.entries(PEAK_FIELDS).map(([k,field])=>{
-      const display = n => field.valid(n) ? (n * (field.scale || 1)).toLocaleString(loc(),{useGrouping:false,maximumFractionDigits:12}) : '';
+      const display = n => field.valid(n) ? (n * (field.scale || 1)).toLocaleString(loc(),{useGrouping:false,maximumSignificantDigits:15}) : '';
       const value = yaml?.[k];
       const hint = value != null ? `YAML: ${display(peakNumber(value)) || peakRef(value) || '—'}` : display(field.default);
       const label = escapeHTML(T(field.label));
@@ -12870,9 +12870,6 @@ class AuraDomu extends HTMLElement {
       <div class="cost-sensors">${rows}${fields}</div>`;
   }
   renderSettings(rooms,rows) {
-    // Aktualizacja stanu HA nie może zastąpić pola przed zdarzeniem change.
-    this.peakSettingsPending = !!this.shadowRoot?.activeElement?.matches?.('[data-peak-field]');
-    if (this.peakSettingsPending) return;
     const user = this._hass?.user;
     const admin = Boolean(user?.is_admin);
     const online = Boolean(this._hass && this._hass.connected !== false);
@@ -13086,9 +13083,12 @@ class AuraDomu extends HTMLElement {
       ${section('devices','Urządzenia','device',devicesSec)}
       ${section('advanced','Zaawansowane','tune',advancedSec)}
     </div>`;
+    // Defer only replacement of the focused field's container until focusout.
+    const changed = settingsHTML !== before;
+    this.peakSettingsPending = changed && !!this.shadowRoot?.activeElement?.matches?.('[data-peak-field]');
     // The empty device list can temporarily shorten Settings and clamp the scroll position (#203).
-    const scrollBoxes = settingsHTML !== before ? this.captureScrollPositions() : null;
-    this.setHTML('#settings-body',settingsHTML);
+    const scrollBoxes = changed && !this.peakSettingsPending ? this.captureScrollPositions() : null;
+    if (!this.peakSettingsPending) this.setHTML('#settings-body',settingsHTML);
     if (typed != null && this.$('.prefs-in') && !this.$('.prefs-in').value) this.$('.prefs-in').value = typed;
     if (this.signatures['#settings-body'] !== before) { delete this.signatures['#dev-list']; const box = this.$('.dev-search'); if (box) box.value = this.devQuery || ''; }
     this.renderDevList();

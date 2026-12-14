@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cardWith} from './harness.mjs';
+import {cardWith,loadCard} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
 // #42: power peak (capacity tariffs, e.g. 15-minute averages): Aura only shows sensors from HA, nothing is calculated
@@ -246,10 +246,33 @@ test('#42: a decimal warning threshold includes its exact boundary', () => {
   assert.match(c.peakTile(),/peak-ok/);
 });
 
-test('#42: a live HA update defers rebuilding settings while editing a peak field', () => {
+test('#42: localized peak inputs round-trip in every card language', () => {
   const c = card();
+  for (const language of loadCard().run('langCodes()')) {
+    c.config.language = language;
+    c.applyLang();
+    assert.equal(c.lang,language);
+    for (const [k,v] of [['interval',1440],['warn_at',0.725],['limit',1234.56],['limit',1e-13]]) {
+      const key = 'peak_' + k;
+      c.setPrefs(p=>{p.energy[key] = v;});
+      const [,value] = c.peakSettingsHTML().match(new RegExp('data-peak-field="' + k + '"[^>]* value="([^"]*)"'));
+      c.setPrefs(p=>{delete p.energy[key];});
+      c.savePeakField({dataset:{peakField:k},value,removeAttribute(){},setAttribute(){assert.fail(language+' '+value);}});
+      assert.equal(c.prefs().energy[key],v,language+' '+k);
+    }
+  }
+});
+
+test('#42: live settings updates keep the focused input and refresh the device list', () => {
+  const c = card();
+  let lists = 0, bodies = 0;
+  c.renderDevList = () => lists++;
+  c.setHTML = selector => { if (selector === '#settings-body') bodies++; };
   c.shadowRoot.activeElement = {matches:s=>s === '[data-peak-field]'};
-  c.setHTML = () => assert.fail('would discard the edit');
   c.renderSettings([],[]);
-  assert.equal(c.peakSettingsPending,true);
+  assert.equal(lists,1);
+  assert.equal(bodies,0);
+  c.shadowRoot.activeElement = null;
+  c.renderSettings([],[]);
+  assert.equal(bodies,1);
 });
