@@ -4281,6 +4281,19 @@ class AuraDomu extends HTMLElement {
     this.litBounds = null;
   }
 
+  captureScrollPositions() {
+    const scrollBoxes = [];
+    if (typeof document !== 'undefined') {
+      if (document.scrollingElement) scrollBoxes.push([document.scrollingElement,document.scrollingElement.scrollTop]);
+      for (let el = this; el; el = el.parentElement || el.getRootNode?.()?.host) if (el !== document.scrollingElement && el.scrollHeight > el.clientHeight) scrollBoxes.push([el,el.scrollTop]);
+    }
+    return scrollBoxes;
+  }
+
+  restoreScrollPositions(scrollBoxes) {
+    for (const [el,top] of scrollBoxes) if (Math.abs(el.scrollTop - top) > 1) el.scrollTop = top;
+  }
+
   setHTML(selector, value) {
     if (this.signatures[selector] === value) return;
     const container = this.$(selector);
@@ -4292,11 +4305,7 @@ class AuraDomu extends HTMLElement {
     if (this.holdsPress(container)) { this.heldBack = true; return; }
     const inside = focus && container.contains(focus), key = inside && focus.dataset.id;
     const act = inside && !key && focus.dataset.act, val = act && focus.dataset.val;
-    const scrollBoxes = [];
-    if (typeof document !== 'undefined') {
-      if (document.scrollingElement) scrollBoxes.push([document.scrollingElement,document.scrollingElement.scrollTop]);
-      for (let el = this; el; el = el.parentElement || el.getRootNode?.()?.host) if (el !== document.scrollingElement && el.scrollHeight > el.clientHeight) scrollBoxes.push([el,el.scrollTop]);
-    }
+    const scrollBoxes = this.captureScrollPositions();
     if (this.litTile && container.contains(this.litTile)) this.resetTileLight();
     this.signatures[selector] = value;
     container.innerHTML = value;
@@ -4305,7 +4314,7 @@ class AuraDomu extends HTMLElement {
     else if (act) restored = [...container.querySelectorAll('[data-act]')].find(el => el.dataset.act === act && el.dataset.val === val && el.dataset.mode === focus.dataset.mode && el.dataset.tab === focus.dataset.tab);
     if (restored?.disabled && typeof act === 'string' && act.startsWith('tab-tile-')) restored = restored.closest('.tile-edit-bar')?.querySelector('button:not([disabled])') || null;
     restored?.focus?.({preventScroll:true});
-    for (const [el,top] of scrollBoxes) if (Math.abs(el.scrollTop - top) > 1) el.scrollTop = top;
+    this.restoreScrollPositions(scrollBoxes);
   }
 
   // the button under a finger or mouse button must stay the same element until release, otherwise pointerdown and
@@ -12158,7 +12167,7 @@ class AuraDomu extends HTMLElement {
     const heatingSec = `${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}`;
     const devicesSec = `${devs}${this.sportTile()}`;
     const advancedSec = `${aura}${gen}<div class="settings-bottom">${dash}${ha}</div>`;
-    this.setHTML('#settings-body',`<div class="cards settings-layout">
+    const settingsHTML = `<div class="cards settings-layout">
       <nav class="settings-links" aria-label="${escapeHTML(T('Ustawienia'))}">
         ${jump('appearance','Wygląd','sun')}${jump('home','Dom','home')}${jump('energy','Energia','bolt')}${jump('heating','Ogrzewanie','fire')}${jump('devices','Urządzenia','device')}${jump('advanced','Zaawansowane','tune')}
       </nav>
@@ -12168,11 +12177,15 @@ class AuraDomu extends HTMLElement {
       ${section('heating','Ogrzewanie','fire',heatingSec)}
       ${section('devices','Urządzenia','device',devicesSec)}
       ${section('advanced','Zaawansowane','tune',advancedSec)}
-    </div>`);
+    </div>`;
+    // The empty device list can temporarily shorten Settings and clamp the scroll position (#203).
+    const scrollBoxes = settingsHTML !== before ? this.captureScrollPositions() : null;
+    this.setHTML('#settings-body',settingsHTML);
     if (typed != null && this.$('.prefs-in') && !this.$('.prefs-in').value) this.$('.prefs-in').value = typed;
     if (this.signatures['#settings-body'] !== before) { delete this.signatures['#dev-list']; const box = this.$('.dev-search'); if (box) box.value = this.devQuery || ''; }
     this.renderDevList();
     this.applySettingsSearch();
+    if (scrollBoxes) this.restoreScrollPositions(scrollBoxes);
   }
 
   // Suche in den Einstellungen: zeigt nur Kacheln (und in langen Kacheln nur Zeilen), deren Text alle Wörter enthält.
