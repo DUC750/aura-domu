@@ -372,6 +372,15 @@
     "0.19.50 #200 Now heading and cog stay when all tiles are hidden": [
       "tab-customise.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.51 #207 Settings scroll, #201 Home orb, #209 custom tab header text, #210 person device, #213 Security actions, #202 weather source and rain unit": [
+      "settings-scroll-position.test.mjs",
+      "home-stage-grid.test.mjs",
+      "own-tab-hero-text-206.test.mjs",
+      "persons.test.mjs",
+      "security-actions-205.test.mjs",
+      "weather-source-202.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
@@ -406,6 +415,10 @@
     "Bez zmian",
     "Wyczyść wszystkie",
     "Wyczyszczono komunikaty: {n}",
-    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać."
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.",
+    "Tekst nagłówka",
+    "Preferowane urządzenie",
+    "Dodaj akcję",
+    "Źródło pogody"
   ]
 }

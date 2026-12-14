@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.19.51
+
+- PL: **Ustawienia nie przeskakują przy zmianach stanu (#203):** gdy Home Assistant odświeża urządzenia, strona Ustawień zostaje w tym samym miejscu i da się przewinąć do ostatnich ustawień.
+- EN: **Settings no longer jump during state updates (#203):** when Home Assistant updates devices, the Settings page keeps its scroll position, so the last settings can be reached.
+- PL: **Kula na Domu zostaje u góry (#63):** gdy pod sceną jest prognoza albo komunikaty, kula zostaje w pierwszym rzędzie także na wąskich ekranach i przy menu z boku.
+- EN: **The Home orb stays at the top (#63):** with the forecast or notices below the scene, the orb stays in the first row, also on narrow screens and with the side menu.
+- PL: **Własny tekst nagłówka na własnych zakładkach (#206):** w edycji własnej zakładki z obrazkiem wybierzesz **Automatycznie**, **Własny tekst** (do 80 znaków) albo **Bez tekstu**. Ustawienie trafia do kopii zapasowej.
+- EN: **Own header text on custom tabs (#206):** when editing a custom tab with a picture, choose **Automatic**, **Custom text** (up to 80 characters) or **No text**. The setting is included in backups.
+- PL: **Wybór urządzenia osoby (#127):** gdy osoba ma kilka urządzeń (np. telefon i tablet), na zakładce Osoby wybierzesz, z którego Aura bierze baterię, ładowanie i lokalizację. Domyślnie zostaje **Automatycznie**.
+- EN: **Choose the device for each person (#127):** when a person has several devices (for example a phone and a tablet), pick on the People tab which one Aura uses for battery, charging and location. **Automatic** stays the default.
+- PL: **Akcje na Ochronie (#205):** w **Ochrona → Dostosuj → Dodaj akcję** dodasz przyciski `input_button` i `button` z Home Assistant. Każda akcja może mieć własną nazwę, ikonę i drugie stuknięcie dla potwierdzenia.
+- EN: **Actions on the Security tab (#205):** in **Security → Customise → Add action** add Home Assistant `input_button` and `button` entities. Each action can have its own name, icon and a second tap to confirm.
+- PL: **Źródło pogody i jednostka deszczu (#202):** w **Ustawienia → Dom → Dom i domownicy → Źródło pogody** wybierzesz encję pogody dla zakładki Pogoda, Domu i Ogrzewania. Opady na zakładce Pogoda są w jednostce z Home Assistanta (np. cale zamiast mm).
+- EN: **Weather source and rain unit (#202):** in **Settings → Home → Home and household → Weather source** pick the weather entity for the Weather tab, Home and Heating. Rain on the Weather tab uses the unit from Home Assistant (for example inches instead of mm).
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.50
 
 - PL: **Nagłówek „Teraz” zostaje po ukryciu wszystkich kafelków (#200):** gdy w trybie **Dostosuj** ukryjesz wszystkie kafelki „Teraz” na Domu, nagłówek z trybikiem już nie znika. Pod nim pojawia się podpowiedź „Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.”, a trybik pozwala przywrócić kafelki.
