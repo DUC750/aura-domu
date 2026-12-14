@@ -388,6 +388,11 @@
       "tab-customise.test.mjs",
       "tablet.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.53 #42 power peak tile on Energy (#215, #216)": [
+      "energy-peak-42.test.mjs",
+      "tab-customise.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
@@ -434,6 +439,12 @@
     "Brak wydarzeń tego dnia",
     "Widok kalendarza",
     "Wirtualne urządzenia",
-    "Dodaj wirtualne urządzenie"
+    "Dodaj wirtualne urządzenie",
+    "Szczyt mocy",
+    "Limit mocy (kW)",
+    "Encja limitu mocy",
+    "Koniec okresu",
+    "Długość okresu (min)",
+    "Próg ostrzeżenia (%)"
   ]
 }

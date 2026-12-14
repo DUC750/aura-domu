@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.53
+
+- PL: **Szczyt mocy na zakładce Energia (#42):** dla taryf mocowych (opłata za najwyższą średnią moc w okresie, np. 15 min). Nowy kafelek w bloku **Liczniki** pokazuje prognozę albo średnią bieżącego okresu, pasek do limitu z progiem ostrzeżenia (zielony, ostrzeżenie, powyżej limitu), poprzedni okres, najwyższy w miesiącu i czas do końca okresu. Wszystko liczy Home Assistant, Aura tylko pokazuje czujniki. Ustawisz to w **Ustawienia → Czujniki energii → Szczyt mocy** (czujniki w W, kW albo MW, limit jako liczba w kW albo encja, długość okresu, próg ostrzeżenia, opcjonalnie czujnik końca okresu) albo w YAML `energy_page.peak`. Kafelek ukryjesz i przesuniesz w trybie **Dostosuj**.
+- EN: **Power peak on the Energy tab (#42):** for capacity tariffs (you pay for the highest average power in an interval, e.g. 15 min). A new tile in the **Meters** block shows the forecast or the current interval average, a bar towards the limit with a warning mark (green, warning, over the limit), the last interval, the highest this month and the time left in the interval. Home Assistant does all the calculations, Aura only shows the sensors. Set it up in **Settings → Energy sensors → Power peak** (sensors in W, kW or MW, a limit as a number in kW or an entity, interval length, warning threshold, optional interval end sensor) or in YAML `energy_page.peak`. You can hide and move the tile in **Customise** mode.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.52
 
 - PL: **Widok miesiąca w Kalendarzu (#211):** w zakładce Kalendarz przełączysz **Lista / Miesiąc**. Strzałkami ‹ › przejdziesz do innych miesięcy, **Dziś** wraca do bieżącego, a stuknięcie dnia pokazuje jego wydarzenia. Kropki mają kolory kalendarzy, a tydzień zaczyna się od dnia ustawionego w profilu Home Assistanta. Wydarzenia pobierają się dla widocznego miesiąca, więc sprawdzisz też terminy za kilka miesięcy. Lista 14/60 dni działa jak dotąd.
