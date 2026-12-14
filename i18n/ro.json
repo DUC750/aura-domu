@@ -49,6 +49,10 @@
     "Slovakia": "Slovacia"
   },
   "strings": {
+    "Akcje": "Acțiuni",
+    "Dodaj akcję": "Adaugă o acțiune",
+    "Pytaj przed uruchomieniem": "Confirmă înainte de executare",
+    "Edytuj akcję": "Editează acțiunea",
     "Wybierz ikonę": "Alege pictograma",
     "Na pewno? Stuknij ponownie, aby usunąć": "Sigur? Atinge din nou pentru a șterge",
     "Własny obrazek": "Imagine proprie",

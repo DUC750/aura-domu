@@ -48,6 +48,10 @@
     "Slovakia": "สโลวะเกีย"
   },
   "strings": {
+    "Akcje": "การทำงาน",
+    "Dodaj akcję": "เพิ่มการทำงาน",
+    "Pytaj przed uruchomieniem": "ยืนยันก่อนเริ่มทำงาน",
+    "Edytuj akcję": "แก้ไขการทำงาน",
     "Wybierz ikonę": "เลือกไอคอน",
     "Na pewno? Stuknij ponownie, aby usunąć": "แน่ใจไหม แตะอีกครั้งเพื่อลบ",
     "Własny obrazek": "รูปของคุณ",

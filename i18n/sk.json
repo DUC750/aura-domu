@@ -52,6 +52,10 @@
     "rzeczy": "veci"
   },
   "strings": {
+    "Akcje": "Akcie",
+    "Dodaj akcję": "Pridať akciu",
+    "Pytaj przed uruchomieniem": "Potvrdiť pred spustením",
+    "Edytuj akcję": "Upraviť akciu",
     "Wybierz ikonę": "Vybrať ikonu",
     "Na pewno? Stuknij ponownie, aby usunąć": "Naozaj? Ťuknite znova na zmazanie",
     "Własny obrazek": "Vlastný obrázok",

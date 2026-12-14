@@ -48,6 +48,10 @@
     "Slovakia": "Σλοβακία"
   },
   "strings": {
+    "Akcje": "Ενέργειες",
+    "Dodaj akcję": "Προσθήκη ενέργειας",
+    "Pytaj przed uruchomieniem": "Επιβεβαίωση πριν από την εκτέλεση",
+    "Edytuj akcję": "Επεξεργασία ενέργειας",
     "Wybierz ikonę": "Επιλογή εικονιδίου",
     "Na pewno? Stuknij ponownie, aby usunąć": "Σίγουρα; Πατήστε ξανά για διαγραφή",
     "Własny obrazek": "Δική σας εικόνα",
