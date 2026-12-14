@@ -1607,7 +1607,9 @@
     "Długość okresu (min)": "Duración del intervalo (min)",
     "Próg ostrzeżenia (%)": "Umbral de aviso (%)",
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Valor no válido. Se conserva el ajuste anterior.",
-    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Elige la potencia media o una previsión de HA (W, kW, MW). Si los intervalos están desplazados, elige un sensor de fin de intervalo."
+    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Elige la potencia media o una previsión de HA (W, kW, MW). Si los intervalos están desplazados, elige un sensor de fin de intervalo.",
+    "Odbiorniki na diagramie": "Consumidores en el diagrama",
+    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Sensores de potencia de dispositivos, por ejemplo una resistencia solar, como ramas separadas de la casa. En el diagrama caben 4, el resto solo aparece como mosaicos."
   },
   "demo": {
     "Sufit": "Luz del techo",

@@ -1610,7 +1610,9 @@
     "Długość okresu (min)": "Длительность интервала (мин)",
     "Próg ostrzeżenia (%)": "Порог предупреждения (%)",
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Недопустимое значение. Сохранена прежняя настройка.",
-    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Выберите среднюю мощность или прогноз из HA (Вт, кВт, МВт). Для интервалов со смещением выберите датчик времени окончания интервала."
+    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Выберите среднюю мощность или прогноз из HA (Вт, кВт, МВт). Для интервалов со смещением выберите датчик времени окончания интервала.",
+    "Odbiorniki na diagramie": "Потребители на схеме",
+    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Датчики мощности устройств, например ТЭН от солнечных панелей, как отдельные ветви дома. На схеме помещается 4, остальные показаны только плитками."
   },
   "demo": {
     "Sufit": "Потолочный свет",

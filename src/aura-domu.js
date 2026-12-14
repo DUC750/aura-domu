@@ -471,6 +471,9 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .flow-svg .ic{fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
 .flow-svg .lb{font-size:12.5px;font-weight:500;fill:currentColor;text-anchor:middle}
 .flow-svg .sub{font-size:10.5px;font-weight:400;fill:var(--muted);text-anchor:middle}
+.flow-svg.has-devs{max-width:680px}
+.flow-dev .label ha-icon{--mdc-icon-size:17px;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs);color:var(--muted)}
+.flow-dev.active .label ha-icon{color:var(--accent)}
 .aura-dialog{border:1px solid var(--edge);border-radius:22px;background:var(--convex);box-shadow:var(--raised);color:var(--ink);padding:20px;width:min(470px,calc(100vw / var(--aura-zoom,1) - 30px));max-height:calc(100vh / var(--aura-zoom,1) - 40px);overflow:auto;box-sizing:border-box}
 .aura-dialog::backdrop{background:#16192470}
 .aura-dialog h2{margin:0 0 3px;font-size:19px;font-weight:500}
@@ -740,7 +743,8 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .sec-scene .camera-mount{fill:var(--high)}
 .sec-scene .entry-lamp{fill:var(--wash);stroke:var(--symbol)}
 .sec-hero .sec-big{font-size:clamp(34px,4.6vw,56px);font-weight:300;letter-spacing:-.06em;line-height:1.05}
-.alarm-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}.alarm-panel{padding:16px 18px;border-radius:22px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised);min-width:0}.alarm-panel[data-bad=true]{box-shadow:var(--raised),inset 0 0 0 2px var(--bad)}.alarm-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.alarm-ico{flex:none;width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:var(--concave);box-shadow:var(--sunken-sm);color:var(--good)}.alarm-ico svg{width:22px;height:22px}.alarm-panel:not([data-state=disarmed]) .alarm-ico{color:var(--accent)}.alarm-panel[data-warn=true] .alarm-ico{color:var(--warn)}.alarm-panel[data-bad=true] .alarm-ico{color:var(--bad)}.alarm-text{display:grid;gap:2px;min-width:0}.alarm-text b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.alarm-text small{color:var(--muted);font-size:12px}.alarm-state{font-size:21px;font-weight:500}.alarm-panel[data-bad=true] .alarm-state{color:var(--bad)}.alarm-panel[data-warn=true] .alarm-state{color:var(--warn)}.alarm-modes{gap:8px}.alarm-modes .preset{padding:9px 14px 9px 11px}.alarm-modes .preset:disabled[aria-pressed=true]{opacity:1}.alarm-panel .note-line{display:flex;align-items:center;gap:6px;margin:12px 0 0}.alarm-panel .note-line svg{width:15px;height:15px}.pin-show{margin:14px 0 12px;min-height:46px;display:grid;place-items:center;border-radius:16px;background:var(--concave);box-shadow:var(--sunken-sm);font-size:24px;letter-spacing:.3em;color:var(--ink)}.pin-show[data-empty=true]{font-size:14px;letter-spacing:0;color:var(--muted)}.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:0 auto}.pin-key{display:grid;place-items:center;text-align:center;padding:0;min-height:58px;border-radius:18px;font-size:22px;font-weight:500;color:var(--ink);background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised)}.pin-key:active{box-shadow:var(--sunken-sm);background:var(--concave)}.tile-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tile-chips .state-chip{background:var(--concave);box-shadow:var(--sunken-sm)}.tile-chips .state-chip.hot{color:var(--hot);font-weight:600}.tile-chips svg{width:13px;height:13px}.chip-row small{display:block;color:var(--muted);font-size:12px}.chip-opts{gap:6px;margin:4px 0 10px}.chip-opts .preset{padding:6px 10px;font-size:12px;min-height:32px}.pin-form{margin:14px 0 6px}.pin-ok{gap:7px}.pin-ok svg{width:16px;height:16px}.sec-hero[data-bad=true] .sec-big{color:var(--bad)}.sec-hero[data-warn=true] .sec-big{color:var(--warn)}
+.alarm-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}.alarm-panel{padding:16px 18px;border-radius:22px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised);min-width:0}.alarm-panel[data-bad=true]{box-shadow:var(--raised),inset 0 0 0 2px var(--bad)}.alarm-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.alarm-ico{flex:none;width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:var(--concave);box-shadow:var(--sunken-sm);color:var(--good)}.alarm-ico svg{width:22px;height:22px}.alarm-panel:not([data-state=disarmed]) .alarm-ico{color:var(--accent)}.alarm-panel[data-warn=true] .alarm-ico{color:var(--warn)}.alarm-panel[data-bad=true] .alarm-ico{color:var(--bad)}.alarm-text{display:grid;gap:2px;min-width:0}.alarm-text b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.alarm-text small{color:var(--muted);font-size:12px}.alarm-state{font-size:21px;font-weight:500}.alarm-panel[data-bad=true] .alarm-state{color:var(--bad)}.alarm-panel[data-warn=true] .alarm-state{color:var(--warn)}.alarm-modes{gap:8px}.alarm-modes .preset{padding:9px 14px 9px 11px}.alarm-modes .preset:disabled[aria-pressed=true]{opacity:1}.alarm-panel .note-line{display:flex;align-items:center;gap:6px;margin:12px 0 0}.alarm-panel .note-line svg{width:15px;height:15px}.pin-show{margin:14px 0 12px;min-height:46px;display:grid;place-items:center;border-radius:16px;background:var(--concave);box-shadow:var(--sunken-sm);font-size:24px;letter-spacing:.3em;color:var(--ink)}.pin-show[data-empty=true]{font-size:14px;letter-spacing:0;color:var(--muted)}.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:0 auto}.pin-key{display:grid;place-items:center;text-align:center;padding:0;min-height:58px;border-radius:18px;font-size:22px;font-weight:500;color:var(--ink);background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised)}.pin-key:active{box-shadow:var(--sunken-sm);background:var(--concave)}.tile-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tile-chips .state-chip{background:var(--concave);box-shadow:var(--sunken-sm)}.tile-chips .state-chip.hot{color:var(--hot);font-weight:600}.tile-chips svg{width:13px;height:13px}
+.entity .tile-chips{gap:5px;margin-top:5px}.entity .tile-chips .state-chip{font-size:11.5px;padding:3px 8px}.chip-row small{display:block;color:var(--muted);font-size:12px}.chip-opts{gap:6px;margin:4px 0 10px}.chip-opts .preset{padding:6px 10px;font-size:12px;min-height:32px}.pin-form{margin:14px 0 6px}.pin-ok{gap:7px}.pin-ok svg{width:16px;height:16px}.sec-hero[data-bad=true] .sec-big{color:var(--bad)}.sec-hero[data-warn=true] .sec-big{color:var(--warn)}
 .sec-hero .note-line{margin:2px 0 0;max-width:34ch}
 .sec-hero .state-chip{cursor:pointer;border:0;font:inherit;font-size:12px}
 .sec-hero .state-chip.hot{color:var(--warn)}
@@ -1923,7 +1927,7 @@ const EN = {
   'Stuknij ponownie, aby wyzerować':'Tap again to reset',
   'Zeruj naliczanie':'Reset counting',
   'Przywróć pełne okresy':'Restore full periods',
-  'Zużycie na karcie Energia':'Usage on the Energy card','w tym tygodniu':'this week','w tym miesiącu':'this month','w tym okresie':'this period','w tym kwartale':'this quarter','w tym roku':'this year','od {d}':'since {d}','automatycznie':'automatic','Razem':'Total','pominięte (inny okres albo podwójne liczenie): {n}':'left out (other period or counted twice): {n}','Bez wyboru Aura szuka liczników miesięcznych (np. z taryfami) i je sumuje.':'With nothing chosen, Aura looks for monthly meters (for example with tariffs) and adds them up.','Gniazdka':'Sockets','Gniazdko':'Socket','Ceny prądu':'Electricity prices','Wykres cen prądu':'Electricity price chart','nie znaleziono':'not found','Ukryj wykres':'Hide the chart','Min.':'Min','Maks.':'Max','normalnie':'normal','Ceny na jutro jeszcze niedostępne.':'Prices for tomorrow are not available yet.','Ceny na dziś i jutro z Nord Pool, Octopus Energy, Energi Data Service, ENTSO-e, Amber i podobnych integracji. Wykres pojawia się na zakładce Energia.':'Prices for today and tomorrow from Nord Pool, Octopus Energy, Energi Data Service, ENTSO-e, Amber and similar integrations. The chart shows on the Energy tab.',
+  'Zużycie na karcie Energia':'Usage on the Energy card','Odbiorniki na diagramie':'Consumers in the diagram','Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.':'Power sensors of devices, for example a PV heating rod, as separate branches of the home. The diagram fits 4, more are shown as tiles only.','w tym tygodniu':'this week','w tym miesiącu':'this month','w tym okresie':'this period','w tym kwartale':'this quarter','w tym roku':'this year','od {d}':'since {d}','automatycznie':'automatic','Razem':'Total','pominięte (inny okres albo podwójne liczenie): {n}':'left out (other period or counted twice): {n}','Bez wyboru Aura szuka liczników miesięcznych (np. z taryfami) i je sumuje.':'With nothing chosen, Aura looks for monthly meters (for example with tariffs) and adds them up.','Gniazdka':'Sockets','Gniazdko':'Socket','Ceny prądu':'Electricity prices','Wykres cen prądu':'Electricity price chart','nie znaleziono':'not found','Ukryj wykres':'Hide the chart','Min.':'Min','Maks.':'Max','normalnie':'normal','Ceny na jutro jeszcze niedostępne.':'Prices for tomorrow are not available yet.','Ceny na dziś i jutro z Nord Pool, Octopus Energy, Energi Data Service, ENTSO-e, Amber i podobnych integracji. Wykres pojawia się na zakładce Energia.':'Prices for today and tomorrow from Nord Pool, Octopus Energy, Energi Data Service, ENTSO-e, Amber and similar integrations. The chart shows on the Energy tab.',
   'Przewiń zakładki w lewo':'Scroll tabs left','Przewiń zakładki w prawo':'Scroll tabs right',
   'Kalendarz koszy':'Bin calendar','Dzisiejszy odbiór':'Today’s collection','Cały dzień':'All day','do {t}':'until {t}','Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.':'After this time Aura shows the next collection instead of today’s.','Kalendarze koszy':'Bin calendars','Temperatura na zewnątrz':'Outdoor temperature','Źródło pogody':'Weather source','Prognoza dla zakładki Pogoda, Domu i Ogrzewania, np. inna stacja albo inny dostawca. Automatycznie: pierwsza dostępna pogoda z HA.':'Forecast for the Weather tab, Home and Heating, for example another station or provider. Automatic: the first available weather in HA.','z prognozy pogody':'from the weather forecast','Dom i domownicy':'Home and household','Zamiast YAML. Zapis: Twoje konto HA, wszystkie urządzenia.':'Instead of YAML. Saved to your HA account, all devices.','Przyciski pod kulą na Domu: sceny, skrypty, światła, przełączniki. Nazwę zmienisz w oknie urządzenia.':'Buttons under the orb on Home: scenes, scripts, lights, switches. Change the name in the device window.','Teraz: wszystkie pokoje. Zakładka Pokoje zawsze pokazuje wszystkie.':'Now: all rooms. The Rooms tab always shows all of them.','Wybierz pokoje':'Choose rooms','Wybierz osoby':'Choose people','Wybierz kalendarze':'Choose calendars','To urządzenie jest w Aurze tylko do podglądu.':'This device is view-only in Aura.','Kalendarze':'Calendars','Szybkie akcje':'Quick actions','Pokoje na Domu':'Rooms on Home','Najwyżej {n} pozycji.':'At most {n} items.','Pozwól sterować':'Allow control','Tylko podgląd':'View only','Licz w ocenie Ochrony':'Count in Security status','Nie licz w ocenie Ochrony':'Don’t count in Security status','Wszystkie osoby z Home Assistant':'All people from Home Assistant','Wszystkie kalendarze':'All calendars','Zwykle wystarczy jeden. Kilka wybierz tylko, gdy gmina ma osobny kalendarz dla każdego kosza.':'One is usually enough. Pick several only if your council has a separate calendar for each bin.',
   'Ikona':'Icon','Np. urodziny, spotkanie. Oddziel przecinkami. Wydarzenie z którymkolwiek słowem w nazwie nie pokaże się w Aurze.':'For example birthday, meeting. Separate with commas. An event with any of these words in its name won’t show in Aura.','Ukryj wydarzenia ze słowami':'Hide events with these words','Zapisano':'Saved','Scena':'Scene','Relaks':'Relax','Film':'Movie','Dzień':'Day','Wyjście':'Leaving','Ciepło':'Warmth','Ogród':'Garden','Start':'Start',
@@ -2232,7 +2236,7 @@ const PREF_CLEAN = {
   entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','nosec','power','icon','batmute','nolamp','central_heat','chips']) : undefined,
   rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','pos','hidden']) : undefined,
   cameras:(id,v)=>id.length <= 300 && typeof v === 'string' && /^camera\.[a-z0-9_]+$/.test(v) ? v : undefined,
-  energy:(id,v)=>['grid_power','solar_power','battery_power','battery_soc','home_power','usage_energy','invert',...SPLIT_POWER_KEYS].includes(id) ? (refList(v) ? v : undefined)
+  energy:(id,v)=>['grid_power','solar_power','battery_power','battery_soc','home_power','usage_energy','flow_devices','invert',...SPLIT_POWER_KEYS].includes(id) ? (refList(v) ? v : undefined)
     : id.startsWith('peak_') && Object.hasOwn(PEAK_KEYS,id.slice(5)) ? (peakRef(v,id.slice(5)) || undefined)
     : id.startsWith('peak_') && Object.hasOwn(PEAK_FIELDS,id.slice(5)) ? (PEAK_FIELDS[id.slice(5)].valid(v) ? v : undefined)
     : id === 'ev' ? (v === false ? v : Array.isArray(v) && v.length <= 10 && v.every(x=>isObj(x) && ['soc','power','range','charging'].every(k=>x[k] == null || typeof x[k] === 'string' && ENTITY_REF.test(x[k])) && (x.name == null || typeof x.name === 'string' && x.name.length <= 60)) ? v : undefined)
@@ -3092,9 +3096,13 @@ const COST_SENSORS = {cost_today:'Koszt prądu dziś',cost_month:'Koszt prądu w
 const SPLIT_POWER = {grid_import_power:{label:'Sieć – pobór (moc)',glyph:'pylon',max:10,split:true},grid_export_power:{label:'Sieć – oddawanie (moc)',glyph:'pylon',max:10,split:true},
   battery_discharge_power:{label:'Magazyn – rozładowanie (moc)',glyph:'bolt',max:10,split:true},battery_charge_power:{label:'Magazyn – ładowanie (moc)',glyph:'bolt',max:10,split:true}};
 const SPLIT_POWER_KEYS = Object.keys(SPLIT_POWER);
+// #40: na diagramie mieści się 4 odbiorników, kolejne są tylko kafelkami
+const FLOW_DEVICES_MAX = 8, FLOW_DIAGRAM_MAX = 4;
 const ENERGY_KEYS = {grid_power:{label:'Sieć – moc',glyph:'pylon',max:10},solar_power:{label:'Panele – moc',glyph:'sun',max:10},battery_power:{label:'Magazyn – moc',glyph:'bolt',max:10},
   battery_soc:{label:'Magazyn – naładowanie',glyph:'bolt',max:10,soc:true},home_power:{label:'Pobór domu',glyph:'home',max:10,multi:true},
-  usage_energy:{label:'Zużycie na karcie Energia',glyph:'bolt',max:10,multi:true,kwh:true}};
+  usage_energy:{label:'Zużycie na karcie Energia',glyph:'bolt',max:10,multi:true,kwh:true},
+  // #40: własne odbiorniki (np. grzałka PV) jako osobne gałęzie domu na diagramie
+  flow_devices:{label:'Odbiorniki na diagramie',glyph:'device',max:FLOW_DEVICES_MAX,multi:true,noflip:true,note:'Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.'}};
 // osobne czujniki w Ustawieniach zaraz pod swoim zwykłym czujnikiem (sieć, magazyn)
 // #42: szczyt mocy (taryfy mocowe, np. najwyższa średnia z 15 min): Aura tylko pokazuje czujniki z HA i niczego nie liczy.
 // #42: płaskie ustawienia konta mają pierwszeństwo przed energy_page.peak.
@@ -3119,7 +3127,7 @@ const peakEnd = row => {
   return Number.isFinite(+date) && date.toISOString().startsWith(s.slice(0,10)) ? Date.parse(s) : NaN;
 };
 
-const ENERGY_ORDER = ['grid_power','grid_import_power','grid_export_power','solar_power','battery_power','battery_discharge_power','battery_charge_power','battery_soc','home_power','usage_energy'];
+const ENERGY_ORDER = ['grid_power','grid_import_power','grid_export_power','solar_power','battery_power','battery_discharge_power','battery_charge_power','battery_soc','home_power','usage_energy','flow_devices'];
 Object.assign(ENERGY_KEYS,SPLIT_POWER);
 // Prognoza PV (#38): czujniki z Forecast.Solar, Open-Meteo Solar Forecast i Solcast, po translation_key albo końcówce
 // entity_id. Kilka wpisów Forecast.Solar / Open-Meteo (np. dwie połacie dachu) sumujemy; Solcast liczy wszystkie
@@ -3882,7 +3890,9 @@ class AuraDomu extends HTMLElement {
   // #188: chipy innych encji pod wartością (np. opóźnienie obok odjazdu); bez odczytu znikają, przy 0 opcjonalnie też
   tileChips(id) {
     const list = this.prefs().entities[id]?.chips;
-    if (!Array.isArray(list)) return '';
+    return Array.isArray(list) ? this.chipsHTML(list) : '';
+  }
+  chipsHTML(list) {
     const out = list.map(c=>{
       const r = this.row(c.e);
       if (!r || !available(r)) return '';
@@ -5768,7 +5778,7 @@ class AuraDomu extends HTMLElement {
       ${this.canHeat(row) || own.central_heat != null ? `<p class="note-line">${T('Część centralnego ogrzewania')}</p><div class="modes">${btn('ed-central-heat',T('Automatycznie'),'',own.central_heat == null)}${btn('ed-central-heat',T('Tak'),'yes',own.central_heat === true)}${btn('ed-central-heat',T('Nie'),'no',own.central_heat === false)}</div>` : ''}
       ${kinds.length ? `<p class="note-line">${T('Kategoria')}</p><div class="modes">${btn('ed-kind',T('Automatycznie'),'',!row.kind)}${kinds.map(k=>btn('ed-kind',T(KIND_LABEL[k]),k,row.kind === k)).join('')}</div>${cover && now === 'vehicle' && row.kind ? hint('Części samochodu są zawsze chronione. Jeśli to nie jest część samochodu, wybierz „To nie jest samochód”.') : ''}${cover && ['gate','door'].includes(now) && row.kind && row.kind !== now ? hint('Dla bezpieczeństwa Aura nadal chroni to urządzenie jak bramę lub drzwi. Wskazuje na to Home Assistant albo konfiguracja karty. Jeśli to na pewno roleta, popraw klasę w Home Assistant, listę „locks” albo „type”.') : ''}${needs === 'kind' ? hint('Aura nie wie, czym jest to urządzenie. Wybierz kategorię „Światło” albo „Wentylator”, żeby pokazać je w pokoju.') : ''}` : ''}
       <p class="note-line">${T('Ikona')}</p>${this.pickButton('devicon','devicon-pick',row.id)}
-      ${this.isAddedTile(row.id) || Array.isArray(own.chips) ? this.chipEditor(row.id,own.chips) : ''}
+      ${this.isAddedTile(row.id) || Array.isArray(own.chips) || this.energyDeviceIds().has(row.id) ? this.chipEditor(row.id,own.chips) : ''}
       ${row.domain === 'switch' && this.socketPowerOptions(row.id).length > 1 ? `<p class="note-line">${T('Czujnik mocy')}</p>${this.pickButton('sockpow','sockpow-pick',row.id)}` : ''}
       ${rooms.length ? `<p class="note-line">${T('Pokój')}</p>${needs === 'room' ? hint('Wybierz pokój. Bez niego to urządzenie nie pojawi się na pulpicie.') : ''}${this.pickButton('room',`ed-room${needs === 'room' ? ' need' : ''}`,row.id)}` : ''}
       ${cover && this.coverKindOf(row) === 'shade' && (Number(row.attrs.supported_features) & 4) > 0 ? `<p class="note-line">${T('Przyciski pozycji na kafelku (najwyżej 4)')}</p><div class="modes">${COVER_PRESET_OPTIONS.map(n=>btn('ed-preset',`${n}%`,String(n),this.coverPresets(row.id).includes(n))).join('')}${Array.isArray(own.presets) ? btn('ed-preset',T('Domyślne'),'reset',false) : ''}</div>` : ''}
@@ -7921,7 +7931,7 @@ class AuraDomu extends HTMLElement {
     const glyph = this.prefs().entities[row.id]?.icon || item.glyph || (item.type && sensorGlyph[item.type]) || classGlyph(row) || glyphFor[row.domain];
     const off = !available(row);
     return `<article class="entity${dimmable ? ' has-dim' : ''}${item.tileClass ? ' ' + item.tileClass : ''}" data-on="${isOn}" data-warn="${Boolean(warn) && !off}" data-off="${off}"><button class="entity-main" data-act="details" data-id="${item.open ? escapeHTML(item.open) : id}" title="${id}">
-      <span class="entity-icon">${icon(glyph)}</span><span class="entity-text"><span class="entity-name">${label}</span><span class="entity-state">${escapeHTML(item.state || this.stateText(row))}</span></span></button>
+      <span class="entity-icon">${icon(glyph)}</span><span class="entity-text"><span class="entity-name">${label}</span><span class="entity-state">${escapeHTML(item.state || this.stateText(row))}</span>${item.chips || ''}</span></button>
       ${extra}${canToggle ? `<button class="toggle" data-act="toggle" data-id="${id}" aria-label="${T('Zasilanie')} · ${label}" aria-pressed="${row.state === 'on'}" ${this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}</button>` : ''}
       ${dimmable ? `<input class="dim" type="range" min="1" max="100" value="${Math.round(row.attrs.brightness / 2.55)}" data-id="${id}" aria-label="${T('Jasność')} · ${label}">` : ''}</article>`;
   }
@@ -9254,6 +9264,21 @@ class AuraDomu extends HTMLElement {
       return {gas,water,devices};
     });
   }
+  // #40: odbiorniki na diagramie przepływu: `energy_page.flow_devices` ({name, power, icon} albo sama encja) i wybór
+  // w Ustawieniach → Czujniki energii. Ta sama encja w obu: nazwa i ikona z YAML.
+  flowDevices() {
+    return this.memo('flowDevices',()=>{
+      const e = this.config?.energy_page || this.config?.energy || {}, seen = new Set(), out = [];
+      const ref = v => typeof v === 'string' && /^(sensor|input_number|number)\.[a-z0-9_]+$/.test(v) ? v : null;
+      const add = (id,name,glyph) => { if (!id || seen.has(id)) return; seen.add(id); out.push({id,name:typeof name === 'string' && name.trim() ? name.trim().slice(0,60) : null,icon:typeof glyph === 'string' && ownIconOk(glyph) ? glyph : null}); };
+      for (const d of Array.isArray(e.flow_devices) ? e.flow_devices : []) isObj(d) ? add(ref(d.power || d.entity),d.name,d.icon) : add(ref(d));
+      for (const id of strList(this.prefs().energy.flow_devices)) add(ref(id));
+      return out.slice(0,FLOW_DEVICES_MAX).map(d=>{
+        const row = this.row(d.id);
+        return {...d,name:d.name || (row ? this.labelFor(row) : d.id),icon:d.icon || this.prefs().entities[d.id]?.icon || 'bolt'};
+      });
+    });
+  }
   // liczniki wody z panelu Energia HA (bez duplikatów)
   energyWaterSources() {
     const seen = new Set();
@@ -9291,12 +9316,25 @@ class AuraDomu extends HTMLElement {
       const state = [`${T('dziś')} ${d.today == null ? '—' : format(d.today,'kWh')}`,d.now !== undefined && fmtW(d.now)].filter(Boolean).join(' · ');
       const label = d.row ? (d.name || this.energyName(d.row)) : (d.name || d.stat);
       const html = d.row
-        ? this.entityTile(d.row,{name:label,glyph:'bolt',toggle:false,state})
+        ? this.entityTile(d.row,{name:label,glyph:'bolt',toggle:false,state,chips:this.energyChips(d.row.id)})
         : `<article class="entity"><div class="entity-main"><span class="entity-icon">${icon('bolt')}</span><span class="entity-text"><span class="entity-name">${escapeHTML(label)}</span><span class="entity-state">${escapeHTML(state)}</span></span></div></article>`;
       return {key:`edev:${d.stat}`,label:this.displayText(label),html};
     });
   }
   energyDeviceTiles(day) { return this.energyDeviceItems(day).map(x=>x.html).join(''); }
+  // #40: YAML `extra` (encja albo lista, do 3) najpierw, potem chipy z okna urządzenia; bez odczytu znikają
+  energyChips(id,extra) {
+    const own = Array.isArray(this.prefs().entities[id]?.chips) ? this.prefs().entities[id].chips : [];
+    const yaml = (Array.isArray(extra) ? extra : [extra]).filter(v=>typeof v === 'string' && ENTITY_REF.test(v) && !v.includes('#')).map(e=>({e}));
+    const seen = new Set();
+    return this.chipsHTML([...yaml,...own].filter(c=>!seen.has(c.e) && seen.add(c.e)).slice(0,3));
+  }
+  // encje kafelków urządzeń energii: w ich oknie są chipy (dodatkowy odczyt) jak na kafelkach Domu
+  energyDeviceIds() {
+    const e = this.config?.energy_page || this.config?.energy || {};
+    const ids = (Array.isArray(e.devices) ? e.devices : []).map(d=>this.row(d?.today) ? d.today : this.row(d?.power) ? d.power : null);
+    return new Set([...ids,...this.energyExtras().devices.map(d=>d.stat)].filter(Boolean));
+  }
   watts(id) {
     const row = this.row(id), unit = fold(row?.attrs.unit_of_measurement || 'W');
     if (!available(row) || !(unit in POWER_UNIT) || !Number.isFinite(Number(row.state))) return null;
@@ -9514,7 +9552,8 @@ class AuraDomu extends HTMLElement {
       const mixed = withPower.some(e=>e.charger) && withPower.some(e=>!e.charger);
       ev = mixed || withPower.some(e=>e.power == null) ? null : withPower.reduce((a,e)=>a + e.power,0);
     }
-    return {grid:gridNow,solar,battery,batteries,home:home ?? null,soc:soc ?? null,evs,ev,src};
+    const devices = this.flowDevices().map(d=>({...d,power:this.watts(d.id)}));
+    return {grid:gridNow,solar,battery,batteries,home:home ?? null,soc:soc ?? null,evs,ev,devices,src};
   }
   // energia dziś: zmiana statystyk HA od północy (recorder/statistic_during_period), odświeżana co 5 min
   async loadEnergyDay() {
@@ -9629,10 +9668,17 @@ class AuraDomu extends HTMLElement {
     if (!now || this.config?.energy_flow === false) return null;
     const src = now.src;
     const hasEv = now.ev !== undefined;
-    if (!src.solar.length && !src.battery.length && !hasEv) return null;
+    // #40: odbiorniki jako gałęzie domu (najwyżej FLOW_DIAGRAM_MAX, kolejne tylko na kafelkach)
+    const devs = (now.devices || []).slice(0,FLOW_DIAGRAM_MAX);
+    if (!src.solar.length && !src.battery.length && !hasEv && !devs.length) return null;
     const C = {grid:'var(--accent)',solar:'var(--warn)',battery:'var(--good)',home:'var(--hot)',ev:'var(--accent)'};
     const pos = {grid:[52,118],home:[288,118],solar:[170,34],battery:[170,202],ev:[288,206]}, hub = [170,118];
     const seg = {grid:`M74 118H162`,home:`M178 118H266`,solar:`M170 56V110`,battery:`M170 180V126`,ev:`M288 140V184`};
+    devs.forEach((d,i)=>{
+      const k = `d${i}`, y = Math.round(118 + (i - (devs.length - 1) / 2) * 64);
+      C[k] = 'var(--hot)'; pos[k] = [400,y];
+      seg[k] = y === 118 ? `M310 118H382` : `M309 ${118 + Math.sign(y - 118) * 6}C346 ${118 + Math.sign(y - 118) * 6} 348 ${y} 383 ${y}`;
+    });
     const tempo = w => Math.round(Math.max(.8,Math.min(5,6 - Math.log10(Math.max(1,Math.abs(w))) * 1.2)) * 4) / 4;
     // kierunek względem ścieżki: +1 = jak narysowana (do środka / do domu), −1 = odwrotnie, 0 = brak przepływu, null = brak odczytu
     const flows = {home:now.home};
@@ -9640,6 +9686,7 @@ class AuraDomu extends HTMLElement {
     if (src.solar.length) flows.solar = now.solar;
     if (src.battery.length) flows.battery = now.battery;
     if (hasEv) flows.ev = now.ev;
+    devs.forEach((d,i)=>{ flows[`d${i}`] = d.power; });
     const line = key => {
       const w = flows[key], dir = w == null ? null : Math.abs(w) < 5 ? 0 : w > 0 ? 1 : -1;
       if (!dir) return `<path class="ln${dir === null ? ' off' : ''}" d="${seg[key]}"/>`;
@@ -9648,18 +9695,29 @@ class AuraDomu extends HTMLElement {
       return `<path class="ln" d="${seg[key]}" style="stroke:${C[key]};stroke-opacity:.35"/>${dots}`;
     };
     const glyph = {grid:'pylon',home:'home',solar:'sun',battery:'battery',ev:'car'};
-    const node = key => { const [x,y] = pos[key]; return `<circle class="nd" cx="${x}" cy="${y}" r="21"/><g transform="translate(${x - 10.8} ${y - 10.8}) scale(.9)" style="color:${C[key]}"><path class="ic" d="${glyphs[glyph[key]]}"/></g>`; };
+    devs.forEach((d,i)=>{ glyph[`d${i}`] = d.icon; });
+    const node = key => {
+      const [x,y] = pos[key], dev = key[0] === 'd' && key !== 'home', r = dev ? 16 : 21, g = glyph[key];
+      // ikona MDI z YAML rysuje Home Assistant (<ha-icon>), reszta to własne symbole karty
+      const ic = OWN_ICON_MDI.test(g) ? `<foreignObject x="${x - 9}" y="${y - 9}" width="18" height="18"><ha-icon icon="${escapeHTML(g)}" style="--mdc-icon-size:18px;display:flex;color:${C[key]}"></ha-icon></foreignObject>`
+        : `<g transform="translate(${x - r * .514} ${y - r * .514}) scale(${(r * .0428).toFixed(3)})" style="color:${C[key]}"><path class="ic" d="${glyphs[g] || glyphs.bolt}"/></g>`;
+      return `<circle class="nd" cx="${x}" cy="${y}" r="${r}"/>${ic}`;
+    };
     const keys = Object.keys(flows);
     const labelAt = {grid:[52,156],home:hasEv ? [288,74] : [288,156],solar:[226,30],battery:hasEv ? [170,238] : [226,198],ev:[288,244]};
-    const html = `<svg class="flow-svg" viewBox="0 0 340 ${hasEv ? 266 : 236}" role="img" aria-label="">${keys.map(line).join('')}<circle cx="${hub[0]}" cy="${hub[1]}" r="4" fill="currentColor" fill-opacity=".3"/>${keys.map(node).join('')}
+    devs.forEach((d,i)=>{ labelAt[`d${i}`] = [400,pos[`d${i}`][1] + 29]; });
+    const height = Math.max(hasEv ? 266 : 236,...devs.map((d,i)=>pos[`d${i}`][1] + 48));
+    const html = `<svg class="flow-svg${devs.length ? ' has-devs' : ''}" viewBox="0 0 ${devs.length ? 452 : 340} ${height}" role="img" aria-label="">${keys.map(line).join('')}<circle cx="${hub[0]}" cy="${hub[1]}" r="4" fill="currentColor" fill-opacity=".3"/>${keys.map(node).join('')}
       ${keys.map(k=>{ const [x,y] = labelAt[k]; return `<text class="lb" x="${x}" y="${y}" data-k="${k}"></text><text class="sub" x="${x}" y="${y + 14}" data-k="${k}-s"></text>`; }).join('')}</svg>`;
     const name = {grid:'Sieć',home:'Dom',solar:'Fotowoltaika',battery:'Magazyn energii',ev:'Samochód'};
     const sub = {grid:now.grid == null || Math.abs(now.grid) < 5 ? T('Sieć') : T(now.grid > 0 ? 'pobór z sieci' : 'oddawanie do sieci'),home:T('Dom'),solar:T('Fotowoltaika'),
       battery:now.soc != null ? `${format(now.soc)}% · ${T(now.battery == null || Math.abs(now.battery) < 5 ? 'Magazyn energii' : now.battery > 0 ? 'rozładowanie' : 'ładowanie')}` : T('Magazyn energii'),
       ev:(()=>{ const e = (now.evs || []).find(x=>x.soc != null); return e ? `${format(e.soc)}% · ${T(e.charging ? 'ładuje' : 'Samochód')}` : T('Samochód'); })()};
+    const cut = t => { const a = Array.from(t); return a.length > 14 ? `${a.slice(0,13).join('')}…` : t; };
+    devs.forEach((d,i)=>{ name[`d${i}`] = d.name; sub[`d${i}`] = cut(this.displayText(d.name)); });
     const labels = {};
     for (const k of keys) { labels[k] = fmtW(flows[k] == null ? null : Math.abs(flows[k])); labels[`${k}-s`] = sub[k]; }
-    labels.aria = keys.map(k=>`${T(name[k])} ${labels[k]}${labels[`${k}-s`] !== T(name[k]) ? ` (${labels[`${k}-s`]})` : ''}`).join(', ');
+    labels.aria = keys.map(k=>`${k[0] === 'd' && k !== 'home' ? this.displayText(name[k]) : T(name[k])} ${labels[k]}${labels[`${k}-s`] !== T(name[k]) ? ` (${labels[`${k}-s`]})` : ''}`).join(', ');
     return {html,labels};
   }
   // wpisanie liczb do narysowanego diagramu
@@ -9695,6 +9753,11 @@ class AuraDomu extends HTMLElement {
         now.battery !== undefined && ['Moc',now.battery == null ? '—' : `${fmtW(Math.abs(now.battery))}${dir ? ` · ${T(dir)}` : ''}`],
         day.charge !== undefined && ['Naładowano dziś',kwh(day.charge)],day.discharge !== undefined && ['Oddano z magazynu dziś',kwh(day.discharge)],
         ...(now.batteries.length > 1 ? now.batteries.map((b,i)=>[b.name || T('Magazyn {n}',{n:i + 1}),`${b.soc == null ? '—' : `${format(b.soc)}%`}${b.power != null && b.power !== undefined ? ` · ${fmtW(b.power)}` : ''}`]) : [])],dir === 'ładowanie')});
+    }
+    // #40: odbiorniki z diagramu (i te, które się na nim nie mieszczą)
+    for (const d of now.devices || []) {
+      const label = this.displayText(d.name), active = d.power != null && d.power >= 5;
+      out.push({key:`flow:dev:${d.id}`,label,html:`<article class="tile flow-dev${active ? ' active' : ''}"><span class="label">${ownIcon(d.icon)}${escapeHTML(label)}</span><div class="card-body"><span class="big-value">${escapeHTML(d.power == null ? '—' : fmtW(Math.abs(d.power)))}</span></div></article>`});
     }
     return [...out,...evFlow(now.evs)];
   }
@@ -9966,11 +10029,11 @@ class AuraDomu extends HTMLElement {
       waterFromStats && {key:'eng:water_stats',label:T('Woda dziś'),html:tile('water','Woda dziś',waterFromStats.text,[waterFromStats.cost && ['Koszt',waterFromStats.cost]])},
       r('water_yday') && {key:'eng:water_yday',label:T('Woda wczoraj'),html:tile('water','Woda wczoraj',val('water_yday'),[r('water_cost') && ['Woda',money(r('water_cost'))],r('sewer_cost') && ['Ścieki',money(r('sewer_cost'))],r('water_reading') && ['Odczyt',val('water_reading')]])},
     ].filter(Boolean);
-    const cfgDevices = (e.devices || []).map(d=>{
-      const todayRow = this.row(d.today), power = this.row(d.power);
+    const cfgDevices = (Array.isArray(e.devices) ? e.devices : []).map(d=>{
+      const todayRow = this.row(d?.today), power = this.row(d?.power);
       if (!todayRow && !power) return null;
       const row = todayRow || power, name = d.name || this.energyName(row);
-      const html = this.entityTile(row,{name,glyph:'bolt',toggle:false,state:[todayRow && `${T('dziś')} ${this.stateText(todayRow)}`,power && this.stateText(power)].filter(Boolean).join(' · ')});
+      const html = this.entityTile(row,{name,glyph:'bolt',toggle:false,state:[todayRow && `${T('dziś')} ${this.stateText(todayRow)}`,power && this.stateText(power)].filter(Boolean).join(' · '),chips:this.energyChips(row.id,d.extra)});
       return {key:`edev:${row.id}`,label:this.displayText(name),html};
     }).filter(Boolean);
     const devItems = [...cfgDevices,...this.energyDeviceItems(today)];
@@ -9980,7 +10043,7 @@ class AuraDomu extends HTMLElement {
     void this.loadEnergyPrefs();
     // przepływ z panelu Energia: gdy dom ma fotowoltaikę, magazyn albo czujniki mocy w panelu, albo gdy nie ma własnej `energy_page`
     const src = this.energySources();
-    const flowWanted = src && (src.solar.length || src.battery.length || src.home || src.grid.some(g=>g.power) || !(this.config?.energy_page || this.config?.energy)) || this.evList().length > 0;
+    const flowWanted = src && (src.solar.length || src.battery.length || src.home || src.grid.some(g=>g.power) || !(this.config?.energy_page || this.config?.energy) || this.flowDevices().length) || this.evList().length > 0;
     const flowItems = flowWanted ? this.energyFlowItems(tile) : [];
     const diagram = flowWanted ? this.energyDiagram(now) : null;
     // bez czujnika mocy sieci i domu nie da się pokazać bieżącego zużycia: podpowiedź zamiast samego „—”
@@ -13002,17 +13065,17 @@ class AuraDomu extends HTMLElement {
     const flipped = new Set([...strList(this.config?.energy_page?.invert),...strList(E.invert)]);
     const detected = new Set(Object.values(this.detectedEnergySensors()).filter(Boolean));
     const fromHA = {grid_power:src.grid.map(g=>g.power?.rate),solar_power:src.solar.map(x=>x.power?.rate),battery_power:src.battery.map(b=>b.power?.rate),battery_soc:src.battery.map(b=>b.soc),home_power:[src.home?.power?.rate],usage_energy:this.usageEnergy({auto:true})?.ids || [],
-      grid_import_power:src.grid.map(g=>g.power?.from),grid_export_power:src.grid.map(g=>g.power?.to),battery_discharge_power:src.battery.map(b=>b.power?.from),battery_charge_power:src.battery.map(b=>b.power?.to)};
+      grid_import_power:src.grid.map(g=>g.power?.from),grid_export_power:src.grid.map(g=>g.power?.to),battery_discharge_power:src.battery.map(b=>b.power?.from),battery_charge_power:src.battery.map(b=>b.power?.to),flow_devices:[]};
     // osobne czujniki (pobór/oddawanie, ładowanie/rozładowanie) tylko, gdy są w użyciu albo po stuknięciu przycisku
     const splitUsed = SPLIT_POWER_KEYS.some(k=>strList(E[k]).length || fromHA[k].some(Boolean)), splitOpen = splitUsed || Boolean(this.energySplit);
     const energyRows = ENERGY_ORDER.map(key=>[key,ENERGY_KEYS[key]]).filter(([,def])=>!def.split || splitOpen).map(([key,def])=>{
       const own = strList(E[key]), list = own.length ? own : fromHA[key].filter(Boolean);
       const items = list.map(id=>{
-        const r = this.row(id), name = escapeHTML(r ? this.labelFor(r) : id), val = !available(r) ? T('Brak odczytu') : def.soc ? `${format(r.state)}%` : def.kwh ? this.meterText(r) : fmtW(this.powerOf({rate:id,inv:!def.split && flipped.has(id)}));
-        return `<span class="energy-pick"><span>${name}<small>${escapeHTML(val)}${own.length || detected.has(id) ? '' : ` · ${escapeHTML(T(def.kwh ? 'automatycznie' : 'z panelu Energia HA'))}`}</small></span>${def.soc || def.kwh || def.split ? '' : `<button class="round" data-act="energy-flip" data-id="${escapeHTML(id)}" aria-pressed="${flipped.has(id)}" aria-label="${escapeHTML(T('Odwróć kierunek: {n}',{n:r ? this.labelFor(r) : id}))}">⇅</button>`}${own.length ? `<button class="round" data-act="energy-del" data-key="${key}" data-id="${escapeHTML(id)}" aria-label="${escapeHTML(T('Usuń: {n}',{n:r ? this.labelFor(r) : id}))}">×</button>` : ''}</span>`;
+        const r = this.row(id), name = escapeHTML(r ? this.labelFor(r) : id), val = !available(r) ? T('Brak odczytu') : def.soc ? `${format(r.state)}%` : def.kwh ? this.meterText(r) : def.noflip ? fmtW(this.watts(id)) : fmtW(this.powerOf({rate:id,inv:!def.split && flipped.has(id)}));
+        return `<span class="energy-pick"><span>${name}<small>${escapeHTML(val)}${own.length || detected.has(id) ? '' : ` · ${escapeHTML(T(def.kwh ? 'automatycznie' : 'z panelu Energia HA'))}`}</small></span>${def.soc || def.kwh || def.split || def.noflip ? '' : `<button class="round" data-act="energy-flip" data-id="${escapeHTML(id)}" aria-pressed="${flipped.has(id)}" aria-label="${escapeHTML(T('Odwróć kierunek: {n}',{n:r ? this.labelFor(r) : id}))}">⇅</button>`}${own.length ? `<button class="round" data-act="energy-del" data-key="${key}" data-id="${escapeHTML(id)}" aria-label="${escapeHTML(T('Usuń: {n}',{n:r ? this.labelFor(r) : id}))}">×</button>` : ''}</span>`;
       }).join('');
       const sum = def.kwh ? this.usageEnergy() : null;
-      const note = def.kwh ? `<small>${escapeHTML(sum ? `${T('Razem')}: ${[format(sum.kwh,'kWh'),sum.label].filter(Boolean).join(' · ')}${sum.skipped ? ` · ${T('pominięte (inny okres albo podwójne liczenie): {n}',{n:sum.skipped})}` : ''}` : own.length ? T('Brak odczytu') : T('Bez wyboru Aura szuka liczników miesięcznych (np. z taryfami) i je sumuje.'))}</small>` : '';
+      const note = def.kwh ? `<small>${escapeHTML(sum ? `${T('Razem')}: ${[format(sum.kwh,'kWh'),sum.label].filter(Boolean).join(' · ')}${sum.skipped ? ` · ${T('pominięte (inny okres albo podwójne liczenie): {n}',{n:sum.skipped})}` : ''}` : own.length ? T('Brak odczytu') : T('Bez wyboru Aura szuka liczników miesięcznych (np. z taryfami) i je sumuje.'))}</small>` : def.note ? `<small>${escapeHTML(T(def.note))}</small>` : '';
       return `<div class="energy-key">${icon(def.glyph)}<div><b>${escapeHTML(T(def.label))}</b>${items || `<small>—</small>`}${note}</div>${def.multi || own.length < def.max ? `<button class="mini" data-act="energy-add" data-key="${key}" aria-haspopup="dialog">${def.multi && own.length ? T('Edytuj') : `+ ${T('Dodaj')}`}</button>` : ''}</div>`;
     }).join('');
     const rateOptions = this.rateOptionsHTML();

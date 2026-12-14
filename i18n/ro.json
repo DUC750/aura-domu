@@ -1608,7 +1608,9 @@
     "Długość okresu (min)": "Durata intervalului (min)",
     "Próg ostrzeżenia (%)": "Prag de avertizare (%)",
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Valoare nevalidă. S-a păstrat setarea anterioară.",
-    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Alege puterea medie sau o prognoză din HA (W, kW, MW). Pentru intervale decalate, alege un senzor pentru sfârșitul intervalului."
+    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Alege puterea medie sau o prognoză din HA (W, kW, MW). Pentru intervale decalate, alege un senzor pentru sfârșitul intervalului.",
+    "Odbiorniki na diagramie": "Consumatori în diagramă",
+    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Senzori de putere ai dispozitivelor, de exemplu o rezistență fotovoltaică, ca ramuri separate ale casei. În diagramă încap 4, restul apar doar ca plăci."
   },
   "demo": {
     "Sufit": "Plafonieră",

@@ -1607,7 +1607,9 @@
     "Długość okresu (min)": "Διάρκεια διαστήματος (λεπτά)",
     "Próg ostrzeżenia (%)": "Όριο προειδοποίησης (%)",
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Μη έγκυρη τιμή. Διατηρήθηκε η προηγούμενη ρύθμιση.",
-    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Επιλέξτε μέση ισχύ ή πρόβλεψη από το HA (W, kW, MW). Για μετατοπισμένα διαστήματα επιλέξτε αισθητήρα λήξης διαστήματος."
+    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Επιλέξτε μέση ισχύ ή πρόβλεψη από το HA (W, kW, MW). Για μετατοπισμένα διαστήματα επιλέξτε αισθητήρα λήξης διαστήματος.",
+    "Odbiorniki na diagramie": "Καταναλωτές στο διάγραμμα",
+    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Αισθητήρες ισχύος συσκευών, για παράδειγμα θερμαντική αντίσταση φωτοβολταϊκών, ως ξεχωριστοί κλάδοι του σπιτιού. Στο διάγραμμα χωρούν 4, οι υπόλοιποι εμφανίζονται μόνο ως πλακίδια."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

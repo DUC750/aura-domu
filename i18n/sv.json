@@ -1572,7 +1572,9 @@
     "Długość okresu (min)": "Intervallängd (min)",
     "Próg ostrzeżenia (%)": "Varningsgräns (%)",
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Ogiltigt värde. Den tidigare inställningen behålls.",
-    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Välj medeleffekt eller en prognos från HA (W, kW, MW). För förskjutna intervall väljer du en sensor för intervallets sluttid."
+    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Välj medeleffekt eller en prognos från HA (W, kW, MW). För förskjutna intervall väljer du en sensor för intervallets sluttid.",
+    "Odbiorniki na diagramie": "Förbrukare i diagrammet",
+    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Effektsensorer för enheter, till exempel en solcellsdriven elpatron, som egna grenar av hemmet. Diagrammet rymmer 4, fler visas bara som rutor."
   },
   "countries": {
     "Australia": "Australien",

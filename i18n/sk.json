@@ -1611,7 +1611,9 @@
     "Długość okresu (min)": "Dĺžka intervalu (min)",
     "Próg ostrzeżenia (%)": "Prah upozornenia (%)",
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Neplatná hodnota. Predchádzajúce nastavenie sa zachovalo.",
-    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Vyberte priemerný výkon alebo predpoveď z HA (W, kW, MW). Pri posunutých intervaloch vyberte snímač konca intervalu."
+    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Vyberte priemerný výkon alebo predpoveď z HA (W, kW, MW). Pri posunutých intervaloch vyberte snímač konca intervalu.",
+    "Odbiorniki na diagramie": "Spotrebiče v diagrame",
+    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Snímače výkonu zariadení, napríklad vykurovacej tyče z FV, ako samostatné vetvy domu. Do diagramu sa zmestia 4, ďalšie sú len ako dlaždice."
   },
   "demo": {
     "Sufit": "Stropné svetlo",

@@ -1607,7 +1607,9 @@
     "Długość okresu (min)": "Intervallængde (min.)",
     "Próg ostrzeżenia (%)": "Advarselsgrænse (%)",
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Ugyldig værdi. Den tidligere indstilling er bevaret.",
-    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Vælg gennemsnitseffekt eller en prognose fra HA (W, kW, MW). Ved forskudte intervaller skal du vælge en sensor for intervallets sluttidspunkt."
+    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Vælg gennemsnitseffekt eller en prognose fra HA (W, kW, MW). Ved forskudte intervaller skal du vælge en sensor for intervallets sluttidspunkt.",
+    "Odbiorniki na diagramie": "Forbrugere i diagrammet",
+    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Effektsensorer for enheder, for eksempel en solcelle-varmestav, som separate grene af hjemmet. Diagrammet har plads til 4, flere vises kun som felter."
   },
   "demo": {
     "Sufit": "Loftlys",

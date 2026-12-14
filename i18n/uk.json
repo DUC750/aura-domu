@@ -1611,7 +1611,9 @@
     "Długość okresu (min)": "Тривалість інтервалу (хв)",
     "Próg ostrzeżenia (%)": "Поріг попередження (%)",
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Недійсне значення. Збережено попереднє налаштування.",
-    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Виберіть середню потужність або прогноз із HA (Вт, кВт, МВт). Для зміщених інтервалів виберіть датчик часу завершення інтервалу."
+    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Виберіть середню потужність або прогноз із HA (Вт, кВт, МВт). Для зміщених інтервалів виберіть датчик часу завершення інтервалу.",
+    "Odbiorniki na diagramie": "Споживачі на схемі",
+    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Датчики потужності пристроїв, наприклад ТЕН від сонячних панелей, як окремі гілки дому. На схемі вміщується 4, решта показуються лише плитками."
   },
   "demo": {
     "Sufit": "Стельове світло",
