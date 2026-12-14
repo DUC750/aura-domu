@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.19.52
+
+- PL: **Widok miesiąca w Kalendarzu (#211):** w zakładce Kalendarz przełączysz **Lista / Miesiąc**. Strzałkami ‹ › przejdziesz do innych miesięcy, **Dziś** wraca do bieżącego, a stuknięcie dnia pokazuje jego wydarzenia. Kropki mają kolory kalendarzy, a tydzień zaczyna się od dnia ustawionego w profilu Home Assistanta. Wydarzenia pobierają się dla widocznego miesiąca, więc sprawdzisz też terminy za kilka miesięcy. Lista 14/60 dni działa jak dotąd.
+- EN: **Month view in the Calendar (#211):** on the Calendar tab switch between **List / Month**. Use ‹ › to move between months, **Today** to come back, and tap a day to see its events. Dots use the calendar colours, and the week starts on the day set in your Home Assistant profile. Events load for the visible month, so you can check dates months ahead. The 14/60-day list works as before.
+- PL: **Karta „Kalendarz: miesiąc” na Domu (#211):** opcjonalna karta na pełną szerokość z tym samym widokiem miesiąca. Włączysz ją trybikiem na Domu albo w **Ustawienia → Karty na Domu**.
+- EN: **“Calendar: month” card on Home (#211):** an optional full-width card with the same month view. Turn it on with the cog on Home or in **Settings → Home cards**.
+- PL: **Wirtualne urządzenia w trybie automatycznym (#166):** od Home Assistanta 2025.12 administrator doda w **Ustawienia → Urządzenia w Aura → Dodaj wirtualne urządzenie** własny kafelek urządzenia z wybranych encji (np. pralka z gniazdka albo jakość wody w basenie): pokój, ikona, główny stan i do 12 wierszy. Definicje są wspólne dla wszystkich użytkowników pulpitu, a każdy może kafelek ukryć albo przesunąć w trybie **Dostosuj** pokoju. Encje zostają też widoczne jako zwykłe kafelki.
+- EN: **Virtual devices in auto mode (#166):** on Home Assistant 2025.12 or later an admin can open **Settings → Devices in Aura → Add virtual device** to build a device tile from chosen entities (for example a washer on a smart plug or pool water quality): room, icon, primary status and up to 12 rows. Definitions are shared by all users of the dashboard, and everyone can hide or move the tile in the room's **Customise** mode. The entities also stay visible as normal tiles.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.51
 
 - PL: **Ustawienia nie przeskakują przy zmianach stanu (#203):** gdy Home Assistant odświeża urządzenia, strona Ustawień zostaje w tym samym miejscu i da się przewinąć do ostatnich ustawień.

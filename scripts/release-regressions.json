@@ -381,6 +381,13 @@
       "security-actions-205.test.mjs",
       "weather-source-202.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.52 #211 Calendar month view and Home month card, #214 virtual devices in auto mode": [
+      "calendar-month-211.test.mjs",
+      "virtual-devices-166.test.mjs",
+      "tab-customise.test.mjs",
+      "tablet.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
@@ -419,6 +426,14 @@
     "Tekst nagłówka",
     "Preferowane urządzenie",
     "Dodaj akcję",
-    "Źródło pogody"
+    "Źródło pogody",
+    "Lista",
+    "Kalendarz: miesiąc",
+    "Poprzedni miesiąc",
+    "Następny miesiąc",
+    "Brak wydarzeń tego dnia",
+    "Widok kalendarza",
+    "Wirtualne urządzenia",
+    "Dodaj wirtualne urządzenie"
   ]
 }
