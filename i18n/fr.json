@@ -1584,7 +1584,13 @@
     "Bez zmian": "Telle quelle",
     "Wyczyść wszystkie": "Tout effacer",
     "Wyczyszczono komunikaty: {n}": "Notifications effacées : {n}",
-    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Toutes les tuiles sont masquées. Touchez la roue dentée pour les afficher."
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Toutes les tuiles sont masquées. Touchez la roue dentée pour les afficher.",
+    "Lista": "Liste",
+    "Kalendarz: miesiąc": "Calendrier : mois",
+    "Poprzedni miesiąc": "Mois précédent",
+    "Następny miesiąc": "Mois suivant",
+    "Brak wydarzeń tego dnia": "Aucun événement ce jour-là",
+    "Widok kalendarza": "Vue du calendrier"
   },
   "demo": {
     "Sufit": "Plafonnier",

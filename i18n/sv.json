@@ -1549,7 +1549,13 @@
     "Bez zmian": "Som den är",
     "Wyczyść wszystkie": "Rensa alla",
     "Wyczyszczono komunikaty: {n}": "Meddelanden rensade: {n}",
-    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Alla rutor är dolda. Tryck på kugghjulet för att visa dem."
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Alla rutor är dolda. Tryck på kugghjulet för att visa dem.",
+    "Lista": "Lista",
+    "Kalendarz: miesiąc": "Kalender: månad",
+    "Poprzedni miesiąc": "Föregående månad",
+    "Następny miesiąc": "Nästa månad",
+    "Brak wydarzeń tego dnia": "Inga händelser den här dagen",
+    "Widok kalendarza": "Kalendervy"
   },
   "countries": {
     "Australia": "Australien",

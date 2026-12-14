@@ -1584,7 +1584,13 @@
     "Bez zmian": "ตามเดิม",
     "Wyczyść wszystkie": "ล้างทั้งหมด",
     "Wyczyszczono komunikaty: {n}": "ล้างการแจ้งเตือนแล้ว: {n}",
-    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "ไทล์ทั้งหมดถูกซ่อนอยู่ แตะไอคอนเฟืองเพื่อแสดง"
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "ไทล์ทั้งหมดถูกซ่อนอยู่ แตะไอคอนเฟืองเพื่อแสดง",
+    "Lista": "รายการ",
+    "Kalendarz: miesiąc": "ปฏิทิน: เดือน",
+    "Poprzedni miesiąc": "เดือนก่อนหน้า",
+    "Następny miesiąc": "เดือนถัดไป",
+    "Brak wydarzeń tego dnia": "ไม่มีกิจกรรมในวันนี้",
+    "Widok kalendarza": "มุมมองปฏิทิน"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

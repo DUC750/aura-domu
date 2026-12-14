@@ -1584,7 +1584,13 @@
     "Bez zmian": "Così com'è",
     "Wyczyść wszystkie": "Cancella tutto",
     "Wyczyszczono komunikaty: {n}": "Avvisi cancellati: {n}",
-    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Tutti i riquadri sono nascosti. Tocca l’ingranaggio per mostrarli."
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Tutti i riquadri sono nascosti. Tocca l’ingranaggio per mostrarli.",
+    "Lista": "Elenco",
+    "Kalendarz: miesiąc": "Calendario: mese",
+    "Poprzedni miesiąc": "Mese precedente",
+    "Następny miesiąc": "Mese successivo",
+    "Brak wydarzeń tego dnia": "Nessun evento in questo giorno",
+    "Widok kalendarza": "Vista calendario"
   },
   "demo": {
     "Sufit": "Plafoniera",

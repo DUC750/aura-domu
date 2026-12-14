@@ -1584,7 +1584,13 @@
     "Bez zmian": "Zoals hij is",
     "Wyczyść wszystkie": "Alles wissen",
     "Wyczyszczono komunikaty: {n}": "Meldingen gewist: {n}",
-    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Alle tegels zijn verborgen. Tik op het tandwiel om ze te tonen."
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Alle tegels zijn verborgen. Tik op het tandwiel om ze te tonen.",
+    "Lista": "Lijst",
+    "Kalendarz: miesiąc": "Agenda: maand",
+    "Poprzedni miesiąc": "Vorige maand",
+    "Następny miesiąc": "Volgende maand",
+    "Brak wydarzeń tego dnia": "Geen afspraken op deze dag",
+    "Widok kalendarza": "Agendaweergave"
   },
   "demo": {
     "Sufit": "Plafondlamp",

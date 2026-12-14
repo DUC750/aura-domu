@@ -1584,7 +1584,13 @@
     "Bez zmian": "Tal cual",
     "Wyczyść wszystkie": "Borrar todo",
     "Wyczyszczono komunikaty: {n}": "Avisos borrados: {n}",
-    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Todos los mosaicos están ocultos. Toca el engranaje para mostrarlos."
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Todos los mosaicos están ocultos. Toca el engranaje para mostrarlos.",
+    "Lista": "Lista",
+    "Kalendarz: miesiąc": "Calendario: mes",
+    "Poprzedni miesiąc": "Mes anterior",
+    "Następny miesiąc": "Mes siguiente",
+    "Brak wydarzeń tego dnia": "No hay eventos este día",
+    "Widok kalendarza": "Vista del calendario"
   },
   "demo": {
     "Sufit": "Luz del techo",

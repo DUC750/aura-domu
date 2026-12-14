@@ -1584,7 +1584,13 @@
     "Bez zmian": "Ως έχει",
     "Wyczyść wszystkie": "Εκκαθάριση όλων",
     "Wyczyszczono komunikaty: {n}": "Ειδοποιήσεις που διαγράφηκαν: {n}",
-    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Όλα τα πλακίδια είναι κρυμμένα. Πατήστε το γρανάζι για να εμφανιστούν."
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Όλα τα πλακίδια είναι κρυμμένα. Πατήστε το γρανάζι για να εμφανιστούν.",
+    "Lista": "Λίστα",
+    "Kalendarz: miesiąc": "Ημερολόγιο: μήνας",
+    "Poprzedni miesiąc": "Προηγούμενος μήνας",
+    "Następny miesiąc": "Επόμενος μήνας",
+    "Brak wydarzeń tego dnia": "Καμία εκδήλωση αυτήν την ημέρα",
+    "Widok kalendarza": "Προβολή ημερολογίου"
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

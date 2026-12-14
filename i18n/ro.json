@@ -1585,7 +1585,13 @@
     "Bez zmian": "Neschimbată",
     "Wyczyść wszystkie": "Șterge tot",
     "Wyczyszczono komunikaty: {n}": "Notificări șterse: {n}",
-    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Toate plăcile sunt ascunse. Atinge rotița pentru a le afișa."
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Toate plăcile sunt ascunse. Atinge rotița pentru a le afișa.",
+    "Lista": "Listă",
+    "Kalendarz: miesiąc": "Calendar: lună",
+    "Poprzedni miesiąc": "Luna anterioară",
+    "Następny miesiąc": "Luna următoare",
+    "Brak wydarzeń tego dnia": "Niciun eveniment în această zi",
+    "Widok kalendarza": "Vizualizare calendar"
   },
   "demo": {
     "Sufit": "Plafonieră",

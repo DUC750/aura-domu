@@ -1588,7 +1588,13 @@
     "Bez zmian": "Beze změn",
     "Wyczyść wszystkie": "Vymazat vše",
     "Wyczyszczono komunikaty: {n}": "Oznámení vymazána: {n}",
-    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Všechny dlaždice jsou skryté. Klepněte na ozubené kolo a zobrazte je."
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Všechny dlaždice jsou skryté. Klepněte na ozubené kolo a zobrazte je.",
+    "Lista": "Seznam",
+    "Kalendarz: miesiąc": "Kalendář: měsíc",
+    "Poprzedni miesiąc": "Předchozí měsíc",
+    "Następny miesiąc": "Další měsíc",
+    "Brak wydarzeń tego dnia": "Tento den žádné události",
+    "Widok kalendarza": "Zobrazení kalendáře"
   },
   "demo": {
     "Sufit": "Stropní světlo",

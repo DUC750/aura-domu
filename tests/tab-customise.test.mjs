@@ -902,3 +902,27 @@ test('#166: Pokój „Dostosuj”: wirtualne urządzenia z ◀ ▶, ukrywaniem i
   c.editMode = false;
   assert.deepEqual(order(), ['Tablets','Pool']);
 });
+
+test('#211: Dom „Dostosuj”: karta „Kalendarz: miesiąc” na pełną szerokość, pokazywanie, ukrywanie i przesuwanie', () => {
+  const c = card();
+  c.loadCalendarMonth = async () => {};
+  const m = c.getModel();
+  c.tabEdit = 'home';
+  // domyślnie ukryta, do przywrócenia z listy ukrytych kafelków
+  c.overview(m.rows, m.rooms);
+  assert.ok(c.homeHidden.some(x => x.key === 'calendar_month'));
+  c.editTabTile('home', 'show', 'calendar_month');
+  const html = c.overview(m.rows, m.rooms);
+  assert.match(html, /tile-edit-item wide[^>]*>[\s\S]*?cal-month-card/);
+  assert.match(html, /data-act="tab-tile-hide" data-tab="home" data-val="calendar_month"/);
+  assert.match(html, /data-act="tab-tile-up" data-tab="home" data-val="calendar_month"/);
+  const keys = [...html.matchAll(/data-act="tab-tile-up"[^>]*data-val="([^"]+)"/g)].map(x => x[1]);
+  const i = keys.indexOf('calendar_month');
+  c.editTabTile('home', 'up', 'calendar_month', keys);
+  const moved = [...c.overview(m.rows, m.rooms).matchAll(/data-act="tab-tile-up"[^>]*data-val="([^"]+)"/g)].map(x => x[1]);
+  assert.equal(moved.indexOf('calendar_month'), i - 1);
+  // pełna szerokość nie liczy się do liczby kolumn
+  assert.equal(c.overviewNarrow, c.overviewCount - 1);
+  c.editTabTile('home', 'hide', 'calendar_month');
+  assert.doesNotMatch(c.overview(m.rows, m.rooms), /cal-month-card/);
+});

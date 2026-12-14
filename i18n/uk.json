@@ -1588,7 +1588,13 @@
     "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Чипи показують значення іншої сутності під значенням цієї плитки. Без показника вони зникають.",
     "Wyczyść wszystkie": "Очистити все",
     "Wyczyszczono komunikaty: {n}": "Сповіщення очищено: {n}",
-    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Усі плитки приховано. Торкніться шестірні, щоб показати їх."
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Усі плитки приховано. Торкніться шестірні, щоб показати їх.",
+    "Lista": "Список",
+    "Kalendarz: miesiąc": "Календар: місяць",
+    "Poprzedni miesiąc": "Попередній місяць",
+    "Następny miesiąc": "Наступний місяць",
+    "Brak wydarzeń tego dnia": "У цей день немає подій",
+    "Widok kalendarza": "Вигляд календаря"
   },
   "demo": {
     "Sufit": "Стельове світло",

@@ -1584,7 +1584,13 @@
     "Bez zmian": "Tal como está",
     "Wyczyść wszystkie": "Limpar tudo",
     "Wyczyszczono komunikaty: {n}": "Avisos limpos: {n}",
-    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Todos os blocos estão ocultos. Toque na engrenagem para os mostrar."
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Todos os blocos estão ocultos. Toque na engrenagem para os mostrar.",
+    "Lista": "Lista",
+    "Kalendarz: miesiąc": "Calendário: mês",
+    "Poprzedni miesiąc": "Mês anterior",
+    "Następny miesiąc": "Mês seguinte",
+    "Brak wydarzeń tego dnia": "Sem eventos neste dia",
+    "Widok kalendarza": "Vista do calendário"
   },
   "demo": {
     "Sufit": "Luz do teto",

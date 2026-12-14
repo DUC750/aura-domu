@@ -1584,7 +1584,13 @@
     "Bez zmian": "Som det er",
     "Wyczyść wszystkie": "Ryd alle",
     "Wyczyszczono komunikaty: {n}": "Beskeder ryddet: {n}",
-    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Alle fliser er skjult. Tryk på tandhjulet for at vise dem."
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.": "Alle fliser er skjult. Tryk på tandhjulet for at vise dem.",
+    "Lista": "Liste",
+    "Kalendarz: miesiąc": "Kalender: måned",
+    "Poprzedni miesiąc": "Forrige måned",
+    "Następny miesiąc": "Næste måned",
+    "Brak wydarzeń tego dnia": "Ingen begivenheder denne dag",
+    "Widok kalendarza": "Kalendervisning"
   },
   "demo": {
     "Sufit": "Loftlys",

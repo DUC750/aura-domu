@@ -1078,6 +1078,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .bin-row > div{flex:1;min-width:0}
 .bin-row b{display:block;font-weight:550;font-size:13.5px}
 .bin-row small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.cal-view{margin:0 0 14px}.cal-month{display:grid;gap:12px;width:100%;min-width:0}.cal-month-head{display:flex;align-items:center;gap:10px}.cal-month-title{margin:0;flex:1;text-align:center;font-size:17px;font-weight:600;letter-spacing:-.01em}.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal-wd{text-align:center;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding-bottom:2px;overflow:hidden;text-overflow:clip;white-space:nowrap}.cal-cell{display:grid;justify-items:center;align-content:start;gap:4px;min-width:0;min-height:52px;padding:5px 1px 6px;border:0;border-radius:14px;background:none;color:inherit;font:inherit;cursor:pointer}.cal-cell b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:15px;font-weight:500}.cal-cell.out{opacity:.42}.cal-cell.today b{background:var(--accent);color:#fff}.cal-cell[aria-pressed=true]{background:var(--concave);box-shadow:var(--sunken-sm)}.cal-cell-dots{display:flex;align-items:center;gap:3px;min-height:7px}.cal-cell-dots .cal-dot{width:6px;height:6px;box-shadow:none}.cal-cell-dots small{font-size:10px;line-height:1;color:var(--muted)}.cal-day{border-top:1px solid var(--edge);padding-top:12px}.cal-day-title{margin:0 0 6px;font-weight:600}.overview>.cal-month-card,.tile-edit-item:has(.cal-month-card){grid-column:1 / -1}.overview .cal-month-card .card-body{width:100%}@media(min-width:760px){.cal-cell{min-height:64px}.cal-cell b{font-size:16px}}@media(max-width:420px){.cal-grid{gap:2px}.cal-cell{min-height:44px;border-radius:11px}.cal-cell b{width:24px;height:24px;font-size:14px}.cal-wd{font-size:10.5px;letter-spacing:0}}
 .cal-time{display:grid;justify-items:end;min-width:52px;flex:none}.cal-time b{font-size:15px;font-weight:500;letter-spacing:-.02em}.cal-time small{margin:0}.cal-dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 20%,transparent)}.bin-row .when{font-size:12.5px;font-weight:550;color:var(--accent);white-space:nowrap}
 .bin-date{display:grid;place-items:center;width:46px;flex:none;line-height:1.05}
 .bin-date b{font-size:21px;font-weight:450;letter-spacing:-.04em}
@@ -1576,6 +1577,7 @@ const EN = {
   'Wspólna konfiguracja się zmieniła. Szkic nie został zapisany.':'The shared configuration changed. Your draft was not saved.',
   'Nie udało się zapisać wirtualnych urządzeń. Szkic został zachowany.':'Could not save virtual devices. Your draft was kept.',
   'Pokaż ten rodzaj odpadów':'Show this waste type',
+  'Lista':'List','Kalendarz: miesiąc':'Calendar: month','Poprzedni miesiąc':'Previous month','Następny miesiąc':'Next month','Brak wydarzeń tego dnia':'No events on this day','Widok kalendarza':'Calendar view',
   'Głośność':'Volume','Włącz dźwięk':'Unmute','Odtwarzanie losowe':'Shuffle','Powtarzanie wyłączone':'Repeat off','Powtarzaj wszystko':'Repeat all','Powtarzaj utwór':'Repeat one','Brak dostępnych elementów sterowania':'No controls available',
   'Wybierz ikonę':'Choose icon','Na pewno? Stuknij ponownie, aby usunąć':'Sure? Tap again to delete',
   'Akcje':'Actions','Dodaj akcję':'Add action','Pytaj przed uruchomieniem':'Confirm before running','Edytuj akcję':'Edit action',
@@ -3165,7 +3167,7 @@ const ALARM_MODES = [['armed_home','alarm_arm_home',1,'home','W domu'],['armed_a
 const SEC_LISTS = ['windows','motion','leaks','co','batteries','locks','cameras'];
 const SEC_SECTIONS = {actions:['play','Akcje'],alarm:['shield','Centrala alarmowa'],guard:['shield','Tryb ochrony'],cameras:['shield','Kamery'],locks:['lock','Zamki i bramy'],windows:['door','Okna'],leaks:['water','Wycieki i czad'],motion:['sensor','Ruch i obecność'],people:['person','Domownicy'],batteries:['bolt','Baterie czujników']};
 const CAL_COLORS = ['#e68768','#5b8def','#3fae7a','#b07ad6','#d4a13a','#4fb3bf'];
-const HOME_CARDS = {lights:['light','Światła'],climate:['thermo','Klimat'],energy:['bolt','Energia'],security:['shield','Ochrona'],covers:['blinds','Rolety'],calendar:['calendar','Kalendarz'],football:['ball','Piłka nożna'],bins:['bin','Kosze'],shopping:['bullets','Zakupy']};
+const HOME_CARDS = {lights:['light','Światła'],climate:['thermo','Klimat'],energy:['bolt','Energia'],security:['shield','Ochrona'],covers:['blinds','Rolety'],calendar:['calendar','Kalendarz'],calendar_month:['calendar','Kalendarz: miesiąc'],football:['ball','Piłka nożna'],bins:['bin','Kosze'],shopping:['bullets','Zakupy']};
 const deviceSkip = new Set(['type','name','switches','problems','camera','image','style','program','start','remote_start']);
 const costNumber = value => (typeof value === 'number' || typeof value === 'string' && value.trim()) && Number.isFinite(Number(value)) ? Number(value) : null;
 const costCurrency = value => {
@@ -3454,7 +3456,7 @@ class AuraDomu extends HTMLElement {
   }
   homeCards() {
     const known = Object.keys(HOME_CARDS), prefs = this.cardPrefs();
-    const base = Array.isArray(this.config?.overview) ? this.config.overview.filter(k=>known.includes(k)) : known.filter(k=>!['bins','football','calendar'].includes(k));
+    const base = Array.isArray(this.config?.overview) ? this.config.overview.filter(k=>known.includes(k)) : known.filter(k=>!['bins','football','calendar','calendar_month'].includes(k));
     const order = [...new Set([...prefs.order.filter(k=>known.includes(k)),...base,...known])];
     return order.map(key=>({key,on:Object.prototype.hasOwnProperty.call(prefs.on,key) && typeof prefs.on[key] === 'boolean' ? prefs.on[key] : base.includes(key)}));
   }
@@ -6950,11 +6952,14 @@ class AuraDomu extends HTMLElement {
       football:this.tabVisible('football') ? this.footballHomeCard() : '',
       shopping:this.todoHomeCard(),
       calendar:this.tabVisible('calendar') ? this.calendarHomeCard() : '',
+      calendar_month:this.tabVisible('calendar') ? this.calendarMonthCard() : '',
     };
     const items = baseCards.map(({key})=>cards[key] ? {key,label:this.cardLabel(key),html:cards[key],on:homeCardOn(key),canShow:true} : null).filter(Boolean);
     const {visible,hidden} = this.resolveTabGroup('home',items,{includeAdd:true});
     this.homeHidden = hidden;
     this.overviewCount = visible.length;
+    // #211: a full-width card takes its own row, so it does not count for the number of columns
+    this.overviewNarrow = visible.filter(it=>!/^<article class="tile wide-tile/.test(it.html)).length;
     if (this.tabEdit === 'home') {
       const groupKeys = visible.map(x=>x.key);
       return visible.map((it,i)=>this.wrapEditableTile('home',it,i,visible.length,groupKeys)).join('');
@@ -7547,7 +7552,7 @@ class AuraDomu extends HTMLElement {
     if (page === 'home') {
       const homeEditing = this.tabEdit === 'home';
       this.setHTML('.overview',this.overview(rows,named));
-      this.$('.overview').dataset.n = String(this.overviewCount || 4);
+      this.$('.overview').dataset.n = String(this.overviewNarrow || 4);
       const editBtn = this.$('#home [data-act=tab-edit][data-val=home]');
       if (editBtn) {
         const label = T(homeEditing ? 'Zakończ' : 'Dostosuj');
@@ -11379,6 +11384,126 @@ class AuraDomu extends HTMLElement {
     const body = `<span class="value cal-home-next"><span>${escapeHTML(first.summary || '—')}</span></span><small class="cal-home-when">${dot(first)}${escapeHTML(sub)}</small>${rows ? `<ul class="cal-mini">${rows}</ul>` : ''}`;
     return this.card('calendar',!first.allDay && this.dayDiff(first.k) === 0 && first.t - now < 3600e3,body,'',true);
   }
+
+  /* ---------- #211: month view (Calendar tab and the optional "Calendar: month" card on Home) ---------- */
+  // List / Month on this device, like "hide details"
+  calView() {
+    if (this.calViewMode == null) {
+      try { this.calViewMode = localStorage.getItem('aura-domu:calendar-view') === 'month' ? 'month' : 'list'; }
+      catch { this.calViewMode = 'list'; }
+    }
+    return this.calViewMode;
+  }
+  // first day of the week: HA profile (Settings → Language & region), "language" = the card language; 1 = Monday … 7 = Sunday
+  calWeekStart() {
+    const days = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday'], w = this._hass?.locale?.first_weekday;
+    if (days.includes(w)) return days.indexOf(w) + 1;
+    try {
+      const l = new Intl.Locale(w === 'language' && this._hass?.locale?.language ? this._hass.locale.language : loc());
+      const info = typeof l.getWeekInfo === 'function' ? l.getWeekInfo() : l.weekInfo;
+      if (info?.firstDay >= 1 && info.firstDay <= 7) return info.firstDay;
+    } catch {}
+    return 1;
+  }
+  calMonthKey() {
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(this.calMonth || '')) this.calMonth = this.dayKey(Date.now()).slice(0,7);
+    return this.calMonth;
+  }
+  // ‹ › move one month, 0 = back to today
+  calShift(n) {
+    if (!n) this.calMonth = this.dayKey(Date.now()).slice(0,7);
+    else {
+      const [y,m] = this.calMonthKey().split('-').map(Number);
+      this.calMonth = new Date(Date.UTC(y,m - 1 + Math.sign(n),1)).toISOString().slice(0,7);
+    }
+    this.calSel = null;
+    this.queue();
+  }
+  // grid days (YYYY-MM-DD): from the week start before the 1st to the week end after the last day (4–6 weeks)
+  calGrid(ym) {
+    const [y,m] = ym.split('-').map(Number), first = Date.UTC(y,m - 1,1), last = Date.UTC(y,m,0), ws = this.calWeekStart();
+    const dow = t => (new Date(t).getUTCDay() + 6) % 7 + 1;
+    const start = first - (dow(first) - ws + 7) % 7 * 864e5, end = last + (ws + 6 - dow(last)) % 7 * 864e5;
+    const days = [];
+    for (let t = start; t <= end; t += 864e5) days.push(new Date(t).toISOString().slice(0,10));
+    return days;
+  }
+  calHideWords() { return String(this.uiPrefs().cal_hide || '').split(',').map(w=>fold(w)).filter(w=>w.length >= 2); }
+  calMonthCacheKey(ym) { return `${this.calIds().map(x=>x.entity).join(',')}|${ym}|${this.calWeekStart()}`; }
+  // own request for the visible grid (one per calendar), kept 10 minutes, at most 3 months in memory
+  async loadCalendarMonth(ym) {
+    const ids = this.calIds(), key = this.calMonthCacheKey(ym);
+    this.calMonths ||= new Map();
+    this.calMonthBusy ||= new Set();
+    const have = this.calMonths.get(key);
+    if (!ids.length || !this._hass?.callApi || this.calMonthBusy.has(key) || have && Date.now() - have.at < 10 * 60e3) return;
+    this.calMonthBusy.add(key);
+    const grid = this.calGrid(ym), utc = (k,n) => { const [y,m,d] = k.split('-').map(Number); return new Date(Date.UTC(y,m - 1,d + n)); };
+    // a day of margin on both sides: days are counted later in the HA time zone
+    const a = utc(grid[0],-1), b = utc(grid.at(-1),2);
+    let failed = 0;
+    const res = await Promise.all(ids.map((x,i)=>Promise.resolve(this._hass.callApi('GET',`calendars/${x.entity}?start=${encodeURIComponent(a.toISOString())}&end=${encodeURIComponent(b.toISOString())}`))
+      .then(list=>(Array.isArray(list) ? list : []).map(ev=>({...ev,cal:x,ci:i}))).catch(()=>{ failed++; return []; })));
+    this.calMonthBusy.delete(key);
+    this.calMonths.delete(key);
+    this.calMonths.set(key,{events:res.flat(),failed,at:Date.now()});
+    while (this.calMonths.size > 3) this.calMonths.delete(this.calMonths.keys().next().value);
+    this.queue();
+  }
+  // events per grid day; all-day end is exclusive (#193), a timed event shows on every day it covers
+  calMonthDays(ym) {
+    void this.loadCalendarMonth(ym);
+    const got = this.calMonths?.get(this.calMonthCacheKey(ym));
+    if (!got) return null;
+    const grid = this.calGrid(ym), from = grid[0], to = grid.at(-1), by = new Map(grid.map(k=>[k,[]])), hide = this.calHideWords();
+    const step = (k,n) => { const [y,m,d] = k.split('-').map(Number); return new Date(Date.UTC(y,m - 1,d + n)).toISOString().slice(0,10); };
+    for (const ev of got.events) {
+      if (hide.some(w=>fold(ev.summary || '').includes(w))) continue;
+      const allDay = Boolean(ev.start?.date && !ev.start?.dateTime);
+      let k0, k1, t = null, te = null;
+      if (allDay) {
+        k0 = String(ev.start.date).slice(0,10);
+        const ke = String(ev.end?.date || '').slice(0,10);
+        k1 = /^\d{4}-\d{2}-\d{2}$/.test(ke) && ke > k0 ? step(ke,-1) : k0;
+      } else {
+        t = Date.parse(ev.start?.dateTime); te = Date.parse(ev.end?.dateTime || ev.start?.dateTime);
+        if (!Number.isFinite(t)) continue;
+        if (!Number.isFinite(te) || te < t) te = t;
+        k0 = this.dayKey(t); k1 = te > t ? this.dayKey(te - 1) : k0;
+      }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k0) || k1 < from || k0 > to) continue;
+      const item = {...ev,allDay,t,te,k0,k1};
+      for (let k = k0 < from ? from : k0; k <= k1 && k <= to; k = step(k,1)) by.get(k)?.push(item);
+    }
+    for (const list of by.values()) list.sort((a,b)=>(a.allDay ? 0 : 1) - (b.allDay ? 0 : 1) || (a.t ?? 0) - (b.t ?? 0) || collator.compare(String(a.summary || ''),String(b.summary || '')));
+    return {by,failed:got.failed};
+  }
+  // month grid + the tapped day's events; the same HTML on the Calendar tab and on Home
+  calMonthHTML() {
+    const ym = this.calMonthKey(), data = this.calMonthDays(ym), today = this.dayKey(Date.now()), hidden = this.hideCalendarDetails();
+    const [y,m] = ym.split('-').map(Number), grid = this.calGrid(ym);
+    const title = cap(new Date(Date.UTC(y,m - 1,15,12)).toLocaleDateString(loc(),{month:'long',year:'numeric',timeZone:'UTC'}));
+    const sel = this.calSel && grid.includes(this.calSel) ? this.calSel : today.startsWith(ym) ? today : `${ym}-01`;
+    const heads = grid.slice(0,7).map(k=>`<span class="cal-wd" aria-hidden="true">${escapeHTML(this.binDate(k,{weekday:'short'}).replace('.',''))}</span>`).join('');
+    const cells = grid.map(k=>{
+      const evs = data?.by.get(k) || [], n = evs.length;
+      const dots = evs.slice(0,3).map(ev=>`<i class="cal-dot" style="--c:${hidden ? 'var(--accent)' : this.calColor(ev)}"></i>`).join('') + (n > 3 ? `<small>+${n - 3}</small>` : '');
+      const label = `${cap(this.binDate(k,{weekday:'long',day:'numeric',month:'long'}))} · ${n ? plN(n,'wydarzenie','wydarzenia','wydarzeń') : T('Brak wydarzeń tego dnia')}`;
+      return `<button class="cal-cell${k.startsWith(ym) ? '' : ' out'}${k === today ? ' today' : ''}${n ? ' busy' : ''}" data-act="cal-day" data-val="${k}" aria-pressed="${k === sel}" aria-label="${escapeHTML(label)}"><b>${Number(k.slice(8))}</b><span class="cal-cell-dots">${dots}</span></button>`;
+    }).join('');
+    const nd = this.dayDiff(sel);
+    const dayTitle = nd === 0 ? T('Dziś') : nd === 1 ? T('Jutro') : cap(this.binDate(sel,{weekday:'long',day:'numeric',month:'long'}));
+    const evs = data?.by.get(sel) || [];
+    const total = this.calIds().length, warn = data?.failed ? `<p class="note-line">${escapeHTML(T('Brak odczytu: {n} z {m} kalendarzy',{n:data.failed,m:total}))}</p>` : '';
+    const list = !data ? `<p class="empty">${T('Wczytuję kalendarz.')}</p>` : evs.length ? `<div class="bin-rows cal-list">${evs.map(ev=>this.calRow(ev,hidden,sel)).join('')}</div>` : `<p class="empty">${T('Brak wydarzeń tego dnia')}</p>`;
+    const nav = `<div class="cal-month-head"><button class="round" data-act="cal-month" data-val="-1" aria-label="${escapeHTML(T('Poprzedni miesiąc'))}">‹</button><h3 class="cal-month-title" aria-live="polite">${escapeHTML(title)}</h3><button class="round" data-act="cal-month" data-val="1" aria-label="${escapeHTML(T('Następny miesiąc'))}">›</button>${ym === today.slice(0,7) ? '' : `<button class="mini" data-act="cal-month" data-val="0">${escapeHTML(T('Dziś'))}</button>`}</div>`;
+    return `<div class="cal-month">${nav}<div class="cal-grid" role="group" aria-label="${escapeHTML(title)}">${heads}${cells}</div>${warn}<div class="cal-day"><p class="cal-day-title">${escapeHTML(dayTitle)}</p>${list}</div></div>`;
+  }
+  // Home: full-width "Calendar: month" card (off by default, turned on in Settings → Home cards or with the Home gear)
+  calendarMonthCard() {
+    if (!this.calIds().length) return '';
+    return `<article class="tile wide-tile cal-month-card"><span class="label">${icon('calendar')}${escapeHTML(this.cardLabel('calendar_month'))}</span><div class="card-body">${this.calMonthHTML()}</div></article>`;
+  }
   hideCalendarDetails() {
     if (this.calendarDetailsHidden == null) {
       try { this.calendarDetailsHidden = localStorage.getItem('aura-domu:calendar-details-hidden') === 'true'; }
@@ -11392,10 +11517,15 @@ class AuraDomu extends HTMLElement {
     const head = editing ? this.tabEditTools('calendar') : '';
     const extra = this.tabExtraBlock('calendar',editing);
     const list = this.calEventsSorted(), days = this.calDays();
+    // #211: List / Month; the month grid loads its own range, the 14/60-day list stays as it was
+    const month = this.calView() === 'month' && this.calIds().length > 0;
+    const toggle = this.calIds().length ? `<div class="modes cal-view" role="group" aria-label="${escapeHTML(T('Widok kalendarza'))}">${[['list','Lista','bullets'],['month','Miesiąc','calendar']]
+      .map(([v,l,g])=>`<button class="preset" data-act="cal-view" data-val="${v}" aria-pressed="${this.calView() === v}">${icon(g)}${escapeHTML(T(l))}</button>`).join('')}</div>` : '';
+    const monthBody = () => `${head}${toggle}<article class="tile wide-tile cal-month-tile"><div class="card-body">${this.calMonthHTML()}</div></article>${extra}`;
     if (!list) {
       const loading = T('Wczytuję kalendarz.');
       this.renderPageScene('calendar','Następne wydarzenie',loading);
-      this.setHTML('#calendar-body',`${head}<p class="empty">${loading}</p>${extra}`);
+      this.setHTML('#calendar-body',month ? monthBody() : `${head}${toggle}<p class="empty">${loading}</p>${extra}`);
       return;
     }
     const total = this.calIds().length, failed = this.calFailed || 0;
@@ -11406,24 +11536,30 @@ class AuraDomu extends HTMLElement {
     const eventCount = list.length ? T('{x} w najbliższych {d} dniach',{x:plN(list.length,'wydarzenie','wydarzenia','wydarzeń'),d:days}) : '';
     this.renderPageScene('calendar','Następne wydarzenie',first ? (first.allDay ? date : this.time(first.t)) : T(failed && failed === total ? 'Brak odczytu' : 'Brak kolejnych wydarzeń'),
       first?.summary || '',[['calendar',first && !first.allDay ? date : ''],['calendar',eventCount],['clock',warn]],Boolean(first));
-    if (!list.length) { this.setHTML('#calendar-body',`${head}<p class="empty">${failed === total ? T('Brak odczytu kalendarza z Home Assistant.') : T('Brak wydarzeń w najbliższych {d} dniach.',{d:days})}</p>${extra}`); return; }
+    if (month) { this.setHTML('#calendar-body',monthBody()); return; }
+    if (!list.length) { this.setHTML('#calendar-body',`${head}${toggle}<p class="empty">${failed === total ? T('Brak odczytu kalendarza z Home Assistant.') : T('Brak wydarzeń w najbliższych {d} dniach.',{d:days})}</p>${extra}`); return; }
     const by = new Map();
     list.forEach(ev=>{ if (!by.has(ev.k)) by.set(ev.k,[]); by.get(ev.k).push(ev); });
     let html = '';
     for (const [k,evs] of by) {
       const n = this.dayDiff(k);
       const title = n === 0 ? T('Dziś') : n === 1 ? T('Jutro') : cap(this.binDate(k,{weekday:'long',day:'numeric',month:'long'}));
-      const rows = evs.map(ev=>{
-        const calName = hidden ? '' : this.displayText(ev.cal.name || this.row(ev.cal.entity)?.name || ev.cal.entity);
-        const details = [calName,hidden ? '' : ev.location].filter(Boolean).join(' · ');
-        const live = !hidden && !ev.allDay && ev.t <= Date.now();
-        const time = ev.allDay ? `<b>${escapeHTML(T('cały dzień'))}</b>` : `<b>${escapeHTML(this.time(ev.t))}</b><small>${escapeHTML(this.time(ev.te))}</small>`;
-        const color = this.calColor(ev);
-        return `<div class="bin-row cal-row${live ? ' soon' : ''}"><span class="cal-time">${time}</span>${hidden ? '' : `<i class="cal-dot" style="--c:${color}"></i>`}<div><b>${escapeHTML(ev.summary || '—')}</b>${details ? `<small>${escapeHTML(details)}</small>` : ''}</div>${live ? `<span class="when">${escapeHTML(T('teraz'))}</span>` : ''}</div>`;
-      }).join('');
+      const rows = evs.map(ev=>this.calRow(ev,hidden)).join('');
       html += this.block(title,'calendar',`<div class="bin-rows cal-list">${rows}</div>`);
     }
-    this.setHTML('#calendar-body',`${head}${html}${extra}`);
+    this.setHTML('#calendar-body',`${head}${toggle}${html}${extra}`);
+  }
+  // one event row (Calendar list and the day under the month grid). `day` = the day shown: an event that started
+  // earlier or ends later shows "…" in place of the time it does not have on that day
+  calRow(ev,hidden,day = '') {
+    const calName = hidden ? '' : this.displayText(ev.cal.name || this.row(ev.cal.entity)?.name || ev.cal.entity);
+    const details = [calName,hidden ? '' : ev.location].filter(Boolean).join(' · ');
+    const now = Date.now();
+    const live = !hidden && !ev.allDay && ev.t <= now && (!day || ev.te > now);
+    const before = day && !ev.allDay && ev.k0 < day, after = day && !ev.allDay && ev.k1 > day;
+    const time = ev.allDay || before && after ? `<b>${escapeHTML(T('cały dzień'))}</b>`
+      : `<b>${escapeHTML(before ? '…' : this.time(ev.t))}</b><small>${escapeHTML(after ? '…' : this.time(ev.te))}</small>`;
+    return `<div class="bin-row cal-row${live ? ' soon' : ''}"><span class="cal-time">${time}</span>${hidden ? '' : `<i class="cal-dot" style="--c:${this.calColor(ev)}"></i>`}<div><b>${escapeHTML(ev.summary || '—')}</b>${details ? `<small>${escapeHTML(details)}</small>` : ''}</div>${live ? `<span class="when">${escapeHTML(T('teraz'))}</span>` : ''}</div>`;
   }
 
   /* ---------- jakość powietrza (zakładka Pogoda i ekran Dom) ---------- */
@@ -12638,8 +12774,8 @@ class AuraDomu extends HTMLElement {
     const homeList = this.homeCards(), noCovers = !this.coverSummary(), noBins = !this.tabAvailable('bins');
     const homeRows = homeList.map(({key,on},i)=>{
       const [glyph] = HOME_CARDS[key], label = this.cardLabel(key), name = escapeHTML(label);
-      const empty = (key === 'lights' && !this.getModel().rows.some(row=>this.isLight(row))) || (key === 'covers' && noCovers) || (key === 'bins' && noBins) || (key === 'shopping' && !this.todoLists().length) || (key === 'calendar' && !this.calIds().length);
-      const note = empty ? T('Brak danych, karta się nie pokaże') : ['bins','calendar'].includes(key) && this.hiddenTabs().includes(key) ? T('Pokaż zakładkę {n}',{n:this.tabLabel(key)}) : '';
+      const empty = (key === 'lights' && !this.getModel().rows.some(row=>this.isLight(row))) || (key === 'covers' && noCovers) || (key === 'bins' && noBins) || (key === 'shopping' && !this.todoLists().length) || (['calendar','calendar_month'].includes(key) && !this.calIds().length);
+      const note = empty ? T('Brak danych, karta się nie pokaże') : ['bins','calendar','calendar_month'].includes(key) && this.hiddenTabs().includes(key === 'calendar_month' ? 'calendar' : key) ? T('Pokaż zakładkę {n}',{n:this.tabLabel(key === 'calendar_month' ? 'calendar' : key)}) : '';
       const btn = (act,text,sign,off) => `<button class="round" data-act="${act}" data-val="${key}" aria-label="${escapeHTML(T(text,{n:label}))}" ${off ? 'disabled' : ''}>${sign}</button>`;
       return `<div class="f1-row${on ? '' : ' done'}">${icon(glyph)}<div><b>${name}</b>${note ? `<small>${escapeHTML(note)}</small>` : ''}</div>
         ${btn('card-up','Przesuń wyżej: {n}','▲',i === 0)}${btn('card-down','Przesuń niżej: {n}','▼',i === homeList.length - 1)}
@@ -13322,6 +13458,17 @@ class AuraDomu extends HTMLElement {
     }
     const {go,room,group,index,act,id,step} = button.dataset;
     if (go) { if (this.editing?.type === 'notices') this.$('.aura-dialog')?.close?.(); this.navigate(go); }
+    if (act === 'cal-view') {
+      this.calViewMode = button.dataset.val === 'month' ? 'month' : 'list';
+      try { localStorage.setItem('aura-domu:calendar-view',this.calViewMode); } catch {}
+      this.queue();
+      return;
+    }
+    if (act === 'cal-month') { this.calShift(Number(button.dataset.val) || 0); return; }
+    if (act === 'cal-day') {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(button.dataset.val || '')) { this.calSel = button.dataset.val; this.queue(); }
+      return;
+    }
     if (act === 'calendar-details') {
       this.calendarDetailsHidden = !this.hideCalendarDetails();
       try { localStorage.setItem('aura-domu:calendar-details-hidden',String(this.calendarDetailsHidden)); } catch {}
