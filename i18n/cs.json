@@ -1615,7 +1615,14 @@
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Neplatná hodnota. Předchozí nastavení zůstává v platnosti.",
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Vyberte průměrný výkon nebo předpověď z HA (W, kW, MW). Pro posunuté intervaly vyberte senzor konce intervalu.",
     "Odbiorniki na diagramie": "Spotřebiče v diagramu",
-    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Čidla výkonu zařízení, například topné tyče z FV, jako samostatné větve domu. Do diagramu se vejdou 4, další jsou jen jako dlaždice."
+    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Čidla výkonu zařízení, například topné tyče z FV, jako samostatné větve domu. Do diagramu se vejdou 4, další jsou jen jako dlaždice.",
+    "Urządzenie przestało pracować": "Zařízení přestalo pracovat",
+    "Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas": "Např. čerpadlo nebo mraznička odebírá téměř 0 W déle, než je zvolený čas",
+    "Nie pracuje": "Nepracuje",
+    "Nie pracują": "Nepracují",
+    "Urządzenia, które mają stale pracować": "Zařízení, která mají běžet stále",
+    "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Senzor výkonu ze zásuvky nebo měřiče. Oznámení „Důležité” se objeví, když výkon klesne zhruba na 0 W déle, než je čas u názvu. Klepnutím na čas ho změníte.",
+    "Czas postoju: {n}": "Doba stání: {n}"
   },
   "demo": {
     "Sufit": "Stropní světlo",

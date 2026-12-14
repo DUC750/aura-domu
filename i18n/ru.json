@@ -1614,7 +1614,14 @@
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Недопустимое значение. Сохранена прежняя настройка.",
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Выберите среднюю мощность или прогноз из HA (Вт, кВт, МВт). Для интервалов со смещением выберите датчик времени окончания интервала.",
     "Odbiorniki na diagramie": "Потребители на схеме",
-    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Датчики мощности устройств, например ТЭН от солнечных панелей, как отдельные ветви дома. На схеме помещается 4, остальные показаны только плитками."
+    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Датчики мощности устройств, например ТЭН от солнечных панелей, как отдельные ветви дома. На схеме помещается 4, остальные показаны только плитками.",
+    "Urządzenie przestało pracować": "Устройство остановилось",
+    "Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas": "Например, насос или морозильник потребляет почти 0 Вт дольше выбранного времени",
+    "Nie pracuje": "Не работает",
+    "Nie pracują": "Не работают",
+    "Urządzenia, które mają stale pracować": "Устройства, которые должны работать постоянно",
+    "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Датчик мощности от розетки или счётчика. Уведомление «Важно» появляется, когда мощность падает примерно до 0 Вт дольше времени рядом с названием. Нажмите на время, чтобы изменить его.",
+    "Czas postoju: {n}": "Время простоя: {n}"
   },
   "demo": {
     "Sufit": "Потолочный свет",

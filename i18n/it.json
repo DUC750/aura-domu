@@ -1611,7 +1611,14 @@
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Valore non valido. L’impostazione precedente è stata mantenuta.",
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Scegli la potenza media o una previsione di HA (W, kW, MW). Per intervalli sfalsati, scegli un sensore di fine intervallo.",
     "Odbiorniki na diagramie": "Utenze nel diagramma",
-    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Sensori di potenza dei dispositivi, ad esempio una resistenza FV, come rami separati della casa. Nel diagramma ne entrano 4, le altre sono solo riquadri."
+    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Sensori di potenza dei dispositivi, ad esempio una resistenza FV, come rami separati della casa. Nel diagramma ne entrano 4, le altre sono solo riquadri.",
+    "Urządzenie przestało pracować": "Dispositivo fermo",
+    "Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas": "Ad es. una pompa o un congelatore assorbe quasi 0 W più a lungo del tempo scelto",
+    "Nie pracuje": "Non funziona",
+    "Nie pracują": "Non funzionano",
+    "Urządzenia, które mają stale pracować": "Dispositivi che devono funzionare sempre",
+    "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Un sensore di potenza da presa smart o contatore. Un avviso “Importante” appare quando la potenza scende a circa 0 W più a lungo del tempo accanto al nome. Tocca il tempo per cambiarlo.",
+    "Czas postoju: {n}": "Tempo di fermo: {n}"
   },
   "demo": {
     "Sufit": "Plafoniera",

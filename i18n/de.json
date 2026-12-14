@@ -1611,7 +1611,14 @@
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Ungültiger Wert. Die bisherige Einstellung bleibt erhalten.",
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Wähle die mittlere Leistung oder eine Prognose aus HA (W, kW, MW). Bei versetzten Intervallen wähle einen Sensor für das Intervallende.",
     "Odbiorniki na diagramie": "Verbraucher im Diagramm",
-    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Leistungssensoren von Geräten, zum Beispiel ein PV-Heizstab, als eigene Zweige des Hauses. Im Diagramm haben 4 Platz, weitere erscheinen nur als Kacheln."
+    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Leistungssensoren von Geräten, zum Beispiel ein PV-Heizstab, als eigene Zweige des Hauses. Im Diagramm haben 4 Platz, weitere erscheinen nur als Kacheln.",
+    "Urządzenie przestało pracować": "Gerät läuft nicht mehr",
+    "Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas": "Z. B. eine Pumpe oder ein Gefrierschrank zieht länger als die gewählte Zeit fast 0 W",
+    "Nie pracuje": "Läuft nicht",
+    "Nie pracują": "Laufen nicht",
+    "Urządzenia, które mają stale pracować": "Geräte, die immer laufen sollen",
+    "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Ein Leistungssensor von Zwischenstecker oder Zähler. Ein „Wichtig”-Hinweis erscheint, wenn die Leistung länger als die Zeit neben dem Namen auf etwa 0 W fällt. Tippe auf die Zeit, um sie zu ändern.",
+    "Czas postoju: {n}": "Stillstandszeit: {n}"
   },
   "demo": {
     "Sufit": "Deckenlicht",

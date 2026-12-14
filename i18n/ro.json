@@ -1612,7 +1612,14 @@
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Valoare nevalidă. S-a păstrat setarea anterioară.",
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Alege puterea medie sau o prognoză din HA (W, kW, MW). Pentru intervale decalate, alege un senzor pentru sfârșitul intervalului.",
     "Odbiorniki na diagramie": "Consumatori în diagramă",
-    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Senzori de putere ai dispozitivelor, de exemplu o rezistență fotovoltaică, ca ramuri separate ale casei. În diagramă încap 4, restul apar doar ca plăci."
+    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Senzori de putere ai dispozitivelor, de exemplu o rezistență fotovoltaică, ca ramuri separate ale casei. În diagramă încap 4, restul apar doar ca plăci.",
+    "Urządzenie przestało pracować": "Dispozitiv oprit",
+    "Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas": "De ex. o pompă sau un congelator consumă aproape 0 W mai mult decât timpul ales",
+    "Nie pracuje": "Nu funcționează",
+    "Nie pracują": "Nu funcționează",
+    "Urządzenia, które mają stale pracować": "Dispozitive care trebuie să funcționeze mereu",
+    "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Un senzor de putere de la o priză inteligentă sau un contor. Un mesaj „Important” apare când puterea scade la aproximativ 0 W mai mult decât timpul de lângă nume. Atinge timpul pentru a-l schimba.",
+    "Czas postoju: {n}": "Timp de oprire: {n}"
   },
   "demo": {
     "Sufit": "Plafonieră",

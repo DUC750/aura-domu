@@ -1611,7 +1611,14 @@
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Valeur incorrecte. Le réglage précédent est conservé.",
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Choisissez la puissance moyenne ou une prévision de HA (W, kW, MW). Pour les intervalles décalés, choisissez un capteur de fin d’intervalle.",
     "Odbiorniki na diagramie": "Consommateurs dans le diagramme",
-    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Capteurs de puissance d’appareils, par exemple une résistance solaire, comme branches séparées de la maison. Le diagramme en affiche 4, les autres seulement en tuiles."
+    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Capteurs de puissance d’appareils, par exemple une résistance solaire, comme branches séparées de la maison. Le diagramme en affiche 4, les autres seulement en tuiles.",
+    "Urządzenie przestało pracować": "Appareil arrêté",
+    "Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas": "Par ex. une pompe ou un congélateur consomme presque 0 W plus longtemps que la durée choisie",
+    "Nie pracuje": "Ne fonctionne pas",
+    "Nie pracują": "Ne fonctionnent pas",
+    "Urządzenia, które mają stale pracować": "Appareils qui doivent toujours fonctionner",
+    "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Un capteur de puissance d’une prise ou d’un compteur. Un avis « Important » apparaît quand la puissance tombe à environ 0 W plus longtemps que la durée à côté du nom. Touchez la durée pour la changer.",
+    "Czas postoju: {n}": "Durée d’arrêt : {n}"
   },
   "demo": {
     "Sufit": "Plafonnier",

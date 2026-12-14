@@ -1611,7 +1611,14 @@
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Érvénytelen érték. A korábbi beállítás megmaradt.",
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Válassz átlagteljesítményt vagy előrejelzést a HA-ból (W, kW, MW). Eltolt időszakokhoz válassz az időszak végét jelző érzékelőt.",
     "Odbiorniki na diagramie": "Fogyasztók a diagramon",
-    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Eszközök teljesítményérzékelői, például napelemes fűtőpatron, a ház külön ágaiként. A diagramon 4 fér el, a többi csak csempeként jelenik meg."
+    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Eszközök teljesítményérzékelői, például napelemes fűtőpatron, a ház külön ágaiként. A diagramon 4 fér el, a többi csak csempeként jelenik meg.",
+    "Urządzenie przestało pracować": "Az eszköz leállt",
+    "Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas": "Pl. egy szivattyú vagy fagyasztó a választott időnél tovább közel 0 W-ot vesz fel",
+    "Nie pracuje": "Nem működik",
+    "Nie pracują": "Nem működnek",
+    "Urządzenia, które mają stale pracować": "Folyamatosan működő eszközök",
+    "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Teljesítményérzékelő okoskonnektorból vagy mérőből. „Fontos” értesítés jelenik meg, ha a teljesítmény a név melletti időnél tovább kb. 0 W-ra esik. Koppints az időre a módosításhoz.",
+    "Czas postoju: {n}": "Állási idő: {n}"
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

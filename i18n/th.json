@@ -1611,7 +1611,14 @@
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "ค่าไม่ถูกต้อง ยังคงใช้การตั้งค่าเดิม",
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "เลือกกำลังไฟเฉลี่ยหรือค่าคาดการณ์จาก HA (W, kW, MW) หากช่วงเวลาเริ่มไม่ตรงรอบ ให้เลือกเซ็นเซอร์เวลาสิ้นสุดช่วง",
     "Odbiorniki na diagramie": "เครื่องใช้ไฟฟ้าในแผนภาพ",
-    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "เซ็นเซอร์กำลังไฟของอุปกรณ์ เช่น ฮีตเตอร์จากโซลาร์เซลล์ แสดงเป็นสาขาแยกของบ้าน แผนภาพแสดงได้ 4 รายการ ที่เหลือแสดงเป็นไทล์เท่านั้น"
+    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "เซ็นเซอร์กำลังไฟของอุปกรณ์ เช่น ฮีตเตอร์จากโซลาร์เซลล์ แสดงเป็นสาขาแยกของบ้าน แผนภาพแสดงได้ 4 รายการ ที่เหลือแสดงเป็นไทล์เท่านั้น",
+    "Urządzenie przestało pracować": "อุปกรณ์หยุดทำงาน",
+    "Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas": "เช่น ปั๊มหรือตู้แช่แข็งใช้ไฟเกือบ 0 W นานกว่าเวลาที่เลือก",
+    "Nie pracuje": "ไม่ทำงาน",
+    "Nie pracują": "ไม่ทำงาน",
+    "Urządzenia, które mają stale pracować": "อุปกรณ์ที่ต้องทำงานตลอดเวลา",
+    "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "เซนเซอร์กำลังไฟจากปลั๊กอัจฉริยะหรือมิเตอร์ ข้อความ “สำคัญ” จะแสดงเมื่อกำลังไฟลดลงเหลือประมาณ 0 W นานกว่าเวลาที่อยู่ข้างชื่อ แตะที่เวลาเพื่อเปลี่ยน",
+    "Czas postoju: {n}": "เวลาที่หยุด: {n}"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

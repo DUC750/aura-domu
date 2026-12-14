@@ -1963,7 +1963,7 @@ const EN = {
   'Zegar':'Clock','24 h':'24 h','12 h (AM/PM)':'12 h (AM/PM)',
   'Czujnik':'Sensor','Zamek':'Lock','Ogień':'Fire','Gotowanie':'Cooking','Kąpiel':'Bath','Pranie':'Laundry',
   'Pełny ekran (bez paska i menu Home Assistanta)':'Full screen (no Home Assistant header or sidebar)','Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.':'The Home Assistant menu comes back with “Show HA menu” in the Dashboard tile.','Wygaszacz ekranu':'Screensaver','Wyłączony':'Off','{n} s':'{n} s','{n} min':'{n} min','Kula i orbita':'Orb and rings','Stacja i pogoda':'Station and weather','Horyzont':'Horizon','Minimalny':'Minimal','Czarny ekran':'Black screen','Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.':'After this time without touch, a clock or a black screen appears. Tap to return. The doorbell and alarms close it too.','Pokaż teraz':'Show now','Stuknij, aby wrócić':'Tap to return',
-  'Ukryj nazwy obszarów':'Hide area names','Pokaż nazwy obszarów':'Show area names','Ostatni ruch {t}':'Last motion {t}','Kontakt {t}':'Contact {t}','Wycisz syrenę':'Silence siren','Nie udało się wyciszyć syreny.':'Could not silence the siren.','Milczące czujniki':'Silent sensors','Czujnik na baterii nie zgłosił się ponad {n} godz.':'Battery sensor silent for over {n} h','Czas ciszy czujnika':'Sensor silence threshold','Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.':'After this many hours without contact, a notice appears on Home.','milczący czujnik':'silent sensor','milczące czujniki':'silent sensors','milczących czujników':'silent sensors','ponad {n} godz.':'over {n} h','{n} godz.':'{n} h',
+  'Ukryj nazwy obszarów':'Hide area names','Pokaż nazwy obszarów':'Show area names','Ostatni ruch {t}':'Last motion {t}','Kontakt {t}':'Contact {t}','Wycisz syrenę':'Silence siren','Nie udało się wyciszyć syreny.':'Could not silence the siren.','Milczące czujniki':'Silent sensors','Urządzenie przestało pracować':'Device stopped','Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas':'E.g. a pump or freezer draws almost 0 W for longer than the chosen time','Nie pracuje':'Not running','Nie pracują':'Not running','Urządzenia, które mają stale pracować':'Devices that should always run','Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.':'A power sensor from a smart plug or meter. An “Important” notice appears when power drops to about 0 W for longer than the time next to the name. Tap the time to change it.','Czas postoju: {n}':'Stop time: {n}','Czujnik na baterii nie zgłosił się ponad {n} godz.':'Battery sensor silent for over {n} h','Czas ciszy czujnika':'Sensor silence threshold','Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.':'After this many hours without contact, a notice appears on Home.','milczący czujnik':'silent sensor','milczące czujniki':'silent sensors','milczących czujników':'silent sensors','ponad {n} godz.':'over {n} h','{n} godz.':'{n} h',
   'Kolumny na Domu':'Home screen columns','Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.':'Applies to “Now” cards and rooms on wide screens. Phones always keep 2 columns.',
   'Wybrane: {n}':'Chosen: {n}','Rodzaje odpadów':'Waste types','Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.':'Types from your bin calendar appear by themselves. One missing? Type a word from the event name and add it. Tap a type to change its name, colour or icon.','Dodaj rodzaj':'Add type','Słowo z nazwy terminu, np. Bio':'Word from the event name, e.g. Bio','Słowo kluczowe: {n}':'Keyword: {n}','W kalendarzu: {n}':'In the calendar: {n}','Kolor':'Colour','Nazwa':'Name','Przywróć: {n}':'Reset: {n}','oliwkowy':'olive','turkusowy':'teal','pomarańczowy':'orange','Kosz':'Bin','Worek':'Bag','Liść':'Leaf','Kartka':'Paper','Butelka':'Bottle','Choinka':'Christmas tree','Meble':'Furniture','Elektronika':'Electronics','Ostrzeżenie':'Warning','choinki':'Christmas trees','odpady wielkogabarytowe':'bulky waste','elektroodpady':'electronics','odpady niebezpieczne':'hazardous waste','w zakładce Kalendarz':'in the Calendar tab','Gdzie pokazać kosze':'Where to show bins','Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.':'Without a tab of their own the menu is shorter. The Home card stays.','W zakładce Kalendarz':'In the Calendar tab','Osobna zakładka':'Own tab',
   'Komunikaty':'Notices','Komunikaty na Domu':'Notices on Home','Komunikaty Home Assistanta':'Home Assistant notifications','Komunikat Home Assistanta':'Home Assistant notification',
@@ -2087,6 +2087,8 @@ const NOTICE_OFF = ['updates','done_keep','battery','silent'];
 // stan urządzenia AGD w trakcie programu: kasuje zapamiętany koniec poprzedniego
 const NOTICE_RUNNING = /^(run|running|in_use|inuse|washing|drying|rinse|rinsing|spin|spinning|heating|delayedstart|delayed_start|delayed|pause|paused|program_running|active|busy|starting|on)$/;
 const NOTICE_MDI = /^[a-z]+:[a-z0-9-]+$/;
+// #189 „urządzenie przestało pracować”: do tylu W urządzenie uznajemy za stojące, czasy do wyboru (min)
+const STOP_WATTS = 2, STOP_MINUTES = [15,30,60,180,360];
 const NOTICE_ATTRS = ['notices','notifications','messages','warnings','alerts','items','list'];
 // krótki skrót tekstu: klucz ukrycia komunikatu z listy (wraca dopiero, gdy zmieni się jego treść)
 const hashText = s => { let h = 5381; for (const ch of String(s)) h = (h * 33 ^ ch.codePointAt(0)) >>> 0; return h.toString(36); };
@@ -2268,7 +2270,7 @@ const PREF_CLEAN = {
     : id === 'ev' ? (v === false ? v : Array.isArray(v) && v.length <= 10 && v.every(x=>isObj(x) && ['soc','power','range','charging'].every(k=>x[k] == null || typeof x[k] === 'string' && ENTITY_REF.test(x[k])) && (x.name == null || typeof x.name === 'string' && x.name.length <= 60)) ? v : undefined)
     : prim(v) ? v : undefined,
   // ustawienia z menu zamiast YAML: domownicy, kalendarze, kosze, czujnik na zewnątrz, pokoje na Domu, szybkie akcje
-  ui:(id,v)=>['people','pets','calendars','quick','todo_lists','notice_entities'].includes(id) || id === 'bins_calendar' && Array.isArray(v) ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && ENTITY_REF.test(x)) ? v : undefined)
+  ui:(id,v)=>['people','pets','calendars','quick','todo_lists','notice_entities','stop_devices'].includes(id) || id === 'bins_calendar' && Array.isArray(v) ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && ENTITY_REF.test(x)) ? v : undefined)
     : id === 'home_rooms' ? (Array.isArray(v) && v.length <= 60 && v.every(x=>typeof x === 'string' && x.length <= 64) ? v : undefined)
     : ['bins_calendar','outdoor_temp','energy_tile','greeting_entity','weather_entity'].includes(id) ? (typeof v === 'string' && ENTITY_REF.test(v) ? v : undefined)
     : id === 'quick_icons' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,g])=>ENTITY_REF.test(k) && QUICK_ICONS.some(([x])=>x === g)) ? v : undefined)
@@ -2279,6 +2281,7 @@ const PREF_CLEAN = {
     : id === 'notice_sev' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,x])=>ENTITY_REF.test(k) && ['info','warn','alert'].includes(x)) ? v : undefined)
     : id === 'notice_seen' ? (Array.isArray(v) && v.length <= 40 && v.every(x=>typeof x === 'string' && x.length <= 200) ? v : undefined)
     : id === 'silent_hours' ? ([12,24,48].includes(v) ? v : undefined)
+    : id === 'stopped_min' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,x])=>ENTITY_REF.test(k) && STOP_MINUTES.includes(x)) ? v : undefined)
     : id === 'notice_done_min' ? ([0,15,30,60].includes(v) ? v : undefined)
     : id === 'heat_hide' || id === 'heat_show' ? (Array.isArray(v) && v.every(x=>HEAT_TILES.includes(x)) ? [...new Set(v)] : undefined)
     : id === 'bins_today_until' ? (v === 'all' || typeof v === 'string' && /^([01]?\d|2[0-3]):[0-5]\d$/.test(v) ? v : undefined)
@@ -4924,6 +4927,8 @@ class AuraDomu extends HTMLElement {
         return id === 'calendars' ? multi('Kalendarze',options) : multi('Kalendarze koszy',options,10);
       }
       if (id === 'notice_entities') return multi('Własne komunikaty',this.pickerList(ents(r=>['binary_sensor','input_boolean','switch'].includes(r.domain) || ['sensor','input_text','input_select'].includes(r.domain) && (!Number.isFinite(Number(r.state)) && !r.attrs.device_class || NOTICE_ATTRS.some(k=>Array.isArray(r.attrs[k])))),r=>[r.roomName && this.displayText(r.roomName),this.stateText(r)].filter(Boolean).join(' · ')));
+      if (id === 'stop_devices') return multi('Urządzenia, które mają stale pracować',this.pickerList(ents(r=>r.domain === 'sensor' && (r.attrs.device_class === 'power' || Object.hasOwn(POWER_UNIT,fold(r.attrs.unit_of_measurement || ''))))
+        ,r=>[r.roomName && this.displayText(r.roomName),available(r) ? fmtW(this.watts(r.id)) : T('Brak odczytu')].filter(Boolean).join(' · ')));
       if (id === 'todo_lists') return multi('Listy zakupów',this.pickerList(ents(r=>r.domain === 'todo')),10);
       if (id === 'quick') return multi('Szybkie akcje',this.pickerList(ents(r=>QUICK_DOMAINS.includes(r.domain) && !this.readOnly(r.id)),r=>this.displayText(r.roomName)),12);
       if (id === 'home_rooms') return multi('Pokoje na Domu',(this.allRooms || []).map(r=>[String(r.id),String(this.displayText(r.name || r.id))]),60);
@@ -7350,6 +7355,25 @@ class AuraDomu extends HTMLElement {
     const c = Number(this.noticeCfg().silent_hours);
     return Number.isFinite(c) && c >= 1 && c <= 168 ? Math.round(c) : 24;
   }
+  // #189: urządzenia, które mają pracować stale (pompa, zamrażarka): czujnik mocy i czas w minutach (domyślnie 30)
+  stoppedDevices() {
+    const U = this.uiPrefs(), m = isObj(U.stopped_min) ? U.stopped_min : {};
+    return strList(U.stop_devices).slice(0,30).map(id=>({id,min:STOP_MINUTES.includes(m[id]) ? m[id] : 30}));
+  }
+  // urządzenia stojące (moc do STOP_WATTS) dłużej niż ich czas; brak odczytu nie liczy się jako postój.
+  // Początek postoju pamiętany od pierwszego odczytu bliskiego 0 (drobne wahania 0,0–0,4 W go nie przesuwają).
+  stoppedList(now = Date.now()) {
+    const memo = this.stopSince ||= {}, picked = new Set(), out = [], soon = [];
+    for (const d of this.stoppedDevices()) {
+      picked.add(d.id);
+      const row = this.row(d.id), w = this.watts(d.id);
+      if (!row || w == null || w > STOP_WATTS) { delete memo[d.id]; continue; }
+      const at = memo[d.id] ||= this.changedAt(d.id) || now, left = at + d.min * 6e4 - now;
+      if (left > 0) soon.push(left); else out.push({row,at,w});
+    }
+    for (const id of Object.keys(memo)) if (!picked.has(id)) delete memo[id];
+    return {list:out.sort((a,b)=>a.at - b.at),soon};
+  }
   silentSensors(rows,now = Date.now()) {
     const limit = this.silentHours() * 36e5, reg = this._hass?.entities || {}, done = new Set(), out = [];
     for (const r of this.allBatteries(rows)) {
@@ -7495,6 +7519,16 @@ class AuraDomu extends HTMLElement {
         }
       }
     }
+    clearTimeout(this.stopNoticeTimer);
+    if (this.noticeOn('stopped')) {
+      const {list,soon} = this.stoppedList(now);
+      if (list.length) {
+        const first = list[0].at, key = `stopped:${hashText(list.map(x=>`${x.row.id}@${x.at}`).join('|'))}`;
+        if (!seen.has(key)) out.push({key,glyph:'plug',title:`${T(list.length > 1 ? 'Nie pracują' : 'Nie pracuje')}: ${few(list.map(x=>x.row))}`,text:`${fmtW(Math.max(...list.map(x=>x.w)))} · ${since(first)}`,at:first,kind:'stopped',sev:'alert',dismiss:true});
+      }
+      // przekroczenie czasu nie zmienia stanu w HA: odświeżenie w chwili, gdy komunikat ma się pojawić
+      if (soon.length && this.isConnected) this.stopNoticeTimer = setTimeout(()=>this.queue(),Math.min(...soon) + 1000);
+    }
     if (this.noticeOn('silent')) {
       const hrs = this.silentHours(), silent = this.silentSensors(rows,now);
       if (silent.length) {
@@ -7506,7 +7540,7 @@ class AuraDomu extends HTMLElement {
     for (const e of this.noticeEntities()) out.push(...this.ownNotices(e,seen,since));
     // kolejność w trzech stopniach bez ustawiania: alarm, ostrzeżenie, informacja; w stopniu wg rodzaju, potem najnowsze.
     // Długo otwarte okno i słaba bateria to ostrzeżenie, komunikat HA i koniec programu to informacja, własne źródło wg severity.
-    const level = n => ({alert:0,warn:1}[n.sev || (n.kind === 'open' ? 'warn' : '')] ?? 2), rank = {open:0,battery:1,silent:2,ha:3,done:4,updates:5,own:6};
+    const level = n => ({alert:0,warn:1}[n.sev || (n.kind === 'open' ? 'warn' : '')] ?? 2), rank = {open:0,stopped:1,battery:2,silent:3,ha:4,done:5,updates:6,own:7};
     return out.sort((a,b)=>level(a) - level(b) || rank[a.kind] - rank[b.kind] || b.at - a.at);
   }
   // własne źródło: włącznik/pomocnik (gdy włączony), czujnik z tekstem w stanie albo lista w atrybucie
@@ -13151,7 +13185,7 @@ class AuraDomu extends HTMLElement {
       ${this.pollenCfg() === false ? '' : line('Pyłki z internetu',T('Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.'),`<div class="modes">${[[true,'Włączone'],[false,'Wyłączone']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="pollen_web" data-val="${v}" aria-pressed="${this.pollenWebOn() === v}">${icon(v ? 'tree' : 'power')}${T(l)}</button>`).join('')}</div>`)}</div></article>`;
     // komunikaty na Domu: źródła do wyłączenia i własne czujniki (np. poczta w skrzynce)
     const noticeSrc = [['ha','bell','Komunikaty Home Assistanta',T('Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.')],
-      ['open','door','Długo otwarte okna i drzwi',T('Po {n} min otwarcia',{n:this.noticeMinutes()})],['battery','battery','Słabe baterie',T('Poniżej {n}% · wszystkie urządzenia z baterią',{n:this.batteryLow()})],['silent','sensor','Milczące czujniki',T('Czujnik na baterii nie zgłosił się ponad {n} godz.',{n:this.silentHours()})],['done','wash','Koniec programu AGD',T('Pralka, suszarka, zmywarka, ekspres, piekarnik')],
+      ['open','door','Długo otwarte okna i drzwi',T('Po {n} min otwarcia',{n:this.noticeMinutes()})],['battery','battery','Słabe baterie',T('Poniżej {n}% · wszystkie urządzenia z baterią',{n:this.batteryLow()})],['silent','sensor','Milczące czujniki',T('Czujnik na baterii nie zgłosił się ponad {n} godz.',{n:this.silentHours()})],['done','wash','Koniec programu AGD',T('Pralka, suszarka, zmywarka, ekspres, piekarnik')],['stopped','plug','Urządzenie przestało pracować',T('Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas')],
       ...(this._hass?.user?.is_admin ? [['updates','settings','Aktualizacje',T('Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.')]] : [])];
     // własne komunikaty: każdy z przyciskiem ważności (Info → Ostrzeżenie → Ważne); bez wyboru pokazuje stopień automatyczny
     const SEV = {info:['Informacja','spark'],warn:['Ostrzeżenie','bell'],alert:['Ważne','bell']};
@@ -13161,11 +13195,17 @@ class AuraDomu extends HTMLElement {
       const lv = ['info','warn','alert'].includes(pick) ? pick : auto, [lab,g] = SEV[lv];
       return `<div class="f1-row notice-sev" data-sev="${lv}">${icon(g)}<div><b>${escapeHTML(entLabel(id))}</b><small>${escapeHTML(T(pick ? 'Wybrane' : 'Automatycznie'))}</small></div><button class="mini" data-act="notice-sev" data-val="${escapeHTML(id)}" aria-label="${escapeHTML(T('Ważność: {n}',{n:entLabel(id)}))}">${escapeHTML(T(lab))}</button></div>`;
     }).join('');
+    const minLabel = n => n < 60 ? T('{n} min',{n}) : T('{n} godz.',{n:n / 60});
+    const stopRows = this.stoppedDevices().map(d=>{
+      const r = this.row(d.id), name = entLabel(d.id);
+      return `<div class="f1-row">${icon('plug')}<div><b>${escapeHTML(name)}</b><small>${escapeHTML(r && available(r) ? fmtW(this.watts(d.id)) : T('Brak odczytu'))}</small></div><button class="mini" data-act="stop-min" data-val="${escapeHTML(d.id)}" data-min="${d.min}" aria-label="${escapeHTML(T('Czas postoju: {n}',{n:name}))}">${escapeHTML(minLabel(d.min))}</button></div>`;
+    }).join('');
     const noticeTile = `<article class="tile wide-tile"><span class="label">${icon('bell')}${T('Komunikaty na Domu')}</span><div class="card-body"><p class="note-line">${T('Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.')}</p>
       <div class="card-list">${noticeSrc.map(([k,g,l,n])=>{ const on = this.noticeOn(k); return `<div class="f1-row${on ? '' : ' done'}">${icon(g)}<div><b>${escapeHTML(T(l))}</b><small>${escapeHTML(n)}</small></div><button class="toggle" data-act="notice-src" data-val="${k}" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Ukryj: {n}' : 'Pokaż: {n}',{n:T(l)}))}">${icon('power')}</button></div>`; }).join('')}</div>
       ${line('Próg słabej baterii',T('Dla chipa i komunikatu na Domu (bez YAML).'),`<div class="modes">${[10,15,20,25].map(n=>`<button class="mini" data-act="bat-low" data-val="${n}" aria-pressed="${this.batteryLow() === n}">${n}%</button>`).join('')}</div>`)}
       ${line('Czas ciszy czujnika',T('Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.'),`<div class="modes">${[12,24,48].map(n=>`<button class="mini" data-act="silent-hrs" data-val="${n}" aria-pressed="${this.silentHours() === n}">${escapeHTML(T('{n} godz.',{n}))}</button>`).join('')}</div>`)}
       ${line('Czas komunikatu AGD',T('Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.'),`<div class="modes">${[[15,T('{n} min',{n:15})],[30,T('{n} min',{n:30})],[60,T('{n} godz.',{n:1})],[0,T('Do zamknięcia')]].map(([n,lbl])=>`<button class="mini" data-act="done-min" data-val="${n}" aria-pressed="${this.doneMinutes() === n}">${escapeHTML(lbl)}</button>`).join('')}</div>`)}
+      ${line('Urządzenia, które mają stale pracować',T('Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.'),`${stopRows ? `<div class="card-list">${stopRows}</div>` : `<p class="note-line">${escapeHTML(T('Brak'))}</p>`}${pickBtn('stop_devices',strList(U.stop_devices).length ? T('Edytuj') : `+ ${T('Dodaj')}`)}`)}
       ${line('Własne komunikaty',T('Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.'),`${ownSev ? `<div class="card-list">${ownSev}</div>` : `<p class="note-line">${escapeHTML(T('Brak'))}</p>`}${pickBtn('notice_entities',strList(U.notice_entities).length ? T('Edytuj') : `+ ${T('Dodaj')}`)}`)}</div></article>`;
     // czujniki energii: własne z Ustawień, a bez nich te z panelu Energia HA (do odwrócenia kierunku)
     const E = this.prefs().energy, src = this.energySources() || {grid:[],solar:[],battery:[],home:null};
@@ -14040,8 +14080,12 @@ class AuraDomu extends HTMLElement {
       this.setPrefs(q=>{ q.ui.notice_sev = {...(isObj(q.ui.notice_sev) ? q.ui.notice_sev : {}),[id]:next}; });
     }
     if (act === 'notice-ha' && button.dataset.val === '/config/updates') { if (this.editing?.type === 'notices') this.$('.aura-dialog')?.close?.(); this.openHaPage('/config/updates'); }
-    if (act === 'notice-src' && ['ha','open','done','done_keep','updates','battery','silent'].includes(button.dataset.val)) { const k = button.dataset.val, on = this.noticeOn(k); this.setPrefs(q=>{ q.ui[`notice_${k}`] = !on; }); }
+    if (act === 'notice-src' && ['ha','open','done','done_keep','updates','battery','silent','stopped'].includes(button.dataset.val)) { const k = button.dataset.val, on = this.noticeOn(k); this.setPrefs(q=>{ q.ui[`notice_${k}`] = !on; }); }
     if (act === 'bat-low' && [10,15,20,25].includes(Number(button.dataset.val))) this.setPrefs(q=>{ q.ui.battery_low = Number(button.dataset.val); });
+    if (act === 'stop-min' && ENTITY_REF.test(button.dataset.val || '')) {
+      const id = button.dataset.val, i = STOP_MINUTES.indexOf(Number(button.dataset.min)), next = STOP_MINUTES[(i + 1) % STOP_MINUTES.length];
+      this.setPrefs(q=>{ q.ui.stopped_min = {...(isObj(q.ui.stopped_min) ? q.ui.stopped_min : {}),[id]:next}; });
+    }
     if (act === 'silent-hrs' && [12,24,48].includes(Number(button.dataset.val))) this.setPrefs(q=>{ q.ui.silent_hours = Number(button.dataset.val); });
     if (act === 'done-min' && [0,15,30,60].includes(Number(button.dataset.val))) this.setPrefs(q=>{ q.ui.notice_done_min = Number(button.dataset.val); delete q.ui.notice_done_keep; });
     if (act === 'bin-today') this.setPrefs(q=>{ q.ui.bins_today_until = button.dataset.val; });

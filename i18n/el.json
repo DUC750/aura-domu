@@ -1611,7 +1611,14 @@
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Μη έγκυρη τιμή. Διατηρήθηκε η προηγούμενη ρύθμιση.",
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Επιλέξτε μέση ισχύ ή πρόβλεψη από το HA (W, kW, MW). Για μετατοπισμένα διαστήματα επιλέξτε αισθητήρα λήξης διαστήματος.",
     "Odbiorniki na diagramie": "Καταναλωτές στο διάγραμμα",
-    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Αισθητήρες ισχύος συσκευών, για παράδειγμα θερμαντική αντίσταση φωτοβολταϊκών, ως ξεχωριστοί κλάδοι του σπιτιού. Στο διάγραμμα χωρούν 4, οι υπόλοιποι εμφανίζονται μόνο ως πλακίδια."
+    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Αισθητήρες ισχύος συσκευών, για παράδειγμα θερμαντική αντίσταση φωτοβολταϊκών, ως ξεχωριστοί κλάδοι του σπιτιού. Στο διάγραμμα χωρούν 4, οι υπόλοιποι εμφανίζονται μόνο ως πλακίδια.",
+    "Urządzenie przestało pracować": "Η συσκευή σταμάτησε",
+    "Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas": "Π.χ. αντλία ή καταψύκτης τραβά σχεδόν 0 W για περισσότερο από τον επιλεγμένο χρόνο",
+    "Nie pracuje": "Δεν λειτουργεί",
+    "Nie pracują": "Δεν λειτουργούν",
+    "Urządzenia, które mają stale pracować": "Συσκευές που πρέπει να λειτουργούν πάντα",
+    "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Αισθητήρας ισχύος από έξυπνη πρίζα ή μετρητή. Ειδοποίηση «Σημαντικό» εμφανίζεται όταν η ισχύς πέσει περίπου στα 0 W για περισσότερο από τον χρόνο δίπλα στο όνομα. Πατήστε τον χρόνο για να τον αλλάξετε.",
+    "Czas postoju: {n}": "Χρόνος στάσης: {n}"
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

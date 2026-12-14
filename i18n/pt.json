@@ -1611,7 +1611,14 @@
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Valor inválido. A definição anterior foi mantida.",
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Escolha a potência média ou uma previsão do HA (W, kW, MW). Para intervalos desfasados, escolha um sensor de fim de intervalo.",
     "Odbiorniki na diagramie": "Consumidores no diagrama",
-    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Sensores de potência de dispositivos, por exemplo uma resistência solar, como ramos separados da casa. No diagrama cabem 4, os restantes aparecem só como mosaicos."
+    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Sensores de potência de dispositivos, por exemplo uma resistência solar, como ramos separados da casa. No diagrama cabem 4, os restantes aparecem só como mosaicos.",
+    "Urządzenie przestało pracować": "Dispositivo parado",
+    "Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas": "Por ex., uma bomba ou um congelador consome quase 0 W por mais tempo do que o escolhido",
+    "Nie pracuje": "Não está a funcionar",
+    "Nie pracują": "Não estão a funcionar",
+    "Urządzenia, które mają stale pracować": "Dispositivos que devem funcionar sempre",
+    "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Um sensor de potência de uma tomada ou contador. Aparece um aviso “Importante” quando a potência desce para cerca de 0 W por mais tempo do que o indicado junto ao nome. Toque no tempo para o mudar.",
+    "Czas postoju: {n}": "Tempo parado: {n}"
   },
   "demo": {
     "Sufit": "Luz do teto",
