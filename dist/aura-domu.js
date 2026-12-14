@@ -1266,6 +1266,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
   .aura[data-nav=side][data-mini] .stage:is([data-forecast],[data-notices]){grid-template-columns:1fr 190px}
   .aura[data-nav=side] .stage:is([data-forecast],[data-notices]) .stage-copy{padding-bottom:10px}
   .aura[data-nav=side] .stage:is([data-forecast],[data-notices]) .orb-zone{min-height:190px}
+  .aura[data-nav=side] .stage:is([data-forecast],[data-notices]) .orb-zone{grid-column:2;grid-row:1}
   .aura[data-nav=side][data-mini] .stage:is([data-forecast],[data-notices]) .orb-zone{min-height:112px}
   .aura[data-nav=side] .stage:is([data-forecast],[data-notices]) :is(.stage-forecast,.stage-notices){grid-column:1 / -1;justify-self:stretch;width:auto;padding:0 24px 58px}
   .aura[data-nav=side] .stage[data-forecast] .stage-forecast{grid-auto-columns:minmax(0,1fr)}
@@ -1277,6 +1278,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
   .aura[data-mini] .stage:is([data-forecast],[data-notices]){grid-template-columns:1fr 190px}
   .stage:is([data-forecast],[data-notices]) .stage-copy{padding-bottom:10px}
   .stage:is([data-forecast],[data-notices]) .orb-zone{min-height:190px}
+  .stage:is([data-forecast],[data-notices]) .orb-zone{grid-column:2;grid-row:1}
   .aura[data-mini] .stage:is([data-forecast],[data-notices]) .orb-zone{min-height:112px}
   .stage:is([data-forecast],[data-notices]) :is(.stage-forecast,.stage-notices){grid-column:1 / -1;justify-self:stretch;width:auto;padding:0 24px 60px}
   .stage[data-forecast] .stage-forecast{grid-auto-columns:minmax(0,1fr)}
