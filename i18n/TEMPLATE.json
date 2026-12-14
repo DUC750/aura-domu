@@ -1563,6 +1563,23 @@
     "Ukryj przy 0": "Hide at 0",
     "Powyżej 0: „+” i kolor": "Above 0: “+” and colour",
     "Chipy na kafelku (najwyżej 3)": "Chips on the tile (up to 3)",
-    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Chips show the value of another entity below the value of this tile. They disappear without a reading."
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Chips show the value of another entity below the value of this tile. They disappear without a reading.",
+    "Szczyt mocy": "Power peak",
+    "Bieżący okres": "Current interval",
+    "Prognoza na koniec okresu": "Forecast for the interval",
+    "Poprzedni okres": "Last interval",
+    "Najwyższy w miesiącu": "Highest this month",
+    "Limit mocy": "Power limit",
+    "Limit mocy (kW)": "Power limit (kW)",
+    "Do końca okresu": "Interval ends in",
+    "w normie": "below limit",
+    "blisko limitu": "close to limit",
+    "powyżej limitu": "over limit",
+    "Encja limitu mocy": "Power limit entity",
+    "Koniec okresu": "Interval end",
+    "Długość okresu (min)": "Interval length (min)",
+    "Próg ostrzeżenia (%)": "Warning threshold (%)",
+    "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Invalid value. Previous setting kept.",
+    "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Select average power or a forecast from HA (W, kW, MW). For offset intervals, select an interval end sensor."
   }
 }

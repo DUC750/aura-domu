@@ -385,6 +385,29 @@ notices:
     - {entity: sensor.dwd_warnings, attribute: warnings, severity: warning, icon: mdi:weather-lightning}
 ```
 
+### Power peak
+
+In **Settings → Energy sensors → Power peak**, select at least one Home Assistant sensor for the average power so far in this interval (`current`) or the projected average at its end (`forecast`). The tile appears under **Energy → Meters**. The forecast takes precedence. If it is unavailable, Aura labels the current average instead. Optionally add the previous interval average (`last`) and the highest interval average this month (`month_max`). HA supplies these calculations. Instantaneous power and cumulative energy are different measurements.
+
+Use W, kW or MW on a `sensor`, `number` or `input_number` entity. Set a positive fixed limit in kW or choose a limit entity, which takes precedence. The warning starts at the selected percentage (5–100%, default 80%). Red means the limit has been exceeded. Missing, unitless or invalid readings show **—**. Negative values retain their sign and have no limit bar. Aura does not calculate tariffs or switch devices.
+
+Set the interval to 1–1440 whole minutes (default 15). The countdown uses the HA clock from midnight, restarting each day (UTC if HA supplies no zone). For shifted intervals, continuous cycles across midnight or clock changes, select a timestamp sensor for **Interval end**. Supply the actual next end in ISO 8601 with an offset or Z. An expired, unavailable or more distant end than one interval shows **—**. The display rounds up to minutes and refreshes on the existing ten-second clock while active.
+
+Optional YAML example (omit unused entries). A numeric `limit` such as `10` means kW. `warn_at` is a fraction. Each saved setting overrides its YAML counterpart. Clear it to restore the default. `peak: false` disables the tile even with saved settings.
+
+```yaml
+energy_page:
+  peak:
+    current: sensor.interval_average
+    forecast: sensor.interval_forecast
+    last: sensor.previous_average
+    month_max: sensor.monthly_peak
+    limit: input_number.power_limit
+    warn_at: 0.8
+    interval: 15
+    interval_end: sensor.interval_end
+```
+
 ### Energy costs
 Open **Energy → Energy cost settings** to enter a fixed price per kWh, choose the currency and optionally provide IDs for grid import, total home consumption or cumulative electricity cost. Existing HA Energy grid sources are used automatically. Supported HA-generated cost statistics and explicit cost statistics take precedence over estimates. The current price of a dynamic tariff, such as Octopus Agile, is displayed where available without being applied to historical usage.
 
