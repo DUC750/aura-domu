@@ -409,6 +409,12 @@
       "category-names.test.mjs",
       "tile-tilt-settings.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.56 #189 device stopped notice": [
+      "notices-stopped-189.test.mjs",
+      "notices-sources.test.mjs",
+      "notices-clear-199.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
@@ -465,6 +471,11 @@
     "Odbiorniki na diagramie",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.",
     "Menu i ekran Domu",
-    "Wygaszacz i animacje"
+    "Wygaszacz i animacje",
+    "Urządzenie przestało pracować",
+    "Nie pracuje",
+    "Nie pracują",
+    "Urządzenia, które mają stale pracować",
+    "Czas postoju: {n}"
   ]
 }

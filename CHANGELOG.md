@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.56
+
+- PL: **Komunikat „Urządzenie przestało pracować” (#189):** dla urządzeń, które mają pracować bez przerwy, np. pompy przydomowej oczyszczalni albo zamrażarki. W **Ustawienia → Dom → Komunikaty na Domu → Urządzenia, które mają stale pracować** wybierasz ich czujniki mocy, a stuknięcie czasu obok nazwy zmienia go (15 min, 30 min, 1, 3 albo 6 godz.; domyślnie 30 min). Gdy moc spadnie do około 0 W (2 W lub mniej) na dłużej niż ten czas, na Domu pojawia się czerwony komunikat „Ważne”, np. „Nie pracuje: Pompa · 0 W · od 45 min”. Brak odczytu z czujnika nie jest liczony jako postój. Źródło wyłączysz przełącznikiem „Urządzenie przestało pracować”.
+- EN: **"Device stopped" notice (#189):** for devices that should run all the time, like a septic tank aerator pump or a freezer. In **Settings → Home → Notices on Home → Devices that should always run** pick their power sensors; tap the time next to a name to change it (15 min, 30 min, 1, 3 or 6 h; 30 min by default). When power drops to about 0 W (2 W or less) for longer than that time, a red "Important" notice shows on Home, e.g. "Not running: Pump · 0 W · for 45 min". A sensor with no reading does not count as stopped. Turn the source off with the "Device stopped" switch.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.55
 
 - PL: **Krótsze i prostsze Ustawienia:** sześć sekcji (Wygląd, Dom, Energia, Ogrzewanie, Urządzenia, Zaawansowane) jest teraz zwiniętych, a pod nazwą każdej sekcji widać krótki stan, np. „Karty na Domu: 6/10”. Stuknięcie otwiera sekcję, a kafelki wyrastają z wklęsłego kółka jak na zakładkach i chowają się w nie przy zamykaniu. Wyszukiwarka sama otwiera sekcje z wynikami. Rząd przycisków skrótów u góry zniknął, bo zastępują go nagłówki sekcji.
