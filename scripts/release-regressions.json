@@ -368,6 +368,10 @@
       "picker.test.mjs",
       "notices-clear-199.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.50 #200 Now heading and cog stay when all tiles are hidden": [
+      "tab-customise.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
@@ -401,6 +405,7 @@
     "Wtopiony w tło",
     "Bez zmian",
     "Wyczyść wszystkie",
-    "Wyczyszczono komunikaty: {n}"
+    "Wyczyszczono komunikaty: {n}",
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać."
   ]
 }

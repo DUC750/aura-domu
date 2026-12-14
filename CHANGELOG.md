@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.50
+
+- PL: **Nagłówek „Teraz” zostaje po ukryciu wszystkich kafelków (#200):** gdy w trybie **Dostosuj** ukryjesz wszystkie kafelki „Teraz” na Domu, nagłówek z trybikiem już nie znika. Pod nim pojawia się podpowiedź „Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.”, a trybik pozwala przywrócić kafelki.
+- EN: **The “Now” heading stays when all tiles are hidden (#200):** when you hide all “Now” tiles on Home in **Customise** mode, the heading with its cog no longer disappears. A short note says “All tiles are hidden. Tap the cog to show them.”, and the cog brings the tiles back.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.49
 
 - PL: **„Wyczyść wszystkie” dla komunikatów na Domu (#199):** przy co najmniej dwóch komunikatach pojawia się przycisk „Wyczyść wszystkie”. Pierwsze stuknięcie prosi o potwierdzenie, drugie usuwa komunikaty. Komunikaty Home Assistanta są usuwane w HA jeden po drugim (tylko te, które pokazuje Aura), a komunikaty Aury wracają dopiero przy zmianie stanu, tak jak po ×.
