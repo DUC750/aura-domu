@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.19.55
+
+- PL: **Krótsze i prostsze Ustawienia:** sześć sekcji (Wygląd, Dom, Energia, Ogrzewanie, Urządzenia, Zaawansowane) jest teraz zwiniętych, a pod nazwą każdej sekcji widać krótki stan, np. „Karty na Domu: 6/10”. Stuknięcie otwiera sekcję, a kafelki wyrastają z wklęsłego kółka jak na zakładkach i chowają się w nie przy zamykaniu. Wyszukiwarka sama otwiera sekcje z wynikami. Rząd przycisków skrótów u góry zniknął, bo zastępują go nagłówki sekcji.
+- EN: **Shorter, simpler Settings:** the six sections (Appearance, Home, Energy, Heating, Devices, Advanced) are now folded, and each one shows a short state under its name, e.g. "Home screen cards: 6/10". A tap opens a section: its tiles grow out of a concave dot like on the tabs and sink back into it when you close it. Search opens the sections with results. The row of shortcut buttons at the top is gone, the section headers replace it.
+- PL: **Mniejsze kafelki w Ustawieniach:** „Ten ekran” dzieli się na „Ten ekran”, „Menu i ekran Domu” oraz „Wygaszacz i animacje”; „Dom i domownicy” na „Dom i domownicy”, „Osoby”, „Kalendarze”, „Kosze” i „Pogoda”; „Czujniki energii” na „Czujniki energii”, „Cena prądu” i „Szczyt mocy”. Każde ustawienie zostaje w tej samej sekcji i działa jak dotąd.
+- EN: **Smaller tiles in Settings:** "This screen" splits into "This screen", "Menu and Home screen" and "Screen saver and animations"; "Home and household" into "Home and household", "People", "Calendars", "Bins" and "Weather"; "Energy sensors" into "Energy sensors", "Electricity price" and "Power peak". Every setting stays in the same section and works as before.
+- PL: **Spokojniejsze kafelki pod myszką:** w Ustawieniach kafelek tylko lekko się unosi, bez przechyłu, więc łatwiej trafić w przyciski. Duże kafelki na innych zakładkach przechylają się słabiej.
+- EN: **Calmer tiles under the mouse:** in Settings a tile only lifts slightly, without tilting, so buttons are easier to hit. Large tiles on other tabs tilt less.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.54
 
 - PL: **Własne odbiorniki na diagramie przepływu energii (#40):** urządzenia takie jak grzałka PV (np. Ohmpilot) pokazujesz jako osobne gałęzie domu. Wybierzesz je w **Ustawienia → Czujniki energii → Odbiorniki na diagramie** albo w YAML `energy_page.flow_devices` (nazwa, czujnik mocy, ikona). Na diagramie mieszczą się 4, każdy ma też kafelek w bloku **Przepływ energii** (ukrywanie i przesuwanie w trybie **Dostosuj**).

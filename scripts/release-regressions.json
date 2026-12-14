@@ -402,6 +402,13 @@
       "energy-flow-devices-40.test.mjs",
       "tab-customise.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.55 Settings: collapsible sections, split tiles, calmer hover": [
+      "settings-folds.test.mjs",
+      "settings-sections.test.mjs",
+      "category-names.test.mjs",
+      "tile-tilt-settings.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
@@ -456,6 +463,8 @@
     "Długość okresu (min)",
     "Próg ostrzeżenia (%)",
     "Odbiorniki na diagramie",
-    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami."
+    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.",
+    "Menu i ekran Domu",
+    "Wygaszacz i animacje"
   ]
 }
