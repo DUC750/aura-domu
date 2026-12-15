@@ -200,3 +200,14 @@ test('Calendar mode stays local with old, partial and account-only backups', () 
   assert.ok(c.importPrefs(JSON.stringify({...account,screen:{'calendar-view':'list'}})));
   assert.equal(c.calView(),'month');
 });
+
+test('screen saver agenda options round-trip as screen settings and reset to off', () => {
+  const {c,storage} = setup();
+  const target = setup();
+  storage.set('aura-domu:saver-calendar','on');
+  storage.set('aura-domu:saver-bins','on');
+  assert.ok(target.c.importPrefs(c.backupText()));
+  for (const key of ['calendar','bins']) assert.equal(target.c.saverInfoOn(key),true);
+  target.c.resetScreen();
+  for (const key of ['calendar','bins']) assert.equal(target.c.saverInfoOn(key),false);
+});

@@ -17,7 +17,7 @@ const setup = ({config = {}, family = true, tabs = null} = {}) => {
   c.dayKey = () => '2099-06-05';
   c.dayDiff = k => (Date.parse(k) - Date.parse('2099-06-05')) / 864e5;
   c.binCal = [{summary:'Restmüll', start:{date:'2099-06-06'}, binCal:'calendar.abfall'},{summary:'Papier', start:{date:'2099-06-10'}, binCal:'calendar.abfall'}];
-  c.binCalFor = 'calendar.abfall'; c.binCalAt = Date.now();
+  c.binCalFor = 'calendar.abfall'; c.binCalAt = Date.now(); c.binCalSession = c.agendaSession();
   const out = {};
   c.setHTML = (sel, html) => { out[sel] = html; };
   return {c, out};
@@ -151,4 +151,13 @@ test('a cold collection cache is shared across Calendar list, month and Bins', a
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(c.calEventsSorted().length,1);
   assert.equal(c.calMonthDays('2099-06').by.get('2099-06-06').length,1);
+});
+
+test('calendar collections ignore a prior account cache after reconnect',()=>{
+  const {c}=setup();
+  c.setPrefs(p=>{p.ui.bins_in_events=true;});
+  assert.ok(c.calCollectionEvents().length);
+  c._hass={...c._hass,user:{id:'another-account'}};
+  assert.deepEqual(Array.from(c.calCollectionEvents()),[]);
+  clearTimeout(c.prefsTimer);
 });
