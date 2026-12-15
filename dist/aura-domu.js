@@ -2188,6 +2188,7 @@ const OWN_HERO_TEXT_MAX = 80;
 const OWN_GROUPS = [['lights','Światła','light'],['switches','Przełączniki','power'],['fans','Wentylatory','fan'],['covers','Rolety i bramy','blinds'],['climate','','thermo'],['media','Multimedia','film'],['scenes','Sceny i skrypty','play'],['sensors','Czujniki','sensor'],['cameras','Kamery','shield'],['other','Inne','device']];
 const TAB_CUSTOM_KEYS = ['home','rooms','climate','covers','heating','media','weather','calendar','energy','security','persons','bins','f1','football',...OWN_TABS];
 const SECTION_TABS = ['rooms','climate','covers','media','security'];
+const MAX_SECTION_KEYS = 120;
 const tabKeyOk = k => TAB_CUSTOM_KEYS.includes(k) || /^room:[^\u0000-\u001f]{1,64}$/.test(k);
 // one own tab: name, icon, picture on top and its tiles. Fields this version does not know are kept (small values only),
 // so a newer Aura can add settings without an older one dropping them
@@ -2287,7 +2288,7 @@ const PREF_CLEAN = {
     : id === 'bins_today_until' ? (v === 'all' || typeof v === 'string' && /^([01]?\d|2[0-3]):[0-5]\d$/.test(v) ? v : undefined)
     : id === 'bin_kinds' ? cleanBinKinds(v)
     : id === 'bin_hidden' ? (Array.isArray(v) && v.length ? [...new Set(v.filter(x=>typeof x === 'string' && x.trim() && x.length <= 512))].slice(0,120) : undefined)
-    : id.startsWith('sections_') && SECTION_TABS.includes(id.slice(9)) ? (Array.isArray(v) && v.length && v.length <= 120 && v.every(k=>typeof k === 'string' && k.length && k.length <= 160 && !/[\u0000-\u001f]/.test(k)) ? [...new Set(v)] : undefined)
+    : id.startsWith('sections_') && SECTION_TABS.includes(id.slice(9)) ? (Array.isArray(v) && v.length && v.length <= MAX_SECTION_KEYS && v.every(k=>typeof k === 'string' && k.length && k.length <= 160 && !/[\u0000-\u001f]/.test(k)) ? [...new Set(v)] : undefined)
     : id === 'tab_tiles' ? cleanTabTiles(v)
     : id === 'own_tabs' ? cleanOwnTabs(v)
     : id === 'tab_names' ? (isObj(v) && Object.entries(v).every(([k,n])=>Object.hasOwn(tabNames,k) && typeof n === 'string' && n.trim() && n.length <= 24) ? v : undefined)
@@ -3661,7 +3662,13 @@ class AuraDomu extends HTMLElement {
     if (i < 0 || j < 0 || j >= keys.length) return;
     const order = [...keys];
     [order[i],order[j]] = [order[j],order[i]];
-    this.setPrefs(q=>{ q.ui[id] = order; });
+    this.setPrefs(q=>{
+      const saved = [...new Set(this.sectionKeys(tab,[...(q.ui[id] || []),...keys]))];
+      if (saved.length > MAX_SECTION_KEYS) return;
+      const visible = new Set(keys);
+      let next = 0;
+      q.ui[id] = saved.map(k=>visible.has(k) ? order[next++] : k);
+    });
   }
   sectionArrows(prefix,key,label,i,length) {
     const btn = (act,text,sign,off)=>`<button class="round" data-act="${prefix}-${act}" data-val="${escapeHTML(key)}" aria-label="${escapeHTML(T(text,{n:label}))}" ${off ? 'disabled' : ''}>${sign}</button>`;
