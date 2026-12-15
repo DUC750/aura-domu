@@ -9034,6 +9034,8 @@ class AuraDomu extends HTMLElement {
     if (!moving && prev && prev.o !== o && prev.o != null) { memo[row.id] = {o,from:prev.o,until:now + 1600}; anim = 'change'; }
     else if (!moving && prev?.until > now) anim = 'change';
     else if (!moving) memo[row.id] = {o};
+    // w ruchu zapamiętaj położenie docelowe, żeby po dojściu rysunek nie odtwarzał zmiany drugi raz
+    else memo[row.id] = {o:['opening','unlocking'].includes(st) ? 1 : 0};
     const from = memo[row.id]?.from ?? o;
     const draw = {
       lock:`<rect x="15" y="29" width="34" height="25" rx="6"/><path class="pa-move" d="M22 29v-8a10 10 0 0 1 20 0v8"/><path d="M32 38v6"/><circle cx="32" cy="38" r="2.4"/>`,
