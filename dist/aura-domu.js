@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.58
+// Aura domu — karta Home Assistanta · v0.19.59
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.58 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.59 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -3727,7 +3727,8 @@ class AuraDomu extends HTMLElement {
     return 'other';
   }
   ownEntityTile(id) {
-    const row = this.row(id), item = {entity:id}, grp = this.ownTileGroup(row);
+    // #240: chipy ustawione w edycji kafelka pod wartością, jak na kafelkach dodanych gdzie indziej
+    const row = this.row(id), item = {entity:id,chips:this.tileChips(id)}, grp = this.ownTileGroup(row);
     if (!row) return this.entityTile(null,item);
     if (grp === 'fans') return this.entityTile(row,{...item,glyph:'fan'});
     if (grp === 'lights') return this.lampTile(item);
@@ -13444,13 +13445,22 @@ class AuraDomu extends HTMLElement {
     } catch {}
   }
   ensureStore() {
-    if (this.store && this.storeFor !== this.localKey()) { this.prefsUndo = false; this.screenUndo = null; this.store = null; this.prefsDirty = new Map(); this.prefsCache = null; }
+    if (this.store && this.storeFor !== this.localKey()) { this.prefsUndo = false; this.screenUndo = null; this.store = null; this.prefsDirty = new Map(); this.prefsCache = null; this.dropPrefsWork(); }
     if (!this.store) {
       this.storeFor = this.localKey();
       this.store = {user:this.localPrefs(),system:normPrefs(null),status:'local'};
       try { this.prefsDirty = new Map((JSON.parse(localStorage.getItem(`${this.localKey()}:dirty`) || '[]') || []).filter(x=>Array.isArray(x) && x.length === 2).map(([k,v])=>[String(k),v === null ? undefined : v])); } catch { this.prefsDirty = new Map(); }
     }
     return this.store;
+  }
+  // zmiana konta HA: zapis poprzedniego konta, który czeka albo trwa, nie może trafić na nowe konto. Jego niezapisane
+  // zmiany zostają w kopii przeglądarki poprzedniego konta i pójdą do HA przy jego następnym wejściu
+  dropPrefsWork() {
+    clearTimeout(this.prefsTimer); this.prefsTimer = null;
+    clearTimeout(this.prefsVerifyTimer); this.prefsVerifyTimer = null;
+    this.prefsGen = (this.prefsGen || 0) + 1;
+    this.prefsSaving = false; this.prefsFailed = false; this.prefsReplace = false;
+    this.prefsInflight = new Map(); this.prefsIncoming = undefined; this.prefsLastWrite = null; this.prefsAttempt = 0;
   }
   deviceId() { return this.device ||= Math.random().toString(36).slice(2,10); }
   // czy wersja ustawień zawiera nasze zmiany (sekcja + klucz → wartość; undefined = usunięte)
@@ -13605,11 +13615,15 @@ class AuraDomu extends HTMLElement {
     const dirty = new Map(this.prefsDirty || []), replace = Boolean(this.prefsReplace);
     this.prefsDirty = new Map(); this.prefsReplace = false;
     this.prefsInflight = dirty;
-    const key = this.prefsKey();
+    // zapis należy do konta, połączenia i pulpitu z chwili startu: po zmianie konta w trakcie (dropPrefsWork) kończymy
+    // bez zapisu i bez dotykania ustawień nowego konta
+    const key = this.prefsKey(), hass = this._hass, who = this.localKey(), gen = this.prefsGen || 0;
+    const stale = () => (this.prefsGen || 0) !== gen || this.localKey() !== who;
     try {
       // odczyt aktualnej wersji z HA; błąd odczytu przerywa zapis (nie nadpisujemy HA całą lokalną kopią)
       this.prefsIncoming = undefined;
-      const remote = (await this._hass.callWS({type:'frontend/get_user_data',key}))?.value;
+      const remote = (await hass.callWS({type:'frontend/get_user_data',key}))?.value;
+      if (stale()) return;
       let value = replace || remote == null ? normPrefs(JSON.parse(JSON.stringify(store.user))) : this.applyDirty(normPrefs(JSON.parse(JSON.stringify(remote))),dirty);
       const rev = (Number(remote?._rev) || 0) + 1;
       // historia zapisów: każdy zapis ma identyfikator i dopisuje go do listy ostatnich 20 z wersji, na której powstał.
@@ -13617,7 +13631,8 @@ class AuraDomu extends HTMLElement {
       const id = `${this.deviceId()}.${rev}.${Math.random().toString(36).slice(2,6)}`;
       const log = (Array.isArray(remote?._log) ? remote._log : []).filter(x=>typeof x === 'string').slice(-19);
       value = {...value,_rev:rev,_by:this.deviceId(),_log:[...log,id]};
-      await this._hass.callWS({type:'frontend/set_user_data',key,value});
+      await hass.callWS({type:'frontend/set_user_data',key,value});
+      if (stale()) return;
       this.prefsLastWrite = {rev,id,dirty,at:Date.now(),attempt:this.prefsAttempt || 0};
       this.prefsAttempt = 0;
       this.prefsFailed = false;
@@ -13638,6 +13653,7 @@ class AuraDomu extends HTMLElement {
       store.status = 'synced';
       this.invalidate();
     } catch {
+      if (stale()) return;
       // bez automatycznego ponawiania w kółko: zapis wróci przy następnej zmianie albo po ponownym połączeniu z HA
       for (const [k,v] of dirty) if (!this.prefsDirty.has(k)) this.prefsDirty.set(k,v);
       this.prefsInflight = new Map();
@@ -13647,8 +13663,8 @@ class AuraDomu extends HTMLElement {
       store.status = 'local';
       this.toast(T('Nie udało się zapisać ustawień w Home Assistant. Zostały w tej przeglądarce.'));
     } finally {
-      this.prefsSaving = false;
-      if (this.prefsDirty.size && !this.prefsTimer && !this.prefsFailed) this.prefsTimer = setTimeout(()=>void this.savePrefs(),600);
+      if (!stale()) this.prefsSaving = false;
+      if (!stale() && this.prefsDirty.size && !this.prefsTimer && !this.prefsFailed) this.prefsTimer = setTimeout(()=>void this.savePrefs(),600);
     }
     this.queue();
   }
@@ -14459,7 +14475,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.58 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.59 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

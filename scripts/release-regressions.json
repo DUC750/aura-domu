@@ -426,6 +426,11 @@
     ],
     "0.19.58 #236 air quality: InPost Air detected, European index understood": [
       "air-quality-236.test.mjs"
+    ],
+    "0.19.59 settings save stays with its HA account; #240 chips on own tabs": [
+      "prefs-account-switch.test.mjs",
+      "own-tab-chips-240.test.mjs",
+      "prefs.test.mjs"
     ]
   },
   "translationKeys": [

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.59
+
+- PL: **Chipy na własnych zakładkach (#240):** chipy dodane do kafelka na własnej zakładce pokazują się teraz pod jego wartością, tak jak na kafelkach dodanych w innych miejscach. Chip bez odczytu znika.
+- EN: **Chips on own tabs (#240):** chips you add to a tile on your own tab now show under the tile's value, like on tiles added elsewhere. A chip without a reading is left out.
+- PL: **Ustawienia a konta HA:** zapis ustawień, który czekał albo trwał w chwili zmiany konta Home Assistant, mógł trafić na nowe konto. Teraz zapis zawsze zostaje przy koncie, na którym się zaczął; niezapisane zmiany poprzedniego konta pójdą do HA, gdy to konto znów otworzy pulpit.
+- EN: **Settings and HA accounts:** a settings save that was still waiting or in progress when the Home Assistant account changed could end up on the new account. A save now always stays with the account it started on; unsaved changes of the previous account are sent the next time that account opens the dashboard.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.58
 
 - PL: **Jakość powietrza (#236):** stacje InPost Air są wykrywane same, bez konfiguracji. Aura rozumie też europejski indeks jakości powietrza (dobra, dostateczna, umiarkowana, zła, bardzo zła, skrajnie zła) na jego własnej skali; tekstowy indeks działa bez względu na wielkość liter. Gdy stacja podaje dwa indeksy, Aura bierze ten, który rozumie.
