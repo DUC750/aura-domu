@@ -48,6 +48,14 @@
     "Slovakia": "Slowakije"
   },
   "strings": {
+    "Pilot": "Afstandsbediening",
+    "W górę": "Omhoog",
+    "W dół": "Omlaag",
+    "W lewo": "Links",
+    "W prawo": "Rechts",
+    "Wstecz": "Terug",
+    "OK": "OK",
+    "Zewnętrzny głośnik": "Externe luidspreker",
     "Odtwarzacz": "Speler",
     "Tryb dźwięku": "Geluidsmodus",
     "Akcje": "Acties",

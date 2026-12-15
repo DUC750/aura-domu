@@ -48,6 +48,14 @@
     "Slovakia": "Slovakiet"
   },
   "strings": {
+    "Pilot": "Fjernbetjening",
+    "W górę": "Op",
+    "W dół": "Ned",
+    "W lewo": "Venstre",
+    "W prawo": "Højre",
+    "Wstecz": "Tilbage",
+    "OK": "OK",
+    "Zewnętrzny głośnik": "Ekstern højttaler",
     "Odtwarzacz": "Afspiller",
     "Tryb dźwięku": "Lydtilstand",
     "Akcje": "Handlinger",

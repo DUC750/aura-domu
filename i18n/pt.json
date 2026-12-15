@@ -48,6 +48,14 @@
     "Slovakia": "Eslováquia"
   },
   "strings": {
+    "Pilot": "Comando",
+    "W górę": "Cima",
+    "W dół": "Baixo",
+    "W lewo": "Esquerda",
+    "W prawo": "Direita",
+    "Wstecz": "Voltar",
+    "OK": "OK",
+    "Zewnętrzny głośnik": "Altifalante externo",
     "Odtwarzacz": "Leitor multimédia",
     "Tryb dźwięku": "Modo de som",
     "Akcje": "Ações",

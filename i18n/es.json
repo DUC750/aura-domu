@@ -48,6 +48,14 @@
     "Slovakia": "Eslovaquia"
   },
   "strings": {
+    "Pilot": "Mando a distancia",
+    "W górę": "Arriba",
+    "W dół": "Abajo",
+    "W lewo": "Izquierda",
+    "W prawo": "Derecha",
+    "Wstecz": "Atrás",
+    "OK": "Aceptar",
+    "Zewnętrzny głośnik": "Altavoz externo",
     "Odtwarzacz": "Reproductor",
     "Tryb dźwięku": "Modo de sonido",
     "Akcje": "Acciones",

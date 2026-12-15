@@ -52,6 +52,14 @@
     "rzeczy": "veci"
   },
   "strings": {
+    "Pilot": "Diaľkové ovládanie",
+    "W górę": "Hore",
+    "W dół": "Dole",
+    "W lewo": "Doľava",
+    "W prawo": "Doprava",
+    "Wstecz": "Späť",
+    "OK": "OK",
+    "Zewnętrzny głośnik": "Externý reproduktor",
     "Odtwarzacz": "Prehrávač",
     "Tryb dźwięku": "Režim zvuku",
     "Akcje": "Akcie",

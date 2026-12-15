@@ -539,6 +539,13 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .mp-name svg{width:21px;flex:none;color:var(--accent)}
 .mp-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:14px}
 .mp-choice{display:grid;gap:4px;min-width:0;color:var(--muted);font-size:13px;text-align:start}
+.mp-remote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:24rem;margin:14px auto 0}
+.mp-remote button{min-height:44px;white-space:normal}
+.mp-remote [data-val=up]{grid-column:2}
+.mp-remote [data-val=left]{grid-column:1;grid-row:2}
+.mp-remote [data-val=select]{grid-column:2;grid-row:2}
+.mp-remote [data-val=right]{grid-column:3;grid-row:2}
+.mp-remote [data-val=down]{grid-column:2;grid-row:3}
 .mp-choice button{width:100%;min-width:0;min-height:44px;padding:6px;border:1px solid var(--edge);border-radius:12px;background:var(--low);color:var(--ink);font:inherit}
 .mp-panel{display:grid;grid-template-columns:42% minmax(0,1fr);gap:28px;align-items:center}
 .mp-art{aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:20px;background:var(--concave);box-shadow:var(--raised-sm);color:var(--muted)}
@@ -1821,7 +1828,8 @@ const EN = {
   'Czujnik wykrył zdarzenie alarmowe':'A sensor detected an alarm event','Zarejestrowano naciśnięcie dzwonka':'The doorbell was pressed','Program dobiegł końca':'The program has finished',
   'Szybkie menu w pokojach':'Quick menu in rooms','Szybkie menu':'Quick menu','Włączone':'On','Dodaje ikony na kafelkach pokoi. Stuknij ikonę albo przytrzymaj żarówkę, aby otworzyć menu.':'Adds icons to room tiles. Tap an icon or hold the bulb to open the menu.','Słabo':'Dim','Średnio':'Medium','Jasno':'Bright','Do połowy':'Halfway','Cieplej':'Warmer','Chłodniej':'Cooler',
   'Odblokuj':'Unlock','Zablokuj':'Lock','Dodaj czujnik mocy sieci w panelu Energia w Home Assistant, aby zobaczyć bieżące zużycie domu.':'Add a grid power sensor in the Home Assistant Energy dashboard to see your home\'s current consumption.',
-  'Odtwarzacz':'Player','Tryb dźwięku':'Sound mode',
+  'Pilot':'Remote control','W górę':'Up','W dół':'Down','W lewo':'Left','W prawo':'Right','Wstecz':'Back','OK':'OK',
+  'Zewnętrzny głośnik':'External speaker','Odtwarzacz':'Player','Tryb dźwięku':'Sound mode',
   'Telewizor':'TV','Soundbar':'Soundbar','Głośnik':'Speaker','Radio':'Radio','Amplituner':'Receiver','Wybrano':'Chosen','Schowane':'Hidden','Rodzaj urządzenia':'Device type','Schowaj w Aura domu':'Hide in Aura domu','Przypnij do Domu':'Pin to Home','Przypięte':'Pinned','Przypięte do Domu: {n} z {m}':'Pinned to Home: {n} of {m}','Nie są pokazywane w Aura domu.':'They aren\'t shown in Aura domu.','schowane ręcznie':'hidden by you','aplikacja w telefonie, nie urządzenie':'a phone app, not a device','integracja, nie urządzenie':'an integration, not a device','niedostępne od ponad doby':'unavailable for more than a day','Nie znalazłem odtwarzaczy w Home Assistant.':'No media players found in Home Assistant.','Graj':'Play','Stop':'Stop','Włącz':'Turn on','Wyłącz':'Turn off','Stuknij':'Tap','Przytrzymaj: menu':'Hold: menu',
   'Otwarcie zaworu {v}%':'Valve {v}% open',
   'Zaryglowane':'Locked',
@@ -2169,7 +2177,7 @@ const prim = v => typeof v === 'boolean' || typeof v === 'number' && Number.isFi
 const PREF_FIELD = {
   central_heat:v=>typeof v === 'boolean',
   hidden:v=>typeof v === 'boolean',vehicle:v=>typeof v === 'boolean',readonly:v=>typeof v === 'boolean',confirm:v=>typeof v === 'boolean',presets:v=>Array.isArray(v) && v.length <= 4 && v.every(n=>Number.isInteger(n) && n >= 0 && n <= 100),nosec:v=>typeof v === 'boolean',nolamp:v=>typeof v === 'boolean',batmute:v=>typeof v === 'boolean',power:v=>typeof v === 'string' && ENTITY_REF.test(v),icon:v=>typeof v === 'string' && DEVICE_ICONS.some(([g])=>g === v),name:v=>typeof v === 'string' && v.trim().length > 0 && v.length <= 60,
-  kind:v=>['shade','awning','window','gate','door','damper','other','light','fan','socket','tv','soundbar','speaker','radio','receiver'].includes(v),room:v=>typeof v === 'string' && v.length > 0 && v.length <= 64,
+  media_audio:v=>typeof v === 'string' && /^media_player\.[a-z0-9_]+$/.test(v),kind:v=>['shade','awning','window','gate','door','damper','other','light','fan','socket','tv','soundbar','speaker','radio','receiver'].includes(v),room:v=>typeof v === 'string' && v.length > 0 && v.length <= 64,
   temperature:v=>typeof v === 'string' && ENTITY_REF.test(v),humidity:v=>typeof v === 'string' && ENTITY_REF.test(v),
   pos:v=>Number.isInteger(v) && v >= 0 && v < 1000,
   // #188: dodatkowe chipy na dodanym kafelku: najwyżej 3, {e: encja, zero: ukryj przy 0, warn: „+” i ciepły kolor powyżej 0}
@@ -2274,7 +2282,7 @@ const personTrackerBatteryValue = (a,strict = false) => {
   return Number.isFinite(v) && raw !== '' ? Math.round(v) : null;
 };
 const PREF_CLEAN = {
-  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','nosec','power','icon','batmute','nolamp','central_heat','chips']) : undefined,
+  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio']) : undefined,
   rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','pos','hidden']) : undefined,
   cameras:(id,v)=>id.length <= 300 && typeof v === 'string' && /^camera\.[a-z0-9_]+$/.test(v) ? v : undefined,
   energy:(id,v)=>['grid_power','solar_power','battery_power','battery_soc','home_power','usage_energy','flow_devices','invert',...SPLIT_POWER_KEYS].includes(id) ? (refList(v) ? v : undefined)
@@ -3105,6 +3113,13 @@ const KIOSK_CSS = {
 };
 // multimedia: rodzaje odtwarzaczy (wykrywane albo wybrane ręcznie), funkcje z HA (supported_features) i limit przycisków na Domu
 const MEDIA_KINDS = ['tv','soundbar','speaker','radio','receiver','other'];
+const TV_REMOTE_KEYS = {
+  androidtv_remote:{up:'DPAD_UP',down:'DPAD_DOWN',left:'DPAD_LEFT',right:'DPAD_RIGHT',select:'DPAD_CENTER',back:'BACK',home:'HOME',menu:'MENU'},
+  apple_tv:{up:'up',down:'down',left:'left',right:'right',select:'select',back:'menu',home:'home',menu:'top_menu'},
+  roku:{up:'up',down:'down',left:'left',right:'right',select:'select',back:'back',home:'home'},
+  samsungtv:{up:'KEY_UP',down:'KEY_DOWN',left:'KEY_LEFT',right:'KEY_RIGHT',select:'KEY_ENTER',back:'KEY_RETURN',home:'KEY_HOME',menu:'KEY_MENU',input:'KEY_SOURCE'},
+  webostv:{up:'UP',down:'DOWN',left:'LEFT',right:'RIGHT',select:'ENTER',back:'BACK',home:'HOME',menu:'MENU'}
+};
 const MEDIA_LABEL = {tv:'Telewizor',soundbar:'Soundbar',speaker:'Głośnik',radio:'Radio',receiver:'Amplituner',other:'Inne'};
 const MEDIA_GLYPH = {tv:'tv',soundbar:'soundbar',speaker:'speaker',radio:'radio',receiver:'receiver',other:'mediaOther'};
 const MF = {pause:1,seek:2,volume:4,mute:8,prev:16,next:32,on:128,off:256,vstep:1024,source:2048,stop:4096,play:16384,shuffle:32768,sound:65536,repeat:262144};
@@ -4930,6 +4945,14 @@ class AuraDomu extends HTMLElement {
       return {title:T('Rodzaj urządzenia'),value:isObj(own) && own.hidden === true ? 'hide' : m.manual ? m.type : '',
         options:[['',`${T('Automatycznie')} (${T(MEDIA_LABEL[m.auto])})`],...MEDIA_KINDS.map(k=>[k,T(MEDIA_LABEL[k])]),['hide',T('Schowaj w Aura domu')]]};
     }
+    if (kind === 'media_audio') {
+      const row = this.playerRow(id);
+      if (!row || this.mediaInfo(row).type !== 'tv') return null;
+      const value = this.prefs().entities[id]?.media_audio || '', choices = this.playerAudioOptions(row);
+      const options = [['',T('Automatycznie')],[row.id,this.labelFor(row)],...this.pickerList(choices,r=>r.roomName)];
+      if (value && !options.some(([id])=>id === value)) options.push([value,value]);
+      return {title:T('Zewnętrzny głośnik'),value,options,search:true,back:`.media-open[data-id="${CSS.escape(id)}"]`};
+    }
     if (kind === 'chip') {
       const taken = new Set([id,...(this.prefs().entities[id]?.chips || []).map(c=>c.e)]);
       const rows = this.getModel().rows.filter(r=>!taken.has(r.id)).sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,1500);
@@ -5126,6 +5149,9 @@ class AuraDomu extends HTMLElement {
       });
       if (val === 'hide' && this.mediaPins().includes(pick.id)) this.toggleMediaPin(pick.id);
     }
+    if (pick.kind === 'media_audio' && this.playerRow(pick.id) && (!val || val === pick.id || this.playerAudioOptions(this.playerRow(pick.id)).some(r=>r.id === val))) {
+      this.editEntity(pick.id,o=>{ if (val) o.media_audio = val; else delete o.media_audio; });
+    }
     if (pick.kind === 'devicon') this.editEntity(pick.id,o=>{ if (val) o.icon = val; else delete o.icon; });
     if (pick.kind === 'chip' && val && ENTITY_REF.test(val) && !val.includes('#')) this.editEntity(pick.id,o=>{ const now = Array.isArray(o.chips) ? o.chips.filter(c=>c.e !== val) : []; if (now.length < 3) o.chips = [...now,{e:val}]; });
     if (pick.kind === 'sockpow') this.editEntity(pick.id,o=>{ if (val) o.power = val; else delete o.power; });
@@ -5187,53 +5213,90 @@ class AuraDomu extends HTMLElement {
   }
   mediaVol(row) { const v = Number(row.attrs.volume_level); return row.attrs.volume_level != null && Number.isFinite(v) ? Math.round(v * 100) : null; }
   mediaOn(row) { return available(row) && !['off','standby'].includes(row.state); }
-  mediaCmd(row,cmd) { return this.call(`${row.id}:${cmd}`,'media_player',cmd,{entity_id:row.id},'Odtwarzacz nie przyjął polecenia.'); }
+  mediaWritable(row) {
+    return this._hass?.connected !== false && available(row) && !row.hidden && !this.readOnly(row.id);
+  }
+  mediaStepTarget(row) {
+    if (!this.mediaOn(row) || !this.mediaWritable(row)) return;
+    const audio = this.playerAudio(row);
+    const target = audio === undefined ? row : audio;
+    if (!this.mediaOn(target) || !this.mediaWritable(target)) return;
+    const features = Number(target.attrs.supported_features) || 0;
+    if (features & MF.vstep || features & MF.volume && this.mediaVol(target) != null) return target;
+  }
+  mediaCmd(id,cmd) {
+    const row = this.row(id), key = `${id}:${cmd}`;
+    if (!this.mediaWritable(row)) return;
+    if (this.pending.has(key)) return;
+    const target = cmd === 'volume_up' || cmd === 'volume_down' ? this.mediaStepTarget(row) : row;
+    if (target) return this.call(key,'media_player',cmd,{entity_id:target.id},'Odtwarzacz nie przyjął polecenia.');
+  }
+  mediaPlayback(row) {
+    const features = Number(row.attrs.supported_features) || 0;
+    const playing = row.state === 'playing';
+    if (!(features & (playing ? MF.pause : MF.play))) return '';
+    if ((features & (MF.pause | MF.play)) === (MF.pause | MF.play)) return 'media_play_pause';
+    return playing ? 'media_pause' : 'media_play';
+  }
   // stuknięcie przycisku na Domu: jedna akcja (gra → pauza, pauza/bezczynny → graj, wyłączony → włącz)
   mediaQuick(id) {
     const row = this.row(id), sf = Number(row?.attrs.supported_features) || 0;
-    if (!available(row) || row.hidden) return;
-    if (!this.mediaOn(row)) { if (sf & MF.on) void this.mediaCmd(row,'turn_on'); return; }
-    if (sf & (MF.pause | MF.play)) void this.mediaCmd(row,'media_play_pause');
+    if (!this.mediaWritable(row)) return;
+    const cmd = this.mediaOn(row) ? this.mediaPlayback(row) : sf & MF.on ? 'turn_on' : '';
+    if (cmd) void this.mediaCmd(row.id,cmd);
   }
   mediaOptions(row) {
     const sf = Number(row?.attrs.supported_features) || 0, has = bit=>(sf & bit) > 0, open = {key:'open',cap:T('Multimedia'),glyph:'arrow',run:()=>{ this.closeRing(); this.openPlayer(row.id); }};
     if (!available(row)) return [];
-    if (!this.mediaOn(row)) return [...(has(MF.on) ? [{key:'on',cap:T('Włącz'),glyph:'power',run:()=>this.mediaCmd(row,'turn_on')}] : []),open];
-    const playing = row.state === 'playing', list = [];
-    if (has(MF.pause) || has(MF.play)) list.push({key:'pp',cap:T(playing ? 'Wstrzymaj' : 'Graj'),glyph:playing ? 'pause' : 'play',run:()=>this.mediaCmd(row,'media_play_pause')});
-    if (has(MF.volume) || has(MF.vstep)) list.push({key:'vd',cap:T('Ciszej'),glyph:'minus',run:()=>this.mediaCmd(row,'volume_down')},{key:'vu',cap:T('Głośniej'),glyph:'plus',run:()=>this.mediaCmd(row,'volume_up')});
-    if (has(MF.next)) list.push({key:'nx',cap:T('Następny'),glyph:'next',run:()=>this.mediaCmd(row,'media_next_track')});
-    if (has(MF.prev)) list.push({key:'pv',cap:T('Poprzedni'),glyph:'prev',run:()=>this.mediaCmd(row,'media_previous_track')});
-    if (has(MF.stop) && !has(MF.next)) list.push({key:'st',cap:T('Stop'),glyph:'stop',run:()=>this.mediaCmd(row,'media_stop')});
-    if (has(MF.off)) list.push({key:'off',cap:T('Wyłącz'),glyph:'power',run:()=>this.mediaCmd(row,'turn_off')});
+    if (!this.mediaWritable(row)) return [open];
+    if (!this.mediaOn(row)) return [...(has(MF.on) ? [{key:'on',cap:T('Włącz'),glyph:'power',run:()=>this.mediaCmd(row.id,'turn_on')}] : []),open];
+    const playing = row.state === 'playing', list = [], playback = this.mediaPlayback(row);
+    if (playback) list.push({key:'pp',cap:T(playing ? 'Wstrzymaj' : 'Graj'),glyph:playing ? 'pause' : 'play',run:()=>this.mediaQuick(row.id)});
+    if (this.mediaStepTarget(row)) list.push({key:'vd',cap:T('Ciszej'),glyph:'minus',run:()=>this.mediaCmd(row.id,'volume_down')},{key:'vu',cap:T('Głośniej'),glyph:'plus',run:()=>this.mediaCmd(row.id,'volume_up')});
+    if (has(MF.next)) list.push({key:'nx',cap:T('Następny'),glyph:'next',run:()=>this.mediaCmd(row.id,'media_next_track')});
+    if (has(MF.prev)) list.push({key:'pv',cap:T('Poprzedni'),glyph:'prev',run:()=>this.mediaCmd(row.id,'media_previous_track')});
+    if (has(MF.stop) && !has(MF.next)) list.push({key:'st',cap:T('Stop'),glyph:'stop',run:()=>this.mediaCmd(row.id,'media_stop')});
+    if (has(MF.off)) list.push({key:'off',cap:T('Wyłącz'),glyph:'power',run:()=>this.mediaCmd(row.id,'turn_off')});
     // „Multimedia” zawsze jest w kole: najwyżej 5 poleceń i przejście do zakładki
     return [...list.slice(0,5),open];
   }
   mediaChips() {
     return this.mediaPins().map(id=>{
       const row = this.row(id), m = this.mediaInfo(row), on = this.mediaOn(row), playing = row.state === 'playing', name = this.labelFor(row);
-      const tap = !available(row) ? '' : !on ? T('Włącz') : T(playing ? 'Wstrzymaj' : 'Graj');
-      const chip = `<button class="state-chip media-chip" data-act="media-quick" data-ring="media" data-id="${escapeHTML(id)}" data-playing="${playing}" aria-haspopup="dialog" aria-label="${escapeHTML(`${name}: ${this.stateText(row)}. ${tap ? `${T('Stuknij')}: ${tap}. ` : ''}${T('Przytrzymaj: menu')}`)}" ${this.pending.has(`${id}:media_play_pause`) ? 'disabled' : ''}>${icon(MEDIA_GLYPH[m.type])}${escapeHTML(name)}<span class="media-chip-state">${icon(playing ? 'pause' : on ? 'play' : 'power')}</span></button>`;
+      const sf = Number(row.attrs.supported_features) || 0;
+      const cmd = !this.mediaWritable(row) ? '' : on ? this.mediaPlayback(row) : sf & MF.on ? 'turn_on' : '';
+      const tap = T(!cmd ? 'Otwórz' : !on ? 'Włącz' : playing ? 'Wstrzymaj' : 'Graj');
+      const chip = `<button class="state-chip media-chip" data-act="${cmd ? 'media-quick' : 'media-open'}" data-ring="media" data-id="${escapeHTML(id)}" data-playing="${playing}" aria-haspopup="dialog" aria-label="${escapeHTML(`${name}: ${this.stateText(row)}. ${T('Stuknij')}: ${tap}. ${T('Przytrzymaj: menu')}`)}" ${cmd && this.pending.has(`${id}:${cmd}`) ? 'disabled' : ''}>${playing ? '' : icon(MEDIA_GLYPH[m.type])+escapeHTML(name)}<span class="media-chip-state">${icon(!cmd ? 'arrow' : playing ? 'pause' : on ? 'play' : 'power')}</span></button>`;
       if (!playing) return chip;
       const title = row.attrs.media_title || row.attrs.app_name || name;
       const picture = safePic(row.attrs.entity_picture);
       const artwork = picture ? `<img alt="" loading="lazy" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : icon(MEDIA_GLYPH[m.type]);
-      return `<span class="media-now"><button class="state-chip media-open" data-act="media-open" data-id="${escapeHTML(id)}" aria-haspopup="dialog">
-        ${artwork}<span>${escapeHTML(title)}</span></button>${chip}</span>`;
+      return `<span class="state-chip media-now"><button class="media-open" data-act="media-open" data-id="${escapeHTML(id)}" ${cmd ? '' : 'data-ring="media" '}aria-haspopup="dialog">
+        ${artwork}<span>${escapeHTML(title)}</span></button>${cmd ? chip : ''}</span>`;
     }).join('');
   }
   mediaCard(m,pins) {
-    const row = m.row, id = escapeHTML(row.id), sf = Number(row.attrs.supported_features) || 0, has = bit=>(sf & bit) > 0, on = this.mediaOn(row), playing = row.state === 'playing', vol = this.mediaVol(row);
-    const b = (cmd,label,glyph) => `<button class="round" data-act="media" data-cmd="${cmd}" data-id="${id}" aria-label="${escapeHTML(T(label))}" ${this.pending.has(`${row.id}:${cmd}`) || !available(row) ? 'disabled' : ''}>${icon(glyph)}</button>`;
+    const row = m.row, id = escapeHTML(row.id), sf = Number(row.attrs.supported_features) || 0, has = bit=>(sf & bit) > 0, on = this.mediaOn(row), playing = row.state === 'playing';
+    const writable = this.mediaWritable(row), audio = this.mediaStepTarget(row), vol = audio ? this.mediaVol(audio) : null;
+    const b = (cmd,label,glyph) => `<button class="round" data-act="media-shortcut" data-cmd="${cmd}" data-id="${id}" aria-label="${escapeHTML(T(label))}" ${this.pending.has(`${row.id}:${cmd}`) || !available(row) ? 'disabled' : ''}>${icon(glyph)}</button>`;
     const pinned = pins.includes(row.id), name = escapeHTML(this.labelFor(row));
-    const controls = on ? `${has(MF.prev) ? b('media_previous_track','Poprzedni','prev') : ''}${has(MF.pause) || has(MF.play) ? b('media_play_pause',playing ? 'Wstrzymaj' : 'Graj',playing ? 'pause' : 'play') : ''}${has(MF.next) ? b('media_next_track','Następny','next') : ''}<span class="media-gap"></span>${has(MF.volume) || has(MF.vstep) ? `${b('volume_down','Ciszej','minus')}${vol != null ? `<span class="media-vol">${vol}%</span>` : ''}${b('volume_up','Głośniej','plus')}` : ''}` : '<span class="media-gap"></span>';
-    const power = has(on ? MF.off : MF.on) ? b(on ? 'turn_off' : 'turn_on',on ? 'Wyłącz' : 'Włącz','power') : '';
+    const command = on ? this.mediaPlayback(row) : '';
+    const playback = writable && on ? [
+      has(MF.prev) && b('media_previous_track','Poprzedni','prev'),
+      command && b(command,playing ? 'Wstrzymaj' : 'Graj',playing ? 'pause' : 'play'),
+      has(MF.next) && b('media_next_track','Następny','next')
+    ].filter(Boolean).join('') : '';
+    const volume = audio ?
+      `${b('volume_down','Ciszej','minus')}${vol != null ? `<span class="media-vol">${vol}%</span>` : ''}${b('volume_up','Głośniej','plus')}` : '';
+    const power = writable && has(on ? MF.off : MF.on) ? b(on ? 'turn_off' : 'turn_on',on ? 'Wyłącz' : 'Włącz','power') : '';
+    const controls = `${playback ? `<div class="media-ctl-group">${playback}</div>` : ''}${volume || power ? `<div class="media-ctl-group">${volume}${power}</div>` : ''}`;
+    const pinLabel = escapeHTML(T(pinned ? 'Przypięte' : 'Przypnij do Domu'));
     const title = this.tabEdit === 'media' ? `<span class="entity-name">${name}</span>`
       : `<button class="entity-name media-open" data-act="media-open" data-id="${id}" aria-haspopup="dialog">${name}${icon('arrow')}</button>`;
     return `<article class="media-card" data-playing="${playing}" data-on="${on}"><div class="media-head"><span class="entity-icon">${icon(MEDIA_GLYPH[m.type])}</span><span class="media-text">${title}<span class="entity-state">${escapeHTML(this.stateText(row))}</span>
       <button class="media-kind" data-act="media-kind" data-id="${id}" aria-haspopup="dialog">${T(m.manual ? 'Wybrano' : 'Wykryto')}: <b>${escapeHTML(T(MEDIA_LABEL[m.type]))}</b></button></span>
-      <button class="mini media-pin" data-act="media-pin" data-id="${id}" aria-pressed="${pinned}" ${!pinned && pins.length >= MEDIA_PINS ? 'disabled' : ''}>${icon('pin')}${T(pinned ? 'Przypięte' : 'Przypnij do Domu')}</button></div>
-      <div class="media-ctl">${controls}${power}</div></article>`;
+      <button class="mini media-pin" data-act="media-pin" data-id="${id}" aria-pressed="${pinned}" aria-label="${pinLabel}" title="${pinLabel}" ${!pinned && pins.length >= MEDIA_PINS ? 'disabled' : ''}>${icon('pin')}</button></div>
+      <div class="media-ctl">${controls}</div></article>`;
   }
   playerRow(id) {
     if (this.tabEdit && this.tabEdit === this.ui.page) return;
@@ -5253,7 +5316,11 @@ class AuraDomu extends HTMLElement {
       const cmd = ev.target.closest('button')?.dataset.cmd;
       if (cmd === 'close') this.closePlayer();
       else if (cmd === 'player_choice') this.openPicker('player_choice',ev.target.closest('button').dataset.val);
-      else if (cmd) void this.playerCommand(player.id,cmd);
+      else if (cmd === 'configure_audio') {
+        this.closePlayer();
+        this.openPicker('media_audio',player.id);
+      }
+      else if (cmd) void this.playerCommand(player.id,cmd,ev.target.closest('button').dataset.val);
     };
     dlg.oninput = ev => {
       ev.stopPropagation();
@@ -5327,20 +5394,79 @@ class AuraDomu extends HTMLElement {
     if (sf & MF.next) commands.media_next_track = {};
     if (sf & MF.stop) commands.media_stop = {};
     if (sf & MF.repeat) commands.repeat_set = {repeat:a.repeat === 'all' ? 'one' : a.repeat === 'one' ? 'off' : 'all'};
-    if (sf & MF.mute) commands.volume_mute = {is_volume_muted:!a.is_volume_muted};
-    if (sf & MF.volume && Number.isFinite(a.volume_level)) commands.volume_set = {};
-    else if (sf & MF.vstep) { commands.volume_down = {}; commands.volume_up = {}; }
+    const selected = this.playerAudio(row);
+    const audio = selected === undefined ? row : selected;
+    if (this.mediaOn(audio) && !this.readOnly(audio.id)) {
+      const volumeFeatures = Number(audio.attrs.supported_features) || 0;
+      if (volumeFeatures & MF.mute) commands.volume_mute = {is_volume_muted:!audio.attrs.is_volume_muted};
+      if (volumeFeatures & MF.volume && Number.isFinite(audio.attrs.volume_level)) commands.volume_set = {};
+      else if (volumeFeatures & MF.vstep) { commands.volume_down = {}; commands.volume_up = {}; }
+    }
     if (sf & MF.seek && mediaPosition(row) != null) commands.media_seek = {};
     if (sf & MF.source && Array.isArray(a.source_list) && a.source_list.some(value=>typeof value === 'string' && value)) commands.select_source = {};
     if (sf & MF.sound && Array.isArray(a.sound_mode_list) && a.sound_mode_list.some(value=>typeof value === 'string' && value)) commands.select_sound_mode = {};
     return commands;
   }
+  playerAudioOptions(row) {
+    return this.mediaRows().filter(m=>!m.hidden && m.row.id !== row.id && m.type !== 'tv' &&
+      (Number(m.row.attrs.supported_features) & (MF.volume | MF.vstep | MF.mute))).map(m=>m.row);
+  }
+  playerAudio(row) {
+    if (this.mediaInfo(row).type !== 'tv') return;
+    const configured = this.prefs().entities[row.id]?.media_audio ||
+      listOf(this.getModel().rooms.find(r=>r.id === row.room)?.cfg?.media).find(item=>item.entity === row.id)?.volume_entity;
+    if (configured === row.id) return;
+    const options = this.playerAudioOptions(row);
+    if (configured) return options.find(r=>r.id === configured) || null;
+    const entries = this._hass?.entities || {}, device = entries[row.id]?.device_id;
+    const sameDevice = options.filter(r=>device && entries[r.id]?.device_id === device && this.mediaInfo(r).type === 'soundbar');
+    if (sameDevice.length === 1) return sameDevice[0];
+    if (sameDevice.length || !row.room || row.room === '__unassigned') return;
+    const sameRoom = options.filter(r=>r.room === row.room && this.mediaInfo(r).type === 'soundbar');
+    if (sameRoom.length === 1) return sameRoom[0];
+  }
+  playerRemote(row) {
+    if (this._hass?.connected === false || !this.mediaOn(row) || this.readOnly(row.id) || this.mediaInfo(row).type !== 'tv') return;
+    const {entities = {},states = {},services = {}} = this._hass || {};
+    const tv = entities[row.id];
+    if (tv?.platform === 'webostv' && services.webostv?.button) {
+      return {id:row.id,domain:'webostv',service:'button',field:'button',keys:TV_REMOTE_KEYS.webostv};
+    }
+    if (!tv?.device_id || !services.remote?.send_command) return;
+    const matches = Object.entries(entities).filter(([id,entry])=>id.startsWith('remote.') &&
+      entry?.device_id === tv.device_id && entry.platform !== 'webostv' && Object.hasOwn(TV_REMOTE_KEYS,entry.platform) &&
+      !entry.hidden && !entry.hidden_by && !entry.disabled_by);
+    if (matches.length !== 1) return;
+    const [id,entry] = matches[0];
+    if (!available(states[id]) || states[id].state !== 'on' || this.prefs().entities[id]?.hidden || this.readOnly(id)) return;
+    return {id,domain:'remote',service:'send_command',field:'command',keys:TV_REMOTE_KEYS[entry.platform]};
+  }
+  renderPlayerRemote(row) {
+    const remote = this.playerRemote(row);
+    if (!remote) return '';
+    const keys = [
+      ['up','W górę','↑'],['left','W lewo','←'],['select','OK'],['right','W prawo','→'],
+      ['down','W dół','↓'],['back','Wstecz'],['home','Dom'],['menu','Menu'],['input','Źródło']
+    ];
+    return `<div class="mp-remote" role="group" aria-label="${escapeHTML(T('Pilot'))}">${keys.filter(([key])=>remote.keys[key]).map(([key,label,glyph])=>`
+      <button class="mini" data-cmd="tv_remote" data-val="${key}" aria-label="${escapeHTML(T(label))}">${glyph || escapeHTML(T(label))}</button>`).join('')}</div>`;
+  }
   async playerCommand(id,cmd,value) {
     const row = this.playerRow(id), key = id+':'+cmd;
     if (!row || this.pending.has(key)) return;
     const commands = this.playerActions(row);
-    if (!Object.hasOwn(commands,cmd)) return;
-    const data = commands[cmd];
+    let domain = 'media_player', service = cmd, target = id, data = commands[cmd];
+    if (cmd === 'tv_remote') {
+      const remote = this.playerRemote(row);
+      if (!remote || !Object.hasOwn(remote.keys,value)) return;
+      ({id:target,domain,service} = remote);
+      data = {[remote.field]:remote.keys[value]};
+    } else if (!Object.hasOwn(commands,cmd)) return;
+    if (cmd.startsWith('volume_')) {
+      const audio = this.playerAudio(row);
+      if (audio === null) return;
+      target = audio?.id || id;
+    }
     if (cmd === 'select_source' || cmd === 'select_sound_mode') {
       const field = cmd === 'select_source' ? 'source' : 'sound_mode';
       if (!strList(row.attrs[field+'_list']).includes(value)) return;
@@ -5352,7 +5478,7 @@ class AuraDomu extends HTMLElement {
       else data.volume_level = Math.min(1,Math.max(0,value / 100));
     }
     const p = this.player;
-    const ok = await this.call(key,'media_player',cmd,{entity_id:id,...data},'Odtwarzacz nie przyjął polecenia.');
+    const ok = await this.call(key,domain,service,{entity_id:target,...data},'Odtwarzacz nie przyjął polecenia.');
     if (p && this.player === p && p.id === id) p.dlg.querySelector('[role=status]').textContent = ok ? '' : T('Odtwarzacz nie przyjął polecenia.');
   }
   paintPlayerRange(input,value) {
@@ -5375,14 +5501,16 @@ class AuraDomu extends HTMLElement {
     const controllable = Object.keys(actions).length > 0;
     const compact = !on || row.state === 'idle' || !controllable || (!picture && !artist);
     const device = icon(MEDIA_GLYPH[type]);
-    const progress = on && mediaPosition(row) != null, vol = this.mediaVol(row);
+    const audio = this.playerAudio(row);
+    const progress = on && mediaPosition(row) != null, vol = this.mediaVol(audio || row);
+    const muted = (audio || row).attrs.is_volume_muted;
     const button = (cmd,label,glyph,pressed,extra='') => {
       if (cmd !== 'close' && !actions[cmd]) return '';
       const name = escapeHTML(T(label)), main = ['media_play','media_pause','turn_on'].includes(cmd);
       return `<button class="round${main ? ' mp-main' : ''}" title="${name}" aria-label="${name}" data-cmd="${cmd}"${pressed == null ? '' : ' aria-pressed="'+pressed+'"'}${extra}>${icon(glyph)}</button>`;
     };
     const repeat = a.repeat === 'one' ? 'Powtarzaj utwór' : a.repeat === 'all' ? 'Powtarzaj wszystko' : 'Powtarzanie wyłączone';
-    const mute = button('volume_mute',a.is_volume_muted ? 'Włącz dźwięk' : 'Wycisz',a.is_volume_muted ? 'silent' : 'sound',!!a.is_volume_muted);
+    const mute = button('volume_mute',muted ? 'Włącz dźwięk' : 'Wycisz',muted ? 'silent' : 'sound',!!muted);
     const range = (cmd,label,max) => `<input type="range" min="0" max="${max}" step="1" data-cmd="${cmd}" title="${T(label)}" aria-label="${T(label)}" ${actions[cmd] ? '' : 'disabled'}>`;
     const volume = actions.volume_set ? range('volume_set','Głośność',100)+'<span></span>'
       : actions.volume_up ? button('volume_down','Ciszej','minus')+(vol == null ? '' : vol+'%')+button('volume_up','Głośniej','plus') : '';
@@ -5399,20 +5527,27 @@ class AuraDomu extends HTMLElement {
       ${!controllable ? `<div class="mp-artist">${T('Brak dostępnych elementów sterowania')}</div>` : ''}
       ${progress ? `<div class="mp-rail"><span></span>${range('media_seek','Pozycja',a.media_duration)}<span>${mediaTime(a.media_duration)}</span></div>` : ''}
       <div class="mp-keys">${button('shuffle_set','Odtwarzanie losowe','shuffle',!!a.shuffle)}${button('media_previous_track','Poprzedni','prev')}${button('media_play','Graj','play')}${button('media_pause','Wstrzymaj','pause')}${button('turn_on','Włącz','power')}${button('media_next_track','Następny','next')}${button('media_stop','Stop','stop')}${button('repeat_set',repeat,'repeat',a.repeat === 'one' || a.repeat === 'all',a.repeat === 'one' ? ' data-one' : '')}</div>
-      ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>${choices ? `<div class="mp-choices">${choices}</div>` : ''}`;
+      ${audio ? `<small>${escapeHTML(this.labelFor(audio))}</small>` : ''}
+      ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>${choices ? `<div class="mp-choices">${choices}</div>` : ''}${this.renderPlayerRemote(row)}${type === 'tv' && this.playerAudioOptions(row).length ?
+      `<button class="mini" data-cmd="configure_audio">${escapeHTML(T('Zewnętrzny głośnik'))}</button>` : ''}`;
     const track = JSON.stringify([a.media_content_id,title]);
     const adjusting = p.adjusting?.dataset.cmd;
     const cancelSeek = adjusting === 'media_seek' && p.track !== track;
-    if (p.html !== html || cancelSeek) {
-      if (adjusting && actions[adjusting] && !cancelSeek && p.features === a.supported_features) return;
-      const focus = this.shadowRoot.activeElement?.dataset.cmd;
+    const cancelVolume = adjusting === 'volume_set' && p.audio !== audio?.id;
+    if (p.html !== html || cancelSeek || cancelVolume) {
+      if (adjusting && actions[adjusting] && !cancelSeek && !cancelVolume && p.features === a.supported_features) return;
+      const focus = this.shadowRoot.activeElement?.dataset;
       p.html = html;
       p.adjusting = null;
       dlg.toggleAttribute('data-compact',compact);
       dlg.innerHTML = html;
-      if (focus) (dlg.querySelector('[data-cmd="'+focus+'"]') || dlg.querySelector('.mp-main') || dlg.querySelector('button')).focus({preventScroll:true});
+      if (focus?.cmd) {
+        const selector = '[data-cmd="'+CSS.escape(focus.cmd)+'"]' + (focus.val ? '[data-val="'+CSS.escape(focus.val)+'"]' : '');
+        (dlg.querySelector(selector) || dlg.querySelector('.mp-main') || dlg.querySelector('button'))?.focus({preventScroll:true});
+      }
     }
     p.track = track;
+    p.audio = audio?.id;
     p.features = a.supported_features;
     if (p.adjusting?.dataset.cmd !== 'volume_set') this.paintPlayerRange(dlg.querySelector('[data-cmd=volume_set]'),vol);
     // Bez znacznika czasu licz od ostatniej zmiany pozycji, utworu lub stanu.
@@ -5526,7 +5661,10 @@ class AuraDomu extends HTMLElement {
     return [{key:`up:${row.id}`,cap:T('Cieplej'),glyph:'chevUp',run:()=>this.stepTemp(row.id,1)},{key:`down:${row.id}`,cap:T('Chłodniej'),glyph:'chevDown',run:()=>this.stepTemp(row.id,-1)}];
   }
   ringState(kind,room) {
-    if (kind === 'media') { const vol = this.mediaVol(room); return {title:this.labelFor(room),text:`${stl(room.state)}${vol != null && this.mediaOn(room) ? ` · ${vol}%` : ''}`}; }
+    if (kind === 'media') {
+      const audio = this.mediaStepTarget(room), vol = audio ? this.mediaVol(audio) : null;
+      return {title:this.labelFor(room),text:`${stl(room.state)}${vol != null ? ` · ${vol}%` : ''}`};
+    }
     const title = this.displayText(room.name);
     if (kind === 'light') {
       const lights = this.roomLights(room), on = lights.filter(r=>r.state === 'on');
@@ -14336,6 +14474,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'lock') void this.lockCmd(id,button.dataset.cmd);
     if (act === 'gate-open' && this.armTap(`${id}:open`)) void this.call(`${id}:open_cover`,'cover','open_cover',{entity_id:id},'Brama nie przyjęła polecenia.');
     if (act === 'vacuum') void this.call(`${id}:${button.dataset.cmd}`,'vacuum',button.dataset.cmd,{entity_id:id},'Odkurzacz nie przyjął polecenia.');
+    if (act === 'media-shortcut') void this.mediaCmd(id,button.dataset.cmd);
     if (act === 'media') void this.call(`${id}:${button.dataset.cmd}`,'media_player',button.dataset.cmd,{entity_id:id},'Odtwarzacz nie przyjął polecenia.');
     if (act === 'select') void this.call(id,'select','select_option',{entity_id:id,option:button.dataset.option},'Nie udało się zmienić trybu.');
   }
