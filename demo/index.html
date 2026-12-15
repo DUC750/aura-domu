@@ -97,7 +97,7 @@ put('cover.salon_taras', 'open', {friendly_name: L('Roleta tarasowa', 'Patio bli
 put('cover.sypialnia_roleta', 'closed', {friendly_name: L('Roleta', 'Blind'), device_class: 'blind', current_position: 0, supported_features: 15});
 put('cover.dziecko_roleta', 'open', {friendly_name: L('Roleta', 'Blind'), device_class: 'blind', current_position: 35, supported_features: 15});
 put('cover.brama', 'closed', {friendly_name: L('Brama wjazdowa', 'Driveway gate'), device_class: 'gate', supported_features: 11});
-put('lock.drzwi_wejsciowe', 'locked', {friendly_name: L('Drzwi wejściowe', 'Front door')});
+put('lock.drzwi_wejsciowe', 'locked', {friendly_name: L('Drzwi wejściowe', 'Front door'), supported_features: 1});
 put('person.ania', 'home', {friendly_name: L('Ania', 'Anna'), device_trackers: ['device_tracker.telefon_ani']});
 put('person.tomek', 'home', {friendly_name: L('Tomek', 'Tom'), device_trackers: ['device_tracker.telefon_tomka']});
 put('person.zosia', 'home', {friendly_name: L('Zosia', 'Sophie')});
@@ -365,7 +365,9 @@ hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', i
       if (service === 'select_option') c[id] = {state: data.option};
       if (domain === 'scene') c[id] = {state: iso(Date.now())};
       if (domain === 'cover') c[id] = service === 'open_cover' ? {state: 'open', attributes: {current_position: 100}} : service === 'close_cover' ? {state: 'closed', attributes: {current_position: 0}} : service === 'set_cover_position' ? {state: data.position > 0 ? 'open' : 'closed', attributes: {current_position: data.position}} : {};
-      if (domain === 'lock') c[id] = {state: service === 'unlock' ? 'unlocked' : 'locked'};
+      if (domain === 'lock') c[id] = {state: service === 'unlock' ? 'unlocked' : service === 'open' ? 'open' : 'locked'};
+      // „Otwórz drzwi” (np. Nuki): zapadka zwolniona na chwilę, potem drzwi zostają odblokowane
+      if (domain === 'lock' && service === 'open') setTimeout(() => update({[id]: {state: 'unlocked'}}), 4000);
       // #15: centrala demo: kod 1234; uzbrajanie trwa chwilę („Uzbrajanie”), jak w prawdziwej centrali
       if (domain === 'alarm_control_panel') {
         const a = cur.attributes, codeNeeded = a.code_format && (service === 'alarm_disarm' || a.code_arm_required !== false);

@@ -66,7 +66,7 @@ test('garage popup: guarded ▲ (two taps), ■ ▼, position slider; unavailabl
   c.openEditor({type:'devpop', id:'cover.garage_door'});
   const out = html['.aura-dialog'];
   assert.match(out, /data-tone="good"[^>]*>Closed</);
-  assert.match(out, /data-act="gate-open" data-id="cover\.garage_door"/);
+  assert.match(out, /data-act="gate-open" data-id="cover\.garage_door"[^>]*>▲</);
   assert.match(out, /data-act="cover" data-cmd="close_cover" data-id="cover\.garage_door" aria-label="Close" disabled/);
   assert.match(out, /<input class="cover-pos" type="range"[^>]*data-id="cover\.garage_door"/);
   assert.match(text(out), /Position 0%/);
@@ -100,7 +100,7 @@ test('popup drawing in the Blinds style: blind, garage, gate, door and lock bolt
   const {c, html} = card([LOCK, GARAGE, {id:'cover.gate', name:'Gate', state:'opening', attrs:{device_class:'gate', supported_features:3}},
     {id:'cover.shed', name:'Shed door', state:'open', attrs:{device_class:'door', supported_features:3}}, {id:'cover.blind', name:'Blind', state:'open', attrs:{device_class:'shade', supported_features:15, current_position:60}}]);
   const art = id => { c.openEditor({type:'devpop', id}); return (html['.aura-dialog'].match(/<div class="blind-art pop-scene[^"]*"[^>]*>/) || [''])[0]; };
-  assert.match(art('lock.front_door'), /data-kind="lock" data-anim="" style="--o:0;--from:0"/);
+  assert.match(art('lock.front_door'), /data-kind="lock" data-anim="" data-danim="" style="--o:0;--from:0;--d:0;--dfrom:0"/);
   assert.match(art('cover.garage_door'), /data-kind="garage" data-anim=""/);
   assert.match(art('cover.gate'), /data-kind="gate" data-anim="opening"/);
   assert.match(art('cover.shed'), /data-kind="door" data-anim="" style="--o:1/);
@@ -108,5 +108,17 @@ test('popup drawing in the Blinds style: blind, garage, gate, door and lock bolt
   // the lock opens: the bolt moves once from locked to unlocked
   c._hass = {...c._hass, states:{...c._hass.states, 'lock.front_door':{...c._hass.states['lock.front_door'], state:'unlocked'}}};
   c.model = null; c.memoCache?.clear?.();
-  assert.match(art('lock.front_door'), /data-anim="change" style="--o:1;--from:0"/);
+  assert.match(art('lock.front_door'), /data-anim="change" data-danim="" style="--o:1;--from:0;--d:0;--dfrom:0"/, 'the bolt slides back, the door stays shut');
+  // "Open door" (Nuki and others): the door swings open too
+  c._hass = {...c._hass, states:{...c._hass.states, 'lock.front_door':{...c._hass.states['lock.front_door'], state:'open'}}};
+  c.model = null; c.memoCache?.clear?.();
+  assert.match(art('lock.front_door'), /data-danim="change" style="--o:1;--from:0;--d:1;--dfrom:0"/);
+});
+
+test('a gate slides sideways, so its buttons are ◀ ■ ▶ (tile and popup); garage doors keep ▲ ■ ▼', () => {
+  const {c} = card([GARAGE, {id:'cover.gate', name:'Gate', state:'closed', attrs:{device_class:'gate', supported_features:11}}]);
+  const gate = c.coverButtons(c.row('cover.gate'));
+  assert.match(gate, /data-act="gate-open"[^>]*>▶</);
+  assert.match(gate, /data-cmd="close_cover"[^>]*>◀</);
+  assert.match(c.coverButtons(c.row('cover.garage_door')), /data-act="gate-open"[^>]*>▲<[\s\S]*data-cmd="close_cover"[^>]*>▼</);
 });
