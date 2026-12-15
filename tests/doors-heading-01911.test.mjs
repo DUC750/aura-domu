@@ -15,10 +15,11 @@ const render = classes => {
   return Object.values(html).join('');
 };
 
-test('heading says Windows, Doors or Doors and windows', () => {
+test('heading distinguishes windows, doors, mixed groups and generic opening sensors', () => {
   assert.match(render(['window','window']), />Windows</);
   assert.match(render(['door','garage_door']), /Doors</);
   assert.doesNotMatch(render(['door','garage_door']), /Doors and windows/);
   assert.match(render(['door','window']), /Doors and windows</);
-  assert.match(render(['opening']), /Windows</);
+  assert.match(render(['opening']), />Sensors</);
+  assert.doesNotMatch(render(['opening']), /Windows/);
 });

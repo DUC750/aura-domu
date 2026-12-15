@@ -2419,18 +2419,36 @@ const batteryLabels = new Set([EN,...Object.values(I18N).map(l=>l.strings)].flat
 const available = row => row && !['unknown','unavailable'].includes(row.state);
 const securityReading = (row, closed, opened) => !row || row.state === 'unavailable' ? 'unavailable'
   : row.state === closed ? 'closed' : opened.includes(row.state) ? 'open' : 'unknown';
-const openingReading = row => securityReading(row,'off',['on']);
-const entranceReading = row => row?.domain === 'lock' ? securityReading(row,'locked',['unlocked','open','opening','jammed'])
+const openingReading = row => row?.domain === 'cover' ? securityReading(row,'closed',['open','opening']) : securityReading(row,'off',['on']);
+const entranceReading = row => row?.domain === 'lock' ? securityReading(row,'locked',['unlocked','open','opening'])
   : row?.domain === 'binary_sensor' ? openingReading(row) : securityReading(row,'closed',['open','opening']);
-const securityLock = row => row?.domain === 'lock' || row?.attrs.device_class === 'lock';
+const incompleteSecurityReading = reading => reading === 'unknown' || reading === 'unavailable';
+const securityLock = row => row?.domain === 'lock' || row?.domain === 'binary_sensor' && row.attrs.device_class === 'lock';
+const unlockedReading = row => securityLock(row) && (row.domain === 'binary_sensor' || row.state === 'unlocked');
+const entranceWarning = rows => rows.every(unlockedReading) ? 'Odryglowane' : 'Otwarte';
+const entranceClosed = rows => rows.every(securityLock) ? 'Zaryglowane' : 'Zamknięte';
 const openingGroup = rows => {
-  const doors = rows.filter(row=>['door','garage_door'].includes(row?.attrs.device_class)).length;
-  return !doors ? 'Okna' : doors === rows.length ? 'Czujniki drzwi' : 'Drzwi i okna';
+  const classes = new Set(rows.filter(Boolean).map(row=>{
+    const kind = row.attrs.device_class;
+    return kind === 'garage_door' || row.domain === 'cover' && kind === 'garage' ? 'door' : kind;
+  }));
+  if (classes.size === 1 && classes.has('door')) return 'Czujniki drzwi';
+  if (classes.size === 1 && classes.has('window')) return 'Okna';
+  if (classes.size === 2 && classes.has('door') && classes.has('window')) return 'Drzwi i okna';
+  return 'Czujniki';
 };
-const openingSummary = (rows,missing) => {
+const openingSummary = (rows,missing,open = '') => {
   const group = openingGroup(rows);
+  if (open) return `${T(group)} · ${T('Otwarte')}: ${open}`;
   if (group === 'Okna') return T(missing ? 'Brak odczytu okien' : 'Okna zamknięte');
   return `${T(group)} · ${T(missing ? 'Brak odczytu' : 'Zamknięte')}`;
+};
+const securityStatus = ({alert,open,unsecured,missing,guard,alarm,entrances,fallback}) => {
+  if (alert) return T('Alarm!');
+  if (open) return T('Otwarte');
+  if (unsecured.length) return T(entranceWarning(unsecured));
+  if (missing) return T('Niepełne dane');
+  return guard || alarm || (entrances.length ? T(entranceClosed(entrances)) : fallback);
 };
 // liczba z jednostką (zero bez minusa: „-0 kWh” przy zerowym poborze wygląda jak błąd); jednostka pochodzi z atrybutów HA, więc usuwamy z niej znaki HTML
 // (wynik i tak trafia do HTML przez escapeHTML — to dodatkowe zabezpieczenie)
@@ -7011,10 +7029,11 @@ class AuraDomu extends HTMLElement {
       const batMeta = [batKwh,batPower].filter(Boolean).join(' · ');
       homeBat = `<div class="home-bat" style="--bat:${batPct.toFixed(1)}%;--bat-c:${batTone}"><div class="home-bat-row"><span>${escapeHTML(`${T('magazyn')} ${format(flow.soc)}%`)}</span>${batMeta ? `<small>${escapeHTML(batMeta)}</small>` : ''}</div><span class="home-bat-bar" role="img" aria-label="${escapeHTML(`${T('magazyn')} ${format(flow.soc)}%`)}"><i></i></span></div>`;
     }
-    const security = this.securityRows(rows);
+    const security = this.securityRows(rows), secConfig = this.securityConfig();
     const urgent = [...new Set([...security.filter(row=>(criticalClasses.has(row.attrs.device_class) && row.state === 'on') || row.state === 'triggered'),...this.lifeAlarms(rows)])];
-    const alarmPanels = security.filter(row=>row.domain === 'alarm_control_panel' && available(row)), alarmState = alarmCombined(alarmPanels);
-    const configuredOpenings = listOf(this.securityConfig()?.windows).map(item=>this.row(item.entity));
+    const alarmPanels = secConfig ? secConfig.alarms.map(item=>this.row(item.entity)) : security.filter(row=>row.domain === 'alarm_control_panel');
+    const alarmState = alarmCombined(alarmPanels);
+    const configuredOpenings = listOf(secConfig?.windows).map(item=>this.row(item.entity));
     const openings = configuredOpenings.length ? configuredOpenings : security.filter(row=>row.domain === 'binary_sensor' && openingClasses.has(row.attrs.device_class));
     const open = openings.filter(row=>openingReading(row) === 'open');
     const weatherId = this.weatherChoice(), weather = rows.find(row=>row.id === weatherId && row.domain === 'weather' && available(row)) || rows.find(row=>row.domain === 'weather' && available(row));
@@ -7092,29 +7111,28 @@ class AuraDomu extends HTMLElement {
     // a niedostępny czujnik ruchu nie daje „Niepełne dane”
     const quiet = row => row.domain === 'binary_sensor' && ['motion','occupancy','presence'].includes(row.attrs.device_class);
     const missing = security.filter(row=>!available(row) && !quiet(row));
-    const configuredEntrances = listOf(this.securityConfig()?.locks);
-    const entranceRows = configuredEntrances.map(item=>this.row(item.entity));
+    const entranceRows = secConfig ? listOf(secConfig.locks).map(item=>this.row(item.entity)) : security.filter(securityLock);
     const entrances = entranceRows.filter(Boolean);
-    const entrancesMissing = entranceRows.some(row=>['unknown','unavailable'].includes(entranceReading(row)));
-    missing.push(...entrances.filter(r=>['unknown','unavailable'].includes(entranceReading(r)) && !missing.includes(r)));
-    const openingsMissing = openings.filter(row=>['unknown','unavailable'].includes(openingReading(row))).length;
-    const nameOf = row => this.labelFor(row), names = list => this.distinctNames(list).join(', ');
+    const entrancesMissing = entranceRows.some(row=>incompleteSecurityReading(entranceReading(row)));
+    missing.push(...entrances.filter(row=>incompleteSecurityReading(entranceReading(row)) && !missing.includes(row)));
+    const openingsMissing = openings.some(row=>incompleteSecurityReading(openingReading(row)));
+    const names = list => this.distinctNames(list).join(', ');
     // jak w zakładce Ochrona: kamery i czujniki zamiast samej liczby encji
     const camCount = this.securityConfig() ? listOf(this.securityConfig().cameras).length : security.filter(row=>row.domain === 'camera').length;
     const sensorCount = security.filter(row=>row.domain === 'binary_sensor').length;
     const securityCount = [camCount && plN(camCount,'kamera','kamery','kamer'),sensorCount && plN(sensorCount,'czujnik','czujniki','czujników')].filter(Boolean).join(' · ') || plN(security.length,'czujnik','czujniki','czujników');
-    const securityNote = urgent.length ? names(urgent) : open.length ? `${T('Otwarte')}: ${names(open)}`
-      : !openings.length ? securityCount : openingSummary(openings,openingsMissing);
+    const securityNote = urgent.length ? names(urgent) : openings.length ? openingSummary(openings,openingsMissing,names(open)) : securityCount;
     const missingNote = missing.length ? `<small class="warn">${T('Brak odczytu')}: ${escapeHTML(this.distinctNames(missing).slice(0,3).join(', '))}${this.distinctNames(missing).length > 3 ? ` ${T('i {n} więcej',{n:this.distinctNames(missing).length - 3})}` : ''}</small>` : '';
-    const guard = this.row(this.securityConfig()?.guard);
-    const guardName = guard && available(guard) ? this.displayText(this.securityConfig()?.guard_options?.[guard.state]?.name || guard.state) : '';
-    const unlocked = entrances.filter(row=>entranceReading(row) === 'open');
-    const alarmText = alarmState ? this.alarmLabel(alarmState,alarmPanels) : '';
-    const securityValue = urgent.length ? T('Alarm!') : open.length ? T('Otwarte')
-      : unlocked.length ? T(unlocked.every(securityLock) ? 'Odryglowane' : 'Otwarte')
-      : entrancesMissing || openingsMissing ? T('Niepełne dane') : guardName || alarmText
-      || (entrances.length ? T(entrances.every(securityLock) ? 'Zaryglowane' : 'Zamknięte') : security.length ? T(missing.length ? 'Niepełne dane' : 'Spokój') : '—');
-    const lockNote = !unlocked.length || urgent.length ? '' : [[unlocked.filter(securityLock),'Odryglowane'],[unlocked.filter(r=>!securityLock(r)),'Otwarte']]
+    const guard = this.row(secConfig?.guard);
+    const guardName = guard && available(guard) ? this.displayText(secConfig.guard_options?.[guard.state]?.name || guard.state) : '';
+    const unsecured = entrances.filter(row=>entranceReading(row) === 'open');
+    const alarmText = alarmState ? this.alarmLabel(alarmState,alarmPanels.filter(Boolean)) : '';
+    const securityGaps = entrancesMissing || openingsMissing || alarmPanels.some(row=>!available(row)) || Boolean(secConfig?.guard && !available(guard)) || missing.length > 0;
+    const securityValue = securityStatus({
+      alert:urgent.length,open:open.length,unsecured,guard:guardName,alarm:alarmText,entrances,missing:securityGaps,
+      fallback:security.length ? T('Spokój') : '—'
+    });
+    const lockNote = !unsecured.length || urgent.length ? '' : [[unsecured.filter(unlockedReading),'Odryglowane'],[unsecured.filter(row=>!unlockedReading(row)),'Otwarte']]
       .filter(([list])=>list.length).map(([list,label])=>`<small class="warn">${T(label)}: ${escapeHTML(names(list))}</small>`).join('');
     const alarmNote = alarmText && alarmState !== 'triggered' && alarmText !== securityValue ? `<small>${escapeHTML(`${T('Alarm')}: ${alarmText}`)}</small>` : '';
     const securityBody = `<span class="value">${escapeHTML(securityValue)}</span><small>${escapeHTML(securityNote)}</small>${alarmNote}${lockNote}${missingNote}`;
@@ -7127,7 +7145,7 @@ class AuraDomu extends HTMLElement {
       lights:lights.length ? this.card('lights',lightsOn.length > 0,lightsBody,drawing('light'),true) : '',
       climate:this.card('climate',heating,houseT.mode === 'thermostat' ? this.climateBody(climateRow) : this.houseTempBody(houseT,true),drawing('climate'),true),
       energy:this.card('energy',available(energy) || flowHome != null,energyBody,'',true),
-      security:security.some(row=>!quiet(row)) || camCount > 0 || entranceRows.length > 0 || urgent.length ? this.card('security',urgent.length > 0 || open.length > 0 || missing.length > 0 || openingsMissing > 0 || entrancesMissing || unlocked.length > 0,securityBody,drawing('shield'),true) : '',
+      security:security.some(row=>!quiet(row)) || camCount > 0 || entranceRows.length > 0 || openings.length || alarmPanels.length || urgent.length ? this.card('security',urgent.length > 0 || open.length > 0 || securityGaps || unsecured.length > 0,securityBody,drawing('shield'),true) : '',
       covers:cs ? this.card('covers',shadesOpen > 0,coversBody,drawing('blinds'),true) : '',
       bins:binsVisible ? this.binHomeCard(binNext) : '',
       football:this.tabVisible('football') ? this.footballHomeCard() : '',
@@ -10405,31 +10423,34 @@ class AuraDomu extends HTMLElement {
     const alerts = [...[...leaks,...co].filter(({row})=>row?.state === 'on'),...extra];
     const open = windows.filter(({row})=>openingReading(row) === 'open');
     const locks = groupOf('locks');
-    const incomplete = status => status === 'unknown' || status === 'unavailable';
-    const windowGaps = windows.filter(({row})=>incomplete(openingReading(row)));
-    const lockGaps = locks.filter(({row})=>incomplete(entranceReading(row)));
+    const windowGaps = windows.filter(({row})=>incompleteSecurityReading(openingReading(row)));
+    const lockGaps = locks.filter(({row})=>incompleteSecurityReading(entranceReading(row)));
     const lowBattery = batteries.filter(({row})=>row && this.batteryWeak(row));
     const alarmReading = listOf(cfg.alarms).map(item=>({item,row:this.row(item.entity)}));
     const panels = alarmReading.map(({row})=>row).filter(Boolean), panelState = alarmCombined(panels), triggered = panelState === 'triggered';
     const sensors = [...motion,...leaks,...co];
     const guardReading = cfg.guard ? [{item:{entity:cfg.guard},row:this.row(cfg.guard)}] : [];
     const cameraReadings = groupOf('cameras');
-    const gaps = [...windowGaps,...lockGaps,...sensors.filter(({row})=>incomplete(openingReading(row))),
+    const gaps = [...windowGaps,...lockGaps,...sensors.filter(({row})=>incompleteSecurityReading(openingReading(row))),
       ...[...alarmReading,...guardReading,...batteries,...cameraReadings].filter(({row})=>!available(row))];
     const offline = [...new Map(gaps.map(entry=>[entry.item.entity,entry])).values()];
     const unavailableCount = offline.filter(({row})=>!row || row.state === 'unavailable').length;
     const unknownCount = offline.length - unavailableCount;
     const monitored = windows.length || locks.length || sensors.length || alarmReading.length || cameraReadings.length;
     const bad = triggered || alerts.length > 0;
-    const unlocked = locks.filter(({row})=>entranceReading(row) === 'open');
-    const entranceAlert = unlocked.every(({row})=>securityLock(row)) ? 'Odryglowane' : 'Otwarte';
+    const unsafeEntrances = locks.filter(({row})=>entranceReading(row) === 'open');
+    const unsecured = unsafeEntrances.map(({row})=>row);
+    const unlocked = unsafeEntrances.filter(({row})=>unlockedReading(row));
+    const openEntrances = unsafeEntrances.filter(({row})=>!unlockedReading(row));
+    const entranceWarnings = [[openEntrances,'Otwarte'],[unlocked,'Odryglowane']].filter(([entries])=>entries.length);
+    const alarmText = panelState ? this.alarmLabel(panelState,panels) : '';
     const names = list => list.map(({item,row})=>item.name ? this.displayText(item.name) : this.labelFor(row)).join(', ');
     const title = triggered ? `${T('Alarm!')} ${names(alarmReading.filter(({row})=>row?.state === 'triggered'))}${alerts.length ? ` · ${names(alerts)}` : ''}` : bad ? `${T('Uwaga')}: ${names(alerts)}`
-      : open.length ? `${T('Otwarte')}: ${names(open)}` : unlocked.length ? `${T(entranceAlert)}: ${names(unlocked)}` : offline.length ? T('Niepełne dane') : T(monitored ? 'Wszystko w porządku' : 'Brak skonfigurowanych czujników ochrony');
-    const warn = !bad && (open.length > 0 || unlocked.length > 0 || offline.length > 0);
+      : open.length ? `${T('Otwarte')}: ${names(open)}` : unsafeEntrances.length ? entranceWarnings.map(([entries,label])=>`${T(label)}: ${names(entries)}`).join(' · ') : offline.length ? T('Niepełne dane') : T(monitored ? 'Wszystko w porządku' : 'Brak skonfigurowanych czujników ochrony');
+    const warn = !bad && (open.length > 0 || unsafeEntrances.length > 0 || offline.length > 0);
     const sub = [unknownCount && T('Nieznane odczyty: {n}',{n:unknownCount}),unavailableCount && T('Niedostępne odczyty: {n}',{n:unavailableCount}),
       lowBattery.length && plN(lowBattery.length,'słaba bateria','słabe baterie','słabych baterii')].filter(Boolean).join(' · ')
-      || (!monitored || bad || open.length || unlocked.length ? '' : T('Czujniki działają, nie ma alarmów'));
+      || (!monitored || bad || open.length || unsafeEntrances.length ? '' : T('Czujniki działają, nie ma alarmów'));
     const order = this.secSections(), editing = Boolean(this.secEdit), live = this.camLive(), heroSize = this.secHero();
     const secRows = order.map(({key,on},i)=>{
       const [glyph,label] = key === 'extra' ? ['spark','Dodatkowe kafelki'] : SEC_SECTIONS[key];
@@ -10448,27 +10469,31 @@ class AuraDomu extends HTMLElement {
     const people = this.peopleRows(), athome = people.filter(r=>this.atHome(r)).length;
     let body = tools;
     if (!security && Object.keys(actions).length && !bad) this.secOffline = [];
-    else if (heroSize === 'hidden') body += `<div class="status-banner" data-bad="${bad}" data-warn="${warn}">${icon('shield')}<div><b>${escapeHTML(title)}</b><span>${escapeHTML(sub)}</span></div></div>`;
+    else if (heroSize === 'hidden') {
+      const alarmNote = alarmText && !triggered ? `${T('Alarm')}: ${alarmText}` : '';
+      body += `<div class="status-banner" data-bad="${bad}" data-warn="${warn}">${icon('shield')}<div><b>${escapeHTML(title)}</b><span>${escapeHTML([sub,alarmNote].filter(Boolean).join(' · '))}</span></div></div>`;
+    }
     else {
       const doorRow = locks.find(({item})=>item.entity.startsWith('lock.'))?.row;
       const gateRow = locks.find(({item})=>item.entity.startsWith('cover.'))?.row;
       const doorReading = entranceReading(doorRow), gateReading = entranceReading(gateRow);
-      const doorState = incomplete(doorReading) ? (locks.some(({item})=>item.entity.startsWith('lock.')) ? 'off' : null)
+      const doorState = incompleteSecurityReading(doorReading) ? (locks.some(({item})=>item.entity.startsWith('lock.')) ? 'off' : null)
         : doorReading === 'closed' ? 'locked' : ['open','opening'].includes(doorRow.state) ? 'open' : 'unlocked';
-      const gateState = incomplete(gateReading) ? (locks.some(({item})=>item.entity.startsWith('cover.')) ? 'off' : null) : gateReading;
+      const gateState = incompleteSecurityReading(gateReading) ? (locks.some(({item})=>item.entity.startsWith('cover.')) ? 'off' : null) : gateReading;
       const guardRow = this.row(cfg.guard), guardName = guardRow && available(guardRow) ? this.displayText(cfg.guard_options?.[guardRow.state]?.name || guardRow.state) : '';
-      const closedLabel = locks.every(({row})=>securityLock(row)) ? 'Zaryglowane' : 'Zamknięte';
-      const big = bad ? T('Alarm!') : open.length ? T('Otwarte') : unlocked.length ? T(entranceAlert)
-        : offline.length ? T('Niepełne dane') : !monitored ? title
-        : guardName || (panelState ? this.alarmLabel(panelState,panels) : T(locks.length ? closedLabel : 'Spokój'));
+      const entranceRows = locks.map(({row})=>row);
+      const closedLabel = entranceClosed(entranceRows);
+      const big = securityStatus({
+        alert:bad,open:open.length,unsecured,missing:offline.length,guard:guardName,alarm:alarmText,entrances:entranceRows,
+        fallback:monitored ? T('Spokój') : title
+      });
       const camRows = (cfg.cameras || []), rec = camRows.some(c=>[c.ring,c.person,c.motion].some(id=>this.row(id)?.state === 'on'));
-      const scene = SCENE_IMG.security ? sceneImg('security') : securityScene({state:bad ? 'bad' : warn ? 'warn' : 'good',windows:windows.map(({row})=>({open:openingReading(row) === 'open',off:incomplete(openingReading(row))})),door:doorState,garage:gateState,home:athome,cams:camRows.length,rec,compact:heroSize === 'small'});
-      const alarmText = panelState ? this.alarmLabel(panelState,panels) : '';
+      const scene = SCENE_IMG.security ? sceneImg('security') : securityScene({state:bad ? 'bad' : warn ? 'warn' : 'good',windows:windows.map(({row})=>({open:openingReading(row) === 'open',off:incompleteSecurityReading(openingReading(row))})),door:doorState,garage:gateState,home:athome,cams:camRows.length,rec,compact:heroSize === 'small'});
       // kilka central: osobny chip z nazwą i stanem każdej (dostępnej) sekcji
       const panelChips = alarmReading.length > 1 ? alarmReading.filter(({row})=>available(row)).map(({item,row})=>`<span class="state-chip${row.state === 'triggered' ? ' hot' : ''}">${icon('shield')}${escapeHTML(`${item.name ? this.displayText(item.name) : this.labelFor(row)}: ${this.alarmLabel(row.state,[row])}`)}</span>`).join('') : '';
       const jump = (key,g,text,hot) => `<button class="state-chip${hot ? ' hot' : ''}" data-act="sec-jump" data-val="${key}">${icon(g)}${escapeHTML(text)}</button>`;
-      const chips = [windows.length && jump('windows','door',open.length ? `${T('Otwarte')}: ${open.length}/${windows.length}` : openingSummary(windows.map(({row})=>row),windowGaps.length),open.length > 0 || windowGaps.length > 0),
-        locks.length && jump('locks','lock',unlocked.length ? `${T(entranceAlert)}: ${unlocked.length}` : T(lockGaps.length ? 'Niepełne dane' : closedLabel),unlocked.length > 0 || lockGaps.length > 0),
+      const chips = [windows.length && jump('windows','door',openingSummary(windows.map(({row})=>row),windowGaps.length,open.length ? `${open.length}/${windows.length}` : ''),open.length > 0 || windowGaps.length > 0),
+        locks.length && jump('locks','lock',unsafeEntrances.length ? entranceWarnings.map(([entries,label])=>`${T(label)}: ${entries.length}`).join(' · ') : T(lockGaps.length ? 'Niepełne dane' : closedLabel),unsafeEntrances.length > 0 || lockGaps.length > 0),
         panelChips || alarmText && alarmText !== big && `<span class="state-chip${triggered ? ' hot' : ''}">${icon('shield')}${escapeHTML(`${T('Alarm')}: ${alarmText}`)}</span>`,
         people.length && jump('people','person',T('W domu {n}/{m}',{n:athome,m:people.length})),
         camRows.length && jump('cameras','shield',plN(camRows.length,'kamera','kamery','kamer')),

@@ -4,7 +4,7 @@ import {cardWith} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
 const render = (states, config, mode = 'large') => {
-  const entities = Object.entries(states).map(([id,state])=>({id,state}));
+  const entities = Object.entries(states).map(([id,state])=>({id,state,...((config.windows || []).includes(id) ? {attrs:{device_class:'window'}} : {})}));
   const card = cardWith(makeHass({entities}),{security_page:config,language:'en'});
   const html = {};
   card.secHero = () => mode;
