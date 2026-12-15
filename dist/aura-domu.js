@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.57
+// Aura domu — karta Home Assistanta · v0.19.58
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.57 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.58 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -2014,13 +2014,15 @@ const alarmCombined = panels => {
   return states.size === 1 ? on[0].state : 'partial';
 };
 // jakość powietrza na zewnątrz: integracje stacji i czujników (nie oczyszczacze w domu)
-const AQ_PLATFORMS = /^(gios|airly|nam|sensor_community|luftdaten|waqi|airvisual|airvisual_pro|openweathermap|accuweather|syngeos|looko2|google_air_quality|airnow|purpleair|iqair|smogtok)$/;
+const AQ_PLATFORMS = /^(gios|airly|nam|sensor_community|luftdaten|waqi|airvisual|airvisual_pro|openweathermap|accuweather|syngeos|looko2|google_air_quality|airnow|purpleair|iqair|smogtok|inpost_air)$/;
 const AQ_KEYS = [['aqi','Indeks'],['pm25','PM2.5'],['pm10','PM10'],['pm1','PM1'],['nitrogen_dioxide','NO₂'],['ozone','O₃'],['sulphur_dioxide','SO₂'],['carbon_monoxide','CO']];
 // progi indeksu jakości powietrza GIOŚ (µg/m³): bardzo dobry | dobry | umiarkowany | dostateczny | zły | bardzo zły
 const AQ_SCALE = {pm25:[13,35,55,75,110],pm10:[20,50,80,110,150],nitrogen_dioxide:[40,100,150,230,400],ozone:[70,120,150,180,240],sulphur_dioxide:[50,100,200,350,500]};
 const AQ_LEVELS = ['Bardzo dobra','Dobra','Umiarkowana','Dostateczna','Zła','Bardzo zła'];
 const AQ_COLORS = ['#3fae7a','#86b84a','#d4a72c','#e0883a','#cf4a3c','#8d2c4f'];
 const AQ_ENUM = {very_good:0,good:1,moderate:2,sufficient:3,bad:4,very_bad:5};
+// europejski indeks jakości powietrza (EAQI, EEA): inna skala — tu „good” to najlepszy poziom
+const AQ_ENUM_EU = {good:0,fair:1,moderate:2,poor:3,very_poor:4,extremely_poor:5};
 // pyłki: poziomy 0–5 (brak … bardzo wysoki), rodzaje rozpoznawane po słowach w id, nazwie i kluczu tłumaczenia (po fold)
 const POLLEN_LEVELS = ['Brak','Bardzo niski','Niski','Średni','Wysoki','Bardzo wysoki'];
 const POLLEN_COLORS = ['#9aa3a8','#86b84a','#b3bf3a','#d4a72c','#e0883a','#cf4a3c'];
@@ -11949,7 +11951,7 @@ class AuraDomu extends HTMLElement {
     // indeks: encja z wartościami very_good…very_bad albo z „aqi / index / indeks” w nazwie. Liczy się tylko indeks OGÓLNY stacji;
     // indeksy pojedynczych zanieczyszczeń (GIOŚ: osobne encje NO₂, SO₂, O₃, PM…) pomijamy, bo „bardzo dobry” ozon nie znaczy dobrego powietrza
     const POLLUTANT = /pm_?10|pm_?2_?5|pm_?1(?!\d)|no2|nitrogen|azot|o3|ozon|so2|sulph|sulfur|siark|(^|[_\s])co([_\s]|$)|carbon|wegl|c6h6|benzen|dust|pyl/;
-    const isIndex = (row,id) => Array.isArray(row.attrs.options) && row.attrs.options.includes('very_good') || /(^|_)(aqi|caqi|index|indeks|iaqi)(_|$)/.test(id);
+    const isIndex = (row,id) => Array.isArray(row.attrs.options) && ['very_good','fair','extremely_poor'].some(o=>row.attrs.options.includes(o)) || /(^|_)(aqi|caqi|index|indeks|iaqi)(_|$)/.test(id);
     const keyOf = row => {
       const dc = row.attrs.device_class, id = row.id.split('.')[1];
       if (dc && dc !== 'aqi' && AQ_KEYS.some(([k])=>k === dc)) return dc;
@@ -11970,7 +11972,9 @@ class AuraDomu extends HTMLElement {
       rows = [...by.values()].filter(list=>score(list) > 0).sort((a,b)=>score(b) - score(a))[0] || [];
     }
     const overall = x => /(air_quality_index|(^|_)c?aqi$|indeks_jakosci)/.test(fold(x.row.id.split('.')[1])) ? 0 : 1;
-    rows = [...rows].sort((a,b)=>overall(a) - overall(b));
+    // dwa indeksy jednej stacji (np. InPost Air: polski i europejski): wygrywa ten, którego wartość karta rozumie
+    const unknownIndex = x => (x.type || keyOf(x.row)) === 'aqi' && this.airLevel({key:'aqi',row:x.row,platform:R[x.row.id]?.platform || ''}) == null ? 1 : 0;
+    rows = [...rows].sort((a,b)=>overall(a) - overall(b) || unknownIndex(a) - unknownIndex(b));
     const seen = new Set(), out = [];
     for (const x of rows) {
       const key = x.type || keyOf(x.row);
@@ -11981,8 +11985,11 @@ class AuraDomu extends HTMLElement {
     return out.sort((a,b)=>AQ_KEYS.findIndex(([k])=>k === a.key) - AQ_KEYS.findIndex(([k])=>k === b.key));
   }
   airLevel(item) {
-    const v = Number(item.row.state), st = String(item.row.state).toLowerCase();
+    const v = Number(item.row.state), st = String(item.row.state).trim().toLowerCase().replace(/[\s-]+/g,'_');
     if (item.key === 'aqi') {
+      const opts = Array.isArray(item.row.attrs?.options) ? item.row.attrs.options : [];
+      const eu = /europ|eaqi/.test(item.row.id) || opts.includes('fair') || opts.includes('extremely_poor') || /^(fair|poor|very_poor|extremely_poor)$/.test(st);
+      if (eu && st in AQ_ENUM_EU) return AQ_ENUM_EU[st];
       if (st in AQ_ENUM) return AQ_ENUM[st];
       if (!Number.isFinite(v)) return null;
       const caqi = item.platform === 'airly' || /caqi/.test(item.row.id);
@@ -12003,7 +12010,7 @@ class AuraDomu extends HTMLElement {
   airBlock() {
     const a = this.airSummary();
     if (!a) return '';
-    const pf = {gios:'GIOŚ',airly:'Airly',nam:'Nettigo Air Monitor',sensor_community:'Sensor.Community',luftdaten:'Sensor.Community',waqi:'WAQI',airvisual:'AirVisual',openweathermap:'OpenWeatherMap',syngeos:'Syngeos',looko2:'LookO2',accuweather:'AccuWeather'};
+    const pf = {gios:'GIOŚ',airly:'Airly',nam:'Nettigo Air Monitor',sensor_community:'Sensor.Community',luftdaten:'Sensor.Community',waqi:'WAQI',airvisual:'AirVisual',openweathermap:'OpenWeatherMap',syngeos:'Syngeos',looko2:'LookO2',accuweather:'AccuWeather',inpost_air:'InPost Air'};
     const src = a.rows.map(x=>pf[x.platform] || '').find(Boolean) || '';
     const lab = a.level != null ? T(AQ_LEVELS[a.level]) : '—', col = a.level != null ? AQ_COLORS[a.level] : 'var(--muted)';
     const idx = a.rows.find(x=>x.key === 'aqi');
@@ -14452,7 +14459,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.57 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.58 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

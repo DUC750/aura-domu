@@ -423,6 +423,9 @@
       "screen-backup.test.mjs",
       "customise-reset-labels.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.58 #236 air quality: InPost Air detected, European index understood": [
+      "air-quality-236.test.mjs"
     ]
   },
   "translationKeys": [

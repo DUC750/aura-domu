@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.58
+
+- PL: **Jakość powietrza (#236):** stacje InPost Air są wykrywane same, bez konfiguracji. Aura rozumie też europejski indeks jakości powietrza (dobra, dostateczna, umiarkowana, zła, bardzo zła, skrajnie zła) na jego własnej skali; tekstowy indeks działa bez względu na wielkość liter. Gdy stacja podaje dwa indeksy, Aura bierze ten, który rozumie.
+- EN: **Air quality (#236):** InPost Air stations are found by themselves, with no configuration. Aura also understands the European air quality index (good, fair, moderate, poor, very poor, extremely poor) on its own scale; a text index works in any letter case. When a station gives two indexes, Aura uses the one it understands.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.57
 
 - PL: **Wirtualne urządzenia w „Dostosuj” pokoju (#221):** przyciski „Dodaj wirtualne urządzenie”, edycja wirtualnego urządzenia i przycisk przywracania ukrytego kafelka wirtualnego znowu działają. Gdy jedyną zmianą w pokoju jest ukryty kafelek wirtualny, pojawia się też „Przywróć domyślne”.
