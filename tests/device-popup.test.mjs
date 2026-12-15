@@ -54,6 +54,7 @@ test('lock popup: state, Unlock needs a second tap, Lock is off when locked, Ope
   assert.match(text(out), /Battery 15%/);
   assert.match(out, /<div data-warn="true"><span>Battery/, 'a low battery is marked');
   assert.match(out, /data-act="ed-ha" data-val="lock\.front_door"/);
+  assert.match(out, /^<button class="round pop-x" data-act="ed-close" aria-label="Close"/, '× in the top-right corner');
   c.lockArm = 'lock.front_door';
   c.renderEditor();
   assert.match(html['.aura-dialog'], /class="mini arm" data-act="lock" data-cmd="unlock"/);

@@ -1223,7 +1223,8 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .cover-pos::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-8px;border-radius:50%;background:radial-gradient(circle,var(--hot) 0 5px,transparent 6px),var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs)}
 .cover-pos::-moz-range-track{height:12px;border-radius:6px;background:var(--low);box-shadow:var(--sunken-sm)}
 .cover-pos::-moz-range-progress{height:12px;border-radius:6px;background:var(--hot)}
-.aura-dialog .pop-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}.aura-dialog .pop-head h2{margin:0}.aura-dialog .pop-head .ed-sub{margin:2px 0 0}
+.aura-dialog .pop-head{display:flex;align-items:center;gap:14px;margin-bottom:6px;padding-right:44px}
+.aura-dialog .pop-x{position:absolute;top:14px;right:14px;width:38px;height:38px;z-index:2}.aura-dialog .pop-x svg{width:16px;height:16px}.aura-dialog .pop-head h2{margin:0}.aura-dialog .pop-head .ed-sub{margin:2px 0 0}
 .pop-ico{--tc:var(--muted);display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:50%;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-sm);color:var(--tc)}.pop-ico svg{width:24px;height:24px}
 .pop-state{--tc:var(--ink);margin:14px 0 16px;font-size:30px;font-weight:300;letter-spacing:-.02em;color:var(--tc)}
 :is(.pop-ico,.pop-state)[data-tone=good]{--tc:var(--good)}:is(.pop-ico,.pop-state)[data-tone=warn]{--tc:var(--warn)}:is(.pop-ico,.pop-state)[data-tone=bad]{--tc:var(--bad)}:is(.pop-ico,.pop-state)[data-tone=busy],:is(.pop-ico,.pop-state)[data-tone=open]{--tc:var(--accent)}
@@ -1625,6 +1626,7 @@ const glyphs = {
   storm:'M5 13a4 4 0 1 1 1-8 6 6 0 0 1 11 2 3 3 0 0 1 0 6z M12 14l-2 4h4l-2 4', fog:'M4 8h16M3 12h18M5 16h14M7 20h10', wind:'M3 8h11a3 3 0 1 0-3-3 M3 12h16a3 3 0 1 1-3 3 M3 16h8',
   partly:'M8 3v1.5M3.5 5.5l1 1M2 10h1.5 M12.5 9.5A4 4 0 0 0 5 11.5 M9 20a4 4 0 1 1 1-8 5 5 0 0 1 9 2 3 3 0 0 1 0 6z', clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M12 7v5l3 2',
   check:'M5 12.5l4.5 4.5L19 7.5',
+  cross:'M6 6l12 12M18 6 6 18',
   film:'M4 5h16v14H4z M8 5v14m8-14v14 M4 9h4m8 0h4M4 15h4m8 0h4', out:'M14 4h5v16h-5 M10 8l-4 4 4 4 M6 12h10',
 };
 const art = {
@@ -9063,10 +9065,12 @@ class AuraDomu extends HTMLElement {
   }
   devicePopupDialog() {
     const ed = this.editing, row = this.row(ed.id), close = `<button class="mini" data-act="ed-close">${T('Zamknij')}</button>`;
+    // × w prawym górnym rogu, jak w oknach Home Assistanta
+    const x = `<button class="round pop-x" data-act="ed-close" aria-label="${escapeHTML(T('Zamknij'))}" title="${escapeHTML(T('Zamknij'))}">${icon('cross')}</button>`;
     if (!row) return `<h2>${escapeHTML(T('Brak encji w HA'))}</h2><div class="ed-actions">${close}</div>`;
     if (row.domain === 'camera') {
       const room = row.roomName && row.roomName !== T('Bez pokoju') && !fold(this.labelFor(row)).includes(fold(this.displayText(row.roomName))) ? this.displayText(row.roomName) : '';
-      return `<div class="pop-head"><span class="pop-ico">${icon('shield')}</span><div><h2>${escapeHTML(this.labelFor(row))}</h2><p class="ed-sub">${escapeHTML([room,this.stateText(row)].filter(Boolean).join(' · '))}</p></div></div>
+      return `${x}<div class="pop-head"><span class="pop-ico">${icon('shield')}</span><div><h2>${escapeHTML(this.labelFor(row))}</h2><p class="ed-sub">${escapeHTML([room,this.stateText(row)].filter(Boolean).join(' · '))}</p></div></div>
       ${this.popCamera(row)}
       <div class="ed-actions"><button class="mini" data-act="ed-ha" data-val="${escapeHTML(row.id)}">${icon('settings')}${T('Szczegóły w Home Assistant')}</button>${close}</div>`;
     }
@@ -9096,7 +9100,7 @@ class AuraDomu extends HTMLElement {
       bat && [T('Bateria'),this.batteryText(bat),this.batteryWeak(bat)],
     ].filter(Boolean);
     const artKind = lock ? 'lock' : row.attrs.device_class === 'garage' || kind === 'garage' ? 'garage' : row.attrs.device_class === 'gate' || kind === 'gate' ? 'gate' : gate ? 'door' : '';
-    return `<div class="pop-head"><span class="pop-ico${artKind ? ' has-art' : ''}" data-tone="${tone}">${artKind ? this.popArt(row,artKind) : icon(glyph)}</span><div><h2>${escapeHTML(name)}</h2>${room ? `<p class="ed-sub">${escapeHTML(room)}</p>` : ''}</div></div>
+    return `${x}<div class="pop-head"><span class="pop-ico${artKind ? ' has-art' : ''}" data-tone="${tone}">${artKind ? this.popArt(row,artKind) : icon(glyph)}</span><div><h2>${escapeHTML(name)}</h2>${room ? `<p class="ed-sub">${escapeHTML(room)}</p>` : ''}</div></div>
       <div class="pop-state" data-tone="${tone}" aria-live="polite">${escapeHTML(this.stateText(row))}</div>
       ${on ? `<div class="pop-controls">${controls}</div>` : `<p class="note-line">${escapeHTML(T('Urządzenie jest niedostępne.'))}</p>`}
       ${info.length ? `<div class="device-rows pop-info">${info.map(([k,v,warn])=>`<div${warn ? ' data-warn="true"' : ''}><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`).join('')}</div>` : ''}
