@@ -96,18 +96,17 @@ test('camera popup: live stream for camera_proxy (removed again when the popup c
   assert.match(html['.aura-dialog'], /<div class="pop-cam off">/);
 });
 
-test('popup drawing: lock, garage, door and gate get their own art; a state change plays once, opening/closing runs', () => {
+test('popup drawing in the Blinds style: blind, garage, gate, door and lock bolt; a state change plays once, opening/closing runs', () => {
   const {c, html} = card([LOCK, GARAGE, {id:'cover.gate', name:'Gate', state:'opening', attrs:{device_class:'gate', supported_features:3}},
     {id:'cover.shed', name:'Shed door', state:'open', attrs:{device_class:'door', supported_features:3}}, {id:'cover.blind', name:'Blind', state:'open', attrs:{device_class:'shade', supported_features:15, current_position:60}}]);
-  const art = id => { c.openEditor({type:'devpop', id}); return (html['.aura-dialog'].match(/<svg class="pop-art"[^>]*>/) || [''])[0]; };
+  const art = id => { c.openEditor({type:'devpop', id}); return (html['.aura-dialog'].match(/<div class="blind-art pop-scene[^"]*"[^>]*>/) || [''])[0]; };
   assert.match(art('lock.front_door'), /data-kind="lock" data-anim="" style="--o:0;--from:0"/);
   assert.match(art('cover.garage_door'), /data-kind="garage" data-anim=""/);
   assert.match(art('cover.gate'), /data-kind="gate" data-anim="opening"/);
   assert.match(art('cover.shed'), /data-kind="door" data-anim="" style="--o:1/);
-  assert.equal(art('cover.blind'), '', 'shades keep their icon');
-  // the lock opens: the drawing moves once from closed to open
+  assert.match(art('cover.blind'), /data-kind="blind" data-anim="" style="--o:0\.6;/, 'a blind shows its position, like on the Blinds page');
+  // the lock opens: the bolt moves once from locked to unlocked
   c._hass = {...c._hass, states:{...c._hass.states, 'lock.front_door':{...c._hass.states['lock.front_door'], state:'unlocked'}}};
   c.model = null; c.memoCache?.clear?.();
-  const changed = art('lock.front_door');
-  assert.match(changed, /data-anim="change" style="--o:1;--from:0"/);
+  assert.match(art('lock.front_door'), /data-anim="change" style="--o:1;--from:0"/);
 });

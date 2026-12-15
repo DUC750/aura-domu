@@ -1234,25 +1234,41 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .pop-controls{display:grid;gap:12px;margin-bottom:16px}.pop-lock-btns{display:flex;flex-wrap:wrap;gap:10px}.pop-lock-btns .mini{flex:1;justify-content:center;min-height:44px}
 .pop-cover-btns{display:flex;gap:12px;justify-content:center}.pop-cover-btns .round{width:52px;height:52px;font-size:16px}
 .pop-info{margin-bottom:6px}.pop-info [data-warn=true] b{color:var(--bad)}
-.pop-ico.has-art{width:64px;height:64px}.pop-ico.has-art .pop-art{width:46px;height:46px;overflow:visible}
-.pop-art[data-kind=lock] .pa-move{transform-origin:42px 29px;transform-box:view-box;transform:translateY(calc(var(--o) * -6px)) rotate(calc(var(--o) * -14deg))}
-.pop-art[data-kind=lock][data-anim=change] .pa-move{animation:pa-lock-change 1.2s cubic-bezier(.4,0,.2,1) both}@keyframes pa-lock-change{from{transform:translateY(calc(var(--from) * -6px)) rotate(calc(var(--from) * -14deg))}}
-.pop-art[data-kind=lock]:is([data-anim=opening],[data-anim=closing]) .pa-move{animation:pa-lock-run 2.4s ease-in-out infinite}.pop-art[data-kind=lock][data-anim=closing] .pa-move{animation-direction:reverse}@keyframes pa-lock-run{from{transform:translateY(calc(0 * -6px)) rotate(calc(0 * -14deg))}to{transform:translateY(calc(1 * -6px)) rotate(calc(1 * -14deg))}}
-.pop-art[data-kind=garage] .pa-move{transform:translateY(calc(var(--o) * -27px))}
-.pop-art[data-kind=garage][data-anim=change] .pa-move{animation:pa-garage-change 1.2s cubic-bezier(.4,0,.2,1) both}@keyframes pa-garage-change{from{transform:translateY(calc(var(--from) * -27px))}}
-.pop-art[data-kind=garage]:is([data-anim=opening],[data-anim=closing]) .pa-move{animation:pa-garage-run 2.4s ease-in-out infinite}.pop-art[data-kind=garage][data-anim=closing] .pa-move{animation-direction:reverse}@keyframes pa-garage-run{from{transform:translateY(calc(0 * -27px))}to{transform:translateY(calc(1 * -27px))}}
-.pop-art[data-kind=door] .pa-move{transform-origin:18px 34px;transform-box:view-box;transform:perspective(80px) rotateY(calc(var(--o) * -62deg))}
-.pop-art[data-kind=door][data-anim=change] .pa-move{animation:pa-door-change 1.2s cubic-bezier(.4,0,.2,1) both}@keyframes pa-door-change{from{transform:perspective(80px) rotateY(calc(var(--from) * -62deg))}}
-.pop-art[data-kind=door]:is([data-anim=opening],[data-anim=closing]) .pa-move{animation:pa-door-run 2.4s ease-in-out infinite}.pop-art[data-kind=door][data-anim=closing] .pa-move{animation-direction:reverse}@keyframes pa-door-run{from{transform:perspective(80px) rotateY(calc(0 * -62deg))}to{transform:perspective(80px) rotateY(calc(1 * -62deg))}}
-.pop-art[data-kind=gate] .pa-move{transform:translateX(calc(var(--o) * 40px))}
-.pop-art[data-kind=gate][data-anim=change] .pa-move{animation:pa-gate-change 1.2s cubic-bezier(.4,0,.2,1) both}@keyframes pa-gate-change{from{transform:translateX(calc(var(--from) * 40px))}}
-.pop-art[data-kind=gate]:is([data-anim=opening],[data-anim=closing]) .pa-move{animation:pa-gate-run 2.4s ease-in-out infinite}.pop-art[data-kind=gate][data-anim=closing] .pa-move{animation-direction:reverse}@keyframes pa-gate-run{from{transform:translateX(calc(0 * 40px))}to{transform:translateX(calc(1 * 40px))}}
-.pop-art[data-kind=gate]{clip-path:inset(0 4px 0 0)}
+.pop-scene-wrap{display:flex;justify-content:center;margin:-4px 0 16px}.pop-scene{max-width:250px;width:100%}.pop-scene.off{opacity:.45}
+.pop-scene .blind-well{height:104px}
+.pop-scene .ps-bead{top:calc((1 - var(--o)) * 100% + 3px)}.pop-scene[data-kind=blind] .ps-move{display:block}
+.pop-scene .ps-room{position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 30%,var(--low)),color-mix(in srgb,var(--ink) 18%,var(--low)))}
+.pop-scene .ps-room::after{content:'';position:absolute;left:0;right:0;bottom:0;height:28%;background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--hot) 30%,transparent),transparent 70%);opacity:calc(var(--o) * .9)}
+.pop-scene[data-kind=garage] .blind-slats{background:repeating-linear-gradient(180deg,color-mix(in srgb,var(--high) 40%,transparent) 0 11px,color-mix(in srgb,var(--ink) 30%,transparent) 11px 13px,transparent 13px 14px)}
+.pop-scene .ps-gate{position:absolute;right:4px;bottom:6px;height:58%;border-radius:4px 4px 2px 2px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 38%,var(--low)) 0 4px,transparent 4px 13px),linear-gradient(180deg,color-mix(in srgb,var(--ink) 38%,var(--low)) 0 4px,transparent 4px calc(100% - 4px),color-mix(in srgb,var(--ink) 38%,var(--low)) calc(100% - 4px));border-right:5px solid color-mix(in srgb,var(--ink) 40%,var(--low))}
+.pop-scene .ps-door{position:absolute;inset:6px 22% 0;border-radius:6px 6px 0 0;transform-origin:left center;background:linear-gradient(180deg,color-mix(in srgb,var(--high) 80%,var(--base)),color-mix(in srgb,var(--ink) 14%,var(--low)));border:1px solid color-mix(in srgb,var(--ink) 22%,var(--edge));box-shadow:0 4px 12px color-mix(in srgb,var(--ink) 25%,transparent)}
+.pop-scene .ps-door i{position:absolute;right:10px;top:52%;width:6px;height:6px;border-radius:50%;background:var(--hot)}
+.pop-scene .ps-leaf{position:absolute;left:10px;top:8px;bottom:0;width:58%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,color-mix(in srgb,var(--high) 80%,var(--base)),color-mix(in srgb,var(--ink) 14%,var(--low)));border:1px solid color-mix(in srgb,var(--ink) 22%,var(--edge))}
+.pop-scene .ps-leaf i{position:absolute;right:14px;top:56%;width:8px;height:12px;border-radius:4px 4px 2px 2px;background:color-mix(in srgb,var(--ink) 40%,transparent)}
+.pop-scene .ps-frame{position:absolute;right:10px;top:8px;bottom:0;width:24%;border-radius:6px 6px 0 0;background:color-mix(in srgb,var(--ink) 16%,var(--low));border:1px solid color-mix(in srgb,var(--ink) 22%,var(--edge))}
+.pop-scene .ps-bolt{position:absolute;top:calc(8px + 40%);left:calc(10px + 58% - 6px);width:44px;height:11px;border-radius:3px;background:var(--tc,var(--good));box-shadow:0 0 10px color-mix(in srgb,var(--tc,var(--good)) 45%,transparent)}
+.pop-scene-wrap[data-tone=good]{--tc:var(--good)}.pop-scene-wrap[data-tone=warn]{--tc:var(--warn)}.pop-scene-wrap[data-tone=bad]{--tc:var(--bad)}.pop-scene-wrap:is([data-tone=busy],[data-tone=open]){--tc:var(--accent)}
+.pop-scene[data-kind=blind] .ps-move{height:calc((1 - var(--o)) * 100%)}
+.pop-scene[data-kind=blind][data-anim=change] .ps-move{animation:ps-blind-change 1.2s cubic-bezier(.4,0,.2,1) both}@keyframes ps-blind-change{from{height:calc((1 - var(--from)) * 100%)}}
+.pop-scene[data-kind=blind]:is([data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-blind-run 2.6s ease-in-out infinite}.pop-scene[data-kind=blind][data-anim=closing] .ps-move{animation-direction:reverse}@keyframes ps-blind-run{from{height:calc((1 - 0) * 100%)}to{height:calc((1 - 1) * 100%)}}
+.pop-scene[data-kind=garage] .ps-move{height:calc((1 - var(--o)) * 100%)}
+.pop-scene[data-kind=garage][data-anim=change] .ps-move{animation:ps-garage-change 1.2s cubic-bezier(.4,0,.2,1) both}@keyframes ps-garage-change{from{height:calc((1 - var(--from)) * 100%)}}
+.pop-scene[data-kind=garage]:is([data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-garage-run 2.6s ease-in-out infinite}.pop-scene[data-kind=garage][data-anim=closing] .ps-move{animation-direction:reverse}@keyframes ps-garage-run{from{height:calc((1 - 0) * 100%)}to{height:calc((1 - 1) * 100%)}}
+.pop-scene[data-kind=gate] .ps-move{width:calc((1 - var(--o)) * 92%)}
+.pop-scene[data-kind=gate][data-anim=change] .ps-move{animation:ps-gate-change 1.2s cubic-bezier(.4,0,.2,1) both}@keyframes ps-gate-change{from{width:calc((1 - var(--from)) * 92%)}}
+.pop-scene[data-kind=gate]:is([data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-gate-run 2.6s ease-in-out infinite}.pop-scene[data-kind=gate][data-anim=closing] .ps-move{animation-direction:reverse}@keyframes ps-gate-run{from{width:calc((1 - 0) * 92%)}to{width:calc((1 - 1) * 92%)}}
+.pop-scene[data-kind=door] .ps-move{transform:perspective(260px) rotateY(calc(var(--o) * -68deg))}
+.pop-scene[data-kind=door][data-anim=change] .ps-move{animation:ps-door-change 1.2s cubic-bezier(.4,0,.2,1) both}@keyframes ps-door-change{from{transform:perspective(260px) rotateY(calc(var(--from) * -68deg))}}
+.pop-scene[data-kind=door]:is([data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-door-run 2.6s ease-in-out infinite}.pop-scene[data-kind=door][data-anim=closing] .ps-move{animation-direction:reverse}@keyframes ps-door-run{from{transform:perspective(260px) rotateY(calc(0 * -68deg))}to{transform:perspective(260px) rotateY(calc(1 * -68deg))}}
+.pop-scene[data-kind=lock] .ps-move{transform:translateX(calc(var(--o) * -40px))}
+.pop-scene[data-kind=lock][data-anim=change] .ps-move{animation:ps-lock-change 1.2s cubic-bezier(.4,0,.2,1) both}@keyframes ps-lock-change{from{transform:translateX(calc(var(--from) * -40px))}}
+.pop-scene[data-kind=lock]:is([data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-lock-run 2.6s ease-in-out infinite}.pop-scene[data-kind=lock][data-anim=closing] .ps-move{animation-direction:reverse}@keyframes ps-lock-run{from{transform:translateX(calc(0 * -40px))}to{transform:translateX(calc(1 * -40px))}}
+.pop-scene[data-kind=blind]:is([data-anim=change],[data-anim=opening],[data-anim=closing]) .ps-bead{display:none}
+.aura:is([data-still],[data-anim-off]) .pop-scene .ps-move{animation:none!important}
 .pop-cam{position:relative;aspect-ratio:16/9;margin:14px 0 16px;border-radius:16px;overflow:hidden;background:#000;box-shadow:var(--sunken-sm)}
 .pop-cam iframe,.pop-cam img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
 .pop-cam.off{display:grid;place-items:center;align-content:center;gap:8px;background:var(--low);color:var(--muted);font-size:13px}
 .aura-dialog:has(.pop-cam){width:min(760px,calc(100vw / var(--aura-zoom,1) - 30px))}
-.aura:is([data-still],[data-anim-off]) .pop-art .pa-move{animation:none!important}
 .cover-pos::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,var(--hot) 0 5px,transparent 6px),var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs)}
 .blind-ctl.has-slider{flex-wrap:wrap;justify-content:space-around;row-gap:12px}.blind-ctl.has-slider .cover-pos{flex:1 1 100%;width:100%}
 .blind-presets{display:flex;flex-wrap:wrap;gap:6px;width:100%}.blind-presets .mini{flex:1 1 0;justify-content:center;min-width:0;padding-inline:6px}.blind-presets .mini.on{color:var(--accent)}
@@ -9025,28 +9041,36 @@ class AuraDomu extends HTMLElement {
     if (!row || this.config?.popups === false || this.readOnly(row.id)) return false;
     return ['lock','cover','camera'].includes(row.domain);
   }
-  // mały rysunek w okienku: kłódka, brama garażowa, drzwi/furtka albo brama przesuwna. --o = otwarcie 0–1;
-  // przy zmianie stanu rysunek raz przechodzi ze starego położenia do nowego, w trakcie ruchu (opening/closing) chodzi w kółko
-  popArt(row,kind) {
+  // ruch rysunku w okienku: --o = otwarcie 0–1, --from = poprzednie położenie. Przy zmianie stanu rysunek raz przechodzi
+  // ze starego położenia do nowego, w trakcie ruchu (opening/closing) chodzi w kółko w tę stronę
+  popMotion(row) {
     const lock = row.domain === 'lock', st = row.state, a = row.attrs;
     const moving = lock ? ['locking','unlocking','opening'].includes(st) : ['opening','closing'].includes(st);
     const pos = !lock && a.current_position != null && Number.isFinite(Number(a.current_position)) ? Math.max(0,Math.min(100,Number(a.current_position))) / 100 : null;
-    const o = lock ? (['unlocked','open','unlocking','opening'].includes(st) ? 1 : 0) : pos ?? (['open','opening'].includes(st) ? 1 : 0);
+    const unsure = !lock && pos == null && !['open','closed','opening','closing'].includes(st);
+    const o = lock ? (['unlocked','open','unlocking','opening'].includes(st) ? 1 : 0) : pos ?? (['open','opening'].includes(st) ? 1 : st === 'closed' || st === 'closing' ? 0 : .5);
     const memo = this.popMemo ||= {}, prev = memo[row.id], now = Date.now();
-    let anim = moving ? (lock ? (st === 'locking' ? 'closing' : 'opening') : st) : '';
+    let anim = moving ? (['locking','closing'].includes(st) ? 'closing' : 'opening') : '';
     if (!moving && prev && prev.o !== o && prev.o != null) { memo[row.id] = {o,from:prev.o,until:now + 1600}; anim = 'change'; }
     else if (!moving && prev?.until > now) anim = 'change';
     else if (!moving) memo[row.id] = {o};
     // w ruchu zapamiętaj położenie docelowe, żeby po dojściu rysunek nie odtwarzał zmiany drugi raz
-    else memo[row.id] = {o:['opening','unlocking'].includes(st) ? 1 : 0};
-    const from = memo[row.id]?.from ?? o;
-    const draw = {
-      lock:`<rect x="15" y="29" width="34" height="25" rx="6"/><path class="pa-move" d="M22 29v-8a10 10 0 0 1 20 0v8"/><path d="M32 38v6"/><circle cx="32" cy="38" r="2.4"/>`,
-      garage:`<path d="M7 57V23l25-13 25 13v34"/><path d="M14 57V27h36v30"/><clipPath id="pa-clip"><rect x="14" y="27" width="36" height="30"/></clipPath><g clip-path="url(#pa-clip)"><g class="pa-move"><rect x="15" y="27.5" width="34" height="29" rx="1.5"/><path d="M15 35h34M15 42h34M15 49h34"/></g></g>`,
-      door:`<path d="M15 57V9h34v48"/><path d="M8 57h48"/><g class="pa-move"><path d="M18 56V12h28v44z"/><circle cx="41" cy="35" r="1.8"/></g>`,
-      gate:`<path d="M6 57h52M8 57V20M56 57V20"/><g class="pa-move"><path d="M10 54V24h44v30z"/><path d="M18 24v30M26 24v30M34 24v30M42 24v30M50 24v30"/></g>`,
+    else memo[row.id] = {o:anim === 'opening' ? 1 : 0};
+    return {o,from:memo[row.id]?.from ?? o,anim,unsure};
+  }
+  // rysunek w okienku w stylu zakładki Rolety: okno z roletą, brama garażowa, brama przesuwna, drzwi albo rygiel zamka
+  popScene(row,kind) {
+    const {o,from,anim,unsure} = this.popMotion(row), on = available(row);
+    const glow = !on ? '0.08' : (0.12 + 0.88 * o).toFixed(2);
+    const sky = `<div class="blind-glass"></div><div class="blind-glow" style="--open-glow:${glow}"></div><svg viewBox="0 0 120 66" fill="none" stroke-linecap="round"><path class="sheen" d="M18 64 50 4h12L30 64Zm28 0 28-56h6L52 64Z"/><path class="horizon" d="M8 53q24-11 49-3t55-2"/></svg>`;
+    const inner = {
+      blind:`${sky}<div class="blind-shutter ps-move${unsure ? ' unsure' : ''}"><div class="blind-slats"></div><div class="blind-bar"></div></div><div class="blind-bead ps-bead"></div>`,
+      garage:`<div class="ps-room"></div><div class="blind-shutter ps-move"><div class="blind-slats"></div><div class="blind-bar"></div></div>`,
+      gate:`${sky}<div class="ps-gate ps-move"></div>`,
+      door:`<div class="ps-room"></div><div class="ps-door ps-move"><i></i></div>`,
+      lock:`<div class="ps-leaf"><i></i></div><div class="ps-frame"></div><div class="ps-bolt ps-move"></div>`,
     }[kind];
-    return `<svg class="pop-art" data-kind="${kind}" data-anim="${anim}" style="--o:${o};--from:${from}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${draw}</svg>`;
+    return `<div class="blind-art pop-scene${on ? '' : ' off'}" data-kind="${kind}" data-anim="${anim}" style="--o:${o};--from:${from}" aria-hidden="true"><div class="blind-casing"></div><div class="blind-well">${inner}</div><div class="blind-sill"></div></div>`;
   }
   // kamera: podgląd na żywo (MJPEG w osobnym dokumencie, który znika z okienkiem) albo odświeżany zrzut
   popCamera(row) {
@@ -9100,9 +9124,10 @@ class AuraDomu extends HTMLElement {
       since && [T('Ostatnia zmiana'),since],
       bat && [T('Bateria'),this.batteryText(bat),this.batteryWeak(bat)],
     ].filter(Boolean);
-    const artKind = lock ? 'lock' : row.attrs.device_class === 'garage' || kind === 'garage' ? 'garage' : row.attrs.device_class === 'gate' || kind === 'gate' ? 'gate' : gate ? 'door' : '';
-    return `${x}<div class="pop-head" tabindex="-1" autofocus><span class="pop-ico${artKind ? ' has-art' : ''}" data-tone="${tone}">${artKind ? this.popArt(row,artKind) : icon(glyph)}</span><div><h2>${escapeHTML(name)}</h2>${room ? `<p class="ed-sub">${escapeHTML(room)}</p>` : ''}</div></div>
+    const scene = lock ? 'lock' : row.attrs.device_class === 'garage' || kind === 'garage' ? 'garage' : row.attrs.device_class === 'gate' || kind === 'gate' ? 'gate' : gate ? 'door' : 'blind';
+    return `${x}<div class="pop-head" tabindex="-1" autofocus><span class="pop-ico" data-tone="${tone}">${icon(glyph)}</span><div><h2>${escapeHTML(name)}</h2>${room ? `<p class="ed-sub">${escapeHTML(room)}</p>` : ''}</div></div>
       <div class="pop-state" data-tone="${tone}" aria-live="polite">${escapeHTML(this.stateText(row))}</div>
+      <div class="pop-scene-wrap" data-tone="${tone}">${this.popScene(row,scene)}</div>
       ${on ? `<div class="pop-controls">${controls}</div>` : `<p class="note-line">${escapeHTML(T('Urządzenie jest niedostępne.'))}</p>`}
       ${info.length ? `<div class="device-rows pop-info">${info.map(([k,v,warn])=>`<div${warn ? ' data-warn="true"' : ''}><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`).join('')}</div>` : ''}
       <div class="ed-actions"><button class="mini" data-act="ed-ha" data-val="${escapeHTML(row.id)}">${icon('settings')}${T('Szczegóły w Home Assistant')}</button>${close}</div>`;
