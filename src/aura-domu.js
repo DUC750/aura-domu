@@ -161,8 +161,8 @@ button svg{flex:none}
 button.state-chip{cursor:pointer;font:inherit;font-size:11px;min-height:28px}
 .stage-foot{position:absolute;inset:auto 20px 0 41px;min-height:45px;display:flex;align-items:center;gap:10px;z-index:3;color:var(--muted);font-size:12px;border-top:1px solid color-mix(in srgb,var(--muted) 19%,transparent);pointer-events:none}
 .stage-foot button{pointer-events:auto;margin-left:auto;min-height:31px;padding:5px 11px}
-.weather{display:flex;align-items:center;gap:8px}
-.weather svg{width:16px;height:16px;color:var(--signal)}
+.weather{display:flex;align-items:center;gap:8px;min-width:0;line-height:1.35}
+.weather svg{width:16px;height:16px;flex:none;color:var(--signal)}
 .weather:empty{display:none}
 .stage:is([data-forecast],[data-notices]){grid-template-columns:minmax(275px,1.12fr) auto minmax(210px,.78fr);column-gap:12px}
 .stage:is([data-forecast],[data-notices]) .stage-copy{padding:34px 0 68px clamp(24px,3vw,41px)}
@@ -943,7 +943,24 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .hour small{font-size:10px;color:var(--aqua);min-height:1.2em}
 .hour.now{background:var(--concave);box-shadow:var(--sunken-sm);border-color:transparent}
 .days{display:grid;gap:10px}
+.day-item{display:grid;gap:8px}
 .day{display:grid;grid-template-columns:minmax(80px,1fr) 30px minmax(110px,1.4fr) 58px 40px minmax(110px,2.2fr) 40px;align-items:center;gap:12px;border-radius:18px;padding:10px 16px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-sm);position:relative}
+button.day{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .18s ease,box-shadow .18s ease,border-color .18s ease}
+button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken-sm);border-color:color-mix(in srgb,var(--accent) 32%,var(--edge))}
+.day-detail{border-radius:18px;padding:14px 16px;background:var(--concave);box-shadow:var(--sunken-sm);border:1px solid var(--edge);display:grid;gap:12px}
+.day-detail-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
+.day-detail-head b{font-weight:580;font-size:14px}
+.day-detail-head span{color:var(--muted);font-size:12px}
+.day-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 14px}
+.day-stat{display:flex;flex-direction:column;gap:2px;min-width:0}
+.day-stat span{font-size:11px;color:var(--muted)}
+.day-stat b{font-size:13.5px;font-weight:550;overflow-wrap:anywhere}
+.day-hours{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.day-hour{flex:none;min-width:60px;border-radius:14px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-sm)}
+.day-hour time{font-size:11px;color:var(--muted)}
+.day-hour svg{width:18px;height:18px;color:var(--accent)}
+.day-hour b{font-size:13.5px;font-weight:550}
+.day-hour small{font-size:10px;color:var(--aqua);min-height:1.1em}
 .day > b{font-weight:550}
 .day svg{width:22px;height:22px;color:var(--accent)}
 .day .muted{color:var(--muted);font-size:12px}
@@ -2053,6 +2070,7 @@ const EN = {
   'Centrala alarmowa':'Alarm panel','Rozbrój':'Disarm','Własny':'Custom','Zmienione przez: {n}':'Changed by: {n}','Kod wpiszesz w okienku. Aura go nie zapisuje.':'You enter the code in a small window. Aura does not save it.','Centrala alarmowa nie przyjęła polecenia.':'The alarm panel rejected the command.','Uzbrój: {n}':'Arm: {n}','Wpisz kod':'Enter the code','Wyczyść':'Clear','Usuń cyfrę':'Delete digit','Kod nie jest nigdzie zapisywany.':'The code is not saved anywhere.','Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.':'The alarm panel rejected the command. Check the code.',
   'Chipy':'Chips','Chipy: {n}':'Chips: {n}','Dodaj chip':'Add chip','Ukryj przy 0':'Hide at 0','Powyżej 0: „+” i kolor':'Above 0: “+” and colour','Chipy na kafelku (najwyżej 3)':'Chips on the tile (up to 3)','Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.':'Chips show the value of another entity below the value of this tile. They disappear without a reading.',
   'Odbiory odpadów wśród wydarzeń':'Waste collections in calendar events',
+  'Wilgotność i wiatr na Domu':'Humidity and wind on Home','Pokazuje wilgotność i prędkość wiatru obok pogody na ekranie Domu, gdy encja pogody podaje te odczyty.':'Shows humidity and wind speed next to the weather on the Home screen when the weather entity provides them.','Opady':'Precipitation','Odczuwalna':'Feels like','Porywy wiatru':'Wind gusts',
 };
 // języki spoza kodu (i18n/<kod>.json): przy budowaniu w to miejsce trafiają słowniki {nazwa, locale, and, wind, plural,
 // countries, strings}; w src zostaje pusty obiekt. Tekst bez tłumaczenia w danym języku pokazuje się po angielsku.
@@ -7803,7 +7821,8 @@ class AuraDomu extends HTMLElement {
     const configuredOpenings = listOf(secConfig?.windows).map(item=>this.row(item.entity));
     const openings = configuredOpenings.length ? configuredOpenings : security.filter(row=>row.domain === 'binary_sensor' && openingClasses.has(row.attrs.device_class));
     const open = openings.filter(row=>openingReading(row) === 'open');
-    const weatherId = this.weatherChoice(), weather = rows.find(row=>row.id === weatherId && row.domain === 'weather' && available(row)) || rows.find(row=>row.domain === 'weather' && available(row));
+    const weatherId = this.weatherChoice(), chosenWeather = weatherId ? rows.find(row=>row.id === weatherId && row.domain === 'weather') : null;
+    const weather = chosenWeather ? (available(chosenWeather) ? chosenWeather : null) : rows.find(row=>row.domain === 'weather' && available(row));
     const heating = climate.some(row=>row.attrs.hvac_action === 'heating');
     const unit = this.tempUnit();
     const temperature = climateRow?.attrs.current_temperature;
@@ -7857,7 +7876,7 @@ class AuraDomu extends HTMLElement {
     const brief = [lights.some(available) && `${T('Światła')} · ${lightsOn.length} ${T('wł.')}`,mainHeats ? T('Ogrzewanie pracuje') : roomsCall && T('Pokoje proszą o ciepło'),urgent.length && T('Wykryto alarm'),
       weak.length && `${cap(plN(weak.length,'słaba bateria','słabe baterie','słabych baterii'))}: ${few(weak,this.batteryNames(weak))}`,deaf.length && `${T('Brak odczytu')}: ${few(deaf)}`].filter(Boolean).join(' / ');
     this.snapshot = {
-      brief:brief || T('Stan urządzeń i pomieszczeń'), weather:weather ? [this.stateText(weather),(()=>{ const a = this.airSummary(); return a?.level != null ? `${T('jakość powietrza')}: ${T(AQ_LEVELS[a.level]).toLowerCase()}` : ''; })()].filter(Boolean).join(' · ') : '', power, chips, mood,
+      brief:brief || T('Stan urządzeń i pomieszczeń'), weather:this.homeWeatherOverview(weather), power, chips, mood,
       hue:mood === 'alert' ? 6 : Math.round(210 + Math.min(1,Math.max(0,(avg - 16) / 6)) * 175) % 360,
       tempo:mood === 'alert' ? 1.6 : watts == null ? 6.5 : Math.round(Math.max(2.2,Math.min(6.5,6.5 - watts / 700)) * 4) / 4,
       caption:T({alert:'Uwaga',night:'Dom odpoczywa',active:'Dom pracuje',calm:'Spokojnie'}[mood]),
@@ -8720,10 +8739,11 @@ class AuraDomu extends HTMLElement {
     const deg = v => v == null || !Number.isFinite(Number(v)) ? '—' : `${format(Math.round(Number(v)))}°`;
     return daily.map(d=>{
       const ts = Date.parse(d.datetime);
-      const today = this.dayDiff(this.dayKey(ts)) === 0;
+      const key = this.dayKey(ts);
+      const today = this.dayDiff(key) === 0;
       const label = today ? T('Dziś') : fmtDay.format(new Date(ts)).replace(/\.$/,'').replace(/^./,ch=>ch.toUpperCase());
       const hasLo = d.templow != null && Number.isFinite(Number(d.templow));
-      return `<span class="sf-day"${today ? ' data-today="true"' : ''}><span class="sf-dow">${escapeHTML(label)}</span>${weatherIcon(d.condition)}<span class="sf-temps"><b class="sf-hi">${escapeHTML(deg(d.temperature))}</b>${hasLo ? `<span class="sf-lo">${escapeHTML(deg(d.templow))}</span>` : ''}</span></span>`;
+      return `<span data-day="${escapeHTML(key)}" class="sf-day"${today ? ' data-today="true"' : ''}><span class="sf-dow">${escapeHTML(label)}</span>${weatherIcon(d.condition)}<span class="sf-temps"><b class="sf-hi">${escapeHTML(deg(d.temperature))}</b>${hasLo ? `<span class="sf-lo">${escapeHTML(deg(d.templow))}</span>` : ''}</span></span>`;
     }).join('');
   }
 
@@ -12999,6 +13019,69 @@ class AuraDomu extends HTMLElement {
     if (r?.domain === 'weather') return !live || available(r) ? r : null;
     return this.getModel().rows.find(x=>x.domain === 'weather' && available(x));
   }
+  homeWeatherDetailsOn() {
+    const u = this.uiPrefs().home_weather_details;
+    return u != null ? u === true : this.config?.home_weather_details === true;
+  }
+  weatherUnit(attrs, kind) {
+    const us = this._hass?.config?.unit_system || {};
+    if (kind === 'rain') return typeof attrs?.precipitation_unit === 'string' && attrs.precipitation_unit ? attrs.precipitation_unit : 'mm';
+    if (kind === 'wind') return typeof attrs?.wind_speed_unit === 'string' && attrs.wind_speed_unit ? attrs.wind_speed_unit : (typeof us.wind_speed === 'string' && us.wind_speed ? us.wind_speed : 'km/h');
+    if (kind === 'pressure') return typeof attrs?.pressure_unit === 'string' && attrs.pressure_unit ? attrs.pressure_unit : (typeof us.pressure === 'string' && us.pressure ? us.pressure : 'hPa');
+    if (kind === 'visibility') return typeof attrs?.visibility_unit === 'string' && attrs.visibility_unit ? attrs.visibility_unit : (typeof us.length === 'string' && us.length ? us.length : 'km');
+    return '';
+  }
+  homeWeatherOverview(weather) {
+    if (!weather) return '';
+    const a = weather.attrs || {}, num = v => v != null && v !== '' && typeof v !== 'boolean' && Number.isFinite(Number(v));
+    const parts = [this.stateText(weather)];
+    if (this.homeWeatherDetailsOn()) {
+      if (num(a.humidity)) parts.push(`${T('wilgotność')} ${format(a.humidity)}%`);
+      if (num(a.wind_speed)) parts.push(`${T('wiatr')} ${format(a.wind_speed,this.weatherUnit(a,'wind'))}`);
+    }
+    const air = this.airSummary();
+    if (air?.level != null) parts.push(`${T('jakość powietrza')}: ${T(AQ_LEVELS[air.level]).toLowerCase()}`);
+    return parts.filter(Boolean).join(' · ');
+  }
+  weatherDayKey(d) {
+    const ts = Date.parse(d?.datetime);
+    return Number.isFinite(ts) ? this.dayKey(ts) : '';
+  }
+  weatherDayDetailHTML(d, a, allHourly, tz) {
+    const num = v => v != null && v !== '' && typeof v !== 'boolean' && Number.isFinite(Number(v));
+    const unit = a.temperature_unit || this.tempUnit();
+    const rainUnit = this.weatherUnit(a,'rain'), windUnit = this.weatherUnit(a,'wind'), pressureUnit = this.weatherUnit(a,'pressure');
+    const ts = Date.parse(d.datetime), key = this.dayKey(ts);
+    const fullDate = new Intl.DateTimeFormat(loc(),{weekday:'long',day:'numeric',month:'long',timeZone:tz}).format(new Date(ts)).replace(/^./,ch=>ch.toUpperCase());
+    const condLabel = weatherLabels[d.condition] ? T(weatherLabels[d.condition]) : stl(d.condition || '');
+    const stats = [];
+    if (num(d.temperature) && num(d.templow)) stats.push([T('Temperatura'),`${format(d.temperature,unit)} / ${format(d.templow,unit)}`]);
+    else if (num(d.temperature)) stats.push([T('Temperatura'),format(d.temperature,unit)]);
+    else if (num(d.templow)) stats.push([T('Temperatura'),format(d.templow,unit)]);
+    if (num(d.apparent_temperature)) stats.push([T('Odczuwalna'),format(d.apparent_temperature,unit)]);
+    if (num(d.precipitation) && num(d.precipitation_probability)) stats.push([T('Opady'),`${format(d.precipitation,rainUnit)} (${format(d.precipitation_probability)}%)`]);
+    else if (num(d.precipitation)) stats.push([T('Opady'),format(d.precipitation,rainUnit)]);
+    else if (num(d.precipitation_probability)) stats.push([T('Opady'),`${format(d.precipitation_probability)}%`]);
+    if (num(d.humidity)) stats.push([T('Wilgotność'),`${format(d.humidity)}%`]);
+    const dayDir = num(d.wind_bearing) ? windNames()[Math.round(Number(d.wind_bearing) / 45) % 8] : '';
+    if (num(d.wind_speed)) stats.push([T('Wiatr'),`${format(d.wind_speed,windUnit)}${dayDir ? ` · ${T('z kierunku {d}',{d:dayDir})}` : ''}`]);
+    else if (dayDir) stats.push([T('Kierunek'),`${T('z kierunku {d}',{d:dayDir})} (${format(d.wind_bearing)}°)`]);
+    if (num(d.wind_gust_speed)) stats.push([T('Porywy wiatru'),format(d.wind_gust_speed,windUnit)]);
+    if (num(d.pressure)) stats.push([T('Ciśnienie'),format(d.pressure,pressureUnit)]);
+    if (num(d.uv_index)) stats.push([T('Indeks UV'),format(d.uv_index)]);
+    if (num(d.cloud_coverage)) stats.push([T('Zachmurzenie'),`${format(d.cloud_coverage)}%`]);
+    if (num(d.dew_point)) stats.push([T('Punkt rosy'),format(d.dew_point,unit)]);
+    const dayHours = (allHourly || []).filter(h=>this.weatherDayKey(h) === key);
+    let hoursHTML = '';
+    if (dayHours.length) {
+      const fmt = new Intl.DateTimeFormat(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:tz});
+      hoursHTML = `<div class="day-hours">${dayHours.map(h=>{
+        const rain = num(h.precipitation) && Number(h.precipitation) > 0 ? format(h.precipitation,rainUnit) : num(h.precipitation_probability) && Number(h.precipitation_probability) > 0 ? `${format(h.precipitation_probability)}%` : '';
+        return `<div class="day-hour"><time>${escapeHTML(fmt.format(new Date(h.datetime)))}</time>${icon(weatherGlyph[h.condition] || 'weather')}<b>${num(h.temperature) ? `${format(h.temperature)}°` : '—'}</b>${rain ? `<small>${escapeHTML(rain)}</small>` : ''}</div>`;
+      }).join('')}</div>`;
+    }
+    return `<div class="day-detail" data-day="${escapeHTML(key)}"><div class="day-detail-head"><b>${escapeHTML(fullDate)}</b>${condLabel ? `<span>${escapeHTML(condLabel)}</span>` : ''}</div>${stats.length ? `<div class="day-metrics">${stats.map(([k,v])=>`<div class="day-stat"><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`).join('')}</div>` : ''}${hoursHTML}</div>`;
+  }
   isNight() {
     const sun = this.row('sun.sun');
     if (sun && available(sun)) return sun.state === 'below_horizon';
@@ -13077,10 +13160,10 @@ class AuraDomu extends HTMLElement {
     this.subscribeForecast(w);
     const a = w.attrs, unit = a.temperature_unit || this.tempUnit(), night = this.isNight();
     // #202: rain in the unit of the weather entity (e.g. in on imperial systems), not always mm
-    const rainUnit = typeof a.precipitation_unit === 'string' && a.precipitation_unit ? a.precipitation_unit : 'mm';
+    const rainUnit = this.weatherUnit(a,'rain'), windUnit = this.weatherUnit(a,'wind'), pressureUnit = this.weatherUnit(a,'pressure'), visUnit = this.weatherUnit(a,'visibility');
     const tz = this._hass?.config?.time_zone;
     const now = Date.now();
-    const daily = this.forecast?.daily || [], hourly = (this.forecast?.hourly || []).filter(h=>Date.parse(h.datetime) + 3600e3 > now).slice(0,24);
+    const daily = this.forecast?.daily || [], allHourly = this.forecast?.hourly || [], hourly = allHourly.filter(h=>Date.parse(h.datetime) + 3600e3 > now).slice(0,24);
     // met.no wylicza stan główny inaczej niż prognozę godzinową; gdy ta godzina ma opady, a stan ich nie ma, scena pokazuje opady z prognozy
     const wet = new Set(['rainy','pouring','snowy','snowy-rainy','hail','lightning','lightning-rainy']);
     const hourNow = hourly.find(h=>Date.parse(h.datetime) <= now);
@@ -13093,18 +13176,18 @@ class AuraDomu extends HTMLElement {
     const dir = Number.isFinite(Number(a.wind_bearing)) ? windNames()[Math.round(Number(a.wind_bearing) / 45) % 8] : '';
     const chip = (g,t) => `<span class="state-chip">${icon(g)}${escapeHTML(t)}</span>`;
     const date = new Intl.DateTimeFormat(loc(),{weekday:'long',day:'numeric',month:'long',timeZone:tz}).format(new Date());
-    this.$('#weather-intro').textContent = `${label}, ${format(a.temperature,unit)}${a.wind_speed != null ? ` · ${T('wiatr')} ${format(a.wind_speed,a.wind_speed_unit || 'km/h')}${dir ? ` ${T('z kierunku {d}',{d:dir})}` : ''}` : ''}`;
+    this.$('#weather-intro').textContent = `${label}, ${format(a.temperature,unit)}${a.wind_speed != null ? ` · ${T('wiatr')} ${format(a.wind_speed,windUnit)}${dir ? ` ${T('z kierunku {d}',{d:dir})}` : ''}` : ''}`;
     const hero = `<div class="weather-hero sizeable-hero" data-night="${night}"><div class="wx-copy"><span class="date">${escapeHTML(date)}</span><span class="wx-temp">${deg(a.temperature)}</span><span class="wx-cond">${escapeHTML(label)}</span>${fromHour ? `<small class="note-line">${escapeHTML(`${T('wg prognozy na tę godzinę')}${Number(hourNow.precipitation) > 0 ? ` · ${format(hourNow.precipitation,rainUnit)}` : ''}`)}</small>` : ''}
-      <div class="chips">${today ? chip('thermo',`${deg(today.temperature)} / ${deg(today.templow)}`) : ''}${a.humidity != null ? chip('water',`${format(a.humidity)}%`) : ''}${a.wind_speed != null ? chip('wind',`${format(a.wind_speed,a.wind_speed_unit || 'km/h')}`) : ''}</div></div>
+      <div class="chips">${today ? chip('thermo',`${deg(today.temperature)} / ${deg(today.templow)}`) : ''}${a.humidity != null ? chip('water',`${format(a.humidity)}%`) : ''}${a.wind_speed != null ? chip('wind',`${format(a.wind_speed,windUnit)}`) : ''}</div></div>
       ${weatherScene(cond,night,convertTemp(Number(a.temperature),unit,'°C'))}</div>`;
     const row = (k,v) => `<div><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`;
     const tile = (g,title,value,rows,extra = '') => `<article class="tile"><span class="label">${icon(g)}${escapeHTML(T(title))}</span>${extra}<div class="card-body"><span class="big-value">${escapeHTML(value)}</span>${rows ? `<div class="device-rows">${rows}</div>` : ''}</div></article>`;
     const sun = this.row('sun.sun'), editing = this.tabEdit === 'weather';
     const compass = Number.isFinite(Number(a.wind_bearing)) ? `<svg class="compass" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="none" stroke="currentColor" stroke-width="1"/><path d="M26 6v4M26 42v4M6 26h4M42 26h4" stroke="currentColor" stroke-width="1"/><path class="needle" style="transform:rotate(${(Number(a.wind_bearing) + 180).toFixed(0)}deg)" d="M26 10l5 16h-10z"/></svg>` : '';
     const sg = this.tabGridItems('weather',[
-      {key:'wx:wind',label:T('Wiatr'),html:tile('wind','Wiatr',a.wind_speed != null ? format(a.wind_speed,a.wind_speed_unit || 'km/h') : '—',dir ? row(T('Kierunek'),`${T('z kierunku {d}',{d:dir})} (${format(a.wind_bearing)}°)`) : '',compass)},
+      {key:'wx:wind',label:T('Wiatr'),html:tile('wind','Wiatr',a.wind_speed != null ? format(a.wind_speed,windUnit) : '—',dir ? row(T('Kierunek'),`${T('z kierunku {d}',{d:dir})} (${format(a.wind_bearing)}°)`) : '',compass)},
       {key:'wx:humidity',label:T('Wilgotność'),html:tile('water','Wilgotność',a.humidity != null ? `${format(a.humidity)}%` : '—',a.dew_point != null ? row(T('Punkt rosy'),deg(a.dew_point)) : '')},
-      {key:'wx:pressure',label:T('Ciśnienie'),html:tile('sensor','Ciśnienie',a.pressure != null ? format(a.pressure,a.pressure_unit || 'hPa') : '—',[a.cloud_coverage != null && row(T('Zachmurzenie'),`${format(a.cloud_coverage)}%`),a.uv_index != null && row(T('Indeks UV'),format(a.uv_index)),a.visibility != null && row(T('Widoczność'),format(a.visibility,a.visibility_unit || 'km'))].filter(Boolean).join(''))},
+      {key:'wx:pressure',label:T('Ciśnienie'),html:tile('sensor','Ciśnienie',a.pressure != null ? format(a.pressure,pressureUnit) : '—',[a.cloud_coverage != null && row(T('Zachmurzenie'),`${format(a.cloud_coverage)}%`),a.uv_index != null && row(T('Indeks UV'),format(a.uv_index)),a.visibility != null && row(T('Widoczność'),format(a.visibility,visUnit))].filter(Boolean).join(''))},
       {key:'wx:sun',label:T('Słońce'),html:this.sunTile(sun,night,row)}
     ],'wx-stats',{includeAdd:true,editing});
     let hours = '';
@@ -13120,8 +13203,8 @@ class AuraDomu extends HTMLElement {
     if (daily.length) {
       const list = daily.slice(0,7), lo = Math.min(...list.map(d=>Number(d.templow ?? d.temperature))), hi = Math.max(...list.map(d=>Number(d.temperature))), span = (hi - lo) || 1;
       const name = (d,i) => i === 0 ? T('Dziś') : i === 1 ? T('Jutro') : new Intl.DateTimeFormat(loc(),{weekday:'long',timeZone:tz}).format(new Date(d.datetime)).replace(/^./,ch=>ch.toUpperCase());
-      days = `<div class="days">${list.map((d,i)=>{ const l = Number(d.templow ?? d.temperature), h = Number(d.temperature);
-        return `<div class="day"><b>${escapeHTML(name(d,i))}</b>${icon(weatherGlyph[d.condition] || 'weather')}<span class="muted label-col">${escapeHTML(weatherLabels[d.condition] ? T(weatherLabels[d.condition]) : d.condition || '')}</span><span class="rain">${Number(d.precipitation) > 0 ? format(d.precipitation,rainUnit) : ''}</span><span class="lo">${deg(d.templow)}</span><span class="range"><i style="left:${((l - lo) / span * 100).toFixed(1)}%;right:${(100 - (h - lo) / span * 100).toFixed(1)}%"></i></span><b>${deg(d.temperature)}</b></div>`; }).join('')}</div>`;
+      days = `<div class="days">${list.map((d,i)=>{ const l = Number(d.templow ?? d.temperature), h = Number(d.temperature), key = this.weatherDayKey(d), open = Boolean(key && this.weatherDay === key);
+        return `<div class="day-item${open ? ' open' : ''}"><button type="button" class="day" data-act="weather-day" data-day="${escapeHTML(key)}" aria-expanded="${open}"><b>${escapeHTML(name(d,i))}</b>${icon(weatherGlyph[d.condition] || 'weather')}<span class="muted label-col">${escapeHTML(weatherLabels[d.condition] ? T(weatherLabels[d.condition]) : d.condition || '')}</span><span class="rain">${Number(d.precipitation) > 0 ? format(d.precipitation,rainUnit) : ''}</span><span class="lo">${deg(d.templow)}</span><span class="range"><i style="left:${((l - lo) / span * 100).toFixed(1)}%;right:${(100 - (h - lo) / span * 100).toFixed(1)}%"></i></span><b>${deg(d.temperature)}</b></button>${open ? this.weatherDayDetailHTML(d,a,allHourly,tz) : ''}</div>`; }).join('')}</div>`;
     }
     const forecastEmpty = (type, flag) => {
       const pending = (Number(a.supported_features) & flag) && this._hass?.connection?.subscribeMessage &&
@@ -14063,6 +14146,7 @@ class AuraDomu extends HTMLElement {
     const weatherTile = `<article class="tile wide-tile"><span class="label">${icon('weather')}${T('Pogoda')}</span><div class="card-body">
       ${this.getModel().rows.some(r=>r.domain === 'weather') ? line('Źródło pogody',T('Prognoza dla zakładki Pogoda, Domu i Ogrzewania, np. inna stacja albo inny dostawca. Automatycznie: pierwsza dostępna pogoda z HA.'),pickBtn('weather_entity',single('weather_entity'))) : ''}
       ${line('Temperatura na zewnątrz','',pickBtn('outdoor_temp',single('outdoor_temp')))}
+      ${this.getModel().rows.some(r=>r.domain === 'weather') ? line('Wilgotność i wiatr na Domu',T('Pokazuje wilgotność i prędkość wiatru obok pogody na ekranie Domu, gdy encja pogody podaje te odczyty.'),`<div class="modes">${[[true,'Widoczne'],[false,'Ukryte']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="home_weather_details" data-val="${v}" aria-pressed="${this.homeWeatherDetailsOn() === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`) : ''}
       ${this.pollenCfg() === false ? '' : line('Pyłki z internetu',T('Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.'),`<div class="modes">${[[true,'Włączone'],[false,'Wyłączone']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="pollen_web" data-val="${v}" aria-pressed="${this.pollenWebOn() === v}">${icon(v ? 'tree' : 'power')}${T(l)}</button>`).join('')}</div>`)}</div></article>`;
     // komunikaty na Domu: źródła do wyłączenia i własne czujniki (np. poczta w skrzynce)
     const noticeSrc = [['ha','bell','Komunikaty Home Assistanta',T('Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.')],
@@ -14841,7 +14925,19 @@ class AuraDomu extends HTMLElement {
       return;
     }
     const {go,room,group,index,act,id,step} = button.dataset;
-    if (go) { if (this.editing?.type === 'notices') this.$('.aura-dialog')?.close?.(); this.navigate(go); }
+    if (go) {
+      if (go === 'weather') {
+        const sfDay = ev.target.closest?.('.sf-day[data-day]')?.dataset?.day || '';
+        if (sfDay) this.weatherDay = sfDay;
+      }
+      if (this.editing?.type === 'notices') this.$('.aura-dialog')?.close?.();
+      this.navigate(go);
+    }
+    if (act === 'weather-day' && button.dataset.day) {
+      this.weatherDay = this.weatherDay === button.dataset.day ? null : button.dataset.day;
+      this.queue();
+      return;
+    }
     if (act === 'cal-view') {
       this.calViewMode = button.dataset.val === 'month' ? 'month' : 'list';
       try { localStorage.setItem('aura-domu:calendar-view',this.calViewMode); } catch {}
@@ -15080,7 +15176,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'silent-hrs' && [12,24,48].includes(Number(button.dataset.val))) this.setPrefs(q=>{ q.ui.silent_hours = Number(button.dataset.val); });
     if (act === 'done-min' && [0,15,30,60].includes(Number(button.dataset.val))) this.setPrefs(q=>{ q.ui.notice_done_min = Number(button.dataset.val); delete q.ui.notice_done_keep; });
     if (act === 'bin-today') this.setPrefs(q=>{ q.ui.bins_today_until = button.dataset.val; });
-    if (act === 'ui-flag' && ['persons_address','bins_tab','bins_in_events','pets_hidden','pollen_web'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
+    if (act === 'ui-flag' && ['persons_address','bins_tab','bins_in_events','pets_hidden','pollen_web','home_weather_details'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
     if (act === 'ui-move' || act === 'ui-del') this.setPrefs(q=>{
       const key = button.dataset.key, list = strList(q.ui[key]), i = list.indexOf(button.dataset.val), j = i + Number(button.dataset.dir || 0);
       if (i < 0) return;
