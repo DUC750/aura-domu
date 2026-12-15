@@ -13,6 +13,7 @@ test('dark theme inverts only the F1/EV car photo, never the dark scene drawings
 });
 
 test('the football match card uses the shared scene drawing with its dark version', () => {
-  assert.match(src, /<div class="f1-art fb-art">\$\{sceneImg\('football'\)\}/);
+  assert.match(src, /<div class="f1-art fb-art">\$\{sceneImg\(sportSceneKey\(this\.sportKey\(row\)\)\)\}/);
+  assert.match(src, /const sportSceneKey = key => key === 'soccer' \? 'football'/);
   assert.match(src, /const SCENE_IMG_DARK = \{[\s\S]*?\n  football:'data:image\/webp;base64,/);
 });
