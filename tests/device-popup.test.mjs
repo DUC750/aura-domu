@@ -81,3 +81,31 @@ test('the tile buttons are unchanged after moving them into shared helpers', () 
   const gate = c.coverTile({entity:'cover.garage_door'});
   assert.match(gate, /<span class="entity-extra"><button class="round" data-act="gate-open"/);
 });
+
+test('camera popup: live stream for camera_proxy (removed again when the popup closes), snapshot otherwise, off when unavailable', () => {
+  const cam = {id:'camera.doorbell', name:'Doorbell', state:'idle', attrs:{entity_picture:'/api/camera_proxy/camera.doorbell?token=abc'}};
+  const {c, html} = card([cam, {id:'camera.old', name:'Old', state:'unavailable', attrs:{}}]);
+  c.details('camera.doorbell');
+  assert.equal(c.editing.type, 'devpop');
+  const out = html['.aura-dialog'];
+  assert.match(out, /<div class="pop-cam"><iframe sandbox="allow-same-origin"[^>]*srcdoc="[^"]*\/api\/camera_proxy_stream\/camera\.doorbell\?token=abc/);
+  assert.match(out, /data-act="ed-ha" data-val="camera\.doorbell"/);
+  c.openEditor({type:'devpop', id:'camera.old'});
+  assert.match(html['.aura-dialog'], /<div class="pop-cam off">/);
+});
+
+test('popup drawing: lock, garage, door and gate get their own art; a state change plays once, opening/closing runs', () => {
+  const {c, html} = card([LOCK, GARAGE, {id:'cover.gate', name:'Gate', state:'opening', attrs:{device_class:'gate', supported_features:3}},
+    {id:'cover.shed', name:'Shed door', state:'open', attrs:{device_class:'door', supported_features:3}}, {id:'cover.blind', name:'Blind', state:'open', attrs:{device_class:'shade', supported_features:15, current_position:60}}]);
+  const art = id => { c.openEditor({type:'devpop', id}); return (html['.aura-dialog'].match(/<svg class="pop-art"[^>]*>/) || [''])[0]; };
+  assert.match(art('lock.front_door'), /data-kind="lock" data-anim="" style="--o:0;--from:0"/);
+  assert.match(art('cover.garage_door'), /data-kind="garage" data-anim=""/);
+  assert.match(art('cover.gate'), /data-kind="gate" data-anim="opening"/);
+  assert.match(art('cover.shed'), /data-kind="door" data-anim="" style="--o:1/);
+  assert.equal(art('cover.blind'), '', 'shades keep their icon');
+  // the lock opens: the drawing moves once from closed to open
+  c._hass = {...c._hass, states:{...c._hass.states, 'lock.front_door':{...c._hass.states['lock.front_door'], state:'unlocked'}}};
+  c.model = null; c.memoCache?.clear?.();
+  const changed = art('lock.front_door');
+  assert.match(changed, /data-anim="change" style="--o:1;--from:0"/);
+});
