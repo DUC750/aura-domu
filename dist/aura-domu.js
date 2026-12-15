@@ -1240,7 +1240,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .pop-scene .ps-room{position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 30%,var(--low)),color-mix(in srgb,var(--ink) 18%,var(--low)))}
 .pop-scene .ps-room::after{content:'';position:absolute;left:0;right:0;bottom:0;height:28%;background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--hot) 30%,transparent),transparent 70%);opacity:calc(var(--o) * .9)}
 .pop-scene[data-kind=garage] .blind-slats{background:repeating-linear-gradient(180deg,color-mix(in srgb,var(--high) 40%,transparent) 0 11px,color-mix(in srgb,var(--ink) 30%,transparent) 11px 13px,transparent 13px 14px)}
-.pop-scene .ps-gate{position:absolute;right:4px;bottom:6px;height:58%;border-radius:4px 4px 2px 2px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 38%,var(--low)) 0 4px,transparent 4px 13px),linear-gradient(180deg,color-mix(in srgb,var(--ink) 38%,var(--low)) 0 4px,transparent 4px calc(100% - 4px),color-mix(in srgb,var(--ink) 38%,var(--low)) calc(100% - 4px));border-right:5px solid color-mix(in srgb,var(--ink) 40%,var(--low))}
+.pop-scene .ps-gate{position:absolute;left:4px;bottom:6px;height:58%;border-radius:4px 4px 2px 2px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 38%,var(--low)) 0 4px,transparent 4px 13px),linear-gradient(180deg,color-mix(in srgb,var(--ink) 38%,var(--low)) 0 4px,transparent 4px calc(100% - 4px),color-mix(in srgb,var(--ink) 38%,var(--low)) calc(100% - 4px));border-left:5px solid color-mix(in srgb,var(--ink) 40%,var(--low))}
 .pop-scene .ps-door{position:absolute;inset:6px 22% 0;border-radius:6px 6px 0 0;transform-origin:left center;background:linear-gradient(180deg,color-mix(in srgb,var(--high) 80%,var(--base)),color-mix(in srgb,var(--ink) 14%,var(--low)));border:1px solid color-mix(in srgb,var(--ink) 22%,var(--edge));box-shadow:0 4px 12px color-mix(in srgb,var(--ink) 25%,transparent)}
 .pop-scene .ps-door i{position:absolute;right:10px;top:52%;width:6px;height:6px;border-radius:50%;background:var(--hot)}
 .pop-scene-wrap[data-tone=good]{--tc:var(--good)}.pop-scene-wrap[data-tone=warn]{--tc:var(--warn)}.pop-scene-wrap[data-tone=bad]{--tc:var(--bad)}.pop-scene-wrap:is([data-tone=busy],[data-tone=open]){--tc:var(--accent)}
@@ -1251,10 +1251,15 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .pop-scene[data-kind=lock] .ps-door i{right:9px;top:50%;width:14px;height:4px;border-radius:2px}
 .pop-scene .ps-door em{position:absolute;right:11px;top:calc(50% + 9px);width:4px;height:7px;border-radius:2px;background:color-mix(in srgb,var(--ink) 45%,transparent)}
 .pop-scene .ps-jamb{position:absolute;top:6px;bottom:0;right:calc(24% - 9px);width:9px;border-radius:2px 2px 0 0;background:color-mix(in srgb,var(--ink) 22%,var(--low));border:1px solid color-mix(in srgb,var(--ink) 25%,var(--edge))}
-.pop-scene .ps-bolt{position:absolute;z-index:1;top:calc(6px + 50% - 8px);right:calc(24% - 7px);width:18px;height:7px;border-radius:2px;background:var(--tc,var(--good));box-shadow:0 0 9px color-mix(in srgb,var(--tc,var(--good)) 55%,transparent)}
-.pop-scene[data-kind=lock] .ps-move{transform:translateX(calc(var(--o) * -16px))}
-.pop-scene[data-kind=lock][data-anim=change] .ps-move{animation:ps-lock-change 1.2s cubic-bezier(.4,0,.2,1) both}@keyframes ps-lock-change{from{transform:translateX(calc(var(--from) * -16px))}}
-.pop-scene[data-kind=lock]:is([data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-lock-run 2.6s ease-in-out infinite}.pop-scene[data-kind=lock][data-anim=closing] .ps-move{animation-direction:reverse}@keyframes ps-lock-run{from{transform:translateX(calc(0 * -16px))}to{transform:translateX(calc(1 * -16px))}}
+.pop-scene .ps-bolt{position:absolute;z-index:1;top:calc(8px + 50% - 9px);right:calc(22% - 12px);width:24px;height:11px;border-radius:3px;background:var(--tc,var(--good));box-shadow:0 0 12px color-mix(in srgb,var(--tc,var(--good)) 60%,transparent)}
+.pop-scene .ps-badge{position:absolute;left:50%;top:27%;transform:translate(-50%,-50%);display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:color-mix(in srgb,var(--tc,var(--good)) 16%,var(--convex));border:2px solid var(--tc,var(--good));color:var(--tc,var(--good));box-shadow:0 0 14px color-mix(in srgb,var(--tc,var(--good)) 35%,transparent)}
+.pop-scene .ps-badge svg{width:30px;height:30px;overflow:visible}.pop-scene .ps-shackle{transform-box:view-box;transform-origin:42px 29px;transform:translateY(calc(var(--o) * -7px)) rotate(calc(var(--o) * -22deg))}
+.pop-scene[data-kind=lock][data-anim=change] .ps-shackle{animation:ps-shackle-change 1.2s cubic-bezier(.4,0,.2,1) both}@keyframes ps-shackle-change{from{transform:translateY(calc(var(--from) * -7px)) rotate(calc(var(--from) * -22deg))}}
+.pop-scene[data-kind=lock]:is([data-anim=opening],[data-anim=closing]) .ps-shackle{animation:ps-shackle-run 2.6s ease-in-out infinite}.pop-scene[data-kind=lock][data-anim=closing] .ps-shackle{animation-direction:reverse}@keyframes ps-shackle-run{from{transform:none}to{transform:translateY(-7px) rotate(-22deg)}}
+.pop-scene[data-kind=lock] .ps-door{transform-style:flat}
+.pop-scene[data-kind=lock] .ps-move{transform:translateX(calc(var(--o) * -22px))}
+.pop-scene[data-kind=lock][data-anim=change] .ps-move{animation:ps-lock-change 1.2s cubic-bezier(.4,0,.2,1) both}@keyframes ps-lock-change{from{transform:translateX(calc(var(--from) * -22px))}}
+.pop-scene[data-kind=lock]:is([data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-lock-run 2.6s ease-in-out infinite}.pop-scene[data-kind=lock][data-anim=closing] .ps-move{animation-direction:reverse}@keyframes ps-lock-run{from{transform:translateX(calc(0 * -22px))}to{transform:translateX(calc(1 * -22px))}}
 .pop-scene[data-kind=lock] .ps-swing{transform-origin:left center;transform:perspective(260px) rotateY(calc(var(--d) * -68deg))}
 .pop-scene[data-kind=lock][data-danim=change] .ps-swing{animation:ps-lockdoor-change 1.2s cubic-bezier(.4,0,.2,1) both}@keyframes ps-lockdoor-change{from{transform:perspective(260px) rotateY(calc(var(--dfrom) * -68deg))}}
 .pop-scene[data-kind=lock]:is([data-danim=opening],[data-danim=closing]) .ps-swing{animation:ps-lockdoor-run 2.6s ease-in-out infinite}.pop-scene[data-kind=lock][data-danim=closing] .ps-swing{animation-direction:reverse}@keyframes ps-lockdoor-run{from{transform:perspective(260px) rotateY(calc(0 * -68deg))}to{transform:perspective(260px) rotateY(calc(1 * -68deg))}}
@@ -1271,7 +1276,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .pop-scene[data-kind=door][data-anim=change] .ps-move{animation:ps-door-change 1.2s cubic-bezier(.4,0,.2,1) both}@keyframes ps-door-change{from{transform:perspective(260px) rotateY(calc(var(--from) * -68deg))}}
 .pop-scene[data-kind=door]:is([data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-door-run 2.6s ease-in-out infinite}.pop-scene[data-kind=door][data-anim=closing] .ps-move{animation-direction:reverse}@keyframes ps-door-run{from{transform:perspective(260px) rotateY(calc(0 * -68deg))}to{transform:perspective(260px) rotateY(calc(1 * -68deg))}}
 .pop-scene[data-kind=blind]:is([data-anim=change],[data-anim=opening],[data-anim=closing]) .ps-bead{display:none}
-.aura:is([data-still],[data-anim-off]) .pop-scene :is(.ps-move,.ps-swing){animation:none!important}
+.aura:is([data-still],[data-anim-off]) .pop-scene :is(.ps-move,.ps-swing,.ps-shackle){animation:none!important}
 .pop-cam{position:relative;aspect-ratio:16/9;margin:14px 0 16px;border-radius:16px;overflow:hidden;background:#000;box-shadow:var(--sunken-sm)}
 .pop-cam iframe,.pop-cam img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
 .pop-cam.off{display:grid;place-items:center;align-content:center;gap:8px;background:var(--low);color:var(--muted);font-size:13px}
@@ -9018,8 +9023,8 @@ class AuraDomu extends HTMLElement {
     const pos = row.attrs.current_position != null ? Number(row.attrs.current_position) : null;
     const b = (cmd,label,txt,ok = true) => `<button class="round" data-act="cover" data-cmd="${cmd}" data-id="${id}" aria-label="${escapeHTML(T(label))}" ${!on || !ok || this.pending.has(`${row.id}:${cmd}`) ? 'disabled' : ''}>${txt}</button>`;
     const guarded = this.coverGuarded(row,item), armed = this.lockArm === `${row.id}:open`;
-    // brama (gate) jeździ na boki: ▶ otwiera, ◀ zamyka; reszta ▲ / ▼
-    const dc = row.attrs.device_class, side = dc === 'gate' || !dc && this.coverKindOf(row,item) === 'gate', up = side ? '▶' : '▲', down = side ? '◀' : '▼';
+    // brama (gate) jeździ na boki: ◀ otwiera (w lewo, jak na rysunku), ▶ zamyka; reszta ▲ / ▼
+    const dc = row.attrs.device_class, side = dc === 'gate' || !dc && this.coverKindOf(row,item) === 'gate', up = side ? '◀' : '▲', down = side ? '▶' : '▼';
     const openOk = !(row.state === 'open' && (pos == null || pos >= 100));
     const openBtn = !can(1) ? '' : guarded
       ? `<button class="round${armed ? ' arm' : ''}" data-act="gate-open" data-id="${id}" aria-label="${escapeHTML(T(armed ? 'Stuknij ponownie' : 'Otwórz'))}" title="${escapeHTML(T(armed ? 'Stuknij ponownie' : 'Otwórz'))}" ${!on || !openOk || this.pending.has(`${row.id}:open_cover`) ? 'disabled' : ''}>${up}</button>`
@@ -9082,7 +9087,7 @@ class AuraDomu extends HTMLElement {
       garage:`<div class="ps-room"></div><div class="blind-shutter ps-move"><div class="blind-slats"></div><div class="blind-bar"></div></div>`,
       gate:`${sky}<div class="ps-gate ps-move"></div>`,
       door:`<div class="ps-room"></div><div class="ps-door ps-move"><i></i></div>`,
-      lock:`<div class="ps-room"></div><div class="ps-jamb"></div><div class="ps-bolt ps-move"></div><div class="ps-door ps-swing"><b class="ps-panel"></b><b class="ps-panel low"></b><i></i><em></em></div>`,
+      lock:`<div class="ps-room"></div><div class="ps-jamb"></div><div class="ps-bolt ps-move"></div><div class="ps-door ps-swing"><b class="ps-panel"></b><b class="ps-panel low"></b><i></i><em></em><span class="ps-badge"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="29" width="36" height="27" rx="6"/><path class="ps-shackle" d="M22 29v-8a10 10 0 0 1 20 0v8"/><path d="M32 39v7"/></svg></span></div>`,
     }[kind];
     const door = d ? ` data-danim="${d.anim}"` : '', vars = `--o:${m.o};--from:${m.from}${d ? `;--d:${d.o};--dfrom:${d.from}` : ''}`;
     return `<div class="blind-art pop-scene${on ? '' : ' off'}" data-kind="${kind}" data-anim="${m.anim}"${door} style="${vars}" aria-hidden="true"><div class="blind-casing"></div><div class="blind-well">${inner}</div><div class="blind-sill"></div></div>`;

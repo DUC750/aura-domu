@@ -115,10 +115,10 @@ test('popup drawing in the Blinds style: blind, garage, gate, door and lock bolt
   assert.match(art('lock.front_door'), /data-danim="change" style="--o:1;--from:0;--d:1;--dfrom:0"/);
 });
 
-test('a gate slides sideways, so its buttons are ◀ ■ ▶ (tile and popup); garage doors keep ▲ ■ ▼', () => {
+test('a gate slides sideways, so its buttons are ◀ (open) ■ ▶ (close), tile and popup; garage doors keep ▲ ■ ▼', () => {
   const {c} = card([GARAGE, {id:'cover.gate', name:'Gate', state:'closed', attrs:{device_class:'gate', supported_features:11}}]);
   const gate = c.coverButtons(c.row('cover.gate'));
-  assert.match(gate, /data-act="gate-open"[^>]*>▶</);
-  assert.match(gate, /data-cmd="close_cover"[^>]*>◀</);
+  assert.match(gate, /data-act="gate-open"[^>]*>◀</);
+  assert.match(gate, /data-cmd="close_cover"[^>]*>▶</);
   assert.match(c.coverButtons(c.row('cover.garage_door')), /data-act="gate-open"[^>]*>▲<[\s\S]*data-cmd="close_cover"[^>]*>▼</);
 });
