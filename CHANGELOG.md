@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.19.62
+
+- PL: **Przyciski odtwarzacza w jednym rzędzie (#246):** od 0.19.60 przyciski na karcie odtwarzacza na zakładce Multimedia układały się w kolumny. Teraz odtwarzanie jest znów po lewej, a głośność i zasilanie po prawej.
+- EN: **Media player buttons in one row (#246):** since 0.19.60 the buttons on a media player card on the Media tab were stacked in columns. Playback is back on the left, volume and power on the right.
+- PL: **„Ukryty” nagłówek w ciemnym motywie (#245):** rozmiar nagłówka „Ukryty” chowa teraz obrazek także w ciemnym motywie.
+- EN: **"Hidden" page header in the dark theme (#245):** the "Hidden" header size now hides the picture in the dark theme too.
+- PL: **Schowane odtwarzacze tylko w Dostosuj (#244):** lista schowanych odtwarzaczy na zakładce Multimedia pokazuje się tylko przy otwartym ⚙, bo służy do ich przywracania.
+- EN: **Hidden players only in Customise (#244):** the list of hidden players on the Media tab shows only while ⚙ is open, because it is only used to bring them back.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.61
 
 - PL: **Rysunki dla każdego sportu:** kafelek meczu na zakładce Sport ma teraz własny rysunek w jasnym i ciemnym motywie dla futbolu amerykańskiego, koszykówki, hokeja, baseballu, siatkówki, futbolu australijskiego, krykieta, tenisa, golfa, MMA i wyścigów. Inny sport dostaje ogólny rysunek stadionu.

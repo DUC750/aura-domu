@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.61
+// Aura domu — karta Home Assistanta · v0.19.62
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.61 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.62 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -627,7 +627,9 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .media-kind b{font-weight:500;color:var(--ink)}
 .media-pin{flex:none;margin-left:auto}
 .media-pin[aria-pressed=true]{color:var(--accent);background:var(--concave);border-color:transparent;box-shadow:var(--sunken-sm)}
-.media-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.media-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px}
+.media-ctl-group{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.media-ctl-group + .media-ctl-group{margin-left:auto}
 .media-ctl .round{width:38px;height:38px}
 .media-ctl .round svg{width:16px;height:16px}
 .media-gap{flex:1}
@@ -1447,6 +1449,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 [data-hero-size="hidden"] .sizeable-hero{display:block;min-height:0;margin:7px 0 16px;border-radius:19px;box-shadow:var(--sunken-sm)}
 [data-hero-size="hidden"] .sizeable-hero :is(.wx-copy,.f1-copy){display:flex;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:11px 16px}
 [data-hero-size="hidden"] .sizeable-hero > :is(.wx-scene,.f1-art),
+.aura [data-hero-size="hidden"] .sizeable-hero > :is(.wx-scene,.f1-art),
 [data-hero-size="hidden"] .sizeable-hero :is(.chips,.note-line,.f1-cd,.f1-badge,.f1-eye){display:none}
 [data-hero-size="hidden"] .sizeable-hero :is(.page-scene-value,.energy-main,.wx-temp,.f1-name){font-size:clamp(16px,3.8vw,21px);line-height:1.2;letter-spacing:-.035em}
 [data-hero-size="hidden"] .sizeable-hero .wx-cond{font-size:14px;letter-spacing:normal;color:var(--muted)}
@@ -6093,7 +6096,8 @@ class AuraDomu extends HTMLElement {
     blocks.push({key:'extra',label:'Dodatkowe kafelki',html:this.tabExtraBlock('media',editing)});
     const body = this.tabSections('media',blocks)
       // schowane odtwarzacze bywają dziesiątkami (Chromecast, Music Assistant, Jellyfin dla tych samych głośników, #26): domyślnie zwinięte
-      + this.block('Schowane','eye',hid.length ? !this.mediaHidOpen ? `<p class="note-line">${escapeHTML(T('Schowanych: {n}. Nie są pokazywane w Aura domu.',{n:hid.length}))}</p>` : `<p class="note-line">${T('Nie są pokazywane w Aura domu.')}</p><div class="media-hidden">${hid.map(m=>`<div class="media-hidden-row">${icon(MEDIA_GLYPH[m.type])}<span><b>${escapeHTML(this.labelFor(m.row))}</b> · ${escapeHTML(m.row.hidden ? T('schowane ręcznie') : T(why[m.autoHide]))}</span><button class="mini" data-act="media-show" data-id="${escapeHTML(m.row.id)}">${icon('eye')}${T('Pokaż')}</button></div>`).join('')}</div>` : '',hid.length ? `<button class="quiet" data-act="media-hid" aria-expanded="${Boolean(this.mediaHidOpen)}">${escapeHTML(this.mediaHidOpen ? T('Zwiń') : T('Pokaż listę ({n})',{n:hid.length}))}</button>` : '');
+      // #244: lista schowanych służy tylko do przywracania, więc jest widoczna jedynie w Dostosuj (⚙)
+      + (!editing ? '' : this.block('Schowane','eye',hid.length ? !this.mediaHidOpen ? `<p class="note-line">${escapeHTML(T('Schowanych: {n}. Nie są pokazywane w Aura domu.',{n:hid.length}))}</p>` : `<p class="note-line">${T('Nie są pokazywane w Aura domu.')}</p><div class="media-hidden">${hid.map(m=>`<div class="media-hidden-row">${icon(MEDIA_GLYPH[m.type])}<span><b>${escapeHTML(this.labelFor(m.row))}</b> · ${escapeHTML(m.row.hidden ? T('schowane ręcznie') : T(why[m.autoHide]))}</span><button class="mini" data-act="media-show" data-id="${escapeHTML(m.row.id)}">${icon('eye')}${T('Pokaż')}</button></div>`).join('')}</div>` : '',hid.length ? `<button class="quiet" data-act="media-hid" aria-expanded="${Boolean(this.mediaHidOpen)}">${escapeHTML(this.mediaHidOpen ? T('Zwiń') : T('Pokaż listę ({n})',{n:hid.length}))}</button>` : ''));
     const head = editing ? this.tabEditTools('media',hidden) : '';
     this.setHTML('#media-body',head + (body || `<p class="empty">${T('Nie znalazłem odtwarzaczy w Home Assistant.')}</p>`));
   }
@@ -15397,7 +15401,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.61 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.62 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

@@ -452,6 +452,11 @@
       "football-dark-scene.test.mjs",
       "sport-art-83.test.mjs",
       "football.test.mjs"
+    ],
+    "0.19.62 media buttons in one row; hidden header hides dark picture; hidden players only in Customise": [
+      "media-header-244-246.test.mjs",
+      "media.test.mjs",
+      "tab-customise.test.mjs"
     ]
   },
   "translationKeys": [
