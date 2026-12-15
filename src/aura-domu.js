@@ -3727,7 +3727,8 @@ class AuraDomu extends HTMLElement {
     return 'other';
   }
   ownEntityTile(id) {
-    const row = this.row(id), item = {entity:id}, grp = this.ownTileGroup(row);
+    // #240: chipy ustawione w edycji kafelka pod wartością, jak na kafelkach dodanych gdzie indziej
+    const row = this.row(id), item = {entity:id,chips:this.tileChips(id)}, grp = this.ownTileGroup(row);
     if (!row) return this.entityTile(null,item);
     if (grp === 'fans') return this.entityTile(row,{...item,glyph:'fan'});
     if (grp === 'lights') return this.lampTile(item);
