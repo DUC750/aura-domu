@@ -163,3 +163,40 @@ test('a full export replaces sparse maps without retaining stale entries and sup
   target.undoImport();
   assert.deepEqual(JSON.parse(target.backupText()).screen,local);
 });
+
+test('Calendar list and month round-trip through screen backups and undo refreshes the open calendar', () => {
+  const {c,storage} = setup();
+  const target = setup();
+  assert.equal(target.c.calView(),'list');
+  storage.set('aura-domu:calendar-view','month');
+  assert.equal(JSON.parse(c.backupText()).screen['calendar-view'],'month');
+  assert.ok(target.c.importPrefs(c.backupText()));
+  assert.equal(target.c.calView(),'month');
+  target.c.undoImport();
+  assert.equal(target.c.calView(),'list');
+
+  storage.set('aura-domu:calendar-view','list');
+  target.storage.set('aura-domu:calendar-view','month');
+  target.c.calViewMode = undefined;
+  assert.equal(target.c.calView(),'month');
+  assert.ok(target.c.importPrefs(c.backupText()));
+  assert.equal(target.c.calView(),'list');
+  target.c.undoImport();
+  assert.equal(target.c.calView(),'month');
+});
+
+test('Calendar mode stays local with old, partial and account-only backups', () => {
+  const {c,storage} = setup();
+  storage.set('aura-domu:calendar-view','month');
+  assert.equal(c.calView(),'month');
+  for (const input of [account,{...account,screen:{theme:'dark'}},{...account,screenComplete:true,screen:{}}]) {
+    assert.ok(c.importPrefs(JSON.stringify(input)));
+    assert.equal(c.calView(),'month');
+  }
+  assert.equal(c.importPrefs(JSON.stringify({...account,screen:{'calendar-view':'week'}})),false);
+  assert.equal(c.calView(),'month');
+  c.backupScreen = false;
+  assert.equal(JSON.parse(c.backupText()).screen,undefined);
+  assert.ok(c.importPrefs(JSON.stringify({...account,screen:{'calendar-view':'list'}})));
+  assert.equal(c.calView(),'month');
+});

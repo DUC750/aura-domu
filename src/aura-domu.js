@@ -3256,7 +3256,7 @@ const screenOptions = {
   theme:['auto','light','dark'], lang:langCodes(), nav:['top','side','bottom'], 'nav-style':['standard','icons'], anim:['on','idle','off'],
   header:HEADER_MODES, scale:SCALES.map(String), 'home-cols':HOME_COLS, clock:['12','24'],
   roommenu:['on','off'], kiosk:['on','off'], saver:['off',...SAVER_TIMES.map(String)], 'saver-style':[...SAVER_STYLES,'aura'],
-  sechero:Object.keys(heroSizes), camlive:['on','off'], 'calendar-details-hidden':['true','false'],
+  sechero:Object.keys(heroSizes), camlive:['on','off'], 'calendar-details-hidden':['true','false'], 'calendar-view':['list','month'],
   ...Object.fromEntries(resizableHeroTabs.map(k=>['hero-size:'+k,Object.keys(heroSizes)])),
 };
 const screenList = (v,ok) => Array.isArray(v) && v.every(ok) && new Set(v).size === v.length;
@@ -13641,7 +13641,7 @@ class AuraDomu extends HTMLElement {
   }
   refreshScreen() {
     try { const t = localStorage.getItem('aura-domu:theme'); this.themeMode = screenOptions.theme.includes(t) ? t : 'auto'; } catch {}
-    this.pageHeroSizes = this.calendarDetailsHidden = this.energyCostData = undefined;
+    this.pageHeroSizes = this.calendarDetailsHidden = this.calViewMode = this.energyCostData = undefined;
     this.navOpen = false;
     this.revealedTab = null;
     this.applyLang();
