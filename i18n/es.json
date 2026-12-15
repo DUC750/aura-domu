@@ -48,6 +48,8 @@
     "Slovakia": "Eslovaquia"
   },
   "strings": {
+    "Odtwarzacz": "Reproductor",
+    "Tryb dźwięku": "Modo de sonido",
     "Akcje": "Acciones",
     "Dodaj akcję": "Añadir acción",
     "Pytaj przed uruchomieniem": "Confirmar antes de ejecutar",

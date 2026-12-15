@@ -52,6 +52,8 @@
     "rzeczy": "пункти"
   },
   "strings": {
+    "Odtwarzacz": "Програвач",
+    "Tryb dźwięku": "Режим звуку",
     "Pokaż ten rodzaj odpadów": "Показувати цей вид відходів",
     "Głośność": "Гучність",
     "Włącz dźwięk": "Увімкнути звук",

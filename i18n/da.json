@@ -48,6 +48,8 @@
     "Slovakia": "Slovakiet"
   },
   "strings": {
+    "Odtwarzacz": "Afspiller",
+    "Tryb dźwięku": "Lydtilstand",
     "Akcje": "Handlinger",
     "Dodaj akcję": "Tilføj handling",
     "Pytaj przed uruchomieniem": "Bekræft før udførelse",

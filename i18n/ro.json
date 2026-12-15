@@ -49,6 +49,8 @@
     "Slovakia": "Slovacia"
   },
   "strings": {
+    "Odtwarzacz": "Player",
+    "Tryb dźwięku": "Mod sunet",
     "Akcje": "Acțiuni",
     "Dodaj akcję": "Adaugă o acțiune",
     "Pytaj przed uruchomieniem": "Confirmă înainte de executare",

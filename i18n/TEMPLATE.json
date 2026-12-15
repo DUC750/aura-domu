@@ -1168,6 +1168,8 @@
     "Odblokuj": "Unlock",
     "Zablokuj": "Lock",
     "Dodaj czujnik mocy sieci w panelu Energia w Home Assistant, aby zobaczyć bieżące zużycie domu.": "Add a grid power sensor in the Home Assistant Energy dashboard to see your home's current consumption.",
+    "Odtwarzacz": "Player",
+    "Tryb dźwięku": "Sound mode",
     "Telewizor": "TV",
     "Soundbar": "Soundbar",
     "Głośnik": "Speaker",
