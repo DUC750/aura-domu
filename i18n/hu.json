@@ -48,6 +48,14 @@
     "Slovakia": "Szlovákia"
   },
   "strings": {
+    "Pilot": "Távirányító",
+    "W górę": "Fel",
+    "W dół": "Le",
+    "W lewo": "Balra",
+    "W prawo": "Jobbra",
+    "Wstecz": "Vissza",
+    "OK": "OK",
+    "Zewnętrzny głośnik": "Külső hangszóró",
     "Odtwarzacz": "Lejátszó",
     "Tryb dźwięku": "Hangmód",
     "Akcje": "Műveletek",

@@ -52,6 +52,14 @@
     "rzeczy": "položky"
   },
   "strings": {
+    "Pilot": "Dálkové ovládání",
+    "W górę": "Nahoru",
+    "W dół": "Dolů",
+    "W lewo": "Doleva",
+    "W prawo": "Doprava",
+    "Wstecz": "Zpět",
+    "OK": "OK",
+    "Zewnętrzny głośnik": "Externí reproduktor",
     "Odtwarzacz": "Přehrávač",
     "Tryb dźwięku": "Režim zvuku",
     "Akcje": "Akce",

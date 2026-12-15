@@ -48,6 +48,14 @@
     "Slovakia": "Slovacchia"
   },
   "strings": {
+    "Pilot": "Telecomando",
+    "W górę": "Su",
+    "W dół": "Giù",
+    "W lewo": "Sinistra",
+    "W prawo": "Destra",
+    "Wstecz": "Indietro",
+    "OK": "OK",
+    "Zewnętrzny głośnik": "Altoparlante esterno",
     "Odtwarzacz": "Lettore",
     "Tryb dźwięku": "Modalità audio",
     "Akcje": "Azioni",

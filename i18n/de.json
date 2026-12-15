@@ -48,6 +48,14 @@
     "Slovakia": "Slowakei"
   },
   "strings": {
+    "Pilot": "Fernbedienung",
+    "W górę": "Nach oben",
+    "W dół": "Nach unten",
+    "W lewo": "Nach links",
+    "W prawo": "Nach rechts",
+    "Wstecz": "Zurück",
+    "OK": "OK",
+    "Zewnętrzny głośnik": "Externer Lautsprecher",
     "Odtwarzacz": "Player",
     "Tryb dźwięku": "Klangmodus",
     "Akcje": "Aktionen",

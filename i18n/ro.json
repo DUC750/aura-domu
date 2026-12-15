@@ -49,6 +49,14 @@
     "Slovakia": "Slovacia"
   },
   "strings": {
+    "Pilot": "Telecomandă",
+    "W górę": "Sus",
+    "W dół": "Jos",
+    "W lewo": "Stânga",
+    "W prawo": "Dreapta",
+    "Wstecz": "Înapoi",
+    "OK": "OK",
+    "Zewnętrzny głośnik": "Difuzor extern",
     "Odtwarzacz": "Player",
     "Tryb dźwięku": "Mod sunet",
     "Akcje": "Acțiuni",

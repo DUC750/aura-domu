@@ -13,6 +13,14 @@
     "NV"
   ],
   "strings": {
+    "Pilot": "Fjärrkontroll",
+    "W górę": "Upp",
+    "W dół": "Ned",
+    "W lewo": "Vänster",
+    "W prawo": "Höger",
+    "Wstecz": "Tillbaka",
+    "OK": "OK",
+    "Zewnętrzny głośnik": "Extern högtalare",
     "Odtwarzacz": "Spelare",
     "Tryb dźwięku": "Ljudläge",
     "Akcje": "Åtgärder",
