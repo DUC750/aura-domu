@@ -51,6 +51,8 @@
     "rzeczy": "пункта"
   },
   "strings": {
+    "Odtwarzacz": "Проигрыватель",
+    "Tryb dźwięku": "Режим звука",
     "Akcje": "Действия",
     "Dodaj akcję": "Добавить действие",
     "Pytaj przed uruchomieniem": "Подтверждать перед запуском",

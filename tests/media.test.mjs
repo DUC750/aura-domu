@@ -79,11 +79,11 @@ test('odtwarzacz: tylko obsługiwane akcje, niezależne play/pause, radio i tryb
   assert.deepEqual(actions('playing',FULL),[]);
 });
 
-test('odtwarzacz: parametry HA, sprawdzenie uprawnień przy wysłaniu, brak akcji TV', async () => {
+test('odtwarzacz: parametry HA, sprawdzenie uprawnień przy wysłaniu, w tym telewizor', async () => {
   const {c} = card(), id = 'media_player.beam', sent = [];
   c.ui.page = 'media';
   const row = c.playerRow(id);
-  assert.equal(c.playerRow('media_player.fire_tv'),undefined);
+  assert.equal(c.playerRow('media_player.fire_tv').id,'media_player.fire_tv');
   assert.equal(c.playerRow('media_player.this_device'),undefined);
   c._hass.callService = async (domain,service,data)=>sent.push([domain,service,data]);
   Object.assign(row.attrs,{supported_features:2|4|8|32768|262144,media_duration:190,media_position:0,shuffle:true,is_volume_muted:false});
@@ -197,4 +197,28 @@ test('zakładka: pokoje, przypinanie, rodzaj, schowane i zakładka tylko z widoc
   assert.doesNotMatch(out, /g6_ptz/);
   const none = card({own:Object.fromEntries(entities.filter(e => e.id.startsWith('media_player.')).map(e => [e.id, {hidden:true}]))}).c;
   assert.equal(none.tabAvailable('media'), false);
+});
+
+test('the shared TV dialog exposes only advertised sources and sound modes', async () => {
+  const {c} = card(), id = 'media_player.fire_tv', sent = [];
+  c.ui.page = 'home';
+  const row = c.playerRow(id);
+  Object.assign(row.attrs,{supported_features:2048 | 65536,source_list:['HDMI & TV','Netflix'],source:'Netflix',
+    sound_mode_list:['Cinema'],sound_mode:'Cinema',app_name:'Netflix'});
+  c.call = async (key,domain,service,data) => { sent.push([domain,service,data]); return true; };
+  await c.playerCommand(id,'select_source','HDMI & TV');
+  await c.playerCommand(id,'select_sound_mode','Cinema');
+  await c.playerCommand(id,'select_source','not supplied by HA');
+  assert.deepEqual(plain(sent),[
+    ['media_player','select_source',{entity_id:id,source:'HDMI & TV'}],
+    ['media_player','select_sound_mode',{entity_id:id,sound_mode:'Cinema'}]
+  ]);
+  const dlg = {toggleAttribute(){},querySelector(){return null;}};
+  c.player = {id,dlg};
+  c.renderPlayer();
+  assert.ok(c.playerChoices(row).find(choice=>choice.cmd === 'select_source').options.some(([value])=>value === 'HDMI & TV'));
+  assert.match(dlg.innerHTML,/Netflix/);
+  assert.match(dlg.innerHTML,/data-val="switch_player"/);
+  c.tabEdit = 'home';
+  assert.equal(c.playerRow(id),undefined);
 });

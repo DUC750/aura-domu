@@ -48,6 +48,8 @@
     "Slovakia": "สโลวะเกีย"
   },
   "strings": {
+    "Odtwarzacz": "เครื่องเล่น",
+    "Tryb dźwięku": "โหมดเสียง",
     "Akcje": "การทำงาน",
     "Dodaj akcję": "เพิ่มการทำงาน",
     "Pytaj przed uruchomieniem": "ยืนยันก่อนเริ่มทำงาน",

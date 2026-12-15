@@ -48,6 +48,8 @@
     "Slovakia": "Slowakei"
   },
   "strings": {
+    "Odtwarzacz": "Player",
+    "Tryb dźwięku": "Klangmodus",
     "Akcje": "Aktionen",
     "Dodaj akcję": "Aktion hinzufügen",
     "Pytaj przed uruchomieniem": "Vor dem Ausführen bestätigen",

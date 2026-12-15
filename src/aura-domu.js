@@ -521,16 +521,25 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .media-chip-state svg{width:11px;height:11px}
 .media-chip[data-playing=true]{color:var(--accent);background:var(--concave);border-color:transparent;box-shadow:var(--sunken-sm),0 0 0 1px color-mix(in srgb,var(--hot) 45%,transparent)}
 .media-chip[data-playing=true] svg{color:var(--accent)}
+.media-now{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-width:0}
+.media-now .media-open{min-height:44px;min-width:0;text-align:start}
+.media-now svg,.media-now img{width:26px;height:26px;flex:none;border-radius:6px;object-fit:cover}
+.media-now .media-open span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-backart{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(30px);opacity:.18;z-index:-1;pointer-events:none}
+
 .media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .media-card:has(.media-open){cursor:pointer}
 .media-text .media-open{display:flex;align-items:center;gap:6px;text-align:start}
 .media-open svg{width:15px;flex:none;color:var(--accent)}
-.media-player{color:var(--ink);background:var(--base);border:1px solid var(--edge);border-radius:28px;padding:24px;width:min(760px,94vw);max-width:94vw;max-height:94dvh;box-shadow:0 22px 70px #0004;overscroll-behavior:contain;overflow:auto;overflow-wrap:anywhere}
+.media-player{isolation:isolate;color:var(--ink);background:var(--base);border:1px solid var(--edge);border-radius:28px;padding:24px;width:min(760px,94vw);max-width:94vw;max-height:94dvh;box-shadow:0 22px 70px #0004;overscroll-behavior:contain;overflow:auto;overflow-wrap:anywhere}
 .media-player::backdrop{background:#12192775;backdrop-filter:blur(1.6px)}
 .mp-head,.mp-name,.mp-rail,.mp-keys{display:flex;align-items:center;gap:10px}
 .mp-head{justify-content:space-between;margin-bottom:14px}
 .mp-name{min-width:0;font-size:17px;font-weight:600}
 .mp-name svg{width:21px;flex:none;color:var(--accent)}
+.mp-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:14px}
+.mp-choice{display:grid;gap:4px;min-width:0;color:var(--muted);font-size:13px;text-align:start}
+.mp-choice button{width:100%;min-width:0;min-height:44px;padding:6px;border:1px solid var(--edge);border-radius:12px;background:var(--low);color:var(--ink);font:inherit}
 .mp-panel{display:grid;grid-template-columns:42% minmax(0,1fr);gap:28px;align-items:center}
 .mp-art{aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:20px;background:var(--concave);box-shadow:var(--raised-sm);color:var(--muted)}
 .mp-art svg{width:34%}
@@ -1812,6 +1821,7 @@ const EN = {
   'Czujnik wykrył zdarzenie alarmowe':'A sensor detected an alarm event','Zarejestrowano naciśnięcie dzwonka':'The doorbell was pressed','Program dobiegł końca':'The program has finished',
   'Szybkie menu w pokojach':'Quick menu in rooms','Szybkie menu':'Quick menu','Włączone':'On','Dodaje ikony na kafelkach pokoi. Stuknij ikonę albo przytrzymaj żarówkę, aby otworzyć menu.':'Adds icons to room tiles. Tap an icon or hold the bulb to open the menu.','Słabo':'Dim','Średnio':'Medium','Jasno':'Bright','Do połowy':'Halfway','Cieplej':'Warmer','Chłodniej':'Cooler',
   'Odblokuj':'Unlock','Zablokuj':'Lock','Dodaj czujnik mocy sieci w panelu Energia w Home Assistant, aby zobaczyć bieżące zużycie domu.':'Add a grid power sensor in the Home Assistant Energy dashboard to see your home\'s current consumption.',
+  'Odtwarzacz':'Player','Tryb dźwięku':'Sound mode',
   'Telewizor':'TV','Soundbar':'Soundbar','Głośnik':'Speaker','Radio':'Radio','Amplituner':'Receiver','Wybrano':'Chosen','Schowane':'Hidden','Rodzaj urządzenia':'Device type','Schowaj w Aura domu':'Hide in Aura domu','Przypnij do Domu':'Pin to Home','Przypięte':'Pinned','Przypięte do Domu: {n} z {m}':'Pinned to Home: {n} of {m}','Nie są pokazywane w Aura domu.':'They aren\'t shown in Aura domu.','schowane ręcznie':'hidden by you','aplikacja w telefonie, nie urządzenie':'a phone app, not a device','integracja, nie urządzenie':'an integration, not a device','niedostępne od ponad doby':'unavailable for more than a day','Nie znalazłem odtwarzaczy w Home Assistant.':'No media players found in Home Assistant.','Graj':'Play','Stop':'Stop','Włącz':'Turn on','Wyłącz':'Turn off','Stuknij':'Tap','Przytrzymaj: menu':'Hold: menu',
   'Otwarcie zaworu {v}%':'Valve {v}% open',
   'Zaryglowane':'Locked',
@@ -3097,7 +3107,7 @@ const KIOSK_CSS = {
 const MEDIA_KINDS = ['tv','soundbar','speaker','radio','receiver','other'];
 const MEDIA_LABEL = {tv:'Telewizor',soundbar:'Soundbar',speaker:'Głośnik',radio:'Radio',receiver:'Amplituner',other:'Inne'};
 const MEDIA_GLYPH = {tv:'tv',soundbar:'soundbar',speaker:'speaker',radio:'radio',receiver:'receiver',other:'mediaOther'};
-const MF = {pause:1,seek:2,volume:4,mute:8,prev:16,next:32,on:128,off:256,vstep:1024,stop:4096,play:16384,shuffle:32768,repeat:262144};
+const MF = {pause:1,seek:2,volume:4,mute:8,prev:16,next:32,on:128,off:256,vstep:1024,source:2048,stop:4096,play:16384,shuffle:32768,sound:65536,repeat:262144};
 const mediaTime = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2,'0')}`;
 function mediaPosition(row,now = Date.now(),fallback) {
   const {media_position:p,media_duration:d,media_position_updated_at:at} = row.attrs;
@@ -4905,6 +4915,14 @@ class AuraDomu extends HTMLElement {
       return {title:T('Program'),value:list.includes(sel.state) ? sel.state : '',options:[...(list.includes(sel.state) ? [] : [['',T('Wybierz program')]]),...list.map(o=>[o,this.programLabel(sel,o)])]};
     }
     if (kind === 'lang') return {title:T('Język'),value:this.langPref(),options:[['auto',T('Jak w Home Assistant')],...langCodes().map(k=>[k,langName(k)])]};
+    if (kind === 'player_choice') {
+      const player = this.player, row = player && this.playerRow(player.id);
+      if (!row) return null;
+      const choice = this.playerChoices(row).find(choice=>choice.cmd === id);
+      if (!choice) return null;
+      return {...choice,title:T(choice.title),search:choice.options.length > 10,back:`.media-player [data-val="${CSS.escape(id)}"]`,
+        apply:value=>this.choosePlayerOption(player,id,value)};
+    }
     if (kind === 'media') {
       const row = this.row(id);
       if (row?.domain !== 'media_player') return null;
@@ -5178,7 +5196,7 @@ class AuraDomu extends HTMLElement {
     if (sf & (MF.pause | MF.play)) void this.mediaCmd(row,'media_play_pause');
   }
   mediaOptions(row) {
-    const sf = Number(row?.attrs.supported_features) || 0, has = bit=>(sf & bit) > 0, open = {key:'open',cap:T('Multimedia'),glyph:'arrow',run:()=>{ this.closeRing(); this.navigate('media'); }};
+    const sf = Number(row?.attrs.supported_features) || 0, has = bit=>(sf & bit) > 0, open = {key:'open',cap:T('Multimedia'),glyph:'arrow',run:()=>{ this.closeRing(); this.openPlayer(row.id); }};
     if (!available(row)) return [];
     if (!this.mediaOn(row)) return [...(has(MF.on) ? [{key:'on',cap:T('Włącz'),glyph:'power',run:()=>this.mediaCmd(row,'turn_on')}] : []),open];
     const playing = row.state === 'playing', list = [];
@@ -5195,7 +5213,13 @@ class AuraDomu extends HTMLElement {
     return this.mediaPins().map(id=>{
       const row = this.row(id), m = this.mediaInfo(row), on = this.mediaOn(row), playing = row.state === 'playing', name = this.labelFor(row);
       const tap = !available(row) ? '' : !on ? T('Włącz') : T(playing ? 'Wstrzymaj' : 'Graj');
-      return `<button class="state-chip media-chip" data-act="media-quick" data-ring="media" data-id="${escapeHTML(id)}" data-playing="${playing}" aria-haspopup="dialog" aria-label="${escapeHTML(`${name}: ${this.stateText(row)}. ${tap ? `${T('Stuknij')}: ${tap}. ` : ''}${T('Przytrzymaj: menu')}`)}" ${this.pending.has(`${id}:media_play_pause`) ? 'disabled' : ''}>${icon(MEDIA_GLYPH[m.type])}${escapeHTML(name)}<span class="media-chip-state">${icon(playing ? 'pause' : on ? 'play' : 'power')}</span></button>`;
+      const chip = `<button class="state-chip media-chip" data-act="media-quick" data-ring="media" data-id="${escapeHTML(id)}" data-playing="${playing}" aria-haspopup="dialog" aria-label="${escapeHTML(`${name}: ${this.stateText(row)}. ${tap ? `${T('Stuknij')}: ${tap}. ` : ''}${T('Przytrzymaj: menu')}`)}" ${this.pending.has(`${id}:media_play_pause`) ? 'disabled' : ''}>${icon(MEDIA_GLYPH[m.type])}${escapeHTML(name)}<span class="media-chip-state">${icon(playing ? 'pause' : on ? 'play' : 'power')}</span></button>`;
+      if (!playing) return chip;
+      const title = row.attrs.media_title || row.attrs.app_name || name;
+      const picture = safePic(row.attrs.entity_picture);
+      const artwork = picture ? `<img alt="" loading="lazy" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : icon(MEDIA_GLYPH[m.type]);
+      return `<span class="media-now"><button class="state-chip media-open" data-act="media-open" data-id="${escapeHTML(id)}" aria-haspopup="dialog">
+        ${artwork}<span>${escapeHTML(title)}</span></button>${chip}</span>`;
     }).join('');
   }
   mediaCard(m,pins) {
@@ -5204,7 +5228,7 @@ class AuraDomu extends HTMLElement {
     const pinned = pins.includes(row.id), name = escapeHTML(this.labelFor(row));
     const controls = on ? `${has(MF.prev) ? b('media_previous_track','Poprzedni','prev') : ''}${has(MF.pause) || has(MF.play) ? b('media_play_pause',playing ? 'Wstrzymaj' : 'Graj',playing ? 'pause' : 'play') : ''}${has(MF.next) ? b('media_next_track','Następny','next') : ''}<span class="media-gap"></span>${has(MF.volume) || has(MF.vstep) ? `${b('volume_down','Ciszej','minus')}${vol != null ? `<span class="media-vol">${vol}%</span>` : ''}${b('volume_up','Głośniej','plus')}` : ''}` : '<span class="media-gap"></span>';
     const power = has(on ? MF.off : MF.on) ? b(on ? 'turn_off' : 'turn_on',on ? 'Wyłącz' : 'Włącz','power') : '';
-    const title = this.tabEdit === 'media' || m.type === 'tv' ? `<span class="entity-name">${name}</span>`
+    const title = this.tabEdit === 'media' ? `<span class="entity-name">${name}</span>`
       : `<button class="entity-name media-open" data-act="media-open" data-id="${id}" aria-haspopup="dialog">${name}${icon('arrow')}</button>`;
     return `<article class="media-card" data-playing="${playing}" data-on="${on}"><div class="media-head"><span class="entity-icon">${icon(MEDIA_GLYPH[m.type])}</span><span class="media-text">${title}<span class="entity-state">${escapeHTML(this.stateText(row))}</span>
       <button class="media-kind" data-act="media-kind" data-id="${id}" aria-haspopup="dialog">${T(m.manual ? 'Wybrano' : 'Wykryto')}: <b>${escapeHTML(T(MEDIA_LABEL[m.type]))}</b></button></span>
@@ -5212,8 +5236,8 @@ class AuraDomu extends HTMLElement {
       <div class="media-ctl">${controls}${power}</div></article>`;
   }
   playerRow(id) {
-    if (this.ui.page !== 'media' || this.tabEdit === 'media') return;
-    return this.mediaRows().find(m=>m.row.id === id && !m.hidden && m.type !== 'tv')?.row;
+    if (this.tabEdit && this.tabEdit === this.ui.page) return;
+    return this.mediaRows().find(m=>m.row.id === id && !m.hidden)?.row;
   }
   openPlayer(id) {
     if (this.player || !this.playerRow(id)) return;
@@ -5221,24 +5245,28 @@ class AuraDomu extends HTMLElement {
     dlg.className = 'media-player';
     dlg.setAttribute('aria-labelledby','mp-name');
     this.root.append(dlg);
-    const player = this.player = {id,dlg,locks:[]};
+    const player = this.player = {id,dlg,locks:[],origin:this.shadowRoot.activeElement,originId:id};
     dlg.onclose = () => { if (this.player === player) this.closePlayer(); };
     dlg.addEventListener('error',ev=>{ if (ev.target.tagName === 'IMG') ev.target.remove(); },true);
     dlg.onclick = ev => {
       ev.stopPropagation();
       const cmd = ev.target.closest('button')?.dataset.cmd;
       if (cmd === 'close') this.closePlayer();
-      else if (cmd) void this.playerCommand(id,cmd);
+      else if (cmd === 'player_choice') this.openPicker('player_choice',ev.target.closest('button').dataset.val);
+      else if (cmd) void this.playerCommand(player.id,cmd);
     };
     dlg.oninput = ev => {
       ev.stopPropagation();
+      if (ev.target.type !== 'range') return;
       this.paintPlayerRange(ev.target,ev.target.valueAsNumber);
       player.adjusting = ev.target;
     };
     dlg.onchange = ev => {
       ev.stopPropagation();
       player.adjusting = null;
-      void this.playerCommand(id,ev.target.dataset.cmd,ev.target.valueAsNumber);
+      if (ev.target.type !== 'range') return;
+      const cmd = ev.target.dataset.cmd;
+      if (cmd) void this.playerCommand(player.id,cmd,ev.target.valueAsNumber);
       this.queue();
     };
     dlg.onpointercancel = () => { player.adjusting = null; this.renderPlayer(); };
@@ -5255,13 +5283,38 @@ class AuraDomu extends HTMLElement {
     const p = this.player;
     if (!p) return;
     this.player = null;
+    if (this.picking?.kind === 'player_choice') this.closePicker();
     clearInterval(p.timer);
     for (const [el,overflow] of p.locks) el.style.overflowY = overflow;
     p.dlg.close();
     p.dlg.remove();
-    this.$('.media-open[data-id="'+p.id+'"]')?.focus({preventScroll:true});
+    const origin = p.origin?.isConnected ? p.origin : this.$(':is(.media-open,.media-chip)[data-id="'+(p.originId || p.id)+'"]');
+    origin?.focus({preventScroll:true});
   }
   // Polecenia i ich parametry wynikają z bieżącego stanu, również w chwili kliknięcia.
+  playerChoices(row,actions = this.playerActions(row)) {
+    const a = row.attrs, result = [];
+    const players = this.mediaRows().filter(m=>!m.hidden && (m.row.id === row.id || available(m.row)))
+      .map(m=>[m.row.id,this.labelFor(m.row)]);
+    if (players.length > 1) result.push({cmd:'switch_player',title:'Odtwarzacz',options:players,value:row.id});
+    for (const [field,title] of [['source','Źródło'],['sound_mode','Tryb dźwięku']]) {
+      const cmd = 'select_'+field;
+      if (actions[cmd]) result.push({cmd,title,value:a[field],options:[...new Set(strList(a[field+'_list']))].filter(Boolean).map(value=>[value,value])});
+    }
+    return result;
+  }
+  choosePlayerOption(player,cmd,value) {
+    if (this.player !== player) return;
+    if (cmd === 'switch_player') {
+      if (!available(this.playerRow(value))) return;
+      player.id = value;
+      player.marker = null;
+      player.html = null;
+      this.renderPlayer();
+    } else {
+      void this.playerCommand(player.id,cmd,value);
+    }
+  }
   playerActions(row) {
     const commands = {}, a = row.attrs, sf = Number(a.supported_features) || 0;
     if (this._hass?.connected === false || !available(row) || this.readOnly(row.id)) return commands;
@@ -5278,6 +5331,8 @@ class AuraDomu extends HTMLElement {
     if (sf & MF.volume && Number.isFinite(a.volume_level)) commands.volume_set = {};
     else if (sf & MF.vstep) { commands.volume_down = {}; commands.volume_up = {}; }
     if (sf & MF.seek && mediaPosition(row) != null) commands.media_seek = {};
+    if (sf & MF.source && Array.isArray(a.source_list) && a.source_list.some(value=>typeof value === 'string' && value)) commands.select_source = {};
+    if (sf & MF.sound && Array.isArray(a.sound_mode_list) && a.sound_mode_list.some(value=>typeof value === 'string' && value)) commands.select_sound_mode = {};
     return commands;
   }
   async playerCommand(id,cmd,value) {
@@ -5286,13 +5341,19 @@ class AuraDomu extends HTMLElement {
     const commands = this.playerActions(row);
     if (!Object.hasOwn(commands,cmd)) return;
     const data = commands[cmd];
+    if (cmd === 'select_source' || cmd === 'select_sound_mode') {
+      const field = cmd === 'select_source' ? 'source' : 'sound_mode';
+      if (!strList(row.attrs[field+'_list']).includes(value)) return;
+      data[field] = value;
+    }
     if (cmd === 'media_seek' || cmd === 'volume_set') {
       if (!Number.isFinite(value)) return;
       if (cmd === 'media_seek') data.seek_position = Math.min(row.attrs.media_duration,Math.max(0,value));
       else data.volume_level = Math.min(1,Math.max(0,value / 100));
     }
+    const p = this.player;
     const ok = await this.call(key,'media_player',cmd,{entity_id:id,...data},'Odtwarzacz nie przyjął polecenia.');
-    if (this.player?.id === id) this.player.dlg.querySelector('[role=status]').textContent = ok ? '' : T('Odtwarzacz nie przyjął polecenia.');
+    if (p && this.player === p && p.id === id) p.dlg.querySelector('[role=status]').textContent = ok ? '' : T('Odtwarzacz nie przyjął polecenia.');
   }
   paintPlayerRange(input,value) {
     if (!input) return;
@@ -5307,10 +5368,13 @@ class AuraDomu extends HTMLElement {
     if (!row) return this.closePlayer();
     const {dlg} = p, a = row.attrs, actions = this.playerActions(row);
     const playing = row.state === 'playing', on = this.mediaOn(row), picture = on && safePic(a.entity_picture);
-    const title = on && a.media_title, artist = on && [a.media_artist,a.media_album_name].filter(Boolean).join(' · ');
+    const type = this.mediaInfo(row).type;
+    const app = type === 'tv' && on && a.app_name;
+    const title = on && (a.media_title || app);
+    const artist = on && [a.media_artist,a.media_album_name,app && app !== title && app].filter(Boolean).join(' · ');
     const controllable = Object.keys(actions).length > 0;
     const compact = !on || row.state === 'idle' || !controllable || (!picture && !artist);
-    const device = icon(MEDIA_GLYPH[this.mediaInfo(row).type]);
+    const device = icon(MEDIA_GLYPH[type]);
     const progress = on && mediaPosition(row) != null, vol = this.mediaVol(row);
     const button = (cmd,label,glyph,pressed,extra='') => {
       if (cmd !== 'close' && !actions[cmd]) return '';
@@ -5322,14 +5386,20 @@ class AuraDomu extends HTMLElement {
     const range = (cmd,label,max) => `<input type="range" min="0" max="${max}" step="1" data-cmd="${cmd}" title="${T(label)}" aria-label="${T(label)}" ${actions[cmd] ? '' : 'disabled'}>`;
     const volume = actions.volume_set ? range('volume_set','Głośność',100)+'<span></span>'
       : actions.volume_up ? button('volume_down','Ciszej','minus')+(vol == null ? '' : vol+'%')+button('volume_up','Głośniej','plus') : '';
-    const html = `<div class="mp-head"><div class="mp-name" id="mp-name">${device}${escapeHTML(this.labelFor(row))}</div>${button('close','Zamknij','cross')}</div>
+    const choices = this.playerChoices(row,actions).map(({cmd,title,options,value})=>{
+      const current = options.find(([v])=>v === value)?.[1];
+      return `<div class="mp-choice"><span>${escapeHTML(T(title))}</span><button class="pick" data-cmd="player_choice" data-val="${cmd}" aria-label="${escapeHTML(T(title)+' · '+(current || T('Brak')))}" aria-haspopup="dialog">
+        ${escapeHTML(current || T('Brak'))}</button></div>`;
+    }).join('');
+    const html = `${picture && !compact ? `<img class="mp-backart" alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}
+      <div class="mp-head"><div class="mp-name" id="mp-name">${device}${escapeHTML(this.labelFor(row))}</div>${button('close','Zamknij','cross')}</div>
       <div class="mp-panel"><div class="mp-art">${device}${picture ? `<img alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}</div>
       <div class="mp-info"><small>${escapeHTML(stl(row.state))}</small>
       ${title ? `<h2>${escapeHTML(title)}</h2>` : ''}${artist ? `<div class="mp-artist">${escapeHTML(artist)}</div>` : ''}
       ${!controllable ? `<div class="mp-artist">${T('Brak dostępnych elementów sterowania')}</div>` : ''}
       ${progress ? `<div class="mp-rail"><span></span>${range('media_seek','Pozycja',a.media_duration)}<span>${mediaTime(a.media_duration)}</span></div>` : ''}
       <div class="mp-keys">${button('shuffle_set','Odtwarzanie losowe','shuffle',!!a.shuffle)}${button('media_previous_track','Poprzedni','prev')}${button('media_play','Graj','play')}${button('media_pause','Wstrzymaj','pause')}${button('turn_on','Włącz','power')}${button('media_next_track','Następny','next')}${button('media_stop','Stop','stop')}${button('repeat_set',repeat,'repeat',a.repeat === 'one' || a.repeat === 'all',a.repeat === 'one' ? ' data-one' : '')}</div>
-      ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>`;
+      ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>${choices ? `<div class="mp-choices">${choices}</div>` : ''}`;
     const track = JSON.stringify([a.media_content_id,title]);
     const adjusting = p.adjusting?.dataset.cmd;
     const cancelSeek = adjusting === 'media_seek' && p.track !== track;
@@ -8517,7 +8587,7 @@ class AuraDomu extends HTMLElement {
     if (own.length) return own.map(entity=>({...(yaml.find(y=>y.entity === entity) || {}),entity}));
     if (yaml.length) return yaml;
     const R = this._hass?.entities || {}, S = this._hass?.states || {};
-    return Object.values(R).filter(e=>PET_PLATFORMS.includes(e?.platform) && !e.disabled_by && !e.hidden_by && S[e.entity_id]
+    return Object.values(R).filter(e=>PET_PLATFORMS.includes(e?.platform) && !e.hidden && !e.disabled_by && !e.hidden_by && S[e.entity_id]
       && (e.entity_id.startsWith('device_tracker.') || e.entity_id.startsWith('binary_sensor.') && S[e.entity_id].attributes?.device_class === 'presence'))
       .map(e=>e.entity_id).sort().map(entity=>({entity}));
   }

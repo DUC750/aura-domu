@@ -52,6 +52,8 @@
     "rzeczy": "položky"
   },
   "strings": {
+    "Odtwarzacz": "Přehrávač",
+    "Tryb dźwięku": "Režim zvuku",
     "Akcje": "Akce",
     "Dodaj akcję": "Přidat akci",
     "Pytaj przed uruchomieniem": "Potvrdit před spuštěním",

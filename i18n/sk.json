@@ -52,6 +52,8 @@
     "rzeczy": "veci"
   },
   "strings": {
+    "Odtwarzacz": "Prehrávač",
+    "Tryb dźwięku": "Režim zvuku",
     "Akcje": "Akcie",
     "Dodaj akcję": "Pridať akciu",
     "Pytaj przed uruchomieniem": "Potvrdiť pred spustením",

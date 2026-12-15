@@ -48,6 +48,8 @@
     "Slovakia": "Szlovákia"
   },
   "strings": {
+    "Odtwarzacz": "Lejátszó",
+    "Tryb dźwięku": "Hangmód",
     "Akcje": "Műveletek",
     "Dodaj akcję": "Művelet hozzáadása",
     "Pytaj przed uruchomieniem": "Megerősítés végrehajtás előtt",

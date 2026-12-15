@@ -48,6 +48,8 @@
     "Slovakia": "Σλοβακία"
   },
   "strings": {
+    "Odtwarzacz": "Συσκευή αναπαραγωγής",
+    "Tryb dźwięku": "Λειτουργία ήχου",
     "Akcje": "Ενέργειες",
     "Dodaj akcję": "Προσθήκη ενέργειας",
     "Pytaj przed uruchomieniem": "Επιβεβαίωση πριν από την εκτέλεση",
