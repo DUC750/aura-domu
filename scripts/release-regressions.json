@@ -446,6 +446,12 @@
       "parcels.test.mjs",
       "departures.test.mjs",
       "prefs-account-switch.test.mjs"
+    ],
+    "0.19.61 match card drawing for every sport; dark pitch drawing in the dark theme": [
+      "sport-scenes.test.mjs",
+      "football-dark-scene.test.mjs",
+      "sport-art-83.test.mjs",
+      "football.test.mjs"
     ]
   },
   "translationKeys": [

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.61
+
+- PL: **Rysunki dla każdego sportu:** kafelek meczu na zakładce Sport ma teraz własny rysunek w jasnym i ciemnym motywie dla futbolu amerykańskiego, koszykówki, hokeja, baseballu, siatkówki, futbolu australijskiego, krykieta, tenisa, golfa, MMA i wyścigów. Inny sport dostaje ogólny rysunek stadionu.
+- EN: **Drawings for every sport:** the match card on the Sport tab now has its own light and dark drawing for American football, basketball, hockey, baseball, volleyball, Australian football, cricket, tennis, golf, MMA and racing. Any other sport gets a general stadium drawing.
+- PL: **Sport w ciemnym motywie:** rysunek boiska w kafelku meczu był jasny; teraz używa ciemnej wersji.
+- EN: **Sport in the dark theme:** the pitch drawing on the match card was light; it now uses its dark version.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.60
 
 - PL: **Odtwarzacz dla telewizora i z Domu (#111):** okno odtwarzacza działa też dla telewizora i otwiera się z Domu; grający sprzęt pokazuje na Domu okładkę i tytuł. W oknie jest wybór odtwarzacza, źródła i trybu dźwięku, a dla telewizora z encją `remote` (Android TV, Apple TV, Roku, Samsung, LG webOS) prosty pilot.
