@@ -936,6 +936,7 @@
     "Przepływ energii": "การไหลของพลังงาน",
     "Wystaw {d} wieczorem.": "นำถังออกไปวางเย็น{d}",
     "Przywróć domyślne": "คืนค่าเริ่มต้น",
+    "Przywróć układ kafelków": "รีเซ็ตการจัดวางไทล์",
     "Gdy ekran wygląda źle, a Ustawień nie widać: dopisz #reset na końcu adresu pulpitu.": "หากหน้าจอแสดงผลผิดปกติและเข้าตั้งค่าไม่ได้ ให้เติม #reset ต่อท้ายที่อยู่ของแดชบอร์ด",
     "Stuknij ponownie, aby przywrócić domyślne ustawienia tego ekranu.": "แตะอีกครั้งเพื่อคืนค่าเริ่มต้นของหน้าจอนี้",
     "Przywrócono domyślne ustawienia tego ekranu.": "คืนการตั้งค่าเริ่มต้นของหน้าจอนี้แล้ว",

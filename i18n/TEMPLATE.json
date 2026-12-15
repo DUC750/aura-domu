@@ -1029,6 +1029,7 @@
     "Przepływ energii": "Energy flow",
     "Wystaw {d} wieczorem.": "Put them out on {d} evening.",
     "Przywróć domyślne": "Restore defaults",
+    "Przywróć układ kafelków": "Reset tile layout",
     "Gdy ekran wygląda źle, a Ustawień nie widać: dopisz #reset na końcu adresu pulpitu.": "If the screen looks wrong and Settings can’t be reached, add #reset to the end of the dashboard address.",
     "Stuknij ponownie, aby przywrócić domyślne ustawienia tego ekranu.": "Tap again to restore the default settings of this screen.",
     "Przywrócono domyślne ustawienia tego ekranu.": "This screen’s settings are back to defaults.",

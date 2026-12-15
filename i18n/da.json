@@ -936,6 +936,7 @@
     "Przepływ energii": "Energiflow",
     "Wystaw {d} wieczorem.": "Stil dem frem om aftenen {d}.",
     "Przywróć domyślne": "Gendan standardindstillinger",
+    "Przywróć układ kafelków": "Nulstil fliselayout",
     "Gdy ekran wygląda źle, a Ustawień nie widać: dopisz #reset na końcu adresu pulpitu.": "Hvis skærmen ser forkert ud, og du ikke kan åbne Indstillinger, skal du tilføje #reset til slutningen af dashboardets adresse.",
     "Stuknij ponownie, aby przywrócić domyślne ustawienia tego ekranu.": "Tryk igen for at gendanne denne skærms standardindstillinger.",
     "Przywrócono domyślne ustawienia tego ekranu.": "Denne skærms standardindstillinger er gendannet.",
