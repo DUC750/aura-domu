@@ -333,7 +333,7 @@ Więcej przykładów:
 | `event_entities` | Własne zdarzenia na kuli: `{sensor.x: {to: "done", title: "…", text: "…"}}`. |
 | `nav` | Układ menu: `top` (domyślnie), `side` (pasek z ikonami po lewej, od 760 px szerokości) albo `bottom` (dolny pasek na telefon z „Więcej”). Każde urządzenie może to zmienić w **Ustawienia → Menu**. |
 | `nav_bottom` | Cztery zakładki dolnego paska, np. `[home, rooms, heating, energy]`; reszta jest pod „Więcej”. |
-| `air_quality` | `{entities: [...]}` — czujniki jakości powietrza na zewnątrz dla zakładki Pogoda; domyślnie wykrywane z GIOŚ, Airly, Nettigo Air Monitor, Sensor.Community, WAQI, AirVisual, OpenWeatherMap, InPost Air… (zobacz [Jakość powietrza](#jakość-powietrza)); `false` wyłącza. |
+| `air_quality` | `{entities: [...]}` — czujniki jakości powietrza na zewnątrz dla zakładki Pogoda; pozycja to ID encji albo `{entity, type, name}`, `type`: `aqi`, `pm25`, `pm10`, `pm1`, `nitrogen_dioxide`, `ozone`, `sulphur_dioxide`, `carbon_monoxide`; domyślnie wykrywane z GIOŚ, Airly, Nettigo Air Monitor, Sensor.Community, WAQI, AirVisual, OpenWeatherMap, InPost Air… (zobacz [Jakość powietrza](#jakość-powietrza)); `false` wyłącza. |
 | `kiosk` | `true` = pełny ekran: bez paska i menu bocznego Home Assistanta, gdy pulpit z Aurą jest otwarty (domyślnie wyłączony). Na danym urządzeniu można to zmienić w **Ustawienia → Pełny ekran**. `?disable_km` w adresie pokazuje menu. |
 | `screensaver` | Po ilu sekundach bez dotyku włączyć wygaszacz ekranu (10–86400, domyślnie wyłączony). Na danym urządzeniu: **Ustawienia → Wygaszacz ekranu**. |
 | `screensaver_style` | `clock` (kula i orbita, domyślnie), `station` (stacja i pogoda), `horizon` (horyzont), `oled` (minimalny, czarny OLED) albo `black` (czarny ekran). |
@@ -422,21 +422,7 @@ Otwórz **Energia → Ustawienia kosztów energii**, aby wpisać stałą cenę z
 Sekcja pokazuje odczyty za dziś i od początku miesiąca. Średnia dzieli koszt przez dni kalendarzowe łącznie z bieżącym dniem. Podsumowanie dotyczy kosztu poboru z sieci, bez rozliczania eksportu i osobno naliczanych opłat stałych. Szacunek ze stałej stawki zakłada jej obowiązywanie przez cały okres. Koszty urządzeń widnieją oddzielnie, gdy istnieje odpowiednia narastająca statystyka pieniężna. Brak odczytu lub niezgodne waluty pokazują kreskę.
 
 ### Jakość powietrza
-Bez konfiguracji zakładka Pogoda bierze jedną stację (jedno urządzenie Home Assistant) z GIOŚ, Airly, Nettigo Air Monitor, Sensor.Community, WAQI, AirVisual, OpenWeatherMap, AccuWeather, Syngeos, LookO2, InPost Air i kilku innych — tę z największą liczbą działających czujników.
-
-Żeby samemu wybrać czujniki, wpisz je w `air_quality.entities`. Każda pozycja to ID encji albo `{entity, type, name}`, gdy typu nie da się odczytać z `device_class` czujnika albo chcesz własną nazwę. `type` to jedno z: `aqi` (indeks ogólny), `pm25`, `pm10`, `pm1`, `nitrogen_dioxide`, `ozone`, `sulphur_dioxide`, `carbon_monoxide`.
-
-```yaml
-air_quality:
-  entities:
-    - sensor.parcel_locker_pm_2_5            # typ z device_class
-    - entity: sensor.parcel_locker_pm_10
-      type: pm10
-      name: PM10 przy paczkomacie
-    - sensor.parcel_locker_polish_air_quality_index
-```
-
-Indeks ogólny może być liczbą (AQI, CAQI) albo tekstem: polski indeks (`very_good` … `very_bad`) i europejski (`good`, `fair`, `moderate`, `poor`, `very_poor`, `extremely_poor`), wielkość liter bez znaczenia. Gdy stacja ma dwa indeksy (InPost Air ma polski i europejski), karta bierze ten, który rozumie; żeby wybrać, wpisz w `entities` tylko ten jeden indeks.
+Zakładka Pogoda sama znajduje stację jakości powietrza: GIOŚ, Airly, Nettigo Air Monitor, Sensor.Community, WAQI, AirVisual, OpenWeatherMap, InPost Air i inne. Przy kilku stacjach bierze tę z największą liczbą działających czujników. Indeks ogólny może być liczbą (AQI, CAQI) albo tekstem — polski albo europejski indeks, wielkość liter bez znaczenia.
 
 ### Ilustracje zakładek i piktogramy pokojów
 Kołem zębatym obok tytułu zakładki wybierz **Duży**, **Mały** lub **Ukryty**. Wybór zapisuje się na tym ekranie osobno dla każdej zakładki. **Ochrona → Dostosuj** ma osobną opcję ilustracji. Brak odczytu w Ochronie jest oznaczony jako niepełne dane. Piktogram pokoju dobierany jest według nazwy.
@@ -483,43 +469,6 @@ Do ustawień HA wchodzisz wtedy z zakładki **Ustawienia** karty. Żeby edytowa�
 **Karta pokazuje za dużo albo za mało w pokoju.** W trybie automatycznym bierze encje z obszarów. Skopiuj **Gotową konfigurację**, usuń zbędne i dopisz brakujące — wtedy pokazuje tylko Twoją listę.
 
 **Pogoda pokazuje „pochmurno”, a pada.** Integracje pogody (np. met.no) to prognoza, nie pomiar. Karta bierze opady z prognozy na bieżącą godzinę, ale czujnik deszczu dałby dokładny stan.
-
-**Dwie integracje pogody, każda z częścią danych.** Karta używa jednej encji pogody. Dwie można połączyć w Home Assistant szablonową encją `weather` z wyzwalaczami — np. bieżące pomiary i prognoza godzinowa z jednej, prognoza dzienna z drugiej — i wybrać ją w **Ustawienia → Dom i domownicy → Źródło pogody**:
-
-```yaml
-template:
-  - triggers:
-      - trigger: time_pattern
-        minutes: "/30"
-      - trigger: homeassistant
-        event: start
-      - trigger: state
-        entity_id: [weather.imgw, weather.forecast_home]
-    actions:
-      - action: weather.get_forecasts
-        target: {entity_id: weather.forecast_home}
-        data: {type: daily}
-        response_variable: daily
-        continue_on_error: true
-      - action: weather.get_forecasts
-        target: {entity_id: weather.imgw}
-        data: {type: hourly}
-        response_variable: hourly
-        continue_on_error: true
-    weather:
-      - name: Pogoda razem
-        unique_id: pogoda_razem
-        condition: "{{ states('weather.forecast_home') }}"
-        temperature: "{{ state_attr('weather.imgw', 'temperature') }}"
-        temperature_unit: "°C"
-        humidity: "{{ state_attr('weather.imgw', 'humidity') }}"
-        wind_speed: "{{ state_attr('weather.imgw', 'wind_speed') }}"
-        wind_speed_unit: "km/h"
-        forecast_daily: "{{ daily['weather.forecast_home'].forecast if daily is defined else [] }}"
-        forecast_hourly: "{{ hourly['weather.imgw'].forecast if hourly is defined else [] }}"
-```
-
-W nowszych wersjach Home Assistant klucze nie mają końcówki `_template` (`temperature`, nie `temperature_template`). Wyzwalacze odświeżają encję co 30 minut, przy starcie i przy zmianie źródła. Każdy rodzaj prognozy pobierz z encji, która go obsługuje.
 
 **Czy karta coś zmienia w HA sama?** Nie. Steruje tylko tym, co klikniesz. Otwarcie bramy, drzwi lub zamka oraz start i stop urządzenia AGD wymagają drugiego stuknięcia. Karta nigdy nie zmienia konfiguracji Twojego pulpitu.
 

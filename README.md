@@ -326,7 +326,7 @@ rooms:
 | `event_entities` | Custom orb events: `{sensor.x: {to: "done", title: "…", text: "…"}}`. |
 | `nav` | Menu layout: `top` (default), `side` (icon rail on the left, from 760 px wide) or `bottom` (tab bar for phones with *More*). Each device can override it in **Settings → Menu**. |
 | `nav_bottom` | The four tabs of the bottom bar, e.g. `[home, rooms, heating, energy]`; the rest are under *More*. |
-| `air_quality` | `{entities: [...]}` — outdoor air-quality sensors for the Weather tab (see [Air quality](#air-quality)); default: detected from GIOŚ, Airly, Nettigo Air Monitor, Sensor.Community, WAQI, AirVisual, OpenWeatherMap, InPost Air…; `false` turns it off. |
+| `air_quality` | `{entities: [...]}` — outdoor air-quality sensors for the Weather tab (see [Air quality](#air-quality)); an item is an entity ID or `{entity, type, name}`, `type`: `aqi`, `pm25`, `pm10`, `pm1`, `nitrogen_dioxide`, `ozone`, `sulphur_dioxide`, `carbon_monoxide`; default: detected from GIOŚ, Airly, Nettigo Air Monitor, Sensor.Community, WAQI, AirVisual, OpenWeatherMap, InPost Air…; `false` turns it off. |
 | `kiosk` | `true` = full screen: no Home Assistant header or sidebar while the Aura dashboard is open (off by default). Can be overridden per device in **Settings → Full screen**. `?disable_km` in the address shows the menu. |
 | `screensaver` | Seconds without touch before the screensaver starts (10–86400, off by default). Per device: **Settings → Screensaver**. |
 | `screensaver_style` | `clock` (orb and rings, default), `station` (station and weather), `horizon` (horizon), `oled` (minimal OLED black) or `black` (black screen). |
@@ -415,21 +415,7 @@ Open **Energy → Energy cost settings** to enter a fixed price per kWh, choose 
 The section shows today's and month-to-date readings. The average divides the month's recorded or estimated import cost by elapsed calendar days including today. This is an import-cost summary, excluding export credits and separately recorded standing charges. A fixed estimate assumes the selected price was valid throughout the period. Device costs appear separately when a cumulative monetary statistic is available. Missing readings and incompatible currencies show a dash.
 
 ### Air quality
-Without configuration the Weather tab takes one station (one Home Assistant device) from GIOŚ, Airly, Nettigo Air Monitor, Sensor.Community, WAQI, AirVisual, OpenWeatherMap, AccuWeather, Syngeos, LookO2, InPost Air and a few others — the one with the most working sensors.
-
-To choose the sensors yourself, list them in `air_quality.entities`. Each item is an entity ID, or `{entity, type, name}` when the type can't be read from the sensor's `device_class` or you want your own name. `type` is one of `aqi` (the overall index), `pm25`, `pm10`, `pm1`, `nitrogen_dioxide`, `ozone`, `sulphur_dioxide`, `carbon_monoxide`.
-
-```yaml
-air_quality:
-  entities:
-    - sensor.parcel_locker_pm_2_5            # type from device_class
-    - entity: sensor.parcel_locker_pm_10
-      type: pm10
-      name: PM10 at the parcel locker
-    - sensor.parcel_locker_polish_air_quality_index
-```
-
-The overall index can be a number (AQI, CAQI) or text: the Polish index (`very_good` … `very_bad`) and the European index (`good`, `fair`, `moderate`, `poor`, `very_poor`, `extremely_poor`), in any letter case. When a station has two indexes (InPost Air has a Polish and a European one), the card uses one it understands; to choose, list only that index in `entities`.
+The Weather tab finds an air-quality station by itself: GIOŚ, Airly, Nettigo Air Monitor, Sensor.Community, WAQI, AirVisual, OpenWeatherMap, InPost Air and others. With several stations it takes the one with the most working sensors. The overall index can be a number (AQI, CAQI) or text — the Polish or the European index, in any letter case.
 
 ### Illustrated tabs and room pictograms
 Open the gear beside a tab title to choose **Large**, **Small** or **Hidden**. The choice is saved per screen and tab. **Security → Customise** has a separate illustration control. A missing Security reading is shown as incomplete data. Room pictograms depend on the room name.
@@ -474,43 +460,6 @@ HA settings are then reached from the card's **Settings** tab. To edit the dashb
 **A tab is missing.** Tabs without data hide themselves (e.g. Bins without Waste Collection Schedule). Also check **Settings → Menu tabs**.
 
 **Too much or too little in a room.** In zero-config mode the card uses your areas. Copy the ready configuration, remove what you don't need and add what is missing.
-
-**Two weather integrations, each with part of the data.** The card uses one weather entity. You can join two in Home Assistant with a trigger-based template `weather` entity — for example current readings and the hourly forecast from one, the daily forecast from the other — and pick it in **Settings → Home and household → Weather source**:
-
-```yaml
-template:
-  - triggers:
-      - trigger: time_pattern
-        minutes: "/30"
-      - trigger: homeassistant
-        event: start
-      - trigger: state
-        entity_id: [weather.imgw, weather.forecast_home]
-    actions:
-      - action: weather.get_forecasts
-        target: {entity_id: weather.forecast_home}
-        data: {type: daily}
-        response_variable: daily
-        continue_on_error: true
-      - action: weather.get_forecasts
-        target: {entity_id: weather.imgw}
-        data: {type: hourly}
-        response_variable: hourly
-        continue_on_error: true
-    weather:
-      - name: Weather all
-        unique_id: weather_all
-        condition: "{{ states('weather.forecast_home') }}"
-        temperature: "{{ state_attr('weather.imgw', 'temperature') }}"
-        temperature_unit: "°C"
-        humidity: "{{ state_attr('weather.imgw', 'humidity') }}"
-        wind_speed: "{{ state_attr('weather.imgw', 'wind_speed') }}"
-        wind_speed_unit: "km/h"
-        forecast_daily: "{{ daily['weather.forecast_home'].forecast if daily is defined else [] }}"
-        forecast_hourly: "{{ hourly['weather.imgw'].forecast if hourly is defined else [] }}"
-```
-
-In newer Home Assistant versions the keys have no `_template` suffix (`temperature`, not `temperature_template`). The triggers refresh it every 30 minutes, at start and when a source changes. Ask for each forecast type from the entity that supports it.
 
 **Does the card change anything on its own?** No. It only controls what you tap. Opening a gate, a door or a lock, and starting or stopping an appliance, need a second tap. It never edits your dashboard configuration.
 
