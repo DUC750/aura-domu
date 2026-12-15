@@ -41,3 +41,28 @@ test('Home tile: calm state and cameras · sensors instead of the title twice', 
   assert.match(t, /class="value">Spokój/);
   assert.match(t, /1 kamera · 2 czujniki/);
 });
+
+test('closed door contacts are labelled as doors on Home and Security', () => {
+  const id = 'binary_sensor.front';
+  const {c,html} = setup([{id,name:'Front door',state:'off',attrs:{device_class:'door'}}],{windows:[id],motion:[]});
+  c.renderSecurity();
+  assert.match(html['#security-body'], /data-val="windows">.*Czujniki drzwi · Zamknięte/);
+  assert.match(tile(c), /Czujniki drzwi · Zamknięte/);
+});
+
+test('a closed garage cover cannot hide an open door or represent the alarm as locked', () => {
+  const door = 'binary_sensor.front', garage = 'cover.garage';
+  const {c,html} = setup([
+    {id:door,name:'Front door',state:'on',attrs:{device_class:'door'}},
+    {id:garage,name:'Garage',state:'closed',attrs:{device_class:'garage'}}
+  ],{windows:[door],locks:[garage],motion:[]});
+  c.renderSecurity();
+  assert.match(tile(c), /class="value">Otwarte<.*Front door.*Alarm: Rozbrojony/s);
+  assert.match(html['#security-body'], /sec-big">Otwarte/);
+  assert.match(html['#security-body'], /data-val="locks">.*Zamknięte/);
+  c._hass.states[door] = {...c._hass.states[door],state:'off'};
+  c.invalidate();
+  c.renderSecurity();
+  assert.match(tile(c), /class="value">Rozbrojony/);
+  assert.match(html['#security-body'], /sec-big">Rozbrojony/);
+});

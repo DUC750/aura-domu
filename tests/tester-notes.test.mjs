@@ -39,12 +39,12 @@ test('kocioł z czujnikiem mocy (Shelly 1PM): grzeje dopiero od progu, domyślni
   assert.equal(c.heatOnState('sensor','3',{unit_of_measurement:'%'}), true);
 });
 
-test('Dom: kafelek Ochrona pokazuje „Zaryglowane”, gdy alarm rozbrojony, a zamki i bramy zamknięte', () => {
+test('Dom: kafelek Ochrona pokazuje stan alarmu i ostrzega o odryglowanym zamku', () => {
   const ents = lock => [{id:'alarm_control_panel.home', state:'disarmed'}, {id:'lock.front', state:lock}, {id:'cover.garage', state:'closed', attrs:{device_class:'garage'}}];
   const tile = lock => { const c = cardWith(makeHass({entities:ents(lock)}), {security_page:{alarm:'alarm_control_panel.home', locks:['lock.front','cover.garage']}}); return c.overview(c.getModel().rows, c.getModel().rooms); };
-  assert.match(tile('locked'), /<span class="value">Zaryglowane<\/span>/);
-  assert.match(tile('locked'), /Alarm: rozbrojony/);
-  assert.match(tile('unlocked'), /<span class="value">Rozbrojony<\/span>/);
+  assert.match(tile('locked'), /<span class="value">Rozbrojony<\/span>/);
+  assert.match(tile('unlocked'), /<span class="value">Odryglowane<\/span>/);
+  assert.match(tile('unlocked'), /Alarm: Rozbrojony/);
 });
 
 test('stan domu: słabe baterie i czujniki bez odczytu (bez telefonów)', () => {
