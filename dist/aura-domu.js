@@ -3651,6 +3651,19 @@ class AuraDomu extends HTMLElement {
   sectionKeys(tab,keys) {
     const saved = this.uiPrefs()[`sections_${tab}`];
     if (!saved) return keys;
+    if ((tab === 'rooms' || tab === 'covers') && !Array.isArray(this.config?.rooms) && saved.some(k=>k.startsWith('floor:'))) {
+      const byName = this.floorIdsByName(), explicit = new Set(saved);
+      const stableKey = k => {
+        const id = k.startsWith('floor:') && byName.get(k.slice(6));
+        return id ? `floor-id:${id}` : k;
+      };
+      const order = saved.flatMap(k=>{
+        const key = stableKey(k);
+        return key !== k && explicit.has(key) ? [] : [key];
+      });
+      const known = new Set(keys.map(stableKey));
+      return [...new Set([...order.filter(k=>known.has(k)),...known])];
+    }
     const known = new Set(keys);
     return [...new Set([...saved.filter(k=>known.has(k)),...keys])];
   }
@@ -7242,27 +7255,48 @@ class AuraDomu extends HTMLElement {
     return {lights,on,text:status.join(' · ') || (room.cfg ? T(silent ? 'Brak odczytu' : 'Gotowy na pierwsze urządzenie') : plN(room.rows.length,'encja','encje','encji'))};
   }
 
-  // piętra: z obszarów HA (Ustawienia → Obszary → piętra) albo `floor:` w konfiguracji pokoju
+  floorIdsByName() {
+    const byName = new Map();
+    for (const [id,floor] of Object.entries(this._hass?.floors || {})) {
+      if (floor?.name) byName.set(floor.name,byName.has(floor.name) ? null : id);
+    }
+    return byName;
+  }
+
+  roomFloorGroups(rooms) {
+    const floors = this._hass?.floors || {}, areas = this._hass?.areas || {};
+    const byName = this.floorIdsByName(), groups = new Map();
+    const auto = !Array.isArray(this.config?.rooms);
+    for (const room of rooms) {
+      const name = room.cfg?.floor ? String(room.cfg.floor) : '';
+      const id = auto && name ? areas[room.id]?.floor_id : null;
+      const floor = id ? floors[id] : floors[byName.get(name)];
+      const key = id && floor?.name ? `floor-id:${id}` : `floor:${name}`;
+      if (!groups.has(key)) {
+        const label = name ? this.displayText(name) : T('Pozostałe');
+        groups.set(key,{key,name,label:id && byName.get(name) === null ? `${label} · ${id}` : label,level:Number(floor?.level ?? 99),rooms:[]});
+      }
+      groups.get(key).rooms.push(room);
+    }
+    return [...groups.values()].sort((a,b)=>(a.name === '') - (b.name === '') || a.level - b.level);
+  }
+
   floorGroups(rooms) {
-    const editing = this.tabEdit === 'rooms', named = rooms.filter(r=>r.id !== '__unassigned');
-    const groups = new Map();
-    for (const room of named) { const f = room.cfg?.floor ? String(room.cfg.floor) : ''; if (!groups.has(f)) groups.set(f,[]); groups.get(f).push(room); }
+    const editing = this.tabEdit === 'rooms';
+    const groups = this.roomFloorGroups(rooms.filter(r=>r.id !== '__unassigned'));
     const item = room => ({key:`room:${room.id}`,label:this.displayText(room.name),html:this.roomTile(room)});
-    if (groups.size < 2) {
+    if (groups.length < 2) {
       const g = this.tabGridItems('rooms',rooms.map(item),'rooms',{includeAdd:true,editing});
       return {html:g.html || (!rooms.length ? `<p class="empty">${T('Brak pomieszczeń. Dodaj listę „rooms” w konfiguracji karty.')}</p>` : ''),hidden:g.hidden};
     }
-    const levels = Object.fromEntries(Object.values(this._hass?.floors || {}).map(f=>[f.name,Number(f.level ?? 0)]));
-    const order = [...groups.keys()].sort((a,b)=>(a === '') - (b === '') || (levels[a] ?? 99) - (levels[b] ?? 99));
     const hidden = [];
-    const blocks = order.map(f=>{
-      const list = groups.get(f), lights = list.flatMap(r=>this.roomLights(r)), on = lights.filter(r=>r.state === 'on').length;
+    const blocks = groups.map(({key,label,rooms:list})=>{
+      const lights = list.flatMap(r=>this.roomLights(r)), on = lights.filter(r=>r.state === 'on').length;
       const temps = list.map(r=>this.roomTemp(r)).filter(Number.isFinite);
       const sum = [lights.length && (on ? T('{n} wł.',{n:on}) : T('Zgaszone')),temps.length && (Math.min(...temps) === Math.max(...temps) ? format(temps[0],this.tempUnit()) : `${format(Math.min(...temps))}–${format(Math.max(...temps),this.tempUnit())}`)].filter(Boolean).join(' · ');
       const g = this.tabGridItems('rooms',list.map(item),'rooms',{editing});
       hidden.push(...g.hidden);
-      const label = f ? this.displayText(f) : T('Pozostałe');
-      return {key:`floor:${f}`,label,html:this.block(label,'home',g.html,sum ? `<span class="floor-sum">${escapeHTML(sum)}</span>` : '')};
+      return {key,label,html:this.block(label,'home',g.html,sum ? `<span class="floor-sum">${escapeHTML(sum)}</span>` : '')};
     });
     blocks.push({key:'extra',label:'Dodatkowe kafelki',html:this.tabExtraBlock('rooms',editing)});
     return {html:this.tabSections('rooms',blocks),hidden};
@@ -8575,26 +8609,24 @@ class AuraDomu extends HTMLElement {
     this.renderPageScene('covers','Pozycja',cs ? cap(this.shadesText(cs.list)) : T('Brak odczytu'),'',[
       ['blinds',cs ? plN(cs.list.length,'roleta','rolety','rolet') : '']
     ],Boolean(cs?.list.some(row=>row.state === 'open' || row.state === 'opening')));
-    const editing = this.tabEdit === 'covers', levels = Object.fromEntries(Object.values(this._hass?.floors || {}).map(f=>[f.name,Number(f.level ?? 0)]));
-    const rooms = this.getModel().rooms.filter(r=>listOf(r.cfg?.covers).some(i=>shades.has(i.entity)))
-      .sort((x,y)=>(levels[x.cfg?.floor] ?? 99) - (levels[y.cfg?.floor] ?? 99));
+    const editing = this.tabEdit === 'covers', hidden = [];
+    const rooms = this.getModel().rooms.filter(r=>listOf(r.cfg?.covers).some(i=>shades.has(i.entity)));
+    const groups = this.roomFloorGroups(rooms);
     // jedna siatka na piętro (bez pustych miejsc przy pokoju z jedną roletą), pokój podpisany na kafelku
-    const floors = [...new Set(rooms.map(r=>r.cfg?.floor ? String(r.cfg.floor) : ''))], hidden = [];
     const tileItems = list => list.flatMap(r=>listOf(r.cfg.covers).filter(i=>shades.has(i.entity)).map(i=>{
       const row = this.row(i.entity);
       return {key:`cov:${i.entity}`,label:i.name ? this.displayText(i.name) : row ? this.labelFor(row) : i.entity,html:this.blindTile(i,this.displayText(r.name))};
     }).filter(x=>x.html));
     let body = '';
-    if (floors.length <= 1 && !floors[0]) {
+    if (groups.length <= 1 && !groups[0]?.name) {
       const g = this.tabGridItems('covers',tileItems(rooms),'cards blind-cards',{includeAdd:true,editing});
       hidden.push(...g.hidden);
       body = g.html;
     } else {
-      const blocks = floors.map(f=>{
-        const g = this.tabGridItems('covers',tileItems(rooms.filter(r=>(r.cfg?.floor ? String(r.cfg.floor) : '') === f)),'cards blind-cards',{editing});
+      const blocks = groups.map(({key,label,rooms:list})=>{
+        const g = this.tabGridItems('covers',tileItems(list),'cards blind-cards',{editing});
         hidden.push(...g.hidden);
-        const label = f ? this.displayText(f) : T('Pozostałe');
-        return {key:`floor:${f}`,label,html:this.block(label,'blinds',g.html)};
+        return {key,label,html:this.block(label,'blinds',g.html)};
       });
       blocks.push({key:'extra',label:'Dodatkowe kafelki',html:this.tabExtraBlock('covers',editing)});
       body = this.tabSections('covers',blocks);
