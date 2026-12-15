@@ -73,6 +73,7 @@
     "Wybierz pokój i co najmniej jedną encję.": "Choose a room and at least one entity.",
     "Nieprawidłowa kopia wirtualnych urządzeń.": "Invalid virtual device backup.",
     "Wspólna konfiguracja się zmieniła. Szkic nie został zapisany.": "The shared configuration changed. Your draft was not saved.",
+    "Wczytanie zmieni zapisane kafelki specjalne. Stuknij ponownie, aby potwierdzić.": "Restoring will change saved specialised tiles. Select again to confirm.",
     "Nie udało się zapisać wirtualnych urządzeń. Szkic został zachowany.": "Could not save virtual devices. Your draft was kept.",
     "Pokaż ten rodzaj odpadów": "Show this waste type",
     "Lista": "List",

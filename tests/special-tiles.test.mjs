@@ -30,7 +30,9 @@ test('unknown types survive entity and group edits, export, restore and undo wit
   assert.equal(b.importPrefs(text),true);
   assert.deepEqual(plain(b.tabCustom('own1').special[id]),future);
   assert.deepEqual(plain(b.ownLayout('own1')[1].keys),[key]);
-  assert.equal(b.importPrefs(JSON.stringify(prefs({add:['sensor.temp']}))),true);
+  const older = JSON.stringify(prefs({add:['sensor.temp']}));
+  assert.equal(b.importPrefs(older),false);
+  assert.equal(b.importPrefs(older),true);
   assert.equal(b.tabCustom('own1').special,undefined);
   b.undoImport();
   assert.deepEqual(plain(b.tabCustom('own1').special[id]),future);

@@ -1053,6 +1053,7 @@
     "Zachowaj mój szkic": "Conserver mon brouillon",
     "Wybierz pokój i co najmniej jedną encję.": "Choisissez une pièce et au moins une entité.",
     "Nieprawidłowa kopia wirtualnych urządzeń.": "Sauvegarde des appareils virtuels invalide.",
+    "Wczytanie zmieni zapisane kafelki specjalne. Stuknij ponownie, aby potwierdzić.": "La restauration modifiera les tuiles spécialisées enregistrées. Sélectionnez à nouveau pour confirmer.",
     "Wspólna konfiguracja się zmieniła. Szkic nie został zapisany.": "La configuration partagée a changé. Votre brouillon n’a pas été enregistré.",
     "Nie udało się zapisać wirtualnych urządzeń. Szkic został zachowany.": "Impossible d’enregistrer les appareils virtuels. Votre brouillon a été conservé.",
     "Urządzenia w Aura": "Appareils dans Aura",

@@ -1053,6 +1053,7 @@
     "Zachowaj mój szkic": "เก็บฉบับร่างของฉัน",
     "Wybierz pokój i co najmniej jedną encję.": "เลือกห้องและเอนทิตีอย่างน้อยหนึ่งรายการ",
     "Nieprawidłowa kopia wirtualnych urządzeń.": "ข้อมูลสำรองอุปกรณ์เสมือนไม่ถูกต้อง",
+    "Wczytanie zmieni zapisane kafelki specjalne. Stuknij ponownie, aby potwierdzić.": "การคืนค่าจะเปลี่ยนไทล์พิเศษที่บันทึกไว้ เลือกอีกครั้งเพื่อยืนยัน",
     "Wspólna konfiguracja się zmieniła. Szkic nie został zapisany.": "การตั้งค่าที่ใช้ร่วมกันเปลี่ยนไป ฉบับร่างของคุณยังไม่ได้บันทึก",
     "Nie udało się zapisać wirtualnych urządzeń. Szkic został zachowany.": "บันทึกอุปกรณ์เสมือนไม่สำเร็จ ระบบเก็บฉบับร่างของคุณไว้แล้ว",
     "Urządzenia w Aura": "อุปกรณ์ใน Aura",

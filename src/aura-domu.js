@@ -475,7 +475,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .toggle svg{width:17px;height:17px}
 .more{margin-top:16px}
 .empty{border:1px dashed color-mix(in srgb,var(--muted) 35%,transparent);border-radius:16px;padding:20px;color:var(--muted)}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:20;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised);border-radius:14px;padding:11px 16px;width:max-content;max-width:90vw;animation:rise .3s ease both}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:20;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised);border-radius:14px;padding:11px 16px;width:max-content;max-width:90vw;animation:toast-rise .3s ease both}
 .demo-dialog{max-width:min(440px,calc(100vw - 30px));border:1px solid var(--edge);border-radius:22px;background:var(--convex);box-shadow:var(--raised);color:var(--ink);padding:20px}
 .demo-dialog::backdrop{background:#16192470}
 .flow-wrap{margin:0 0 14px;padding:10px 8px 4px;border-radius:24px;background:var(--concave);box-shadow:var(--sunken-sm)}
@@ -1253,6 +1253,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @keyframes shrink{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @keyframes room-glow{50%{opacity:.45}}
 @keyframes rise{from{transform:translateY(6px);opacity:0}}
+@keyframes toast-rise{from{transform:translate(-50%,6px);opacity:0}}
 @keyframes ignite{to{transform:scale(70);opacity:0}}
 
 @media(max-width:950px){.entity-grid,.overview,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.connection{display:none}.nav button{padding-inline:11px}}
@@ -1646,6 +1647,7 @@ const EN = {
   'Zachowaj mój szkic':'Keep my draft','Wybierz pokój i co najmniej jedną encję.':'Choose a room and at least one entity.',
   'Nieprawidłowa kopia wirtualnych urządzeń.':'Invalid virtual device backup.',
   'Wspólna konfiguracja się zmieniła. Szkic nie został zapisany.':'The shared configuration changed. Your draft was not saved.',
+  'Wczytanie zmieni zapisane kafelki specjalne. Stuknij ponownie, aby potwierdzić.':'Restoring will change saved specialised tiles. Select again to confirm.',
   'Nie udało się zapisać wirtualnych urządzeń. Szkic został zachowany.':'Could not save virtual devices. Your draft was kept.',
   'Pokaż ten rodzaj odpadów':'Show this waste type',
   'Lista':'List','Kalendarz: miesiąc':'Calendar: month','Poprzedni miesiąc':'Previous month','Następny miesiąc':'Next month','Brak wydarzeń tego dnia':'No events on this day','Widok kalendarza':'Calendar view',
@@ -2491,6 +2493,22 @@ const roomRange = (state,attrs) => {
 const safePic = url => { const u = String(url || '').trim(); return /^\/(?!\/)/.test(u) || /^https?:\/\//i.test(u) ? u : ''; };
 // sekcje, których wpisy są obiektami: zmiany śledzone pole po polu (nazwa i ukrycie z dwóch urządzeń nie kolidują)
 const SPECIAL_TILE_CREATION_ENABLED = false;
+const samePref = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+const specialLayouts = prefs => OWN_TABS.map(tab=>{
+  const tiles = prefs?.own?.[tab]?.tiles;
+  return isObj(tiles?.special) && Object.keys(tiles.special).length ? tiles : null;
+});
+const ownTabChange = (current,before,after) => {
+  if (samePref(current,before) || samePref(current,after)) return {tab:after};
+  if (![current,before,after].every(isObj)) return {conflict:true};
+  const tab = {...current};
+  for (const key of new Set([...Object.keys(before),...Object.keys(after)])) {
+    if (samePref(before[key],after[key])) continue;
+    if (!samePref(current[key],before[key]) && !samePref(current[key],after[key])) return {conflict:true};
+    if (Object.hasOwn(after,key)) tab[key] = after[key]; else delete tab[key];
+  }
+  return {tab};
+};
 const FIELD_SECTIONS = ['entities','rooms'];
 const prefsCount = p => PREF_SECTIONS.reduce((n,k)=>n + Object.keys(p?.[k] || {}).length,0);
 // pojazdy: integracje samochodowe i producenci aut; encje auta nie trafiają do pokoi, rolet, ochrony ani temperatury domu
@@ -3723,7 +3741,7 @@ class AuraDomu extends HTMLElement {
       const tc = this.tabCustom(tab);
       if (act === 'reset' && tc.special) {
         if (this.ui.page !== tab || this.tabEdit !== tab) return;
-        if (!this.armTap('reset:' + tab + JSON.stringify(tc.special))) { this.toast(T('Stuknij ponownie, aby usunąć wszystkie kafelki i grupy z tej zakładki.')); return; }
+        if (!this.armTap('reset:' + this.localKey() + tab + JSON.stringify(tc))) { this.toast(T('Stuknij ponownie, aby usunąć wszystkie kafelki i grupy z tej zakładki.')); return; }
       }
       if (act === 'add' && tc.add.length + Object.keys(tc.special || {}).length >= 30) { this.toast(T('Limit: 30 kafelków na zakładkę.')); return; }
       if (typeof key === 'string' && key.startsWith('tile:')) {
@@ -6081,7 +6099,8 @@ class AuraDomu extends HTMLElement {
         if (isNew) { this.tabEdit = key; this.navigate(key); }
       }
       if (act === 'ed-owntab-del') {
-        if (!ed.armDel) { keep(); ed.armDel = true; this.renderEditor(); return; }
+        const confirmation = this.localKey() + JSON.stringify(this.ownTabs()[ed.key]);
+        if (ed.armDel !== confirmation) { keep(); ed.armDel = confirmation; this.renderEditor(); return; }
         const key = ed.key;
         this.ownSave(q=>{
           delete q.own[key];
@@ -13923,6 +13942,13 @@ class AuraDomu extends HTMLElement {
     const lost = [];
     for (const [k,v] of dirty || []) {
       const [sec,id,f] = k.split('\u0000');
+      if (sec === 'own-backup') continue;
+      if (sec === 'own-edit') {
+        const current = cleanOwnTab(value?.own?.[id]);
+        const result = ownTabChange(current,v?.before ?? undefined,v?.after ?? undefined);
+        if (result.conflict || !samePref(current,result.tab)) lost.push([k,v]);
+        continue;
+      }
       const cur = f ? value?.[sec]?.[id]?.[f] : value?.[sec]?.[id];
       if (JSON.stringify(cur) !== JSON.stringify(v)) lost.push([k,v]);
     }
@@ -13953,10 +13979,22 @@ class AuraDomu extends HTMLElement {
     if (!this.prefsTimer) this.prefsTimer = setTimeout(()=>void this.savePrefs(),300);
     this.invalidate(); this.queue();
   }
-  applyDirty(value,dirty) {
+  applyDirty(value,dirty,conflicts) {
     for (const [k,v] of dirty) {
       const [sec,id,f] = k.split('\u0000');
+      if (sec === 'own-edit' && OWN_TABS.includes(id)) {
+        if (!isObj(v) || !Object.hasOwn(v,'before') || !Object.hasOwn(v,'after')) continue;
+        const result = ownTabChange(value.own[id],v?.before ?? undefined,v?.after ?? undefined);
+        if (result.conflict) conflicts?.push(id);
+        else if (result.tab === undefined) delete value.own[id];
+        else value.own[id] = result.tab;
+        continue;
+      }
       if (!PREF_SECTIONS.includes(sec)) continue;
+      if (sec === 'own' && !f && value.own[id]?.tiles?.special && !samePref(value.own[id],v)) {
+        conflicts?.push(id);
+        continue;
+      }
       if (!f) { if (v === undefined) delete value[sec][id]; else value[sec][id] = v; continue; }
       const o = isObj(value[sec][id]) ? {...value[sec][id]} : {};
       if (v === undefined) delete o[f]; else o[f] = v;
@@ -14043,12 +14081,27 @@ class AuraDomu extends HTMLElement {
     // zmienione klucze (sekcja + encja/pokój) — przy zapisie nakładane na najnowszą wersję z HA, więc zmiany z innego
     // urządzenia zrobione w międzyczasie nie giną; wczytanie kopii zastępuje całość
     this.prefsDirty ||= new Map();
-    if (replace) this.prefsReplace = true;
+    if (replace) {
+      this.prefsReplace = true;
+      this.prefsDirty.clear();
+      this.prefsDirty.set('own-backup',{before:specialLayouts(before),after:store.user});
+      store.restoreConflict = false;
+    } else if (this.prefsReplace && !store.restoreConflict && this.prefsDirty.has('own-backup')) {
+      const backup = this.prefsDirty.get('own-backup');
+      this.prefsDirty.set('own-backup',{...backup,after:store.user});
+    }
     // starszy zapis może nie mieć nowej sekcji (np. „ui” z 0.18.9): traktujemy ją jak pustą
-    for (const sec of PREF_SECTIONS) for (const k of new Set([...Object.keys(before[sec] || {}),...Object.keys(store.user[sec] || {})])) {
+    if (!replace) for (const sec of PREF_SECTIONS) for (const k of new Set([...Object.keys(before[sec] || {}),...Object.keys(store.user[sec] || {})])) {
       const a = before[sec]?.[k], b = store.user[sec]?.[k];
       if (JSON.stringify(a) === JSON.stringify(b)) continue;
-      if (FIELD_SECTIONS.includes(sec) && (isObj(a) || a === undefined) && (isObj(b) || b === undefined)) {
+      if (sec === 'own' && OWN_TABS.includes(k)) {
+        const key = 'own-edit\u0000' + k;
+        const pending = this.prefsDirty.get(key);
+        const base = pending && !ownTabChange(a,pending.before ?? undefined,pending.after ?? undefined).conflict ? pending.before : a;
+        this.prefsDirty.delete('own\u0000' + k + '\u0000');
+        if (samePref(base ?? undefined,b)) this.prefsDirty.delete(key);
+        else this.prefsDirty.set(key,{before:base ?? null,after:b ?? null});
+      } else if (FIELD_SECTIONS.includes(sec) && (isObj(a) || a === undefined) && (isObj(b) || b === undefined)) {
         for (const f of new Set([...Object.keys(a || {}),...Object.keys(b || {})])) if (JSON.stringify(a?.[f]) !== JSON.stringify(b?.[f])) this.prefsDirty.set(`${sec}\u0000${k}\u0000${f}`,b?.[f]);
       } else this.prefsDirty.set(`${sec}\u0000${k}\u0000`,b);
     }
@@ -14077,16 +14130,40 @@ class AuraDomu extends HTMLElement {
       this.prefsIncoming = undefined;
       const remote = (await hass.callWS({type:'frontend/get_user_data',key}))?.value;
       if (stale()) return;
-      let value = replace || remote == null ? normPrefs(JSON.parse(JSON.stringify(store.user))) : this.applyDirty(normPrefs(JSON.parse(JSON.stringify(remote))),dirty);
-      const rev = (Number(remote?._rev) || 0) + 1;
+      const snapshot = this.prefsIncoming;
+      const latest = isObj(snapshot) && (!isObj(remote) || Number(snapshot._rev || 0) > Number(remote._rev || 0)) ? snapshot : remote;
+      const current = normPrefs(latest);
+      const conflicts = [];
+      const backup = dirty.get('own-backup');
+      const valueBeforeWrite = replace
+        ? normPrefs(backup?.after ?? store.user)
+        : latest == null ? normPrefs(store.user) : this.applyDirty(normPrefs(latest),dirty,conflicts);
+      if (conflicts.length || replace && !samePref(backup?.before ?? OWN_TABS.map(()=>null),specialLayouts(latest))) {
+        for (const [k,v] of dirty) if (!this.prefsDirty.has(k)) this.prefsDirty.set(k,v);
+        store.user = replace ? current : this.applyDirty(current,this.prefsDirty);
+        this.prefsCache = null;
+        this.prefsReplace ||= replace;
+        store.restoreConflict = replace;
+        this.prefsInflight = null;
+        this.prefsInflightReplace = false;
+        this.prefsFailed = true;
+        store.status = 'local';
+        clearTimeout(this.prefsTimer); this.prefsTimer = null;
+        this.mirrorPrefs();
+        this.invalidate(); this.queue();
+        this.toast(T('Wspólna konfiguracja się zmieniła. Szkic nie został zapisany.'));
+        return;
+      }
+      let value = valueBeforeWrite;
+      const rev = (Number(latest?._rev) || 0) + 1;
       // historia zapisów: każdy zapis ma identyfikator i dopisuje go do listy ostatnich 20 z wersji, na której powstał.
       // Zapis jest „widziany” przez późniejszą wersję tylko wtedy, gdy jego identyfikator jest w jej historii
       const id = `${this.deviceId()}.${rev}.${Math.random().toString(36).slice(2,6)}`;
-      const log = (Array.isArray(remote?._log) ? remote._log : []).filter(x=>typeof x === 'string').slice(-19);
+      const log = (Array.isArray(latest?._log) ? latest._log : []).filter(x=>typeof x === 'string').slice(-19);
       value = {...value,_rev:rev,_by:this.deviceId(),_log:[...log,id]};
       await hass.callWS({type:'frontend/set_user_data',key,value});
       if (stale()) return;
-      this.prefsLastWrite = {rev,id,dirty,at:Date.now(),attempt:this.prefsAttempt || 0};
+      this.prefsLastWrite = {rev,id,dirty:replace ? new Map() : dirty,at:Date.now(),attempt:this.prefsAttempt || 0};
       this.prefsAttempt = 0;
       this.prefsFailed = false;
       this.prefsInflight = new Map();
@@ -14104,6 +14181,7 @@ class AuraDomu extends HTMLElement {
       store.user = this.applyDirty(base,this.prefsDirty);
       this.prefsCache = null; this.mirrorPrefs();
       store.status = 'synced';
+      store.restoreConflict = false;
       this.invalidate();
     } catch {
       if (stale()) return;
@@ -14197,14 +14275,20 @@ class AuraDomu extends HTMLElement {
         }
       } catch { this.toast(T('Nie udało się zapisać ustawień tego ekranu.')); return false; }
     }
-    const now = prefsCount(this.ensureStore().user);
-    if (!kept && now && !this.armTap('prefs-empty')) { this.toast(T('Kopia jest pusta. Stuknij „Wczytaj” ponownie, aby usunąć {n}.',{n:plN(now,'ustawienie','ustawienia','ustawień')})); return false; }
+    const current = this.ensureStore().user;
+    const now = prefsCount(current);
     const skipped = OWN_TABS.some(tab=>{
       const raw = parsed.own?.[tab]?.tiles?.special;
       return raw !== undefined && (!isObj(raw) || Object.keys(raw).some(id=>!Object.hasOwn(next.own[tab]?.tiles?.special || {},id)));
     });
-    if (skipped && !this.armTap('prefs-special:' + text)) {
-      this.toast(T('Nieprawidłowe kafelki zostaną pominięte. Stuknij ponownie, aby wczytać kopię.'));
+    const layouts = specialLayouts(current);
+    const changesSpecial = layouts.some(Boolean) && !samePref(layouts,specialLayouts(next));
+    const empty = !kept && now;
+    if ((skipped || changesSpecial || empty) &&
+        !this.armTap('prefs-import:' + this.localKey() + JSON.stringify(layouts) + text)) {
+      this.toast(changesSpecial ? T('Wczytanie zmieni zapisane kafelki specjalne. Stuknij ponownie, aby potwierdzić.')
+        : skipped ? T('Nieprawidłowe kafelki zostaną pominięte. Stuknij ponownie, aby wczytać kopię.')
+        : T('Kopia jest pusta. Stuknij „Wczytaj” ponownie, aby usunąć {n}.',{n:plN(now,'ustawienie','ustawienia','ustawień')}));
       return false;
     }
     const previous = this.writeScreen(changes);
@@ -14254,6 +14338,12 @@ class AuraDomu extends HTMLElement {
     let prev = null;
     try { prev = JSON.parse(localStorage.getItem(`${this.localKey()}:backup`) || 'null'); } catch {}
     if (!isObj(prev)) return;
+    const current = specialLayouts(this.ensureStore().user);
+    if (current.some(Boolean) && !samePref(current,specialLayouts(normPrefs(prev))) &&
+        !this.armTap('prefs-undo:' + this.localKey() + JSON.stringify(current) + JSON.stringify(prev))) {
+      this.toast(T('Wczytanie zmieni zapisane kafelki specjalne. Stuknij ponownie, aby potwierdzić.'));
+      return;
+    }
     if (this.screenUndo?.size && !this.writeScreen(this.screenUndo)) return;
     this.setPrefs(()=>normPrefs(prev),true);
     if (this.screenUndo?.size) this.refreshScreen();
