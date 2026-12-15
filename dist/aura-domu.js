@@ -5881,7 +5881,7 @@ class AuraDomu extends HTMLElement {
   }
   roomEditTools(room,hiddenVirtual = []) {
     const cfg = room.cfg || {}, E = this.prefs().entities, tabKey = `room:${room.id}`, tc = this.tabCustom(tabKey);
-    const hasCustom = Boolean(tc.order.length || tc.add.length);
+    const hasCustom = Boolean(tc.order.length || tc.add.length || tc.hide.length);
     const sensor = (kind,label,glyph) => { const ref = String(cfg[kind] || ''), r = this.row(ref.split('#')[0]); return `<button class="mini" data-act="edit-room-sensor" data-kind="${kind}">${icon(glyph)}<span>${escapeHTML(T(label))}: ${escapeHTML(r ? this.labelFor(r) : '—')}${ref ? `<small>${escapeHTML(ref)}</small>` : ''}</span></button>`; };
     const listed = new Set(this.hiddenByRoom?.get(String(room.id)) || []);
     const hidden = this.getModel().rows.filter(r=>r.hidden && (listed.has(r.id) || String(E[r.id]?.room ?? r.room) === String(room.id)));

@@ -150,6 +150,45 @@ test('shared devices use the room renderer, while each account controls its own 
   assert.doesNotMatch(JSON.stringify(plain(admin.card.effective())),/virtual:|Pool/);
 });
 
+test('Room Customise can reset a layout whose only change is a hidden virtual device', async () => {
+  const api = server(), garden = 'room:garden', house = 'room:house';
+  const shared = {v:1,devices:{[first]:definition()}};
+  const adminPrefs = {v:1,ui:{tab_tiles:{[garden]:{hide:[first]}}}};
+  const viewerPrefs = {v:1,entities:{'light.lamp':{name:'My lamp'}},rooms:{garden:{temperature:'sensor.ph'}},ui:{tab_tiles:{
+    [garden]:{hide:[first]},[house]:{add:['sensor.ph']},
+  }}};
+  api.values.set(dashboard,shared);
+  api.personal.set('admin',adminPrefs);
+  api.personal.set('viewer',viewerPrefs);
+  const {card,html} = setup(api,{id:'viewer',admin:false});
+  card.gotPrefs('user',viewerPrefs);
+  card.ui.page = 'room';
+  card.editMode = true;
+
+  const hidden = roomHTML(card,html,'garden');
+  assert.match(hidden,/data-act="tab-tile-show" data-tab="room:garden"/);
+  assert.match(hidden,/data-act="tab-reset" data-val="room:garden"/);
+  assert.doesNotMatch(hidden,/data-act="virtual-(new|edit)"/);
+  assert.doesNotMatch(hidden,/pH &amp; level/);
+
+  const btn = {dataset:{act:'tab-reset',val:garden},closest:sel=>sel === 'button' ? btn : null};
+  card.$ = sel=>sel === '#room-body' ? {contains:el=>el === btn} : null;
+  card.click({target:btn,preventDefault(){},stopPropagation(){}});
+  await card.savePrefs();
+
+  const restored = roomHTML(card,html,'garden');
+  assert.match(restored,/Pool &lt;check&gt;.*pH &amp; level/s);
+  assert.doesNotMatch(restored,/data-act="(?:tab-reset|tab-tile-show|virtual-new|virtual-edit)"/);
+  const saved = api.personal.get('viewer');
+  assert.equal(saved.ui.tab_tiles[garden],undefined);
+  assert.deepEqual(saved.ui.tab_tiles[house],viewerPrefs.ui.tab_tiles[house]);
+  assert.deepEqual(saved.entities,viewerPrefs.entities);
+  assert.deepEqual(saved.rooms,viewerPrefs.rooms);
+  assert.deepEqual(api.personal.get('admin'),adminPrefs);
+  assert.deepEqual(api.values.get(dashboard),shared);
+  assert.deepEqual(api.writes,[]);
+});
+
 test('an unsupported or disconnected dashboard never falls back to private definitions', () => {
   const api = server();
   api.unsupported();
