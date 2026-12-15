@@ -13815,18 +13815,20 @@ class AuraDomu extends HTMLElement {
     if (this.navOpen && !ev.target.closest?.('.nav')) { ev.preventDefault(); ev.stopPropagation(); this.navOpen = false; this.queue(); return; }
     // tryb „Dostosuj” w pokoju: stuknięcie w urządzenie otwiera ustawienia Aura zamiast go przełączać
     // cel ustalamy tak samo jak dalej (także przycisk trafiony w trakcie animacji wejścia), dopiero potem blokujemy
+    let virtualEdit = false;
     if (this.editMode && this.ui.page === 'room') {
       const btn = ev.target.closest?.('button') || this.hitDuringEnter(ev);
       const hit = (btn?.dataset?.id ? btn : null) || ev.target.closest?.('[data-id]');
       const body = this.$('#room-body');
-      const tool = ['edit','edit-room-sensor','tab-add','tab-reset'].includes((btn || hit)?.dataset.act) || btn?.closest?.('.tile-edit-bar');
+      virtualEdit = btn?.dataset.act === 'virtual-edit';
+      const tool = virtualEdit || ['edit','edit-room-sensor','tab-add','tab-reset','tab-tile-show','virtual-new'].includes((btn || hit)?.dataset.act) || btn?.closest?.('.tile-edit-bar');
       if (!tool && hit && body.contains(hit)) { ev.preventDefault(); ev.stopPropagation(); this.openEditor({type:'entity',id:hit.dataset.id}); return; }
       if (!tool && btn && body.contains(btn)) { ev.preventDefault(); ev.stopPropagation(); return; }
     }
     const customEditing = Boolean(this.tabEdit && this.ui.page === this.tabEdit || this.secEdit && this.ui.page === 'security' || this.editMode && this.ui.page === 'room');
     if (customEditing) {
       const slot = ev.target.closest?.('.tile-edit-item');
-      if (slot && !ev.target.closest?.('.tile-edit-bar')) { ev.preventDefault(); ev.stopPropagation(); return; }
+      if (slot && !virtualEdit && !ev.target.closest?.('.tile-edit-bar')) { ev.preventDefault(); ev.stopPropagation(); return; }
     }
     const heroSum = ev.target.closest?.('summary[data-act="hero-tools"]');
     if (heroSum?.dataset?.act === 'hero-tools') {
