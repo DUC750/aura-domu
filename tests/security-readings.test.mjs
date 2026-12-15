@@ -4,7 +4,7 @@ import {cardWith} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
 const render = (states, config, mode = 'large') => {
-  const entities = Object.entries(states).map(([id,state])=>({id,state}));
+  const entities = Object.entries(states).map(([id,state])=>({id,state,...((config.windows || []).includes(id) ? {attrs:{device_class:'window'}} : {})}));
   const card = cardWith(makeHass({entities}),{security_page:config,language:'en'});
   const html = {};
   card.secHero = () => mode;
@@ -30,13 +30,14 @@ test('the illustration distinguishes open and closed windows from unknown and un
 test('unknown, unavailable and absent locks or gates never confirm that entrances are locked', () => {
   const config = {locks:['lock.front','cover.gate'],guard:'select.guard'};
   const home = (front,gate)=>render({'lock.front':front,'cover.gate':gate,'select.guard':'Home'},config);
-  assert.match(home('locked','closed'),/data-val="locks">.*Locked/);
+  assert.match(home('locked','closed'),/data-val="locks">.*Closed/);
   for (const gate of ['closing','unavailable','unknown']) {
     const html = home('locked',gate);
     assert.match(html,/Incomplete data/);
     assert.doesNotMatch(html,/>Locked<|All good/);
   }
   assert.match(home('unlocked','closed'),/Unlocked: 1/);
+  assert.match(home('locked','open'),/data-val="locks">.*Open: 1/);
   assert.doesNotMatch(render({'lock.front':'locked'},config),/>Locked<|All good/);
 });
 
