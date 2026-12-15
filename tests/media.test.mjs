@@ -188,11 +188,19 @@ test('zakładka: pokoje, przypinanie, rodzaj, schowane i zakładka tylko z widoc
   const out = text(html['#media-body']);
   assert.match(out, /Kitchen .*Living room/);
   assert.match(out, /Detected: TV/);
+  // #244: w zwykłym widoku nie ma bloku schowanych, jest tylko w Dostosuj (⚙)
+  assert.doesNotMatch(out, /Hidden: 3|They are not shown|Show list/);
+  c.mediaHidOpen = true; c.renderMedia();
+  assert.doesNotMatch(text(html['#media-body']), /They are not shown|this_device · a phone app/);
+  c.mediaHidOpen = false; c.tabEdit = 'media'; c.renderMedia();
   // #26: schowane są domyślnie zwinięte (sama liczba), lista po rozwinięciu
-  assert.match(out, /Hidden: 3. They are not shown/);
-  assert.doesNotMatch(out, /this_device · a phone app/);
+  const edit = text(html['#media-body']);
+  assert.match(edit, /Hidden: 3. They are not shown/);
+  assert.match(edit, /Show list \(3\)/);
+  assert.doesNotMatch(edit, /this_device · a phone app/);
   c.mediaHidOpen = true; c.renderMedia();
   const open = text(html['#media-body']);
+  assert.match(html['#media-body'], /data-act="media-show" data-id="media_player.this_device"/);
   for (const re of [/this_device · a phone app, not a device/, /f1_sensor_system · an integration, not a device/, /old_nest · unavailable for more than a day/]) assert.match(open.slice(open.indexOf('Hidden')), re);
   assert.doesNotMatch(out, /g6_ptz/);
   const none = card({own:Object.fromEntries(entities.filter(e => e.id.startsWith('media_player.')).map(e => [e.id, {hidden:true}]))}).c;
