@@ -244,3 +244,52 @@ test('shared backup restore validates the entire backup and is separate from the
   await card.virtualEditorAction('ed-virtual-restore');
   assert.deepEqual(Object.keys(api.values.get(dashboard).devices),[second]);
 });
+
+function roomAction(card,act,val) {
+  card.ui = {page:'room',area:'house'};
+  card.editMode = true;
+  const btn = {dataset:{act,val,tab:'room:house'},closest:sel=>sel === 'button' || (sel === '.tile-edit-item' && act === 'virtual-edit') ? btn : null};
+  const get = card.$;
+  card.$ = sel=>sel === '#room-body' ? {contains:el=>el === btn} : get(sel);
+  try { card.click({target:btn,preventDefault(){},stopPropagation(){}}); }
+  finally { card.$ = get; }
+}
+
+test('Room Customise opens creation for the current room and saves a shared device', async () => {
+  const api = server(), {card} = setup(api);
+  roomAction(card,'virtual-new','house');
+  assert.equal(card.editing?.draft.room,'house');
+  card.editing.draft = definition({room:'house'});
+  await card.virtualEditorAction('ed-virtual-save');
+  assert.equal(Object.values(card.virtualDefinitions)[0].room,'house');
+  assert.equal(api.writes.length,1);
+});
+
+test('Room Customise allows editing a virtual device inside the tile', async () => {
+  const api = server();
+  api.values.set(dashboard,{v:1,devices:{[first]:definition({room:'house'})}});
+  const {card,html} = setup(api);
+  card.editMode = true;
+  assert.match(roomHTML(card,html,'house'),/data-act="virtual-edit"/);
+  roomAction(card,'virtual-edit',first);
+  assert.equal(card.editing?.id,first);
+  card.editing.draft.name = 'Updated';
+  await card.virtualEditorAction('ed-virtual-save');
+  assert.equal(card.virtualDefinitions[first].name,'Updated');
+});
+
+test('Room Customise lets viewers restore hidden tiles without managing shared devices', () => {
+  const api = server();
+  api.values.set(dashboard,{v:1,devices:{[first]:definition({room:'house'})}});
+  const {card,html} = setup(api,{id:'viewer',admin:false});
+  roomAction(card,'virtual-new','house');
+  roomAction(card,'virtual-edit',first);
+  assert.equal(card.editing,undefined);
+  card.editTabTile('room:house','hide',first);
+  assert.match(roomHTML(card,html,'house'),/data-act="tab-tile-show"/);
+  roomAction(card,'tab-tile-show',first);
+  const body = roomHTML(card,html,'house');
+  assert.doesNotMatch(body,/tab-tile-show|virtual-new|virtual-edit/);
+  assert.match(body,/Pool &lt;check&gt;.*pH &amp; level/s);
+  assert.equal(api.writes.length,0);
+});
