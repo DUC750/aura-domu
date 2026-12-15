@@ -48,6 +48,7 @@
     "Slovakia": "Slovaquie"
   },
   "strings": {
+    "Odbiory odpadów wśród wydarzeń": "Collectes des déchets dans le calendrier",
     "Akcje": "Actions",
     "Dodaj akcję": "Ajouter une action",
     "Pytaj przed uruchomieniem": "Confirmer avant l’exécution",

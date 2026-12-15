@@ -1592,6 +1592,7 @@
     "Ukryj przy 0": "Hide at 0",
     "Powyżej 0: „+” i kolor": "Above 0: “+” and colour",
     "Chipy na kafelku (najwyżej 3)": "Chips on the tile (up to 3)",
-    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Chips show the value of another entity below the value of this tile. They disappear without a reading."
+    "Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.": "Chips show the value of another entity below the value of this tile. They disappear without a reading.",
+    "Odbiory odpadów wśród wydarzeń": "Waste collections in calendar events"
   }
 }
