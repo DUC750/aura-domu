@@ -1224,6 +1224,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .cover-pos::-moz-range-track{height:12px;border-radius:6px;background:var(--low);box-shadow:var(--sunken-sm)}
 .cover-pos::-moz-range-progress{height:12px;border-radius:6px;background:var(--hot)}
 .aura-dialog .pop-head{display:flex;align-items:center;gap:14px;margin-bottom:6px;padding-right:44px}
+.aura-dialog .pop-head:focus{outline:none}
 .aura-dialog .pop-x{position:absolute;top:14px;right:14px;width:38px;height:38px;z-index:2}.aura-dialog .pop-x svg{width:16px;height:16px}.aura-dialog .pop-head h2{margin:0}.aura-dialog .pop-head .ed-sub{margin:2px 0 0}
 .pop-ico{--tc:var(--muted);display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:50%;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-sm);color:var(--tc)}.pop-ico svg{width:24px;height:24px}
 .pop-state{--tc:var(--ink);margin:14px 0 16px;font-size:30px;font-weight:300;letter-spacing:-.02em;color:var(--tc)}
@@ -9070,7 +9071,7 @@ class AuraDomu extends HTMLElement {
     if (!row) return `<h2>${escapeHTML(T('Brak encji w HA'))}</h2><div class="ed-actions">${close}</div>`;
     if (row.domain === 'camera') {
       const room = row.roomName && row.roomName !== T('Bez pokoju') && !fold(this.labelFor(row)).includes(fold(this.displayText(row.roomName))) ? this.displayText(row.roomName) : '';
-      return `${x}<div class="pop-head"><span class="pop-ico">${icon('shield')}</span><div><h2>${escapeHTML(this.labelFor(row))}</h2><p class="ed-sub">${escapeHTML([room,this.stateText(row)].filter(Boolean).join(' · '))}</p></div></div>
+      return `${x}<div class="pop-head" tabindex="-1" autofocus><span class="pop-ico">${icon('shield')}</span><div><h2>${escapeHTML(this.labelFor(row))}</h2><p class="ed-sub">${escapeHTML([room,this.stateText(row)].filter(Boolean).join(' · '))}</p></div></div>
       ${this.popCamera(row)}
       <div class="ed-actions"><button class="mini" data-act="ed-ha" data-val="${escapeHTML(row.id)}">${icon('settings')}${T('Szczegóły w Home Assistant')}</button>${close}</div>`;
     }
@@ -9100,7 +9101,7 @@ class AuraDomu extends HTMLElement {
       bat && [T('Bateria'),this.batteryText(bat),this.batteryWeak(bat)],
     ].filter(Boolean);
     const artKind = lock ? 'lock' : row.attrs.device_class === 'garage' || kind === 'garage' ? 'garage' : row.attrs.device_class === 'gate' || kind === 'gate' ? 'gate' : gate ? 'door' : '';
-    return `${x}<div class="pop-head"><span class="pop-ico${artKind ? ' has-art' : ''}" data-tone="${tone}">${artKind ? this.popArt(row,artKind) : icon(glyph)}</span><div><h2>${escapeHTML(name)}</h2>${room ? `<p class="ed-sub">${escapeHTML(room)}</p>` : ''}</div></div>
+    return `${x}<div class="pop-head" tabindex="-1" autofocus><span class="pop-ico${artKind ? ' has-art' : ''}" data-tone="${tone}">${artKind ? this.popArt(row,artKind) : icon(glyph)}</span><div><h2>${escapeHTML(name)}</h2>${room ? `<p class="ed-sub">${escapeHTML(room)}</p>` : ''}</div></div>
       <div class="pop-state" data-tone="${tone}" aria-live="polite">${escapeHTML(this.stateText(row))}</div>
       ${on ? `<div class="pop-controls">${controls}</div>` : `<p class="note-line">${escapeHTML(T('Urządzenie jest niedostępne.'))}</p>`}
       ${info.length ? `<div class="device-rows pop-info">${info.map(([k,v,warn])=>`<div${warn ? ' data-warn="true"' : ''}><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`).join('')}</div>` : ''}
