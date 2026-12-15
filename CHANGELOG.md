@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.19.60
+
+- PL: **Odtwarzacz dla telewizora i z Domu (#111):** okno odtwarzacza działa też dla telewizora i otwiera się z Domu; grający sprzęt pokazuje na Domu okładkę i tytuł. W oknie jest wybór odtwarzacza, źródła i trybu dźwięku, a dla telewizora z encją `remote` (Android TV, Apple TV, Roku, Samsung, LG webOS) prosty pilot.
+- EN: **Player for TVs and from Home (#111):** the player dialog now also works for TVs and opens from Home; a playing device shows its artwork and title on Home. The dialog lets you pick the player, source and sound mode, and a TV with a `remote` entity (Android TV, Apple TV, Roku, Samsung, LG webOS) gets a simple remote.
+- PL: **Zewnętrzny głośnik dla telewizora:** głośność i wyciszenie telewizora mogą iść na wybrany soundbar (okno odtwarzacza → „Zewnętrzny głośnik”). Bez wyboru Aura bierze soundbar z tego samego urządzenia albo jedyny soundbar w tym samym pokoju.
+- EN: **External speaker for a TV:** TV volume and mute can go to a chosen soundbar (player dialog → "External speaker"). Without a choice Aura uses the soundbar of the same device, or the only soundbar in the same room.
+- PL: **Wywozy w Kalendarzu (#239):** Ustawienia → Kalendarze → „Odbiory odpadów wśród wydarzeń” pokazuje daty wywozu na liście i w widoku miesiąca. Domyślnie wyłączone; zakładka Kosze się nie zmienia.
+- EN: **Collections in Calendar (#239):** Settings → Calendars → "Waste collections in calendar events" shows collection dates in the list and the month view. Off by default; the Bins tab stays the same.
+- PL: **Kalendarz i kosze na wygaszaczu (#234):** w ustawieniach wygaszacza (każdy styl poza czarnym) można włączyć najbliższe wydarzenie i najbliższy wywóz. Ustawienie dla tego urządzenia, domyślnie wyłączone.
+- EN: **Calendar and bins on the screen saver (#234):** in the screen saver settings (every style except black) you can show the next event and the next collection. The setting is per device and off by default.
+- PL: **Stan Ochrony (#238):** Dom i Ochrona pokazują alarm, drzwi, okna, garaż i zamki według tych samych zasad. Drzwi, okna i grupy mieszane mają własne nazwy, brama garażowa pokazuje otwarte/zamknięte, a brak odczytu albo zablokowany zamek nie wyglądają już jak „wszystko zamknięte”.
+- EN: **Security status (#238):** Home and Security show the alarm, doors, windows, garage and locks with the same rules. Doors, windows and mixed groups have their own labels, a garage door shows open or closed, and a missing reading or a jammed lock no longer looks like "all closed".
+- PL: **Przygotowanie pod nowe typy kafelków (#217):** własne zakładki zachowują przyszłe specjalne kafelki przy zapisie, kopii i wczytaniu kopii, a jednoczesne zmiany z dwóch urządzeń nie nadpisują się po cichu. Nowych kafelków nie da się jeszcze dodać. Najlepiej mieć tę samą wersję Aury na wszystkich urządzeniach.
+- EN: **Groundwork for new tile types (#217):** own tabs keep future specialised tiles when saving, backing up and restoring, and changes made on two devices at once no longer overwrite each other silently. New tiles cannot be added yet. Please use the same Aura version on all devices.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.59
 
 - PL: **Chipy na własnych zakładkach (#240):** chipy dodane do kafelka na własnej zakładce pokazują się teraz pod jego wartością, tak jak na kafelkach dodanych w innych miejscach. Chip bez odczytu znika.
