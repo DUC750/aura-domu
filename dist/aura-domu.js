@@ -783,7 +783,8 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .device-program{display:flex;gap:8px;align-items:center;width:100%;position:relative;z-index:1;margin-top:4px}
 .device-program .pick{flex:1;min-width:0}
 .device-rows{display:grid;gap:5px;width:100%;position:relative;z-index:1;margin-top:4px}
-.device-rows div{display:flex;justify-content:space-between;gap:10px;font-size:12px;border-bottom:1px solid color-mix(in srgb,var(--muted) 14%,transparent);padding-bottom:4px}
+.device-rows div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;border-bottom:1px solid color-mix(in srgb,var(--muted) 14%,transparent);padding-bottom:4px}
+.device-rows .vrow-ctl,.device-rows .vrow-pick{padding:3px 9px;min-height:26px;font-size:12px;max-width:60%;flex-shrink:0}
 .device-rows span{color:var(--muted)}
 .device-rows b{font-weight:500;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
 .device-actions{display:flex;flex-wrap:wrap;gap:7px;position:relative;z-index:1}
@@ -2053,6 +2054,7 @@ const EN = {
   'Centrala alarmowa':'Alarm panel','Rozbrój':'Disarm','Własny':'Custom','Zmienione przez: {n}':'Changed by: {n}','Kod wpiszesz w okienku. Aura go nie zapisuje.':'You enter the code in a small window. Aura does not save it.','Centrala alarmowa nie przyjęła polecenia.':'The alarm panel rejected the command.','Uzbrój: {n}':'Arm: {n}','Wpisz kod':'Enter the code','Wyczyść':'Clear','Usuń cyfrę':'Delete digit','Kod nie jest nigdzie zapisywany.':'The code is not saved anywhere.','Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.':'The alarm panel rejected the command. Check the code.',
   'Chipy':'Chips','Chipy: {n}':'Chips: {n}','Dodaj chip':'Add chip','Ukryj przy 0':'Hide at 0','Powyżej 0: „+” i kolor':'Above 0: “+” and colour','Chipy na kafelku (najwyżej 3)':'Chips on the tile (up to 3)','Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.':'Chips show the value of another entity below the value of this tile. They disappear without a reading.',
   'Odbiory odpadów wśród wydarzeń':'Waste collections in calendar events',
+  'Ukryj niedostępne wiersze':'Hide unavailable rows','Wybierz':'Choose',
 };
 // języki spoza kodu (i18n/<kod>.json): przy budowaniu w to miejsce trafiają słowniki {nazwa, locale, and, wind, plural,
 // countries, strings}; w src zostaje pusty obiekt. Tekst bez tłumaczenia w danym języku pokazuje się po angielsku.
@@ -3443,6 +3445,7 @@ const cleanVirtualDevice = value => {
   if (!isObj(value) || !virtualTextOk(value.name) || !value.name.trim() ||
       typeof value.room !== 'string' || value.room.length > 64 || !value.room.trim() ||
       !virtualIconOk(value.icon) || (value.status != null && value.status !== '' && !virtualEntityOk(value.status)) ||
+      (value.hide_unavailable != null && typeof value.hide_unavailable !== 'boolean') ||
       !Array.isArray(value.rows) || !value.rows.length || value.rows.length > VIRTUAL_ROW_LIMIT) return null;
   const seen = new Set([value.status]), rows = [];
   for (const row of value.rows) {
@@ -3450,7 +3453,7 @@ const cleanVirtualDevice = value => {
     seen.add(row.entity);
     rows.push({entity:row.entity,label:row.label?.trim() || ''});
   }
-  return {name:value.name.trim(),room:value.room,icon:value.icon,status:value.status || '',rows};
+  return {name:value.name.trim(),room:value.room,icon:value.icon,status:value.status || '',...(value.hide_unavailable ? {hide_unavailable:true} : {}),rows};
 };
 const virtualWrites = new Set();
 const virtualStorage = {
@@ -3909,8 +3912,9 @@ class AuraDomu extends HTMLElement {
   tabGridItems(tab,items,cls,{includeAdd = false,editing = this.tabEdit === tab} = {}) {
     const {visible,hidden} = this.resolveTabGroup(tab,items,{includeAdd});
     const keys = visible.map(x=>x.key);
-    const html = visible.length ? `<div class="${cls}">${(editing ? visible.map((it,i)=>this.wrapEditableTile(tab,it,i,visible.length,keys)) : visible.map(it=>it.html)).join('')}</div>` : '';
-    return {html,visible,hidden};
+    const inner = (editing ? visible.map((it,i)=>this.wrapEditableTile(tab,it,i,visible.length,keys)) : visible.map(it=>it.html)).join('');
+    const html = inner ? `<div class="${cls}">${inner}</div>` : '';
+    return {html,inner,visible,hidden};
   }
   tabStackItems(tab,items,{editing = this.tabEdit === tab} = {}) {
     const {visible,hidden} = this.resolveTabGroup(tab,items);
@@ -5437,6 +5441,11 @@ class AuraDomu extends HTMLElement {
       if (!list.length) return null;
       return {title:T('Program'),value:list.includes(sel.state) ? sel.state : '',options:[...(list.includes(sel.state) ? [] : [['',T('Wybierz program')]]),...list.map(o=>[o,this.programLabel(sel,o)])]};
     }
+    if (kind === 'select') {
+      const sel = this.row(id), list = sel && ['select','input_select'].includes(sel.domain) && available(sel) && Array.isArray(sel.attrs.options) ? sel.attrs.options.map(String) : [];
+      if (!list.length) return null;
+      return {title:this.labelFor(sel),value:list.includes(sel.state) ? sel.state : '',options:[...(list.includes(sel.state) ? [] : [['',T('Wybierz')]]),...list.map(o=>[o,this.programLabel(sel,o)])]};
+    }
     if (kind === 'lang') return {title:T('Język'),value:this.langPref(),options:[['auto',T('Jak w Home Assistant')],...langCodes().map(k=>[k,langName(k)])]};
     if (kind === 'player_choice') {
       const player = this.player, row = player && this.playerRow(player.id);
@@ -5652,6 +5661,10 @@ class AuraDomu extends HTMLElement {
       setTimeout(()=>{ if (this.isConnected && this.ui.page === 'settings' && !this.shadowRoot.activeElement) this.$('.lang-pick')?.focus({preventScroll:true}); },120);
     }
     if (pick.kind === 'program' && val) void this.call(pick.id,'select','select_option',{entity_id:pick.id,option:val},'Nie udało się zmienić trybu.');
+    if (pick.kind === 'select' && val) {
+      const domain = pick.id.split('.')[0];
+      if (['select','input_select'].includes(domain)) void this.call(pick.id,domain,'select_option',{entity_id:pick.id,option:val},'Nie udało się zmienić trybu.');
+    }
     if (pick.kind === 'room') this.editEntity(pick.id,o=>{ if (val) o.room = val; else delete o.room; });
     if (pick.kind === 'media') {
       this.editEntity(pick.id,o=>{
@@ -6838,6 +6851,7 @@ class AuraDomu extends HTMLElement {
         <p class="note-line">${T('Pokój')}</p>${pick('room',roomLabel)}
         <p class="note-line">${T('Ikona')}</p>${pick('icon',T(iconLabel))}
         <p class="note-line">${T('Główny stan')}</p>${pick('status',d.status ? labelOf(d.status) : T('Brak'))}
+        <button class="preset" data-act="ed-virtual-hide-unavailable" aria-pressed="${Boolean(d.hide_unavailable)}"${ed.saving ? ' disabled' : ''}>${escapeHTML(T('Ukryj niedostępne wiersze'))}</button>
         ${rows}${pick('add',T('Dodaj encję'),d.rows.length >= VIRTUAL_ROW_LIMIT)}
       </div><div id="virtual-preview"></div>
       ${foot(`${retry}${ed.base ? button('delete',ed.arm === 'delete' ? 'Stuknij ponownie' : 'Usuń','',saveDisabled) : ''}${save}`)}`);
@@ -6861,6 +6875,7 @@ class AuraDomu extends HTMLElement {
     const action = act.slice('ed-virtual-'.length), arm = ed.arm;
     ed.arm = '';
     if (action === 'pick') { this.openPicker('virtual-device',val); return; }
+    if (action === 'hide-unavailable') { ed.draft.hide_unavailable = !ed.draft.hide_unavailable; this.renderEditor(); return; }
     if (action === 'copy') { void this.copyText(ed.text,'Skopiowano kopię ustawień do schowka',()=>{}); return; }
     if (action === 'rebase' && ed.conflict) {
       ed.base = ed.conflict.current;
@@ -7337,7 +7352,7 @@ class AuraDomu extends HTMLElement {
   }
 
   row(id) { return id ? this.getModel().byId.get(id) : undefined; }
-  canControl(row) { return Boolean(row) && ['light','switch','fan','input_boolean','cover','climate','media_player','lock','vacuum','humidifier','water_heater','valve','siren','button','input_button','scene','script','number','select'].includes(row.domain); }
+  canControl(row) { return Boolean(row) && ['light','switch','fan','input_boolean','cover','climate','media_player','lock','vacuum','humidifier','water_heater','valve','siren','button','input_button','scene','script','number','select','input_select'].includes(row.domain); }
   securityKind(row) { return Boolean(row) && (['lock','alarm_control_panel','camera'].includes(row.domain) || row.domain === 'binary_sensor' && (securityClasses.has(row.attrs.device_class) || openingClasses.has(row.attrs.device_class))); }
   uiPrefs() { const u = this.prefs().ui; return isObj(u) ? u : {}; }
   // saves own tabs; settings from the bundle45 test build (ui.own_tabs) are written out to `own` once and removed,
@@ -9487,7 +9502,8 @@ class AuraDomu extends HTMLElement {
       const devices = (cfg.devices || []).filter(device=>!device[VIRTUAL_DEVICE]).map(device=>this.deviceCard(device)).join('');
       const virtual = this.tabGridItems(tab,(cfg.devices || []).filter(d=>d[VIRTUAL_DEVICE])
         .map(d=>({key:d[VIRTUAL_DEVICE],label:d.name,html:this.deviceCard(d,{editing})})),'cards',{editing});
-      body += this.block('Urządzenia','device',`${devices ? `<div class="cards">${devices}</div>` : ''}${virtual.html}`);
+      const combined = devices + virtual.inner;
+      body += this.block('Urządzenia','device',combined ? `<div class="cards">${combined}</div>` : '');
       hiddenVirtual = virtual.hidden;
       body += this.tabExtraBlock(`room:${room.id}`,Boolean(this.editMode));
       if (!body) body = `<p class="empty">${T('Ten pokój nie ma jeszcze przypisanych urządzeń w konfiguracji karty.')}</p>`;
@@ -9654,10 +9670,28 @@ class AuraDomu extends HTMLElement {
     const busy = !device[VIRTUAL_DEVICE] && (valve ? ['open','opening'].includes(valve.state) : status && available(status) && !/^(off|idle|standby|finished|zakonczony|gotowa|gotowy|ready|none|unknown|inactive|program_ended|end|delayedstart|delayed_start|stop|stopped|power_off|poweroff)$/i.test(fold(status.state))
       && !(appliance && /^(on|programmed|waiting_to_start|initial|reservation|not_connected|failure|service|program_interrupted)$/.test(fold(status.state))));
     const line = (label,state) => `<div><span>${escapeHTML(label)}</span><b>${escapeHTML(state)}</b></div>`;
-    const rowsHTML = device[VIRTUAL_DEVICE] ? device.rows.map(({entity,label})=>{
-      const row = this.row(entity);
-      return line(label || (row ? this.labelFor(row) : T('Brak encji')),available(row) ? this.stateText(row) : T('Brak odczytu'));
-    }).join('') : Object.entries(device).filter(([key,value])=>!deviceSkip.has(key) && key !== 'status' && key !== 'entity' && !deviceActions[key] && typeof value === 'string').map(([key,id])=>{
+    const virtualRow = ({entity,label}) => {
+      const row = this.row(entity), rowLabel = label || (row ? this.labelFor(row) : T('Brak encji'));
+      const isBtn = Boolean(row) && ['button','input_button'].includes(row.domain);
+      const rowAvailable = isBtn ? row.state !== 'unavailable' : available(row);
+      if (device.hide_unavailable && !rowAvailable) return '';
+      if (row && !this.readOnly(row.id)) {
+        if (toggleDomains.has(row.domain) && ['on','off'].includes(row.state)) {
+          return `<div><span>${escapeHTML(rowLabel)}</span><button class="mini vrow-ctl" data-act="toggle" data-id="${escapeHTML(row.id)}" aria-pressed="${row.state === 'on'}" aria-label="${escapeHTML(`${rowLabel}: ${this.stateText(row)}`)}" ${preview || this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}${escapeHTML(this.stateText(row))}</button></div>`;
+        }
+        if (isBtn && rowAvailable) {
+          return `<div><span>${escapeHTML(rowLabel)}</span><button class="mini vrow-ctl" data-act="press" data-id="${escapeHTML(row.id)}" aria-label="${escapeHTML(`${rowLabel}: ${T('Start')}`)}" ${preview || this.pending.has(row.id) ? 'disabled' : ''}>${icon('arrow')}${escapeHTML(T('Start'))}</button></div>`;
+        }
+        if (['select','input_select'].includes(row.domain) && rowAvailable && Array.isArray(row.attrs.options) && row.attrs.options.length) {
+          const ctl = preview
+            ? `<button class="pick vrow-pick" disabled><span>${escapeHTML(this.programLabel(row,row.state))}</span></button>`
+            : this.pickButton('select','vrow-pick',row.id);
+          if (ctl) return `<div><span>${escapeHTML(rowLabel)}</span>${ctl}</div>`;
+        }
+      }
+      return line(rowLabel,available(row) ? this.stateText(row) : T('Brak odczytu'));
+    };
+    const rowsHTML = device[VIRTUAL_DEVICE] ? device.rows.map(virtualRow).join('') : Object.entries(device).filter(([key,value])=>!deviceSkip.has(key) && key !== 'status' && key !== 'entity' && !deviceActions[key] && typeof value === 'string').map(([key,id])=>{
       const row = this.row(id);
       if (!row || ['button','switch','light','select'].includes(row.domain)) return '';
       // AGD w spoczynku: koniec, pozostały czas i postęp są niedostępne do startu programu, więc ich nie pokazujemy
@@ -15174,7 +15208,10 @@ class AuraDomu extends HTMLElement {
     if (act === 'scene') void this.activateScene(id);
     if (act === 'sec-action-run' && !(ev.detail > 1)) void this.runSecurityAction(id);
     if (act === 'valve' && ['open_valve','close_valve'].includes(button.dataset.cmd)) void this.call(id,'valve',button.dataset.cmd,{entity_id:id},'Urządzenie nie przyjęło polecenia.');
-    if (act === 'press') void this.call(id,'button','press',{entity_id:id},'Urządzenie nie przyjęło polecenia.');
+    if (act === 'press') {
+      const domain = id.split('.')[0];
+      if (['button','input_button'].includes(domain)) void this.call(id,domain,'press',{entity_id:id},'Urządzenie nie przyjęło polecenia.');
+    }
     if (act === 'hvac') void this.call(`${id}:set_hvac_mode`,'climate','set_hvac_mode',{entity_id:id,hvac_mode:button.dataset.val},'Termostat nie przyjął zmiany.');
     if (act === 'preset') void this.call(`${id}:set_preset_mode`,'climate','set_preset_mode',{entity_id:id,preset_mode:button.dataset.val},'Termostat nie przyjął zmiany.');
     if (act === 'ac') { const data = {entity_id:id}; if (button.dataset.field) data[button.dataset.field] = button.dataset.val; void this.call(`${id}:${button.dataset.cmd}`,'climate',button.dataset.cmd,data,'Klimatyzacja nie przyjęła polecenia.'); }
