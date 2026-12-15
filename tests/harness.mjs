@@ -10,13 +10,13 @@ import {inject} from '../scripts/i18n.mjs';
 // tak jak plik dist: kod karty z wklejonymi językami z i18n/*.json
 const source = inject(fs.readFileSync(path.join(root, 'src', 'aura-domu.js'), 'utf8'));
 
-export function loadCard() {
+export function loadCard({specialTileCreation = false} = {}) {
   const store = new Map();
   const defined = {};
   class FakeElement { attachShadow() { this.shadowRoot = {innerHTML:'', querySelector:()=>null, querySelectorAll:()=>[]}; return this.shadowRoot; } get isConnected() { return false; } }
   const sandbox = {
     console: {info(){}, log: console.log, warn: console.warn, error: console.error},
-    Intl, Date, Math, JSON, Number, String, Array, Object, Set, Map, RegExp, Promise, Symbol, Error,
+    Intl, URL, TextEncoder, Date, Math, JSON, Number, String, Array, Object, Set, Map, RegExp, Promise, Symbol, Error,
     setTimeout, clearTimeout, setInterval, clearInterval, structuredClone,
     requestAnimationFrame: fn => setTimeout(fn, 0), cancelAnimationFrame: clearTimeout,
     HTMLElement: FakeElement,
@@ -30,13 +30,13 @@ export function loadCard() {
   };
   sandbox.window = sandbox;
   vm.createContext(sandbox);
-  vm.runInContext(source, sandbox, {filename:'aura-domu.js'});
+  vm.runInContext(specialTileCreation ? source.replace("const SPECIAL_TILE_CREATION_ENABLED = false","const SPECIAL_TILE_CREATION_ENABLED = true") : source, sandbox, {filename:'aura-domu.js'});
   return {AuraDomu: defined['aura-domu'], storage: store, location: sandbox.location, run: code => vm.runInContext(code, sandbox)};
 }
 
 // karta z danym `hass` i konfiguracją, bez renderowania
-export function cardWith(hass, config = {}) {
-  const {AuraDomu} = loadCard();
+export function cardWith(hass, config = {}, options) {
+  const {AuraDomu} = loadCard(options);
   const card = new AuraDomu();
   card.config = config;
   card._hass = hass;
