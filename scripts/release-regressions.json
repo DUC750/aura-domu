@@ -415,6 +415,14 @@
       "notices-sources.test.mjs",
       "notices-clear-199.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.57 #221 virtual devices in room Customise, section and floor order, calendar view backup, reset label": [
+      "virtual-devices-166.test.mjs",
+      "section-positions.test.mjs",
+      "floor-section-keys.test.mjs",
+      "screen-backup.test.mjs",
+      "customise-reset-labels.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
@@ -476,6 +484,7 @@
     "Nie pracuje",
     "Nie pracują",
     "Urządzenia, które mają stale pracować",
-    "Czas postoju: {n}"
+    "Czas postoju: {n}",
+    "Przywróć układ kafelków"
   ]
 }

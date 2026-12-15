@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.19.57
+
+- PL: **Wirtualne urządzenia w „Dostosuj” pokoju (#221):** przyciski „Dodaj wirtualne urządzenie”, edycja wirtualnego urządzenia i przycisk przywracania ukrytego kafelka wirtualnego znowu działają. Gdy jedyną zmianą w pokoju jest ukryty kafelek wirtualny, pojawia się też „Przywróć domyślne”.
+- EN: **Virtual devices in room Customise (#221):** the "Add virtual device" button, editing a virtual device and the button that shows a hidden virtual device tile work again. When the only change in a room is a hidden virtual device tile, "Restore defaults" now shows too.
+- PL: **Piętra w Pokojach i Roletach:** kolejność pięter wykrytych z Home Assistanta zostaje po zmianie nazwy piętra (Aura zapamiętuje piętro po jego ID). Dotychczasowa kolejność przenosi się sama.
+- EN: **Floors in Rooms and Covers:** the order of floors found in Home Assistant stays when you rename a floor (Aura now remembers a floor by its ID). Your current order carries over.
+- PL: **Kolejność sekcji:** sekcja, która chwilowo nie ma danych (np. urządzenie offline), zachowuje swoje miejsce, gdy przestawiasz pozostałe.
+- EN: **Section order:** a section that is temporarily unavailable (for example an offline device) keeps its place when you reorder the others.
+- PL: **Kopia ustawień ekranu** zapamiętuje też widok Kalendarza (lista albo miesiąc).
+- EN: **Screen settings backup** now also keeps the Calendar view (list or month).
+- PL: Na Domu i w Ochronie przycisk w „Dostosuj” nazywa się teraz „Przywróć układ kafelków”, żeby było jasne, co przywraca.
+- EN: In Home and Security Customise the button is now called "Reset tile layout", so it is clear what it resets.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.56
 
 - PL: **Komunikat „Urządzenie przestało pracować” (#189):** dla urządzeń, które mają pracować bez przerwy, np. pompy przydomowej oczyszczalni albo zamrażarki. W **Ustawienia → Dom → Komunikaty na Domu → Urządzenia, które mają stale pracować** wybierasz ich czujniki mocy, a stuknięcie czasu obok nazwy zmienia go (15 min, 30 min, 1, 3 albo 6 godz.; domyślnie 30 min). Gdy moc spadnie do około 0 W (2 W lub mniej) na dłużej niż ten czas, na Domu pojawia się czerwony komunikat „Ważne”, np. „Nie pracuje: Pompa · 0 W · od 45 min”. Brak odczytu z czujnika nie jest liczony jako postój. Źródło wyłączysz przełącznikiem „Urządzenie przestało pracować”.
