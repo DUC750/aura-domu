@@ -1670,7 +1670,9 @@
     "Nie pracują": "ไม่ทำงาน",
     "Urządzenia, które mają stale pracować": "อุปกรณ์ที่ต้องทำงานตลอดเวลา",
     "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "เซนเซอร์กำลังไฟจากปลั๊กอัจฉริยะหรือมิเตอร์ ข้อความ “สำคัญ” จะแสดงเมื่อกำลังไฟลดลงเหลือประมาณ 0 W นานกว่าเวลาที่อยู่ข้างชื่อ แตะที่เวลาเพื่อเปลี่ยน",
-    "Czas postoju: {n}": "เวลาที่หยุด: {n}"
+    "Czas postoju: {n}": "เวลาที่หยุด: {n}",
+    "Ostatnia zmiana": "เปลี่ยนล่าสุด",
+    "Urządzenie jest niedostępne.": "อุปกรณ์ไม่พร้อมใช้งาน"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

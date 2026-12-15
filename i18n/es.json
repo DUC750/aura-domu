@@ -1670,7 +1670,9 @@
     "Nie pracują": "No funcionan",
     "Urządzenia, które mają stale pracować": "Dispositivos que deben funcionar siempre",
     "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Un sensor de potencia de un enchufe o medidor. Aparece un aviso “Importante” cuando la potencia baja a unos 0 W durante más tiempo del indicado junto al nombre. Toca el tiempo para cambiarlo.",
-    "Czas postoju: {n}": "Tiempo parado: {n}"
+    "Czas postoju: {n}": "Tiempo parado: {n}",
+    "Ostatnia zmiana": "Último cambio",
+    "Urządzenie jest niedostępne.": "El dispositivo no está disponible."
   },
   "demo": {
     "Sufit": "Luz del techo",

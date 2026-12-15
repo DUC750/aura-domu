@@ -1670,7 +1670,9 @@
     "Nie pracują": "Non funzionano",
     "Urządzenia, które mają stale pracować": "Dispositivi che devono funzionare sempre",
     "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Un sensore di potenza da presa smart o contatore. Un avviso “Importante” appare quando la potenza scende a circa 0 W più a lungo del tempo accanto al nome. Tocca il tempo per cambiarlo.",
-    "Czas postoju: {n}": "Tempo di fermo: {n}"
+    "Czas postoju: {n}": "Tempo di fermo: {n}",
+    "Ostatnia zmiana": "Ultima modifica",
+    "Urządzenie jest niedostępne.": "Il dispositivo non è disponibile."
   },
   "demo": {
     "Sufit": "Plafoniera",

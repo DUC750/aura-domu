@@ -1670,7 +1670,9 @@
     "Nie pracują": "Δεν λειτουργούν",
     "Urządzenia, które mają stale pracować": "Συσκευές που πρέπει να λειτουργούν πάντα",
     "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Αισθητήρας ισχύος από έξυπνη πρίζα ή μετρητή. Ειδοποίηση «Σημαντικό» εμφανίζεται όταν η ισχύς πέσει περίπου στα 0 W για περισσότερο από τον χρόνο δίπλα στο όνομα. Πατήστε τον χρόνο για να τον αλλάξετε.",
-    "Czas postoju: {n}": "Χρόνος στάσης: {n}"
+    "Czas postoju: {n}": "Χρόνος στάσης: {n}",
+    "Ostatnia zmiana": "Τελευταία αλλαγή",
+    "Urządzenie jest niedostępne.": "Η συσκευή δεν είναι διαθέσιμη."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

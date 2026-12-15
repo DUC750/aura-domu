@@ -1670,7 +1670,9 @@
     "Nie pracują": "Nem működnek",
     "Urządzenia, które mają stale pracować": "Folyamatosan működő eszközök",
     "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Teljesítményérzékelő okoskonnektorból vagy mérőből. „Fontos” értesítés jelenik meg, ha a teljesítmény a név melletti időnél tovább kb. 0 W-ra esik. Koppints az időre a módosításhoz.",
-    "Czas postoju: {n}": "Állási idő: {n}"
+    "Czas postoju: {n}": "Állási idő: {n}",
+    "Ostatnia zmiana": "Utolsó változás",
+    "Urządzenie jest niedostępne.": "Az eszköz nem érhető el."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

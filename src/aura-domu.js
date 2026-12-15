@@ -1223,6 +1223,15 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .cover-pos::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-8px;border-radius:50%;background:radial-gradient(circle,var(--hot) 0 5px,transparent 6px),var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs)}
 .cover-pos::-moz-range-track{height:12px;border-radius:6px;background:var(--low);box-shadow:var(--sunken-sm)}
 .cover-pos::-moz-range-progress{height:12px;border-radius:6px;background:var(--hot)}
+.aura-dialog .pop-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}.aura-dialog .pop-head h2{margin:0}.aura-dialog .pop-head .ed-sub{margin:2px 0 0}
+.pop-ico{--tc:var(--muted);display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:50%;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-sm);color:var(--tc)}.pop-ico svg{width:24px;height:24px}
+.pop-state{--tc:var(--ink);margin:14px 0 16px;font-size:30px;font-weight:300;letter-spacing:-.02em;color:var(--tc)}
+:is(.pop-ico,.pop-state)[data-tone=good]{--tc:var(--good)}:is(.pop-ico,.pop-state)[data-tone=warn]{--tc:var(--warn)}:is(.pop-ico,.pop-state)[data-tone=bad]{--tc:var(--bad)}:is(.pop-ico,.pop-state)[data-tone=busy],:is(.pop-ico,.pop-state)[data-tone=open]{--tc:var(--accent)}
+.pop-state[data-tone=busy]{animation:pop-busy 1.4s ease-in-out infinite}@keyframes pop-busy{50%{opacity:.55}}
+.aura[data-still] .pop-state{animation:none}
+.pop-controls{display:grid;gap:12px;margin-bottom:16px}.pop-lock-btns{display:flex;flex-wrap:wrap;gap:10px}.pop-lock-btns .mini{flex:1;justify-content:center;min-height:44px}
+.pop-cover-btns{display:flex;gap:12px;justify-content:center}.pop-cover-btns .round{width:52px;height:52px;font-size:16px}
+.pop-info{margin-bottom:6px}.pop-info [data-warn=true] b{color:var(--bad)}
 .cover-pos::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,var(--hot) 0 5px,transparent 6px),var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs)}
 .blind-ctl.has-slider{flex-wrap:wrap;justify-content:space-around;row-gap:12px}.blind-ctl.has-slider .cover-pos{flex:1 1 100%;width:100%}
 .blind-presets{display:flex;flex-wrap:wrap;gap:6px;width:100%}.blind-presets .mini{flex:1 1 0;justify-content:center;min-width:0;padding-inline:6px}.blind-presets .mini.on{color:var(--accent)}
@@ -2040,6 +2049,8 @@ const EN = {
   'Własne komunikaty':'Own notices','Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.':'A sensor or helper from HA, for example "Mail in the box", or a template sensor with a list of notices. The notice shows while it is on or has content.',
   'od {n} min':'for {n} min','Informacja':'Info','Aktualizacje':'Updates','Dostępne aktualizacje: {n}':'Updates available: {n}','Czas komunikatu AGD':'Appliance notice duration','Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.':'How long a finished-program notice stays. Opening the door clears it right away.','Do zamknięcia':'Until dismissed','Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.':'Only for administrators. Tapping opens Settings → Updates.','Ważne':'Important','Wybrane':'Chosen','Ważność: {n}':'Importance: {n}','od {n} godz.':'for {n} h','Usuń komunikat: {n}':'Dismiss notification: {n}','Nie udało się usunąć komunikatu.':'Could not dismiss the notification.',
   'Wygląd':'Appearance','Zaawansowane':'Advanced',
+  // okienko Aura dla zamków i bram
+  'Ostatnia zmiana':'Last changed','Urządzenie jest niedostępne.':'The device is unavailable.',
   'Dodaj kafelek':'Add tile','Ukryte kafelki':'Hidden tiles','Dodatkowe kafelki':'Extra tiles','Ukryj':'Hide',
   'Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.':'Move with arrows, hide or add a custom tile. Saved to your HA account.',
   'Baterie':'Batteries','Tylko gdy słabe':'Only when low','Zawsze (wszystkie)':'Always (all)','Próg słabej baterii':'Low battery threshold',
@@ -6538,6 +6549,7 @@ class AuraDomu extends HTMLElement {
     if (ed.type === 'todo') { this.setHTML('.aura-dialog',this.todoDialog()); return; }
     if (ed.type === 'heatplan') { this.setHTML('.aura-dialog',this.hpDialog()); return; }
     if (ed.type === 'alarmpad') { this.setHTML('.aura-dialog',this.alarmPadDialog()); return; }
+    if (ed.type === 'devpop') { this.setHTML('.aura-dialog',this.devicePopupDialog()); return; }
     if (ed.type === 'securityAction') {
       const row = this.row(ed.id);
       const autoName = row ? this.labelFor(row) : T('Brak encji w HA');
@@ -8951,16 +8963,21 @@ class AuraDomu extends HTMLElement {
   coverTile(item) {
     const row = this.row(item.entity);
     if (!row || this.readOnly(row.id)) return this.entityTile(row,{...item,glyph:'blinds',toggle:false});
+    const on = available(row), gate = ['gate','door'].includes(this.coverKindOf(row,item));
+    const extra = `<span class="entity-extra">${this.coverButtons(row,item)}</span>`;
+    return this.entityTile(row,{...item,glyph:gate ? 'door' : 'blinds',toggle:false,warn:item.warn ?? (!on || gate && row.state !== 'closed')},extra);
+  }
+  // ▲ ■ ▼ bramy/rolety (kafelek i okienko Aura); brama otwiera się dopiero po drugim stuknięciu
+  coverButtons(row,item = {entity:row.id}) {
     const id = escapeHTML(row.id), sf = Number(row.attrs.supported_features), can = bit => !Number.isFinite(sf) || (sf & bit) > 0, on = available(row);
     const pos = row.attrs.current_position != null ? Number(row.attrs.current_position) : null;
     const b = (cmd,label,txt,ok = true) => `<button class="round" data-act="cover" data-cmd="${cmd}" data-id="${id}" aria-label="${escapeHTML(T(label))}" ${!on || !ok || this.pending.has(`${row.id}:${cmd}`) ? 'disabled' : ''}>${txt}</button>`;
-    const gate = ['gate','door'].includes(this.coverKindOf(row,item)), guarded = this.coverGuarded(row,item), armed = this.lockArm === `${row.id}:open`;
+    const guarded = this.coverGuarded(row,item), armed = this.lockArm === `${row.id}:open`;
     const openOk = !(row.state === 'open' && (pos == null || pos >= 100));
     const openBtn = !can(1) ? '' : guarded
       ? `<button class="round${armed ? ' arm' : ''}" data-act="gate-open" data-id="${id}" aria-label="${escapeHTML(T(armed ? 'Stuknij ponownie' : 'Otwórz'))}" title="${escapeHTML(T(armed ? 'Stuknij ponownie' : 'Otwórz'))}" ${!on || !openOk || this.pending.has(`${row.id}:open_cover`) ? 'disabled' : ''}>▲</button>`
       : b('open_cover','Otwórz','▲',openOk);
-    const extra = `<span class="entity-extra">${openBtn}${can(8) ? b('stop_cover','Zatrzymaj','■',['opening','closing'].includes(row.state) || !can(1) || !can(2)) : ''}${can(2) ? b('close_cover','Zamknij','▼',row.state !== 'closed') : ''}</span>`;
-    return this.entityTile(row,{...item,glyph:gate ? 'door' : 'blinds',toggle:false,warn:item.warn ?? (!on || gate && row.state !== 'closed')},extra);
+    return `${openBtn}${can(8) ? b('stop_cover','Zatrzymaj','■',['opening','closing'].includes(row.state) || !can(1) || !can(2)) : ''}${can(2) ? b('close_cover','Zamknij','▼',row.state !== 'closed') : ''}`;
   }
   // zamek: zamknięcie jednym stuknięciem, otwarcie dopiero po drugim (jak tryby ogrzewania)
   lockTile(item) {
@@ -8968,14 +8985,63 @@ class AuraDomu extends HTMLElement {
     if (!row) return this.entityTile(null,item);
     if (row.domain === 'cover') return this.coverTile(item);
     // oba przyciski zawsze widoczne; nieaktywny jest ten, który odpowiada obecnemu stanowi. Odblokowanie: drugie stuknięcie
+    return this.entityTile(row,{...item,glyph:'lock',toggle:false,warn:['unlocked','open','jammed'].includes(row.state)},`<span class="entity-extra lock-btns">${this.lockButtons(row)}</span>`);
+  }
+  // przyciski zamka (kafelek i okienko Aura): oba zawsze widoczne, nieaktywny ten, który odpowiada obecnemu stanowi
+  lockButtons(row) {
     const id = escapeHTML(row.id), st = row.state, armed = this.lockArm === row.id, armedOpen = this.lockArm === `${row.id}#open`, busy = ['locking','unlocking','opening'].includes(st);
     // LockEntityFeature.OPEN (1): zamek umie otworzyć drzwi (zwolnić zapadkę), np. Aqara, Nuki
     const canOpen = (Number(row.attrs.supported_features) & 1) > 0;
     const lockBtn = (cmd,label,off,cls = '') => `<button class="mini${cls}" data-act="lock" data-cmd="${cmd}" data-id="${id}" ${off || this.pending.has(`${row.id}:${cmd}`) ? 'disabled' : ''}>${icon('lock')}${escapeHTML(T(label))}</button>`;
-    const btn = !available(row) || busy ? ''
+    return !available(row) || busy ? ''
       : lockBtn('unlock',armed ? 'Stuknij ponownie' : 'Odblokuj',['unlocked','open'].includes(st),armed ? ' arm' : '') + lockBtn('lock','Zablokuj',st === 'locked')
         + (canOpen ? lockBtn('open',armedOpen ? 'Stuknij ponownie' : 'Otwórz drzwi',st === 'open',armedOpen ? ' arm' : '') : '');
-    return this.entityTile(row,{...item,glyph:'lock',toggle:false,warn:['unlocked','open','jammed'].includes(row.state)},`<span class="entity-extra lock-btns">${btn}</span>`);
+  }
+  // Okienko Aura dla zamków, bram i rolet: stuknięcie kafelka otwiera je zamiast okna „więcej informacji” HA.
+  // `popups: false` w YAML wraca do okna HA; encje tylko do odczytu i stany niedostępne też idą do HA
+  devicePopup(row) {
+    if (!row || this.config?.popups === false || this.readOnly(row.id)) return false;
+    return row.domain === 'lock' || row.domain === 'cover';
+  }
+  // bateria urządzenia, do którego należy encja (czujnik baterii albo binarny „niska bateria”)
+  deviceBatteryRow(id) {
+    const reg = this._hass?.entities || {}, dev = reg[id]?.device_id;
+    if (!dev) return null;
+    return this.getModel().rows.find(r=>reg[r.id]?.device_id === dev && available(r) && (r.domain === 'sensor' && r.attrs.device_class === 'battery' || this.isBinBattery(r))) || null;
+  }
+  devicePopupDialog() {
+    const ed = this.editing, row = this.row(ed.id), close = `<button class="mini" data-act="ed-close">${T('Zamknij')}</button>`;
+    if (!row) return `<h2>${escapeHTML(T('Brak encji w HA'))}</h2><div class="ed-actions">${close}</div>`;
+    const lock = row.domain === 'lock', st = row.state, on = available(row), item = {entity:row.id};
+    const kind = lock ? 'lock' : this.coverKindOf(row,item), gate = ['gate','door','garage'].includes(kind) || ['garage','gate','door'].includes(row.attrs.device_class);
+    const tone = !on || st === 'jammed' ? 'bad' : lock ? (st === 'locked' ? 'good' : ['locking','unlocking','opening'].includes(st) ? 'busy' : 'warn')
+      : ['opening','closing'].includes(st) ? 'busy' : st === 'closed' ? 'good' : gate ? 'warn' : 'open';
+    const glyph = lock ? 'lock' : gate ? 'door' : 'blinds', name = this.labelFor(row);
+    // pokój pod nazwą, chyba że nazwa już go zawiera („Front door · Hall”)
+    const room = row.roomName && row.roomName !== T('Bez pokoju') && !fold(name).includes(fold(this.displayText(row.roomName))) ? this.displayText(row.roomName) : '';
+    const pos = !lock && row.attrs.current_position != null ? Math.max(0,Math.min(100,Number(row.attrs.current_position))) : null;
+    let controls = '';
+    if (lock) controls = `<div class="pop-lock-btns">${this.lockButtons(row)}</div>`;
+    else {
+      const sf = Number(row.attrs.supported_features), can = bit => !Number.isFinite(sf) || (sf & bit) > 0;
+      const slider = can(4) && on ? `<input class="cover-pos" type="range" min="0" max="100" step="5" value="${Math.round(pos ?? (st === 'closed' ? 0 : 100))}" style="--pos:${Math.round(pos ?? (st === 'closed' ? 0 : 100))}" data-id="${escapeHTML(row.id)}" aria-label="${escapeHTML(T('Pozycja'))} · ${escapeHTML(this.labelFor(row))}">` : '';
+      const presets = can(4) && on ? this.coverPresets(row.id) : [];
+      const presetRow = presets.length ? `<div class="blind-presets">${presets.map(p=>`<button class="mini${pos != null && Math.round(pos) === p ? ' on' : ''}" data-act="cover-preset" data-id="${escapeHTML(row.id)}" data-val="${p}" aria-label="${escapeHTML(T('Pozycja'))} ${p}%" ${this.pending.has(`${row.id}:set_cover_position`) ? 'disabled' : ''}>${p}%</button>`).join('')}</div>` : '';
+      controls = `${slider ? `<div class="blind-ctl has-slider">${slider}</div>` : ''}${presetRow}<div class="pop-cover-btns">${this.coverButtons(row,item)}</div>`;
+    }
+    const bat = this.deviceBatteryRow(row.id), at = Date.parse(this._hass?.states?.[row.id]?.last_changed || '');
+    const tz = this._hass?.config?.time_zone, day = d => new Intl.DateTimeFormat('en-CA',{timeZone:tz}).format(d);
+    const since = !Number.isFinite(at) ? '' : day(new Date(at)) === day(new Date()) ? this.time(at) : new Intl.DateTimeFormat(loc(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:tz}).format(at);
+    const info = [
+      pos != null && [T('Pozycja'),`${Math.round(pos)}%`],
+      since && [T('Ostatnia zmiana'),since],
+      bat && [T('Bateria'),this.batteryText(bat),this.batteryWeak(bat)],
+    ].filter(Boolean);
+    return `<div class="pop-head"><span class="pop-ico" data-tone="${tone}">${icon(glyph)}</span><div><h2>${escapeHTML(name)}</h2>${room ? `<p class="ed-sub">${escapeHTML(room)}</p>` : ''}</div></div>
+      <div class="pop-state" data-tone="${tone}" aria-live="polite">${escapeHTML(this.stateText(row))}</div>
+      ${on ? `<div class="pop-controls">${controls}</div>` : `<p class="note-line">${escapeHTML(T('Urządzenie jest niedostępne.'))}</p>`}
+      ${info.length ? `<div class="device-rows pop-info">${info.map(([k,v,warn])=>`<div${warn ? ' data-warn="true"' : ''}><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`).join('')}</div>` : ''}
+      <div class="ed-actions"><button class="mini" data-act="ed-ha" data-val="${escapeHTML(row.id)}">${icon('settings')}${T('Szczegóły w Home Assistant')}</button>${close}</div>`;
   }
   // #15: kod potrzebny, gdy centrala ma code_format: zawsze przy rozbrajaniu, przy uzbrajaniu chyba że code_arm_required = false
   alarmNeedsCode(row,service) { return Boolean(row?.attrs?.code_format) && (service === 'alarm_disarm' || row.attrs.code_arm_required !== false); }
@@ -15024,7 +15090,7 @@ class AuraDomu extends HTMLElement {
       this.openEditor({type:'virtual-backup',scope:this.virtualEditorScope(),base:this.virtualRecords,text:JSON.stringify({v:1,devices:this.virtualDefinitions},null,2)});
       return;
     }
-    if (act === 'ed-ha') { const id = button.dataset.val || this.editing?.id; this.$('.aura-dialog').close(); if (id) this.details(id); }
+    if (act === 'ed-ha') { const id = button.dataset.val || this.editing?.id; this.$('.aura-dialog').close(); if (id) this.details(id,true); }
     if (act && act.startsWith('ed-') && this.editing) this.editorAction(act,button.dataset.val);
     if (act === 'tab-toggle') this.toggleTab(button.dataset.tab);
     if (act === 'tab-up' || act === 'tab-down') this.moveTab(act,button.dataset.val);
@@ -15241,7 +15307,8 @@ class AuraDomu extends HTMLElement {
     return tab ? this.tabLabel(tab) : T(groups[group]?.label || HOME_CARDS[group]?.[1] || group);
   }
 
-  details(id) {
+  details(id,ha = false) {
+    if (!ha && this.devicePopup(this.row(id))) { this.openEditor({type:'devpop',id}); return; }
     if (this.config?.demo) {
       const row = this.row(id);
       if (!row) return;

@@ -1674,7 +1674,9 @@
     "Nie pracują": "Nepracujú",
     "Urządzenia, które mają stale pracować": "Zariadenia, ktoré majú bežať stále",
     "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Senzor výkonu zo zásuvky alebo merača. Oznámenie „Dôležité” sa zobrazí, keď výkon klesne približne na 0 W dlhšie, než je čas pri názve. Ťuknutím na čas ho zmeníte.",
-    "Czas postoju: {n}": "Čas státia: {n}"
+    "Czas postoju: {n}": "Čas státia: {n}",
+    "Ostatnia zmiana": "Posledná zmena",
+    "Urządzenie jest niedostępne.": "Zariadenie nie je dostupné."
   },
   "demo": {
     "Sufit": "Stropné svetlo",
