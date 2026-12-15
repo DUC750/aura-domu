@@ -1672,7 +1672,13 @@
     "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Een vermogenssensor van een slimme stekker of meter. Een melding „Belangrijk” verschijnt als het vermogen langer dan de tijd naast de naam tot ongeveer 0 W daalt. Tik op de tijd om die te wijzigen.",
     "Czas postoju: {n}": "Stilstandtijd: {n}",
     "Ostatnia zmiana": "Laatst gewijzigd",
-    "Urządzenie jest niedostępne.": "Het apparaat is niet beschikbaar."
+    "Urządzenie jest niedostępne.": "Het apparaat is niet beschikbaar.",
+    "Brak położenia z GPS.": "Geen GPS-locatie.",
+    "Ostatnia lokalizacja": "Locatie bijgewerkt",
+    "Dokładność": "Nauwkeurigheid",
+    "Otwórz mapę": "Kaart openen",
+    "Adres": "Adres",
+    "Od kiedy": "Sinds"
   },
   "demo": {
     "Sufit": "Plafondlamp",

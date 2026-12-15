@@ -1672,7 +1672,13 @@
     "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Αισθητήρας ισχύος από έξυπνη πρίζα ή μετρητή. Ειδοποίηση «Σημαντικό» εμφανίζεται όταν η ισχύς πέσει περίπου στα 0 W για περισσότερο από τον χρόνο δίπλα στο όνομα. Πατήστε τον χρόνο για να τον αλλάξετε.",
     "Czas postoju: {n}": "Χρόνος στάσης: {n}",
     "Ostatnia zmiana": "Τελευταία αλλαγή",
-    "Urządzenie jest niedostępne.": "Η συσκευή δεν είναι διαθέσιμη."
+    "Urządzenie jest niedostępne.": "Η συσκευή δεν είναι διαθέσιμη.",
+    "Brak położenia z GPS.": "Δεν υπάρχει θέση GPS.",
+    "Ostatnia lokalizacja": "Ενημέρωση θέσης",
+    "Dokładność": "Ακρίβεια",
+    "Otwórz mapę": "Άνοιγμα χάρτη",
+    "Adres": "Διεύθυνση",
+    "Od kiedy": "Από"
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

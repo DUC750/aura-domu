@@ -1676,7 +1676,13 @@
     "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Senzor výkonu ze zásuvky nebo měřiče. Oznámení „Důležité” se objeví, když výkon klesne zhruba na 0 W déle, než je čas u názvu. Klepnutím na čas ho změníte.",
     "Czas postoju: {n}": "Doba stání: {n}",
     "Ostatnia zmiana": "Poslední změna",
-    "Urządzenie jest niedostępne.": "Zařízení není dostupné."
+    "Urządzenie jest niedostępne.": "Zařízení není dostupné.",
+    "Brak położenia z GPS.": "Žádná poloha z GPS.",
+    "Ostatnia lokalizacja": "Poloha aktualizována",
+    "Dokładność": "Přesnost",
+    "Otwórz mapę": "Otevřít mapu",
+    "Adres": "Adresa",
+    "Od kiedy": "Od"
   },
   "demo": {
     "Sufit": "Stropní světlo",

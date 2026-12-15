@@ -1672,7 +1672,13 @@
     "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Um sensor de potência de uma tomada ou contador. Aparece um aviso “Importante” quando a potência desce para cerca de 0 W por mais tempo do que o indicado junto ao nome. Toque no tempo para o mudar.",
     "Czas postoju: {n}": "Tempo parado: {n}",
     "Ostatnia zmiana": "Última alteração",
-    "Urządzenie jest niedostępne.": "O dispositivo não está disponível."
+    "Urządzenie jest niedostępne.": "O dispositivo não está disponível.",
+    "Brak położenia z GPS.": "Sem localização GPS.",
+    "Ostatnia lokalizacja": "Localização atualizada",
+    "Dokładność": "Precisão",
+    "Otwórz mapę": "Abrir mapa",
+    "Adres": "Endereço",
+    "Od kiedy": "Desde"
   },
   "demo": {
     "Sufit": "Luz do teto",

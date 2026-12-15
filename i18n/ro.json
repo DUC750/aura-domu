@@ -1673,7 +1673,13 @@
     "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Un senzor de putere de la o priză inteligentă sau un contor. Un mesaj „Important” apare când puterea scade la aproximativ 0 W mai mult decât timpul de lângă nume. Atinge timpul pentru a-l schimba.",
     "Czas postoju: {n}": "Timp de oprire: {n}",
     "Ostatnia zmiana": "Ultima modificare",
-    "Urządzenie jest niedostępne.": "Dispozitivul nu este disponibil."
+    "Urządzenie jest niedostępne.": "Dispozitivul nu este disponibil.",
+    "Brak położenia z GPS.": "Nicio locație GPS.",
+    "Ostatnia lokalizacja": "Locație actualizată",
+    "Dokładność": "Precizie",
+    "Otwórz mapę": "Deschide harta",
+    "Adres": "Adresă",
+    "Od kiedy": "De la"
   },
   "demo": {
     "Sufit": "Plafonieră",

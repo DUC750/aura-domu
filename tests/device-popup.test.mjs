@@ -122,3 +122,29 @@ test('a gate slides sideways, so its buttons are ◀ (open) ■ ▶ (close), til
   assert.match(gate, /data-cmd="close_cover"[^>]*>▶</);
   assert.match(c.coverButtons(c.row('cover.garage_door')), /data-act="gate-open"[^>]*>▲<[\s\S]*data-cmd="close_cover"[^>]*>▼</);
 });
+
+test('person popup: where they are on a map (person or phone GPS), zones, accuracy, since, phone battery; no GPS = no map', () => {
+  const {c, html} = card([
+    {id:'zone.home', name:'Home', state:'1', attrs:{latitude:52.0, longitude:5.0, radius:100}},
+    {id:'person.anna', name:'Anna', state:'not_home', attrs:{latitude:52.003, longitude:5.004, gps_accuracy:25, device_trackers:['device_tracker.anna_phone']}},
+    {id:'device_tracker.anna_phone', name:'Anna phone', state:'not_home', attrs:{source_type:'gps', latitude:52.003, longitude:5.004, battery_level:41}},
+    {id:'person.tom', name:'Tom', state:'home', attrs:{}},
+  ]);
+  c.details('person.anna');
+  assert.deepEqual({...c.editing}, {type:'devpop', id:'person.anna'});
+  const out = html['.aura-dialog'];
+  assert.match(out, /<div class="pop-state" data-tone="open"[^>]*>Away<\/div>/);
+  assert.match(out, /<div class="pop-map"[^>]*><div class="pm-tiles"[^>]*>(<img src="https:\/\/basemaps\.cartocdn\.com\/light_all\/15\/\d+\/\d+\.png"[^>]*>){9}/);
+  assert.match(out, /class="pm-zone home"/, 'the home zone is drawn when it is near');
+  assert.match(out, /class="pm-acc"/);
+  assert.match(text(out), /Accuracy ± 25 m/);
+  assert.match(out, /href="https:\/\/www\.openstreetmap\.org\/\?mlat=52\.003000&amp;mlon=5\.004000/);
+  c.openEditor({type:'devpop', id:'person.tom'});
+  assert.match(html['.aura-dialog'], /pop-state" data-tone="good"[^>]*>Home</);
+  assert.match(html['.aura-dialog'], /class="note-line pop-nomap"/);
+  assert.doesNotMatch(html['.aura-dialog'], /pop-map/);
+  // own tile server
+  const own = card([{id:'person.anna', name:'Anna', state:'home', attrs:{latitude:52, longitude:5}}], {map_tiles:'https://tiles.example/{z}/{x}/{y}.png'});
+  own.c.details('person.anna');
+  assert.match(own.html['.aura-dialog'], /src="https:\/\/tiles\.example\/15\//);
+});

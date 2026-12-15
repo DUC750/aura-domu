@@ -1672,7 +1672,13 @@
     "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "En effektsensor fra et smartstik eller en måler. En „Vigtigt”-besked vises, når effekten falder til omkring 0 W i længere tid end tiden ved navnet. Tryk på tiden for at ændre den.",
     "Czas postoju: {n}": "Stoptid: {n}",
     "Ostatnia zmiana": "Sidst ændret",
-    "Urządzenie jest niedostępne.": "Enheden er ikke tilgængelig."
+    "Urządzenie jest niedostępne.": "Enheden er ikke tilgængelig.",
+    "Brak położenia z GPS.": "Ingen GPS-position.",
+    "Ostatnia lokalizacja": "Position opdateret",
+    "Dokładność": "Nøjagtighed",
+    "Otwórz mapę": "Åbn kort",
+    "Adres": "Adresse",
+    "Od kiedy": "Siden"
   },
   "demo": {
     "Sufit": "Loftlys",

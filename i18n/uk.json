@@ -1676,7 +1676,13 @@
     "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Датчик потужності з розетки або лічильника. Сповіщення «Важливо» з’являється, коли потужність падає приблизно до 0 Вт довше за час біля назви. Торкніться часу, щоб змінити його.",
     "Czas postoju: {n}": "Час простою: {n}",
     "Ostatnia zmiana": "Остання зміна",
-    "Urządzenie jest niedostępne.": "Пристрій недоступний."
+    "Urządzenie jest niedostępne.": "Пристрій недоступний.",
+    "Brak położenia z GPS.": "Немає GPS-місцезнаходження.",
+    "Ostatnia lokalizacja": "Місцезнаходження оновлено",
+    "Dokładność": "Точність",
+    "Otwórz mapę": "Відкрити мапу",
+    "Adres": "Адреса",
+    "Od kiedy": "З"
   },
   "demo": {
     "Sufit": "Стельове світло",

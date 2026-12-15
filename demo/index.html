@@ -98,10 +98,13 @@ put('cover.sypialnia_roleta', 'closed', {friendly_name: L('Roleta', 'Blind'), de
 put('cover.dziecko_roleta', 'open', {friendly_name: L('Roleta', 'Blind'), device_class: 'blind', current_position: 35, supported_features: 15});
 put('cover.brama', 'closed', {friendly_name: L('Brama wjazdowa', 'Driveway gate'), device_class: 'gate', supported_features: 11});
 put('lock.drzwi_wejsciowe', 'locked', {friendly_name: L('Drzwi wejściowe', 'Front door'), supported_features: 1});
-put('person.ania', 'home', {friendly_name: L('Ania', 'Anna'), device_trackers: ['device_tracker.telefon_ani']});
-put('person.tomek', 'home', {friendly_name: L('Tomek', 'Tom'), device_trackers: ['device_tracker.telefon_tomka']});
+// demo: strefy i położenie z GPS do okienka osoby z mapą
+put('zone.home', 'zoning', {friendly_name: L('Dom', 'Home'), latitude: 50.0614, longitude: 19.9372, radius: 90});
+put('zone.praca', '1', {friendly_name: L('Praca', 'Work'), latitude: 50.0672, longitude: 19.9461, radius: 120});
+put('person.ania', 'home', {friendly_name: L('Ania', 'Anna'), device_trackers: ['device_tracker.telefon_ani'], latitude: 50.06148, longitude: 19.93735, gps_accuracy: 14});
+put('person.tomek', 'home', {friendly_name: L('Tomek', 'Tom'), device_trackers: ['device_tracker.telefon_tomka'], latitude: 50.06125, longitude: 19.93695, gps_accuracy: 22});
 put('person.zosia', 'home', {friendly_name: L('Zosia', 'Sophie')});
-put('person.babcia', L('Praca', 'Work'), {friendly_name: L('Babcia', 'Grandma'), device_trackers: ['device_tracker.telefon_babci']});
+put('person.babcia', L('Praca', 'Work'), {friendly_name: L('Babcia', 'Grandma'), device_trackers: ['device_tracker.telefon_babci'], latitude: 50.06705, longitude: 19.94585, gps_accuracy: 35});
 // --- telefony z aplikacją Home Assistant (zakładka Osoby): bateria, stan ładowania, adres z geokodowania ---
 const countryName = lang === 'pl' ? 'Polska' : new Intl.DisplayNames([lang], {type:'region'}).of('GB');
 const geo = (id, street, no, city, country) => put(id, `${street} ${no}, ${city}, ${country}`, {friendly_name: L('Lokalizacja', 'Geocoded location'), Thoroughfare: street, 'Sub Thoroughfare': no, Locality: city, Country: country});

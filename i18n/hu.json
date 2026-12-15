@@ -1672,7 +1672,13 @@
     "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Teljesítményérzékelő okoskonnektorból vagy mérőből. „Fontos” értesítés jelenik meg, ha a teljesítmény a név melletti időnél tovább kb. 0 W-ra esik. Koppints az időre a módosításhoz.",
     "Czas postoju: {n}": "Állási idő: {n}",
     "Ostatnia zmiana": "Utolsó változás",
-    "Urządzenie jest niedostępne.": "Az eszköz nem érhető el."
+    "Urządzenie jest niedostępne.": "Az eszköz nem érhető el.",
+    "Brak położenia z GPS.": "Nincs GPS-hely.",
+    "Ostatnia lokalizacja": "Hely frissítve",
+    "Dokładność": "Pontosság",
+    "Otwórz mapę": "Térkép megnyitása",
+    "Adres": "Cím",
+    "Od kiedy": "Mióta"
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

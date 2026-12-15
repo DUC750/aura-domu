@@ -1672,7 +1672,13 @@
     "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "เซนเซอร์กำลังไฟจากปลั๊กอัจฉริยะหรือมิเตอร์ ข้อความ “สำคัญ” จะแสดงเมื่อกำลังไฟลดลงเหลือประมาณ 0 W นานกว่าเวลาที่อยู่ข้างชื่อ แตะที่เวลาเพื่อเปลี่ยน",
     "Czas postoju: {n}": "เวลาที่หยุด: {n}",
     "Ostatnia zmiana": "เปลี่ยนล่าสุด",
-    "Urządzenie jest niedostępne.": "อุปกรณ์ไม่พร้อมใช้งาน"
+    "Urządzenie jest niedostępne.": "อุปกรณ์ไม่พร้อมใช้งาน",
+    "Brak położenia z GPS.": "ไม่มีตำแหน่ง GPS",
+    "Ostatnia lokalizacja": "อัปเดตตำแหน่ง",
+    "Dokładność": "ความแม่นยำ",
+    "Otwórz mapę": "เปิดแผนที่",
+    "Adres": "ที่อยู่",
+    "Od kiedy": "ตั้งแต่"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

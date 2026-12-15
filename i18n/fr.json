@@ -1672,7 +1672,13 @@
     "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Un capteur de puissance d’une prise ou d’un compteur. Un avis « Important » apparaît quand la puissance tombe à environ 0 W plus longtemps que la durée à côté du nom. Touchez la durée pour la changer.",
     "Czas postoju: {n}": "Durée d’arrêt : {n}",
     "Ostatnia zmiana": "Dernière modification",
-    "Urządzenie jest niedostępne.": "L’appareil est indisponible."
+    "Urządzenie jest niedostępne.": "L’appareil est indisponible.",
+    "Brak położenia z GPS.": "Pas de position GPS.",
+    "Ostatnia lokalizacja": "Position mise à jour",
+    "Dokładność": "Précision",
+    "Otwórz mapę": "Ouvrir la carte",
+    "Adres": "Adresse",
+    "Od kiedy": "Depuis"
   },
   "demo": {
     "Sufit": "Plafonnier",

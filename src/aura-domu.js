@@ -1277,6 +1277,17 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .pop-scene[data-kind=door]:is([data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-door-run 2.6s ease-in-out infinite}.pop-scene[data-kind=door][data-anim=closing] .ps-move{animation-direction:reverse}@keyframes ps-door-run{from{transform:perspective(260px) rotateY(calc(0 * -68deg))}to{transform:perspective(260px) rotateY(calc(1 * -68deg))}}
 .pop-scene[data-kind=blind]:is([data-anim=change],[data-anim=opening],[data-anim=closing]) .ps-bead{display:none}
 .aura:is([data-still],[data-anim-off]) .pop-scene :is(.ps-move,.ps-swing,.ps-shackle){animation:none!important}
+.pop-map{position:relative;height:230px;margin:2px 0 16px;border-radius:16px;overflow:hidden;background:var(--low);box-shadow:var(--sunken-sm);isolation:isolate}
+.pop-map .pm-tiles{position:absolute;width:768px;height:768px}.pop-map .pm-tiles img{position:absolute;width:256px;height:256px;max-width:none;user-select:none}
+.aura[data-theme=dark] .pop-map .pm-tiles{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.6)}
+.pop-map .pm-zone{position:absolute;left:calc(50% + var(--x));top:calc(50% + var(--y));width:calc(var(--r) * 2);height:calc(var(--r) * 2);transform:translate(-50%,-50%);border-radius:50%;background:color-mix(in srgb,var(--accent) 14%,transparent);border:1.5px solid color-mix(in srgb,var(--accent) 55%,transparent)}
+.pop-map .pm-zone.home{background:color-mix(in srgb,var(--good) 14%,transparent);border-color:color-mix(in srgb,var(--good) 60%,transparent)}
+.pop-map .pm-acc{position:absolute;left:50%;top:50%;width:calc(var(--r) * 2);height:calc(var(--r) * 2);transform:translate(-50%,-50%);border-radius:50%;background:color-mix(in srgb,var(--hot) 16%,transparent);border:1px solid color-mix(in srgb,var(--hot) 45%,transparent)}
+.pop-map .pm-pin{--tc:var(--good);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;overflow:hidden;background:var(--convex);border:3px solid var(--tc);box-shadow:0 4px 14px color-mix(in srgb,var(--ink) 35%,transparent);font-weight:600;color:var(--tc)}
+.pop-map .pm-pin[data-tone=open]{--tc:var(--accent)}.pop-map .pm-pin[data-tone=bad]{--tc:var(--bad)}.pop-map .pm-pin img{width:100%;height:100%;object-fit:cover}
+.pop-map .pm-attr{position:absolute;right:8px;bottom:6px;padding:1px 6px;border-radius:6px;font-size:10px;background:color-mix(in srgb,var(--base) 80%,transparent);color:var(--muted)}
+.pop-nomap{display:flex;align-items:center;gap:8px;margin:0 0 14px}.pop-nomap svg{width:16px;height:16px;flex:none}.aura-dialog a.mini{text-decoration:none;color:inherit}.pop-ico.person-ava{overflow:hidden;font-weight:600;font-size:18px;border:2px solid var(--tc)}.pop-ico.person-ava img{width:100%;height:100%;object-fit:cover}
+.aura-dialog:has(.pop-map){width:min(560px,calc(100vw / var(--aura-zoom,1) - 30px))}
 .pop-cam{position:relative;aspect-ratio:16/9;margin:14px 0 16px;border-radius:16px;overflow:hidden;background:#000;box-shadow:var(--sunken-sm)}
 .pop-cam iframe,.pop-cam img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
 .pop-cam.off{display:grid;place-items:center;align-content:center;gap:8px;background:var(--low);color:var(--muted);font-size:13px}
@@ -2101,6 +2112,7 @@ const EN = {
   'Wygląd':'Appearance','Zaawansowane':'Advanced',
   // okienko Aura dla zamków i bram
   'Ostatnia zmiana':'Last changed','Urządzenie jest niedostępne.':'The device is unavailable.',
+  'Brak położenia z GPS.':'No GPS location.','Ostatnia lokalizacja':'Location updated','Dokładność':'Accuracy','Otwórz mapę':'Open map','Adres':'Address','Od kiedy':'Since',
   'Dodaj kafelek':'Add tile','Ukryte kafelki':'Hidden tiles','Dodatkowe kafelki':'Extra tiles','Ukryj':'Hide',
   'Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.':'Move with arrows, hide or add a custom tile. Saved to your HA account.',
   'Baterie':'Batteries','Tylko gdy słabe':'Only when low','Zawsze (wszystkie)':'Always (all)','Próg słabej baterii':'Low battery threshold',
@@ -9053,7 +9065,7 @@ class AuraDomu extends HTMLElement {
   // `popups: false` w YAML wraca do okna HA; encje tylko do odczytu i stany niedostępne też idą do HA
   devicePopup(row) {
     if (!row || this.config?.popups === false || this.readOnly(row.id)) return false;
-    return ['lock','cover','camera'].includes(row.domain);
+    return ['lock','cover','camera','person','device_tracker'].includes(row.domain);
   }
   // ruch rysunku w okienku: o = położenie 0–1, from = poprzednie. Przy zmianie stanu rysunek raz przechodzi ze starego
   // położenia do nowego; w trakcie ruchu (dir: 'opening' / 'closing') chodzi w kółko w tę stronę
@@ -9108,11 +9120,68 @@ class AuraDomu extends HTMLElement {
     if (!dev) return null;
     return this.getModel().rows.find(r=>reg[r.id]?.device_id === dev && available(r) && (r.domain === 'sensor' && r.attrs.device_class === 'battery' || this.isBinBattery(r))) || null;
   }
+  // mapa w okienku osoby: kafelki OpenStreetMap (CARTO, jak mapa w HA) 3×3 wokół punktu, znacznik ze zdjęciem, krąg dokładności GPS
+  // i strefy HA w zasięgu. `map_tiles` w YAML wskazuje inny serwer kafelków ({z}/{x}/{y}); w ciemnym motywie kafelki są odwrócone
+  popMap(lat,lon,{acc = 0,pic = '',initial = '',tone = 'good'} = {}) {
+    const z = 15, n = 2 ** z, rad = Math.PI / 180;
+    const xf = (lon + 180) / 360 * n, yf = (1 - Math.log(Math.tan(lat * rad) + 1 / Math.cos(lat * rad)) / Math.PI) / 2 * n;
+    const tx = Math.floor(xf), ty = Math.floor(yf), fx = (xf - tx) * 256, fy = (yf - ty) * 256;
+    const tpl = typeof this.config?.map_tiles === 'string' && /^(https?:\/\/|\.?\/)[^\s"'<>]*\{z\}[^\s"'<>]*\{x\}[^\s"'<>]*\{y\}/.test(this.config.map_tiles) ? this.config.map_tiles : 'https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png';
+    const tiles = [];
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const url = tpl.replace('{z}',z).replace('{x}',((tx + dx) % n + n) % n).replace('{y}',ty + dy);
+      tiles.push(`<img src="${escapeHTML(url)}" alt="" loading="lazy" style="left:${(dx + 1) * 256}px;top:${(dy + 1) * 256}px" onerror="this.style.visibility='hidden'">`);
+    }
+    const mpp = 156543.03392 * Math.cos(lat * rad) / n, px = m => Math.max(0,m / mpp);
+    const zones = Object.values(this._hass?.states || {}).filter(s=>s.entity_id?.startsWith('zone.') && !s.attributes?.passive).map(s=>{
+      const a = s.attributes, zl = Number(a.latitude), zo = Number(a.longitude), r = Number(a.radius);
+      if (![zl,zo,r].every(Number.isFinite)) return '';
+      const zx = (zo + 180) / 360 * n, zy = (1 - Math.log(Math.tan(zl * rad) + 1 / Math.cos(zl * rad)) / Math.PI) / 2 * n;
+      const ox = (zx - xf) * 256, oy = (zy - yf) * 256, rr = px(r);
+      if (Math.abs(ox) - rr > 400 || Math.abs(oy) - rr > 300) return '';
+      return `<i class="pm-zone${s.entity_id === 'zone.home' ? ' home' : ''}" style="--x:${ox.toFixed(1)}px;--y:${oy.toFixed(1)}px;--r:${Math.max(6,rr).toFixed(1)}px"></i>`;
+    }).join('');
+    const ring = acc > 0 ? `<i class="pm-acc" style="--r:${Math.max(8,Math.min(px(acc),200)).toFixed(1)}px"></i>` : '';
+    const pin = `<span class="pm-pin" data-tone="${tone}">${pic ? `<img src="${escapeHTML(pic)}" alt="" onerror="this.remove()">` : escapeHTML(initial)}</span>`;
+    const attr = tpl.includes('cartocdn') ? '© OpenStreetMap · © CARTO' : '© OpenStreetMap';
+    return `<div class="pop-map" aria-hidden="true"><div class="pm-tiles" style="left:calc(50% - ${(256 + fx).toFixed(1)}px);top:calc(50% - ${(256 + fy).toFixed(1)}px)">${tiles.join('')}</div>${zones}${ring}${pin}<small class="pm-attr">${attr}</small></div>`;
+  }
+  // okienko osoby (Osoby, Dom) i lokalizatora zwierzaka: gdzie jest teraz na mapie, od kiedy, dokładność, bateria telefonu
+  personPopupDialog(row,x,close) {
+    const p = row.domain === 'person' ? this.personCards().find(c=>c.row.id === row.id) : this.petCards().find(c=>c.row.id === row.id || c.tracker === row.id);
+    const name = p?.name || this.labelFor(row), pic = p?.picture || safePic(row.attrs.entity_picture);
+    const home = this.atHome(row), tone = !available(row) ? 'bad' : home ? 'good' : 'open';
+    const where = row.domain === 'person' ? this.personWhere(row) : this.stateText(row);
+    // współrzędne osoby, a bez nich z jej telefonu (trackera)
+    const geo = [row,this.row(p?.tracker)].find(r=>r && Number.isFinite(Number(r.attrs.latitude)) && Number.isFinite(Number(r.attrs.longitude)));
+    const lat = Number(geo?.attrs.latitude), lon = Number(geo?.attrs.longitude), acc = Number(geo?.attrs.gps_accuracy) || 0;
+    const map = geo ? this.popMap(lat,lon,{acc,pic,initial:String(name).trim().charAt(0).toUpperCase(),tone}) : `<p class="note-line pop-nomap">${icon('pin')}${escapeHTML(T('Brak położenia z GPS.'))}</p>`;
+    const at = Date.parse(this._hass?.states?.[row.id]?.last_changed || ''), seen = Date.parse(this._hass?.states?.[geo?.id]?.last_updated || '');
+    const when = t => { if (!Number.isFinite(t)) return ''; const tz = this._hass?.config?.time_zone, day = d => new Intl.DateTimeFormat('en-CA',{timeZone:tz}).format(d); return day(new Date(t)) === day(new Date()) ? this.time(t) : new Intl.DateTimeFormat(loc(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:tz}).format(t); };
+    const devBat = row.domain === 'person' ? null : this.deviceBatteryRow(row.id);
+    const bat = p && row.domain === 'person' ? this.personBattery(p) : devBat && !this.isBinBattery(devBat) ? {pct:Number(devBat.state)} : Number.isFinite(Number(row.attrs.battery_level)) ? {pct:Number(row.attrs.battery_level)} : null;
+    // adres tylko tam, gdzie Aura i tak go pokazuje (Ustawienia albo `persons_address`): tablet na ścianie widzą goście
+    const ad = p && row.domain === 'person' && this.personAddressOn(p.item) && p.location ? this.personAddress(p) : null;
+    const info = [
+      ad && (ad.city || ad.street) && [T('Adres'),[ad.street,ad.city].filter(Boolean).join(', ')],
+      Number.isFinite(at) && [T('Od kiedy'),when(at)],
+      Number.isFinite(seen) && geo && [T('Ostatnia lokalizacja'),when(seen)],
+      acc > 0 && geo && [T('Dokładność'),`± ${format(Math.round(acc))} m`],
+      bat && Number.isFinite(bat.pct) && [T('Bateria'),`${Math.round(bat.pct)}%`,bat.pct <= 15],
+    ].filter(Boolean);
+    const maps = geo ? `<a class="mini" href="https://www.openstreetmap.org/?mlat=${lat.toFixed(6)}&amp;mlon=${lon.toFixed(6)}#map=17/${lat.toFixed(6)}/${lon.toFixed(6)}" target="_blank" rel="noopener noreferrer">${icon('pin')}${escapeHTML(T('Otwórz mapę'))}</a>` : '';
+    return `${x}<div class="pop-head" tabindex="-1" autofocus><span class="pop-ico person-ava" data-tone="${tone}">${pic ? `<img src="${escapeHTML(pic)}" alt="" onerror="this.remove()">` : escapeHTML(String(name).trim().charAt(0).toUpperCase())}</span><div><h2>${escapeHTML(name)}</h2></div></div>
+      <div class="pop-state" data-tone="${tone}" aria-live="polite">${escapeHTML(where)}</div>
+      ${map}
+      ${info.length ? `<div class="device-rows pop-info">${info.map(([k,v,warn])=>`<div${warn ? ' data-warn="true"' : ''}><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`).join('')}</div>` : ''}
+      <div class="ed-actions">${maps}<button class="mini" data-act="ed-ha" data-val="${escapeHTML(row.id)}">${icon('settings')}${T('Szczegóły w Home Assistant')}</button>${close}</div>`;
+  }
   devicePopupDialog() {
     const ed = this.editing, row = this.row(ed.id), close = `<button class="mini" data-act="ed-close">${T('Zamknij')}</button>`;
     // × w prawym górnym rogu, jak w oknach Home Assistanta
     const x = `<button class="round pop-x" data-act="ed-close" aria-label="${escapeHTML(T('Zamknij'))}" title="${escapeHTML(T('Zamknij'))}">${icon('cross')}</button>`;
     if (!row) return `<h2>${escapeHTML(T('Brak encji w HA'))}</h2><div class="ed-actions">${close}</div>`;
+    if (['person','device_tracker'].includes(row.domain)) return this.personPopupDialog(row,x,close);
     if (row.domain === 'camera') {
       const room = row.roomName && row.roomName !== T('Bez pokoju') && !fold(this.labelFor(row)).includes(fold(this.displayText(row.roomName))) ? this.displayText(row.roomName) : '';
       return `${x}<div class="pop-head" tabindex="-1" autofocus><span class="pop-ico">${icon('shield')}</span><div><h2>${escapeHTML(this.labelFor(row))}</h2><p class="ed-sub">${escapeHTML([room,this.stateText(row)].filter(Boolean).join(' · '))}</p></div></div>
