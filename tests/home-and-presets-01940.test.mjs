@@ -6,7 +6,7 @@ import {makeHass} from './fixtures.mjs';
 test('#149: scena Domu z prognozą daje szerszą lewą kolumnę na pigułki mediów obok siebie', () => {
   const {run} = loadCard();
   const css = run('AURA_CSS');
-  assert.match(css, /\.stage:is\(\[data-forecast\],\[data-notices\]\)\{grid-template-columns:minmax\(275px,1\.12fr\) auto minmax\(210px,\.78fr\)/);
+  assert.match(css, /\.stage:is\(\[data-forecast\],\[data-notices\]\)\{grid-template-columns:minmax\(275px,1\.12fr\) var\(--stage-slot-width,auto\) minmax\(210px,\.78fr\)/);
   assert.match(css, /#summary\{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px;width:100%/);
 });
 

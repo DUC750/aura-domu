@@ -162,7 +162,7 @@ button.state-chip{cursor:pointer;font:inherit;font-size:11px;min-height:28px}
 .weather{display:flex;align-items:center;gap:8px}
 .weather svg{width:16px;height:16px;color:var(--signal)}
 .weather:empty{display:none}
-.stage:is([data-forecast],[data-notices]){grid-template-columns:minmax(275px,1.12fr) auto minmax(210px,.78fr);column-gap:12px}
+.stage:is([data-forecast],[data-notices]){grid-template-columns:minmax(275px,1.12fr) var(--stage-slot-width,auto) minmax(210px,.78fr);column-gap:12px}
 .stage:is([data-forecast],[data-notices]) .stage-copy{padding:34px 0 68px clamp(24px,3vw,41px)}
 .stage:is([data-forecast],[data-notices]) .clock{font-size:clamp(54px,7.6vw,102px)}
 .stage-forecast{position:relative;z-index:2;align-self:center;justify-self:start;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(50px,64px);gap:6px;padding:0 6px 96px;background:none;border:0;box-shadow:none;border-radius:16px;text-align:center;min-width:0;max-width:100%}
@@ -181,7 +181,8 @@ button.state-chip{cursor:pointer;font:inherit;font-size:11px;min-height:28px}
 .sf-temps{display:flex;flex-direction:column;align-items:center;gap:1px;font-variant-numeric:tabular-nums;line-height:1.18}
 .sf-hi{font-size:14.5px;font-weight:600;color:var(--ink)}
 .sf-lo{font-size:12px;font-weight:450;color:var(--muted)}
-.stage-notices{position:relative;z-index:2;align-self:center;justify-self:start;display:flex;flex-direction:column;gap:8px;width:min(360px,100%);padding:12px 4px 58px;min-width:0}
+.stage[data-notices]{--stage-slot-width:min(32%,360px)}
+.stage-notices{position:relative;z-index:2;align-self:center;justify-self:start;display:flex;flex-direction:column;gap:8px;width:100%;padding:12px 4px 58px;min-width:0}
 .stage-notices .sn{width:100%;min-width:0;animation:rise .28s ease both}
 .stage-notices[data-count='1'] .sn{min-height:76px;padding:14px 14px 14px 16px;gap:13px;border-radius:20px}
 .stage-notices[data-count='1'] .notice-ico{width:40px;height:40px;border-radius:13px}
@@ -1332,13 +1333,14 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 }
 @media(min-width:951px){
   .aura[data-fit] .stage:is([data-forecast],[data-notices]) .clock{font-size:clamp(46px,min(7.6vw,calc(var(--stage-h) * .27)),102px)}
-  .aura[data-short] .stage:is([data-forecast],[data-notices]){grid-template-columns:minmax(250px,1.12fr) auto minmax(165px,.72fr)}
+  .aura[data-short] .stage:is([data-forecast],[data-notices]){grid-template-columns:minmax(250px,1.12fr) var(--stage-slot-width,auto) minmax(165px,.72fr)}
   .aura[data-short] .stage:is([data-forecast],[data-notices]) .stage-copy{padding:14px 0 52px 32px}
   .aura[data-short] .stage-forecast{grid-auto-columns:minmax(44px,56px);gap:4px;padding:0 4px 68px;--sf-cy:42px}
   .aura[data-short] .stage-forecast .wx-ico{width:32px;height:32px}
   .aura[data-short] .stage-forecast .sf-day{gap:4px}
-  .aura[data-short] .stage-notices{width:min(330px,100%);padding:8px 4px 48px;gap:5px}
-  .aura[data-mini] .stage:is([data-forecast],[data-notices]){grid-template-columns:minmax(265px,1.12fr) auto minmax(140px,.68fr)}
+  .aura[data-short] .stage[data-notices]{--stage-slot-width:min(32%,330px)}
+  .aura[data-short] .stage-notices{padding:8px 4px 48px;gap:5px}
+  .aura[data-mini] .stage:is([data-forecast],[data-notices]){grid-template-columns:minmax(265px,1.12fr) var(--stage-slot-width,auto) minmax(140px,.68fr)}
   .aura[data-mini] .stage:is([data-forecast],[data-notices]) .stage-copy{padding:12px 0 46px 26px}
   .aura[data-mini] .stage:is([data-forecast],[data-notices]) .clock{font-size:58px}
   .aura[data-mini] .stage-forecast{grid-auto-columns:minmax(40px,50px);gap:3px;padding:0 4px 54px;--sf-cy:34px}
@@ -1347,7 +1349,8 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
   .aura[data-mini] .stage-forecast .wx-ico{width:26px;height:26px}
   .aura[data-mini] .stage-forecast .sf-hi{font-size:12.5px}
   .aura[data-mini] .stage-forecast .sf-lo{font-size:10.5px}
-  .aura[data-mini] .stage-notices{width:min(285px,100%);padding:6px 4px 42px;gap:4px}
+  .aura[data-mini] .stage[data-notices]{--stage-slot-width:min(32%,285px)}
+  .aura[data-mini] .stage-notices{padding:6px 4px 42px;gap:4px}
   .aura[data-mini] .stage-notices .sn{min-height:36px;padding:5px 7px 5px 9px;gap:7px;border-radius:13px}
   .aura[data-mini] .stage-notices .notice-ico{width:24px;height:24px;border-radius:8px}
   .aura[data-mini] .stage-notices .notice-ico svg{width:13px;height:13px}
