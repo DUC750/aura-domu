@@ -55,33 +55,45 @@ test('tapping a lock or a cover opens the Aura popup; other devices, read-only o
   assert.deepEqual(ro.events, ['lock.front_door']);
 });
 
-test('lock popup: state, Unlock needs a second tap, Lock is off when locked, Open door when supported, battery of the same device', () => {
+test('lock popup: state, single-tap Unlock and Open door, Lock is off when locked, battery of the same device', async () => {
   const {c, html} = card([LOCK, LOCK_BAT]);
   c.openEditor({type:'devpop', id:'lock.front_door'});
   let out = html['.aura-dialog'];
   assert.match(out, /<div class="pop-state" data-tone="good"[^>]*>Locked<\/div>/);
-  assert.match(out, /data-act="lock" data-cmd="unlock" data-id="lock\.front_door" >/);
-  assert.match(out, /data-act="lock" data-cmd="lock" data-id="lock\.front_door" disabled/);
+  assert.match(out, /data-act="lock" data-cmd="unlock" data-id="lock\.front_door" data-sure="1" >/);
+  assert.match(out, /data-act="lock" data-cmd="lock" data-id="lock\.front_door" data-sure="1" disabled/);
   assert.match(out, /data-cmd="open"/);
   assert.match(text(out), /Battery 15%/);
   assert.match(out, /<div data-warn="true"><span>Battery/, 'a low battery is marked');
   assert.match(out, /data-act="ed-ha" data-val="lock\.front_door"/);
   assert.match(out, /^<button class="round pop-x" data-act="ed-close" aria-label="Close"/, '× in the top-right corner');
   assert.match(out, /<div class="pop-head" data-part="head" tabindex="-1" autofocus>/, 'focus starts on the title, so the × is not highlighted on open');
-  c.lockArm = 'lock.front_door';
-  c.renderEditor();
-  assert.match(html['.aura-dialog'], /class="mini arm" data-act="lock" data-cmd="unlock"/);
+  // single tap in the popup: the buttons say so, and one tap sends the command (the tile keeps two taps)
+  assert.match(out, /class="mini" data-act="lock" data-cmd="unlock" data-id="lock\.front_door" data-sure="1"/);
+  assert.match(out, /data-cmd="open" data-id="lock\.front_door" data-sure="1"/);
+  c.lockArm = 'lock.front_door'; c.renderEditor();
+  assert.doesNotMatch(html['.aura-dialog'], /Tap again|class="mini arm"/, 'no "Tap again" in the popup');
+  c.lockArm = null;
+  const sent = [];
+  c._hass = {...c._hass, callService: async (d, sv, data) => { sent.push(`${d}.${sv}:${data.entity_id}`); }};
+  await c.lockCmd('lock.front_door', 'unlock', true);
+  assert.deepEqual(sent, ['lock.unlock:lock.front_door'], 'one tap unlocks');
+  await c.lockCmd('lock.front_door', 'unlock');
+  assert.deepEqual(sent, ['lock.unlock:lock.front_door'], 'the tile still needs a second tap');
+  clearTimeout(c.lockArmTimer);
+  assert.doesNotMatch(c.lockTile({entity:'lock.front_door'}), /data-sure/);
 });
 
-test('garage popup: guarded ▲ (two taps), ■ ▼, position slider; unavailable shows a note instead of buttons', () => {
+test('garage popup: labelled ▲ Open (one tap), ■ ▼, position slider; unavailable shows a note instead of buttons', () => {
   const {c, html} = card([GARAGE, {id:'cover.gate', name:'Gate', state:'unavailable', attrs:{device_class:'gate'}}]);
   c.openEditor({type:'devpop', id:'cover.garage_door'});
   const out = html['.aura-dialog'];
   assert.match(out, /data-tone="good"[^>]*>Closed</);
-  assert.match(out, /class="mini" data-act="gate-open" data-id="cover\.garage_door"[^>]*><span class="pop-arrow" aria-hidden="true">▲<\/span>Open</, 'labelled like the lock buttons');
+  assert.match(out, /class="mini" data-act="gate-open" data-id="cover\.garage_door" data-sure="1"[^>]*><span class="pop-arrow" aria-hidden="true">▲<\/span>Open</, 'labelled, opens with one tap');
   c.lockArm = 'cover.garage_door:open'; c.renderEditor();
-  assert.match(html['.aura-dialog'], /class="mini arm" data-act="gate-open"[^>]*><span class="pop-arrow" aria-hidden="true">▲<\/span>Tap again</, 'after the first tap it says to tap again, like Unlock');
+  assert.doesNotMatch(html['.aura-dialog'], /Tap again/);
   c.lockArm = null; c.renderEditor();
+  assert.doesNotMatch(c.coverTile({entity:'cover.garage_door'}), /data-sure/, 'the tile keeps two taps');
   assert.match(out, /data-act="cover" data-cmd="close_cover" data-id="cover\.garage_door" aria-label="Close" disabled/);
   assert.match(out, /<input class="cover-pos" type="range"[^>]*data-id="cover\.garage_door"/);
   assert.match(text(out), /Position 0%/);
