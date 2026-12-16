@@ -53,7 +53,7 @@
   "strings": {
     "Wspólna konfiguracja pulpitu": "Общие настройки панели",
     "Ustawia administrator pulpitu": "Управляется администратором панели",
-    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień Domu i menu.": "Предпросмотр только в этом сеансе. Используйте обычные настройки главной страницы и меню.",
+    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.": "Предпросмотр только в этом сеансе. Используйте обычные настройки.",
     "Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.": "Сохранённые метаданные доступны всем аккаунтам HA. Вносите изменения в одном сеансе администратора.",
     "Włącz dla tego pulpitu": "Включить для этой панели",
     "Przejmij ustawienia osobiste": "Скопировать личные настройки",

@@ -50,7 +50,7 @@
   "strings": {
     "Wspólna konfiguracja pulpitu": "Configuración compartida del panel",
     "Ustawia administrator pulpitu": "Gestionado por el administrador del panel",
-    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień Domu i menu.": "Vista previa solo en esta sesión. Usa los ajustes habituales de Inicio y del menú.",
+    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.": "Vista previa solo en esta sesión. Usa los ajustes habituales.",
     "Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.": "Todas las cuentas de HA pueden leer los metadatos guardados. Edita en una única sesión de administrador.",
     "Włącz dla tego pulpitu": "Activar para este panel",
     "Przejmij ustawienia osobiste": "Copiar ajustes personales",

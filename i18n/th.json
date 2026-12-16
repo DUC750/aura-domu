@@ -50,7 +50,7 @@
   "strings": {
     "Wspólna konfiguracja pulpitu": "การกำหนดค่าแดชบอร์ดที่ใช้ร่วมกัน",
     "Ustawia administrator pulpitu": "จัดการโดยผู้ดูแลแดชบอร์ด",
-    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień Domu i menu.": "แสดงตัวอย่างในเซสชันนี้เท่านั้น ใช้การตั้งค่าหน้าแรกและเมนูตามปกติ",
+    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.": "ดูตัวอย่างเฉพาะในเซสชันนี้ ใช้การตั้งค่าตามปกติ",
     "Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.": "ทุกบัญชี HA อ่านข้อมูลกำกับที่บันทึกไว้ได้ ให้แก้ไขในเซสชันผู้ดูแลเพียงเซสชันเดียว",
     "Włącz dla tego pulpitu": "เปิดใช้สำหรับแดชบอร์ดนี้",
     "Przejmij ustawienia osobiste": "คัดลอกการตั้งค่าส่วนตัว",

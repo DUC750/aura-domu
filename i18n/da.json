@@ -50,7 +50,7 @@
   "strings": {
     "Wspólna konfiguracja pulpitu": "Delt dashboardkonfiguration",
     "Ustawia administrator pulpitu": "Administreres af dashboardets administrator",
-    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień Domu i menu.": "Forhåndsvisning kun i denne session. Brug de sædvanlige indstillinger for Hjem og menuen.",
+    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.": "Forhåndsvisning kun i denne session. Brug de sædvanlige indstillinger.",
     "Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.": "Alle HA-konti kan læse de gemte metadata. Rediger i én administratorsession.",
     "Włącz dla tego pulpitu": "Aktivér for dette dashboard",
     "Przejmij ustawienia osobiste": "Kopiér personlige indstillinger",

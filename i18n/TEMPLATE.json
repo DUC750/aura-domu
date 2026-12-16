@@ -23,7 +23,7 @@
   "strings": {
     "Wspólna konfiguracja pulpitu": "Shared dashboard configuration",
     "Ustawia administrator pulpitu": "Managed by the dashboard administrator",
-    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień Domu i menu.": "Preview in this session only. Use the usual Home and menu settings.",
+    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.": "Preview in this session only. Use the usual settings.",
     "Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.": "All HA accounts can read the stored metadata. Edit in one admin session.",
     "Włącz dla tego pulpitu": "Enable for this dashboard",
     "Przejmij ustawienia osobiste": "Copy personal settings",
