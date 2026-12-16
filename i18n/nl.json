@@ -48,6 +48,10 @@
     "Slovakia": "Slowakije"
   },
   "strings": {
+    "Grupa głośników": "Luidsprekergroep",
+    "Dołącz głośnik": "Luidspreker toevoegen",
+    "Głośność grupy": "Groepsvolume",
+    "Opuść grupę": "Groep verlaten",
     "Wspólna konfiguracja pulpitu": "Gedeelde dashboardconfiguratie",
     "Ustawia administrator pulpitu": "Beheerd door de dashboardbeheerder",
     "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.": "Voorbeeld alleen in deze sessie. Gebruik de gebruikelijke instellingen.",

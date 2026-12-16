@@ -52,6 +52,10 @@
     "rzeczy": "пункти"
   },
   "strings": {
+    "Grupa głośników": "Група динаміків",
+    "Dołącz głośnik": "Додати динамік",
+    "Głośność grupy": "Гучність групи",
+    "Opuść grupę": "Вийти з групи",
     "Wspólna konfiguracja pulpitu": "Спільні налаштування панелі",
     "Ustawia administrator pulpitu": "Керує адміністратор панелі",
     "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.": "Попередній перегляд лише в цьому сеансі. Використовуйте звичайні налаштування.",

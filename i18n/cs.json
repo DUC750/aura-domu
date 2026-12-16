@@ -52,6 +52,10 @@
     "rzeczy": "položky"
   },
   "strings": {
+    "Grupa głośników": "Skupina reproduktorů",
+    "Dołącz głośnik": "Připojit reproduktor",
+    "Głośność grupy": "Hlasitost skupiny",
+    "Opuść grupę": "Opustit skupinu",
     "Wspólna konfiguracja pulpitu": "Sdílená konfigurace nástěnky",
     "Ustawia administrator pulpitu": "Spravuje správce nástěnky",
     "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.": "Náhled pouze v této relaci. Použijte běžná nastavení.",

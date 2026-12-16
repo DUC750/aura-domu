@@ -48,6 +48,10 @@
     "Slovakia": "Slowakei"
   },
   "strings": {
+    "Grupa głośników": "Lautsprechergruppe",
+    "Dołącz głośnik": "Lautsprecher hinzufügen",
+    "Głośność grupy": "Gruppenlautstärke",
+    "Opuść grupę": "Gruppe verlassen",
     "Wspólna konfiguracja pulpitu": "Gemeinsame Dashboard-Konfiguration",
     "Ustawia administrator pulpitu": "Vom Dashboard-Administrator verwaltet",
     "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.": "Vorschau nur in dieser Sitzung. Verwende die üblichen Einstellungen.",

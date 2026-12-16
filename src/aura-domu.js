@@ -564,6 +564,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .mp-name svg{width:21px;flex:none;color:var(--accent)}
 .mp-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:14px}
 .mp-choice{display:grid;gap:4px;min-width:0;color:var(--muted);font-size:13px;text-align:start}
+.mp-library{margin-top:16px;display:grid;gap:8px}
 .mp-remote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:19rem;margin:12px auto 0}
 .mp-remote button[data-val=input]{grid-column:1 / -1}
 .media-player[data-tv] .mp-panel{grid-template-columns:minmax(0,1fr);gap:10px}
@@ -1905,6 +1906,7 @@ const EN = {
   'Czujnik wykrył zdarzenie alarmowe':'A sensor detected an alarm event','Zarejestrowano naciśnięcie dzwonka':'The doorbell was pressed','Program dobiegł końca':'The program has finished',
   'Szybkie menu w pokojach':'Quick menu in rooms','Szybkie menu':'Quick menu','Włączone':'On','Dodaje ikony na kafelkach pokoi. Stuknij ikonę albo przytrzymaj żarówkę, aby otworzyć menu.':'Adds icons to room tiles. Tap an icon or hold the bulb to open the menu.','Słabo':'Dim','Średnio':'Medium','Jasno':'Bright','Do połowy':'Halfway','Cieplej':'Warmer','Chłodniej':'Cooler',
   'Odblokuj':'Unlock','Zablokuj':'Lock','Dodaj czujnik mocy sieci w panelu Energia w Home Assistant, aby zobaczyć bieżące zużycie domu.':'Add a grid power sensor in the Home Assistant Energy dashboard to see your home\'s current consumption.',
+  'Grupa głośników':'Speaker group','Dołącz głośnik':'Join speaker','Głośność grupy':'Group volume','Opuść grupę':'Leave group',
   'Pilot':'Remote control','W górę':'Up','W dół':'Down','W lewo':'Left','W prawo':'Right','Wstecz':'Back','OK':'OK',
   'Zewnętrzny głośnik':'External speaker','Odtwarzacz':'Player','Tryb dźwięku':'Sound mode',
   'Telewizor':'TV','Soundbar':'Soundbar','Głośnik':'Speaker','Radio':'Radio','Amplituner':'Receiver','Wybrano':'Chosen','Schowane':'Hidden','Rodzaj urządzenia':'Device type','Schowaj w Aura domu':'Hide in Aura domu','Przypnij do Domu':'Pin to Home','Przypięte':'Pinned','Przypięte do Domu: {n} z {m}':'Pinned to Home: {n} of {m}','Nie są pokazywane w Aura domu.':'They aren\'t shown in Aura domu.','schowane ręcznie':'hidden by you','aplikacja w telefonie, nie urządzenie':'a phone app, not a device','integracja, nie urządzenie':'an integration, not a device','niedostępne od ponad doby':'unavailable for more than a day','Nie znalazłem odtwarzaczy w Home Assistant.':'No media players found in Home Assistant.','Graj':'Play','Stop':'Stop','Włącz':'Turn on','Wyłącz':'Turn off','Stuknij':'Tap','Przytrzymaj: menu':'Hold: menu',
@@ -3403,7 +3405,7 @@ const TV_REMOTE_KEYS = {
 };
 const MEDIA_LABEL = {tv:'Telewizor',soundbar:'Soundbar',speaker:'Głośnik',radio:'Radio',receiver:'Amplituner',other:'Inne'};
 const MEDIA_GLYPH = {tv:'tv',soundbar:'soundbar',speaker:'speaker',radio:'radio',receiver:'receiver',other:'mediaOther'};
-const MF = {pause:1,seek:2,volume:4,mute:8,prev:16,next:32,on:128,off:256,vstep:1024,source:2048,stop:4096,play:16384,shuffle:32768,sound:65536,repeat:262144};
+const MF = {pause:1,seek:2,volume:4,mute:8,prev:16,next:32,on:128,off:256,vstep:1024,source:2048,stop:4096,play:16384,shuffle:32768,sound:65536,repeat:262144,group:524288};
 const mediaTime = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2,'0')}`;
 function mediaPosition(row,now = Date.now(),fallback) {
   const {media_position:p,media_duration:d,media_position_updated_at:at} = row.attrs;
@@ -6082,6 +6084,7 @@ class AuraDomu extends HTMLElement {
         this.closePlayer();
         this.openPicker('media_audio',player.id);
       }
+      else if (cmd === 'group_leave') void this.playerGroupCommand(player.id,cmd);
       else if (cmd) void this.playerCommand(player.id,cmd,ev.target.closest('button').dataset.val);
     };
     dlg.oninput = ev => {
@@ -6094,8 +6097,9 @@ class AuraDomu extends HTMLElement {
       ev.stopPropagation();
       player.adjusting = null;
       if (ev.target.type !== 'range') return;
-      const cmd = ev.target.dataset.cmd;
-      if (cmd) void this.playerCommand(player.id,cmd,ev.target.valueAsNumber);
+      const {cmd,val} = ev.target.dataset;
+      if (cmd === 'group_volume') void this.playerGroupCommand(player.id,cmd,ev.target.valueAsNumber,val);
+      else if (cmd) void this.playerCommand(player.id,cmd,ev.target.valueAsNumber);
       this.queue();
     };
     dlg.onpointercancel = () => { player.adjusting = null; this.renderPlayer(); };
@@ -6130,6 +6134,8 @@ class AuraDomu extends HTMLElement {
       const cmd = 'select_'+field;
       if (actions[cmd]) result.push({cmd,title,value:a[field],options:[...new Set(strList(a[field+'_list']))].filter(Boolean).map(value=>[value,value])});
     }
+    const join = this.playerGroup(row)?.join;
+    if (join?.length) result.push({cmd:'group_join',title:'Dołącz głośnik',options:this.pickerList(join,r=>r.roomName),value:''});
     return result;
   }
   choosePlayerOption(player,cmd,value) {
@@ -6140,6 +6146,8 @@ class AuraDomu extends HTMLElement {
       player.marker = null;
       player.html = null;
       this.renderPlayer();
+    } else if (cmd === 'group_join') {
+      void this.playerGroupCommand(player.id,cmd,value);
     } else {
       void this.playerCommand(player.id,cmd,value);
     }
@@ -6213,6 +6221,56 @@ class AuraDomu extends HTMLElement {
     return `<div class="mp-remote" role="group" aria-label="${escapeHTML(T('Pilot'))}">${keys.filter(([key])=>remote.keys[key]).map(([key,label,glyph])=>`
       <button class="mini" data-cmd="tv_remote" data-val="${key}" aria-label="${escapeHTML(T(label))}">${glyph || escapeHTML(T(label))}</button>`).join('')}</div>`;
   }
+  playerGroup(row) {
+    const {services = {},entities = {},devices = {}} = this._hass || {};
+    const sf = Number(row.attrs.supported_features) || 0;
+    if (this._hass?.connected === false || !this.mediaOn(row) || this.readOnly(row.id) || !(sf & MF.group) || !Array.isArray(row.attrs.group_members)) return;
+    const listed = [...new Set([row.id,...strList(row.attrs.group_members).filter(id=>id.startsWith('media_player.'))])];
+    const volumes = listed.map(id=>this.playerRow(id)).filter(r=>this.mediaOn(r) && !this.readOnly(r.id) &&
+      (Number(r.attrs.supported_features) & MF.volume) && Number.isFinite(r.attrs.volume_level));
+    const leader = row.attrs.group_members[0] || row.id;
+    const entry = entities[row.id];
+    const entryIds = e=>e?.config_entry_id ? [e.config_entry_id] : strList(devices[e?.device_id]?.config_entries);
+    const sourceEntries = entryIds(entry);
+    const join = leader === row.id && services.media_player?.join && entry?.platform && sourceEntries.length
+      ? this.mediaRows().filter(m=>{
+        const target = entities[m.row.id];
+        return !m.hidden && this.mediaOn(m.row) && !this.readOnly(m.row.id) && !listed.includes(m.row.id) &&
+          target?.platform === entry.platform && entryIds(target).some(id=>sourceEntries.includes(id)) &&
+          (Number(m.row.attrs.supported_features) & MF.group) && Array.isArray(m.row.attrs.group_members) && m.row.attrs.group_members.length <= 1;
+      }).map(m=>m.row) : [];
+    return {volumes:listed.length > 1 ? volumes : [],average:listed.length > 1 && volumes.length === listed.length,
+      leave:listed.length > 1 && Boolean(services.media_player?.unjoin),join};
+  }
+  async playerGroupCommand(id,cmd,value,member) {
+    const row = this.playerRow(id), group = row && this.playerGroup(row);
+    if (!group || this.pending.has(id+':group')) return;
+    const error = 'Odtwarzacz nie przyjął polecenia.';
+    if (cmd === 'group_join' && group.join.some(r=>r.id === value)) {
+      await this.call(id+':group','media_player','join',{entity_id:id,group_members:[value]},error);
+    } else if (cmd === 'group_leave' && group.leave) {
+      await this.call(id+':group','media_player','unjoin',{entity_id:id},error);
+    } else if (cmd === 'group_volume' && Number.isFinite(value)) {
+      const members = member === 'all' && group.average ? group.volumes : group.volumes.filter(r=>r.id === member);
+      if (!members.length || members.some(r=>this.pending.has(r.id+':volume_set'))) return;
+      const levels = members.map(r=>Math.min(1,Math.max(0,r.attrs.volume_level)));
+      const average = levels.reduce((sum,level)=>sum+level,0)/levels.length;
+      const delta = Math.min(1-Math.max(...levels),Math.max(-Math.min(...levels),value/100-average));
+      this.pending.add(id+':group');
+      try {
+        await Promise.all(members.map((r,i)=>this.call(r.id+':volume_set','media_player','volume_set',
+          {entity_id:r.id,volume_level:Math.min(1,Math.max(0,levels[i]+delta))},error)));
+      } finally { this.pending.delete(id+':group'); this.queue(); }
+    }
+  }
+  renderPlayerGroup(group) {
+    if (!group || !group.leave && !group.volumes.length) return '';
+    const volume = (id,label) => `<label class="mp-choice">${escapeHTML(label)}<input type="range" min="0" max="100" step="1" data-cmd="group_volume" data-val="${escapeHTML(id)}"><span></span></label>`;
+    return `<section class="mp-library" aria-label="${escapeHTML(T('Grupa głośników'))}">
+      ${group.average ? volume('all',T('Głośność grupy')) : ''}
+      ${group.volumes.map(r=>volume(r.id,this.labelFor(r))).join('')}
+      ${group.leave ? `<button class="mini" data-cmd="group_leave">${escapeHTML(T('Opuść grupę'))}</button>` : ''}</section>`;
+  }
   async playerCommand(id,cmd,value) {
     const row = this.playerRow(id), key = id+':'+cmd;
     if (!row || this.pending.has(key)) return;
@@ -6254,7 +6312,7 @@ class AuraDomu extends HTMLElement {
   renderPlayer() {
     const p = this.player, row = this.playerRow(p.id);
     if (!row) return this.closePlayer();
-    const {dlg} = p, a = row.attrs, actions = this.playerActions(row);
+    const {dlg} = p, a = row.attrs, actions = this.playerActions(row), group = this.playerGroup(row);
     const playing = row.state === 'playing', on = this.mediaOn(row), picture = on && safePic(a.entity_picture);
     const type = this.mediaInfo(row).type;
     const app = type === 'tv' && on && a.app_name;
@@ -6292,13 +6350,15 @@ class AuraDomu extends HTMLElement {
       <div class="mp-keys">${button('shuffle_set','Odtwarzanie losowe','shuffle',!!a.shuffle)}${button('media_previous_track','Poprzedni','prev')}${button('media_play','Graj','play')}${button('media_pause','Wstrzymaj','pause')}${button('turn_on','Włącz','power')}${button('media_next_track','Następny','next')}${button('media_stop','Stop','stop')}${button('repeat_set',repeat,'repeat',a.repeat === 'one' || a.repeat === 'all',a.repeat === 'one' ? ' data-one' : '')}</div>
       ${audio ? `<small>${escapeHTML(this.labelFor(audio))}</small>` : ''}
       ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>${choices ? `<div class="mp-choices">${choices}</div>` : ''}${type === 'tv' && this.playerAudioOptions(row).length ?
-      `<button class="mini" data-cmd="configure_audio">${escapeHTML(T('Zewnętrzny głośnik'))}</button>` : ''}`;
+      `<button class="mini" data-cmd="configure_audio">${escapeHTML(T('Zewnętrzny głośnik'))}</button>` : ''}${this.renderPlayerGroup(group)}`;
     const track = JSON.stringify([a.media_content_id,title]);
     const adjusting = p.adjusting?.dataset.cmd;
     const cancelSeek = adjusting === 'media_seek' && p.track !== track;
-    const cancelVolume = adjusting === 'volume_set' && p.audio !== audio?.id;
+    const members = group?.volumes.map(r=>r.id).join(',') || '';
+    const cancelVolume = adjusting === 'volume_set' && p.audio !== audio?.id ||
+      adjusting === 'group_volume' && (p.members !== members || !group);
     if (p.html !== html || cancelSeek || cancelVolume) {
-      if (adjusting && actions[adjusting] && !cancelSeek && !cancelVolume && p.features === a.supported_features) return;
+      if (adjusting && (actions[adjusting] || adjusting === 'group_volume' && group?.volumes.length) && !cancelSeek && !cancelVolume && p.features === a.supported_features) return;
       const focus = this.shadowRoot.activeElement?.dataset;
       p.html = html;
       p.adjusting = null;
@@ -6312,6 +6372,13 @@ class AuraDomu extends HTMLElement {
     }
     p.track = track;
     p.audio = audio?.id;
+    p.members = members;
+    const groupLevels = new Map((group?.volumes || []).map(r=>[r.id,this.mediaVol(r)]));
+    if (group?.average) groupLevels.set('all',Math.round([...groupLevels.values()].reduce((sum,level)=>sum+level,0)/groupLevels.size));
+    for (const [member,level] of groupLevels) {
+      const input = dlg.querySelector('[data-cmd=group_volume][data-val="'+member+'"]');
+      if (p.adjusting !== input) this.paintPlayerRange(input,level);
+    }
     p.features = a.supported_features;
     if (p.adjusting?.dataset.cmd !== 'volume_set') this.paintPlayerRange(dlg.querySelector('[data-cmd=volume_set]'),vol);
     // Bez znacznika czasu licz od ostatniej zmiany pozycji, utworu lub stanu.

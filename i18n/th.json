@@ -48,6 +48,10 @@
     "Slovakia": "สโลวะเกีย"
   },
   "strings": {
+    "Grupa głośników": "กลุ่มลำโพง",
+    "Dołącz głośnik": "เพิ่มลำโพงเข้ากลุ่ม",
+    "Głośność grupy": "ระดับเสียงของกลุ่ม",
+    "Opuść grupę": "ออกจากกลุ่ม",
     "Wspólna konfiguracja pulpitu": "การกำหนดค่าแดชบอร์ดที่ใช้ร่วมกัน",
     "Ustawia administrator pulpitu": "จัดการโดยผู้ดูแลแดชบอร์ด",
     "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.": "ดูตัวอย่างเฉพาะในเซสชันนี้ ใช้การตั้งค่าตามปกติ",

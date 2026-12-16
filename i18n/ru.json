@@ -51,6 +51,10 @@
     "rzeczy": "пункта"
   },
   "strings": {
+    "Grupa głośników": "Группа колонок",
+    "Dołącz głośnik": "Добавить колонку",
+    "Głośność grupy": "Громкость группы",
+    "Opuść grupę": "Покинуть группу",
     "Wspólna konfiguracja pulpitu": "Общие настройки панели",
     "Ustawia administrator pulpitu": "Управляется администратором панели",
     "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.": "Предпросмотр только в этом сеансе. Используйте обычные настройки.",
