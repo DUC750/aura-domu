@@ -2289,7 +2289,9 @@ const OWN_GROUPS = [['lights','Światła','light'],['switches','Przełączniki',
 const TAB_CUSTOM_KEYS = ['home','rooms','climate','covers','heating','media','weather','calendar','energy','security','persons','bins','f1','football',...OWN_TABS];
 const SECTION_TABS = ['rooms','climate','covers','media','security'];
 const MAX_SECTION_KEYS = 120;
-const tabKeyOk = k => TAB_CUSTOM_KEYS.includes(k) || /^room:[^\u0000-\u001f]{1,64}$/.test(k);
+const roomGridKey = (room,section) => `room-grid:${section}:${room}`;
+const roomGridScope = key => typeof key === 'string' && /^room-grid:(lights|fans|sockets|climate|media|sensors|covers|other):([^\u0000-\u001f]{1,64})$/.exec(key);
+const tabKeyOk = k => TAB_CUSTOM_KEYS.includes(k) || /^room:[^\u0000-\u001f]{1,64}$/.test(k) || Boolean(roomGridScope(k));
 // one own tab: name, icon, picture on top and its tiles. Fields this version does not know are kept (small values only),
 // so a newer Aura can add settings without an older one dropping them
 const cleanOwnTab = t => {
@@ -2472,10 +2474,12 @@ const cleanTabTileEntry = (o,security = false,own = false) => {
 const cleanTabTiles = v => {
   if (!isObj(v)) return undefined;
   const out = {};
+  let tabs = 0, grids = 0;
   for (const [k,val] of Object.entries(v)) {
     if (!tabKeyOk(k)) continue;
     const c = cleanTabTileEntry(val,k === 'security');
-    if (c) { out[k] = c; if (Object.keys(out).length >= 60) break; }
+    if (!c) continue;
+    if (roomGridScope(k) ? grids++ < 240 : tabs++ < 60) out[k] = c;
   }
   return Object.keys(out).length ? out : undefined;
 };
@@ -4000,6 +4004,8 @@ class AuraDomu extends HTMLElement {
   }
   editTabTile(tab,act,key,groupKeys = [],step = 1,actionOptions = {}) {
     if (!tabKeyOk(tab)) return;
+    const scoped = Boolean(roomGridScope(tab)), grid = scoped && this.activeRoomGrid(tab);
+    if (scoped && (!grid || !['up','down','hide','show'].includes(act))) return;
     const baseHome = tab === 'home' ? this.homeCards() : null;
     const own = OWN_TABS.includes(tab);
     if (own && (!this.ownTabs()[tab] || !this.canEditOwnTabs())) return;
@@ -4018,7 +4024,7 @@ class AuraDomu extends HTMLElement {
       } else if (Array.isArray(groupKeys)) groupKeys = groupKeys.filter(k=>typeof k === 'string' && !k.startsWith('tile:'));
     }
     // #191: with headers the tiles move through the groups (a tile at the edge goes to the next group)
-    if (own && (act === 'up' || act === 'down') && this.tabCustom(tab).sep.length) { this.ownSepEdit(tab,act === 'up' ? 'prev' : 'next',key,null,step); return; }
+    if ((own || grid) && (act === 'up' || act === 'down') && this.tabCustom(tab).sep.length) { this.ownSepEdit(tab,act === 'up' ? 'prev' : 'next',key,null,step); return; }
     const edit = q=>{
       // own tabs keep their tiles inside their own entry (section `own`), the built-in tabs in ui.tab_tiles
       const all = own ? (q.own[tab]?.tiles ? {[tab]:q.own[tab].tiles} : {}) : isObj(q.ui.tab_tiles) ? {...q.ui.tab_tiles} : {};
@@ -4026,7 +4032,12 @@ class AuraDomu extends HTMLElement {
         if (own) { const t = {...q.own[tab]}; if (all[tab]) t.tiles = all[tab]; else delete t.tiles; q.own[tab] = t; }
         else if (Object.keys(all).length) q.ui.tab_tiles = all; else delete q.ui.tab_tiles;
       };
-      if (act === 'reset') { delete all[tab]; done(); return; }
+      if (act === 'reset') {
+        delete all[tab];
+        if (tab.startsWith('room:')) for (const k of Object.keys(all)) if (roomGridScope(k)?.[2] === tab.slice(5)) delete all[k];
+        done();
+        return;
+      }
       const security = tab === 'security';
       const cur = cleanTabTileEntry(all[tab],security,own) || {order:[],hide:[],show:[],add:[]};
       const entry = {order:[...(cur.order || [])],hide:[...(cur.hide || [])],show:[...(cur.show || [])],add:[...(cur.add || [])],...(cur.noarea === true ? {noarea:true} : {}),...(cur.noforecast === true ? {noforecast:true} : {}),...(cur.sep ? {sep:cur.sep} : {})};
@@ -4473,15 +4484,27 @@ class AuraDomu extends HTMLElement {
   // #191: a custom tab with own headers is one list: tiles without a header on top, then each header with its tiles.
   // Before the first header the tiles keep the order the tab showed (grouped by type).
   ownLayout(tab) {
-    const tc = this.tabCustom(tab), typed = !tc.sep.length, pos = new Map(tc.order.map((k,i)=>[k,i]));
+    const tc = this.tabCustom(tab), pos = new Map(tc.order.map((k,i)=>[k,i]));
     const typeOf = id => OWN_GROUPS.findIndex(([g])=>g === this.ownTileGroup(this.row(id)));
-    const items = [...tc.add.map((id,i)=>({k:`ent:${id}`,i,t:typeOf(id)})),...Object.keys(tc.special || {}).map((id,i)=>({k:'tile:' + id,i,t:OWN_GROUPS.length})),...tc.sep.map((x,i)=>({k:`sep:${x.id}`,i:1000 + i,t:99,sep:x}))];
-    const placed = items.filter(x=>typed || pos.has(x.k)), loose = typed ? [] : items.filter(x=>!pos.has(x.k));
-    placed.sort(typed ? (a,b)=>a.t - b.t || (pos.get(a.k) ?? 9999) - (pos.get(b.k) ?? 9999) || a.i - b.i : (a,b)=>pos.get(a.k) - pos.get(b.k));
+    const items = [...tc.add.map(id=>({k:`ent:${id}`,t:typeOf(id)})),...Object.keys(tc.special || {}).map(id=>({k:`tile:${id}`,t:OWN_GROUPS.length}))];
+    if (tc.sep.length) return this.tileGroups(tc,items.map(x=>x.k));
+    items.sort((a,b)=>a.t - b.t || (pos.get(a.k) ?? 9999) - (pos.get(b.k) ?? 9999));
+    return [{sep:null,keys:items.map(x=>x.k)}];
+  }
+  tileGroups(tc,keys) {
+    const remaining = new Set(keys), headers = new Map(tc.sep.map(x=>[`sep:${x.id}`,x]));
     const groups = [{sep:null,keys:[]}];
-    for (const x of placed) if (x.sep) groups.push({sep:x.sep,keys:[]}); else groups.at(-1).keys.push(x.k);
-    for (const x of loose) if (x.sep) groups.push({sep:x.sep,keys:[]}); else groups[0].keys.push(x.k);
+    for (const key of tc.order) {
+      if (headers.has(key)) { groups.push({sep:headers.get(key),keys:[]}); headers.delete(key); }
+      else if (remaining.delete(key)) groups.at(-1).keys.push(key);
+    }
+    groups[0].keys.push(...remaining);
+    for (const sep of headers.values()) groups.push({sep,keys:[]});
     return groups;
+  }
+  roomTileGroups(tc,keys) {
+    // Keep saved positions of devices that can temporarily leave the current room model.
+    return this.tileGroups(tc,[...keys,...tc.order.filter(k=>k.startsWith('entity:'))]);
   }
   canMoveSpecial(tab,key,tc = this.tabCustom(tab)) {
     return this.ui.page === tab && this.tabEdit === tab && !tc.hide.includes(key) && !!specialTileType(tc.special?.[key.slice(5)]?.type);
@@ -4489,12 +4512,14 @@ class AuraDomu extends HTMLElement {
   // add, rename, remove and move headers; move tiles between groups. Saved with the tab on the HA account.
   ownSepEdit(tab,act,key,val,step = 1) {
     if (typeof key === 'string' && key.startsWith('tile:') && !this.canMoveSpecial(tab,key)) return false;
-    if (!OWN_TABS.includes(tab) || !this.ownTabs()[tab] || !this.canEditOwnTabs()) return false;
-    const tc = this.tabCustom(tab), groups = this.ownLayout(tab), skey = g => g.sep ? `sep:${g.sep.id}` : '';
+    const own = OWN_TABS.includes(tab), grid = own ? null : this.activeRoomGrid(tab);
+    if (own ? !this.ownTabs()[tab] || !this.canEditOwnTabs() : !grid) return false;
+    const tc = this.tabCustom(tab), keys = grid && new Set(grid.items.map(x=>`entity:${x.entity}`));
+    const groups = grid ? this.roomTileGroups(tc,keys) : this.ownLayout(tab), skey = g => g.sep ? `sep:${g.sep.id}` : '';
     let sep = tc.sep.map(x=>({...x})), hide = [...tc.hide];
     const shown = i => i === 0 || !hide.includes(skey(groups[i]));
     const near = (i,d) => { for (let j = i + d; j >= 0 && j < groups.length; j += d) if (shown(j)) return j; return -1; };
-    const gi = groups.findIndex(g=>skey(g) === key), ti = groups.findIndex(g=>g.keys.includes(key));
+    const gi = groups.findIndex(g=>skey(g) === key), ti = !keys || keys.has(key) ? groups.findIndex(g=>g.keys.includes(key)) : -1;
     const name = typeof val === 'string' ? val.trim().slice(0,40) : '';
     if (act === 'add') {
       if (!sepNameOk(name) || sep.length >= 20) return false;
@@ -4523,7 +4548,7 @@ class AuraDomu extends HTMLElement {
       const list = groups[ti].keys, i = list.indexOf(key), d = act === 'prev' ? -1 : 1;
       const shared = this.sharedArea('customTabs');
       const slots = list.flatMap((k,j)=>{
-        const visible = k.startsWith('tile:') ? !hide.includes(k) && specialTileType(tc.special[k.slice(5)].type) :
+        const visible = keys ? keys.has(k) && !hide.includes(k) : k.startsWith('tile:') ? !hide.includes(k) && specialTileType(tc.special[k.slice(5)].type) :
           !shared || !hide.includes(k) && this.ownTileReadable(k.slice(4));
         return visible ? [j] : [];
       });
@@ -4546,6 +4571,15 @@ class AuraDomu extends HTMLElement {
       groups[to].keys.push(key);
     } else return false;
     const order = groups.flatMap(g=>g.sep ? [`sep:${g.sep.id}`,...g.keys] : g.keys);
+    if (grid) {
+      if (order.length > 80) return false;
+      this.setPrefs(q=>{
+        const all = {...q.ui.tab_tiles}, next = cleanTabTileEntry({...all[tab],order,hide,sep});
+        if (next) all[tab] = next; else delete all[tab];
+        q.ui.tab_tiles = all;
+      });
+      return true;
+    }
     return this.ownSave(q=>{
       const t = {...q.own[tab]}, cur = cleanTabTileEntry(t.tiles,false,true) || {};
       const next = cleanTabTileEntry({...cur,order,hide,sep},false,true);
@@ -4554,10 +4588,10 @@ class AuraDomu extends HTMLElement {
       q.own[tab] = t;
     });
   }
-  ownSepBody(tab,tc,editing,groups = this.ownLayout(tab),items = new Map(),hidden = []) {
+  ownSepBody(tab,tc,editing,groups = this.ownLayout(tab),items = new Map(),hidden = [],gridClass = '') {
     const hiddenSeps = [...hidden];
     const shared = this.sharedArea('customTabs');
-    for (const g of groups) g.keys = g.keys.filter(k=>k.startsWith('tile:') ? items.has(k) :
+    for (const g of groups) g.keys = g.keys.filter(k=>gridClass ? items.has(k) : k.startsWith('tile:') ? items.has(k) :
       !shared || !tc.hide.includes(k) && this.ownTileReadable(k.slice(4)));
     const vis = groups.filter((g,i)=>{
       if (i && tc.hide.includes(`sep:${g.sep.id}`)) { hiddenSeps.push({key:`sep:${g.sep.id}`,label:g.sep.name}); return false; }
@@ -4570,13 +4604,13 @@ class AuraDomu extends HTMLElement {
       const it = items.get(k) || {key:k,label:this.ownTileLabel(tab,id),html:this.ownEntityTile(id,tab),custom:true};
       return editing ? this.wrapEditableTile(tab,it,keys.indexOf(k),keys.length,keys,{moveTo:true}) : it.html;
     };
-    let body = editing ? this.tabEditTools(tab,hiddenSeps) : '';
+    let body = editing ? (gridClass ? this.hiddenTileTools(tab,hiddenSeps) : this.tabEditTools(tab,hiddenSeps)) : '';
     vis.forEach((g,vi)=>{
       if (!g.keys.length && (!g.sep || !editing)) return;
       const runs = [];
       for (const k of g.keys) {
-        const grp = !items.has(k) && this.ownTileGroup(this.row(k.slice(4)));
-        const wrap = items.has(k) || grp === 'climate' ? 'cards' : grp === 'cameras' ? 'cams' : 'entity-grid';
+        const grp = !gridClass && !items.has(k) && this.ownTileGroup(this.row(k.slice(4)));
+        const wrap = gridClass || (items.has(k) || grp === 'climate' ? 'cards' : grp === 'cameras' ? 'cams' : 'entity-grid');
         if (runs.at(-1)?.wrap === wrap) runs.at(-1).keys.push(k); else runs.push({wrap,keys:[k]});
       }
       const grid = runs.map(r=>`<div class="${r.wrap}${editing ? ' own-editing' : ''}">${r.keys.map(tile).join('')}</div>`).join('')
@@ -4602,7 +4636,10 @@ class AuraDomu extends HTMLElement {
     const fcBtn = tab === 'home' && this.config?.home_forecast !== false ? `<button class="mini" data-act="tab-forecast" data-val="home" aria-pressed="${this.homeForecastOn()}">${icon('weather')}${escapeHTML(T('Prognoza na 5 dni'))}</button>` : '';
     return `<div class="edit-tools"><p class="edit-hint">${escapeHTML(T(OWN_TABS.includes(tab) && this.sharedArea('customTabs') ? 'Podgląd tylko w tej sesji. Użyj zwykłych ustawień.' : 'Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.'))}</p>
       <div class="device-actions"><button class="mini" data-act="tab-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${OWN_TABS.includes(tab) && tc.sep.length < 20 ? `<button class="mini" data-act="own-sep-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj nagłówek'))}</button>` : ''}${fcBtn}${this.sectionReset(tab)}${tc.add.length && !OWN_TABS.includes(tab) ? `<button class="mini" data-act="tab-area" data-val="${escapeHTML(tab)}" aria-pressed="${!tc.noarea}">${icon('rooms')}${escapeHTML(T(tc.noarea ? 'Pokaż nazwy obszarów' : 'Ukryj nazwy obszarów'))}</button>` : ''}${(tc.special || hasCustom && !OWN_TABS.includes(tab)) ? `<button class="mini" data-act="tab-reset" data-val="${escapeHTML(tab)}">${icon('arrow')}${escapeHTML(resetLabel)}</button>` : ''}<button class="mini" data-act="tab-edit" data-val="${escapeHTML(tab)}">${escapeHTML(T('Zakończ'))}</button></div>
-      ${hiddenItems.length ? `<p class="note-line">${escapeHTML(T('Ukryte kafelki'))}</p><div class="device-actions">${hiddenItems.map(it=>`<button class="mini" data-act="tab-tile-show" data-tab="${escapeHTML(tab)}" data-val="${escapeHTML(it.key)}">+ ${escapeHTML(it.label)}</button>`).join('')}</div>` : ''}</div>`;
+      ${this.hiddenTileTools(tab,hiddenItems)}</div>`;
+  }
+  hiddenTileTools(tab,items) {
+    return items.length ? `<p class="note-line">${escapeHTML(T('Ukryte kafelki'))}</p><div class="device-actions">${items.map(it=>`<button class="mini" data-act="tab-tile-show" data-tab="${escapeHTML(tab)}" data-val="${escapeHTML(it.key)}">+ ${escapeHTML(it.label)}</button>`).join('')}</div>` : '';
   }
   wrapEditableTile(tab,item,index,total,groupKeys,{vertical = false,moveTo = false} = {}) {
     const grp = escapeHTML(JSON.stringify(groupKeys)), head = item.html.split('>',1)[0];
@@ -6848,14 +6885,15 @@ class AuraDomu extends HTMLElement {
     if (ed.type === 'ownsep') {
       const cur = this.tabCustom(ed.tab).sep.find(x=>`sep:${x.id}` === ed.key);
       this.setHTML('.aura-dialog',`<h2>${escapeHTML(T('Nazwa nagłówka'))}</h2><form class="tab-name-form"><input class="ed-input own-sep-name" maxlength="40" value="${escapeHTML(cur?.name || '')}" placeholder="${escapeHTML(T('np. Otwarte'))}" autocomplete="off" aria-label="${escapeHTML(T('Nazwa nagłówka'))}"></form>
-        <p class="note-line">${escapeHTML(T('Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.'))}</p>${foot(`<button class="mini" data-act="ed-ownsep-save">${T('Zapisz')}</button>`)}`);
+        <p class="note-line">${escapeHTML(T(roomGridScope(ed.tab) ? 'Zapis: Twoje konto HA, wszystkie urządzenia.' : 'Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.'))}</p>${foot(`<button class="mini" data-act="ed-ownsep-save">${T('Zapisz')}</button>`)}`);
       return;
     }
     if (ed.type === 'ownsepmove') {
-      const groups = this.ownLayout(ed.tab), tc = this.tabCustom(ed.tab), hide = tc.hide;
+      const tc = this.tabCustom(ed.tab), hide = tc.hide, grid = this.activeRoomGrid(ed.tab);
+      const groups = grid ? this.roomTileGroups(tc,grid.items.map(x=>`entity:${x.entity}`)) : this.ownLayout(ed.tab);
       const item = ed.key.startsWith('tile:') && tc.special?.[ed.key.slice(5)];
-      const r = !item && this.row(String(ed.key).slice(4));
-      const label = item ? specialTileType(item.type)?.label(item.options) : r ? this.labelFor(r) : String(ed.key).slice(4);
+      const id = ed.key.slice(grid ? 7 : 4), r = !item && this.row(id);
+      const label = item ? specialTileType(item.type)?.label(item.options) : r ? this.labelFor(r) : id;
       const opts = groups.filter((g,i)=>!i || !hide.includes(`sep:${g.sep.id}`)).map(g=>btn('ed-ownsep-move',g.sep ? g.sep.name : T('Bez nagłówka'),g.sep ? g.sep.id : '',g.keys.includes(ed.key))).join('');
       this.setHTML('.aura-dialog',`<h2>${escapeHTML(T('Przenieś do…'))}</h2><p class="ed-sub">${escapeHTML(label || '')}</p><div class="modes">${opts}</div>${foot('')}`);
       return;
@@ -6961,7 +6999,7 @@ class AuraDomu extends HTMLElement {
   }
   roomEditTools(room,hiddenVirtual = []) {
     const cfg = room.cfg || {}, E = this.prefs().entities, tabKey = `room:${room.id}`, tc = this.tabCustom(tabKey);
-    const hasCustom = Boolean(tc.order.length || tc.add.length || tc.hide.length);
+    const hasCustom = Boolean(tc.order.length || tc.add.length || tc.hide.length || Object.keys(this.uiPrefs().tab_tiles || {}).some(k=>roomGridScope(k)?.[2] === String(room.id)));
     const sensor = (kind,label,glyph) => { const ref = String(cfg[kind] || ''), r = this.row(ref.split('#')[0]); return `<button class="mini" data-act="edit-room-sensor" data-kind="${kind}">${icon(glyph)}<span>${escapeHTML(T(label))}: ${escapeHTML(r ? this.labelFor(r) : '—')}${ref ? `<small>${escapeHTML(ref)}</small>` : ''}</span></button>`; };
     const listed = new Set(this.hiddenByRoom?.get(String(room.id)) || []);
     const hidden = this.getModel().rows.filter(r=>r.hidden && (listed.has(r.id) || String(E[r.id]?.room ?? r.room) === String(room.id)));
@@ -9803,6 +9841,53 @@ class AuraDomu extends HTMLElement {
 
   grid(items,map) { const html = items.map(map).join(''); return html ? `<div class="entity-grid">${html}</div>` : ''; }
 
+  roomTileSections(room) {
+    const cfg = room.cfg, lightItems = listOf(cfg.lights), climate = listOf(cfg.climate), sockets = listOf(cfg.sockets);
+    const E = this.prefs().entities, shown = new Set(Object.values(cfg).flatMap(v=>Array.isArray(v) ? v.map(i=>i?.entity) : []));
+    const others = this.getModel().rows.filter(r=>r.kind === 'other' && toggleDomains.has(r.domain) && !shown.has(r.id) && !(isObj(E[r.id]) && E[r.id].hidden)
+      && String(isObj(E[r.id]) && E[r.id].room ? E[r.id].room : r.room) === String(room.id)).map(r=>({entity:r.id}));
+    return [
+      {id:'lights',title:'Światła',glyph:'light',items:lightItems.filter(i=>i.type !== 'fan'),render:i=>this.lampTile(i)},
+      {id:'fans',title:'Wentylatory',glyph:'fan',items:lightItems.filter(i=>i.type === 'fan'),render:i=>this.entityTile(this.row(i.entity),{...i,glyph:'fan'})},
+      {id:'sockets',title:'Gniazdka',glyph:'plug',items:sockets,render:i=>this.socketTile(i),intro:()=>this.lampAsk(sockets)},
+      {id:'climate',title:this.climateTitle(climate),glyph:'thermo',items:climate,render:i=>this.climateCard(i),grid:'cards'},
+      {id:'media',title:'Multimedia',glyph:'film',items:listOf(cfg.media),render:i=>this.mediaTile(i)},
+      {id:'sensors',title:'Czujniki',glyph:'sensor',items:listOf(cfg.sensors),render:i=>this.entityTile(this.row(i.entity),i)},
+      {id:'covers',title:'Rolety i bramy',glyph:'blinds',items:listOf(cfg.covers),render:i=>this.coverTile(i)},
+      {id:'other',title:'Inne',glyph:'power',items:others,render:i=>this.entityTile(this.row(i.entity),{...i,glyph:'power'}),intro:()=>this.lampAsk(others)}
+    ];
+  }
+  activeRoomGrid(tab) {
+    const scope = roomGridScope(tab);
+    if (!scope || !this.editMode || this.ui.page !== 'room' || scope[2] !== String(this.ui.area)) return null;
+    const room = this.getModel().rooms.find(r=>String(r.id) === scope[2]);
+    return room?.cfg ? this.roomTileSections(room).find(section=>section.id === scope[1]) : null;
+  }
+  renderRoomGrid(room,section,editing,head = '') {
+    const tab = roomGridKey(room.id,section.id), grid = section.grid || 'entity-grid', tc = this.tabCustom(tab);
+    const intro = section.intro?.() || '';
+    if (!editing && !tc.order.length && !tc.hide.length && !tc.sep.length) {
+      const tiles = section.items.map(section.render).join('');
+      return this.block(section.title,section.glyph,intro + (tiles ? `<div class="${grid}">${tiles}</div>` : ''),head);
+    }
+    const items = section.items.map(item=>{
+      const row = this.row(item.entity);
+      return {key:`entity:${item.entity}`,label:item.name ? this.displayText(item.name) : row ? this.labelFor(row) : item.entity,html:section.render(item)};
+    }).filter(it=>it.html);
+    let body;
+    if (tc.sep.length) {
+      const {visible,hidden} = this.resolveTabGroup(tab,items);
+      body = this.ownSepBody(tab,tc,editing,this.roomTileGroups(tc,items.map(x=>x.key)),new Map(visible.map(it=>[it.key,it])),hidden,grid);
+    } else {
+      const layout = this.tabGridItems(tab,items,grid,{editing:editing && Boolean(roomGridScope(tab))});
+      body = (editing ? this.hiddenTileTools(tab,layout.hidden) : '') + layout.html;
+    }
+    const size = new Set([...tc.order,...items.map(x=>x.key)]).size;
+    const add = editing && roomGridScope(tab) && items.length && tc.sep.length < 20 && size < 80
+      ? `<button class="mini" data-act="own-sep-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj nagłówek'))}</button>` : '';
+    return this.block(section.title,section.glyph,intro + body,head + add);
+  }
+
   /* ---------- widok pokoju ---------- */
   renderRoom(rooms) {
     const room = rooms.find(item=>item.id === this.ui.area);
@@ -9821,23 +9906,12 @@ class AuraDomu extends HTMLElement {
 
     let body = '', hiddenVirtual = [];
     if (room.cfg) {
-      const lightItems = listOf(cfg.lights);
       const allBtn = lights.length ? `<button class="mini" data-act="room" data-id="${escapeHTML(room.id)}" aria-pressed="${on > 0}" ${this.pending.has(`room:${room.id}`) ? 'disabled' : ''}>${icon('power')}${T(on ? 'Zgaś wszystkie' : 'Zapal wszystkie')}</button>` : '';
-      // wentylatory (także przełączniki z kategorią „Wentylator”) mają własną sekcję, nie „Światła”
-      body += this.block('Światła','light',this.grid(lightItems.filter(i=>i.type !== 'fan'),item=>this.lampTile(item)),allBtn);
-      body += this.block('Wentylatory','fan',this.grid(lightItems.filter(i=>i.type === 'fan'),item=>this.entityTile(this.row(item.entity),{...item,glyph:'fan'})));
-      body += this.block('Gniazdka','plug',this.lampAsk(listOf(cfg.sockets)) + this.grid(listOf(cfg.sockets),item=>this.socketTile(item)));
-      body += this.block(this.climateTitle(listOf(cfg.climate)),'thermo',this.climateCards(listOf(cfg.climate)));
-      body += this.block('Multimedia','film',this.grid(listOf(cfg.media),item=>this.mediaTile(item)));
-      body += this.block('Czujniki','sensor',this.grid(listOf(cfg.sensors),item=>this.entityTile(this.row(item.entity),item)));
-      body += this.block('Rolety i bramy','blinds',this.grid(listOf(cfg.covers),item=>this.coverTile(item)));
-      body += this.block('Kamery','shield',this.cams(listOf(cfg.cameras)));
-      // kategoria „Inne”: przełącznik nie jest światłem ani gniazdkiem, ale nadal widać go w swoim pokoju
-      const E = this.prefs().entities, shown = new Set(Object.values(cfg).flatMap(v=>Array.isArray(v) ? v.map(i=>i?.entity) : []));
-      const others = this.getModel().rows.filter(r=>r.kind === 'other' && toggleDomains.has(r.domain) && !shown.has(r.id) && !(isObj(E[r.id]) && E[r.id].hidden)
-        && String(isObj(E[r.id]) && E[r.id].room ? E[r.id].room : r.room) === String(room.id));
-      body += this.block('Inne','power',this.lampAsk(others.map(r=>({entity:r.id}))) + this.grid(others.map(r=>({entity:r.id})),item=>this.entityTile(this.row(item.entity),{...item,glyph:'power'})));
       const editing = Boolean(this.editMode), tab = `room:${room.id}`;
+      const sections = this.roomTileSections(room), other = sections.pop();
+      body += sections.map(section=>this.renderRoomGrid(room,section,editing,section.id === 'lights' ? allBtn : '')).join('');
+      body += this.block('Kamery','shield',this.cams(listOf(cfg.cameras)));
+      body += this.renderRoomGrid(room,other,editing);
       const devices = (cfg.devices || []).filter(device=>!device[VIRTUAL_DEVICE]).map(device=>this.deviceCard(device)).join('');
       const virtual = this.tabGridItems(tab,(cfg.devices || []).filter(d=>d[VIRTUAL_DEVICE])
         .map(d=>({key:d[VIRTUAL_DEVICE],label:d.name,html:this.deviceCard(d,{editing})})),'cards',{editing});
@@ -15526,7 +15600,7 @@ class AuraDomu extends HTMLElement {
       const hit = (btn?.dataset?.id ? btn : null) || ev.target.closest?.('[data-id]');
       const body = this.$('#room-body');
       virtualEdit = btn?.dataset.act === 'virtual-edit';
-      const tool = virtualEdit || ['edit','edit-room-sensor','tab-add','tab-reset','tab-tile-show','virtual-new'].includes((btn || hit)?.dataset.act) || btn?.closest?.('.tile-edit-bar');
+      const tool = virtualEdit || ['edit','edit-room-sensor','tab-add','tab-reset','tab-tile-show','virtual-new','own-sep-add'].includes((btn || hit)?.dataset.act) || btn?.closest?.('.tile-edit-bar');
       if (!tool && hit && body.contains(hit)) { ev.preventDefault(); ev.stopPropagation(); this.openEditor({type:'entity',id:hit.dataset.id}); return; }
       if (!tool && btn && body.contains(btn)) { ev.preventDefault(); ev.stopPropagation(); return; }
     }
@@ -15705,10 +15779,10 @@ class AuraDomu extends HTMLElement {
       this.editSpecialTile(button.dataset.tab,'remove',button.dataset.val.slice(5));
       return;
     }
-    if (act === 'own-sep-add' && OWN_TABS.includes(button.dataset.val) && this.canEditOwnTabs()) { this.openEditor({type:'ownsep',tab:button.dataset.val,key:''}); return; }
-    if (['own-sep-up','own-sep-down','own-sep-remove','own-sep-rename','own-sep-moveto'].includes(act) && OWN_TABS.includes(button.dataset.tab)) {
+    if (act === 'own-sep-add' && (OWN_TABS.includes(button.dataset.val) && this.canEditOwnTabs() || this.activeRoomGrid(button.dataset.val))) { this.openEditor({type:'ownsep',tab:button.dataset.val,key:''}); return; }
+    if (['own-sep-up','own-sep-down','own-sep-remove','own-sep-rename','own-sep-moveto'].includes(act) && (OWN_TABS.includes(button.dataset.tab) || this.activeRoomGrid(button.dataset.tab))) {
       const tab = button.dataset.tab, key = String(button.dataset.val || '');
-      if (!this.canEditOwnTabs()) return;
+      if (OWN_TABS.includes(tab) && !this.canEditOwnTabs()) return;
       if (key.startsWith('tile:') && !this.canMoveSpecial(tab,key)) return;
       if (act === 'own-sep-rename') this.openEditor({type:'ownsep',tab,key});
       else if (act === 'own-sep-moveto') this.openEditor({type:'ownsepmove',tab,key});
