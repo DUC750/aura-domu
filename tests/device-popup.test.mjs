@@ -13,8 +13,19 @@ function card(entities, config = {}) {
   const realm = c.details.constructor('return this')();
   realm.CustomEvent ||= class { constructor(type, init = {}) { this.type = type; this.detail = init.detail; } };
   const html = {}, events = [];
-  c.setHTML = (sel, v) => { html[sel] = v; };
-  c.$ = sel => sel === '.aura-dialog' ? {open:false, showModal(){ this.open = true; }, close(){ this.open = false; }} : null;
+  // the popup is drawn in parts (head, state, visual, controls, info, actions): html['.aura-dialog'] is the whole popup
+  const parts = {}, sig = c.signatures ||= {};
+  let skel = '';
+  const compose = () => skel.replace(/(<div class="[^"]*" data-part="(\w+)"[^>]*>)<\/div>/g, (_, open, k) => `${open}${parts[k] ?? ''}</div>`);
+  Object.defineProperty(html, '.aura-dialog', {enumerable:true, get: compose, set: v => { skel = v; }});
+  c.setHTML = (sel, v) => {
+    if (sig[sel] === v) return;
+    sig[sel] = v;
+    const m = sel.match(/^\.aura-dialog \[data-part="(\w+)"\]$/);
+    if (m) parts[m[1]] = v; else html[sel] = v;
+  };
+  const dialog = {open:false, showModal(){ this.open = true; }, close(){ this.open = false; }};
+  c.$ = sel => sel.startsWith('.aura-dialog') ? dialog : null;
   c.dispatchEvent = ev => { events.push(ev.type === 'hass-more-info' ? ev.detail.entityId : ev.type); return true; };
   return {c, html, events};
 }
@@ -23,18 +34,18 @@ const LOCK_BAT = {id:'sensor.front_door_battery', name:'Front door battery', sta
 const GARAGE = {id:'cover.garage_door', name:'Garage door', state:'closed', attrs:{device_class:'garage', supported_features:15, current_position:0}};
 
 test('tapping a lock or a cover opens the Aura popup; other devices, read-only ones and popups: false keep HA more-info', () => {
-  const {c, events} = card([LOCK, GARAGE, {id:'switch.fan', name:'Fan', state:'on'}]);
+  const {c, events} = card([LOCK, GARAGE, {id:'climate.living', name:'Living', state:'heat'}]);
   c.details('lock.front_door');
   assert.deepEqual({...c.editing}, {type:'devpop', id:'lock.front_door'});
   c.editing = null;
   c.details('cover.garage_door');
   assert.equal(c.editing.type, 'devpop');
   c.editing = null;
-  c.details('switch.fan');
-  assert.equal(c.editing, null);
-  assert.deepEqual(events, ['switch.fan']);
+  c.details('climate.living');
+  assert.equal(c.editing, null, 'a thermostat keeps HA more-info: it has more there than a popup would show');
+  assert.deepEqual(events, ['climate.living']);
   c.details('lock.front_door', true);
-  assert.deepEqual(events, ['switch.fan','lock.front_door'], '"Details in Home Assistant" still opens HA');
+  assert.deepEqual(events, ['climate.living','lock.front_door'], '"Details in Home Assistant" still opens HA');
   const off = card([LOCK], {popups:false});
   off.c.details('lock.front_door');
   assert.deepEqual(off.events, ['lock.front_door']);
@@ -56,7 +67,7 @@ test('lock popup: state, Unlock needs a second tap, Lock is off when locked, Ope
   assert.match(out, /<div data-warn="true"><span>Battery/, 'a low battery is marked');
   assert.match(out, /data-act="ed-ha" data-val="lock\.front_door"/);
   assert.match(out, /^<button class="round pop-x" data-act="ed-close" aria-label="Close"/, '× in the top-right corner');
-  assert.match(out, /<div class="pop-head" tabindex="-1" autofocus>/, 'focus starts on the title, so the × is not highlighted on open');
+  assert.match(out, /<div class="pop-head" data-part="head" tabindex="-1" autofocus>/, 'focus starts on the title, so the × is not highlighted on open');
   c.lockArm = 'lock.front_door';
   c.renderEditor();
   assert.match(html['.aura-dialog'], /class="mini arm" data-act="lock" data-cmd="unlock"/);
@@ -67,7 +78,10 @@ test('garage popup: guarded ▲ (two taps), ■ ▼, position slider; unavailabl
   c.openEditor({type:'devpop', id:'cover.garage_door'});
   const out = html['.aura-dialog'];
   assert.match(out, /data-tone="good"[^>]*>Closed</);
-  assert.match(out, /data-act="gate-open" data-id="cover\.garage_door"[^>]*>▲</);
+  assert.match(out, /class="mini" data-act="gate-open" data-id="cover\.garage_door"[^>]*><span class="pop-arrow" aria-hidden="true">▲<\/span>Open</, 'labelled like the lock buttons');
+  c.lockArm = 'cover.garage_door:open'; c.renderEditor();
+  assert.match(html['.aura-dialog'], /class="mini arm" data-act="gate-open"[^>]*><span class="pop-arrow" aria-hidden="true">▲<\/span>Tap again</, 'after the first tap it says to tap again, like Unlock');
+  c.lockArm = null; c.renderEditor();
   assert.match(out, /data-act="cover" data-cmd="close_cover" data-id="cover\.garage_door" aria-label="Close" disabled/);
   assert.match(out, /<input class="cover-pos" type="range"[^>]*data-id="cover\.garage_door"/);
   assert.match(text(out), /Position 0%/);
@@ -205,9 +219,67 @@ test('■ stops a gate without position mid-way: the drawing stays where it stop
   } finally { realm.Date.now = real; }
 });
 
-test('front door lock: a frame bar on the right that the bolt slides into', () => {
+test('front door: just the door with the padlock (no bolt, handle or frame bar), always the full drawing', () => {
   const {c, html} = card([LOCK]);
   c.openEditor({type:'devpop', id:'lock.front_door'});
-  assert.match(html['.aura-dialog'], /<div class="ps-jamb"><\/div><div class="ps-bolt ps-move"><\/div><div class="ps-door ps-swing">/);
-  assert.doesNotMatch(html['.aura-dialog'], /blind-casing|blind-sill|ps-room/);
+  const out = html['.aura-dialog'];
+  assert.match(out, /<div class="blind-art pop-scene bare"[^>]*><div class="blind-well"><div class="ps-door ps-swing"><b class="ps-panel"><\/b><b class="ps-panel low"><\/b><span class="ps-badge">/);
+  assert.doesNotMatch(out, /ps-jamb|ps-bolt|blind-casing|blind-sill|ps-room|<i><\/i>|<em>/);
+});
+
+test('default Aura popup: light (power + brightness), switch, sensor with a 24 h chart, motion sensor, script (Run); thermostat stays HA', async () => {
+  const {c, html, events} = card([
+    {id:'light.desk', name:'Desk lamp', state:'on', attrs:{brightness:128, supported_color_modes:['brightness']}},
+    {id:'switch.kettle', name:'Kettle', state:'off'},
+    {id:'sensor.temp', name:'Temperature', state:'21.4', attrs:{unit_of_measurement:'°C', device_class:'temperature'}},
+    {id:'binary_sensor.hall_motion', name:'Hall motion', state:'on', attrs:{device_class:'motion'}},
+    {id:'script.goodnight', name:'Goodnight', state:'off'},
+    {id:'climate.living', name:'Living', state:'heat'},
+  ]);
+  c.details('light.desk');
+  let out = html['.aura-dialog'];
+  assert.match(out, /<button class="pop-power" data-act="toggle" data-id="light\.desk" aria-pressed="true"/);
+  assert.match(out, /<input class="dim" type="range" min="1" max="100" value="50" data-id="light\.desk"/);
+  assert.match(text(out), /Brightness 50%/);
+  assert.match(out, /data-act="ed-ha" data-val="light\.desk"/);
+  c.details('switch.kettle');
+  assert.match(html['.aura-dialog'], /class="pop-power" data-act="toggle" data-id="switch\.kettle" aria-pressed="false"/);
+  assert.doesNotMatch(html['.aura-dialog'], /class="dim"/);
+  // sensor: one history request, then the chart
+  const calls = [];
+  c._hass = {...c._hass, callWS: async msg => { calls.push(msg.type); const t = Date.now() / 1000; return {'sensor.temp':[{s:'19',lu:t - 80000},{s:'23',lu:t - 40000},{s:'21.4',lu:t - 100}]}; }};
+  c.details('sensor.temp');
+  assert.match(html['.aura-dialog'], /<div class="pop-spark empty"/, 'room for the chart while it loads, so nothing jumps');
+  await new Promise(r => setTimeout(r, 0));
+  c.renderEditor();
+  out = html['.aura-dialog'];
+  assert.deepEqual(calls, ['history/history_during_period']);
+  assert.match(out, /<div class="pop-spark"[^>]*><svg viewBox="0 0 300 70"/);
+  assert.match(text(out), /23 °C 19 °C 24 h/);
+  c.renderEditor(); c.renderEditor();
+  assert.equal(calls.length, 1, 'no new request on every render');
+  c.details('binary_sensor.hall_motion');
+  assert.match(html['.aura-dialog'], /pop-state" data-tone="open"/);
+  assert.doesNotMatch(html['.aura-dialog'], /pop-power|data-part="controls"/);
+  c.details('script.goodnight');
+  assert.match(html['.aura-dialog'], /data-act="scene" data-id="script\.goodnight"[^>]*>.*Run<\/button>/);
+  c.editing = null;
+  c.details('climate.living');
+  assert.equal(c.editing, null);
+  assert.deepEqual(events, ['climate.living']);
+});
+
+test('the popup redraws only the part that changed: map, camera and drawing are not rebuilt for a new "Last changed"', () => {
+  const {c} = card([LOCK, LOCK_BAT]);
+  const set = [];
+  const real = c.setHTML;
+  c.setHTML = (sel, v) => { const before = c.signatures[sel]; real(sel, v); if (before !== v) set.push(sel); };
+  c.openEditor({type:'devpop', id:'lock.front_door'});
+  set.length = 0;
+  c._hass = {...c._hass, states:{...c._hass.states, 'lock.front_door':{...c._hass.states['lock.front_door'], last_changed:'2020-01-01T10:00:00Z'}}};
+  c.model = null; c.memoCache?.clear?.();
+  c.renderEditor();
+  assert.deepEqual(set, ['.aura-dialog [data-part="info"]']);
+  set.length = 0; c.renderEditor();
+  assert.deepEqual(set, [], 'nothing at all when nothing changed');
 });

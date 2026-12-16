@@ -365,6 +365,9 @@ hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', i
     if (msg.type !== 'history/history_during_period') return {};
     if (msg.entity_ids?.[0] === 'sensor.team_tracker_northfield') return {'sensor.team_tracker_northfield': window.fbHistory};
     // przykładowa historia poboru mocy z ostatnich 3 godzin (wykres na kafelku Energia)
+    // a sensor with a small value (temperature, humidity): a day around its own value, for the chart in its popup
+    const own = Number(hass.states[msg.entity_ids[0]]?.state), unit = hass.states[msg.entity_ids[0]]?.attributes?.unit_of_measurement;
+    if (Number.isFinite(own) && unit !== 'W' && Math.abs(own) < 500) return {[msg.entity_ids[0]]: Array.from({length: 48}, (_, i) => ({lu: (now - (48 - i) * 30 * 60e3) / 1000, s: String(Math.round((own * (1 + .12 * Math.sin(i / 6)) + (i % 11 === 0 ? own * .05 : 0)) * 10) / 10)}))};
     const pts = Array.from({length: 60}, (_, i) => ({lu: (now - (60 - i) * 3 * 60e3) / 1000, s: String(Math.round(700 + 450 * Math.sin(i / 7) + (i % 9 === 0 ? 900 : 0) + i * 6))}));
     return {[msg.entity_ids[0]]: pts};
   },

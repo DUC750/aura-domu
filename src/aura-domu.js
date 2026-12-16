@@ -1234,46 +1234,49 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .pop-controls{display:grid;gap:12px;margin-bottom:16px}.pop-lock-btns{display:flex;flex-wrap:wrap;gap:10px}.pop-lock-btns .mini{flex:1;justify-content:center;min-height:44px}
 .pop-cover-btns{display:flex;gap:12px;justify-content:center}.pop-cover-btns .round{width:52px;height:52px;font-size:16px}
 .pop-info{margin-bottom:6px}.pop-info [data-warn=true] b{color:var(--bad)}
-.pop-scene-wrap{display:flex;justify-content:center;margin:-4px 0 16px}.pop-scene{max-width:250px;width:100%}.pop-scene.off{opacity:.45}
+.pop-scene-wrap{display:flex;justify-content:center;margin:-4px 0 16px}.pop-scene{max-width:250px;width:100%;contain:layout paint}.pop-scene.off{opacity:.45}
 .pop-scene .blind-well{height:104px}
-.pop-scene .ps-bead{top:calc((1 - var(--o)) * 100% + 3px)}.pop-scene[data-kind=blind] .ps-move{display:block}
+.pop-scene-wrap[data-tone=good]{--tc:var(--good)}.pop-scene-wrap[data-tone=warn]{--tc:var(--warn)}.pop-scene-wrap[data-tone=bad]{--tc:var(--bad)}.pop-scene-wrap:is([data-tone=busy],[data-tone=open]){--tc:var(--accent)}
 .pop-scene .ps-room{position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 30%,var(--low)),color-mix(in srgb,var(--ink) 18%,var(--low)))}
 .pop-scene .ps-room::after{content:'';position:absolute;left:0;right:0;bottom:0;height:28%;background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--hot) 30%,transparent),transparent 70%);opacity:calc(var(--o) * .9)}
 .pop-scene[data-kind=garage] .blind-slats{background:repeating-linear-gradient(180deg,color-mix(in srgb,var(--high) 40%,transparent) 0 11px,color-mix(in srgb,var(--ink) 30%,transparent) 11px 13px,transparent 13px 14px)}
-.pop-scene .ps-gate{position:absolute;left:4px;bottom:6px;height:58%;border-radius:4px 4px 2px 2px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 38%,var(--low)) 0 4px,transparent 4px 13px),linear-gradient(180deg,color-mix(in srgb,var(--ink) 38%,var(--low)) 0 4px,transparent 4px calc(100% - 4px),color-mix(in srgb,var(--ink) 38%,var(--low)) calc(100% - 4px));border-left:5px solid color-mix(in srgb,var(--ink) 40%,var(--low))}
-.pop-scene .ps-door{position:absolute;inset:6px 22% 0;border-radius:6px 6px 0 0;transform-origin:left center;background:linear-gradient(180deg,color-mix(in srgb,var(--high) 80%,var(--base)),color-mix(in srgb,var(--ink) 14%,var(--low)));border:1px solid color-mix(in srgb,var(--ink) 22%,var(--edge));box-shadow:0 4px 12px color-mix(in srgb,var(--ink) 25%,transparent)}
-.pop-scene .ps-door i{position:absolute;right:10px;top:52%;width:6px;height:6px;border-radius:50%;background:var(--hot)}
-.pop-scene-wrap[data-tone=good]{--tc:var(--good)}.pop-scene-wrap[data-tone=warn]{--tc:var(--warn)}.pop-scene-wrap[data-tone=bad]{--tc:var(--bad)}.pop-scene-wrap:is([data-tone=busy],[data-tone=open]){--tc:var(--accent)}
-.pop-scene[data-kind=lock]{max-width:180px}.pop-scene[data-kind=lock] .blind-well{height:168px}.pop-scene[data-kind=door]{max-width:180px}.pop-scene[data-kind=door] .blind-well{height:168px}
-.pop-scene[data-kind=lock] .ps-door{z-index:2;inset:8px 22% 0 18%}
-.pop-scene[data-kind=lock] .ps-bolt{opacity:calc(1 - var(--d))}
+/* rysunek w okienku: ruchome części zmieniają tylko transform (bez przeliczania układu w każdej klatce) */
+.pop-scene .blind-shutter.ps-move{display:block;height:100%;transform:translateY(calc(var(--o) * -100%))}
+.pop-scene .ps-bead{top:auto;bottom:-8px}
+.pop-scene .ps-gate{position:absolute;left:9px;width:88%;bottom:6px;height:58%;border-radius:4px 4px 2px 2px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 38%,var(--low)) 0 4px,transparent 4px 13px),linear-gradient(180deg,color-mix(in srgb,var(--ink) 38%,var(--low)) 0 4px,transparent 4px calc(100% - 4px),color-mix(in srgb,var(--ink) 38%,var(--low)) calc(100% - 4px))}
+.pop-scene .ps-gate.ps-move{transform:translateX(calc(var(--o) * -100%))}
+.pop-scene .ps-post{position:absolute;z-index:1;left:4px;bottom:6px;width:6px;height:64%;border-radius:2px;background:color-mix(in srgb,var(--ink) 40%,var(--low))}
+/* drzwi (zamek, drzwi garażowe boczne): same drzwi na całą wysokość rysunku, zawsze w całości widoczne, także otwarte */
+.pop-scene.bare{max-width:230px}.pop-scene.bare .blind-well{height:236px;margin:0;background:none;box-shadow:none;border:0;border-radius:0;overflow:visible}
+.pop-scene .ps-door{position:absolute;inset:18px 19%;border-radius:7px;transform-origin:left center;background:linear-gradient(180deg,color-mix(in srgb,var(--high) 80%,var(--base)),color-mix(in srgb,var(--ink) 14%,var(--low)));border:1px solid color-mix(in srgb,var(--ink) 22%,var(--edge));box-shadow:0 4px 12px color-mix(in srgb,var(--ink) 25%,transparent)}
 .pop-scene .ps-door .ps-panel{position:absolute;left:14%;right:14%;top:9%;height:34%;border-radius:3px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);box-shadow:inset 1px 1px 2px color-mix(in srgb,var(--ink) 14%,transparent)}.pop-scene .ps-door .ps-panel.low{top:51%;height:40%}
-.pop-scene[data-kind=lock] .ps-door i{right:9px;top:50%;width:14px;height:4px;border-radius:2px}
-.pop-scene .ps-door em{position:absolute;right:11px;top:calc(50% + 9px);width:4px;height:7px;border-radius:2px;background:color-mix(in srgb,var(--ink) 45%,transparent)}
-.pop-scene .ps-jamb{position:absolute;top:8px;bottom:0;right:calc(22% - 16px);width:12px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 26%,var(--low)),color-mix(in srgb,var(--ink) 14%,var(--low)));border:1px solid color-mix(in srgb,var(--ink) 25%,var(--edge));box-shadow:inset 2px 0 3px color-mix(in srgb,var(--ink) 20%,transparent)}
-.pop-scene .ps-bolt{position:absolute;z-index:1;top:calc(8px + 50% - 9px);right:calc(22% - 12px);width:24px;height:11px;border-radius:3px;background:var(--tc,var(--good));box-shadow:0 0 12px color-mix(in srgb,var(--tc,var(--good)) 60%,transparent)}
 .pop-scene .ps-badge{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);display:grid;place-items:center;color:var(--tc,var(--good));filter:drop-shadow(0 0 6px color-mix(in srgb,var(--tc,var(--good)) 45%,transparent))}
 .pop-scene .ps-badge svg{position:static;inset:auto;width:40px;height:40px;overflow:visible}.pop-scene .ps-shackle{transform-box:view-box;transform-origin:42px 29px;transform:translateY(calc(var(--o) * -7px)) rotate(calc(var(--o) * -22deg))}
-.pop-scene[data-kind=lock]:is([data-anim=change],[data-anim=opening],[data-anim=closing]) .ps-shackle{animation:ps-shackle-change var(--ms,1.2s) cubic-bezier(.4,0,.2,1) both;animation-delay:var(--lag,0s)}@keyframes ps-shackle-change{from{transform:translateY(calc(var(--from) * -7px)) rotate(calc(var(--from) * -22deg))}}
-.pop-scene[data-kind=lock] .ps-door{transform-style:flat}
-.pop-scene[data-kind=lock] .ps-move{transform:translateX(calc(var(--o) * -22px))}
-.pop-scene[data-kind=lock]:is([data-anim=change],[data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-lock-change var(--ms,1.2s) cubic-bezier(.4,0,.2,1) both;animation-delay:var(--lag,0s)}@keyframes ps-lock-change{from{transform:translateX(calc(var(--from) * -22px))}}
-.pop-scene[data-kind=lock] .ps-swing{transform-origin:left center;transform:perspective(260px) rotateY(calc(var(--d) * -68deg))}
-.pop-scene[data-kind=lock]:is([data-danim=change],[data-danim=opening],[data-danim=closing]) .ps-swing{animation:ps-lockdoor-change var(--dms,1.2s) cubic-bezier(.4,0,.2,1) both;animation-delay:var(--dlag,0s)}@keyframes ps-lockdoor-change{from{transform:perspective(260px) rotateY(calc(var(--dfrom) * -68deg))}}
-.pop-scene[data-kind=blind] .ps-move{height:calc((1 - var(--o)) * 100%)}
-.pop-scene[data-kind=blind]:is([data-anim=change],[data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-blind-change var(--ms,1.2s) cubic-bezier(.4,0,.2,1) both;animation-delay:var(--lag,0s)}@keyframes ps-blind-change{from{height:calc((1 - var(--from)) * 100%)}}
-.pop-scene[data-kind=garage] .ps-move{height:calc((1 - var(--o)) * 100%)}
-.pop-scene[data-kind=garage]:is([data-anim=change],[data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-garage-change var(--ms,1.2s) cubic-bezier(.4,0,.2,1) both;animation-delay:var(--lag,0s)}@keyframes ps-garage-change{from{height:calc((1 - var(--from)) * 100%)}}
-.pop-scene[data-kind=gate] .ps-move{width:calc((1 - var(--o)) * 92%)}
-.pop-scene[data-kind=gate]:is([data-anim=change],[data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-gate-change var(--ms,1.2s) cubic-bezier(.4,0,.2,1) both;animation-delay:var(--lag,0s)}@keyframes ps-gate-change{from{width:calc((1 - var(--from)) * 92%)}}
-.pop-scene[data-kind=door] .ps-move{transform:perspective(260px) rotateY(calc(var(--o) * -68deg))}
-.pop-scene[data-kind=door]:is([data-anim=change],[data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-door-change var(--ms,1.2s) cubic-bezier(.4,0,.2,1) both;animation-delay:var(--lag,0s)}@keyframes ps-door-change{from{transform:perspective(260px) rotateY(calc(var(--from) * -68deg))}}
+.pop-scene[data-kind=door] .ps-move{transform:perspective(700px) rotateY(calc(var(--o) * -62deg))}
+.pop-scene[data-kind=lock] .ps-swing{transform:perspective(700px) rotateY(calc(var(--d) * -62deg))}
+/* jedna zmiana albo jeden przejazd (bez pętli); --lag dla rysunku narysowanego od nowa w trakcie ruchu */
+.pop-scene:is([data-anim=change],[data-anim=opening],[data-anim=closing]) :is(.ps-move,.ps-shackle),.pop-scene:is([data-danim=change],[data-danim=opening],[data-danim=closing]) .ps-swing{will-change:transform;animation-duration:var(--ms,1.2s);animation-delay:var(--lag,0s);animation-timing-function:cubic-bezier(.4,0,.2,1);animation-fill-mode:both}
+.pop-scene:is([data-danim=change],[data-danim=opening],[data-danim=closing]) .ps-swing{animation-name:ps-dswing;animation-duration:var(--dms,1.2s);animation-delay:var(--dlag,0s)}
+.pop-scene:is([data-anim=opening],[data-anim=closing]) :is(.ps-move,.ps-shackle),.pop-scene:is([data-danim=opening],[data-danim=closing]) .ps-swing{animation-timing-function:linear}
+.pop-scene:is([data-kind=blind],[data-kind=garage]):is([data-anim=change],[data-anim=opening],[data-anim=closing]) .ps-move{animation-name:ps-shut}
+.pop-scene[data-kind=gate]:is([data-anim=change],[data-anim=opening],[data-anim=closing]) .ps-move{animation-name:ps-slide}
+.pop-scene[data-kind=door]:is([data-anim=change],[data-anim=opening],[data-anim=closing]) .ps-move{animation-name:ps-swing}
+.pop-scene[data-kind=lock]:is([data-anim=change],[data-anim=opening],[data-anim=closing]) .ps-shackle{animation-name:ps-shackle}
+@keyframes ps-shut{from{transform:translateY(calc(var(--from) * -100%))}}@keyframes ps-slide{from{transform:translateX(calc(var(--from) * -100%))}}
+@keyframes ps-swing{from{transform:perspective(700px) rotateY(calc(var(--from) * -62deg))}}@keyframes ps-dswing{from{transform:perspective(700px) rotateY(calc(var(--dfrom) * -62deg))}}
+@keyframes ps-shackle{from{transform:translateY(calc(var(--from) * -7px)) rotate(calc(var(--from) * -22deg))}}
 .pop-scene[data-kind=blind]:is([data-anim=change],[data-anim=opening],[data-anim=closing]) .ps-bead{display:none}
-/* w ruchu bez pozycji: równa jazda; zmiana stanu: miękki start i koniec */
-.pop-scene:is([data-anim=opening],[data-anim=closing]) :is(.ps-move,.ps-shackle),.pop-scene:is([data-danim=opening],[data-danim=closing]) .ps-swing{animation-timing-function:linear!important}
-/* zamek: tylko drzwi, bez tła okna */
-.pop-scene.bare .blind-well{margin:0;background:none;box-shadow:none;border:0;border-radius:0;overflow:hidden}
 .aura:is([data-still],[data-anim-off]) .pop-scene :is(.ps-move,.ps-swing,.ps-shackle){animation:none!important}
+/* przyciski bramy i rolety z podpisem (jak w zamku); strzałka przed słowem */
+.pop-cover-btns .mini{gap:8px}.pop-arrow{font-size:12px;line-height:1}
+/* okienko domyślne: duży przycisk zasilania, jasność, wykres czujnika z ostatniej doby */
+.pop-power-wrap{display:flex;justify-content:center;margin:2px 0 18px}
+.pop-power{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;border:1px solid var(--edge);background:var(--convex);box-shadow:var(--raised);color:var(--muted);cursor:pointer;transition:color .2s ease,box-shadow .2s ease}
+.pop-power svg{width:34px;height:34px}.pop-power[aria-pressed=true]{color:var(--accent);box-shadow:var(--raised),0 0 26px color-mix(in srgb,var(--accent) 30%,transparent)}.pop-power:disabled{opacity:.6}
+.pop-dim{display:grid;gap:8px;font-size:13px;color:var(--muted)}.pop-dim .dim{width:100%}
+.pop-spark{position:relative;height:96px;margin:0 0 16px;padding:14px 0 12px;border-radius:16px;background:var(--low);box-shadow:var(--sunken-sm);overflow:hidden}
+.pop-spark svg{display:block;width:100%;height:100%}.pop-spark .line{fill:none;stroke:var(--hot);stroke-width:2;vector-effect:non-scaling-stroke}.pop-spark .area{fill:color-mix(in srgb,var(--hot) 16%,transparent)}
+.pop-spark small{position:absolute;left:10px;font-size:10px;color:var(--muted)}.pop-spark .ps-max{top:4px}.pop-spark .ps-min{bottom:2px}.pop-spark .ps-span{left:auto;right:10px;top:4px}
 .pop-map{position:relative;height:230px;margin:2px 0 16px;border-radius:16px;overflow:hidden;background:var(--low);box-shadow:var(--sunken-sm);isolation:isolate}
 .pop-map .pm-tiles{position:absolute;width:768px;height:768px}.pop-map .pm-tiles img{position:absolute;width:256px;height:256px;max-width:none;user-select:none}
 .aura[data-theme=dark] .pop-map .pm-tiles{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.6)}
@@ -2110,7 +2113,7 @@ const EN = {
   'Wygląd':'Appearance','Zaawansowane':'Advanced',
   // okienko Aura dla zamków i bram
   'Ostatnia zmiana':'Last changed','Urządzenie jest niedostępne.':'The device is unavailable.',
-  'Brak położenia z GPS.':'No GPS location.','Ostatnia lokalizacja':'Location updated','Dokładność':'Accuracy','Otwórz mapę':'Open map','Adres':'Address','Od kiedy':'Since',
+  'Brak położenia z GPS.':'No GPS location.','Ostatnia lokalizacja':'Location updated','Dokładność':'Accuracy','Otwórz mapę':'Open map','Uruchom':'Run','Adres':'Address','Od kiedy':'Since',
   'Dodaj kafelek':'Add tile','Ukryte kafelki':'Hidden tiles','Dodatkowe kafelki':'Extra tiles','Ukryj':'Hide',
   'Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.':'Move with arrows, hide or add a custom tile. Saved to your HA account.',
   'Baterie':'Batteries','Tylko gdy słabe':'Only when low','Zawsze (wszystkie)':'Always (all)','Próg słabej baterii':'Low battery threshold',
@@ -2259,6 +2262,8 @@ const APPLIANCE_TOTAL_KEYS = /^(program_duration|duration|total_time|estimated_p
 const toggleDomains = new Set(['light','switch','fan','input_boolean']);
 // urządzenia z prostym włącz/wyłącz na kafelku urządzenia (nawilżacz: humidifier.turn_on/turn_off)
 const powerDomains = new Set([...toggleDomains,'humidifier']);
+// stuknięcie kafelka otwiera okienko Aura zamiast okna HA (devicePopup)
+const POPUP_DOMAINS = new Set(['lock','cover','camera','person','device_tracker','light','switch','fan','input_boolean','sensor','binary_sensor','scene','script','button','input_button']);
 // integracje z lokalizatorami i klapkami dla zwierząt: bez wyboru w Ustawieniach Aura pokazuje ich zwierzęta na zakładce Osoby
 const PET_PLATFORMS = ['tractive','surepetcare','weenect'];
 const oid = row => row.id.split('.').slice(1).join('.');
@@ -6609,7 +6614,7 @@ class AuraDomu extends HTMLElement {
     if (ed.type === 'todo') { this.setHTML('.aura-dialog',this.todoDialog()); return; }
     if (ed.type === 'heatplan') { this.setHTML('.aura-dialog',this.hpDialog()); return; }
     if (ed.type === 'alarmpad') { this.setHTML('.aura-dialog',this.alarmPadDialog()); return; }
-    if (ed.type === 'devpop') { this.setHTML('.aura-dialog',this.devicePopupDialog()); this.popLag(); return; }
+    if (ed.type === 'devpop') { this.renderPopup(); return; }
     if (ed.type === 'securityAction') {
       const row = this.row(ed.id);
       const autoName = row ? this.labelFor(row) : T('Brak encji w HA');
@@ -9027,20 +9032,23 @@ class AuraDomu extends HTMLElement {
     const extra = `<span class="entity-extra">${this.coverButtons(row,item)}</span>`;
     return this.entityTile(row,{...item,glyph:gate ? 'door' : 'blinds',toggle:false,warn:item.warn ?? (!on || gate && row.state !== 'closed')},extra);
   }
-  // ▲ ■ ▼ bramy/rolety (kafelek i okienko Aura); brama otwiera się dopiero po drugim stuknięciu
-  coverButtons(row,item = {entity:row.id}) {
+  // ▲ ■ ▼ bramy/rolety (kafelek i okienko Aura); brama otwiera się dopiero po drugim stuknięciu.
+  // `labels`: w okienku przyciski mają podpis, a po pierwszym stuknięciu otwierania widać „Stuknij ponownie”, jak przy Odblokuj
+  coverButtons(row,item = {entity:row.id},labels = false) {
     const id = escapeHTML(row.id), sf = Number(row.attrs.supported_features), can = bit => !Number.isFinite(sf) || (sf & bit) > 0, on = available(row);
     const pos = row.attrs.current_position != null ? Number(row.attrs.current_position) : null;
-    const b = (cmd,label,txt,ok = true) => `<button class="round" data-act="cover" data-cmd="${cmd}" data-id="${id}" aria-label="${escapeHTML(T(label))}" ${!on || !ok || this.pending.has(`${row.id}:${cmd}`) ? 'disabled' : ''}>${txt}</button>`;
     const guarded = this.coverGuarded(row,item), armed = this.lockArm === `${row.id}:open`;
     // brama (gate) jeździ na boki: ◀ otwiera (w lewo, jak na rysunku), ▶ zamyka; reszta ▲ / ▼
     const dc = row.attrs.device_class, side = dc === 'gate' || !dc && this.coverKindOf(row,item) === 'gate', up = side ? '◀' : '▲', down = side ? '▶' : '▼';
-    const openOk = !(row.state === 'open' && (pos == null || pos >= 100));
+    const cls = labels ? 'mini' : 'round', face = (txt,label) => labels ? `<span class="pop-arrow" aria-hidden="true">${txt}</span>${escapeHTML(T(label))}` : txt;
+    const b = (cmd,label,txt,ok = true) => `<button class="${cls}" data-act="cover" data-cmd="${cmd}" data-id="${id}" aria-label="${escapeHTML(T(label))}" ${!on || !ok || this.pending.has(`${row.id}:${cmd}`) ? 'disabled' : ''}>${face(txt,label)}</button>`;
+    const openOk = !(row.state === 'open' && (pos == null || pos >= 100)), openLabel = armed ? 'Stuknij ponownie' : 'Otwórz';
     const openBtn = !can(1) ? '' : guarded
-      ? `<button class="round${armed ? ' arm' : ''}" data-act="gate-open" data-id="${id}" aria-label="${escapeHTML(T(armed ? 'Stuknij ponownie' : 'Otwórz'))}" title="${escapeHTML(T(armed ? 'Stuknij ponownie' : 'Otwórz'))}" ${!on || !openOk || this.pending.has(`${row.id}:open_cover`) ? 'disabled' : ''}>${up}</button>`
+      ? `<button class="${cls}${armed ? ' arm' : ''}" data-act="gate-open" data-id="${id}" aria-label="${escapeHTML(T(openLabel))}" title="${escapeHTML(T(openLabel))}" ${!on || !openOk || this.pending.has(`${row.id}:open_cover`) ? 'disabled' : ''}>${face(up,openLabel)}</button>`
       : b('open_cover','Otwórz',up,openOk);
     return `${openBtn}${can(8) ? b('stop_cover','Zatrzymaj','■',['opening','closing'].includes(row.state) || !can(1) || !can(2)) : ''}${can(2) ? b('close_cover','Zamknij',down,row.state !== 'closed') : ''}`;
   }
+  // przyciski zamka (kafelek i okienko Aura): oba zawsze widoczne, nieaktywny ten, który odpowiada obecnemu stanowi
   // zamek: zamknięcie jednym stuknięciem, otwarcie dopiero po drugim (jak tryby ogrzewania)
   lockTile(item) {
     const row = this.row(item.entity);
@@ -9048,9 +9056,7 @@ class AuraDomu extends HTMLElement {
     if (row.domain === 'cover') return this.coverTile(item);
     // oba przyciski zawsze widoczne; nieaktywny jest ten, który odpowiada obecnemu stanowi. Odblokowanie: drugie stuknięcie
     return this.entityTile(row,{...item,glyph:'lock',toggle:false,warn:['unlocked','open','jammed'].includes(row.state)},`<span class="entity-extra lock-btns">${this.lockButtons(row)}</span>`);
-  }
-  // przyciski zamka (kafelek i okienko Aura): oba zawsze widoczne, nieaktywny ten, który odpowiada obecnemu stanowi
-  lockButtons(row) {
+  }  lockButtons(row) {
     const id = escapeHTML(row.id), st = row.state, armed = this.lockArm === row.id, armedOpen = this.lockArm === `${row.id}#open`, busy = ['locking','unlocking','opening'].includes(st);
     // LockEntityFeature.OPEN (1): zamek umie otworzyć drzwi (zwolnić zapadkę), np. Aqara, Nuki
     const canOpen = (Number(row.attrs.supported_features) & 1) > 0;
@@ -9059,14 +9065,13 @@ class AuraDomu extends HTMLElement {
       : lockBtn('unlock',armed ? 'Stuknij ponownie' : 'Odblokuj',['unlocked','open'].includes(st),armed ? ' arm' : '') + lockBtn('lock','Zablokuj',st === 'locked')
         + (canOpen ? lockBtn('open',armedOpen ? 'Stuknij ponownie' : 'Otwórz drzwi',st === 'open',armedOpen ? ' arm' : '') : '');
   }
-  // Okienko Aura dla zamków, bram i rolet: stuknięcie kafelka otwiera je zamiast okna „więcej informacji” HA.
-  // `popups: false` w YAML wraca do okna HA; encje tylko do odczytu i stany niedostępne też idą do HA
+  // Okienko Aura zamiast okna „więcej informacji” HA: zamki, bramy i rolety, kamery, osoby, a także światła, przełączniki,
+  // czujniki, sceny i skrypty. Termostaty, odtwarzacze, odkurzacze, alarm i reszta mają w HA więcej, niż pokazałoby okienko,
+  // więc tam zostaje okno HA. `popups: false` w YAML wraca do okna HA wszędzie; encje tylko do podglądu też idą do HA
   devicePopup(row) {
     if (!row || this.config?.popups === false || this.readOnly(row.id)) return false;
-    return ['lock','cover','camera','person','device_tracker'].includes(row.domain);
+    return POPUP_DOMAINS.has(row.domain);
   }
-  // ruch rysunku w okienku: o = położenie 0–1, from = poprzednie. Przy zmianie stanu rysunek raz przechodzi ze starego
-  // położenia do nowego; w trakcie ruchu (dir: 'opening' / 'closing') chodzi w kółko w tę stronę
   // ruch rysunku: zmiana stanu przesuwa rysunek raz, od miejsca, w którym właśnie jest; w ruchu (otwiera się, zamyka) jedzie raz
   // do końca przez `run` sekund i tam stoi, bez pętli. t0 trafia do HTML, a popLag() ustawia opóźnienie tylko nowym elementom,
   // więc odświeżenie okienka w trakcie ruchu nie zaczyna animacji od nowa
@@ -9104,12 +9109,13 @@ class AuraDomu extends HTMLElement {
       el.dataset.lagged = '';
     });
   }
-  // rysunek w okienku w stylu zakładki Rolety: okno z roletą, brama garażowa, brama przesuwna, drzwi albo rygiel zamka
+  // rysunek w okienku w stylu zakładki Rolety. Ruch to tylko transform (przesunięcie, obrót): przeglądarka nie przelicza
+  // układu strony w każdej klatce, a animacja idzie na karcie graficznej, także na słabszym tablecie
   popScene(row,kind) {
     const st = row.state, a = row.attrs, on = available(row);
     let m, d = null, unsure = false;
     if (kind === 'lock') {
-      // rygiel: 1 = cofnięty (odblokowany); drzwi: 1 = otwarte („Otwórz drzwi” w zamkach z OPEN, np. Nuki)
+      // kłódka: 1 = otwarta (odblokowane); drzwi: 1 = otwarte („Otwórz drzwi” w zamkach z OPEN, np. Nuki)
       m = this.popMotion(`${row.id}#bolt`,['unlocked','open','unlocking','opening'].includes(st) ? 1 : 0,st === 'unlocking' ? 'opening' : st === 'locking' ? 'closing' : '',1.6);
       d = this.popMotion(`${row.id}#door`,['open','opening'].includes(st) ? 1 : 0,st === 'opening' ? 'opening' : '',2.4);
     } else {
@@ -9118,20 +9124,22 @@ class AuraDomu extends HTMLElement {
       // z prawdziwą pozycją rysunek idzie za nią; bez niej jeden przejazd w czasie typowym dla rodzaju (brama ~15 s, drzwi ~3 s)
       m = this.popMotion(row.id,pos ?? (['open','opening'].includes(st) ? 1 : ['closed','closing'].includes(st) ? 0 : .5),pos == null && ['opening','closing'].includes(st) ? st : '',{gate:15,garage:14,door:3,blind:10}[kind] ?? 12);
     }
-    const glow = !on ? '0.08' : (0.12 + 0.88 * (kind === 'lock' ? d.o : m.o)).toFixed(2);
+    const bare = kind === 'lock' || kind === 'door';
+    const glow = !on ? '0.08' : (0.12 + 0.88 * m.o).toFixed(2);
     const sky = `<div class="blind-glass"></div><div class="blind-glow" style="--open-glow:${glow}"></div><svg viewBox="0 0 120 66" fill="none" stroke-linecap="round"><path class="sheen" d="M18 64 50 4h12L30 64Zm28 0 28-56h6L52 64Z"/><path class="horizon" d="M8 53q24-11 49-3t55-2"/></svg>`;
+    // drzwi: same drzwi na całą wysokość rysunku; przy zamku z kłódką pośrodku górnej płyciny
+    const padlock = `<span class="ps-badge"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="29" width="36" height="27" rx="6"/><path class="ps-shackle" d="M22 29v-8a10 10 0 0 1 20 0v8"/><path d="M32 39v7"/></svg></span>`;
+    const door = cls => `<div class="ps-door ${cls}"><b class="ps-panel"></b><b class="ps-panel low"></b>${kind === 'lock' ? padlock : ''}</div>`;
     const inner = {
-      blind:`${sky}<div class="blind-shutter ps-move${unsure ? ' unsure' : ''}"><div class="blind-slats"></div><div class="blind-bar"></div></div><div class="blind-bead ps-bead"></div>`,
+      blind:`${sky}<div class="blind-shutter ps-move${unsure ? ' unsure' : ''}"><div class="blind-slats"></div><div class="blind-bar"></div><i class="blind-bead ps-bead"></i></div>`,
       garage:`<div class="ps-room"></div><div class="blind-shutter ps-move"><div class="blind-slats"></div><div class="blind-bar"></div></div>`,
-      gate:`${sky}<div class="ps-gate ps-move"></div>`,
-      door:`<div class="ps-room"></div><div class="ps-door ps-move"><i></i></div>`,
-      lock:`<div class="ps-jamb"></div><div class="ps-bolt ps-move"></div><div class="ps-door ps-swing"><b class="ps-panel"></b><b class="ps-panel low"></b><i></i><em></em><span class="ps-badge"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="29" width="36" height="27" rx="6"/><path class="ps-shackle" d="M22 29v-8a10 10 0 0 1 20 0v8"/><path d="M32 39v7"/></svg></span></div>`,
+      gate:`${sky}<div class="ps-gate ps-move"></div><i class="ps-post"></i>`,
+      door:door('ps-move'),
+      lock:door('ps-swing'),
     }[kind];
-    const door = d ? ` data-danim="${d.anim}"${d.anim ? ` data-dt0="${d.t0}"` : ''}` : '', t0 = m.anim ? ` data-t0="${m.t0}"` : '';
+    const t0 = m.anim ? ` data-t0="${m.t0}"` : '', dd = d ? ` data-danim="${d.anim}"${d.anim ? ` data-dt0="${d.t0}"` : ''}` : '';
     const vars = `--o:${m.o};--from:${m.from}${m.anim ? `;--ms:${m.ms}ms` : ''}${d ? `;--d:${d.o};--dfrom:${d.from}${d.anim ? `;--dms:${d.ms}ms` : ''}` : ''}`;
-    // zamek: same drzwi (bez okna, ościeżnicy i parapetu)
-    if (kind === 'lock') return `<div class="blind-art pop-scene bare${on ? '' : ' off'}" data-kind="${kind}" data-anim="${m.anim}"${t0}${door} style="${vars}" aria-hidden="true"><div class="blind-well">${inner}</div></div>`;
-    return `<div class="blind-art pop-scene${on ? '' : ' off'}" data-kind="${kind}" data-anim="${m.anim}"${t0}${door} style="${vars}" aria-hidden="true"><div class="blind-casing"></div><div class="blind-well">${inner}</div><div class="blind-sill"></div></div>`;
+    return `<div class="blind-art pop-scene${bare ? ' bare' : ''}${on ? '' : ' off'}" data-kind="${kind}" data-anim="${m.anim}"${t0}${dd} style="${vars}" aria-hidden="true">${bare ? '' : '<div class="blind-casing"></div>'}<div class="blind-well">${inner}</div>${bare ? '' : '<div class="blind-sill"></div>'}</div>`;
   }
   // kamera: podgląd na żywo (MJPEG w osobnym dokumencie, który znika z okienkiem) albo odświeżany zrzut
   popCamera(row) {
@@ -9149,6 +9157,15 @@ class AuraDomu extends HTMLElement {
     if (!dev) return null;
     return this.getModel().rows.find(r=>reg[r.id]?.device_id === dev && available(r) && (r.domain === 'sensor' && r.attrs.device_class === 'battery' || this.isBinBattery(r))) || null;
   }
+  // strefy HA do mapy: lista zmienia się rzadko, więc liczona raz na pół minuty, a nie przy każdej aktualizacji stanów
+  popZones() {
+    const now = Date.now(), c = this.popZoneCache;
+    if (c && now - c.at < 30000) return c.list;
+    const list = Object.values(this._hass?.states || {}).filter(s=>s.entity_id?.startsWith('zone.') && !s.attributes?.passive)
+      .map(s=>({id:s.entity_id,lat:Number(s.attributes.latitude),lon:Number(s.attributes.longitude),r:Number(s.attributes.radius)})).filter(z=>[z.lat,z.lon,z.r].every(Number.isFinite));
+    this.popZoneCache = {at:now,list};
+    return list;
+  }
   // mapa w okienku osoby: kafelki OpenStreetMap (CARTO, jak mapa w HA) 3×3 wokół punktu, znacznik ze zdjęciem, krąg dokładności GPS
   // i strefy HA w zasięgu. `map_tiles` w YAML wskazuje inny serwer kafelków ({z}/{x}/{y}); w ciemnym motywie kafelki są odwrócone
   popMap(lat,lon,{acc = 0,pic = '',initial = '',tone = 'good'} = {}) {
@@ -9162,93 +9179,173 @@ class AuraDomu extends HTMLElement {
       tiles.push(`<img src="${escapeHTML(url)}" alt="" loading="lazy" style="left:${(dx + 1) * 256}px;top:${(dy + 1) * 256}px" onerror="this.style.visibility='hidden'">`);
     }
     const mpp = 156543.03392 * Math.cos(lat * rad) / n, px = m => Math.max(0,m / mpp);
-    const zones = Object.values(this._hass?.states || {}).filter(s=>s.entity_id?.startsWith('zone.') && !s.attributes?.passive).map(s=>{
-      const a = s.attributes, zl = Number(a.latitude), zo = Number(a.longitude), r = Number(a.radius);
-      if (![zl,zo,r].every(Number.isFinite)) return '';
-      const zx = (zo + 180) / 360 * n, zy = (1 - Math.log(Math.tan(zl * rad) + 1 / Math.cos(zl * rad)) / Math.PI) / 2 * n;
-      const ox = (zx - xf) * 256, oy = (zy - yf) * 256, rr = px(r);
+    const zones = this.popZones().map(z=>{
+      const zx = (z.lon + 180) / 360 * n, zy = (1 - Math.log(Math.tan(z.lat * rad) + 1 / Math.cos(z.lat * rad)) / Math.PI) / 2 * n;
+      const ox = (zx - xf) * 256, oy = (zy - yf) * 256, rr = px(z.r);
       if (Math.abs(ox) - rr > 400 || Math.abs(oy) - rr > 300) return '';
-      return `<i class="pm-zone${s.entity_id === 'zone.home' ? ' home' : ''}" style="--x:${ox.toFixed(1)}px;--y:${oy.toFixed(1)}px;--r:${Math.max(6,rr).toFixed(1)}px"></i>`;
+      return `<i class="pm-zone${z.id === 'zone.home' ? ' home' : ''}" style="--x:${ox.toFixed(1)}px;--y:${oy.toFixed(1)}px;--r:${Math.max(6,rr).toFixed(1)}px"></i>`;
     }).join('');
     const ring = acc > 0 ? `<i class="pm-acc" style="--r:${Math.max(8,Math.min(px(acc),200)).toFixed(1)}px"></i>` : '';
     const pin = `<span class="pm-pin" data-tone="${tone}">${pic ? `<img src="${escapeHTML(pic)}" alt="" onerror="this.remove()">` : escapeHTML(initial)}</span>`;
     const attr = tpl.includes('cartocdn') ? '© OpenStreetMap · © CARTO' : '© OpenStreetMap';
     return `<div class="pop-map" aria-hidden="true"><div class="pm-tiles" style="left:calc(50% - ${(256 + fx).toFixed(1)}px);top:calc(50% - ${(256 + fy).toFixed(1)}px)">${tiles.join('')}</div>${zones}${ring}${pin}<small class="pm-attr">${attr}</small></div>`;
   }
+  // czas zmiany: dziś sama godzina, wcześniej dzień i godzina
+  popWhen(t) {
+    if (!Number.isFinite(t)) return '';
+    const tz = this._hass?.config?.time_zone, day = d => new Intl.DateTimeFormat('en-CA',{timeZone:tz}).format(d);
+    return day(new Date(t)) === day(new Date()) ? this.time(t) : new Intl.DateTimeFormat(loc(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:tz}).format(t);
+  }
+  popRows(info) {
+    return info.length ? `<div class="device-rows pop-info">${info.map(([k,v,warn])=>`<div${warn ? ' data-warn="true"' : ''}><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`).join('')}</div>` : '';
+  }
+  popRoom(row,name) {
+    // pokój pod nazwą, chyba że nazwa już go zawiera („Front door · Hall”)
+    return row.roomName && row.roomName !== T('Bez pokoju') && !fold(name).includes(fold(this.displayText(row.roomName))) ? this.displayText(row.roomName) : '';
+  }
+  popHead(glyph,tone,name,sub = '') {
+    return `<span class="pop-ico" data-tone="${tone}">${icon(glyph)}</span><div><h2>${escapeHTML(name)}</h2>${sub ? `<p class="ed-sub">${escapeHTML(sub)}</p>` : ''}</div>`;
+  }
+  popState(text,tone) { return `<div class="pop-state" data-tone="${tone}" aria-live="polite">${escapeHTML(text)}</div>`; }
+  popActions(row,extra = '') {
+    return `<div class="ed-actions">${extra}<button class="mini" data-act="ed-ha" data-val="${escapeHTML(row.id)}">${icon('settings')}${T('Szczegóły w Home Assistant')}</button><button class="mini" data-act="ed-close">${T('Zamknij')}</button></div>`;
+  }
   // okienko osoby (Osoby, Dom) i lokalizatora zwierzaka: gdzie jest teraz na mapie, od kiedy, dokładność, bateria telefonu
-  personPopupDialog(row,x,close) {
+  personParts(row) {
     const p = row.domain === 'person' ? this.personCards().find(c=>c.row.id === row.id) : this.petCards().find(c=>c.row.id === row.id || c.tracker === row.id);
-    const name = p?.name || this.labelFor(row), pic = p?.picture || safePic(row.attrs.entity_picture);
-    const home = this.atHome(row), tone = !available(row) ? 'bad' : home ? 'good' : 'open';
-    const where = row.domain === 'person' ? this.personWhere(row) : this.stateText(row);
+    const name = p?.name || this.labelFor(row), pic = p?.picture || safePic(row.attrs.entity_picture), initial = String(name).trim().charAt(0).toUpperCase();
+    const tone = !available(row) ? 'bad' : this.atHome(row) ? 'good' : 'open';
     // współrzędne osoby, a bez nich z jej telefonu (trackera)
     const geo = [row,this.row(p?.tracker)].find(r=>r && Number.isFinite(Number(r.attrs.latitude)) && Number.isFinite(Number(r.attrs.longitude)));
     const lat = Number(geo?.attrs.latitude), lon = Number(geo?.attrs.longitude), acc = Number(geo?.attrs.gps_accuracy) || 0;
-    const map = geo ? this.popMap(lat,lon,{acc,pic,initial:String(name).trim().charAt(0).toUpperCase(),tone}) : `<p class="note-line pop-nomap">${icon('pin')}${escapeHTML(T('Brak położenia z GPS.'))}</p>`;
     const at = Date.parse(this._hass?.states?.[row.id]?.last_changed || ''), seen = Date.parse(this._hass?.states?.[geo?.id]?.last_updated || '');
-    const when = t => { if (!Number.isFinite(t)) return ''; const tz = this._hass?.config?.time_zone, day = d => new Intl.DateTimeFormat('en-CA',{timeZone:tz}).format(d); return day(new Date(t)) === day(new Date()) ? this.time(t) : new Intl.DateTimeFormat(loc(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:tz}).format(t); };
     const devBat = row.domain === 'person' ? null : this.deviceBatteryRow(row.id);
     const bat = p && row.domain === 'person' ? this.personBattery(p) : devBat && !this.isBinBattery(devBat) ? {pct:Number(devBat.state)} : Number.isFinite(Number(row.attrs.battery_level)) ? {pct:Number(row.attrs.battery_level)} : null;
     // adres tylko tam, gdzie Aura i tak go pokazuje (Ustawienia albo `persons_address`): tablet na ścianie widzą goście
     const ad = p && row.domain === 'person' && this.personAddressOn(p.item) && p.location ? this.personAddress(p) : null;
-    const info = [
-      ad && (ad.city || ad.street) && [T('Adres'),[ad.street,ad.city].filter(Boolean).join(', ')],
-      Number.isFinite(at) && [T('Od kiedy'),when(at)],
-      Number.isFinite(seen) && geo && [T('Ostatnia lokalizacja'),when(seen)],
-      acc > 0 && geo && [T('Dokładność'),`± ${format(Math.round(acc))} m`],
-      bat && Number.isFinite(bat.pct) && [T('Bateria'),`${Math.round(bat.pct)}%`,bat.pct <= 15],
-    ].filter(Boolean);
     const maps = geo ? `<a class="mini" href="https://www.openstreetmap.org/?mlat=${lat.toFixed(6)}&amp;mlon=${lon.toFixed(6)}#map=17/${lat.toFixed(6)}/${lon.toFixed(6)}" target="_blank" rel="noopener noreferrer">${icon('pin')}${escapeHTML(T('Otwórz mapę'))}</a>` : '';
-    return `${x}<div class="pop-head" tabindex="-1" autofocus><span class="pop-ico person-ava" data-tone="${tone}">${pic ? `<img src="${escapeHTML(pic)}" alt="" onerror="this.remove()">` : escapeHTML(String(name).trim().charAt(0).toUpperCase())}</span><div><h2>${escapeHTML(name)}</h2></div></div>
-      <div class="pop-state" data-tone="${tone}" aria-live="polite">${escapeHTML(where)}</div>
-      ${map}
-      ${info.length ? `<div class="device-rows pop-info">${info.map(([k,v,warn])=>`<div${warn ? ' data-warn="true"' : ''}><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`).join('')}</div>` : ''}
-      <div class="ed-actions">${maps}<button class="mini" data-act="ed-ha" data-val="${escapeHTML(row.id)}">${icon('settings')}${T('Szczegóły w Home Assistant')}</button>${close}</div>`;
+    return {
+      head:`<span class="pop-ico person-ava" data-tone="${tone}">${pic ? `<img src="${escapeHTML(pic)}" alt="" onerror="this.remove()">` : escapeHTML(initial)}</span><div><h2>${escapeHTML(name)}</h2></div>`,
+      state:this.popState(row.domain === 'person' ? this.personWhere(row) : this.stateText(row),tone),
+      visual:geo ? this.popMap(lat,lon,{acc,pic,initial,tone}) : `<p class="note-line pop-nomap">${icon('pin')}${escapeHTML(T('Brak położenia z GPS.'))}</p>`,
+      info:this.popRows([
+        ad && (ad.city || ad.street) && [T('Adres'),[ad.street,ad.city].filter(Boolean).join(', ')],
+        Number.isFinite(at) && [T('Od kiedy'),this.popWhen(at)],
+        Number.isFinite(seen) && geo && [T('Ostatnia lokalizacja'),this.popWhen(seen)],
+        acc > 0 && geo && [T('Dokładność'),`± ${format(Math.round(acc))} m`],
+        bat && Number.isFinite(bat.pct) && [T('Bateria'),`${Math.round(bat.pct)}%`,bat.pct <= 15],
+      ].filter(Boolean)),
+      actions:this.popActions(row,maps),
+    };
   }
-  devicePopupDialog() {
-    const ed = this.editing, row = this.row(ed.id), close = `<button class="mini" data-act="ed-close">${T('Zamknij')}</button>`;
-    // × w prawym górnym rogu, jak w oknach Home Assistanta
-    const x = `<button class="round pop-x" data-act="ed-close" aria-label="${escapeHTML(T('Zamknij'))}" title="${escapeHTML(T('Zamknij'))}">${icon('cross')}</button>`;
-    if (!row) return `<h2>${escapeHTML(T('Brak encji w HA'))}</h2><div class="ed-actions">${close}</div>`;
-    if (['person','device_tracker'].includes(row.domain)) return this.personPopupDialog(row,x,close);
-    if (row.domain === 'camera') {
-      const room = row.roomName && row.roomName !== T('Bez pokoju') && !fold(this.labelFor(row)).includes(fold(this.displayText(row.roomName))) ? this.displayText(row.roomName) : '';
-      return `${x}<div class="pop-head" tabindex="-1" autofocus><span class="pop-ico">${icon('shield')}</span><div><h2>${escapeHTML(this.labelFor(row))}</h2><p class="ed-sub">${escapeHTML([room,this.stateText(row)].filter(Boolean).join(' · '))}</p></div></div>
-      ${this.popCamera(row)}
-      <div class="ed-actions"><button class="mini" data-act="ed-ha" data-val="${escapeHTML(row.id)}">${icon('settings')}${T('Szczegóły w Home Assistant')}</button>${close}</div>`;
-    }
+  cameraParts(row) {
+    const name = this.labelFor(row);
+    return {head:this.popHead('shield','',name,[this.popRoom(row,name),this.stateText(row)].filter(Boolean).join(' · ')),visual:this.popCamera(row),actions:this.popActions(row)};
+  }
+  // zamek, brama, drzwi, roleta: rysunek, przyciski z podpisem i ostrzeżeniem przed drugim stuknięciem
+  deviceParts(row) {
     const lock = row.domain === 'lock', st = row.state, on = available(row), item = {entity:row.id};
     const kind = lock ? 'lock' : this.coverKindOf(row,item), gate = ['gate','door','garage'].includes(kind) || ['garage','gate','door'].includes(row.attrs.device_class);
     const tone = !on || st === 'jammed' ? 'bad' : lock ? (st === 'locked' ? 'good' : ['locking','unlocking','opening'].includes(st) ? 'busy' : 'warn')
       : ['opening','closing'].includes(st) ? 'busy' : st === 'closed' ? 'good' : gate ? 'warn' : 'open';
-    const glyph = lock ? 'lock' : gate ? 'door' : 'blinds', name = this.labelFor(row);
-    // pokój pod nazwą, chyba że nazwa już go zawiera („Front door · Hall”)
-    const room = row.roomName && row.roomName !== T('Bez pokoju') && !fold(name).includes(fold(this.displayText(row.roomName))) ? this.displayText(row.roomName) : '';
-    const pos = !lock && row.attrs.current_position != null ? Math.max(0,Math.min(100,Number(row.attrs.current_position))) : null;
+    const name = this.labelFor(row), pos = !lock && row.attrs.current_position != null ? Math.max(0,Math.min(100,Number(row.attrs.current_position))) : null;
     let controls = '';
     if (lock) controls = `<div class="pop-lock-btns">${this.lockButtons(row)}</div>`;
     else {
-      const sf = Number(row.attrs.supported_features), can = bit => !Number.isFinite(sf) || (sf & bit) > 0;
-      const slider = can(4) && on ? `<input class="cover-pos" type="range" min="0" max="100" step="5" value="${Math.round(pos ?? (st === 'closed' ? 0 : 100))}" style="--pos:${Math.round(pos ?? (st === 'closed' ? 0 : 100))}" data-id="${escapeHTML(row.id)}" aria-label="${escapeHTML(T('Pozycja'))} · ${escapeHTML(this.labelFor(row))}">` : '';
+      const sf = Number(row.attrs.supported_features), can = bit => !Number.isFinite(sf) || (sf & bit) > 0, val = Math.round(pos ?? (st === 'closed' ? 0 : 100));
+      const slider = can(4) && on ? `<div class="blind-ctl has-slider"><input class="cover-pos" type="range" min="0" max="100" step="5" value="${val}" style="--pos:${val}" data-id="${escapeHTML(row.id)}" aria-label="${escapeHTML(T('Pozycja'))} · ${escapeHTML(name)}"></div>` : '';
       const presets = can(4) && on ? this.coverPresets(row.id) : [];
       const presetRow = presets.length ? `<div class="blind-presets">${presets.map(p=>`<button class="mini${pos != null && Math.round(pos) === p ? ' on' : ''}" data-act="cover-preset" data-id="${escapeHTML(row.id)}" data-val="${p}" aria-label="${escapeHTML(T('Pozycja'))} ${p}%" ${this.pending.has(`${row.id}:set_cover_position`) ? 'disabled' : ''}>${p}%</button>`).join('')}</div>` : '';
-      controls = `${slider ? `<div class="blind-ctl has-slider">${slider}</div>` : ''}${presetRow}<div class="pop-cover-btns">${this.coverButtons(row,item)}</div>`;
+      controls = `${slider}${presetRow}<div class="pop-lock-btns pop-cover-btns">${this.coverButtons(row,item,true)}</div>`;
     }
-    const bat = this.deviceBatteryRow(row.id), at = Date.parse(this._hass?.states?.[row.id]?.last_changed || '');
-    const tz = this._hass?.config?.time_zone, day = d => new Intl.DateTimeFormat('en-CA',{timeZone:tz}).format(d);
-    const since = !Number.isFinite(at) ? '' : day(new Date(at)) === day(new Date()) ? this.time(at) : new Intl.DateTimeFormat(loc(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:tz}).format(at);
-    const info = [
-      pos != null && [T('Pozycja'),`${Math.round(pos)}%`],
-      since && [T('Ostatnia zmiana'),since],
-      bat && [T('Bateria'),this.batteryText(bat),this.batteryWeak(bat)],
-    ].filter(Boolean);
+    const bat = this.deviceBatteryRow(row.id);
     const scene = lock ? 'lock' : row.attrs.device_class === 'garage' || kind === 'garage' ? 'garage' : row.attrs.device_class === 'gate' || kind === 'gate' ? 'gate' : gate ? 'door' : 'blind';
-    return `${x}<div class="pop-head" tabindex="-1" autofocus><span class="pop-ico" data-tone="${tone}">${icon(glyph)}</span><div><h2>${escapeHTML(name)}</h2>${room ? `<p class="ed-sub">${escapeHTML(room)}</p>` : ''}</div></div>
-      <div class="pop-state" data-tone="${tone}" aria-live="polite">${escapeHTML(this.stateText(row))}</div>
-      <div class="pop-scene-wrap" data-tone="${tone}">${this.popScene(row,scene)}</div>
-      ${on ? `<div class="pop-controls">${controls}</div>` : `<p class="note-line">${escapeHTML(T('Urządzenie jest niedostępne.'))}</p>`}
-      ${info.length ? `<div class="device-rows pop-info">${info.map(([k,v,warn])=>`<div${warn ? ' data-warn="true"' : ''}><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`).join('')}</div>` : ''}
-      <div class="ed-actions"><button class="mini" data-act="ed-ha" data-val="${escapeHTML(row.id)}">${icon('settings')}${T('Szczegóły w Home Assistant')}</button>${close}</div>`;
+    return {
+      head:this.popHead(lock ? 'lock' : gate ? 'door' : 'blinds',tone,name,this.popRoom(row,name)),
+      state:this.popState(this.stateText(row),tone),
+      visual:`<div class="pop-scene-wrap" data-tone="${tone}">${this.popScene(row,scene)}</div>`,
+      controls:on ? `<div class="pop-controls">${controls}</div>` : `<p class="note-line">${escapeHTML(T('Urządzenie jest niedostępne.'))}</p>`,
+      info:this.popRows([
+        pos != null && [T('Pozycja'),`${Math.round(pos)}%`],
+        [T('Ostatnia zmiana'),this.popWhen(Date.parse(this._hass?.states?.[row.id]?.last_changed || ''))],
+        bat && [T('Bateria'),this.batteryText(bat),this.batteryWeak(bat)],
+      ].filter(r=>r && r[1])),
+      actions:this.popActions(row),
+    };
+  }
+  // historia z ostatniej doby do wykresu w okienku czujnika: jedno zapytanie przy otwarciu, potem z pamięci przez 5 minut
+  async loadPopHistory(id) {
+    const memo = this.popHist ||= {}, h = memo[id];
+    if (h?.busy || !this._hass?.callWS) return;
+    memo[id] = {at:h?.at || 0,pts:h?.pts || [],busy:true};
+    let pts = [];
+    try {
+      const res = await this._hass.callWS({type:'history/history_during_period',start_time:new Date(Date.now() - 864e5).toISOString(),entity_ids:[id],minimal_response:true,no_attributes:true,significant_changes_only:false});
+      pts = (res?.[id] || []).map(p=>({t:(p.lu ?? p.lc) * 1000,v:Number(p.s)})).filter(p=>Number.isFinite(p.v) && Number.isFinite(p.t));
+      const step = Math.ceil(pts.length / 120);
+      if (step > 1) pts = pts.filter((_,i)=>i % step === 0 || i === pts.length - 1);
+    } catch {}
+    memo[id] = {at:Date.now(),pts};
+    this.queue();
+  }
+  popSpark(row) {
+    const h = this.popHist?.[row.id];
+    if (!h || !h.busy && Date.now() - h.at > 300000) void this.loadPopHistory(row.id);
+    const v = Number(row.state), pts = [...(h?.pts || []),{t:Date.now(),v}].filter(p=>Number.isFinite(p.v));
+    if (pts.length < 3) return `<div class="pop-spark empty" aria-hidden="true"></div>`;
+    const vs = pts.map(p=>p.v), min = Math.min(...vs), max = Math.max(...vs), span = max - min || 1, t0 = pts[0].t, tspan = pts.at(-1).t - t0 || 1;
+    const line = pts.map((p,i)=>`${i ? 'L' : 'M'}${((p.t - t0) / tspan * 300).toFixed(1)} ${(64 - (p.v - min) / span * 56).toFixed(1)}`).join('');
+    const unit = row.attrs.unit_of_measurement ? ` ${row.attrs.unit_of_measurement}` : '', n = x => `${format(Math.round(x * 10) / 10)}${unit}`;
+    return `<div class="pop-spark" aria-hidden="true"><svg viewBox="0 0 300 70" preserveAspectRatio="none"><path class="area" d="${line}L300 70L0 70Z"/><path class="line" d="${line}"/></svg><small class="ps-max">${escapeHTML(n(max))}</small><small class="ps-min">${escapeHTML(n(min))}</small><small class="ps-span">24 h</small></div>`;
+  }
+  // okienko domyślne: światło, przełącznik, wentylator, czujnik, scena, skrypt, przycisk
+  genericParts(row) {
+    const on = available(row), d = row.domain, id = escapeHTML(row.id), name = this.labelFor(row), isOn = row.state === 'on';
+    const toggle = toggleDomains.has(d) && ['on','off'].includes(row.state), run = ['scene','script','button','input_button'].includes(d);
+    const alarm = d === 'binary_sensor' && isOn && (criticalClasses.has(row.attrs.device_class) || row.attrs.device_class === 'problem');
+    const tone = !on || alarm ? 'bad' : isOn ? 'open' : '';
+    const glyph = this.prefs().entities[row.id]?.icon || classGlyph(row) || glyphFor[d] || 'device';
+    const dimmable = d === 'light' && isOn && row.attrs.brightness != null && !(row.attrs.supported_color_modes || []).every(m=>m === 'onoff');
+    const bri = dimmable ? Math.round(row.attrs.brightness / 2.55) : null;
+    let visual = '', controls = '';
+    if (toggle && on) visual = `<div class="pop-power-wrap"><button class="pop-power" data-act="toggle" data-id="${id}" aria-pressed="${isOn}" aria-label="${escapeHTML(T('Zasilanie'))} · ${escapeHTML(name)}" ${this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}</button></div>`;
+    else if (d === 'sensor' && on && Number.isFinite(Number(row.state))) visual = this.popSpark(row);
+    if (dimmable) controls = `<label class="pop-dim"><span>${escapeHTML(T('Jasność'))}</span><input class="dim" type="range" min="1" max="100" value="${bri}" data-id="${id}" aria-label="${escapeHTML(T('Jasność'))} · ${escapeHTML(name)}"></label>`;
+    if (run && on) controls = `<div class="pop-lock-btns"><button class="mini" data-act="scene" data-id="${id}" ${this.pending.has(row.id) ? 'disabled' : ''}>${icon('play')}${escapeHTML(T(d === 'scene' ? 'Włącz' : 'Uruchom'))}</button></div>`;
+    const bat = this.deviceBatteryRow(row.id);
+    return {
+      head:this.popHead(glyph,tone,name,this.popRoom(row,name)),
+      state:this.popState(this.stateText(row),tone),
+      visual:visual || null,
+      controls:controls ? `<div class="pop-controls">${controls}</div>` : !on ? `<p class="note-line">${escapeHTML(T('Urządzenie jest niedostępne.'))}</p>` : null,
+      info:this.popRows([
+        bri != null && [T('Jasność'),`${bri}%`],
+        [T('Ostatnia zmiana'),this.popWhen(Date.parse(this._hass?.states?.[row.id]?.last_changed || ''))],
+        bat && bat.id !== row.id && [T('Bateria'),this.batteryText(bat),this.batteryWeak(bat)],
+      ].filter(r=>r && r[1])),
+      actions:this.popActions(row),
+    };
+  }
+  // Okienko rysuje się w częściach: każda ma swój kontener i zmienia się tylko wtedy, gdy zmieniła się jej treść. Mapa, kamera
+  // i rysunek nie ładują się od nowa przy każdej aktualizacji HA (np. „Ostatnia zmiana”), a przycisk pod palcem nie znika
+  popupParts(row) {
+    if (!row) return {head:`<div><h2>${escapeHTML(T('Brak encji w HA'))}</h2></div>`,actions:`<div class="ed-actions"><button class="mini" data-act="ed-close">${T('Zamknij')}</button></div>`};
+    if (row.domain === 'camera') return this.cameraParts(row);
+    if (['person','device_tracker'].includes(row.domain)) return this.personParts(row);
+    if (['lock','cover'].includes(row.domain)) return this.deviceParts(row);
+    return this.genericParts(row);
+  }
+  renderPopup() {
+    const parts = this.popupParts(this.row(this.editing.id)), keys = ['head','state','visual','controls','info','actions'].filter(k=>parts[k] != null);
+    // × w prawym górnym rogu, jak w oknach Home Assistanta; fokus startuje na tytule, więc × nie jest podświetlony
+    const x = `<button class="round pop-x" data-act="ed-close" aria-label="${escapeHTML(T('Zamknij'))}" title="${escapeHTML(T('Zamknij'))}">${icon('cross')}</button>`;
+    const skel = x + keys.map(k=>k === 'head' ? `<div class="pop-head" data-part="head" tabindex="-1" autofocus></div>` : `<div class="pop-part" data-part="${k}"></div>`).join('');
+    if (this.signatures['.aura-dialog'] !== skel) {
+      this.setHTML('.aura-dialog',skel);
+      for (const k of keys) delete this.signatures[`.aura-dialog [data-part="${k}"]`];
+    }
+    for (const k of keys) if (this.$(`.aura-dialog [data-part="${k}"]`)) this.setHTML(`.aura-dialog [data-part="${k}"]`,parts[k]);
+    this.popLag();
   }
   // #15: kod potrzebny, gdy centrala ma code_format: zawsze przy rozbrajaniu, przy uzbrajaniu chyba że code_arm_required = false
   alarmNeedsCode(row,service) { return Boolean(row?.attrs?.code_format) && (service === 'alarm_disarm' || row.attrs.code_arm_required !== false); }
