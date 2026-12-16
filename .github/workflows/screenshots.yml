@@ -17,7 +17,7 @@ concurrency:
 jobs:
   screenshots:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,7 +36,20 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: screenshots
-          path: docs/screenshots/**/*.webp
+          path: docs/screenshots/*.webp
+      # One commit without history, replaced on every run, so the repository does not grow.
+      - name: Publish website screenshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp -r site-shots "$RUNNER_TEMP/site"
+          cd "$RUNNER_TEMP/site"
+          git init -q -b site-screenshots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -qm "Website screenshots"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" site-screenshots
       - name: Open pull request
         env:
           GH_TOKEN: ${{ github.token }}
@@ -49,7 +62,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B bot/screenshots
-          git add docs/screenshots
+          git add docs/screenshots/*.webp
           git commit -m "Update screenshots"
           git push --force origin bot/screenshots
           if [ -z "$(gh pr list --head bot/screenshots --state open --json number --jq '.[].number')" ]; then
