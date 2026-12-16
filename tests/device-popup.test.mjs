@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {cardWith} from './harness.mjs';
@@ -147,4 +148,9 @@ test('person popup: where they are on a map (person or phone GPS), zones, accura
   const own = card([{id:'person.anna', name:'Anna', state:'home', attrs:{latitude:52, longitude:5}}], {map_tiles:'https://tiles.example/{z}/{x}/{y}.png'});
   own.c.details('person.anna');
   assert.match(own.html['.aura-dialog'], /src="https:\/\/tiles\.example\/15\//);
+});
+
+test('camera popup without a picture: small icon, not a full-size one', () => {
+  const src = readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  assert.match(src, /\.pop-cam\.off svg\{width:30px;height:30px/);
 });

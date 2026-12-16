@@ -1291,6 +1291,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .pop-cam{position:relative;aspect-ratio:16/9;margin:14px 0 16px;border-radius:16px;overflow:hidden;background:#000;box-shadow:var(--sunken-sm)}
 .pop-cam iframe,.pop-cam img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
 .pop-cam.off{display:grid;place-items:center;align-content:center;gap:8px;background:var(--low);color:var(--muted);font-size:13px}
+.pop-cam.off svg{width:30px;height:30px;opacity:.7}
 .aura-dialog:has(.pop-cam){width:min(760px,calc(100vw / var(--aura-zoom,1) - 30px))}
 .cover-pos::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,var(--hot) 0 5px,transparent 6px),var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs)}
 .blind-ctl.has-slider{flex-wrap:wrap;justify-content:space-around;row-gap:12px}.blind-ctl.has-slider .cover-pos{flex:1 1 100%;width:100%}
