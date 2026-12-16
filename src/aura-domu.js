@@ -1876,6 +1876,13 @@ const EN = {
   'Nic tu jeszcze nie zmieniono.':'Nothing changed yet.','Brak ukrytych urządzeń.':'No hidden devices.','Nic do sprawdzenia.':'Nothing to check.','{n} więcej — zawęź wyszukiwanie':'{n} more — refine the search','Zapis':'Saved in','Twoje konto HA · wszystkie Twoje urządzenia':'Your HA account · all your devices','Tylko ta przeglądarka':'This browser only','Twoje zmiany':'Your changes','Domyślne dla domu':'Home defaults',
   'Ukryte, przemianowane i ręcznie wybrane urządzenia zapisują się na Twoim koncie Home Assistanta i działają na każdym Twoim urządzeniu. Kopia przenosi je na inne konto, np. tabletu na ścianie. Karta nie zmienia niczego w Home Assistant.':'Hidden, renamed and manually chosen devices are saved on your Home Assistant account and apply on all your devices. A backup copy moves them to another account, such as a wall tablet. The card never changes anything in Home Assistant.',
   'Zapisuj i przywracaj też ustawienia tego ekranu. Nie są synchronizowane z kontem HA.':'Also back up and restore settings for this screen. They do not sync with your HA account.','Nie udało się zapisać ustawień tego ekranu.':'Could not save settings for this screen.',
+  'Kopia wspólnego pulpitu':'Shared dashboard backup',
+  'Źródło: {source} · Cel: {target}':'Source: {source} · Target: {target}',
+  'Wczytaj do szkicu':'Load into draft',
+  'Zapis zastąpi wspólną konfigurację celu i pozostawi ją wyłączoną.':'Saving replaces the target’s shared configuration and leaves it disabled.',
+  'Nieobsługiwana lub uszkodzona kopia wspólnego pulpitu.':'The shared dashboard backup is unsupported or damaged.',
+  'Nie udało się zapisać pliku.':'Could not save the file.',
+  'Anuluj':'Cancel',
   'Kopia ustawień':'Copy as text','Zapisz jako plik':'Save as file','Wczytaj z pliku':'Restore from file','Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.':'Home Assistant backups (Settings → System → Backups) include these settings too, so automatic HA backups protect them with no extra setup.','Kopie zapasowe HA':'HA backups','Zapisano plik z kopią ustawień.':'Settings backup file saved.','Nie udało się zapisać pliku. Użyj „Kopia ustawień”.':'Could not save the file. Use “Copy as text”.','Nie udało się odczytać pliku.':'Could not read the file.','Wczytaj kopię':'Restore from text','Wklej kopię ustawień':'Paste the settings backup','Wczytaj':'Restore','Skopiowano kopię ustawień do schowka':'Settings backup copied to the clipboard',
   'To nie jest kopia ustawień Aura domu.':'This is not an Aura domu settings backup.','Ustawienia wczytane.':'Settings restored.','Nie udało się zapisać ustawień w Home Assistant. Zostały w tej przeglądarce.':'Could not save settings to Home Assistant. They are kept in this browser.',
   'Przeglądarka nie pozwala na schowek. Zaznacz tekst poniżej i skopiuj ręcznie.':'The browser blocks the clipboard. Select the text below and copy it manually.',
@@ -3626,7 +3633,7 @@ const readSharedDashboard = (value,dashboard) => {
   if (!screenFields(value,{v:v=>v === 1,dashboard:d=>d === dashboard,enabled:sharedFlag,
     revision:r=>typeof r === 'string' && /^[a-z0-9-]{1,64}$/i.test(r),sections:isObj}) ||
       value.v !== 1 || value.dashboard !== dashboard || typeof value.enabled !== 'boolean' || !value.revision || !value.sections ||
-      new TextEncoder().encode(JSON.stringify(value)).length > 512e3 || !screenFields(value.sections,sharedSections)) return {status:'invalid'};
+      !screenFields(value.sections,sharedSections) || new TextEncoder().encode(JSON.stringify(value)).length > 512e3) return {status:'invalid'};
   return {status:'ready',snapshot:structuredClone(value)};
 };
 const sharedDashboardKey = dashboard => `aura-domu.shared-dashboard:v1:${encodeURIComponent(dashboard)}`;
@@ -3634,6 +3641,20 @@ const sharedDashboardWrites = new Set();
 const sharedEditorAreas = {home:'Dom',navigation:'Zakładki w menu',entities:'Urządzenia',rooms:'Pokoje',security:'Sekcje ochrony',people:'Domownicy',customTabs:'Własne zakładki'};
 const standardTab = key => Object.hasOwn(tabNames,key) && !OWN_TABS.includes(key);
 const sharedEditorSnapshot = snapshot => !snapshot || Object.keys(snapshot.sections).every(key=>Object.hasOwn(sharedEditorAreas,key));
+const sharedBackupKind = 'aura-domu-shared-dashboard';
+const readSharedDashboardBackup = (text,target) => {
+  if (typeof text !== 'string' || new TextEncoder().encode(text).length > 512e3) return null;
+  let backup;
+  try { backup = JSON.parse(text); } catch { return null; }
+  const dashboardId = id=>sharedText(id,255) && Boolean(id.trim()) && !id.includes('/');
+  if (!screenFields(backup,{kind:v=>v === sharedBackupKind,v:v=>v === 1,dashboard:dashboardId,sections:isObj}) ||
+      backup.kind !== sharedBackupKind || backup.v !== 1 || !dashboardId(backup.dashboard) || !dashboardId(target) ||
+      !backup.sections || !sharedEditorSnapshot(backup)) return null;
+  const {snapshot} = readSharedDashboard({
+    v:1,dashboard:target,enabled:false,revision:'0'.repeat(32),sections:backup.sections,
+  },target);
+  return snapshot ? {source:backup.dashboard,sections:snapshot.sections} : null;
+};
 const sameSharedSnapshot = (a,b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 const sameSharedDashboardScope = (a,b) => a && b &&
   a.connection === b.connection && a.userId === b.userId && a.dashboard === b.dashboard;
@@ -5176,6 +5197,7 @@ class AuraDomu extends HTMLElement {
       if (ev.target.matches('.hp-time') && /^\d\d:\d\d/.test(ev.target.value)) { const o = this.hpTarget(ev.target.dataset.room || ''); if (o) o[ev.target.dataset.k] = ev.target.value.slice(0,5); return; }
       if (ev.target.matches('.ed-name')) { const v = ev.target.value.trim(); this.editTilePresentation(ev.target.dataset.id,o=>{ if (v) o.name = v; else delete o.name; },true); return; }
       if (ev.target.matches('.prefs-file-in')) { void this.readPrefsFile(ev.target); return; }
+      if (ev.target.matches('.shared-backup-file')) { void this.readSharedDashboardFile(ev.target); return; }
       if (ev.target.matches('[data-peak-field]')) { this.savePeakField(ev.target); return; }
       if (ev.target.matches('.bin-kind-name')) { this.setBinKind(ev.target.dataset.key,'name',ev.target.value.trim().slice(0,40)); return; }
       if (this.editMode && this.ui.page === 'room') return;
@@ -7553,7 +7575,7 @@ class AuraDomu extends HTMLElement {
   // so a deleted tab cannot come back from the old place
   canEditOwnTabs() {
     const draft = this.activeSharedDraft();
-    if (draft?.sections.customTabs) return !draft.saving && !draft.status;
+    if (draft?.sections.customTabs) return !draft.saving && !draft.status && !draft.backupRead && !draft.restore;
     return !this.sharedArea('customTabs') && !(draft?.base?.enabled && draft.base.sections.customTabs);
   }
   ownSave(change) {
@@ -14628,7 +14650,7 @@ class AuraDomu extends HTMLElement {
       this.toast(T('Ustawia administrator pulpitu'));
       return true;
     }
-    if (draft.saving || draft.status === 'conflict' || draft.status === 'uncertain') return true;
+    if (draft.saving || draft.status || draft.backupRead || draft.restore) return true;
     const copy = structuredClone(draft.sections[area]);
     edit(copy);
     if (!sharedSections[area](copy)) { this.toast(T('Nieprawidłowa wartość. Zachowano poprzednie ustawienie.')); return true; }
@@ -14761,20 +14783,65 @@ class AuraDomu extends HTMLElement {
     this.invalidate();
     this.queue();
   }
+  sharedDashboardBackupText() {
+    const {snapshot} = this.sharedDashboardState(), scope = this.sharedDashboardScope();
+    if (!scope || !this._hass?.user?.is_admin || !snapshot || !sharedEditorSnapshot(snapshot)) return null;
+    const backup = JSON.stringify({kind:sharedBackupKind,v:1,dashboard:scope.dashboard,sections:snapshot.sections});
+    return readSharedDashboardBackup(backup,scope.dashboard) ? backup : null;
+  }
+  downloadSharedDashboardBackup() {
+    const backup = this.sharedDashboardBackupText();
+    if (backup) this.downloadSettingsFile(()=>backup,sharedBackupKind,'Nie udało się zapisać pliku.');
+  }
+  async readSharedDashboardFile(input) {
+    const draft = this.activeSharedDraft();
+    if (!draft || draft.saving || draft.status || !input?.files?.length) return;
+    const attempt = {};
+    draft.restore = null;
+    draft.backupRead = attempt;
+    const current = () => this.activeSharedDraft() === draft && draft.backupRead === attempt && !draft.status && !draft.saving;
+    this.queue();
+    try {
+      const text = await this.readSettingsFile(input,current);
+      if (text == null || !current()) return;
+      const restore = readSharedDashboardBackup(text,draft.scope.dashboard);
+      if (restore) draft.restore = restore;
+      else this.toast(T('Nieobsługiwana lub uszkodzona kopia wspólnego pulpitu.'));
+    } finally {
+      if (this.activeSharedDraft() === draft && draft.backupRead === attempt) { draft.backupRead = null; this.queue(); }
+    }
+  }
   async sharedDashboardAction(act,area) {
     if (act === 'shared-edit') { this.openSharedDashboardDraft(); return; }
+    if (act === 'shared-backup-download') { this.downloadSharedDashboardBackup(); return; }
     const draft = this.activeSharedDraft();
     if (!draft || draft.saving) return;
     if (act === 'shared-cancel') { this.finishSharedDashboardDraft(); return; }
     if (act === 'shared-reload') { await this.saveSharedDashboard(draft,true); return; }
+    if (act === 'shared-restore-cancel') {
+      draft.restore = draft.backupRead = null;
+      this.queue();
+      return;
+    }
     if (draft.status) return;
+    if (act === 'shared-backup-file') { this.$('.shared-backup-file')?.click(); return; }
+    if (act === 'shared-restore-confirm' && draft.restore && area === draft.scope.dashboard) {
+      this.closeOwnTabTools();
+      draft.sections = draft.restore.sections;
+      draft.restore = null;
+      draft.restored = true;
+      draft.enabled = false;
+      this.invalidate(); this.queue();
+      return;
+    }
+    if (draft.restore || draft.backupRead) return;
     if (act === 'shared-area' && Object.hasOwn(sharedEditorAreas,area)) {
       if (area === 'customTabs') this.closeOwnTabTools();
       if (Object.hasOwn(draft.sections,area)) delete draft.sections[area];
       else draft.sections[area] = structuredClone(draft.base?.sections[area] || {});
       this.invalidate();
     }
-    if (act === 'shared-enabled') draft.enabled = !draft.enabled;
+    if (act === 'shared-enabled' && !draft.restored) draft.enabled = !draft.enabled;
     if (act === 'shared-import') this.importSharedDashboard(draft);
     if (act === 'shared-save') { await this.saveSharedDashboard(draft,false); return; }
     this.queue();
@@ -14782,10 +14849,10 @@ class AuraDomu extends HTMLElement {
   async saveSharedDashboard(draft,reload) {
     const {scope} = draft, key = sharedDashboardKey(scope.dashboard);
     const active = () => this.activeSharedDraft() === draft;
-    if (!active() || sharedDashboardWrites.has(key)) return;
+    if (!active() || sharedDashboardWrites.has(key) || !reload && (draft.status || draft.restore || draft.backupRead)) return;
     let value;
     if (!reload) {
-      value = {v:1,dashboard:scope.dashboard,revision:Array.from(crypto.getRandomValues(new Uint8Array(16)),byte=>byte.toString(16).padStart(2,'0')).join(''),enabled:draft.enabled,sections:structuredClone(draft.sections)};
+      value = {v:1,dashboard:scope.dashboard,revision:Array.from(crypto.getRandomValues(new Uint8Array(16)),byte=>byte.toString(16).padStart(2,'0')).join(''),enabled:!draft.restored && draft.enabled,sections:structuredClone(draft.sections)};
       if (value.enabled && !Object.keys(value.sections).length || readSharedDashboard(value,scope.dashboard).status !== 'ready') {
         this.toast(T('Nieprawidłowa wartość. Zachowano poprzednie ustawienie.'));
         return;
@@ -14834,7 +14901,7 @@ class AuraDomu extends HTMLElement {
     const canEdit = this._hass?.user?.is_admin && ['ready','empty'].includes(status) && sharedEditorSnapshot(snapshot);
     if (!snapshot?.enabled && !this._hass?.user?.is_admin) return '';
     const button = (act,label,{pressed,area = '',disabled = false} = {}) =>
-      `<button class="mini" data-act="shared-${act}" data-val="${area}" ${pressed == null ? '' : `aria-pressed="${pressed}"`} ${disabled ? 'disabled' : ''}>${escapeHTML(T(label))}</button>`;
+      `<button class="mini" data-act="shared-${act}" data-val="${escapeHTML(area)}" ${pressed == null ? '' : `aria-pressed="${pressed}"`} ${disabled ? 'disabled' : ''}>${escapeHTML(T(label))}</button>`;
     const available = draft ? Object.keys(draft.sections) : snapshot?.enabled ? Object.keys(snapshot.sections).filter(key=>Object.hasOwn(sharedEditorAreas,key)) : [];
     const scope = this.sharedDashboardScope();
     const title = scope && (this._hass.panels[scope.dashboard]?.title || scope.dashboard);
@@ -14843,18 +14910,32 @@ class AuraDomu extends HTMLElement {
       : draft ? 'Podgląd tylko w tej sesji. Użyj zwykłych ustawień.'
       : !canEdit && this._hass?.user?.is_admin ? 'Wspólny zapis jest niedostępny.'
       : snapshot?.enabled ? 'Ustawia administrator pulpitu' : 'Wyłączone';
-    const blocked = Boolean(draft?.saving || draft?.status);
+    const blocked = Boolean(draft?.saving || draft?.status || draft?.backupRead || draft?.restore);
+    const review = draft?.restore;
+    const target = scope && title === scope.dashboard ? title : scope && `${title} (${scope.dashboard})`;
+    const replaceNotice = T('Zapis zastąpi wspólną konfigurację celu i pozostawi ją wyłączoną.');
+    const restore = draft ? `
+      <input class="shared-backup-file" type="file" accept=".json,application/json" hidden>
+      <div class="device-actions">${button('backup-file','Wczytaj z pliku',{disabled:blocked})}
+        ${draft.backupRead ? button('restore-cancel','Anuluj') : ''}</div>
+      ${review ? `<p class="note-line" role="status">${escapeHTML(T('Źródło: {source} · Cel: {target}',{source:review.source,target}))}</p>
+        <p class="note-line">${Object.keys(review.sections).map(key=>escapeHTML(T(sharedEditorAreas[key]))).join(', ') || escapeHTML(T('Brak'))}</p>
+        <p class="note-line">${escapeHTML(replaceNotice)}</p>
+        <div class="device-actions">${button('restore-confirm','Wczytaj do szkicu',{area:scope.dashboard,disabled:Boolean(draft.status)})}${button('restore-cancel','Anuluj')}</div>` : ''}
+      ${draft.restored && !review ? `<p class="note-line" role="status">${escapeHTML(replaceNotice)}</p>` : ''}` : '';
+    const download = canEdit && snapshot ? button('backup-download','Zapisz jako plik') : '';
     return `<article class="tile wide-tile" id="shared-dashboard-settings"><span class="label">${icon('rooms')}${escapeHTML(T('Wspólna konfiguracja pulpitu'))}</span>
       <div class="card-body">
         ${title ? `<p class="note-line">${escapeHTML(title)}</p>` : ''}
         <p class="note-line" role="status">${escapeHTML(T(state))}${available.length ? ` · ${available.map(key=>escapeHTML(T(sharedEditorAreas[key]))).join(', ')}` : ''}</p>
         ${draft ? `<p class="note-line">${escapeHTML(T('Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.'))}</p>
           <div class="modes">${Object.entries(sharedEditorAreas).map(([key,label])=>button('area',label,{area:key,pressed:Object.hasOwn(draft.sections,key),disabled:blocked})).join('')}
-          ${button('enabled','Włącz dla tego pulpitu',{pressed:draft.enabled,disabled:blocked})}</div>
+          ${button('enabled','Włącz dla tego pulpitu',{pressed:draft.enabled,disabled:blocked || draft.restored})}</div>
           <div class="device-actions">${button('import','Przejmij ustawienia osobiste',{disabled:blocked || !available.length})}
           ${draft.status ? button('reload','Odrzuć szkic i wczytaj bieżące',{disabled:draft.saving}) : button('save','Zapisz',{disabled:blocked || draft.enabled && !available.length})}
           ${button('cancel','Zamknij',{disabled:draft.saving})}</div>`
           : canEdit ? `<div class="device-actions">${button('edit','Edytuj')}</div>` : ''}
+        ${canEdit && (draft || download) ? `<p class="note-line">${escapeHTML(T('Kopia wspólnego pulpitu'))}</p>${download ? `<div class="device-actions">${download}</div>` : ''}${restore}` : ''}
       </div></article>`;
   }
 
@@ -15271,26 +15352,31 @@ class AuraDomu extends HTMLElement {
   }
   // kopia jako plik .json do pobrania (obok kopiowania do schowka)
   downloadPrefs() {
+    this.downloadSettingsFile(()=>this.backupText(),'aura-domu','Nie udało się zapisać pliku. Użyj „Kopia ustawień”.');
+  }
+  downloadSettingsFile(text,filename,failure) {
     try {
-      const text = this.backupText();
-      const file = new Blob([text],{type:'application/json'});
+      const file = new Blob([text()],{type:'application/json'});
       if (file.size > 512e3) { this.toast(T('Kopia ustawień jest za duża.')); return; }
       const url = URL.createObjectURL(file);
       const a = document.createElement('a');
-      a.href = url; a.download = `aura-domu-${new Date().toISOString().slice(0,10)}.json`;
+      a.href = url; a.download = `${filename}-${new Date().toISOString().slice(0,10)}.json`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(()=>URL.revokeObjectURL(url),1000);
       this.toast(T('Zapisano plik z kopią ustawień.'));
-    } catch { this.toast(T('Nie udało się zapisać pliku. Użyj „Kopia ustawień”.')); }
+    } catch { this.toast(T(failure)); }
   }
   async readPrefsFile(input) {
+    const text = await this.readSettingsFile(input);
+    if (text != null) this.importPrefs(text);
+  }
+  async readSettingsFile(input,current = ()=>true) {
     const file = input?.files?.[0];
     if (!file) return;
     input.value = '';
     if (file.size > 512e3) { this.toast(T('Kopia ustawień jest za duża.')); return; }
-    let text = '';
-    try { text = await file.text(); } catch { this.toast(T('Nie udało się odczytać pliku.')); return; }
-    this.importPrefs(text);
+    try { return await file.text(); }
+    catch { if (current()) this.toast(T('Nie udało się odczytać pliku.')); }
   }
   // przejście do strony Home Assistanta bez przeładowania
   openHaPage(path) {

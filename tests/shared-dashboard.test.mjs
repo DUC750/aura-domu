@@ -462,4 +462,187 @@ test('shared media tiles require the installed media type and reject private opt
   special[tile].options.favorites = ['private'];
   readings[0].receive({value:shared});
   assert.equal(card.sharedDashboardState().status,'invalid');
+
+});
+
+const sharedBackupFile = text=>({value:'backup.json',files:[{size:new TextEncoder().encode(text).length,text:async()=>text}]});
+const sharedBackup = (sections = {home:{rooms:['office']}},dashboard = beta) =>
+  JSON.stringify({kind:'aura-domu-shared-dashboard',v:1,dashboard,sections});
+
+test('export, cross-dashboard restore and activation are separate from personal preferences',async ()=>{
+  const {card,messages,storage,publish} = await editorSetup();
+  card.toast = () => {};
+  card.gotPrefs('user',{ui:{home_rooms:['personal'],persons_address:true},entities:{'light.desk':{readonly:true}}});
+  storage.set('aura-domu:kiosk','on');
+  const personal = card.backupText(), screen = [...storage];
+  const saved = snapshot(alpha);
+  const own = saved.sections.customTabs.own1;
+  const parcel = 't' + '2'.repeat(32);
+  own.hero = '/local/board.webp';
+  own.hero_dark = 'asis';
+  own.hero_text_mode = 'custom';
+  own.hero_text = 'Next departures';
+  own.hidden = false;
+  own.pos = 0;
+  own.tiles.add = ['light.desk'];
+  own.tiles.sep = [{id:'s1',name:'Transit'}];
+  own.tiles.special[parcel] = {type:'parcels',options:{entities:['sensor.parcels']}};
+  own.tiles.order = ['sep:s1','tile:'+tile,'tile:'+parcel,'ent:light.desk'];
+  own.tiles.hide = ['tile:'+parcel];
+  own.presentation = {'light.desk':{name:'Desk lamp',chips:[{e:'sensor.delay',warn:true,zero:true}]}};
+  const restoredSections = {...saved.sections,home:{...saved.sections.home,rooms:['office']}};
+  publish(saved);
+  const exported = card.sharedDashboardBackupText();
+  assert.deepEqual(JSON.parse(exported),JSON.parse(sharedBackup(saved.sections,alpha)));
+  assert.doesNotMatch(exported,/revision|enabled|readonly|persons_address|kiosk/);
+  await card.sharedDashboardAction('shared-edit');
+  await card.readSharedDashboardFile(sharedBackupFile(sharedBackup(restoredSections)));
+  assert.match(card.renderSharedDashboardSettings(),new RegExp(`Źródło: ${beta.replace('.','\\.')}`));
+  assert.match(card.renderSharedDashboardSettings(),new RegExp(`Cel: ${alpha}`));
+  assert.match(card.renderSharedDashboardSettings(),/Wczytaj do szkicu/);
+  await card.sharedDashboardAction('shared-save');
+  await card.sharedDashboardAction('shared-restore-confirm',beta);
+  assert.equal(card.activeSharedDraft().restore.source,beta);
+  assert.equal(card.canEditOwnTabs(),false);
+  assert.equal(card.ownSave(({own})=>{ delete own.own1; }),false);
+  assert.equal(messages.length,0);
+  await card.sharedDashboardAction('shared-restore-confirm',alpha);
+  assert.deepEqual(plain(card.homeRoomPrefs()),['office']);
+  assert.equal(card.activeSharedDraft().enabled,false);
+  await card.sharedDashboardAction('shared-enabled');
+  assert.equal(card.activeSharedDraft().enabled,false);
+  await card.sharedDashboardAction('shared-save');
+  const [restored] = messages.filter(m=>m.type === 'frontend/set_system_data');
+  assert.equal(restored.key,key(alpha));
+  assert.equal(restored.value.enabled,false);
+  assert.notEqual(restored.value.revision,saved.revision);
+  assert.deepEqual(restored.value.sections,restoredSections);
+  assert.deepEqual(plain(card.homeRoomPrefs()),['personal']);
+  for (const expected of [true,false]) {
+    await card.sharedDashboardAction('shared-edit');
+    await card.sharedDashboardAction('shared-enabled');
+    await card.sharedDashboardAction('shared-save');
+    assert.equal(card.sharedDashboardState().snapshot.enabled,expected);
+    assert.deepEqual(plain(card.homeRoomPrefs()),[expected ? 'office' : 'personal']);
+    assert.equal(card.backupText(),personal);
+    assert.deepEqual([...storage],screen);
+  }
+});
+
+test('unsupported or damaged shared files leave the draft and saved snapshot intact',async ()=>{
+  const {card,messages} = await editorSetup();
+  const notes = [];
+  card.toast = text=>notes.push(text);
+  await card.sharedDashboardAction('shared-edit');
+  const draft = card.activeSharedDraft();
+  const original = JSON.stringify(draft.sections);
+  for (const text of [
+    '{', '[]', '{}', card.backupText(),
+    sharedBackup().replace('"v":1','"v":0'), sharedBackup().replace('"v":1','"v":2'),
+    sharedBackup().replace('"v":1','"v":"1"'), sharedBackup().replace('"v":1,',''),
+    sharedBackup().replace('"v":1','"v":1,"enabled":true'),
+    sharedBackup().replace('"v":1','"v":1,"revision":"old"'),
+    sharedBackup({},'../other'), sharedBackup({},''),
+    sharedBackup({entities:{'light.desk':{pin:'1234'}}}),
+    sharedBackup({entities:{'light.desk':{name:'Desk',readonly:false}}}),
+    sharedBackup({security:{tiles:{actions:{'button.lock':{name:'Unlock'}}}}}),
+    sharedBackup({screen:{kiosk:'on'}}),
+    sharedBackup({home:{rooms:['office'],future:true}}),
+    sharedBackup().replace('"rooms":["office"]','"rooms":'+'['.repeat(12000)+'null'+']'.repeat(12000)),
+    sharedBackup({customTabs:{own1:{name:'Invalid persistence',presentation:{'light.desk':{name:'Unassigned'}}}}}),
+    sharedBackup({customTabs:{own1:{name:'Credentials',auth_token:'example'}}}),
+    sharedBackup({customTabs:{own1:{tiles:{special:{[tile]:{type:'future',options:{}}}}}}}),
+    sharedBackup().replace('"sections":','"__proto__":{},"sections":'),
+    ' '.repeat(512001),
+  ]) {
+    await card.readSharedDashboardFile(sharedBackupFile(text));
+    assert.equal(draft.restore,null);
+    assert.equal(JSON.stringify(draft.sections),original);
+    assert.equal(card.sharedDashboardState().status,'empty');
+  }
+  assert.equal(messages.length,0);
+  assert.equal(notes.at(-1),'Kopia ustawień jest za duża.');
+});
+
+test('preview cancellation, a rejected file, and a competing revision cannot write shared data',async ()=>{
+  const {card,messages,publish} = await editorSetup();
+  card.toast = () => {};
+  await card.sharedDashboardAction('shared-edit');
+  await card.readSharedDashboardFile(sharedBackupFile(sharedBackup()));
+  await card.sharedDashboardAction('shared-restore-cancel');
+  assert.equal(card.activeSharedDraft().restore,null);
+  await card.readSharedDashboardFile(sharedBackupFile(sharedBackup()));
+  await card.readSharedDashboardFile(sharedBackupFile('{bad'));
+  assert.equal(card.activeSharedDraft().restore,null,'A bad replacement file discards the old preview');
+  await card.readSharedDashboardFile(sharedBackupFile(sharedBackup()));
+  publish({v:1,dashboard:alpha,enabled:true,revision:'other',sections:{home:{rooms:['other']}}});
+  await card.sharedDashboardAction('shared-restore-confirm',alpha);
+  await card.sharedDashboardAction('shared-save');
+  assert.equal(card.activeSharedDraft().status,'conflict');
+  assert.deepEqual(plain(card.sharedDashboardState().snapshot.sections),{home:{rooms:['other']}});
+  assert.equal(messages.length,0);
+});
+
+test('a late file read cannot cross a discarded draft, account, connection, or dashboard',async ()=>{
+  const {card,location,messages} = await editorSetup();
+  const original = card._hass;
+  for (const change of [
+    ()=>card.finishSharedDashboardDraft(),
+    ()=>{ card._hass = {...original,user:{id:'another',is_admin:true}}; },
+    ()=>{ card._hass = {...original,connection:{...original.connection}}; },
+    ()=>{ card._hass = {...original,connected:false}; },
+    ()=>{ card._hass = {...original,user:{...original.user,is_admin:false}}; },
+    ()=>{ location.pathname = '/'+beta+'/home'; },
+  ]) {
+    card.openSharedDashboardDraft();
+    let done;
+    const pending = card.readSharedDashboardFile({value:'backup',files:[{size:50,text:()=>new Promise(resolve=>{done=resolve;})}]});
+    change();
+    done(sharedBackup());
+    await pending;
+    assert.equal(card.activeSharedDraft(),undefined);
+    assert.equal(card.sharedDashboardBackupText(),null);
+    card.finishSharedDashboardDraft();
+    card._hass = original;
+    location.pathname = '/'+alpha+'/home';
+  }
+  assert.equal(messages.length,0);
+});
+
+test('reader accounts and an unsupported system store expose no shared backup controls',async ()=>{
+  const {card,messages,publish} = await editorSetup({admin:false});
+  publish({v:1,dashboard:alpha,enabled:true,revision:'current',sections:{home:{rooms:['existing']}}});
+  assert.equal(card.sharedDashboardBackupText(),null);
+  assert.doesNotMatch(card.renderSharedDashboardSettings(),/shared-backup-(file|download)/);
+  await card.readSharedDashboardFile(sharedBackupFile(sharedBackup()));
+  await card.sharedDashboardAction('shared-save');
+  assert.equal(messages.length,0);
+  card._hass.user.is_admin = true;
+  card.receiveSharedDashboard(card.sharedDashboardRead,{status:'unavailable'});
+  assert.equal(card.sharedDashboardBackupText(),null);
+  assert.doesNotMatch(card.renderSharedDashboardSettings(),/shared-backup-(file|download)/);
+});
+
+test('a disconnect after sending a restored snapshot stops verification without replaying the write',async ()=>{
+  const {card,messages} = await editorSetup();
+  card.toast = () => {};
+  await card.sharedDashboardAction('shared-edit');
+  await card.readSharedDashboardFile(sharedBackupFile(sharedBackup(snapshot(beta).sections)));
+  await card.sharedDashboardAction('shared-restore-confirm',alpha);
+  let sent, acknowledge;
+  const writeSent = new Promise(resolve=>{ sent = resolve; });
+  card._hass.callWS = async msg=>{
+    messages.push(plain(msg));
+    if (msg.type === 'frontend/get_system_data') return {value:null};
+    return new Promise(resolve=>{ acknowledge = resolve; sent(); });
+  };
+  const save = card.sharedDashboardAction('shared-save');
+  await writeSent;
+  card.hass = {...card._hass,connected:false};
+  acknowledge({});
+  await save;
+  assert.equal(card.activeSharedDraft(),undefined);
+  assert.deepEqual(messages.map(x=>x.type),['frontend/get_system_data','frontend/set_system_data']);
+  assert.equal(messages[1].value.enabled,false);
+  assert.deepEqual(messages[1].value.sections,snapshot(beta).sections);
 });
