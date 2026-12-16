@@ -101,7 +101,8 @@ test('popup drawing in the Blinds style: blind, garage, gate, door and lock bolt
   const {c, html} = card([LOCK, GARAGE, {id:'cover.gate', name:'Gate', state:'opening', attrs:{device_class:'gate', supported_features:3}},
     {id:'cover.shed', name:'Shed door', state:'open', attrs:{device_class:'door', supported_features:3}}, {id:'cover.blind', name:'Blind', state:'open', attrs:{device_class:'shade', supported_features:15, current_position:60}}]);
   const art = id => { c.openEditor({type:'devpop', id}); return (html['.aura-dialog'].match(/<div class="blind-art pop-scene[^"]*"[^>]*>/) || [''])[0]; };
-  assert.match(art('lock.front_door'), /data-kind="lock" data-anim="" data-danim="" style="--o:0;--from:0;--d:0;--dfrom:0"/);
+  assert.match(art('lock.front_door'), /class="blind-art pop-scene bare" data-kind="lock" data-anim="" data-danim="" style="--o:0;--from:0;--d:0;--dfrom:0"/);
+  assert.doesNotMatch(html['.aura-dialog'], /blind-casing|blind-sill|ps-room|ps-jamb/, 'the lock is only the door: no window, frame or bars around it');
   assert.match(art('cover.garage_door'), /data-kind="garage" data-anim=""/);
   assert.match(art('cover.gate'), /data-kind="gate" data-anim="opening"/);
   assert.match(art('cover.shed'), /data-kind="door" data-anim="" style="--o:1/);
@@ -109,11 +110,11 @@ test('popup drawing in the Blinds style: blind, garage, gate, door and lock bolt
   // the lock opens: the bolt moves once from locked to unlocked
   c._hass = {...c._hass, states:{...c._hass.states, 'lock.front_door':{...c._hass.states['lock.front_door'], state:'unlocked'}}};
   c.model = null; c.memoCache?.clear?.();
-  assert.match(art('lock.front_door'), /data-anim="change" data-danim="" style="--o:1;--from:0;--d:0;--dfrom:0"/, 'the bolt slides back, the door stays shut');
+  assert.match(art('lock.front_door'), /data-anim="change" data-t0="\d+" data-danim="" style="--o:1;--from:0;--ms:1200ms;--d:0;--dfrom:0"/, 'the bolt slides back, the door stays shut');
   // "Open door" (Nuki and others): the door swings open too
   c._hass = {...c._hass, states:{...c._hass.states, 'lock.front_door':{...c._hass.states['lock.front_door'], state:'open'}}};
   c.model = null; c.memoCache?.clear?.();
-  assert.match(art('lock.front_door'), /data-danim="change" style="--o:1;--from:0;--d:1;--dfrom:0"/);
+  assert.match(art('lock.front_door'), /data-danim="change" data-dt0="\d+" style="--o:1;--from:0;--ms:1200ms;--d:1;--dfrom:0;--dms:1200ms"/);
 });
 
 test('a gate slides sideways, so its buttons are ◀ (open) ■ ▶ (close), tile and popup; garage doors keep ▲ ■ ▼', () => {
@@ -153,4 +154,36 @@ test('person popup: where they are on a map (person or phone GPS), zones, accura
 test('camera popup without a picture: small icon, not a full-size one', () => {
   const src = readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
   assert.match(src, /\.pop-cam\.off svg\{width:30px;height:30px/);
+});
+
+test('a moving gate runs once to the end and stays there: no loop, no jump back to closed when it reports open', () => {
+  const {c, html} = card([{id:'cover.gate', name:'Gate', state:'closed', attrs:{device_class:'gate', supported_features:11}}]);
+  const realm = c.details.constructor('return this')(), real = realm.Date.now;
+  let now = 1_000_000; realm.Date.now = () => now;
+  try {
+    const set = state => { c._hass = {...c._hass, states:{...c._hass.states, 'cover.gate':{...c._hass.states['cover.gate'], state}}}; c.model = null; c.memoCache?.clear?.(); };
+    const art = () => { c.openEditor({type:'devpop', id:'cover.gate'}); return (html['.aura-dialog'].match(/<div class="blind-art pop-scene[^"]*"[^>]*>/) || [''])[0]; };
+    art();
+    set('opening'); now += 100;
+    const run = art();
+    assert.match(run, /data-anim="opening" data-t0="1000100" style="--o:1;--from:0;--ms:15000ms"/, 'one 15 s run from closed to open');
+    now += 5000;
+    assert.equal(art(), run, 'the same run while it moves: the popup is not redrawn, the animation keeps going');
+    // the gate reports open after 9 s: the drawing finishes from where it is (60%), it does not jump to closed
+    now += 4000; set('open');
+    const done = art();
+    assert.match(done, /data-anim="change" data-t0="\d+" style="--o:1;--from:0\.6\d*;--ms:\d+ms"/);
+    now += 3000;
+    assert.match(art(), /data-anim="" style="--o:1;--from:1"/, 'then it stays open');
+    // once it is fully open, opening again does not replay
+    set('open'); assert.match(art(), /data-anim="" style="--o:1;--from:1"/);
+  } finally { realm.Date.now = real; }
+  const src = readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(src.match(/\.pop-scene[^\n]*/g).join('\n'), /infinite/, 'no looping drawing animations in the popup');
+});
+
+test('a cover that reports its position while moving: the drawing follows the position', () => {
+  const {c, html} = card([{id:'cover.garage', name:'Garage', state:'opening', attrs:{device_class:'garage', supported_features:15, current_position:40}}]);
+  c.openEditor({type:'devpop', id:'cover.garage'});
+  assert.match(html['.aura-dialog'], /data-kind="garage" data-anim="" style="--o:0\.4;/);
 });

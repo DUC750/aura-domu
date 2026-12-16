@@ -1250,32 +1250,28 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .pop-scene .ps-door .ps-panel{position:absolute;left:14%;right:14%;top:9%;height:34%;border-radius:3px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);box-shadow:inset 1px 1px 2px color-mix(in srgb,var(--ink) 14%,transparent)}.pop-scene .ps-door .ps-panel.low{top:51%;height:40%}
 .pop-scene[data-kind=lock] .ps-door i{right:9px;top:50%;width:14px;height:4px;border-radius:2px}
 .pop-scene .ps-door em{position:absolute;right:11px;top:calc(50% + 9px);width:4px;height:7px;border-radius:2px;background:color-mix(in srgb,var(--ink) 45%,transparent)}
-.pop-scene .ps-jamb{position:absolute;top:6px;bottom:0;right:calc(24% - 9px);width:9px;border-radius:2px 2px 0 0;background:color-mix(in srgb,var(--ink) 22%,var(--low));border:1px solid color-mix(in srgb,var(--ink) 25%,var(--edge))}
 .pop-scene .ps-bolt{position:absolute;z-index:1;top:calc(8px + 50% - 9px);right:calc(22% - 12px);width:24px;height:11px;border-radius:3px;background:var(--tc,var(--good));box-shadow:0 0 12px color-mix(in srgb,var(--tc,var(--good)) 60%,transparent)}
 .pop-scene .ps-badge{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);display:grid;place-items:center;color:var(--tc,var(--good));filter:drop-shadow(0 0 6px color-mix(in srgb,var(--tc,var(--good)) 45%,transparent))}
 .pop-scene .ps-badge svg{position:static;inset:auto;width:40px;height:40px;overflow:visible}.pop-scene .ps-shackle{transform-box:view-box;transform-origin:42px 29px;transform:translateY(calc(var(--o) * -7px)) rotate(calc(var(--o) * -22deg))}
-.pop-scene[data-kind=lock][data-anim=change] .ps-shackle{animation:ps-shackle-change 1.2s cubic-bezier(.4,0,.2,1) both}@keyframes ps-shackle-change{from{transform:translateY(calc(var(--from) * -7px)) rotate(calc(var(--from) * -22deg))}}
-.pop-scene[data-kind=lock]:is([data-anim=opening],[data-anim=closing]) .ps-shackle{animation:ps-shackle-run 2.6s ease-in-out infinite}.pop-scene[data-kind=lock][data-anim=closing] .ps-shackle{animation-direction:reverse}@keyframes ps-shackle-run{from{transform:none}to{transform:translateY(-7px) rotate(-22deg)}}
+.pop-scene[data-kind=lock]:is([data-anim=change],[data-anim=opening],[data-anim=closing]) .ps-shackle{animation:ps-shackle-change var(--ms,1.2s) cubic-bezier(.4,0,.2,1) both;animation-delay:var(--lag,0s)}@keyframes ps-shackle-change{from{transform:translateY(calc(var(--from) * -7px)) rotate(calc(var(--from) * -22deg))}}
 .pop-scene[data-kind=lock] .ps-door{transform-style:flat}
 .pop-scene[data-kind=lock] .ps-move{transform:translateX(calc(var(--o) * -22px))}
-.pop-scene[data-kind=lock][data-anim=change] .ps-move{animation:ps-lock-change 1.2s cubic-bezier(.4,0,.2,1) both}@keyframes ps-lock-change{from{transform:translateX(calc(var(--from) * -22px))}}
-.pop-scene[data-kind=lock]:is([data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-lock-run 2.6s ease-in-out infinite}.pop-scene[data-kind=lock][data-anim=closing] .ps-move{animation-direction:reverse}@keyframes ps-lock-run{from{transform:translateX(calc(0 * -22px))}to{transform:translateX(calc(1 * -22px))}}
+.pop-scene[data-kind=lock]:is([data-anim=change],[data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-lock-change var(--ms,1.2s) cubic-bezier(.4,0,.2,1) both;animation-delay:var(--lag,0s)}@keyframes ps-lock-change{from{transform:translateX(calc(var(--from) * -22px))}}
 .pop-scene[data-kind=lock] .ps-swing{transform-origin:left center;transform:perspective(260px) rotateY(calc(var(--d) * -68deg))}
-.pop-scene[data-kind=lock][data-danim=change] .ps-swing{animation:ps-lockdoor-change 1.2s cubic-bezier(.4,0,.2,1) both}@keyframes ps-lockdoor-change{from{transform:perspective(260px) rotateY(calc(var(--dfrom) * -68deg))}}
-.pop-scene[data-kind=lock]:is([data-danim=opening],[data-danim=closing]) .ps-swing{animation:ps-lockdoor-run 2.6s ease-in-out infinite}.pop-scene[data-kind=lock][data-danim=closing] .ps-swing{animation-direction:reverse}@keyframes ps-lockdoor-run{from{transform:perspective(260px) rotateY(calc(0 * -68deg))}to{transform:perspective(260px) rotateY(calc(1 * -68deg))}}
+.pop-scene[data-kind=lock]:is([data-danim=change],[data-danim=opening],[data-danim=closing]) .ps-swing{animation:ps-lockdoor-change var(--dms,1.2s) cubic-bezier(.4,0,.2,1) both;animation-delay:var(--dlag,0s)}@keyframes ps-lockdoor-change{from{transform:perspective(260px) rotateY(calc(var(--dfrom) * -68deg))}}
 .pop-scene[data-kind=blind] .ps-move{height:calc((1 - var(--o)) * 100%)}
-.pop-scene[data-kind=blind][data-anim=change] .ps-move{animation:ps-blind-change 1.2s cubic-bezier(.4,0,.2,1) both}@keyframes ps-blind-change{from{height:calc((1 - var(--from)) * 100%)}}
-.pop-scene[data-kind=blind]:is([data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-blind-run 2.6s ease-in-out infinite}.pop-scene[data-kind=blind][data-anim=closing] .ps-move{animation-direction:reverse}@keyframes ps-blind-run{from{height:calc((1 - 0) * 100%)}to{height:calc((1 - 1) * 100%)}}
+.pop-scene[data-kind=blind]:is([data-anim=change],[data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-blind-change var(--ms,1.2s) cubic-bezier(.4,0,.2,1) both;animation-delay:var(--lag,0s)}@keyframes ps-blind-change{from{height:calc((1 - var(--from)) * 100%)}}
 .pop-scene[data-kind=garage] .ps-move{height:calc((1 - var(--o)) * 100%)}
-.pop-scene[data-kind=garage][data-anim=change] .ps-move{animation:ps-garage-change 1.2s cubic-bezier(.4,0,.2,1) both}@keyframes ps-garage-change{from{height:calc((1 - var(--from)) * 100%)}}
-.pop-scene[data-kind=garage]:is([data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-garage-run 2.6s ease-in-out infinite}.pop-scene[data-kind=garage][data-anim=closing] .ps-move{animation-direction:reverse}@keyframes ps-garage-run{from{height:calc((1 - 0) * 100%)}to{height:calc((1 - 1) * 100%)}}
+.pop-scene[data-kind=garage]:is([data-anim=change],[data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-garage-change var(--ms,1.2s) cubic-bezier(.4,0,.2,1) both;animation-delay:var(--lag,0s)}@keyframes ps-garage-change{from{height:calc((1 - var(--from)) * 100%)}}
 .pop-scene[data-kind=gate] .ps-move{width:calc((1 - var(--o)) * 92%)}
-.pop-scene[data-kind=gate][data-anim=change] .ps-move{animation:ps-gate-change 1.2s cubic-bezier(.4,0,.2,1) both}@keyframes ps-gate-change{from{width:calc((1 - var(--from)) * 92%)}}
-.pop-scene[data-kind=gate]:is([data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-gate-run 2.6s ease-in-out infinite}.pop-scene[data-kind=gate][data-anim=closing] .ps-move{animation-direction:reverse}@keyframes ps-gate-run{from{width:calc((1 - 0) * 92%)}to{width:calc((1 - 1) * 92%)}}
+.pop-scene[data-kind=gate]:is([data-anim=change],[data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-gate-change var(--ms,1.2s) cubic-bezier(.4,0,.2,1) both;animation-delay:var(--lag,0s)}@keyframes ps-gate-change{from{width:calc((1 - var(--from)) * 92%)}}
 .pop-scene[data-kind=door] .ps-move{transform:perspective(260px) rotateY(calc(var(--o) * -68deg))}
-.pop-scene[data-kind=door][data-anim=change] .ps-move{animation:ps-door-change 1.2s cubic-bezier(.4,0,.2,1) both}@keyframes ps-door-change{from{transform:perspective(260px) rotateY(calc(var(--from) * -68deg))}}
-.pop-scene[data-kind=door]:is([data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-door-run 2.6s ease-in-out infinite}.pop-scene[data-kind=door][data-anim=closing] .ps-move{animation-direction:reverse}@keyframes ps-door-run{from{transform:perspective(260px) rotateY(calc(0 * -68deg))}to{transform:perspective(260px) rotateY(calc(1 * -68deg))}}
+.pop-scene[data-kind=door]:is([data-anim=change],[data-anim=opening],[data-anim=closing]) .ps-move{animation:ps-door-change var(--ms,1.2s) cubic-bezier(.4,0,.2,1) both;animation-delay:var(--lag,0s)}@keyframes ps-door-change{from{transform:perspective(260px) rotateY(calc(var(--from) * -68deg))}}
 .pop-scene[data-kind=blind]:is([data-anim=change],[data-anim=opening],[data-anim=closing]) .ps-bead{display:none}
+/* w ruchu bez pozycji: równa jazda; zmiana stanu: miękki start i koniec */
+.pop-scene:is([data-anim=opening],[data-anim=closing]) :is(.ps-move,.ps-shackle),.pop-scene:is([data-danim=opening],[data-danim=closing]) .ps-swing{animation-timing-function:linear!important}
+/* zamek: tylko drzwi, bez tła okna */
+.pop-scene.bare .blind-well{margin:0;background:none;box-shadow:none;border:0;border-radius:0;overflow:hidden}
 .aura:is([data-still],[data-anim-off]) .pop-scene :is(.ps-move,.ps-swing,.ps-shackle){animation:none!important}
 .pop-map{position:relative;height:230px;margin:2px 0 16px;border-radius:16px;overflow:hidden;background:var(--low);box-shadow:var(--sunken-sm);isolation:isolate}
 .pop-map .pm-tiles{position:absolute;width:768px;height:768px}.pop-map .pm-tiles img{position:absolute;width:256px;height:256px;max-width:none;user-select:none}
@@ -6612,7 +6608,7 @@ class AuraDomu extends HTMLElement {
     if (ed.type === 'todo') { this.setHTML('.aura-dialog',this.todoDialog()); return; }
     if (ed.type === 'heatplan') { this.setHTML('.aura-dialog',this.hpDialog()); return; }
     if (ed.type === 'alarmpad') { this.setHTML('.aura-dialog',this.alarmPadDialog()); return; }
-    if (ed.type === 'devpop') { this.setHTML('.aura-dialog',this.devicePopupDialog()); return; }
+    if (ed.type === 'devpop') { this.setHTML('.aura-dialog',this.devicePopupDialog()); this.popLag(); return; }
     if (ed.type === 'securityAction') {
       const row = this.row(ed.id);
       const autoName = row ? this.labelFor(row) : T('Brak encji w HA');
@@ -9070,15 +9066,33 @@ class AuraDomu extends HTMLElement {
   }
   // ruch rysunku w okienku: o = położenie 0–1, from = poprzednie. Przy zmianie stanu rysunek raz przechodzi ze starego
   // położenia do nowego; w trakcie ruchu (dir: 'opening' / 'closing') chodzi w kółko w tę stronę
-  popMotion(key,o,dir = '') {
+  // ruch rysunku: zmiana stanu przesuwa rysunek raz, od miejsca, w którym właśnie jest; w ruchu (otwiera się, zamyka) jedzie raz
+  // do końca przez `run` sekund i tam stoi, bez pętli. t0 trafia do HTML, a popLag() ustawia opóźnienie tylko nowym elementom,
+  // więc odświeżenie okienka w trakcie ruchu nie zaczyna animacji od nowa
+  popMotion(key,o,dir = '',run = 12) {
     const memo = this.popMemo ||= {}, prev = memo[key], now = Date.now();
-    let anim = dir;
-    if (!dir && prev && prev.o !== o && prev.o != null) { memo[key] = {o,from:prev.o,until:now + 1600}; anim = 'change'; }
-    else if (!dir && prev?.until > now) anim = 'change';
-    else if (!dir) memo[key] = {o};
-    // w ruchu zapamiętaj położenie docelowe, żeby po dojściu rysunek nie odtwarzał zmiany drugi raz
-    else memo[key] = {o:dir === 'opening' ? 1 : 0};
-    return {o,from:memo[key]?.from ?? o,anim};
+    const shown = p => !p ? null : p.anim && p.ms ? p.from + (p.o - p.from) * Math.min(1,(now - p.t0) / p.ms) : p.o;
+    const at = shown(prev);
+    if (dir) {
+      const target = dir === 'opening' ? 1 : 0;
+      if (prev?.anim !== dir || prev.o !== target) {
+        const from = at ?? 1 - target;
+        memo[key] = {o:target,from,t0:now,ms:Math.max(1,Math.round(run * 1000 * Math.abs(target - from))),anim:dir};
+      }
+    } else if (at != null && Math.abs(at - o) > .001 && (prev.o !== o || prev.anim && prev.anim !== 'change')) {
+      // nowy stan albo ruch skończył się wcześniej, niż szedł rysunek: dojedź płynnie z miejsca, w którym jest
+      memo[key] = {o,from:at,t0:now,ms:Math.round(400 + 800 * Math.min(1,Math.abs(o - at))),anim:'change'};
+    } else if (!(prev?.anim === 'change' && prev.o === o && now - prev.t0 < prev.ms)) memo[key] = {o};
+    const m = memo[key];
+    return m.anim ? {o:m.o,from:m.from,anim:m.anim,t0:m.t0,ms:m.ms} : {o,from:o,anim:''};
+  }
+  // ustaw opóźnienie animacji nowym rysunkom (po odświeżeniu okienka), żeby ruch szedł dalej od tego samego miejsca
+  popLag() {
+    const now = Date.now();
+    this.shadowRoot?.querySelectorAll?.('.aura-dialog .pop-scene:not([data-lagged])').forEach(el=>{
+      for (const [k,v] of [['t0','--lag'],['dt0','--dlag']]) if (el.dataset[k]) el.style.setProperty(v,`${Math.min(0,Number(el.dataset[k]) - now)}ms`);
+      el.dataset.lagged = '';
+    });
   }
   // rysunek w okienku w stylu zakładki Rolety: okno z roletą, brama garażowa, brama przesuwna, drzwi albo rygiel zamka
   popScene(row,kind) {
@@ -9086,12 +9100,13 @@ class AuraDomu extends HTMLElement {
     let m, d = null, unsure = false;
     if (kind === 'lock') {
       // rygiel: 1 = cofnięty (odblokowany); drzwi: 1 = otwarte („Otwórz drzwi” w zamkach z OPEN, np. Nuki)
-      m = this.popMotion(`${row.id}#bolt`,['unlocked','open','unlocking','opening'].includes(st) ? 1 : 0,st === 'unlocking' ? 'opening' : st === 'locking' ? 'closing' : '');
-      d = this.popMotion(`${row.id}#door`,['open','opening'].includes(st) ? 1 : 0,st === 'opening' ? 'opening' : '');
+      m = this.popMotion(`${row.id}#bolt`,['unlocked','open','unlocking','opening'].includes(st) ? 1 : 0,st === 'unlocking' ? 'opening' : st === 'locking' ? 'closing' : '',1.6);
+      d = this.popMotion(`${row.id}#door`,['open','opening'].includes(st) ? 1 : 0,st === 'opening' ? 'opening' : '',2.4);
     } else {
       const pos = a.current_position != null && Number.isFinite(Number(a.current_position)) ? Math.max(0,Math.min(100,Number(a.current_position))) / 100 : null;
       unsure = pos == null && !['open','closed','opening','closing'].includes(st);
-      m = this.popMotion(row.id,pos ?? (['open','opening'].includes(st) ? 1 : ['closed','closing'].includes(st) ? 0 : .5),['opening','closing'].includes(st) ? st : '');
+      // z prawdziwą pozycją rysunek idzie za nią; bez niej jeden przejazd w czasie typowym dla rodzaju (brama ~15 s, drzwi ~3 s)
+      m = this.popMotion(row.id,pos ?? (['open','opening'].includes(st) ? 1 : ['closed','closing'].includes(st) ? 0 : .5),pos == null && ['opening','closing'].includes(st) ? st : '',{gate:15,garage:14,door:3,blind:10}[kind] ?? 12);
     }
     const glow = !on ? '0.08' : (0.12 + 0.88 * (kind === 'lock' ? d.o : m.o)).toFixed(2);
     const sky = `<div class="blind-glass"></div><div class="blind-glow" style="--open-glow:${glow}"></div><svg viewBox="0 0 120 66" fill="none" stroke-linecap="round"><path class="sheen" d="M18 64 50 4h12L30 64Zm28 0 28-56h6L52 64Z"/><path class="horizon" d="M8 53q24-11 49-3t55-2"/></svg>`;
@@ -9100,10 +9115,13 @@ class AuraDomu extends HTMLElement {
       garage:`<div class="ps-room"></div><div class="blind-shutter ps-move"><div class="blind-slats"></div><div class="blind-bar"></div></div>`,
       gate:`${sky}<div class="ps-gate ps-move"></div>`,
       door:`<div class="ps-room"></div><div class="ps-door ps-move"><i></i></div>`,
-      lock:`<div class="ps-room"></div><div class="ps-jamb"></div><div class="ps-bolt ps-move"></div><div class="ps-door ps-swing"><b class="ps-panel"></b><b class="ps-panel low"></b><i></i><em></em><span class="ps-badge"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="29" width="36" height="27" rx="6"/><path class="ps-shackle" d="M22 29v-8a10 10 0 0 1 20 0v8"/><path d="M32 39v7"/></svg></span></div>`,
+      lock:`<div class="ps-bolt ps-move"></div><div class="ps-door ps-swing"><b class="ps-panel"></b><b class="ps-panel low"></b><i></i><em></em><span class="ps-badge"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="29" width="36" height="27" rx="6"/><path class="ps-shackle" d="M22 29v-8a10 10 0 0 1 20 0v8"/><path d="M32 39v7"/></svg></span></div>`,
     }[kind];
-    const door = d ? ` data-danim="${d.anim}"` : '', vars = `--o:${m.o};--from:${m.from}${d ? `;--d:${d.o};--dfrom:${d.from}` : ''}`;
-    return `<div class="blind-art pop-scene${on ? '' : ' off'}" data-kind="${kind}" data-anim="${m.anim}"${door} style="${vars}" aria-hidden="true"><div class="blind-casing"></div><div class="blind-well">${inner}</div><div class="blind-sill"></div></div>`;
+    const door = d ? ` data-danim="${d.anim}"${d.anim ? ` data-dt0="${d.t0}"` : ''}` : '', t0 = m.anim ? ` data-t0="${m.t0}"` : '';
+    const vars = `--o:${m.o};--from:${m.from}${m.anim ? `;--ms:${m.ms}ms` : ''}${d ? `;--d:${d.o};--dfrom:${d.from}${d.anim ? `;--dms:${d.ms}ms` : ''}` : ''}`;
+    // zamek: same drzwi (bez okna, ościeżnicy i parapetu)
+    if (kind === 'lock') return `<div class="blind-art pop-scene bare${on ? '' : ' off'}" data-kind="${kind}" data-anim="${m.anim}"${t0}${door} style="${vars}" aria-hidden="true"><div class="blind-well">${inner}</div></div>`;
+    return `<div class="blind-art pop-scene${on ? '' : ' off'}" data-kind="${kind}" data-anim="${m.anim}"${t0}${door} style="${vars}" aria-hidden="true"><div class="blind-casing"></div><div class="blind-well">${inner}</div><div class="blind-sill"></div></div>`;
   }
   // kamera: podgląd na żywo (MJPEG w osobnym dokumencie, który znika z okienkiem) albo odświeżany zrzut
   popCamera(row) {
