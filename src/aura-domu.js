@@ -2524,7 +2524,7 @@ const roomRange = (state,attrs) => {
 // adres obrazka z HA (entity_picture): tylko ścieżka względna HA albo http(s); inne schematy (javascript:, data:…) — bez obrazka
 const safePic = url => { const u = String(url || '').trim(); return /^\/(?!\/)/.test(u) || /^https?:\/\//i.test(u) ? u : ''; };
 // sekcje, których wpisy są obiektami: zmiany śledzone pole po polu (nazwa i ukrycie z dwóch urządzeń nie kolidują)
-const SPECIAL_TILE_CREATION_ENABLED = false;
+const SPECIAL_TILE_CREATION_ENABLED = true;
 const samePref = (a,b) => JSON.stringify(a) === JSON.stringify(b);
 const specialLayouts = prefs => OWN_TABS.map(tab=>{
   const tiles = prefs?.own?.[tab]?.tiles;
