@@ -21,6 +21,16 @@
     "NW"
   ],
   "strings": {
+    "Wspólna konfiguracja pulpitu": "Shared dashboard configuration",
+    "Ustawia administrator pulpitu": "Managed by the dashboard administrator",
+    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień Domu i menu.": "Preview in this session only. Use the usual Home and menu settings.",
+    "Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.": "All HA accounts can read the stored metadata. Edit in one admin session.",
+    "Włącz dla tego pulpitu": "Enable for this dashboard",
+    "Przejmij ustawienia osobiste": "Copy personal settings",
+    "Wspólny zapis jest niedostępny.": "Shared storage is unavailable.",
+    "Pulpit zmienił się w innej sesji. Wczytaj bieżące ustawienia.": "The dashboard changed in another session. Load the current settings.",
+    "Nie udało się potwierdzić zapisu. Wczytaj bieżące ustawienia.": "The save could not be confirmed. Load the current settings.",
+    "Odrzuć szkic i wczytaj bieżące": "Discard draft and load current settings",
     "Brak paczek": "No parcels",
     "Do odbioru": "Ready for pickup",
     "Do odbioru: {n}": "Ready for pickup: {n}",

@@ -48,6 +48,16 @@
     "Slovakia": "Slovakiet"
   },
   "strings": {
+    "Wspólna konfiguracja pulpitu": "Delt dashboardkonfiguration",
+    "Ustawia administrator pulpitu": "Administreres af dashboardets administrator",
+    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień Domu i menu.": "Forhåndsvisning kun i denne session. Brug de sædvanlige indstillinger for Hjem og menuen.",
+    "Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.": "Alle HA-konti kan læse de gemte metadata. Rediger i én administratorsession.",
+    "Włącz dla tego pulpitu": "Aktivér for dette dashboard",
+    "Przejmij ustawienia osobiste": "Kopiér personlige indstillinger",
+    "Wspólny zapis jest niedostępny.": "Det delte lager er utilgængeligt.",
+    "Pulpit zmienił się w innej sesji. Wczytaj bieżące ustawienia.": "Dashboardet blev ændret i en anden session. Indlæs de aktuelle indstillinger.",
+    "Nie udało się potwierdzić zapisu. Wczytaj bieżące ustawienia.": "Lagringen kunne ikke bekræftes. Indlæs de aktuelle indstillinger.",
+    "Odrzuć szkic i wczytaj bieżące": "Kassér kladden og indlæs de aktuelle indstillinger",
     "Pilot": "Fjernbetjening",
     "W górę": "Op",
     "W dół": "Ned",

@@ -52,6 +52,16 @@
     "rzeczy": "пункти"
   },
   "strings": {
+    "Wspólna konfiguracja pulpitu": "Спільні налаштування панелі",
+    "Ustawia administrator pulpitu": "Керує адміністратор панелі",
+    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień Domu i menu.": "Попередній перегляд лише в цьому сеансі. Використовуйте звичайні налаштування головної сторінки та меню.",
+    "Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.": "Усі облікові записи HA можуть читати збережені метадані. Редагуйте в одному сеансі адміністратора.",
+    "Włącz dla tego pulpitu": "Увімкнути для цієї панелі",
+    "Przejmij ustawienia osobiste": "Скопіювати особисті налаштування",
+    "Wspólny zapis jest niedostępny.": "Спільне сховище недоступне.",
+    "Pulpit zmienił się w innej sesji. Wczytaj bieżące ustawienia.": "Панель змінено в іншому сеансі. Завантажте поточні налаштування.",
+    "Nie udało się potwierdzić zapisu. Wczytaj bieżące ustawienia.": "Не вдалося підтвердити збереження. Завантажте поточні налаштування.",
+    "Odrzuć szkic i wczytaj bieżące": "Відкинути чернетку та завантажити поточні налаштування",
     "Pilot": "Пульт дистанційного керування",
     "W górę": "Вгору",
     "W dół": "Вниз",

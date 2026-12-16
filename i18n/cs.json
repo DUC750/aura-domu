@@ -52,6 +52,16 @@
     "rzeczy": "položky"
   },
   "strings": {
+    "Wspólna konfiguracja pulpitu": "Sdílená konfigurace nástěnky",
+    "Ustawia administrator pulpitu": "Spravuje správce nástěnky",
+    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień Domu i menu.": "Náhled jen v této relaci. Použijte běžné nastavení Domova a nabídky.",
+    "Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.": "Uložená metadata mohou číst všechny účty HA. Upravujte v jedné relaci správce.",
+    "Włącz dla tego pulpitu": "Zapnout pro tuto nástěnku",
+    "Przejmij ustawienia osobiste": "Zkopírovat osobní nastavení",
+    "Wspólny zapis jest niedostępny.": "Sdílené úložiště není dostupné.",
+    "Pulpit zmienił się w innej sesji. Wczytaj bieżące ustawienia.": "Nástěnka se změnila v jiné relaci. Načtěte aktuální nastavení.",
+    "Nie udało się potwierdzić zapisu. Wczytaj bieżące ustawienia.": "Uložení se nepodařilo potvrdit. Načtěte aktuální nastavení.",
+    "Odrzuć szkic i wczytaj bieżące": "Zahodit koncept a načíst aktuální nastavení",
     "Pilot": "Dálkové ovládání",
     "W górę": "Nahoru",
     "W dół": "Dolů",

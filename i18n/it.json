@@ -48,6 +48,16 @@
     "Slovakia": "Slovacchia"
   },
   "strings": {
+    "Wspólna konfiguracja pulpitu": "Configurazione condivisa della dashboard",
+    "Ustawia administrator pulpitu": "Gestita dall’amministratore della dashboard",
+    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień Domu i menu.": "Anteprima solo in questa sessione. Usa le solite impostazioni di Home e del menu.",
+    "Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.": "Tutti gli account HA possono leggere i metadati salvati. Usa una sola sessione amministratore per le modifiche.",
+    "Włącz dla tego pulpitu": "Attiva per questa dashboard",
+    "Przejmij ustawienia osobiste": "Copia le impostazioni personali",
+    "Wspólny zapis jest niedostępny.": "L’archivio condiviso non è disponibile.",
+    "Pulpit zmienił się w innej sesji. Wczytaj bieżące ustawienia.": "La dashboard è cambiata in un’altra sessione. Carica le impostazioni correnti.",
+    "Nie udało się potwierdzić zapisu. Wczytaj bieżące ustawienia.": "Non è stato possibile confermare il salvataggio. Carica le impostazioni correnti.",
+    "Odrzuć szkic i wczytaj bieżące": "Scarta la bozza e carica le impostazioni correnti",
     "Pilot": "Telecomando",
     "W górę": "Su",
     "W dół": "Giù",
