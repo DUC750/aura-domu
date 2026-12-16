@@ -31,7 +31,9 @@ test('Home uses the entity picker and stores camera order and visibility in the 
   restored.editTabTile('home','show',keys[0]);
   const visible = restored.resolveTabGroup('home',[],{includeAdd:true}).visible;
   assert.equal(visible.map(item=>item.key).join(','),[keys[1],keys[0]].join(','));
-  restored.editTabTile('home','remove-camera',keys[0]);
+  restored.ui.page = restored.tabEdit = 'home';
+  const button = {dataset:{act:'tab-tile-remove',tab:'home',val:keys[0]},closest:sel=>sel === 'button' || sel === '.tile-edit-bar' ? button : null};
+  restored.click({target:button,preventDefault(){},stopPropagation(){}});
   assert.ok(!restored.tabCustom('home').add.includes(front));
 });
 
