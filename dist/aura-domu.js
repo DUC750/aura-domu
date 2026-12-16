@@ -561,13 +561,26 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .media-player::backdrop{background:#12192775;backdrop-filter:blur(1.6px)}
 .mp-head,.mp-name,.mp-rail,.mp-keys{display:flex;align-items:center;gap:10px}
 .mp-head{justify-content:space-between;margin-bottom:14px}
+.mp-head [data-cmd=close]{width:44px;height:44px}
 .mp-name{min-width:0;font-size:17px;font-weight:600}
 .mp-name svg{width:21px;flex:none;color:var(--accent)}
 .mp-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:14px}
 .mp-choice{display:grid;gap:4px;min-width:0;color:var(--muted);font-size:13px;text-align:start}
-.mp-remote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:24rem;margin:14px auto 0}
-.mp-remote button{min-height:44px;white-space:normal}
-.mp-remote [data-val=up]{grid-column:2}
+.mp-remote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:19rem;margin:12px auto 0}
+.mp-remote button[data-val=input]{grid-column:1 / -1}
+.media-player[data-tv] .mp-panel{grid-template-columns:minmax(0,1fr);gap:10px}
+.media-player[data-tv] .mp-panel:has(.mp-art){grid-template-columns:64px minmax(0,1fr)}
+.media-player[data-tv] .mp-art{width:64px;margin:0}
+.media-player[data-tv] .mp-info{text-align:start}
+.media-player[data-tv] .mp-keys{justify-content:flex-start;margin-top:8px}
+.media-player[data-tv] .mp-keys .mp-main{width:44px;height:44px}
+.media-player[data-tv] .mp-rail{margin-top:5px}
+.mp-remote button{min-height:44px;white-space:normal;justify-content:center;text-align:center;overflow-wrap:anywhere}
+.media-player[data-tv] .mp-remote{margin:0 auto 14px}
+.media-player[data-tv][data-compact] .mp-panel:has(.mp-art){grid-template-columns:52px minmax(0,1fr);gap:12px}
+.mp-remote [data-val=up]{grid-column:2;grid-row:1}
+.mp-remote [data-val=back],.mp-remote [data-val=home],.mp-remote [data-val=menu]{grid-row:4}
+.mp-remote [data-val=input]{grid-row:5}
 .mp-remote [data-val=left]{grid-column:1;grid-row:2}
 .mp-remote [data-val=select]{grid-column:2;grid-row:2}
 .mp-remote [data-val=right]{grid-column:3;grid-row:2}
@@ -602,7 +615,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .media-player [aria-pressed=true]{color:var(--accent);background:var(--concave);box-shadow:var(--sunken-sm),0 0 0 1px var(--accent)}
 .media-player [data-one]::after{content:'1';position:absolute;right:-3px;bottom:-3px;font-size:11px;line-height:16px;width:16px;border-radius:50%;background:var(--ink);color:var(--base)}
 .media-player[data-compact]{width:min(440px,93vw);padding:18px}
-.media-player[data-compact] .mp-panel{grid-template-columns:52px minmax(0,1fr);gap:16px}
+.media-player[data-compact]:not([data-tv]) .mp-panel{grid-template-columns:52px minmax(0,1fr);gap:16px}
 .media-player[data-compact] .mp-art{width:52px;border-radius:16px}
 .media-player[data-compact] .mp-info{text-align:start}
 .media-player[data-compact] h2{font-size:20px}
@@ -6218,8 +6231,9 @@ class AuraDomu extends HTMLElement {
     const app = type === 'tv' && on && a.app_name;
     const title = on && (a.media_title || app);
     const artist = on && [a.media_artist,a.media_album_name,app && app !== title && app].filter(Boolean).join(' · ');
-    const controllable = Object.keys(actions).length > 0;
-    const compact = !on || row.state === 'idle' || !controllable || (!picture && !artist);
+    const remote = this.renderPlayerRemote(row);
+    const controllable = Boolean(remote) || Object.keys(actions).length > 0;
+    const compact = Boolean(remote) || !on || row.state === 'idle' || !controllable || (!picture && !artist);
     const device = icon(MEDIA_GLYPH[type]);
     const audio = this.playerAudio(row);
     const progress = on && mediaPosition(row) != null, vol = this.mediaVol(audio || row);
@@ -6239,16 +6253,16 @@ class AuraDomu extends HTMLElement {
       return `<div class="mp-choice"><span>${escapeHTML(T(title))}</span><button class="pick" data-cmd="player_choice" data-val="${cmd}" aria-label="${escapeHTML(T(title)+' · '+(current || T('Brak')))}" aria-haspopup="dialog">
         ${escapeHTML(current || T('Brak'))}</button></div>`;
     }).join('');
-    const html = `${picture && !compact ? `<img class="mp-backart" alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}
+    const html = `${picture && !compact && type !== 'tv' ? `<img class="mp-backart" alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}
       <div class="mp-head"><div class="mp-name" id="mp-name">${device}${escapeHTML(this.labelFor(row))}</div>${button('close','Zamknij','cross')}</div>
-      <div class="mp-panel"><div class="mp-art">${device}${picture ? `<img alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}</div>
+      ${remote}<div class="mp-panel">${type !== 'tv' || picture ? `<div class="mp-art">${device}${picture ? `<img alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}</div>` : ''}
       <div class="mp-info"><small>${escapeHTML(stl(row.state))}</small>
       ${title ? `<h2>${escapeHTML(title)}</h2>` : ''}${artist ? `<div class="mp-artist">${escapeHTML(artist)}</div>` : ''}
       ${!controllable ? `<div class="mp-artist">${T('Brak dostępnych elementów sterowania')}</div>` : ''}
       ${progress ? `<div class="mp-rail"><span></span>${range('media_seek','Pozycja',a.media_duration)}<span>${mediaTime(a.media_duration)}</span></div>` : ''}
       <div class="mp-keys">${button('shuffle_set','Odtwarzanie losowe','shuffle',!!a.shuffle)}${button('media_previous_track','Poprzedni','prev')}${button('media_play','Graj','play')}${button('media_pause','Wstrzymaj','pause')}${button('turn_on','Włącz','power')}${button('media_next_track','Następny','next')}${button('media_stop','Stop','stop')}${button('repeat_set',repeat,'repeat',a.repeat === 'one' || a.repeat === 'all',a.repeat === 'one' ? ' data-one' : '')}</div>
       ${audio ? `<small>${escapeHTML(this.labelFor(audio))}</small>` : ''}
-      ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>${choices ? `<div class="mp-choices">${choices}</div>` : ''}${this.renderPlayerRemote(row)}${type === 'tv' && this.playerAudioOptions(row).length ?
+      ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>${choices ? `<div class="mp-choices">${choices}</div>` : ''}${type === 'tv' && this.playerAudioOptions(row).length ?
       `<button class="mini" data-cmd="configure_audio">${escapeHTML(T('Zewnętrzny głośnik'))}</button>` : ''}`;
     const track = JSON.stringify([a.media_content_id,title]);
     const adjusting = p.adjusting?.dataset.cmd;
@@ -6260,6 +6274,7 @@ class AuraDomu extends HTMLElement {
       p.html = html;
       p.adjusting = null;
       dlg.toggleAttribute('data-compact',compact);
+      dlg.toggleAttribute('data-tv',type === 'tv');
       dlg.innerHTML = html;
       if (focus?.cmd) {
         const selector = '[data-cmd="'+CSS.escape(focus.cmd)+'"]' + (focus.val ? '[data-val="'+CSS.escape(focus.val)+'"]' : '');
