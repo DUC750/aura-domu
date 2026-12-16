@@ -1,0 +1,58 @@
+name: Screenshots
+
+# Rebuilds docs/screenshots from the demo page and opens a pull request for review.
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: screenshots
+  cancel-in-progress: true
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Pillow
+        run: python3 -m pip install --user pillow
+      - name: Take screenshots from the demo
+        run: |
+          python3 -m http.server 8788 --bind 127.0.0.1 >/dev/null 2>&1 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -sf http://127.0.0.1:8788/demo/ >/dev/null
+          node scripts/screenshots.mjs "$(command -v google-chrome)"
+          python3 scripts/to-webp.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: docs/screenshots/*.webp
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          if git diff --quiet -- docs/screenshots && [ -z "$(git ls-files --others --exclude-standard docs/screenshots)" ]; then
+            echo "Screenshots unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B bot/screenshots
+          git add docs/screenshots/*.webp
+          git commit -m "Update screenshots"
+          git push --force origin bot/screenshots
+          if [ -z "$(gh pr list --head bot/screenshots --state open --json number --jq '.[].number')" ]; then
+            gh pr create --draft --base "$BASE" --head bot/screenshots --title "Update screenshots" \
+              --body "Generated from the demo page by the Screenshots workflow. Please check the images before merging."
+          fi
