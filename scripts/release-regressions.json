@@ -462,6 +462,10 @@
       "shared-dashboard.test.mjs",
       "special-tile-safety.test.mjs",
       "special-tiles.test.mjs"
+    ],
+    "0.19.64 TV remote within reach on short screens; media cards on custom tabs": [
+      "media.test.mjs",
+      "special-tiles.test.mjs"
     ]
   },
   "translationKeys": [

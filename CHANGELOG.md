@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.64
+
+- PL: **Pilot TV w zasięgu na niskich ekranach:** w odtwarzaczu telewizora pilot jest teraz nad szczegółami odtwarzania, więc strzałki i OK są pod ręką także na niskich ekranach i telefonie trzymanym poziomo. Dodatkowe przyciski są w osobnych rzędach, a mała okładka zostaje.
+- EN: **TV remote within reach on short screens:** in the TV player the remote is now above the playback details, so the arrows and OK are within reach also on short screens and phones held sideways. Extra keys are in their own rows, and the small cover art stays.
+- PL: **Odtwarzacze na własnych zakładkach:** na własnej zakładce można teraz dodać kafelek odtwarzacza. To ta sama karta co na zakładce Multimedia i otwiera ten sam odtwarzacz.
+- EN: **Media players on custom tabs:** you can now add a media player tile to a custom tab. It is the same card as on the Media tab and opens the same player.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.63
 
 - PL: **Wspólna konfiguracja pulpitu (#247):** administrator może raz ustawić wygląd pulpitu, a wszyscy użytkownicy i urządzenia dostaną ten sam układ. Obejmuje Dom, menu, nazwy i widoczność encji, pokoje, sekcje Ochrony, domowników i własne zakładki. Szkic i podgląd są w Ustawieniach (tylko dla administratora), a włączenie wymaga osobnego potwierdzenia. Jest też kopia wspólnego układu do pliku i jej wczytanie, także z innego pulpitu. Ustawienia osobiste i ustawienia ekranu zostają bez zmian. Zapisany układ mogą odczytać wszystkie konta HA.
