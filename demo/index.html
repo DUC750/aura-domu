@@ -314,7 +314,7 @@ const config = {
   pets: ['device_tracker.mruczek', 'binary_sensor.burek'],
   air_quality: {entities: ['sensor.stacja_aqi', 'sensor.stacja_pm2_5', 'sensor.stacja_pm10', 'sensor.stacja_no2', 'sensor.stacja_o3', 'sensor.stacja_so2']},
   notices: q.has('own_notices') ? ['sensor.moje_komunikaty'] : undefined,
-  bins: {types: {czarny: L('odpady zmieszane', 'general waste'), 'brązowy': L('bio', 'food & garden'), zielony: L('recykling', 'recycling')}, ...(q.get('bins_until') ? {today_until: q.get('bins_until')} : {})},
+  bins: {...(q.get('bins') === 'tab' ? {own_tab: true} : {}), types: {czarny: L('odpady zmieszane', 'general waste'), 'brązowy': L('bio', 'food & garden'), zielony: L('recykling', 'recycling')}, ...(q.get('bins_until') ? {today_until: q.get('bins_until')} : {})},
 };
 
 const notice = {
