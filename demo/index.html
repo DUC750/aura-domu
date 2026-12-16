@@ -332,6 +332,24 @@ const el = document.createElement('aura-domu');
 let hass;
 const update = changes => { const states = {...hass.states}; for (const [id, patch] of Object.entries(changes)) states[id] = {...states[id], ...patch, attributes: {...states[id].attributes, ...(patch.attributes || {})}, last_changed: iso(Date.now())}; hass = {...hass, states}; el.hass = hass; };
 const ids = v => (Array.isArray(v) ? v : [v]).filter(Boolean);
+// demo: covers move in steps (current_position every few hundred ms) and ■ stops them where they are; a gate takes ~15 s
+const coverMoves = {};
+const moveCover = (id, service, data) => {
+  const cur = hass.states[id], a = cur.attributes, now = Number(a.current_position ?? (cur.state === 'closed' ? 0 : 100));
+  clearInterval(coverMoves[id]); delete coverMoves[id];
+  if (service === 'stop_cover') return update({[id]: {state: now > 0 ? 'open' : 'closed', attributes: {current_position: now}}});
+  const target = service === 'open_cover' ? 100 : service === 'close_cover' ? 0 : Math.max(0, Math.min(100, Number(data.position)));
+  if (!['open_cover', 'close_cover', 'set_cover_position'].includes(service) || target === now) return;
+  const full = {gate: 15000, garage: 12000}[a.device_class] || 8000, dir = Math.sign(target - now);
+  let pos = now;
+  update({[id]: {state: dir > 0 ? 'opening' : 'closing', attributes: {current_position: pos}}});
+  coverMoves[id] = setInterval(() => {
+    pos = dir > 0 ? Math.min(target, pos + 5) : Math.max(target, pos - 5);
+    const done = pos === target;
+    if (done) { clearInterval(coverMoves[id]); delete coverMoves[id]; }
+    update({[id]: {state: done ? (pos > 0 ? 'open' : 'closed') : dir > 0 ? 'opening' : 'closing', attributes: {current_position: pos}}});
+  }, full / 20);
+};
 // own tab (#79, demo: ?own_tab): a tab created in Settings and filled with Customise
 const chipPrefs = {v: 1, ui: {tab_tiles: {home: {add: ['sensor.odjazd']}}}, entities: {'sensor.odjazd': {chips: [{e: 'sensor.opoznienie', zero: true, warn: true}, {e: 'sensor.peron'}]}}};
 const ownTabPrefs = () => ({v: 1, own: {own1: {name: data.garden, icon: 'mdi:flower', hero: 'covers',
@@ -367,7 +385,7 @@ hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', i
       if (service === 'set_preset_mode') c[id] = {attributes: {preset_mode: data.preset_mode}};
       if (service === 'select_option') c[id] = {state: data.option};
       if (domain === 'scene') c[id] = {state: iso(Date.now())};
-      if (domain === 'cover') c[id] = service === 'open_cover' ? {state: 'open', attributes: {current_position: 100}} : service === 'close_cover' ? {state: 'closed', attributes: {current_position: 0}} : service === 'set_cover_position' ? {state: data.position > 0 ? 'open' : 'closed', attributes: {current_position: data.position}} : {};
+      if (domain === 'cover') { moveCover(id, service, data); continue; }
       if (domain === 'lock') c[id] = {state: service === 'unlock' ? 'unlocked' : service === 'open' ? 'open' : 'locked'};
       // „Otwórz drzwi” (np. Nuki): zapadka zwolniona na chwilę, potem drzwi zostają odblokowane
       if (domain === 'lock' && service === 'open') setTimeout(() => update({[id]: {state: 'unlocked'}}), 4000);

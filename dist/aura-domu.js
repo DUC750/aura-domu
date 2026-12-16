@@ -1250,6 +1250,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .pop-scene .ps-door .ps-panel{position:absolute;left:14%;right:14%;top:9%;height:34%;border-radius:3px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);box-shadow:inset 1px 1px 2px color-mix(in srgb,var(--ink) 14%,transparent)}.pop-scene .ps-door .ps-panel.low{top:51%;height:40%}
 .pop-scene[data-kind=lock] .ps-door i{right:9px;top:50%;width:14px;height:4px;border-radius:2px}
 .pop-scene .ps-door em{position:absolute;right:11px;top:calc(50% + 9px);width:4px;height:7px;border-radius:2px;background:color-mix(in srgb,var(--ink) 45%,transparent)}
+.pop-scene .ps-jamb{position:absolute;top:8px;bottom:0;right:calc(22% - 16px);width:12px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 26%,var(--low)),color-mix(in srgb,var(--ink) 14%,var(--low)));border:1px solid color-mix(in srgb,var(--ink) 25%,var(--edge));box-shadow:inset 2px 0 3px color-mix(in srgb,var(--ink) 20%,transparent)}
 .pop-scene .ps-bolt{position:absolute;z-index:1;top:calc(8px + 50% - 9px);right:calc(22% - 12px);width:24px;height:11px;border-radius:3px;background:var(--tc,var(--good));box-shadow:0 0 12px color-mix(in srgb,var(--tc,var(--good)) 60%,transparent)}
 .pop-scene .ps-badge{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);display:grid;place-items:center;color:var(--tc,var(--good));filter:drop-shadow(0 0 6px color-mix(in srgb,var(--tc,var(--good)) 45%,transparent))}
 .pop-scene .ps-badge svg{position:static;inset:auto;width:40px;height:40px;overflow:visible}.pop-scene .ps-shackle{transform-box:view-box;transform-origin:42px 29px;transform:translateY(calc(var(--o) * -7px)) rotate(calc(var(--o) * -22deg))}
@@ -9073,6 +9074,8 @@ class AuraDomu extends HTMLElement {
     const memo = this.popMemo ||= {}, prev = memo[key], now = Date.now();
     const shown = p => !p ? null : p.anim && p.ms ? p.from + (p.o - p.from) * Math.min(1,(now - p.t0) / p.ms) : p.o;
     const at = shown(prev);
+    // zatrzymane ■ w połowie: HA zgłasza wtedy „otwarte”, ale bez pozycji rysunek zostaje tam, gdzie brama stanęła
+    if (!dir && prev?.held != null && o === 1) return {o:prev.held,from:prev.held,anim:''};
     if (dir) {
       const target = dir === 'opening' ? 1 : 0;
       if (prev?.anim !== dir || prev.o !== target) {
@@ -9085,6 +9088,13 @@ class AuraDomu extends HTMLElement {
     } else if (!(prev?.anim === 'change' && prev.o === o && now - prev.t0 < prev.ms)) memo[key] = {o};
     const m = memo[key];
     return m.anim ? {o:m.o,from:m.from,anim:m.anim,t0:m.t0,ms:m.ms} : {o,from:o,anim:''};
+  }
+  // ■ w okienku: rysunek osłony bez pozycji staje w miejscu, w którym właśnie jest
+  popHold(id) {
+    const prev = this.popMemo?.[id], row = this.row(id);
+    if (!prev?.anim || row?.attrs.current_position != null) return;
+    const at = prev.ms ? prev.from + (prev.o - prev.from) * Math.min(1,(Date.now() - prev.t0) / prev.ms) : prev.o;
+    this.popMemo[id] = {o:at,held:Math.round(at * 100) / 100};
   }
   // ustaw opóźnienie animacji nowym rysunkom (po odświeżeniu okienka), żeby ruch szedł dalej od tego samego miejsca
   popLag() {
@@ -9115,7 +9125,7 @@ class AuraDomu extends HTMLElement {
       garage:`<div class="ps-room"></div><div class="blind-shutter ps-move"><div class="blind-slats"></div><div class="blind-bar"></div></div>`,
       gate:`${sky}<div class="ps-gate ps-move"></div>`,
       door:`<div class="ps-room"></div><div class="ps-door ps-move"><i></i></div>`,
-      lock:`<div class="ps-bolt ps-move"></div><div class="ps-door ps-swing"><b class="ps-panel"></b><b class="ps-panel low"></b><i></i><em></em><span class="ps-badge"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="29" width="36" height="27" rx="6"/><path class="ps-shackle" d="M22 29v-8a10 10 0 0 1 20 0v8"/><path d="M32 39v7"/></svg></span></div>`,
+      lock:`<div class="ps-jamb"></div><div class="ps-bolt ps-move"></div><div class="ps-door ps-swing"><b class="ps-panel"></b><b class="ps-panel low"></b><i></i><em></em><span class="ps-badge"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="29" width="36" height="27" rx="6"/><path class="ps-shackle" d="M22 29v-8a10 10 0 0 1 20 0v8"/><path d="M32 39v7"/></svg></span></div>`,
     }[kind];
     const door = d ? ` data-danim="${d.anim}"${d.anim ? ` data-dt0="${d.t0}"` : ''}` : '', t0 = m.anim ? ` data-t0="${m.t0}"` : '';
     const vars = `--o:${m.o};--from:${m.from}${m.anim ? `;--ms:${m.ms}ms` : ''}${d ? `;--d:${d.o};--dfrom:${d.from}${d.anim ? `;--dms:${d.ms}ms` : ''}` : ''}`;
@@ -15446,6 +15456,7 @@ class AuraDomu extends HTMLElement {
       // brama, drzwi i nieznane urządzenie: otwarcie zawsze po drugim stuknięciu, także gdy przycisk powstał przed zmianą rodzaju
       const row = this.row(id), cmd = button.dataset.cmd;
       if (cmd === 'open_cover' && this.coverGuarded(row) && !this.armTap(`${id}:open`)) return;
+      if (cmd === 'stop_cover') this.popHold(id);
       void this.call(`${id}:${cmd}`,'cover',cmd,{entity_id:id},'Roleta nie przyjęła polecenia.');
     }
     if (act === 'covers') {

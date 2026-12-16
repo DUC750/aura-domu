@@ -102,7 +102,7 @@ test('popup drawing in the Blinds style: blind, garage, gate, door and lock bolt
     {id:'cover.shed', name:'Shed door', state:'open', attrs:{device_class:'door', supported_features:3}}, {id:'cover.blind', name:'Blind', state:'open', attrs:{device_class:'shade', supported_features:15, current_position:60}}]);
   const art = id => { c.openEditor({type:'devpop', id}); return (html['.aura-dialog'].match(/<div class="blind-art pop-scene[^"]*"[^>]*>/) || [''])[0]; };
   assert.match(art('lock.front_door'), /class="blind-art pop-scene bare" data-kind="lock" data-anim="" data-danim="" style="--o:0;--from:0;--d:0;--dfrom:0"/);
-  assert.doesNotMatch(html['.aura-dialog'], /blind-casing|blind-sill|ps-room|ps-jamb/, 'the lock is only the door: no window, frame or bars around it');
+  assert.doesNotMatch(html[".aura-dialog"], /blind-casing|blind-sill|ps-room/, "the lock is the door and its frame bar: no window or bars above and below");
   assert.match(art('cover.garage_door'), /data-kind="garage" data-anim=""/);
   assert.match(art('cover.gate'), /data-kind="gate" data-anim="opening"/);
   assert.match(art('cover.shed'), /data-kind="door" data-anim="" style="--o:1/);
@@ -186,4 +186,28 @@ test('a cover that reports its position while moving: the drawing follows the po
   const {c, html} = card([{id:'cover.garage', name:'Garage', state:'opening', attrs:{device_class:'garage', supported_features:15, current_position:40}}]);
   c.openEditor({type:'devpop', id:'cover.garage'});
   assert.match(html['.aura-dialog'], /data-kind="garage" data-anim="" style="--o:0\.4;/);
+});
+
+test('■ stops a gate without position mid-way: the drawing stays where it stopped, also when HA then reports "open"', () => {
+  const {c, html, calls} = card([{id:'cover.gate', name:'Gate', state:'closed', attrs:{device_class:'gate', supported_features:11}}]);
+  const realm = c.details.constructor('return this')(), real = realm.Date.now;
+  let now = 2_000_000; realm.Date.now = () => now;
+  try {
+    const set = state => { c._hass = {...c._hass, states:{...c._hass.states, 'cover.gate':{...c._hass.states['cover.gate'], state}}}; c.model = null; c.memoCache?.clear?.(); };
+    const art = () => { c.openEditor({type:'devpop', id:'cover.gate'}); return (html['.aura-dialog'].match(/<div class="blind-art pop-scene[^"]*"[^>]*>/) || [''])[0]; };
+    art(); set('opening'); art();
+    now += 6000;                       // 6 of 15 s: 40% open
+    c.popHold('cover.gate'); set('open');
+    assert.match(art(), /data-anim="" style="--o:0\.4;--from:0\.4"/, 'stays at 40%');
+    now += 10000; assert.match(art(), /--o:0\.4;/, 'and keeps staying there');
+    set('opening'); assert.match(art(), /data-anim="opening" data-t0="\d+" style="--o:1;--from:0\.4;--ms:9000ms"/, 'opening again continues from 40%');
+    set('closing'); assert.match(art(), /data-anim="closing"/);
+  } finally { realm.Date.now = real; }
+});
+
+test('front door lock: a frame bar on the right that the bolt slides into', () => {
+  const {c, html} = card([LOCK]);
+  c.openEditor({type:'devpop', id:'lock.front_door'});
+  assert.match(html['.aura-dialog'], /<div class="ps-jamb"><\/div><div class="ps-bolt ps-move"><\/div><div class="ps-door ps-swing">/);
+  assert.doesNotMatch(html['.aura-dialog'], /blind-casing|blind-sill|ps-room/);
 });
