@@ -466,6 +466,13 @@
     "0.19.64 TV remote within reach on short screens; media cards on custom tabs": [
       "media.test.mjs",
       "special-tiles.test.mjs"
+    ],
+    "0.19.65 house orbit logo; speaker groups; Home camera tiles; room tile groups; player scroll fix; Orb greeting with notices": [
+      "home-camera-223.test.mjs",
+      "home-stage-grid.test.mjs",
+      "media-scroll-cleanup.test.mjs",
+      "media.test.mjs",
+      "room-tile-grouping.test.mjs"
     ]
   },
   "translationKeys": [
@@ -596,6 +603,10 @@
     "Zapis zastąpi wspólną konfigurację celu i pozostawi ją wyłączoną.",
     "Nieobsługiwana lub uszkodzona kopia wspólnego pulpitu.",
     "Nie udało się zapisać pliku.",
-    "Anuluj"
+    "Anuluj",
+    "Grupa głośników",
+    "Dołącz głośnik",
+    "Głośność grupy",
+    "Opuść grupę"
   ]
 }

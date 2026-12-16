@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.19.65
+
+- PL: **Nowe logo:** obok napisu „Aura domu” jest teraz znak domku z kulą i orbitą, taki sam jak na stronie aura-domu.org. Napis zostaje także przy nawigacji z samymi ikonami.
+- EN: **New logo:** next to the "Aura domu" name there is now a house mark with an orb and an orbit, the same as on the aura-domu.org website. The name stays visible also in icon-only navigation.
+- PL: **Grupy głośników:** w odtwarzaczu można dołączać zgodne głośniki do grupy i je z niej usuwać. Wspólny suwak głośności zachowuje proporcje między głośnikami, a osobne suwaki zostają.
+- EN: **Speaker groups:** in the player you can add compatible speakers to a group and remove them. The group volume slider keeps the balance between speakers, and each speaker still has its own slider.
+- PL: **Kamery na Domu (#223):** w trybie Dostosuj → Dodaj kafelek można dodać kamerę na zakładkę Dom. Obraz działa tylko wtedy, gdy kafelek jest widoczny, i zatrzymuje się po przewinięciu, zmianie zakładki albo włączeniu wygaszacza.
+- EN: **Cameras on Home (#223):** in Customise → Add tile you can add a camera to the Home tab. The live view runs only while the tile is visible and stops when you scroll away, change tab or the screensaver starts.
+- PL: **Grupy i kolejność kafelków w pokojach:** w trybie Dostosuj można zmieniać kolejność kafelków w sekcjach pokoju (światła, gniazdka, klimat, rolety, czujniki i inne) i dodawać nagłówki grup. „Przywróć domyślne” cofa te zmiany dla danego pokoju.
+- EN: **Tile groups and order in rooms:** in Customise you can reorder tiles in room sections (lights, sockets, climate, covers, sensors and more) and add group headers. "Restore defaults" undoes these changes for that room.
+- PL: **Przewijanie po zamknięciu odtwarzacza (#242):** po zamknięciu odtwarzacza przewijanie strony i okien HA działa znowu normalnie.
+- EN: **Scrolling after closing the player (#242):** after closing the player, scrolling the page and HA dialogs works normally again.
+- PL: **Powitanie na kuli (#248):** długie powiadomienia na Domu nie ściskają już powitania na kuli.
+- EN: **Orb greeting (#248):** long notices on Home no longer squeeze the Orb greeting.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.64
 
 - PL: **Pilot TV w zasięgu na niskich ekranach:** w odtwarzaczu telewizora pilot jest teraz nad szczegółami odtwarzania, więc strzałki i OK są pod ręką także na niskich ekranach i telefonie trzymanym poziomo. Dodatkowe przyciski są w osobnych rzędach, a mała okładka zostaje.
