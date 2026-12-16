@@ -48,6 +48,10 @@
     "Slovakia": "Slovakiet"
   },
   "strings": {
+    "Grupa głośników": "Højttalergruppe",
+    "Dołącz głośnik": "Tilføj højttaler",
+    "Głośność grupy": "Gruppens lydstyrke",
+    "Opuść grupę": "Forlad gruppen",
     "Wspólna konfiguracja pulpitu": "Delt dashboardkonfiguration",
     "Ustawia administrator pulpitu": "Administreres af dashboardets administrator",
     "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.": "Forhåndsvisning kun i denne session. Brug de sædvanlige indstillinger.",

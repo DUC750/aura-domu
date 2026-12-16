@@ -48,6 +48,10 @@
     "Slovakia": "Σλοβακία"
   },
   "strings": {
+    "Grupa głośników": "Ομάδα ηχείων",
+    "Dołącz głośnik": "Προσθήκη ηχείου",
+    "Głośność grupy": "Ένταση ομάδας",
+    "Opuść grupę": "Αποχώρηση από την ομάδα",
     "Wspólna konfiguracja pulpitu": "Κοινόχρηστη διαμόρφωση πίνακα",
     "Ustawia administrator pulpitu": "Διαχείριση από τον διαχειριστή του πίνακα",
     "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.": "Προεπισκόπηση μόνο σε αυτή τη συνεδρία. Χρησιμοποιήστε τις συνήθεις ρυθμίσεις.",

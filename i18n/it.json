@@ -48,6 +48,10 @@
     "Slovakia": "Slovacchia"
   },
   "strings": {
+    "Grupa głośników": "Gruppo di altoparlanti",
+    "Dołącz głośnik": "Aggiungi altoparlante",
+    "Głośność grupy": "Volume del gruppo",
+    "Opuść grupę": "Esci dal gruppo",
     "Wspólna konfiguracja pulpitu": "Configurazione condivisa della dashboard",
     "Ustawia administrator pulpitu": "Gestita dall’amministratore della dashboard",
     "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.": "Anteprima solo in questa sessione. Usa le impostazioni abituali.",

@@ -48,6 +48,10 @@
     "Slovakia": "Eslováquia"
   },
   "strings": {
+    "Grupa głośników": "Grupo de altifalantes",
+    "Dołącz głośnik": "Adicionar altifalante",
+    "Głośność grupy": "Volume do grupo",
+    "Opuść grupę": "Sair do grupo",
     "Wspólna konfiguracja pulpitu": "Configuração partilhada do painel",
     "Ustawia administrator pulpitu": "Gerido pelo administrador do painel",
     "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.": "Pré-visualização apenas nesta sessão. Use as definições habituais.",

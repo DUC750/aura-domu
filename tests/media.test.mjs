@@ -294,3 +294,24 @@ test('media shortcuts route volume to the selected audio device and honor curren
   await c.mediaCmd(tv,'volume_up');
   assert.equal(calls.length,2);
 });
+
+test('group volume preserves speaker balance at limits and excludes inaccessible groups', async () => {
+  const {c} = card(), id = 'media_player.beam', other = 'media_player.kitchen_echo', sent = [];
+  c.ui.page = 'media';
+  c._hass.services = {media_player:{join:{},unjoin:{}}};
+  c._hass.entities[id].platform = c._hass.entities[other].platform = 'sonos';
+  c._hass.entities[id].config_entry_id = c._hass.entities[other].config_entry_id = 'sonos-entry';
+  for (const entity of [id,other]) Object.assign(c.playerRow(entity).attrs,{supported_features:524288|4,group_members:[]});
+  c.call = async (key,domain,service,data) => { sent.push({service,data}); return true; };
+  await c.playerGroupCommand(id,'group_join',other);
+  assert.deepEqual(plain(sent[0]),{service:'join',data:{entity_id:id,group_members:[other]}});
+  const group = [id,other];
+  Object.assign(c.playerRow(id).attrs,{group_members:group,volume_level:.2});
+  Object.assign(c.playerRow(other).attrs,{group_members:group,volume_level:.8});
+  await c.playerGroupCommand(id,'group_volume',95,'all');
+  assert.deepEqual(sent.slice(1).map(x=>[x.data.entity_id,Math.round(100*x.data.volume_level)]),[[id,40],[other,100]]);
+  c.editEntity(other,o=>{ o.readonly = true; });
+  await c.playerGroupCommand(id,'group_volume',20,'all');
+  assert.equal(sent.length,3);
+  assert.equal(c.playerGroup(c.playerRow(id)).leave,true);
+});

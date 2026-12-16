@@ -13,6 +13,10 @@
     "NV"
   ],
   "strings": {
+    "Grupa głośników": "Högtalargrupp",
+    "Dołącz głośnik": "Lägg till högtalare",
+    "Głośność grupy": "Gruppvolym",
+    "Opuść grupę": "Lämna gruppen",
     "Wspólna konfiguracja pulpitu": "Delad panelkonfiguration",
     "Ustawia administrator pulpitu": "Hanteras av panelens administratör",
     "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.": "Förhandsvisning endast i den här sessionen. Använd de vanliga inställningarna.",

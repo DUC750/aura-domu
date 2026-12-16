@@ -49,6 +49,10 @@
     "Slovakia": "Slovacia"
   },
   "strings": {
+    "Grupa głośników": "Grup de difuzoare",
+    "Dołącz głośnik": "Adaugă un difuzor",
+    "Głośność grupy": "Volumul grupului",
+    "Opuść grupę": "Părăsește grupul",
     "Wspólna konfiguracja pulpitu": "Configurarea partajată a panoului",
     "Ustawia administrator pulpitu": "Gestionat de administratorul panoului",
     "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.": "Previzualizare doar în această sesiune. Folosește setările obișnuite.",

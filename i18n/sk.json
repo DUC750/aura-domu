@@ -52,6 +52,10 @@
     "rzeczy": "veci"
   },
   "strings": {
+    "Grupa głośników": "Skupina reproduktorov",
+    "Dołącz głośnik": "Pripojiť reproduktor",
+    "Głośność grupy": "Hlasitosť skupiny",
+    "Opuść grupę": "Opustiť skupinu",
     "Wspólna konfiguracja pulpitu": "Zdieľaná konfigurácia nástenky",
     "Ustawia administrator pulpitu": "Spravuje správca nástenky",
     "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.": "Náhľad iba v tejto relácii. Použite bežné nastavenia.",

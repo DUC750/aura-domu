@@ -48,6 +48,10 @@
     "Slovakia": "Szlovákia"
   },
   "strings": {
+    "Grupa głośników": "Hangszórócsoport",
+    "Dołącz głośnik": "Hangszóró hozzáadása",
+    "Głośność grupy": "Csoport hangereje",
+    "Opuść grupę": "Kilépés a csoportból",
     "Wspólna konfiguracja pulpitu": "Megosztott irányítópult-beállítások",
     "Ustawia administrator pulpitu": "Az irányítópult rendszergazdája kezeli",
     "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.": "Előnézet csak ebben a munkamenetben. Használd a szokásos beállításokat.",
