@@ -314,3 +314,152 @@ test('the extended draft copies only layout fields and restores personal present
   assert.equal(card.roomPrefs('office').hidden,true);
   assert.deepEqual([...storage],screen);
 });
+
+test('shared tabs use existing editors and keep account and screen settings intact through publish and disable',async ()=>{
+  const {card,messages,storage} = await editorSetup();
+  card.toast = () => {};
+  card._hass.states = makeHass({}).states;
+  card._hass.states['sensor.temp'] = {entity_id:'sensor.temp',state:'21',attributes:{friendly_name:'Test sensor'}};
+  card._hass.states['sensor.delay'] = {entity_id:'sensor.delay',state:'6',attributes:{unit_of_measurement:'min'}};
+  card.gotPrefs('user',{
+    own:{
+      own1:{name:'Personal',icon:'mdi:chair',hero:'/local/hero.webp',hero_dark:'asis',hero_text_mode:'custom',hero_text:'My heading',
+        future_flag:'private',tiles:{add:['sensor.temp','sensor.missing'],order:['sep:s1','tile:'+tile,'ent:sensor.temp'],
+          sep:[{id:'s1',name:'Transit'}],special:{[tile]:{type:'departures',options:{
+            name:'Route',departure:['sensor.departure','sensor.missing'],delay:'sensor.delay',
+            leave_at:'sensor.leave',travel_time:'sensor.duration',changes:'sensor.changes',disruption:'binary_sensor.alert',
+          }}}}},
+    },
+    entities:{'sensor.temp':{name:'Personal label',chips:[{e:'sensor.delay',zero:true,warn:true}],readonly:true,confirm:true},
+      'sensor.unrelated':{name:'Private label'}},
+  });
+  storage.set('aura-domu:tabs',JSON.stringify({own1:true,own3:true}));
+  storage.set('aura-domu:taborder',JSON.stringify(['rooms','own1','climate']));
+  storage.set('aura-domu:kiosk','on');
+  const personal = plain(card.prefs()), screen = [...storage];
+  await card.sharedDashboardAction('shared-edit');
+  await card.sharedDashboardAction('shared-area','customTabs');
+  assert.deepEqual(plain(card.ownTabs()),{});
+  await card.sharedDashboardAction('shared-import');
+  assert.equal(card.ownTabs().own1.future_flag,undefined);
+  assert.equal(card.ownTabs().own1.hero,'/local/hero.webp');
+  assert.equal(card.ownTabs().own1.hero_text,'My heading');
+  assert.equal(card.hiddenTabs().includes('own1'),true);
+  card.toggleTab('own1');
+  card.moveTab('tab-up','own1');
+  assert.equal(card.tabOrder()[0],'own1');
+  assert.equal(card.hiddenTabs().includes('own1'),false);
+  assert.deepEqual(plain(card.ownTabs().own1.presentation),{
+    'sensor.temp':{name:'Personal label',chips:[{e:'sensor.delay',zero:true,warn:true}]},
+  });
+  card.ui.page = card.tabEdit = 'own1';
+  card.editing = {type:'entity',id:'sensor.temp',tab:'own1'};
+  card.editTilePresentation('sensor.temp',entry=>{ entry.name = 'Shared label'; },true);
+  card.editorAction('ed-chip-zero','0');
+  assert.match(card.ownEntityTile('sensor.temp','own1'),/Shared label.*\+6/);
+  card.editTabTile('own1','hide','ent:sensor.temp');
+  assert.equal(card.tabCustom('own1').hide.includes('ent:sensor.temp'),true);
+  card.editTabTile('own1','show','ent:sensor.temp');
+  assert.equal(card.tabCustom('own1').hide.includes('ent:sensor.temp'),false);
+  assert.equal(card.ownSepEdit('own1','rename','sep:s1','Trains'),true);
+  const old = card.tabCustom('own1').special[tile];
+  const result = card.editSpecialTile('own1','update',tile,{expected:old,instance:{
+    type:old.type,options:{...old.options,name:'Shared route'},
+  }});
+  assert.equal(result.ok,true);
+  assert.deepEqual(plain(card.tabCustom('own1').special[tile].options),{...plain(old.options),name:'Shared route'});
+  const added = card.editSpecialTile('own1','add',null,{group:'s1',instance:{type:'parcels',options:{entities:['sensor.parcels']}}});
+  assert.equal(added.ok,true);
+  assert.match(card.tabCustom('own1').order.at(-1),/^tile:/);
+  assert.equal(card.editSpecialTile('own1','hide',added.id).ok,true);
+  assert.equal(card.editSpecialTile('own1','restore',added.id).ok,true);
+  assert.equal(card.ownSave(({own})=>{ own.own2 = {name:'New shared tab',icon:'/local/icon.png'}; }),true);
+  assert.deepEqual(plain(card.prefs()),personal);
+  assert.deepEqual([...storage],screen);
+  assert.equal(messages.length,0);
+  await card.sharedDashboardAction('shared-enabled');
+  await card.sharedDashboardAction('shared-save');
+  assert.equal(card.activeSharedDraft(),undefined);
+  assert.deepEqual(messages.map(x=>x.type),['frontend/get_system_data','frontend/set_system_data','frontend/get_system_data']);
+  assert.equal(card.tabLabel('own2'),'New shared tab');
+  const saved = messages[1].value.sections.customTabs;
+  assert.deepEqual(saved.own1.tiles.special[added.id],{type:'parcels',options:{entities:['sensor.parcels']}});
+  assert.equal(JSON.stringify(saved).includes('readonly'),false);
+  assert.equal(card.needsConfirm('sensor.temp'),true);
+  assert.equal(card.readOnly('sensor.temp'),true);
+  assert.equal(card.ownSave(({own})=>{delete own.own1;}),false);
+  await card.sharedDashboardAction('shared-edit');
+  await card.sharedDashboardAction('shared-enabled');
+  await card.sharedDashboardAction('shared-save');
+  assert.equal(card.tabLabel('own1'),'Personal');
+  assert.equal(card.ownTabs().own2,undefined);
+  assert.equal(card.hiddenTabs().includes('own1'),true);
+  assert.deepEqual(plain(card.prefs()),personal);
+  assert.deepEqual([...storage],screen);
+});
+
+test('unsupported special tiles block copy and snapshot writes while known references remain intact',async ()=>{
+  const {card,messages,publish} = await editorSetup();
+  const notices = [];
+  card.toast = message=>notices.push(message);
+  const unknown = {type:'future',options:{secret:'private'}};
+  card.gotPrefs('user',{own:{own1:{icon:'spark',tiles:{special:{[tile]:unknown},order:['tile:'+tile]}}}});
+  await card.sharedDashboardAction('shared-edit');
+  await card.sharedDashboardAction('shared-area','customTabs');
+  card.ownSave(({own})=>{ own.own2 = {name:'Keep this draft'}; });
+  await card.sharedDashboardAction('shared-import');
+  assert.equal(card.tabLabel('own2'),'Keep this draft');
+  assert.equal(notices.length,1);
+  assert.deepEqual(plain(card.ownTabs(true).own1.tiles.special[tile]),unknown);
+  const future = snapshot(alpha);
+  future.sections.customTabs.own1.tiles.special[tile] = unknown;
+  publish(future);
+  assert.equal(card.sharedDashboardState().status,'invalid');
+  assert.equal(card.activeSharedDraft().status,'conflict');
+  await card.sharedDashboardAction('shared-save');
+  assert.equal(messages.length,0);
+  assert.deepEqual(future.sections.customTabs.own1.tiles.special[tile],unknown);
+});
+
+test('shared tab render uses only readable states and does not mutate missing, unavailable or hidden tile references',async ()=>{
+  const {card,publish} = await editorSetup({admin:false});
+  card.toast = () => {};
+  card.ui.page = 'own1';
+  const markup = {};
+  card.setHTML = (selector,html)=>{ markup[selector] = html; };
+  card._hass.states = {
+    'sensor.visible':{entity_id:'sensor.visible',state:'unavailable',attributes:{friendly_name:'Visible sensor'}},
+    'sensor.secret':{entity_id:'sensor.secret',state:'PRIVATE_STATE',attributes:{friendly_name:'Hidden sensor'}},
+  };
+  const shared = snapshot(alpha);
+  shared.sections.entities['sensor.secret'] = {hidden:true};
+  const tab = shared.sections.customTabs.own1;
+  tab.tiles.add = ['sensor.visible','sensor.secret','sensor.missing'];
+  tab.presentation = {'sensor.visible':{name:'Shared name',chips:[{e:'sensor.secret'},{e:'sensor.missing'}]}};
+  publish(shared);
+  card.renderOwnTab('own1');
+  assert.match(markup['#own1-body'],/Shared name/);
+  assert.doesNotMatch(markup['#own1-body'],/PRIVATE_STATE|sensor\.secret|sensor\.missing|tile-chips|data-act="tab-add"/);
+  assert.deepEqual(plain(card.tabCustom('own1').add),tab.tiles.add);
+  assert.deepEqual(plain(card.tabCustom('own1').special),tab.tiles.special);
+  assert.equal(card.canEditOwnTabs(),false);
+  tab.presentation['sensor.visible'].chips[0].token = 'invalid';
+  publish(shared);
+  assert.equal(card.sharedDashboardState().status,'invalid');
+});
+
+test('shared media tiles require the installed media type and reject private options on every client',async ()=>{
+  const {card,readings,run} = setup();
+  const reading = card.startSharedDashboardPrefs();
+  readings[0].finish();
+  await reading;
+  const shared = snapshot(alpha), special = shared.sections.customTabs.own1.tiles.special;
+  special[tile] = {type:'media',options:{entity:'media_player.test'}};
+  const supported = run("Boolean(specialTileType('media'))");
+  readings[0].receive({value:shared});
+  assert.equal(card.sharedDashboardState().status,supported ? 'ready' : 'invalid');
+  if (supported) assert.deepEqual(plain(card.tabCustom('own1').special[tile]),special[tile]);
+  special[tile].options.favorites = ['private'];
+  readings[0].receive({value:shared});
+  assert.equal(card.sharedDashboardState().status,'invalid');
+});
