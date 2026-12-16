@@ -3453,17 +3453,20 @@ const cleanVirtualDevice = value => {
   return {name:value.name.trim(),room:value.room,icon:value.icon,status:value.status || '',rows};
 };
 const virtualWrites = new Set();
+const dashboardSegment = (path, fallback = '') => {
+  try { return decodeURIComponent(path.split('/')[1] || fallback) || null; }
+  catch { return null; }
+};
+const subscribeSystemData = (conn,key,receive) =>
+  conn.subscribeMessage(msg=>receive(msg?.value),{type:'frontend/subscribe_system_data',key});
 const virtualStorage = {
   // prefsKey() strips punctuation. Use a separate key and keep the full dashboard segment.
   key() {
-    const segment = location.pathname.split('/')[1] || 'lovelace';
-    try { return `aura-domu.virtual-devices:${encodeURIComponent(decodeURIComponent(segment))}`; }
-    catch { return null; }
+    const segment = dashboardSegment(location.pathname,'lovelace');
+    return segment ? `aura-domu.virtual-devices:${encodeURIComponent(segment)}` : null;
   },
   data: value => value == null ? {v:1,devices:{}} : isObj(value) && value.v === 1 && isObj(value.devices) ? value : null,
-  subscribe(conn,key,receive) {
-    return conn.subscribeMessage(msg=>receive(msg?.value),{type:'frontend/subscribe_system_data',key});
-  },
+  subscribe: subscribeSystemData,
   async update(hass,key,id,base,next,active) {
     if (!hass?.user?.is_admin || hass.connected === false || !active()) return {status:'error'};
     if (virtualWrites.has(key)) return {status:'busy'};
@@ -3542,6 +3545,72 @@ const screenObjects = {
 const screenKeys = [...Object.keys(screenOptions),...Object.keys(screenObjects)];
 const validScreenValue = (k,v) => Object.hasOwn(screenOptions,k) ? screenOptions[k].includes(v) : screenObjects[k](v);
 
+// Unlike account preferences, HA system data can be read by any signed-in user.
+// Validate the whole snapshot before retaining it. Unknown fields or types need a newer reader.
+const sharedEntityId = id => typeof id === 'string' && id.length <= 255 && /^[a-z0-9_]+\.[a-z0-9_]+$/.test(id);
+const sharedRoomId = id => typeof id === 'string' && /^[a-z0-9_-]{1,64}$/i.test(id) &&
+  !['__proto__','constructor','prototype'].includes(id);
+const sharedList = (value,max,valid) => Array.isArray(value) && value.length <= max && screenList(value,valid);
+const sharedEntries = (value,max,valid) => isObj(value) && Object.keys(value).length <= max &&
+  Object.entries(value).every(([key,item])=>valid(key,item));
+const sharedText = (value,max) => typeof value === 'string' && value.length <= max && !/[\u0000-\u001f\u007f]/.test(value);
+const sharedFlag = value => typeof value === 'boolean';
+const sharedLayoutKey = value => typeof value === 'string' && /^[\p{L}\p{N}_.: -]{1,120}$/u.test(value);
+const sharedTiles = (value,own = false) => {
+  const layout = {
+    order:v=>sharedList(v,80,sharedLayoutKey), hide:v=>sharedList(v,80,sharedLayoutKey), show:v=>sharedList(v,40,sharedLayoutKey),
+    add:v=>sharedList(v,30,sharedEntityId), noarea:sharedFlag, noforecast:sharedFlag,
+  };
+  if (own) {
+    layout.sep = v => Array.isArray(v) && v.length <= 20 && v.every(item=>screenFields(item,{
+      id:id=>typeof id === 'string' && /^s\d{1,3}$/.test(id),name:sepNameOk,
+    }) && Object.hasOwn(item,'id') && Object.hasOwn(item,'name')) && new Set(v.map(item=>item.id)).size === v.length;
+    layout.special = v => sharedEntries(v,30,(id,item)=>specialId(id) && screenFields(item,{
+      type:t=>['parcels','departures'].includes(t),options:isObj,
+    }) && ['parcels','departures'].includes(item.type) && Boolean(cleanSpecialTile(item)));
+  }
+  if (!screenFields(value,layout)) return false;
+  if ((value.add?.length || 0) + Object.keys(value.special || {}).length > 30) return false;
+  return ['order','hide','show'].every(field=>(value[field] || []).every(key=>
+    (!key.startsWith('tile:') || Object.hasOwn(value.special || {},key.slice(5))) &&
+    (!key.startsWith('sep:') || value.sep?.some(section=>section.id === key.slice(4)))));
+};
+const sharedTab = value => screenFields(value,{
+  name:v=>sharedText(v,24) && Boolean(v.trim()), icon:ownIconOk, hero:ownHeroOk,
+  hero_dark:v=>v === 'asis', hero_text_mode:ownHeroTextModeOk, hero_text:v=>sharedText(v,OWN_HERO_TEXT_MAX),
+  tiles:v=>sharedTiles(v,true),
+});
+const sharedSections = {
+  entities:v=>sharedEntries(v,5000,(id,value)=>sharedEntityId(id) && screenFields(value,{
+    hidden:sharedFlag, name:n=>PREF_FIELD.name(n) && sharedText(n,60), room:sharedRoomId,
+  })),
+  rooms:v=>sharedEntries(v,60,(id,value)=>sharedRoomId(id) && screenFields(value,{hidden:sharedFlag,pos:PREF_FIELD.pos})),
+  home:v=>screenFields(v,{cards:screenObjects.cards,rooms:r=>sharedList(r,60,sharedRoomId),pins:screenObjects.mediapins,tiles:sharedTiles}),
+  navigation:v=>screenFields(v,{
+    order:ids=>sharedList(ids,Object.keys(tabNames).length + 1,id=>id === 'home' || typeof id === 'string' && Object.hasOwn(tabNames,id)),
+    hidden:flags=>screenFlags(flags,Object.keys(tabNames)),
+    names:names=>sharedEntries(names,Object.keys(tabNames).length,(id,name)=>Object.hasOwn(tabNames,id) && sharedText(name,24) && Boolean(name.trim())),
+  }),
+  customTabs:v=>sharedEntries(v,OWN_TABS.length,(id,tab)=>OWN_TABS.includes(id) && sharedTab(tab)),
+  security:v=>screenFields(v,{
+    order:ids=>sharedList(ids,MAX_SECTION_KEYS,id=>id === 'extra' || typeof id === 'string' && Object.hasOwn(SEC_SECTIONS,id)),
+    hidden:flags=>screenFlags(flags,[...Object.keys(SEC_SECTIONS),'extra']),tiles:sharedTiles,
+  }),
+  people:v=>screenFields(v,{
+    hidden:ids=>sharedList(ids,30,id=>sharedEntityId(id) && id.startsWith('person.')),
+  }),
+};
+const readSharedDashboard = (value,dashboard) => {
+  if (value == null) return {status:'empty'};
+  if (!screenFields(value,{v:v=>v === 1,dashboard:d=>d === dashboard,enabled:sharedFlag,
+    revision:r=>typeof r === 'string' && /^[a-z0-9-]{1,64}$/i.test(r),sections:isObj}) ||
+      value.v !== 1 || value.dashboard !== dashboard || typeof value.enabled !== 'boolean' || !value.revision || !value.sections ||
+      new TextEncoder().encode(JSON.stringify(value)).length > 512e3 || !screenFields(value.sections,sharedSections)) return {status:'invalid'};
+  return {status:'ready',snapshot:structuredClone(value)};
+};
+const sameSharedDashboardScope = (a,b) => a && b &&
+  a.connection === b.connection && a.userId === b.userId && a.dashboard === b.dashboard;
+
 const costJoin = entries => {
   if (!entries.length || entries.some(x=>!x) || new Set(entries.map(x=>x.currency)).size !== 1) return null;
   const value = entries.reduce((sum,x)=>sum + x.value,0);
@@ -3568,8 +3637,10 @@ class AuraDomu extends HTMLElement {
     this.signatures = {};
     this.onPop = () => {
       if (this.virtualStorageKey !== this.virtualDashboardKey()) this.startPrefs();
+      this.startSharedDashboardPrefs();
       this.fromHash();
     };
+    this.onSharedDashboardLocation = () => this.startSharedDashboardPrefs();
     this.themeMode = 'auto';
     try { const t = localStorage.getItem('aura-domu:theme'); this.themeMode = ['light','dark','auto'].includes(t) ? t : 'auto'; } catch {}
   }
@@ -3589,6 +3660,7 @@ class AuraDomu extends HTMLElement {
     if (this.fcUnsubs?.length && (this.fcConn !== hass.connection || !hass.states?.[this.fcFor || this.fcFailed])) this.unsubscribeForecast();
     if (hass.connection !== old?.connection || hass.user?.id !== old?.user?.id) { this.startPrefs(); void this.loadEnergyPrefs(true); }
     else if (this.isConnected && this.virtualStorageKey !== this.virtualDashboardKey()) this.startPrefs();
+    this.startSharedDashboardPrefs();
     this.applyLang();
     if (old?.states && old.states !== hass.states && old.connected !== false && hass.connected !== false && this.isConnected) this.observeEvents(old.states, hass.states || {});
     // rejestry, obszary, użytkownik: pełna przebudowa; same stany: aktualizacja wierszy w miejscu (bez przeliczania pokoi)
@@ -3669,6 +3741,8 @@ class AuraDomu extends HTMLElement {
     }
     if (!this.root) this.mount(); else { this.observeTop(); this.observeNavLabels(); }
     this.startPrefs();
+    this.startSharedDashboardPrefs();
+    window.addEventListener('location-changed',this.onSharedDashboardLocation);
     window.addEventListener('popstate',this.onPop);
     window.addEventListener('hashchange',this.onPop);
     this.onResize ||= () => {
@@ -3712,6 +3786,8 @@ class AuraDomu extends HTMLElement {
     cancelAnimationFrame(this.artFrame); this.artFrame = null;
     this.artWatch?.disconnect(); this.artWatch = null; this.artFit = null; this.artObserved = null;
     this.stopPrefs();
+    this.stopSharedDashboardPrefs();
+    window.removeEventListener('location-changed',this.onSharedDashboardLocation);
     this.topObserver?.disconnect();
     clearTimeout(this.topTimer);
     (this.topRecheck || []).forEach(clearTimeout); this.topRecheck = null;
@@ -14255,6 +14331,41 @@ class AuraDomu extends HTMLElement {
       fallback(); this.queue();
       this.toast(T('Przeglądarka nie pozwala na schowek. Zaznacz tekst poniżej i skopiuj ręcznie.'));
     }
+  }
+
+  sharedDashboardScope() {
+    const hass = this._hass, dashboard = dashboardSegment(location.pathname);
+    if (!this.isConnected || !dashboard || hass?.connected === false || !hass?.user?.id || !hass.connection?.subscribeMessage ||
+        !Object.hasOwn(hass.panels || {},dashboard) || hass.panels[dashboard]?.component_name !== 'lovelace') return null;
+    return {dashboard,connection:hass.connection,userId:hass.user.id};
+  }
+  sharedDashboardState() {
+    const read = this.sharedDashboardRead;
+    return sameSharedDashboardScope(read?.scope,this.sharedDashboardScope()) ? read.state : {status:'unavailable'};
+  }
+  async startSharedDashboardPrefs() {
+    const scope = this.sharedDashboardScope();
+    if (sameSharedDashboardScope(this.sharedDashboardRead?.scope,scope)) return;
+    this.stopSharedDashboardPrefs();
+    if (!scope) return;
+    const read = this.sharedDashboardRead = {scope,state:{status:'loading'}};
+    const current = () => this.sharedDashboardRead === read && sameSharedDashboardScope(scope,this.sharedDashboardScope());
+    const key = `aura-domu.shared-dashboard:v1:${encodeURIComponent(scope.dashboard)}`;
+    try {
+      const unsubscribe = await subscribeSystemData(scope.connection,key,value=>{
+        if (!read.failed && current()) read.state = readSharedDashboard(value,scope.dashboard);
+      });
+      if (!current()) { await unsubscribe(); return; }
+      read.unsubscribe = unsubscribe;
+    } catch {
+      read.failed = true;
+      if (current()) read.state = {status:'unavailable'};
+    }
+  }
+  stopSharedDashboardPrefs() {
+    const read = this.sharedDashboardRead;
+    this.sharedDashboardRead = null;
+    if (read?.unsubscribe) Promise.resolve().then(()=>read.unsubscribe()).catch(()=>{});
   }
 
   /* ---------- ustawienia Aura: konto HA (wszystkie urządzenia użytkownika) + kopia w przeglądarce ---------- */
