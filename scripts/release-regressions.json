@@ -473,6 +473,11 @@
       "media-scroll-cleanup.test.mjs",
       "media.test.mjs",
       "room-tile-grouping.test.mjs"
+    ],
+    "0.19.66 setup diagnostics in Settings": [
+      "settings-folds.test.mjs",
+      "settings-sections.test.mjs",
+      "setup-diagnostics.test.mjs"
     ]
   },
   "translationKeys": [
@@ -607,6 +612,24 @@
     "Grupa głośników",
     "Dołącz głośnik",
     "Głośność grupy",
-    "Opuść grupę"
+    "Opuść grupę",
+    "Diagnostyka konfiguracji",
+    "Wyniki na podstawie danych widocznych dla tego konta.",
+    "Szukaj w diagnozie…",
+    "Obszary w Home Assistant",
+    "Pokoje bez wykrytych encji",
+    "Przypisz do pokoju obsługiwaną i widoczną encję.",
+    "Encje bez pokoju",
+    "Sprawdź obszar encji lub urządzenia w HA i przypisanie w Aurze.",
+    "Ukryta w Aurze",
+    "Ukryta lub wyłączona w Home Assistant",
+    "Sprawdź widoczność tylko wtedy, gdy chcesz wyświetlić encję.",
+    "Bez automatycznego kafelka pokoju",
+    "Ta encja może być używana w innej sekcji lub na własnej zakładce.",
+    "Sprawdź urządzenie lub integrację w Home Assistant.",
+    "Skonfigurowane źródła",
+    "Sprawdź dostęp do encji, jej stan i wybrane źródło w ustawieniach.",
+    "Encja niewidoczna dla tego konta",
+    "Niepasujący typ lub jednostka"
   ]
 }

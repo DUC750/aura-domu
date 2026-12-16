@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.66
+
+- PL: **Diagnostyka konfiguracji (#264):** w Ustawieniach jest nowa sekcja, która wyjaśnia, dlaczego brakuje pokoju albo urządzenia: puste pokoje, encje bez przypisanego obszaru, ukryte i niedostępne encje, encje bez automatycznego kafelka oraz niedostępne albo niezgodne źródła ustawione ręcznie. Można w niej szukać, a odnośniki prowadzą do właściwych ustawień. Sekcja niczego nie zmienia, tylko pokazuje.
+- EN: **Setup diagnostics (#264):** Settings has a new section that explains why a room or device is missing: empty rooms, entities without an area, hidden and unavailable entities, entities without an automatic tile, and unavailable or incompatible sources you set up yourself. You can search it, and links take you to the right settings. The section only shows information and changes nothing.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.65
 
 - PL: **Nowe logo:** obok napisu „Aura domu” jest teraz znak domku z kulą i orbitą, taki sam jak na stronie aura-domu.org. Napis zostaje także przy nawigacji z samymi ikonami.
