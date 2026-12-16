@@ -182,6 +182,7 @@ async function editorSetup({admin = true} = {}) {
 
 test('admin previews Home and navigation using existing editors, then saves without changing personal values',async ()=>{
   const {card,messages,storage} = await editorSetup();
+  card.toast = () => {};
   storage.set('aura-domu:tabs',JSON.stringify({media:true,own1:true}));
   storage.set('aura-domu:cards',JSON.stringify({order:['lights'],on:{lights:false}}));
   storage.set('aura-domu:kiosk','on');
@@ -248,4 +249,68 @@ test('a disconnect while waiting for the preflight read prevents a queued write'
   finish({value:null});
   await save;
   assert.equal(card.sharedDashboardDraft,null);
+});
+
+test('the extended draft copies only layout fields and restores personal presentation when disabled',async ()=>{
+  const {card,messages,storage} = await editorSetup();
+  card.toast = () => {};
+  const fixtures = makeHass({
+    areas:[{id:'office',name:'Office'},{id:'study',name:'Study'}],
+    entities:[
+      {id:'light.desk',name:'Desk',state:'on',area:'office'},
+      {id:'light.entry',name:'Entry',state:'unavailable',area:'office'},
+      {id:'person.alex',name:'Alex',state:'home'},
+      {id:'person.sam',name:'Sam',state:'not_home'},
+      {id:'alarm_control_panel.home',name:'Alarm',state:'disarmed'},
+    ],
+  });
+  for (const key of ['states','areas','devices','entities','floors']) card._hass[key] = fixtures[key];
+  card.config = {rooms:[{id:'office',name:'Office',lights:['light.desk']},{id:'study',name:'Study',lights:['light.entry']}],
+    persons:['person.alex','person.sam']};
+  card.gotPrefs('user',{
+    entities:{'light.desk':{name:'Personal desk',hidden:false,room:'office',readonly:true,confirm:true,pin:'1234'},
+      'light.unreadable':{name:'Private name'}},
+    rooms:{office:{hidden:true,temperature:'sensor.private'}},
+    ui:{people:['person.alex'],persons_address:true,sections_security:['locks','alarm'],alarm_pin:'1234'},
+  });
+  storage.set('aura-domu:secsections',JSON.stringify({order:[],off:{motion:true}}));
+  const personal = plain(card.prefs()), screen = [...storage];
+  await card.sharedDashboardAction('shared-edit');
+  for (const area of ['entities','rooms','people','security']) await card.sharedDashboardAction('shared-area',area);
+  await card.sharedDashboardAction('shared-import');
+  const draft = card.activeSharedDraft();
+  assert.deepEqual(plain(draft.sections),{
+    entities:{'light.desk':{name:'Personal desk',hidden:false,room:'office'}},
+    rooms:{office:{hidden:true}},
+    people:{hidden:['person.sam']},
+    security:{order:['locks','alarm'],hidden:{motion:true}},
+  });
+  card.editEntity('light.desk',entity=>{ entity.name = 'Shared desk'; entity.room = 'study'; },true);
+  card.toggleRoomPref('office');
+  card.editSec('sec-toggle','cameras');
+  assert.equal(card.labelFor(card.row('light.desk')),'Shared desk');
+  assert.equal(card.row('light.desk').room,'study');
+  assert.equal(card.row('light.entry').state,'unavailable');
+  assert.equal(card.row('light.unreadable'),undefined);
+  assert.equal(card.readOnly('light.desk'),true);
+  assert.deepEqual(plain(card.personCards().map(({row})=>row.id)),['person.alex']);
+  assert.deepEqual(plain(card.prefs()),personal);
+  assert.deepEqual([...storage],screen);
+  await card.sharedDashboardAction('shared-enabled');
+  await card.sharedDashboardAction('shared-save');
+  const saved = messages.find(message=>message.type === 'frontend/set_system_data').value;
+  assert.doesNotMatch(JSON.stringify(saved),/readonly|confirm|private|1234|address/);
+  card._hass.user.is_admin = false;
+  card.editEntity('light.desk',entry=>{ entry.name = 'Blocked'; },true);
+  card.toggleRoomPref('office');
+  assert.equal(card.labelFor(card.row('light.desk')),'Shared desk');
+  assert.deepEqual(plain(card.prefs()),personal);
+  assert.deepEqual([...storage],screen);
+  card._hass.user.is_admin = true;
+  await card.sharedDashboardAction('shared-edit');
+  await card.sharedDashboardAction('shared-enabled');
+  await card.sharedDashboardAction('shared-save');
+  assert.equal(card.labelFor(card.row('light.desk')),'Personal desk');
+  assert.equal(card.roomPrefs('office').hidden,true);
+  assert.deepEqual([...storage],screen);
 });

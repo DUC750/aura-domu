@@ -50,7 +50,7 @@
   "strings": {
     "Wspólna konfiguracja pulpitu": "Κοινόχρηστη διαμόρφωση πίνακα",
     "Ustawia administrator pulpitu": "Διαχείριση από τον διαχειριστή του πίνακα",
-    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień Domu i menu.": "Προεπισκόπηση μόνο σε αυτή τη συνεδρία. Χρησιμοποιήστε τις συνήθεις ρυθμίσεις Αρχικής και μενού.",
+    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.": "Προεπισκόπηση μόνο σε αυτή τη συνεδρία. Χρησιμοποιήστε τις συνήθεις ρυθμίσεις.",
     "Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.": "Όλοι οι λογαριασμοί HA μπορούν να διαβάσουν τα αποθηκευμένα μεταδεδομένα. Επεξεργαστείτε τα σε μία συνεδρία διαχειριστή.",
     "Włącz dla tego pulpitu": "Ενεργοποίηση για αυτόν τον πίνακα",
     "Przejmij ustawienia osobiste": "Αντιγραφή προσωπικών ρυθμίσεων",

@@ -54,7 +54,7 @@
   "strings": {
     "Wspólna konfiguracja pulpitu": "Sdílená konfigurace nástěnky",
     "Ustawia administrator pulpitu": "Spravuje správce nástěnky",
-    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień Domu i menu.": "Náhled jen v této relaci. Použijte běžné nastavení Domova a nabídky.",
+    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.": "Náhled pouze v této relaci. Použijte běžná nastavení.",
     "Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.": "Uložená metadata mohou číst všechny účty HA. Upravujte v jedné relaci správce.",
     "Włącz dla tego pulpitu": "Zapnout pro tuto nástěnku",
     "Przejmij ustawienia osobiste": "Zkopírovat osobní nastavení",

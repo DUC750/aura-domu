@@ -15,7 +15,7 @@
   "strings": {
     "Wspólna konfiguracja pulpitu": "Delad panelkonfiguration",
     "Ustawia administrator pulpitu": "Hanteras av panelens administratör",
-    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień Domu i menu.": "Förhandsvisning endast i den här sessionen. Använd de vanliga inställningarna för Hem och menyn.",
+    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.": "Förhandsvisning endast i den här sessionen. Använd de vanliga inställningarna.",
     "Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.": "Alla HA-konton kan läsa sparade metadata. Redigera i en enda administratörssession.",
     "Włącz dla tego pulpitu": "Aktivera för den här panelen",
     "Przejmij ustawienia osobiste": "Kopiera personliga inställningar",

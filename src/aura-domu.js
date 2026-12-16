@@ -1662,7 +1662,7 @@ let LANG = 'pl';
 const EN = {
   'Wspólna konfiguracja pulpitu':'Shared dashboard configuration',
   'Ustawia administrator pulpitu':'Managed by the dashboard administrator',
-  'Podgląd tylko w tej sesji. Użyj zwykłych ustawień Domu i menu.':'Preview in this session only. Use the usual Home and menu settings.',
+  'Podgląd tylko w tej sesji. Użyj zwykłych ustawień.':'Preview in this session only. Use the usual settings.',
   'Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.':'All HA accounts can read the stored metadata. Edit in one admin session.',
   'Włącz dla tego pulpitu':'Enable for this dashboard',
   'Przejmij ustawienia osobiste':'Copy personal settings',
@@ -3590,11 +3590,11 @@ const sharedTab = value => screenFields(value,{
   hero_dark:v=>v === 'asis', hero_text_mode:ownHeroTextModeOk, hero_text:v=>sharedText(v,OWN_HERO_TEXT_MAX),
   tiles:v=>sharedTiles(v,true),
 });
+const sharedEntityFields = {hidden:sharedFlag,name:n=>PREF_FIELD.name(n) && sharedText(n,60),room:sharedRoomId};
+const sharedRoomFields = {hidden:sharedFlag,pos:PREF_FIELD.pos};
 const sharedSections = {
-  entities:v=>sharedEntries(v,5000,(id,value)=>sharedEntityId(id) && screenFields(value,{
-    hidden:sharedFlag, name:n=>PREF_FIELD.name(n) && sharedText(n,60), room:sharedRoomId,
-  })),
-  rooms:v=>sharedEntries(v,60,(id,value)=>sharedRoomId(id) && screenFields(value,{hidden:sharedFlag,pos:PREF_FIELD.pos})),
+  entities:v=>sharedEntries(v,5000,(id,value)=>sharedEntityId(id) && screenFields(value,sharedEntityFields)),
+  rooms:v=>sharedEntries(v,60,(id,value)=>sharedRoomId(id) && screenFields(value,sharedRoomFields)),
   home:v=>screenFields(v,{cards:screenObjects.cards,rooms:r=>sharedList(r,60,sharedRoomId),pins:screenObjects.mediapins,tiles:sharedTiles}),
   navigation:v=>screenFields(v,{
     order:ids=>sharedList(ids,Object.keys(tabNames).length + 1,id=>id === 'home' || typeof id === 'string' && Object.hasOwn(tabNames,id)),
@@ -3620,7 +3620,7 @@ const readSharedDashboard = (value,dashboard) => {
 };
 const sharedDashboardKey = dashboard => `aura-domu.shared-dashboard:v1:${encodeURIComponent(dashboard)}`;
 const sharedDashboardWrites = new Set();
-const sharedEditorAreas = {home:'Dom',navigation:'Zakładki w menu'};
+const sharedEditorAreas = {home:'Dom',navigation:'Zakładki w menu',entities:'Urządzenia',rooms:'Pokoje',security:'Sekcje ochrony',people:'Domownicy'};
 const standardTab = key => Object.hasOwn(tabNames,key) && !OWN_TABS.includes(key);
 const sharedEditorSnapshot = snapshot => !snapshot || Object.keys(snapshot.sections).every(key=>Object.hasOwn(sharedEditorAreas,key));
 const sameSharedSnapshot = (a,b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
@@ -3909,6 +3909,7 @@ class AuraDomu extends HTMLElement {
   resolveTabGroup(tab,baseItems,{includeAdd = false} = {}) {
     const tc = this.tabCustom(tab), items = [...baseItems];
     if (includeAdd) for (const id of tc.add) {
+      if (this.sharedArea('entities') && this.row(id)?.hidden || this.sharedArea('people')?.hidden?.includes(id)) continue;
       if (tab === 'home' && this.sharedArea('home') && (!this._hass?.states?.[id] || this.row(id)?.hidden || !this.row(id))) continue;
       if (tab === 'climate' && this.climateFans().has(id)) continue;
       if (tab === 'security' && this.securityActions()[id]) continue;
@@ -4022,8 +4023,12 @@ class AuraDomu extends HTMLElement {
     const html = inner ? (editing ? `<div class="tile-edit-stack">${inner}</div>` : inner) : '';
     return {html,visible,hidden};
   }
+  sectionOrderPrefs(tab) {
+    const shared = tab === 'security' && this.sharedArea('security');
+    return shared ? shared.order : this.uiPrefs()[`sections_${tab}`];
+  }
   sectionKeys(tab,keys) {
-    const saved = this.uiPrefs()[`sections_${tab}`];
+    const saved = this.sectionOrderPrefs(tab);
     if (!saved) return keys;
     if ((tab === 'rooms' || tab === 'covers') && !Array.isArray(this.config?.rooms) && saved.some(k=>k.startsWith('floor:'))) {
       const byName = this.floorIdsByName(), explicit = new Set(saved);
@@ -4044,25 +4049,30 @@ class AuraDomu extends HTMLElement {
   moveSection(tab,key,step,keys) {
     if (!SECTION_TABS.includes(tab)) return;
     const id = `sections_${tab}`;
-    if (!step) { this.setPrefs(q=>{ delete q.ui[id]; }); return; }
+    if (!step) {
+      if (tab === 'security' && this.editSharedArea('security',sec=>{ delete sec.order; })) return;
+      this.setPrefs(q=>{ delete q.ui[id]; }); return;
+    }
     const i = keys.indexOf(key), j = i + step;
     if (i < 0 || j < 0 || j >= keys.length) return;
     const order = [...keys];
     [order[i],order[j]] = [order[j],order[i]];
-    this.setPrefs(q=>{
-      const saved = [...new Set(this.sectionKeys(tab,[...(q.ui[id] || []),...keys]))];
-      if (saved.length > MAX_SECTION_KEYS) return;
+    const reordered = previous=>{
+      const saved = [...new Set(this.sectionKeys(tab,[...(previous || []),...keys]))];
+      if (saved.length > MAX_SECTION_KEYS) return previous;
       const visible = new Set(keys);
       let next = 0;
-      q.ui[id] = saved.map(k=>visible.has(k) ? order[next++] : k);
-    });
+      return saved.map(k=>visible.has(k) ? order[next++] : k);
+    };
+    if (tab === 'security' && this.editSharedArea('security',sec=>{ sec.order = reordered(sec.order); })) return;
+    this.setPrefs(q=>{ q.ui[id] = reordered(q.ui[id]); });
   }
   sectionArrows(prefix,key,label,i,length) {
     const btn = (act,text,sign,off)=>`<button class="round" data-act="${prefix}-${act}" data-val="${escapeHTML(key)}" aria-label="${escapeHTML(T(text,{n:label}))}" ${off ? 'disabled' : ''}>${sign}</button>`;
     return btn('up','Przesuń wyżej: {n}','▲',i === 0) + btn('down','Przesuń niżej: {n}','▼',i === length - 1);
   }
   sectionReset(tab) {
-    return SECTION_TABS.includes(tab) && this.uiPrefs()[`sections_${tab}`] ? `<button class="mini" data-act="section-reset" data-val="${tab}">${icon('arrow')}${escapeHTML(T('Przywróć kolejność sekcji'))}</button>` : '';
+    return SECTION_TABS.includes(tab) && this.sectionOrderPrefs(tab) ? `<button class="mini" data-act="section-reset" data-val="${tab}">${icon('arrow')}${escapeHTML(T('Przywróć kolejność sekcji'))}</button>` : '';
   }
   tabSections(tab,blocks) {
     if (this.tabEdit !== tab && !this.uiPrefs()[`sections_${tab}`]) return blocks.map(b=>b.html).join('');
@@ -4771,7 +4781,7 @@ class AuraDomu extends HTMLElement {
   agendaSourceAvailable(id) {
     const reg = this._hass?.entities?.[id];
     return available(this._hass?.states?.[id]) && !reg?.hidden && !reg?.hidden_by && !reg?.disabled_by &&
-      !this.prefs().entities[id]?.hidden;
+      !this.layoutPrefs('entities')[id]?.hidden;
   }
   armSaver() {
     clearTimeout(this.saverTimer);
@@ -5116,7 +5126,7 @@ class AuraDomu extends HTMLElement {
     });
     this.root.addEventListener('change', ev => {
       if (ev.target.matches('.hp-time') && /^\d\d:\d\d/.test(ev.target.value)) { const o = this.hpTarget(ev.target.dataset.room || ''); if (o) o[ev.target.dataset.k] = ev.target.value.slice(0,5); return; }
-      if (ev.target.matches('.ed-name')) { const v = ev.target.value.trim(); this.editEntity(ev.target.dataset.id,o=>{ if (v) o.name = v; else delete o.name; }); return; }
+      if (ev.target.matches('.ed-name')) { const v = ev.target.value.trim(); this.editEntity(ev.target.dataset.id,o=>{ if (v) o.name = v; else delete o.name; },true); return; }
       if (ev.target.matches('.prefs-file-in')) { void this.readPrefsFile(ev.target); return; }
       if (ev.target.matches('[data-peak-field]')) { this.savePeakField(ev.target); return; }
       if (ev.target.matches('.bin-kind-name')) { this.setBinKind(ev.target.dataset.key,'name',ev.target.value.trim().slice(0,40)); return; }
@@ -5309,7 +5319,7 @@ class AuraDomu extends HTMLElement {
     const byId = new Map();
     const vehicles = this.vehicleDevices(registry,devices);
     this.vehicleDevs = vehicles;
-    const E = this.prefs().entities;
+    const E = this.layoutPrefs('entities');
     this.camGroups = new Map();
     // żarówki należące do grupy świateł: ukryte, gdy włączono to w Ustawieniach (grupa zostaje)
     const groupHide = this.roomPrefs('@options').group_members === true ? new Set(Object.values(hass.states || {})
@@ -5357,7 +5367,7 @@ class AuraDomu extends HTMLElement {
     this.auto = this.buildAuto(areas,registry,byId);
     const own = Array.isArray(this.config?.rooms);
     // puste obszary HA wchodzą jako pokoje dopiero wtedy, gdy ktoś przeniósł do nich urządzenie
-    const target = new Set(Object.values(this.prefs().entities).filter(o=>isObj(o) && o.room != null && !o.hidden).map(o=>String(o.room)));
+    const target = new Set(Object.values(E).filter(o=>isObj(o) && o.room != null && !o.hidden).map(o=>String(o.room)));
     const roomsCfg = own ? this.withAutoSockets(this.config.rooms,areas) : [...this.auto.rooms,...this.auto.spare.filter(r=>target.has(String(r.id)))];
     const editedRooms = roomsCfg.length ? this.applyRoomPrefs(roomsCfg.filter(r=>r && r.id && !r.link && !r.hidden),byId) : [];
     if (!own && this.virtualStorageKey === this.virtualDashboardKey() && this.virtualDefinitions) {
@@ -5463,8 +5473,12 @@ class AuraDomu extends HTMLElement {
   }
 
   /* ---------- Entity Manager: ustawienia jednej encji i czujników pokoju (tylko w Aura domu, nie w HA) ---------- */
-  editEntity(id,change) {
+  editEntity(id,change,layout = false) {
     if (!id) return;
+    if (layout && this.editSharedArea('entities',entries=>{
+      if (!sharedEntityId(id) || !Object.hasOwn(this._hass?.states || {},id)) return;
+      this.editLayoutEntry(entries,id,change);
+    })) return;
     this.setPrefs(p=>{
       const o = isObj(p.entities[id]) ? {...p.entities[id]} : {};
       change(o);
@@ -5594,7 +5608,17 @@ class AuraDomu extends HTMLElement {
         const ent = id.slice(5);
         return {title:`${T('Ikona')}: ${entLabelOf(ent)}`,value:U.quick_icons?.[ent] || '',options:[['',T('Automatycznie')],...QUICK_ICONS.map(([g,l])=>[g,T(l)])]};
       }
-      if (id === 'people') return multi('Domownicy',this.pickerList(ents(r=>r.domain === 'person')));
+      if (id === 'people') {
+        const people = this.sharedArea('people');
+        if (people) {
+          const options = this.pickerList(this.getModel().rows.filter(r=>r.domain === 'person'),r=>r.id);
+          const known = new Set(options.map(([id])=>id)), hidden = people.hidden || [];
+          const retained = hidden.filter(id=>!known.has(id));
+          return {title:`${T('Domownicy')} · ${T('Ukryj')}`,multi:true,options,selected:hidden.filter(id=>known.has(id)),
+            max:30 - retained.length,save:ids=>this.editSharedArea('people',draft=>{ draft.hidden = [...retained,...ids]; })};
+        }
+        return multi('Domownicy',this.pickerList(ents(r=>r.domain === 'person')));
+      }
       if (id === 'pets') return multi('Zwierzęta',this.pickerList(ents(r=>['device_tracker','person'].includes(r.domain) || r.domain === 'binary_sensor' && r.attrs.device_class === 'presence'),
         r=>r.domain === 'binary_sensor' ? (r.state === 'on' ? T('W domu') : r.state === 'off' ? T('Na zewnątrz') : T('Brak odczytu')) : this.personWhere(r)),10);
       if (id === 'calendars' || id === 'bins_calendar') {
@@ -5685,7 +5709,7 @@ class AuraDomu extends HTMLElement {
     }
     const row = kind === 'room' ? this.row(id) : null;
     if (!row) return null;
-    const own = this.prefs().entities[id], m = this.getModel(), rooms = Array.isArray(this.config?.rooms) ? m.roomsCfg : [...m.roomsCfg,...(this.auto?.spare || []).filter(r=>!m.roomsCfg.some(x=>String(x.id) === String(r.id)))].sort((a,b)=>collator.compare(String(a.name),String(b.name)));
+    const own = this.layoutPrefs('entities')[id], m = this.getModel(), rooms = Array.isArray(this.config?.rooms) ? m.roomsCfg : [...m.roomsCfg,...(this.auto?.spare || []).filter(r=>!m.roomsCfg.some(x=>String(x.id) === String(r.id)))].sort((a,b)=>collator.compare(String(a.name),String(b.name)));
     const auto = this.placeNeeds(row) === 'room' ? T('Wybierz pokój…') : `${T('Automatycznie')} (${this.displayText(this.haAreaName(id))})`;
     const value = isObj(own) && own.room != null && rooms.some(r=>String(r.id) === String(own.room)) ? String(own.room) : '';
     return {title:T('Pokój'),value,options:[['',auto],...rooms.map(r=>[String(r.id),String(this.displayText(r.name || r.id))])]};
@@ -5755,14 +5779,22 @@ class AuraDomu extends HTMLElement {
       setTimeout(()=>{ if (this.isConnected && this.ui.page === 'settings' && !this.shadowRoot.activeElement) this.$('.lang-pick')?.focus({preventScroll:true}); },120);
     }
     if (pick.kind === 'program' && val) void this.call(pick.id,'select','select_option',{entity_id:pick.id,option:val},'Nie udało się zmienić trybu.');
-    if (pick.kind === 'room') this.editEntity(pick.id,o=>{ if (val) o.room = val; else delete o.room; });
+    if (pick.kind === 'room') this.editEntity(pick.id,o=>{ if (val) o.room = val; else delete o.room; },true);
     if (pick.kind === 'media') {
-      this.editEntity(pick.id,o=>{
-        if (val === 'hide') { o.hidden = true; return; }
-        if (o.hidden === true) delete o.hidden;
-        if (val) o.kind = val; else if (MEDIA_KINDS.includes(o.kind)) delete o.kind;
-      });
-      if (val === 'hide' && !this.sharedArea('home') && this.mediaPins().includes(pick.id)) this.toggleMediaPin(pick.id);
+      const sharedVisibility = this.sharedArea('entities') || this.activeSharedDraft()?.base?.enabled && this.activeSharedDraft().base.sections.entities;
+      if (sharedVisibility) {
+        if (val === 'hide' || this.layoutPrefs('entities')[pick.id]?.hidden === true) {
+          this.editEntity(pick.id,o=>{ if (val === 'hide') o.hidden = true; else delete o.hidden; },true);
+        }
+        if (val !== 'hide') this.editEntity(pick.id,o=>{ if (val) o.kind = val; else delete o.kind; });
+      } else {
+        this.editEntity(pick.id,o=>{
+          if (val === 'hide') { o.hidden = true; return; }
+          if (o.hidden === true) delete o.hidden;
+          if (val) o.kind = val; else if (MEDIA_KINDS.includes(o.kind)) delete o.kind;
+        });
+      }
+      if (val === 'hide' && !sharedVisibility && !this.sharedArea('home') && this.mediaPins().includes(pick.id)) this.toggleMediaPin(pick.id);
     }
     if (pick.kind === 'media_audio' && this.playerRow(pick.id) && (!val || val === pick.id || this.playerAudioOptions(this.playerRow(pick.id)).some(r=>r.id === val))) {
       this.editEntity(pick.id,o=>{ if (val) o.media_audio = val; else delete o.media_audio; });
@@ -5794,7 +5826,7 @@ class AuraDomu extends HTMLElement {
   /* ---------- multimedia: rodzaj, chowanie, przypinanie na Domu ---------- */
   // {row, type, auto, manual, hidden, autoHide}: rodzaj z modelu i nazwy, potem typ z HA; ręczny wybór (kind) i chowanie z ustawień Aura
   mediaInfo(row) {
-    const reg = this._hass?.entities?.[row.id] || {}, dev = this._hass?.devices?.[reg.device_id] || {}, own = this.prefs().entities[row.id];
+    const reg = this._hass?.entities?.[row.id] || {}, dev = this._hass?.devices?.[reg.device_id] || {}, own = this.layoutPrefs('entities')[row.id];
     const text = fold(`${row.name} ${row.id.split('.')[1]} ${dev.name_by_user || ''} ${dev.name || ''} ${dev.model || ''} ${dev.manufacturer || ''}`);
     const dc = row.attrs.device_class;
     const auto = MEDIA_RULES.find(([,re])=>re.test(text))?.[0] || (dc === 'tv' ? 'tv' : dc === 'speaker' ? 'speaker' : dc === 'receiver' ? 'receiver' : 'other');
@@ -6056,7 +6088,7 @@ class AuraDomu extends HTMLElement {
       !entry.hidden && !entry.hidden_by && !entry.disabled_by);
     if (matches.length !== 1) return;
     const [id,entry] = matches[0];
-    if (!available(states[id]) || states[id].state !== 'on' || this.prefs().entities[id]?.hidden || this.readOnly(id)) return;
+    if (!available(states[id]) || states[id].state !== 'on' || this.layoutPrefs('entities')[id]?.hidden || this.readOnly(id)) return;
     return {id,domain:'remote',service:'send_command',field:'command',keys:TV_REMOTE_KEYS[entry.platform]};
   }
   renderPlayerRemote(row) {
@@ -6211,7 +6243,7 @@ class AuraDomu extends HTMLElement {
   mediaShow(id) {
     const m = this.mediaRows().find(x=>x.row.id === id);
     if (!m) return;
-    this.editEntity(id,o=>{ delete o.hidden; if (m.autoHide) o.hidden = false; });
+    this.editEntity(id,o=>{ delete o.hidden; if (m.autoHide) o.hidden = false; },true);
   }
 
   /* ---------- szybkie menu pokoju (koło): światła, temperatura, rolety; domyślnie wyłączone ---------- */
@@ -6584,10 +6616,10 @@ class AuraDomu extends HTMLElement {
       return;
     }
     if (act === 'ed-hide') {
-      const own = this.prefs().entities[id]?.hidden, wrap = Boolean(this.wrappedHidden?.has(id));
+      const own = this.layoutPrefs('entities')[id]?.hidden, wrap = Boolean(this.wrappedHidden?.has(id));
       const now = Boolean(own) || wrap && own !== false, home = Boolean(this.ensureStore().system.entities[id]?.hidden);
       // głowica pod termostatem-nakładką (#93) jest schowana sama: „Pokaż” zapisuje hidden: false, „Ukryj” wraca do domyślnego
-      this.editEntity(id,o=>{ if (!now) { if (wrap) delete o.hidden; else o.hidden = true; } else if (home || wrap) o.hidden = false; else delete o.hidden; });
+      this.editEntity(id,o=>{ if (!now) { if (wrap) delete o.hidden; else o.hidden = true; } else if (home || wrap) o.hidden = false; else delete o.hidden; },true);
     }
     if (act === 'ed-central-heat' && this.row(id)?.domain === 'climate' && ['','yes','no'].includes(val)) {
       this.editEntity(id,o=>{ if (val) o.central_heat = val === 'yes'; else delete o.central_heat; });
@@ -6608,6 +6640,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'ed-vehicle') { const row = this.row(id); this.editEntity(id,o=>{ if (row?.vehicle) o.vehicle = false; else delete o.vehicle; }); }
     if (act === 'ed-stream') { const g = this.camGroupOf(id); if (g) this.setPrefs(p=>{ if (val) p.cameras[g.key] = val; else delete p.cameras[g.key]; }); if (val) this.editing = {...ed,id:val}; }
     if (act === 'ed-reset') {
+      if (this.editSharedArea('entities',entries=>{ delete entries[id]; })) return;
       const g = this.camGroupOf(id);
       this.setPrefs(p=>{ delete p.entities[id]; if (g) delete p.cameras[g.key]; });
       this.toast(T('Przywrócono ustawienia automatyczne.'));
@@ -6767,12 +6800,12 @@ class AuraDomu extends HTMLElement {
     }
     const row = this.row(ed.id);
     if (!row) { dlg.close(); return; }
-    const own = this.prefs().entities[row.id] || {}, cover = row.domain === 'cover', toggle = toggleDomains.has(row.domain);
+    const own = this.layoutPrefs('entities')[row.id] || {}, cover = row.domain === 'cover', toggle = toggleDomains.has(row.domain);
     const now = cover ? this.coverKindOf(row) : toggle ? row.kind || (this.isLight(row) ? 'light' : row.domain === 'switch' && isSocketName(row,this._hass?.devices?.[this._hass?.entities?.[row.id]?.device_id]) ? 'socket' : 'other') : row.vehicle ? 'vehicle' : '';
     const kinds = cover ? ['shade','awning','window','gate','door','damper','other'] : toggle ? (row.domain === 'switch' ? ['light','fan','socket','other'] : ['light','fan','other']) : [];
     const rooms = this.getModel().roomsCfg;
     const group = row.domain === 'camera' ? this.camGroupOf(row.id) : null, stream = group ? this.prefs().cameras[group.key] || '' : '';
-    const changed = isObj(this.prefs().entities[row.id]) || Boolean(stream);
+    const changed = this.sharedArea('entities') ? Object.hasOwn(this.sharedArea('entities'),row.id) : isObj(this.prefs().entities[row.id]) || Boolean(stream);
     const needs = this.placeNeeds(row);
     const hint = text => `<p class="ed-need" role="status">${escapeHTML(T(text))}</p>`;
     this.setHTML('.aura-dialog',`<h2>${escapeHTML(this.labelFor(row))}</h2><p class="ed-sub">${escapeHTML(row.id)}${now ? ` · ${escapeHTML(T('Rozpoznane: {k}',{k:T(KIND_LABEL[now] || now)}))}` : ''}</p>
@@ -7047,13 +7080,13 @@ class AuraDomu extends HTMLElement {
   // Ustawienia → Urządzenia w Aura: zmienione / ukryte / do sprawdzenia albo wyszukiwanie po nazwie
   renderDevList() {
     if (!this.$('#dev-list')) return;
-    const m = this.getModel(), P = this.prefs(), q = fold(this.devQuery || ''), mode = this.devFilter || 'changed';
+    const m = this.getModel(), entities = this.layoutPrefs('entities'), q = fold(this.devQuery || ''), mode = this.devFilter || 'changed';
     let list;
     if (q.length >= 2) list = m.rows.filter(r=>r.search.includes(q) || fold(r.alias || '').includes(q));
     else if (mode === 'hidden') list = m.rows.filter(r=>r.hidden);
     else if (mode === 'check') list = m.rows.filter(r=>!r.hidden && (r.domain === 'cover' && this.coverKindOf(r) === 'other' || r.vehicle && ['cover','climate','lock'].includes(r.domain) || this.placeNeeds(r)));
-    else list = m.rows.filter(r=>isObj(P.entities[r.id]));
-    const badges = r => { const o = P.entities[r.id] || {}; return [r.hidden && 'ukryte',o.name && 'nazwa',o.kind && 'kategoria',o.room != null && 'pokój',r.vehicle && 'samochód'].filter(Boolean).map(b=>`<span class="badge">${escapeHTML(T(b))}</span>`).join(''); };
+    else list = m.rows.filter(r=>isObj(entities[r.id]));
+    const badges = r => { const o = entities[r.id] || {}; return [r.hidden && 'ukryte',o.name && 'nazwa',o.kind && 'kategoria',o.room != null && 'pokój',r.vehicle && 'samochód'].filter(Boolean).map(b=>`<span class="badge">${escapeHTML(T(b))}</span>`).join(''); };
     const shown = list.slice(0,40);
     const empty = q.length >= 2 ? 'Brak wyników.' : {changed:'Nic tu jeszcze nie zmieniono.',hidden:'Brak ukrytych urządzeń.',check:'Nic do sprawdzenia.'}[mode];
     this.setHTML('#dev-list',shown.length ? shown.map(r=>`<button class="dev-row" data-act="edit" data-id="${escapeHTML(r.id)}"><b>${escapeHTML(this.labelFor(r))}${badges(r)}</b><small>${escapeHTML(r.id)} · ${escapeHTML(this.displayText(r.roomName))}</small></button>`).join('')
@@ -7076,11 +7109,15 @@ class AuraDomu extends HTMLElement {
   // pokoje: ukrycia, nazwy, kategorie, wybrany czujnik temperatury / wilgotności, przeniesienie albo dodanie encji
   // kolejność z Ustawień („Kolejność pokoi”): pokoje bez zapisanej pozycji zostają na swoich miejscach
   // ustawienia pokoi z konta HA: `rooms[<id>]`, piętra jako `@floor:<nazwa>`, opcje jako `@options`
-  roomPrefs(key) { const v = this.prefs().rooms[key]; return isObj(v) ? v : {}; }
+  roomPrefs(key) { const v = this.layoutPrefs('rooms')[key]; return isObj(v) ? v : {}; }
   roomOff(r) { return this.roomPrefs(String(r.id)).hidden === true || (r.floor != null && r.floor !== '' && this.roomPrefs(`@floor:${String(r.floor).slice(0,56)}`).hidden === true); }
-  toggleRoomPref(key,field = 'hidden') { this.setPrefs(p=>{ const o = {...(isObj(p.rooms[key]) ? p.rooms[key] : {})}; if (o[field] === true) delete o[field]; else o[field] = true; if (Object.keys(o).length) p.rooms[key] = o; else delete p.rooms[key]; }); }
+  toggleRoomPref(key,field = 'hidden') {
+    const toggle = o=>{ if (o[field] === true) delete o[field]; else o[field] = true; };
+    if (field === 'hidden' && sharedRoomId(key) && this.editSharedArea('rooms',entries=>this.editLayoutEntry(entries,key,toggle))) return;
+    this.setPrefs(p=>this.editLayoutEntry(p.rooms,key,toggle));
+  }
   sortRooms(list) {
-    const R = this.prefs().rooms, pos = r => isObj(R[String(r.id)]) && Number.isInteger(R[String(r.id)].pos) ? R[String(r.id)].pos : null;
+    const R = this.layoutPrefs('rooms'), pos = r => isObj(R[String(r.id)]) && Number.isInteger(R[String(r.id)].pos) ? R[String(r.id)].pos : null;
     if (!list.some(r=>pos(r) != null)) return list;
     return list.map((r,i)=>({r,i,p:pos(r) ?? i})).sort((a,b)=>a.p - b.p || a.i - b.i).map(x=>x.r);
   }
@@ -7092,12 +7129,14 @@ class AuraDomu extends HTMLElement {
     while (j >= 0 && j < list.length && floorOf(j) !== floorOf(i)) j += step;
     if (i < 0 || j < 0 || j >= list.length) return;
     [list[i],list[j]] = [list[j],list[i]];
-    this.setPrefs(p=>{ list.forEach((rid,k)=>{ p.rooms[rid] = {...(isObj(p.rooms[rid]) ? p.rooms[rid] : {}),pos:k}; }); });
+    const move = (entries,ids)=>ids.forEach((rid,k)=>this.editLayoutEntry(entries,rid,o=>{ o.pos = k; }));
+    if (sharedRoomId(id) && this.editSharedArea('rooms',entries=>move(entries,list.filter(sharedRoomId)))) return;
+    this.setPrefs(p=>move(p.rooms,list));
   }
   applyRoomPrefs(rooms,byId) {
-    const P = this.prefs(), live = id => byId.has(String(id).split('#')[0]);
+    const entities = this.layoutPrefs('entities'), live = id => byId.has(String(id).split('#')[0]);
     // żarówki z grup ukryte w Ustawieniach traktujemy jak ukryte ręcznie
-    const E = this.groupHidden?.size ? {...P.entities,...Object.fromEntries([...this.groupHidden].map(id=>[id,{...(isObj(P.entities[id]) ? P.entities[id] : {}),hidden:true}]))} : P.entities;
+    const E = this.groupHidden?.size ? {...entities,...Object.fromEntries([...this.groupHidden].map(id=>[id,{...entities[id],hidden:true}]))} : entities;
     this.hiddenByRoom = new Map();
     const out = rooms.map(r=>{
       const c = {...r};
@@ -7112,7 +7151,7 @@ class AuraDomu extends HTMLElement {
       const toLight = listOf(c.sockets).filter(i=>isObj(E[i.entity]) && E[i.entity].kind === 'light');
       if (toLight.length) { c.sockets = listOf(c.sockets).filter(i=>!toLight.includes(i)); c.lights = [...listOf(c.lights),...toLight]; }
       if (Array.isArray(c.devices)) c.devices = c.devices.filter(d=>!(isObj(E[d.entity || d.status]) && E[d.entity || d.status].hidden));
-      const rp = isObj(P.rooms[String(r.id)]) ? P.rooms[String(r.id)] : {};
+      const rp = this.roomPrefs(String(r.id));
       for (const k of ['temperature','humidity']) if (typeof rp[k] === 'string' && live(rp[k])) c[k] = rp[k];
       return c;
     });
@@ -7192,7 +7231,7 @@ class AuraDomu extends HTMLElement {
     const inRoom = r => r.rows.some(x=>x.id === row.id);
     if (row.kind === 'light') return m.roomsCfg.some(r=>listOf(r.lights).some(i=>i.entity === row.id)) ? '' : 'room';
     if (row.kind === 'fan') return m.rooms.some(inRoom) ? '' : 'room';
-    const own = this.prefs().entities[row.id];
+    const own = this.layoutPrefs('entities')[row.id];
     if (row.kind || !isObj(own) || own.room == null) return '';
     const target = m.rooms.find(r=>String(r.id) === String(own.room));
     return !target || inRoom(target) ? '' : 'kind';
@@ -7260,7 +7299,7 @@ class AuraDomu extends HTMLElement {
     const sec = {windows:[],leaks:[],co:[],motion:[],batteries:[]}, secDevices = new Set();
     const heat = [];
     const rooms = [], spare = [];
-    const entities = this.prefs().entities;
+    const entities = this.layoutPrefs('entities');
     const list = [...areas.values()].sort((a,b)=>collator.compare(a.name,b.name));
     const cams = [], locks = [];
     const floors = this._hass?.floors || {};
@@ -7691,7 +7730,7 @@ class AuraDomu extends HTMLElement {
     return this.memo('security',()=>{
       const c = this.config?.security_page || this.config?.security || this.auto?.security_page;
       if (!c) return null;
-      const E = this.prefs().entities, out = {...c};
+      const E = this.layoutPrefs('entities'), out = {...c};
       for (const key of ['windows','motion','leaks','co','batteries','locks','cameras']) if (c[key]) out[key] = this.applyItems(c[key],key,E);
       // `alarm`: jedna encja albo lista (encje lub {entity, name}); ukryte w Aurze odpadają
       out.alarms = listOf(c.alarm).filter(item=>!(isObj(E[item.entity]) && (E[item.entity].hidden || E[item.entity].nosec)));
@@ -9197,13 +9236,13 @@ class AuraDomu extends HTMLElement {
   }
   // domownicy: encje person.* (albo lista `people`), zdjęcie z profilu HA, stan: w domu / poza domem / strefa
   peopleRows() {
-    const P = this.config?.people, own = strList(this.uiPrefs().people);
+    const P = this.config?.people, shared = this.sharedArea('people'), own = shared ? [] : strList(this.uiPrefs().people);
     if (P === false && !own.length) return [];
     const S = this._hass?.states || {};
     // wybór w Ustawieniach (np. bez konta technicznego) ma pierwszeństwo przed YAML i automatem
     const ids = own.length ? own : Array.isArray(P) ? listOf(P).map(x=>x.entity) : Object.keys(S).filter(id=>id.startsWith('person.')).sort();
     const pets = this.petIds();
-    return ids.filter(id=>!pets.has(id)).map(id=>this.row(id)).filter(r=>r && !r.hidden);
+    return ids.filter(id=>!pets.has(id) && !shared?.hidden?.includes(id)).map(id=>this.row(id)).filter(r=>r && !r.hidden);
   }
   personTile(row) {
     const pic = safePic(row.attrs.entity_picture), home = this.atHome(row), name = this.labelFor(row);
@@ -9275,7 +9314,8 @@ class AuraDomu extends HTMLElement {
   }
   personInfo(item) {
     const row = this.row(item.entity);
-    if (!row || (row.hidden && !Array.isArray(this.config?.persons))) return null;
+    if (!row || this.sharedArea('people')?.hidden?.includes(row.id) ||
+        (row.hidden && (this.sharedArea('entities') || !Array.isArray(this.config?.persons)))) return null;
     const {devices,...auto} = this.personPhone(row);
     const useDevice = key => item[key] !== false && typeof item[key] !== 'string';
     const savedDevice = row.domain === 'person' && this.uiPrefs()[personDevicePref(row.id)];
@@ -11218,7 +11258,9 @@ class AuraDomu extends HTMLElement {
     }
     await this.activateScene(id,false);
   }
-  secPrefs() {
+  secPrefs(personal = false) {
+    const shared = !personal && this.sharedArea('security');
+    if (shared) return {order:shared.order || [],off:shared.hidden || {}};
     let v = null;
     try { v = JSON.parse(localStorage.getItem('aura-domu:secsections') || 'null'); } catch {}
     return {order:isObj(v) && Array.isArray(v.order) ? v.order : [],off:isObj(v) && isObj(v.off) ? v.off : {}};
@@ -11233,7 +11275,7 @@ class AuraDomu extends HTMLElement {
     const hasAlarm = listOf(this.securityConfig()?.alarms).length > 0;
     if (!hasAlarm) known.splice(known.indexOf('alarm'),1);
     const base = [...new Set([...p.order.filter(k=>known.includes(k)),...known])];
-    const saved = this.uiPrefs().sections_security, keys = this.sectionKeys('security',base);
+    const saved = this.sectionOrderPrefs('security'), keys = this.sectionKeys('security',base);
     if (hasAlarm && !p.order.includes('alarm') && !(Array.isArray(saved) && saved.includes('alarm'))) keys.splice(0,0,...keys.splice(keys.indexOf('alarm'),1));
     return keys.map(key=>({key,on:typeof p.off[key] === 'boolean' ? !p.off[key] : !autoOff(key)}));
   }
@@ -11242,6 +11284,7 @@ class AuraDomu extends HTMLElement {
     if (i < 0) return;
     if (act !== 'sec-toggle') return this.moveSection('security',key,act === 'sec-up' ? -1 : 1,list.map(c=>c.key));
     list[i].on = !list[i].on;
+    if (this.editSharedArea('security',sec=>{ (sec.hidden ||= {})[key] = !list[i].on; })) return;
     try { localStorage.setItem('aura-domu:secsections',JSON.stringify({order:this.secPrefs().order,off:Object.fromEntries(list.filter(c=>!c.on || c.key === 'people' && this.tabVisible('persons')).map(c=>[c.key,!c.on]))})); } catch {}
     this.queue();
   }
@@ -11304,7 +11347,7 @@ class AuraDomu extends HTMLElement {
   }
   // #94: kamera z tego samego miejsca co czujnik ruchu: wpis kamery w YAML (motion/person), to samo urządzenie albo jedyna kamera w obszarze
   motionCamera(id,cameras = []) {
-    const reg = this._hass?.entities || {}, devs = this._hass?.devices || {}, E = this.prefs().entities;
+    const reg = this._hass?.entities || {}, devs = this._hass?.devices || {}, E = this.layoutPrefs('entities');
     const ok = cam => { const r = this.row(cam?.entity); return r && available(r) ? r.id : null; };
     const linked = cameras.find(c=>c?.motion === id || c?.person === id);
     if (linked) return ok(linked);
@@ -11362,7 +11405,7 @@ class AuraDomu extends HTMLElement {
     const sc = this.tabCustom('security'), hasSecAdd = Boolean(sc.add.length || sc.order.length || sc.hide.length || sc.noarea), secLabel = escapeHTML(T(editing ? 'Zakończ' : 'Dostosuj'));
     const secBtn = this.$('#security [data-act="sec-edit"]');
     if (secBtn?.setAttribute) { secBtn.setAttribute('aria-pressed',String(editing)); secBtn.setAttribute('aria-label',secLabel); secBtn.title = secLabel; }
-    const tools = editing ? `<article class="tile wide-tile sec-edit"><span class="label">${icon('shield')}${T('Sekcje ochrony')}</span><div class="card-body"><p class="note-line">${T('Kolejność jest zapisana na koncie HA, a widoczność sekcji na tym urządzeniu.')}</p><div class="card-list">${secRows}</div>${this.sectionReset('security')}
+    const tools = editing ? `<article class="tile wide-tile sec-edit"><span class="label">${icon('shield')}${T('Sekcje ochrony')}</span><div class="card-body"><p class="note-line">${T(this.sharedArea('security') ? 'Wspólna konfiguracja pulpitu' : 'Kolejność jest zapisana na koncie HA, a widoczność sekcji na tym urządzeniu.')}</p><div class="card-list">${secRows}</div>${this.sectionReset('security')}
         <p class="note-line">${T('Obrazek na górze')}</p><div class="modes">${[['large','Duży','sun'],['small','Mały','more'],['hidden','Ukryty','power']].map(([k,l,g])=>`<button class="preset" data-act="sec-hero" data-mode="${k}" aria-pressed="${heroSize === k}">${icon(g)}${T(l)}</button>`).join('')}</div>
         <p class="note-line">${T('Kamery na żywo')}</p><div class="modes">${['off','on'].map(k=>`<button class="preset" data-act="cam-live" data-mode="${k}" aria-pressed="${live === (k === 'on')}">${icon(k === 'on' ? 'spark' : 'power')}${T(k === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>
         <p class="note-line">${T('Obraz na żywo zużywa więcej danych. Działa tylko, gdy ta zakładka jest otwarta.')}</p>
@@ -14302,7 +14345,7 @@ class AuraDomu extends HTMLElement {
     const lang = this.pickOptions('lang'), langNow = (lang.options.find(([v])=>v === lang.value) || lang.options[0])[1];
     const homeOn = homeList.filter(c=>c.on).length, roomsOn = roomList.filter(r=>this.roomPrefs(r.id).hidden !== true).length;
     const energyCount = ENERGY_ORDER.reduce((n,key)=>{ const own = strList(E[key]); return n + (own.length || (fromHA[key] || []).filter(Boolean).length); },0);
-    const P = this.prefs(), changedDevs = rows.filter(r=>isObj(P.entities[r.id])).length, hiddenDevs = rows.filter(r=>r.hidden).length;
+    const changedDevs = rows.filter(r=>isObj(this.layoutPrefs('entities')[r.id])).length, hiddenDevs = rows.filter(r=>r.hidden).length;
     const states = {
       appearance:[T({light:'Jasny',dark:'Ciemny',auto:'Automatyczny'}[this.themeMode] || 'Automatyczny'),langNow,`${T('Menu')}: ${T({top:'Górne',side:'Boczne',bottom:'Dolne'}[navNow])}`],
       home:[`${T('Karty na Domu')}: ${homeOn}/${homeList.length}`,roomList.length && `${T('Pokoje')}: ${roomsOn}/${roomList.length}`],
@@ -14431,6 +14474,7 @@ class AuraDomu extends HTMLElement {
   stopSharedDashboardPrefs() {
     const read = this.sharedDashboardRead;
     this.sharedDashboardRead = null;
+    if (read) { this.sharedLayoutCache = null; this.invalidate(); }
     this.finishSharedDashboardDraft();
     read?.scope.connection.removeEventListener?.('disconnected',read.disconnected);
     if (read?.unsubscribe) Promise.resolve().then(()=>read.unsubscribe()).catch(()=>{});
@@ -14438,6 +14482,7 @@ class AuraDomu extends HTMLElement {
 
   receiveSharedDashboard(read,state) {
     read.state = state;
+    this.invalidate();
     const draft = this.activeSharedDraft();
     if (draft && (!['ready','empty'].includes(state.status) || !sameSharedSnapshot(state.snapshot,draft.base)) &&
         !(draft.pending && sameSharedSnapshot(state.snapshot,draft.pending))) {
@@ -14467,8 +14512,37 @@ class AuraDomu extends HTMLElement {
     edit(copy);
     if (!sharedSections[area](copy)) { this.toast(T('Nieprawidłowa wartość. Zachowano poprzednie ustawienie.')); return true; }
     draft.sections[area] = copy;
+    this.invalidate();
     this.queue();
     return true;
+  }
+  editLayoutEntry(entries,id,edit) {
+    const entry = {...entries[id]};
+    edit(entry);
+    if (Object.keys(entry).length) entries[id] = entry; else delete entries[id];
+  }
+  layoutPrefs(section) {
+    const personal = this.prefs()[section], shared = this.sharedArea(section);
+    if (!shared) return personal;
+    const entity = section === 'entities', states = entity ? this._hass?.states : null;
+    const cache = this.sharedLayoutCache ||= {};
+    const previous = cache[section];
+    if (previous?.personal === personal && previous.shared === shared && previous.states === states) return previous.result;
+    const fields = entity ? sharedEntityFields : sharedRoomFields;
+    const keys = new Set([...Object.keys(personal),...Object.keys(shared)]);
+    const result = {};
+    for (const id of keys) {
+      if (!(entity ? sharedEntityId(id) && Object.hasOwn(states || {},id) : sharedRoomId(id))) {
+        if (Object.hasOwn(personal,id)) result[id] = personal[id];
+        continue;
+      }
+      const entry = {...personal[id]};
+      for (const key of Object.keys(fields)) delete entry[key];
+      Object.assign(entry,shared[id]);
+      if (Object.keys(entry).length) result[id] = entry;
+    }
+    cache[section] = {personal,shared,states,result};
+    return result;
   }
   tabNamePrefs() {
     const navigation = this.sharedArea('navigation');
@@ -14486,12 +14560,13 @@ class AuraDomu extends HTMLElement {
     if (!this.sharedDashboardDraft) return;
     this.sharedDashboardDraft = null;
     if (this.tabEdit === 'home') this.tabEdit = null;
-    if (this.picking?.kind === 'ui' && this.picking.id === 'home_rooms' ||
+    if (this.picking?.kind === 'ui' && ['home_rooms','people'].includes(this.picking.id) || this.picking?.kind === 'room' ||
         this.picking?.kind === 'tab_add' && this.picking.id === 'home') this.closePicker();
-    if (this.editing?.type === 'tabname') {
+    if (['tabname','entity'].includes(this.editing?.type)) {
       this.$('.aura-dialog')?.close();
       this.editing = null;
     }
+    this.invalidate();
     this.queue();
   }
   openSharedDashboardDraft(state = this.sharedDashboardState()) {
@@ -14501,23 +14576,45 @@ class AuraDomu extends HTMLElement {
     this.finishSharedDashboardDraft();
     const base = state.snapshot;
     this.sharedDashboardDraft = {scope,base,enabled:base?.enabled === true,sections:structuredClone(base?.sections || {})};
+    this.invalidate();
     this.queue();
   }
   importSharedDashboard(draft) {
-    const ui = this.uiPrefs();
-    if (draft.sections.home) {
+    const ui = this.uiPrefs(), sections = {...draft.sections};
+    if (sections.home) {
       const cards = this.homeCards(true), tiles = ui.tab_tiles?.home || {};
       const home = {cards:{order:cards.map(c=>c.key),on:Object.fromEntries(cards.map(c=>[c.key,c.on]))},
         rooms:[...new Set(strList(ui.home_rooms).filter(sharedRoomId))],pins:this.mediaPins(true),
         tiles:Object.fromEntries(Object.entries(tiles).filter(([key])=>['order','hide','show','add','noarea','noforecast'].includes(key)))};
-      if (!sharedSections.home(home)) { this.toast(T('Nieprawidłowa wartość. Zachowano poprzednie ustawienie.')); return; }
-      draft.sections.home = home;
+      sections.home = home;
     }
-    if (draft.sections.navigation) {
+    if (sections.navigation) {
       const standard = (entries,valid)=>Object.fromEntries(Object.entries(entries || {}).filter(([key,value])=>standardTab(key) && valid(value)));
-      draft.sections.navigation = {order:this.tabOrder(true).filter(standardTab),hidden:standard(this.tabPrefs(),sharedFlag),
+      sections.navigation = {order:this.tabOrder(true).filter(standardTab),hidden:standard(this.tabPrefs(),sharedFlag),
         names:standard(ui.tab_names,name=>sharedText(name,24) && Boolean(name.trim()))};
     }
+    const personal = this.prefs();
+    const copy = (entries,idOk,fields)=>Object.fromEntries(Object.entries(entries).filter(([id])=>idOk(id)).flatMap(([id,entry])=>{
+      const selected = Object.fromEntries(Object.entries(entry || {}).filter(([key,value])=>Object.hasOwn(fields,key) && fields[key](value)));
+      return Object.keys(selected).length ? [[id,selected]] : [];
+    }));
+    if (sections.entities) sections.entities = copy(personal.entities,id=>sharedEntityId(id) && Object.hasOwn(this._hass?.states || {},id),sharedEntityFields);
+    if (sections.rooms) sections.rooms = copy(personal.rooms,sharedRoomId,sharedRoomFields);
+    if (sections.security) {
+      const known = new Set([...Object.keys(SEC_SECTIONS),'extra']), local = this.secPrefs(true);
+      sections.security = {...sections.security,
+        order:[...new Set([...(ui.sections_security || []),...local.order])].filter(key=>known.has(key)),
+        hidden:Object.fromEntries(Object.entries(local.off).filter(([key,value])=>known.has(key) && sharedFlag(value)))};
+    }
+    if (sections.people) {
+      const selected = strList(ui.people), hiddenTiles = strList(ui.tab_tiles?.persons?.hide);
+      const ids = Object.keys(this._hass?.states || {}).filter(id=>id.startsWith('person.') && sharedEntityId(id));
+      sections.people = {hidden:ids.filter(id=>personal.entities[id]?.hidden || hiddenTiles.includes(`per:${id}`) ||
+        (selected.length && !selected.includes(id)))};
+    }
+    if (Object.entries(sections).every(([area,value])=>sharedSections[area](value))) draft.sections = sections;
+    else this.toast(T('Nieprawidłowa wartość. Zachowano poprzednie ustawienie.'));
+    this.invalidate();
     this.queue();
   }
   async sharedDashboardAction(act,area) {
@@ -14530,6 +14627,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'shared-area' && Object.hasOwn(sharedEditorAreas,area)) {
       if (Object.hasOwn(draft.sections,area)) delete draft.sections[area];
       else draft.sections[area] = structuredClone(draft.base?.sections[area] || {});
+      this.invalidate();
     }
     if (act === 'shared-enabled') draft.enabled = !draft.enabled;
     if (act === 'shared-import') this.importSharedDashboard(draft);
@@ -14597,7 +14695,7 @@ class AuraDomu extends HTMLElement {
     const title = scope && (this._hass.panels[scope.dashboard]?.title || scope.dashboard);
     const state = draft?.status === 'conflict' ? 'Pulpit zmienił się w innej sesji. Wczytaj bieżące ustawienia.'
       : draft?.status === 'uncertain' ? 'Nie udało się potwierdzić zapisu. Wczytaj bieżące ustawienia.'
-      : draft ? 'Podgląd tylko w tej sesji. Użyj zwykłych ustawień Domu i menu.'
+      : draft ? 'Podgląd tylko w tej sesji. Użyj zwykłych ustawień.'
       : !canEdit && this._hass?.user?.is_admin ? 'Wspólny zapis jest niedostępny.'
       : snapshot?.enabled ? 'Ustawia administrator pulpitu' : 'Wyłączone';
     const blocked = Boolean(draft?.saving || draft?.status);
