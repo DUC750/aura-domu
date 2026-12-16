@@ -2329,6 +2329,31 @@ function specialTileTypes() {
   const title = T('Odjazdy');
   const defaults = {name:'',departure:[],delay:'',leave_at:'',travel_time:'',changes:'',disruption:''};
   return [{
+    type:'media',
+    clean(o) {
+      return Object.keys(o).length === 1 && typeof o.entity === 'string' && /^media_player\.[a-z0-9_]+$/.test(o.entity)
+        ? {entity:o.entity} : null;
+    },
+    label({entity},card) {
+      const row = card.row(entity);
+      return row ? card.labelFor(row) : entity;
+    },
+    render({entity},ctx) {
+      const media = this.mediaRows().find(m=>m.row.id === entity && !m.hidden);
+      return {html:media ? this.mediaCard(media,[],{editing:ctx.editing,manage:false})
+        : `<article class="media-card"><span class="entity-name">${escapeHTML(entity)}</span><span class="entity-state">${escapeHTML(T('Brak odczytu'))}</span></article>`};
+    },
+    editor:{
+      title:T('Multimedia'),defaults:{entity:''},
+      available:card=>card.mediaRows().some(m=>!m.hidden),
+      render:(draft,pick)=>pick('entity'),
+      picker(field,draft,card) {
+        if (field !== 'entity') return null;
+        const eligible = new Set(card.mediaRows().filter(m=>!m.hidden).map(m=>m.row.id));
+        return {title:T('Odtwarzacz'),accept:r=>eligible.has(r.id)};
+      }
+    }
+  },{
     type:'parcels',
     clean(o) {
       if (Object.keys(o).some(k=>k !== 'entities') || !Array.isArray(o.entities) || o.entities.length > 10 ||
@@ -4220,7 +4245,7 @@ class AuraDomu extends HTMLElement {
         const id = k.slice(5), instance = tc.special[id], def = specialTileType(instance.type);
         if (!def) continue;
         if (tc.hide.includes(k)) {
-          if (editing) hidden.push({key:k,label:def.label(instance.options)});
+          if (editing) hidden.push({key:k,label:def.label(instance.options,this)});
           continue;
         }
         const item = this.specialTileItem(key,id,instance);
@@ -4395,7 +4420,7 @@ class AuraDomu extends HTMLElement {
     if (!specialId(id) || !OWN_TABS.includes(tab) || !def) return null;
     const item = this.renderSpecialTile(instance,{tab,id,editing:this.tabEdit === tab});
     if (!item) return null;
-    return {key:'tile:' + id,editable:!!def.editor,label:def.label(instance.options),html:item.html,wide:item.wide === true,special:true};
+    return {key:'tile:' + id,editable:!!def.editor,label:def.label(instance.options,this),html:item.html,wide:item.wide === true,special:true};
   }
   editSpecialTile(tab,op,id,payload = {}) {
     const fail = reason=>({ok:false,reason});
@@ -6008,7 +6033,7 @@ class AuraDomu extends HTMLElement {
         ${artwork}<span>${escapeHTML(title)}</span></button>${cmd ? chip : ''}</span>`;
     }).join('');
   }
-  mediaCard(m,pins) {
+  mediaCard(m,pins,{editing = this.tabEdit === 'media',manage = true} = {}) {
     const row = m.row, id = escapeHTML(row.id), sf = Number(row.attrs.supported_features) || 0, has = bit=>(sf & bit) > 0, on = this.mediaOn(row), playing = row.state === 'playing';
     const writable = this.mediaWritable(row), audio = this.mediaStepTarget(row), vol = audio ? this.mediaVol(audio) : null;
     const b = (cmd,label,glyph) => `<button class="round" data-act="media-shortcut" data-cmd="${cmd}" data-id="${id}" aria-label="${escapeHTML(T(label))}" ${this.pending.has(`${row.id}:${cmd}`) || !available(row) ? 'disabled' : ''}>${icon(glyph)}</button>`;
@@ -6024,12 +6049,12 @@ class AuraDomu extends HTMLElement {
     const power = writable && has(on ? MF.off : MF.on) ? b(on ? 'turn_off' : 'turn_on',on ? 'Wyłącz' : 'Włącz','power') : '';
     const controls = `${playback ? `<div class="media-ctl-group">${playback}</div>` : ''}${volume || power ? `<div class="media-ctl-group">${volume}${power}</div>` : ''}`;
     const pinLabel = escapeHTML(T(pinned ? 'Przypięte' : 'Przypnij do Domu'));
-    const title = this.tabEdit === 'media' ? `<span class="entity-name">${name}</span>`
+    const title = editing ? `<span class="entity-name">${name}</span>`
       : `<button class="entity-name media-open" data-act="media-open" data-id="${id}" aria-haspopup="dialog">${name}${icon('arrow')}</button>`;
     return `<article class="media-card" data-playing="${playing}" data-on="${on}"><div class="media-head"><span class="entity-icon">${icon(MEDIA_GLYPH[m.type])}</span><span class="media-text">${title}<span class="entity-state">${escapeHTML(this.stateText(row))}</span>
-      <button class="media-kind" data-act="media-kind" data-id="${id}" aria-haspopup="dialog">${T(m.manual ? 'Wybrano' : 'Wykryto')}: <b>${escapeHTML(T(MEDIA_LABEL[m.type]))}</b></button></span>
-      <button class="mini media-pin" data-act="media-pin" data-id="${id}" aria-pressed="${pinned}" aria-label="${pinLabel}" title="${pinLabel}" ${!pinned && pins.length >= MEDIA_PINS ? 'disabled' : ''}>${icon('pin')}</button></div>
-      <div class="media-ctl">${controls}</div></article>`;
+      ${manage ? `<button class="media-kind" data-act="media-kind" data-id="${id}" aria-haspopup="dialog">${T(m.manual ? 'Wybrano' : 'Wykryto')}: <b>${escapeHTML(T(MEDIA_LABEL[m.type]))}</b></button>` : ''}</span>
+      ${manage ? `<button class="mini media-pin" data-act="media-pin" data-id="${id}" aria-pressed="${pinned}" aria-label="${pinLabel}" title="${pinLabel}" ${!pinned && pins.length >= MEDIA_PINS ? 'disabled' : ''}>${icon('pin')}</button>` : ''}</div>
+      ${manage || !editing ? `<div class="media-ctl">${controls}</div>` : ''}</article>`;
   }
   playerRow(id) {
     if (this.tabEdit && this.tabEdit === this.ui.page) return;
