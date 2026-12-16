@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.19.63
+
+- PL: **Wspólna konfiguracja pulpitu (#247):** administrator może raz ustawić wygląd pulpitu, a wszyscy użytkownicy i urządzenia dostaną ten sam układ. Obejmuje Dom, menu, nazwy i widoczność encji, pokoje, sekcje Ochrony, domowników i własne zakładki. Szkic i podgląd są w Ustawieniach (tylko dla administratora), a włączenie wymaga osobnego potwierdzenia. Jest też kopia wspólnego układu do pliku i jej wczytanie, także z innego pulpitu. Ustawienia osobiste i ustawienia ekranu zostają bez zmian. Zapisany układ mogą odczytać wszystkie konta HA.
+- EN: **Shared dashboard configuration (#247):** an administrator can set up the dashboard once and every user and device gets the same layout. It covers Home, the menu, entity names and visibility, rooms, Security sections, household members and custom tabs. The draft and preview are in Settings (administrators only), and turning it on needs a separate confirmation. You can also save the shared layout to a file and load it, also from another dashboard. Personal and screen settings stay as they are. All HA accounts can read the saved layout.
+- PL: **Kafelki Paczki i Odjazdy na własnych zakładkach (#217):** na własnej zakładce można teraz dodać kafelek Paczki (przesyłki w drodze i do odbioru) albo Odjazdy (najbliższe odjazdy z czujników komunikacji).
+- EN: **Parcels and Departures tiles on custom tabs (#217):** you can now add a Parcels tile (parcels on the way and ready for pickup) or a Departures tile (next departures from transport sensors) to a custom tab.
+- PL: **„Wyczyść zakładkę”:** na własnej zakładce przycisk „Przywróć domyślne” nazywa się teraz „Wyczyść zakładkę”, bo usuwa wszystkie kafelki i grupy z tej zakładki.
+- EN: **"Clear tab":** on a custom tab the "Restore defaults" button is now called "Clear tab", because it removes all tiles and groups from that tab.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.62
 
 - PL: **Przyciski odtwarzacza w jednym rzędzie (#246):** od 0.19.60 przyciski na karcie odtwarzacza na zakładce Multimedia układały się w kolumny. Teraz odtwarzanie jest znów po lewej, a głośność i zasilanie po prawej.
