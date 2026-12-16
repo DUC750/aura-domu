@@ -457,6 +457,15 @@
       "media-header-244-246.test.mjs",
       "media.test.mjs",
       "tab-customise.test.mjs"
+    ],
+    "0.19.63 shared dashboard configuration; Parcels and Departures tiles on custom tabs; Clear tab": [
+      "shared-dashboard.test.mjs",
+      "special-tile-safety.test.mjs",
+      "special-tiles.test.mjs"
+    ],
+    "0.19.64 TV remote within reach on short screens; media cards on custom tabs": [
+      "media.test.mjs",
+      "special-tiles.test.mjs"
     ]
   },
   "translationKeys": [
@@ -570,6 +579,23 @@
     "Zewnętrzny głośnik",
     "Odtwarzacz",
     "Tryb dźwięku",
-    "Odbiory odpadów wśród wydarzeń"
+    "Odbiory odpadów wśród wydarzeń",
+    "Wspólna konfiguracja pulpitu",
+    "Ustawia administrator pulpitu",
+    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.",
+    "Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.",
+    "Włącz dla tego pulpitu",
+    "Przejmij ustawienia osobiste",
+    "Wspólny zapis jest niedostępny.",
+    "Pulpit zmienił się w innej sesji. Wczytaj bieżące ustawienia.",
+    "Nie udało się potwierdzić zapisu. Wczytaj bieżące ustawienia.",
+    "Odrzuć szkic i wczytaj bieżące",
+    "Kopia wspólnego pulpitu",
+    "Źródło: {source} · Cel: {target}",
+    "Wczytaj do szkicu",
+    "Zapis zastąpi wspólną konfigurację celu i pozostawi ją wyłączoną.",
+    "Nieobsługiwana lub uszkodzona kopia wspólnego pulpitu.",
+    "Nie udało się zapisać pliku.",
+    "Anuluj"
   ]
 }

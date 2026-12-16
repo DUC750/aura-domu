@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.62
+// Aura domu — karta Home Assistanta · v0.19.64
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.62 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.64 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -119,7 +119,6 @@ button svg{flex:none}
 @media(max-width:600px){.aura[data-nav=top][data-stuck] .top > :not(.nav){display:none}.aura[data-nav=top][data-stuck] .top{min-height:0;padding:6px 10px}}
 .brand{display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:600;letter-spacing:-.025em;font-size:18px}
 .brand-mark{width:27px;height:27px;color:var(--ink)}
-.aura[data-nav-icons] #brand{display:none}
 .nav{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--low);box-shadow:var(--sunken-sm)}.nav-ico{display:none}.nav-more{display:none}.aura:not([data-nav=bottom]) .nav .nav-more{display:none}.aura[data-nav=bottom]{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}.aura[data-nav=bottom] .nav{position:fixed;z-index:30;left:max(10px,calc(50% - 290px));right:max(10px,calc(50% - 290px));bottom:calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px;border-radius:26px;background:color-mix(in srgb,var(--base) 90%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:var(--raised),0 0 0 1px var(--edge);overflow:visible;-webkit-mask-image:none;mask-image:none;transition:border-radius .25s}.aura[data-nav=bottom] .nav button{display:grid;justify-items:center;align-content:center;gap:3px;min-width:0;min-height:54px;padding:7px 2px 6px;border-radius:19px;font-size:10px;line-height:1.1;white-space:nowrap}.aura[data-nav=bottom] .nav-txt{max-width:100%;overflow:hidden;text-overflow:ellipsis}.aura[data-nav=bottom] .nav-ico{display:block;line-height:0}.aura[data-nav=bottom] .nav-ico svg{width:21px;height:21px}.aura[data-nav=bottom] .nav [data-slot=more]{display:none}.aura[data-nav=bottom] .nav-more{display:grid}.aura[data-nav=bottom] .nav.open{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:4px;border-radius:28px;padding:10px 6px 6px;max-height:calc((100vh - var(--header-height,0px)) / var(--aura-zoom,1) - 28px - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}.aura[data-nav=bottom] .nav.open [data-slot=more]:not([hidden]){display:grid}.aura[data-nav=bottom] .nav [aria-current=page]{background:var(--concave);box-shadow:var(--sunken-sm);border-color:transparent;color:var(--accent)}.aura[data-nav=bottom] .top{flex-wrap:nowrap;min-height:58px}.nav-scrim{position:fixed;inset:0;z-index:29;background:color-mix(in srgb,#10141a 22%,transparent);-webkit-tap-highlight-color:transparent;animation:rise .2s ease both}.nav-scrim[hidden]{display:none}
 .nav button{padding:8px 17px;border-radius:999px;color:var(--muted);min-height:38px;border:1px solid transparent;transition:color .2s,background .2s,box-shadow .2s}
 .nav button:hover{color:var(--ink)}
@@ -560,13 +559,26 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .media-player::backdrop{background:#12192775;backdrop-filter:blur(1.6px)}
 .mp-head,.mp-name,.mp-rail,.mp-keys{display:flex;align-items:center;gap:10px}
 .mp-head{justify-content:space-between;margin-bottom:14px}
+.mp-head [data-cmd=close]{width:44px;height:44px}
 .mp-name{min-width:0;font-size:17px;font-weight:600}
 .mp-name svg{width:21px;flex:none;color:var(--accent)}
 .mp-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:14px}
 .mp-choice{display:grid;gap:4px;min-width:0;color:var(--muted);font-size:13px;text-align:start}
-.mp-remote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:24rem;margin:14px auto 0}
-.mp-remote button{min-height:44px;white-space:normal}
-.mp-remote [data-val=up]{grid-column:2}
+.mp-remote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:19rem;margin:12px auto 0}
+.mp-remote button[data-val=input]{grid-column:1 / -1}
+.media-player[data-tv] .mp-panel{grid-template-columns:minmax(0,1fr);gap:10px}
+.media-player[data-tv] .mp-panel:has(.mp-art){grid-template-columns:64px minmax(0,1fr)}
+.media-player[data-tv] .mp-art{width:64px;margin:0}
+.media-player[data-tv] .mp-info{text-align:start}
+.media-player[data-tv] .mp-keys{justify-content:flex-start;margin-top:8px}
+.media-player[data-tv] .mp-keys .mp-main{width:44px;height:44px}
+.media-player[data-tv] .mp-rail{margin-top:5px}
+.mp-remote button{min-height:44px;white-space:normal;justify-content:center;text-align:center;overflow-wrap:anywhere}
+.media-player[data-tv] .mp-remote{margin:0 auto 14px}
+.media-player[data-tv][data-compact] .mp-panel:has(.mp-art){grid-template-columns:52px minmax(0,1fr);gap:12px}
+.mp-remote [data-val=up]{grid-column:2;grid-row:1}
+.mp-remote [data-val=back],.mp-remote [data-val=home],.mp-remote [data-val=menu]{grid-row:4}
+.mp-remote [data-val=input]{grid-row:5}
 .mp-remote [data-val=left]{grid-column:1;grid-row:2}
 .mp-remote [data-val=select]{grid-column:2;grid-row:2}
 .mp-remote [data-val=right]{grid-column:3;grid-row:2}
@@ -601,7 +613,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .media-player [aria-pressed=true]{color:var(--accent);background:var(--concave);box-shadow:var(--sunken-sm),0 0 0 1px var(--accent)}
 .media-player [data-one]::after{content:'1';position:absolute;right:-3px;bottom:-3px;font-size:11px;line-height:16px;width:16px;border-radius:50%;background:var(--ink);color:var(--base)}
 .media-player[data-compact]{width:min(440px,93vw);padding:18px}
-.media-player[data-compact] .mp-panel{grid-template-columns:52px minmax(0,1fr);gap:16px}
+.media-player[data-compact]:not([data-tv]) .mp-panel{grid-template-columns:52px minmax(0,1fr);gap:16px}
 .media-player[data-compact] .mp-art{width:52px;border-radius:16px}
 .media-player[data-compact] .mp-info{text-align:start}
 .media-player[data-compact] h2{font-size:20px}
@@ -1659,6 +1671,16 @@ const signalScenes = `
 /* ---------- język: polski (teksty w kodzie) albo angielski (słownik EN, klucz = polski tekst) ---------- */
 let LANG = 'pl';
 const EN = {
+  'Wspólna konfiguracja pulpitu':'Shared dashboard configuration',
+  'Ustawia administrator pulpitu':'Managed by the dashboard administrator',
+  'Podgląd tylko w tej sesji. Użyj zwykłych ustawień.':'Preview in this session only. Use the usual settings.',
+  'Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.':'All HA accounts can read the stored metadata. Edit in one admin session.',
+  'Włącz dla tego pulpitu':'Enable for this dashboard',
+  'Przejmij ustawienia osobiste':'Copy personal settings',
+  'Wspólny zapis jest niedostępny.':'Shared storage is unavailable.',
+  'Pulpit zmienił się w innej sesji. Wczytaj bieżące ustawienia.':'The dashboard changed in another session. Load the current settings.',
+  'Nie udało się potwierdzić zapisu. Wczytaj bieżące ustawienia.':'The save could not be confirmed. Load the current settings.',
+  'Odrzuć szkic i wczytaj bieżące':'Discard draft and load current settings',
   'Brak paczek':'No parcels','Do odbioru':'Ready for pickup','Do odbioru: {n}':'Ready for pickup: {n}','Doręczona':'Delivered','Doręczone':'Delivered','Doręczone: {n}':'Delivered: {n}','Dziś w doręczeniu':'Out for delivery today','Dziś w doręczeniu: {n}':'Out for delivery today: {n}','Nadana':'Registered','Najbliższa dostawa: {w}':'Next delivery: {w}','Paczka':'Parcel','Paczki':'Parcels','Problem z przesyłką':'Problem','Status nieznany':'Unknown status','W doręczeniu':'Out for delivery','W drodze':'On the way','W drodze: {n}':'On the way: {n}','Wraca do nadawcy':'Returning to sender','Wymaga uwagi':'Needs attention','Wymaga uwagi: {n}':'Needs attention: {n}','wczoraj':'yesterday','{d} do {t}':'{d} until {t}','{d} od {t}':'{d} from {t}','Śledź przesyłkę: {n}':'Track parcel: {n}',
   'Odjazdy':'Departures','Nazwa połączenia':'Connection name','Najbliższe odjazdy':'Next departures','Opóźnienie':'Delay','Wyjdź o':'Leave at','Czas podróży':'Travel time','Przesiadki':'Changes','Czujnik zakłóceń':'Disruption sensor','Zakłócenie w podróży':'Service disruption',
   'Kafelek lub zakładka zmieniły się. Otwórz edytor ponownie.':'The tile or tab has changed. Reopen the editor.',
@@ -1865,6 +1887,13 @@ const EN = {
   'Nic tu jeszcze nie zmieniono.':'Nothing changed yet.','Brak ukrytych urządzeń.':'No hidden devices.','Nic do sprawdzenia.':'Nothing to check.','{n} więcej — zawęź wyszukiwanie':'{n} more — refine the search','Zapis':'Saved in','Twoje konto HA · wszystkie Twoje urządzenia':'Your HA account · all your devices','Tylko ta przeglądarka':'This browser only','Twoje zmiany':'Your changes','Domyślne dla domu':'Home defaults',
   'Ukryte, przemianowane i ręcznie wybrane urządzenia zapisują się na Twoim koncie Home Assistanta i działają na każdym Twoim urządzeniu. Kopia przenosi je na inne konto, np. tabletu na ścianie. Karta nie zmienia niczego w Home Assistant.':'Hidden, renamed and manually chosen devices are saved on your Home Assistant account and apply on all your devices. A backup copy moves them to another account, such as a wall tablet. The card never changes anything in Home Assistant.',
   'Zapisuj i przywracaj też ustawienia tego ekranu. Nie są synchronizowane z kontem HA.':'Also back up and restore settings for this screen. They do not sync with your HA account.','Nie udało się zapisać ustawień tego ekranu.':'Could not save settings for this screen.',
+  'Kopia wspólnego pulpitu':'Shared dashboard backup',
+  'Źródło: {source} · Cel: {target}':'Source: {source} · Target: {target}',
+  'Wczytaj do szkicu':'Load into draft',
+  'Zapis zastąpi wspólną konfigurację celu i pozostawi ją wyłączoną.':'Saving replaces the target’s shared configuration and leaves it disabled.',
+  'Nieobsługiwana lub uszkodzona kopia wspólnego pulpitu.':'The shared dashboard backup is unsupported or damaged.',
+  'Nie udało się zapisać pliku.':'Could not save the file.',
+  'Anuluj':'Cancel',
   'Kopia ustawień':'Copy as text','Zapisz jako plik':'Save as file','Wczytaj z pliku':'Restore from file','Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.':'Home Assistant backups (Settings → System → Backups) include these settings too, so automatic HA backups protect them with no extra setup.','Kopie zapasowe HA':'HA backups','Zapisano plik z kopią ustawień.':'Settings backup file saved.','Nie udało się zapisać pliku. Użyj „Kopia ustawień”.':'Could not save the file. Use “Copy as text”.','Nie udało się odczytać pliku.':'Could not read the file.','Wczytaj kopię':'Restore from text','Wklej kopię ustawień':'Paste the settings backup','Wczytaj':'Restore','Skopiowano kopię ustawień do schowka':'Settings backup copied to the clipboard',
   'To nie jest kopia ustawień Aura domu.':'This is not an Aura domu settings backup.','Ustawienia wczytane.':'Settings restored.','Nie udało się zapisać ustawień w Home Assistant. Zostały w tej przeglądarce.':'Could not save settings to Home Assistant. They are kept in this browser.',
   'Przeglądarka nie pozwala na schowek. Zaznacz tekst poniżej i skopiuj ręcznie.':'The browser blocks the clipboard. Select the text below and copy it manually.',
@@ -2298,6 +2327,31 @@ function specialTileTypes() {
   const title = T('Odjazdy');
   const defaults = {name:'',departure:[],delay:'',leave_at:'',travel_time:'',changes:'',disruption:''};
   return [{
+    type:'media',
+    clean(o) {
+      return Object.keys(o).length === 1 && typeof o.entity === 'string' && /^media_player\.[a-z0-9_]+$/.test(o.entity)
+        ? {entity:o.entity} : null;
+    },
+    label({entity},card) {
+      const row = card.row(entity);
+      return row ? card.labelFor(row) : entity;
+    },
+    render({entity},ctx) {
+      const media = this.mediaRows().find(m=>m.row.id === entity && !m.hidden);
+      return {html:media ? this.mediaCard(media,[],{editing:ctx.editing,manage:false})
+        : `<article class="media-card"><span class="entity-name">${escapeHTML(entity)}</span><span class="entity-state">${escapeHTML(T('Brak odczytu'))}</span></article>`};
+    },
+    editor:{
+      title:T('Multimedia'),defaults:{entity:''},
+      available:card=>card.mediaRows().some(m=>!m.hidden),
+      render:(draft,pick)=>pick('entity'),
+      picker(field,draft,card) {
+        if (field !== 'entity') return null;
+        const eligible = new Set(card.mediaRows().filter(m=>!m.hidden).map(m=>m.row.id));
+        return {title:T('Odtwarzacz'),accept:r=>eligible.has(r.id)};
+      }
+    }
+  },{
     type:'parcels',
     clean(o) {
       if (Object.keys(o).some(k=>k !== 'entities') || !Array.isArray(o.entities) || o.entities.length > 10 ||
@@ -3452,17 +3506,20 @@ const cleanVirtualDevice = value => {
   return {name:value.name.trim(),room:value.room,icon:value.icon,status:value.status || '',rows};
 };
 const virtualWrites = new Set();
+const dashboardSegment = (path, fallback = '') => {
+  try { return decodeURIComponent(path.split('/')[1] || fallback) || null; }
+  catch { return null; }
+};
+const subscribeSystemData = (conn,key,receive) =>
+  conn.subscribeMessage(msg=>receive(msg?.value),{type:'frontend/subscribe_system_data',key});
 const virtualStorage = {
   // prefsKey() strips punctuation. Use a separate key and keep the full dashboard segment.
   key() {
-    const segment = location.pathname.split('/')[1] || 'lovelace';
-    try { return `aura-domu.virtual-devices:${encodeURIComponent(decodeURIComponent(segment))}`; }
-    catch { return null; }
+    const segment = dashboardSegment(location.pathname,'lovelace');
+    return segment ? `aura-domu.virtual-devices:${encodeURIComponent(segment)}` : null;
   },
   data: value => value == null ? {v:1,devices:{}} : isObj(value) && value.v === 1 && isObj(value.devices) ? value : null,
-  subscribe(conn,key,receive) {
-    return conn.subscribeMessage(msg=>receive(msg?.value),{type:'frontend/subscribe_system_data',key});
-  },
+  subscribe: subscribeSystemData,
   async update(hass,key,id,base,next,active) {
     if (!hass?.user?.is_admin || hass.connected === false || !active()) return {status:'error'};
     if (virtualWrites.has(key)) return {status:'busy'};
@@ -3541,6 +3598,103 @@ const screenObjects = {
 const screenKeys = [...Object.keys(screenOptions),...Object.keys(screenObjects)];
 const validScreenValue = (k,v) => Object.hasOwn(screenOptions,k) ? screenOptions[k].includes(v) : screenObjects[k](v);
 
+// Unlike account preferences, HA system data can be read by any signed-in user.
+// Validate the whole snapshot before retaining it. Unknown fields or types need a newer reader.
+const sharedEntityId = id => typeof id === 'string' && id.length <= 255 && /^[a-z0-9_]+\.[a-z0-9_]+$/.test(id);
+const sharedRoomId = id => typeof id === 'string' && /^[a-z0-9_-]{1,64}$/i.test(id) &&
+  !['__proto__','constructor','prototype'].includes(id);
+const sharedList = (value,max,valid) => Array.isArray(value) && value.length <= max && screenList(value,valid);
+const sharedEntries = (value,max,valid) => isObj(value) && Object.keys(value).length <= max &&
+  Object.entries(value).every(([key,item])=>valid(key,item));
+const sharedText = (value,max) => typeof value === 'string' && value.length <= max && !/[\u0000-\u001f\u007f]/.test(value);
+const sharedFlag = value => typeof value === 'boolean';
+const sharedLayoutKey = value => typeof value === 'string' && /^[\p{L}\p{N}_.: -]{1,120}$/u.test(value);
+const sharedTiles = (value,own = false) => {
+  const layout = {
+    order:v=>sharedList(v,80,sharedLayoutKey), hide:v=>sharedList(v,80,sharedLayoutKey), show:v=>sharedList(v,40,sharedLayoutKey),
+    add:v=>sharedList(v,30,sharedEntityId), noarea:sharedFlag, noforecast:sharedFlag,
+  };
+  if (own) {
+    layout.sep = v => Array.isArray(v) && v.length <= 20 && v.every(item=>screenFields(item,{
+      id:id=>typeof id === 'string' && /^s\d{1,3}$/.test(id),name:sepNameOk,
+    }) && Object.hasOwn(item,'id') && Object.hasOwn(item,'name')) && new Set(v.map(item=>item.id)).size === v.length;
+    layout.special = v => sharedEntries(v,30,(id,item)=>specialId(id) && screenFields(item,{
+      type:t=>['parcels','departures','media'].includes(t) && Boolean(specialTileType(t)),options:isObj,
+    }) && Boolean(cleanSpecialTile(item)));
+  }
+  if (!screenFields(value,layout)) return false;
+  if ((value.add?.length || 0) + Object.keys(value.special || {}).length > 30) return false;
+  return ['order','hide','show'].every(field=>(value[field] || []).every(key=>
+    (!key.startsWith('tile:') || Object.hasOwn(value.special || {},key.slice(5))) &&
+    (!key.startsWith('sep:') || value.sep?.some(section=>section.id === key.slice(4)))));
+};
+const sharedTabFields = {
+  name:v=>sharedText(v,24) && Boolean(v.trim()), icon:ownIconOk, hero:ownHeroOk,
+  hero_dark:v=>v === 'asis', hero_text_mode:ownHeroTextModeOk, hero_text:v=>sharedText(v,OWN_HERO_TEXT_MAX),
+};
+const sharedTilePresentation = {
+  name:n=>PREF_FIELD.name(n) && sharedText(n,60),
+  chips:chips=>PREF_FIELD.chips(chips) && chips.every(chip=>sharedEntityId(chip.e)),
+};
+const sharedTab = value => screenFields(value,{
+  ...sharedTabFields, hidden:sharedFlag, pos:v=>Number.isInteger(v) && v >= 0 && v < Object.keys(tabNames).length,
+  tiles:v=>sharedTiles(v,true),
+  presentation:v=>sharedEntries(v,30,(id,entry)=>sharedEntityId(id) && value.tiles?.add?.includes(id) && screenFields(entry,sharedTilePresentation)),
+});
+const sharedProjection = (entry,fields) => Object.fromEntries(Object.entries(entry || {})
+  .filter(([key,value])=>Object.hasOwn(fields,key) && fields[key](value)));
+
+const sharedEntityFields = {hidden:sharedFlag,name:n=>PREF_FIELD.name(n) && sharedText(n,60),room:sharedRoomId};
+const sharedRoomFields = {hidden:sharedFlag,pos:PREF_FIELD.pos};
+const sharedSections = {
+  entities:v=>sharedEntries(v,5000,(id,value)=>sharedEntityId(id) && screenFields(value,sharedEntityFields)),
+  rooms:v=>sharedEntries(v,60,(id,value)=>sharedRoomId(id) && screenFields(value,sharedRoomFields)),
+  home:v=>screenFields(v,{cards:screenObjects.cards,rooms:r=>sharedList(r,60,sharedRoomId),pins:screenObjects.mediapins,tiles:sharedTiles}),
+  navigation:v=>screenFields(v,{
+    order:ids=>sharedList(ids,Object.keys(tabNames).length + 1,id=>id === 'home' || typeof id === 'string' && Object.hasOwn(tabNames,id)),
+    hidden:flags=>screenFlags(flags,Object.keys(tabNames)),
+    names:names=>sharedEntries(names,Object.keys(tabNames).length,(id,name)=>Object.hasOwn(tabNames,id) && sharedText(name,24) && Boolean(name.trim())),
+  }),
+  customTabs:v=>sharedEntries(v,OWN_TABS.length,(id,tab)=>OWN_TABS.includes(id) && sharedTab(tab)),
+  security:v=>screenFields(v,{
+    order:ids=>sharedList(ids,MAX_SECTION_KEYS,id=>id === 'extra' || typeof id === 'string' && Object.hasOwn(SEC_SECTIONS,id)),
+    hidden:flags=>screenFlags(flags,[...Object.keys(SEC_SECTIONS),'extra']),tiles:sharedTiles,
+  }),
+  people:v=>screenFields(v,{
+    hidden:ids=>sharedList(ids,30,id=>sharedEntityId(id) && id.startsWith('person.')),
+  }),
+};
+const readSharedDashboard = (value,dashboard) => {
+  if (value == null) return {status:'empty'};
+  if (!screenFields(value,{v:v=>v === 1,dashboard:d=>d === dashboard,enabled:sharedFlag,
+    revision:r=>typeof r === 'string' && /^[a-z0-9-]{1,64}$/i.test(r),sections:isObj}) ||
+      value.v !== 1 || value.dashboard !== dashboard || typeof value.enabled !== 'boolean' || !value.revision || !value.sections ||
+      !screenFields(value.sections,sharedSections) || new TextEncoder().encode(JSON.stringify(value)).length > 512e3) return {status:'invalid'};
+  return {status:'ready',snapshot:structuredClone(value)};
+};
+const sharedDashboardKey = dashboard => `aura-domu.shared-dashboard:v1:${encodeURIComponent(dashboard)}`;
+const sharedDashboardWrites = new Set();
+const sharedEditorAreas = {home:'Dom',navigation:'Zakładki w menu',entities:'Urządzenia',rooms:'Pokoje',security:'Sekcje ochrony',people:'Domownicy',customTabs:'Własne zakładki'};
+const standardTab = key => Object.hasOwn(tabNames,key) && !OWN_TABS.includes(key);
+const sharedEditorSnapshot = snapshot => !snapshot || Object.keys(snapshot.sections).every(key=>Object.hasOwn(sharedEditorAreas,key));
+const sharedBackupKind = 'aura-domu-shared-dashboard';
+const readSharedDashboardBackup = (text,target) => {
+  if (typeof text !== 'string' || new TextEncoder().encode(text).length > 512e3) return null;
+  let backup;
+  try { backup = JSON.parse(text); } catch { return null; }
+  const dashboardId = id=>sharedText(id,255) && Boolean(id.trim()) && !id.includes('/');
+  if (!screenFields(backup,{kind:v=>v === sharedBackupKind,v:v=>v === 1,dashboard:dashboardId,sections:isObj}) ||
+      backup.kind !== sharedBackupKind || backup.v !== 1 || !dashboardId(backup.dashboard) || !dashboardId(target) ||
+      !backup.sections || !sharedEditorSnapshot(backup)) return null;
+  const {snapshot} = readSharedDashboard({
+    v:1,dashboard:target,enabled:false,revision:'0'.repeat(32),sections:backup.sections,
+  },target);
+  return snapshot ? {source:backup.dashboard,sections:snapshot.sections} : null;
+};
+const sameSharedSnapshot = (a,b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+const sameSharedDashboardScope = (a,b) => a && b &&
+  a.connection === b.connection && a.userId === b.userId && a.dashboard === b.dashboard;
+
 const costJoin = entries => {
   if (!entries.length || entries.some(x=>!x) || new Set(entries.map(x=>x.currency)).size !== 1) return null;
   const value = entries.reduce((sum,x)=>sum + x.value,0);
@@ -3567,8 +3721,10 @@ class AuraDomu extends HTMLElement {
     this.signatures = {};
     this.onPop = () => {
       if (this.virtualStorageKey !== this.virtualDashboardKey()) this.startPrefs();
+      this.startSharedDashboardPrefs();
       this.fromHash();
     };
+    this.onSharedDashboardLocation = () => this.startSharedDashboardPrefs();
     this.themeMode = 'auto';
     try { const t = localStorage.getItem('aura-domu:theme'); this.themeMode = ['light','dark','auto'].includes(t) ? t : 'auto'; } catch {}
   }
@@ -3588,6 +3744,7 @@ class AuraDomu extends HTMLElement {
     if (this.fcUnsubs?.length && (this.fcConn !== hass.connection || !hass.states?.[this.fcFor || this.fcFailed])) this.unsubscribeForecast();
     if (hass.connection !== old?.connection || hass.user?.id !== old?.user?.id) { this.startPrefs(); void this.loadEnergyPrefs(true); }
     else if (this.isConnected && this.virtualStorageKey !== this.virtualDashboardKey()) this.startPrefs();
+    this.startSharedDashboardPrefs();
     this.applyLang();
     if (old?.states && old.states !== hass.states && old.connected !== false && hass.connected !== false && this.isConnected) this.observeEvents(old.states, hass.states || {});
     // rejestry, obszary, użytkownik: pełna przebudowa; same stany: aktualizacja wierszy w miejscu (bez przeliczania pokoi)
@@ -3668,6 +3825,8 @@ class AuraDomu extends HTMLElement {
     }
     if (!this.root) this.mount(); else { this.observeTop(); this.observeNavLabels(); }
     this.startPrefs();
+    this.startSharedDashboardPrefs();
+    window.addEventListener('location-changed',this.onSharedDashboardLocation);
     window.addEventListener('popstate',this.onPop);
     window.addEventListener('hashchange',this.onPop);
     this.onResize ||= () => {
@@ -3711,6 +3870,8 @@ class AuraDomu extends HTMLElement {
     cancelAnimationFrame(this.artFrame); this.artFrame = null;
     this.artWatch?.disconnect(); this.artWatch = null; this.artFit = null; this.artObserved = null;
     this.stopPrefs();
+    this.stopSharedDashboardPrefs();
+    window.removeEventListener('location-changed',this.onSharedDashboardLocation);
     this.topObserver?.disconnect();
     clearTimeout(this.topTimer);
     (this.topRecheck || []).forEach(clearTimeout); this.topRecheck = null;
@@ -3781,13 +3942,14 @@ class AuraDomu extends HTMLElement {
     return ok(v) ? String(v) : ok(this.config?.home_columns) ? String(this.config.home_columns) : 'auto';
   }
   // karty „Teraz”: `overview` z konfiguracji to ustawienie domyślne, kolejność i widoczność zapamiętuje to urządzenie
-  cardPrefs() {
+  cardPrefs(personal = false) {
+    if (!personal) { const home = this.sharedArea('home'); if (home) return {order:home.cards?.order || [],on:home.cards?.on || {}}; }
     let v = null;
     try { v = JSON.parse(localStorage.getItem('aura-domu:cards') || 'null'); } catch {}
     return {order:isObj(v) && Array.isArray(v.order) ? v.order : [],on:isObj(v) && isObj(v.on) ? v.on : {}};
   }
-  homeCards() {
-    const known = Object.keys(HOME_CARDS), prefs = this.cardPrefs();
+  homeCards(personal = false) {
+    const known = Object.keys(HOME_CARDS), prefs = this.cardPrefs(personal);
     const base = Array.isArray(this.config?.overview) ? this.config.overview.filter(k=>known.includes(k)) : known.filter(k=>!['bins','football','calendar','calendar_month'].includes(k));
     const order = [...new Set([...prefs.order.filter(k=>known.includes(k)),...base,...known])];
     return order.map(key=>({key,on:Object.prototype.hasOwnProperty.call(prefs.on,key) && typeof prefs.on[key] === 'boolean' ? prefs.on[key] : base.includes(key)}));
@@ -3798,12 +3960,15 @@ class AuraDomu extends HTMLElement {
     if (act === 'card-toggle') list[i].on = !list[i].on;
     else if (j < 0 || j >= list.length) return;
     else [list[i],list[j]] = [list[j],list[i]];
-    try { localStorage.setItem('aura-domu:cards',JSON.stringify({order:list.map(c=>c.key),on:Object.fromEntries(list.map(c=>[c.key,c.on]))})); } catch {}
+    const cards = {order:list.map(c=>c.key),on:Object.fromEntries(list.map(c=>[c.key,c.on]))};
+    if (this.editSharedArea('home',home=>{ home.cards = cards; })) return;
+    try { localStorage.setItem('aura-domu:cards',JSON.stringify(cards)); } catch {}
     this.queue();
   }
   // tryb „Dostosuj” na zakładkach (zapis w koncie HA: kolejność, ukrycia i własne kafelki z encji)
   tabCustom(tab) {
-    const c = OWN_TABS.includes(tab) ? this.ownTabs()[tab]?.tiles : this.uiPrefs().tab_tiles?.[tab];
+    const home = tab === 'home' && this.sharedArea('home');
+    const c = home ? home.tiles : OWN_TABS.includes(tab) ? this.ownTabs()[tab]?.tiles : this.uiPrefs().tab_tiles?.[tab];
     return {...(c?.special ? {special:c.special} : {}),order:Array.isArray(c?.order) ? [...c.order] : [],hide:Array.isArray(c?.hide) ? [...c.hide] : [],show:Array.isArray(c?.show) ? [...c.show] : [],add:Array.isArray(c?.add) ? [...c.add] : [],noarea:c?.noarea === true,noforecast:c?.noforecast === true,sep:Array.isArray(c?.sep) ? c.sep.filter(x=>isObj(x) && typeof x.id === 'string' && sepNameOk(x.name)) : []};
   }
   homeForecastOn() {
@@ -3812,6 +3977,8 @@ class AuraDomu extends HTMLElement {
   resolveTabGroup(tab,baseItems,{includeAdd = false} = {}) {
     const tc = this.tabCustom(tab), items = [...baseItems];
     if (includeAdd) for (const id of tc.add) {
+      if (this.sharedArea('entities') && this.row(id)?.hidden || this.sharedArea('people')?.hidden?.includes(id)) continue;
+      if (tab === 'home' && this.sharedArea('home') && (!this._hass?.states?.[id] || this.row(id)?.hidden || !this.row(id))) continue;
       if (tab === 'climate' && this.climateFans().has(id)) continue;
       if (tab === 'security' && this.securityActions()[id]) continue;
       const r = this.row(id), html = this.customEntityTile(id,{hideArea:tc.noarea});
@@ -3833,7 +4000,7 @@ class AuraDomu extends HTMLElement {
     if (!tabKeyOk(tab)) return;
     const baseHome = tab === 'home' ? this.homeCards() : null;
     const own = OWN_TABS.includes(tab);
-    if (own && !this.ownTabs()[tab]) return;
+    if (own && (!this.ownTabs()[tab] || !this.canEditOwnTabs())) return;
     if (own) {
       const tc = this.tabCustom(tab);
       if (act === 'reset' && tc.special) {
@@ -3850,7 +4017,7 @@ class AuraDomu extends HTMLElement {
     }
     // #191: with headers the tiles move through the groups (a tile at the edge goes to the next group)
     if (own && (act === 'up' || act === 'down') && this.tabCustom(tab).sep.length) { this.ownSepEdit(tab,act === 'up' ? 'prev' : 'next',key,null,step); return; }
-    this.setPrefs(q=>{
+    const edit = q=>{
       // own tabs keep their tiles inside their own entry (section `own`), the built-in tabs in ui.tab_tiles
       const all = own ? (q.own[tab]?.tiles ? {[tab]:q.own[tab].tiles} : {}) : isObj(q.ui.tab_tiles) ? {...q.ui.tab_tiles} : {};
       const done = () => {
@@ -3874,8 +4041,12 @@ class AuraDomu extends HTMLElement {
           if (entry.order.length && !entry.sep && !entry.order.includes(`ent:${key}`)) entry.order.push(`ent:${key}`);
         }
         if (act === 'action' && entry.add.includes(key)) (entry.actions ||= {})[key] = actionOptions;
-      } else if (act === 'hide') {
-        if (key.startsWith('ent:')) {
+      } else if (act === 'hide' || act === 'remove') {
+        if (own && this.sharedArea('customTabs') && act === 'hide' && key.startsWith('ent:')) {
+          if (entry.add.includes(key.slice(4)) && !entry.hide.includes(key)) entry.hide.push(key);
+        } else if (key.startsWith('ent:')) {
+          entry.hide = entry.hide.filter(x=>x !== key);
+          entry.show = entry.show.filter(x=>x !== key);
           const id = key.slice(4);
           entry.add = entry.add.filter(x=>x !== id);
           entry.order = entry.order.filter(x=>x !== key);
@@ -3903,7 +4074,13 @@ class AuraDomu extends HTMLElement {
       const cleaned = cleanTabTileEntry(entry,security,own);
       if (cleaned) all[tab] = cleaned; else delete all[tab];
       done();
-    });
+    };
+    if (tab === 'home' && this.editSharedArea('home',home=>{
+      const q = {ui:{tab_tiles:{home:home.tiles}}};
+      edit(q);
+      home.tiles = q.ui.tab_tiles?.home || {};
+    })) return;
+    if (own) this.ownSave(edit); else this.setPrefs(edit);
   }
   tabGridItems(tab,items,cls,{includeAdd = false,editing = this.tabEdit === tab} = {}) {
     const {visible,hidden} = this.resolveTabGroup(tab,items,{includeAdd});
@@ -3918,8 +4095,12 @@ class AuraDomu extends HTMLElement {
     const html = inner ? (editing ? `<div class="tile-edit-stack">${inner}</div>` : inner) : '';
     return {html,visible,hidden};
   }
+  sectionOrderPrefs(tab) {
+    const shared = tab === 'security' && this.sharedArea('security');
+    return shared ? shared.order : this.uiPrefs()[`sections_${tab}`];
+  }
   sectionKeys(tab,keys) {
-    const saved = this.uiPrefs()[`sections_${tab}`];
+    const saved = this.sectionOrderPrefs(tab);
     if (!saved) return keys;
     if ((tab === 'rooms' || tab === 'covers') && !Array.isArray(this.config?.rooms) && saved.some(k=>k.startsWith('floor:'))) {
       const byName = this.floorIdsByName(), explicit = new Set(saved);
@@ -3940,25 +4121,30 @@ class AuraDomu extends HTMLElement {
   moveSection(tab,key,step,keys) {
     if (!SECTION_TABS.includes(tab)) return;
     const id = `sections_${tab}`;
-    if (!step) { this.setPrefs(q=>{ delete q.ui[id]; }); return; }
+    if (!step) {
+      if (tab === 'security' && this.editSharedArea('security',sec=>{ delete sec.order; })) return;
+      this.setPrefs(q=>{ delete q.ui[id]; }); return;
+    }
     const i = keys.indexOf(key), j = i + step;
     if (i < 0 || j < 0 || j >= keys.length) return;
     const order = [...keys];
     [order[i],order[j]] = [order[j],order[i]];
-    this.setPrefs(q=>{
-      const saved = [...new Set(this.sectionKeys(tab,[...(q.ui[id] || []),...keys]))];
-      if (saved.length > MAX_SECTION_KEYS) return;
+    const reordered = previous=>{
+      const saved = [...new Set(this.sectionKeys(tab,[...(previous || []),...keys]))];
+      if (saved.length > MAX_SECTION_KEYS) return previous;
       const visible = new Set(keys);
       let next = 0;
-      q.ui[id] = saved.map(k=>visible.has(k) ? order[next++] : k);
-    });
+      return saved.map(k=>visible.has(k) ? order[next++] : k);
+    };
+    if (tab === 'security' && this.editSharedArea('security',sec=>{ sec.order = reordered(sec.order); })) return;
+    this.setPrefs(q=>{ q.ui[id] = reordered(q.ui[id]); });
   }
   sectionArrows(prefix,key,label,i,length) {
     const btn = (act,text,sign,off)=>`<button class="round" data-act="${prefix}-${act}" data-val="${escapeHTML(key)}" aria-label="${escapeHTML(T(text,{n:label}))}" ${off ? 'disabled' : ''}>${sign}</button>`;
     return btn('up','Przesuń wyżej: {n}','▲',i === 0) + btn('down','Przesuń niżej: {n}','▼',i === length - 1);
   }
   sectionReset(tab) {
-    return SECTION_TABS.includes(tab) && this.uiPrefs()[`sections_${tab}`] ? `<button class="mini" data-act="section-reset" data-val="${tab}">${icon('arrow')}${escapeHTML(T('Przywróć kolejność sekcji'))}</button>` : '';
+    return SECTION_TABS.includes(tab) && this.sectionOrderPrefs(tab) ? `<button class="mini" data-act="section-reset" data-val="${tab}">${icon('arrow')}${escapeHTML(T('Przywróć kolejność sekcji'))}</button>` : '';
   }
   tabSections(tab,blocks) {
     if (this.tabEdit !== tab && !this.uiPrefs()[`sections_${tab}`]) return blocks.map(b=>b.html).join('');
@@ -3994,9 +4180,25 @@ class AuraDomu extends HTMLElement {
     if (row.domain === 'camera') return 'cameras';
     return 'other';
   }
-  ownEntityTile(id) {
+  ownTileLabel(tab,id,row = this.row(id)) {
+    if (!row) return id;
+    const shared = this.sharedArea('customTabs');
+    if (!shared) return this.labelFor(row);
+    const name = shared[tab]?.presentation?.[id]?.name || this.sharedArea('entities')?.[id]?.name;
+    return name ? this.displayText(name) : this.labelFor({...row,alias:undefined});
+  }
+  ownTileReadable(id) {
+    const row = this.row(id);
+    return row && !row.hidden && Object.hasOwn(this._hass?.states || {},id) &&
+      !this.sharedArea('people')?.hidden?.includes(id);
+  }
+  ownEntityTile(id,tab = this.ui.page) {
     // #240: chipy ustawione w edycji kafelka pod wartością, jak na kafelkach dodanych gdzie indziej
-    const row = this.row(id), item = {entity:id,chips:this.tileChips(id)}, grp = this.ownTileGroup(row);
+    const row = this.row(id), shared = this.sharedArea('customTabs');
+    const item = shared ? {entity:id,name:this.ownTileLabel(tab,id,row),chips:this.chipsHTML(
+      (shared[tab]?.presentation?.[id]?.chips || []).filter(chip=>this.ownTileReadable(chip.e))
+    )} : {entity:id,chips:this.tileChips(id)};
+    const grp = this.ownTileGroup(row);
     if (!row) return this.entityTile(null,item);
     if (grp === 'fans') return this.entityTile(row,{...item,glyph:'fan'});
     if (grp === 'lights') return this.lampTile(item);
@@ -4012,7 +4214,8 @@ class AuraDomu extends HTMLElement {
     return this.entityTile(row,{...item,glyph:classGlyph(row) || glyphFor[row.domain] || (row.domain === 'valve' ? 'water' : 'device')});
   }
   renderOwnTab(key) {
-    const editing = this.tabEdit === key, tc = this.tabCustom(key);
+    const editing = this.tabEdit === key && this.canEditOwnTabs(), tc = this.tabCustom(key);
+    const shared = this.sharedArea('customTabs');
     const tab = this.ownTabs()[key], hero = tab?.hero || 'none';
     // tabs from the bundle45 test build had no picture setting: no picture, as they looked then
     const asis = tab?.hero_dark === 'asis' ? ' own-hero-asis' : '';
@@ -4024,9 +4227,14 @@ class AuraDomu extends HTMLElement {
     if (this.signatures[`#${key}-hero`] !== heroHTML) delete this.signatures[`#${key}-scene-copy`];
     this.setHTML(`#${key}-hero`,heroHTML);
     const groups = new Map(OWN_GROUPS.map(([g])=>[g,[]]));
-    for (const id of tc.add) groups.get(this.ownTileGroup(this.row(id))).push(id);
-    // #191: with own headers the tab is one ordered list split by the headers, else tiles are grouped by type
     const itemsByKey = new Map(), hidden = [];
+    const readable = shared ? tc.add.filter(id=>this.ownTileReadable(id)) : tc.add;
+    for (const id of readable) {
+      if (shared && tc.hide.includes(`ent:${id}`)) {
+        if (editing) hidden.push({key:`ent:${id}`,label:this.ownTileLabel(key,id)});
+      } else groups.get(this.ownTileGroup(this.row(id))).push(id);
+    }
+    // #191: with own headers the tab is one ordered list split by the headers, else tiles are grouped by type
     const layout = tc.sep.length || tc.special ? this.ownLayout(key) : [];
     if (tc.special) for (const g of layout) {
       if (g.sep && tc.hide.includes('sep:' + g.sep.id)) continue;
@@ -4035,7 +4243,7 @@ class AuraDomu extends HTMLElement {
         const id = k.slice(5), instance = tc.special[id], def = specialTileType(instance.type);
         if (!def) continue;
         if (tc.hide.includes(k)) {
-          if (editing) hidden.push({key:k,label:def.label(instance.options)});
+          if (editing) hidden.push({key:k,label:def.label(instance.options,this)});
           continue;
         }
         const item = this.specialTileItem(key,id,instance);
@@ -4047,10 +4255,7 @@ class AuraDomu extends HTMLElement {
       const list = groups.get(g);
       if (!list.length) continue;
       const wrap = g === 'climate' ? 'cards' : g === 'cameras' ? 'cams' : 'entity-grid';
-      const items = list.map(id=>{
-        const r = this.row(id);
-        return {key:`ent:${id}`,label:r ? this.labelFor(r) : id,html:this.ownEntityTile(id),custom:true};
-      });
+      const items = list.map(id=>({key:`ent:${id}`,label:this.ownTileLabel(key,id),html:this.ownEntityTile(id,key),custom:true}));
       const gr = this.tabGridItems(key,items,`${wrap}${editing ? ' own-editing' : ''}`,{editing});
       body += this.block(g === 'climate' ? this.climateTitle(list.map(entity=>({entity}))) : title,glyph,gr.html);
     }
@@ -4058,11 +4263,13 @@ class AuraDomu extends HTMLElement {
       const grid = this.tabGridItems(key,[...itemsByKey.values()],editing ? 'cards own-editing' : 'cards',{editing});
       body += this.block('Dodatkowe kafelki','spark',grid.html);
     }
-    if (!tc.add.length && !itemsByKey.size && !editing) body = `<div class="own-empty"><p class="empty">${escapeHTML(T('Ta zakładka jest jeszcze pusta. Dodaj kafelki z dowolnych urządzeń, scen albo czujników z Home Assistant.'))}</p><div class="device-actions"><button class="mini" data-act="tab-add" data-val="${key}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button></div></div>`;
+    if (!readable.length && !itemsByKey.size && !editing) body = this.canEditOwnTabs()
+      ? `<div class="own-empty"><p class="empty">${escapeHTML(T('Ta zakładka jest jeszcze pusta. Dodaj kafelki z dowolnych urządzeń, scen albo czujników z Home Assistant.'))}</p><div class="device-actions"><button class="mini" data-act="tab-add" data-val="${key}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button></div></div>`
+      : `<p class="empty">${escapeHTML(T('Ustawia administrator pulpitu'))}</p>`;
     this.setHTML(`#${key}-body`,body);
     if (hero !== 'none' && textMode === 'auto') {
-      const rows = tc.add.map(id=>this.row(id)).filter(r=>r && available(r) && toggleDomains.has(r.domain) && ['on','off'].includes(r.state)), on = rows.filter(r=>r.state === 'on').length;
-      const count = T('Kafelki: {n}',{n:tc.add.length + itemsByKey.size});
+      const rows = readable.map(id=>this.row(id)).filter(r=>r && available(r) && toggleDomains.has(r.domain) && ['on','off'].includes(r.state)), on = rows.filter(r=>r.state === 'on').length;
+      const count = T('Kafelki: {n}',{n:readable.length + itemsByKey.size});
       this.renderPageScene(key,'Teraz',rows.length ? T('{on} z {n} wł.',{on,n:rows.length}) : count,rows.length && itemsByKey.size ? count : '',[],on > 0);
     } else if (hero !== 'none' && showCopy) {
       this.setHTML(`#${key}-scene-copy`,`<strong class="page-scene-value">${escapeHTML(text)}</strong>`);
@@ -4070,7 +4277,7 @@ class AuraDomu extends HTMLElement {
   }
   // sekcja Pokoje na Domu jako blok trybiku „Dostosuj” (klucz home:rooms): da się ją ukryć i przywrócić z listy ukrytych kafelków
   homeRoomsBlock(rooms,named,editing = this.tabEdit === 'home') {
-    const pick = strList(this.uiPrefs().home_rooms), pool = named.length ? named : rooms;
+    const pick = this.homeRoomPrefs(), pool = named.length ? named : rooms;
     const picked = pick.length ? pick.map(id=>pool.find(r=>String(r.id) === id)).filter(Boolean) : pool;
     const html = `<div class="section-head"><h2>${T('Pokoje')}</h2><button class="quiet" data-go="rooms">${T('Wszystkie pokoje')}</button></div><div class="rooms" id="home-rooms">${this.roomTiles(picked.length ? picked : pool)}</div>`;
     const sg = this.tabStackItems('home',[{key:'home:rooms',label:T('Pokoje'),html}],{editing});
@@ -4211,11 +4418,11 @@ class AuraDomu extends HTMLElement {
     if (!specialId(id) || !OWN_TABS.includes(tab) || !def) return null;
     const item = this.renderSpecialTile(instance,{tab,id,editing:this.tabEdit === tab});
     if (!item) return null;
-    return {key:'tile:' + id,editable:!!def.editor,label:def.label(instance.options),html:item.html,wide:item.wide === true,special:true};
+    return {key:'tile:' + id,editable:!!def.editor,label:def.label(instance.options,this),html:item.html,wide:item.wide === true,special:true};
   }
   editSpecialTile(tab,op,id,payload = {}) {
     const fail = reason=>({ok:false,reason});
-    if (this.ui.page !== tab || this.tabEdit !== tab || !OWN_TABS.includes(tab) || !this.ownTabs()[tab]) return fail('context');
+    if (!this.canEditOwnTabs() || this.ui.page !== tab || this.tabEdit !== tab || !OWN_TABS.includes(tab) || !this.ownTabs()[tab]) return fail('context');
     const tc = this.tabCustom(tab), special = {...tc.special}, adding = op === 'add';
     const current = specialId(id) && special[id];
     if (!adding && !specialTileType(current?.type)) return fail('missing');
@@ -4252,10 +4459,13 @@ class AuraDomu extends HTMLElement {
       delete special[id];
     } else return fail('operation');
     const tiles = cleanTabTileEntry({...tc,special},false,true);
-    const user = this.ensureStore().user, next = {...user.own[tab]};
+    const shared = this.sharedArea('customTabs'), user = !shared && this.ensureStore().user;
+    const next = {...(shared || user.own)[tab]};
     if (tiles) next.tiles = tiles; else delete next.tiles;
-    if ((adding || op === 'update') && new TextEncoder().encode(JSON.stringify({...user,own:{...user.own,[tab]:next}})).length > 512e3) return fail('size');
-    this.ownSave(q=>{ q.own[tab] = next; });
+    const value = shared ? {...this.activeSharedDraft().sections,customTabs:{...shared,[tab]:next}}
+      : {...user,own:{...user.own,[tab]:next}};
+    if ((adding || op === 'update') && new TextEncoder().encode(JSON.stringify(value)).length > 512e3) return fail('size');
+    if (!this.ownSave(q=>{ q.own[tab] = next; })) return fail('context');
     return {ok:true,id};
   }
   // #191: a custom tab with own headers is one list: tiles without a header on top, then each header with its tiles.
@@ -4277,7 +4487,7 @@ class AuraDomu extends HTMLElement {
   // add, rename, remove and move headers; move tiles between groups. Saved with the tab on the HA account.
   ownSepEdit(tab,act,key,val,step = 1) {
     if (typeof key === 'string' && key.startsWith('tile:') && !this.canMoveSpecial(tab,key)) return false;
-    if (!OWN_TABS.includes(tab) || !this.ownTabs()[tab]) return false;
+    if (!OWN_TABS.includes(tab) || !this.ownTabs()[tab] || !this.canEditOwnTabs()) return false;
     const tc = this.tabCustom(tab), groups = this.ownLayout(tab), skey = g => g.sep ? `sep:${g.sep.id}` : '';
     let sep = tc.sep.map(x=>({...x})), hide = [...tc.hide];
     const shown = i => i === 0 || !hide.includes(skey(groups[i]));
@@ -4309,7 +4519,12 @@ class AuraDomu extends HTMLElement {
     } else if (act === 'prev' || act === 'next') {
       if (ti < 0) return false;
       const list = groups[ti].keys, i = list.indexOf(key), d = act === 'prev' ? -1 : 1;
-      const slots = list.map((k,j)=>k.startsWith('tile:') && (hide.includes(k) || !specialTileType(tc.special[k.slice(5)].type)) ? -1 : j).filter(j=>j >= 0);
+      const shared = this.sharedArea('customTabs');
+      const slots = list.flatMap((k,j)=>{
+        const visible = k.startsWith('tile:') ? !hide.includes(k) && specialTileType(tc.special[k.slice(5)].type) :
+          !shared || !hide.includes(k) && this.ownTileReadable(k.slice(4));
+        return visible ? [j] : [];
+      });
       const at = slots.indexOf(i);
       if (!shown(ti) || at < 0) return false;
       const atEdge = d < 0 ? at === 0 : at === slots.length - 1;
@@ -4329,18 +4544,19 @@ class AuraDomu extends HTMLElement {
       groups[to].keys.push(key);
     } else return false;
     const order = groups.flatMap(g=>g.sep ? [`sep:${g.sep.id}`,...g.keys] : g.keys);
-    this.ownSave(q=>{
+    return this.ownSave(q=>{
       const t = {...q.own[tab]}, cur = cleanTabTileEntry(t.tiles,false,true) || {};
       const next = cleanTabTileEntry({...cur,order,hide,sep},false,true);
       if (!sep.length && next) delete next.sep;
       if (next) t.tiles = next; else delete t.tiles;
       q.own[tab] = t;
     });
-    return true;
   }
   ownSepBody(tab,tc,editing,groups = this.ownLayout(tab),items = new Map(),hidden = []) {
     const hiddenSeps = [...hidden];
-    for (const g of groups) g.keys = g.keys.filter(k=>!k.startsWith('tile:') || items.has(k));
+    const shared = this.sharedArea('customTabs');
+    for (const g of groups) g.keys = g.keys.filter(k=>k.startsWith('tile:') ? items.has(k) :
+      !shared || !tc.hide.includes(k) && this.ownTileReadable(k.slice(4)));
     const vis = groups.filter((g,i)=>{
       if (i && tc.hide.includes(`sep:${g.sep.id}`)) { hiddenSeps.push({key:`sep:${g.sep.id}`,label:g.sep.name}); return false; }
       return true;
@@ -4348,8 +4564,8 @@ class AuraDomu extends HTMLElement {
     // headers count as places for the arrows: the last tile above an empty group can still move into it
     const keys = vis.flatMap(g=>g.sep ? [`sep:${g.sep.id}`,...g.keys] : g.keys), t = escapeHTML(tab);
     const tile = k => {
-      const id = k.slice(4), r = !items.has(k) && this.row(id);
-      const it = items.get(k) || {key:k,label:r ? this.labelFor(r) : id,html:this.ownEntityTile(id),custom:true};
+      const id = k.slice(4);
+      const it = items.get(k) || {key:k,label:this.ownTileLabel(tab,id),html:this.ownEntityTile(id,tab),custom:true};
       return editing ? this.wrapEditableTile(tab,it,keys.indexOf(k),keys.length,keys,{moveTo:true}) : it.html;
     };
     let body = editing ? this.tabEditTools(tab,hiddenSeps) : '';
@@ -4382,7 +4598,7 @@ class AuraDomu extends HTMLElement {
     const resetLabel = tab === 'home' ? T('Przywróć układ kafelków') : OWN_TABS.includes(tab) ? T('Wyczyść zakładkę') : T('Przywróć domyślne');
     const tc = this.tabCustom(tab), hasCustom = Boolean(tc.order.length || tc.hide.length || tc.show.length || tc.add.length || tc.noarea || tc.noforecast);
     const fcBtn = tab === 'home' && this.config?.home_forecast !== false ? `<button class="mini" data-act="tab-forecast" data-val="home" aria-pressed="${this.homeForecastOn()}">${icon('weather')}${escapeHTML(T('Prognoza na 5 dni'))}</button>` : '';
-    return `<div class="edit-tools"><p class="edit-hint">${escapeHTML(T('Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.'))}</p>
+    return `<div class="edit-tools"><p class="edit-hint">${escapeHTML(T(OWN_TABS.includes(tab) && this.sharedArea('customTabs') ? 'Podgląd tylko w tej sesji. Użyj zwykłych ustawień.' : 'Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.'))}</p>
       <div class="device-actions"><button class="mini" data-act="tab-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${OWN_TABS.includes(tab) && tc.sep.length < 20 ? `<button class="mini" data-act="own-sep-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj nagłówek'))}</button>` : ''}${fcBtn}${this.sectionReset(tab)}${tc.add.length && !OWN_TABS.includes(tab) ? `<button class="mini" data-act="tab-area" data-val="${escapeHTML(tab)}" aria-pressed="${!tc.noarea}">${icon('rooms')}${escapeHTML(T(tc.noarea ? 'Pokaż nazwy obszarów' : 'Ukryj nazwy obszarów'))}</button>` : ''}${(tc.special || hasCustom && !OWN_TABS.includes(tab)) ? `<button class="mini" data-act="tab-reset" data-val="${escapeHTML(tab)}">${icon('arrow')}${escapeHTML(resetLabel)}</button>` : ''}<button class="mini" data-act="tab-edit" data-val="${escapeHTML(tab)}">${escapeHTML(T('Zakończ'))}</button></div>
       ${hiddenItems.length ? `<p class="note-line">${escapeHTML(T('Ukryte kafelki'))}</p><div class="device-actions">${hiddenItems.map(it=>`<button class="mini" data-act="tab-tile-show" data-tab="${escapeHTML(tab)}" data-val="${escapeHTML(it.key)}">+ ${escapeHTML(it.label)}</button>`).join('')}</div>` : ''}</div>`;
   }
@@ -4399,13 +4615,16 @@ class AuraDomu extends HTMLElement {
       <button class="round" data-act="tab-tile-down" data-tab="${t}" data-val="${k}" data-order="${grp}" aria-label="${dnLbl}" ${index === total - 1 ? 'disabled' : ''}>▶</button>${total > 2 ? `
       <button class="round" data-act="tab-tile-row-up" data-tab="${t}" data-val="${k}" data-order="${grp}" aria-label="${upLbl}" ${index === 0 ? 'disabled' : ''}>▲</button>
       <button class="round" data-act="tab-tile-row-down" data-tab="${t}" data-val="${k}" data-order="${grp}" aria-label="${dnLbl}" ${index === total - 1 ? 'disabled' : ''}>▼</button>` : ''}`;
+    const sharedEntity = item.custom && OWN_TABS.includes(tab) && this.sharedArea('customTabs');
+    const removeLabel = escapeHTML(T('Usuń: {n}',{n:item.label}));
     return `<div class="tile-edit-item${cls}">${item.html}<div class="tile-edit-bar"><span>${escapeHTML(item.label)}</span>
       ${arrows}${item.action ? `<button class="mini" data-act="sec-action-edit" data-id="${escapeHTML(item.key.slice(4))}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Edytuj: {n}',{n:item.label}))}">${icon('settings')}${escapeHTML(T('Edytuj'))}</button>` : item.custom && item.key.startsWith('ent:') ? `
-      <button class="mini" data-act="edit" data-id="${escapeHTML(item.key.slice(4))}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Chipy: {n}',{n:item.label}))}">${icon('settings')}${escapeHTML(T('Chipy'))}</button>` : ''}${moveTo ? `
+      <button class="mini" data-act="edit" data-id="${escapeHTML(item.key.slice(4))}"${OWN_TABS.includes(tab) ? ` data-tab="${t}"` : ''} aria-haspopup="dialog" aria-label="${escapeHTML(T('Chipy: {n}',{n:item.label}))}">${icon('settings')}${escapeHTML(T('Chipy'))}</button>` : ''}${moveTo ? `
       <button class="mini" data-act="own-sep-moveto" data-tab="${t}" data-val="${k}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Przenieś: {n}',{n:item.label}))}">${escapeHTML(T('Przenieś do…'))}</button>` : ''}
       ${item.special && item.editable ? `<button class="mini" data-act="special-edit" data-tab="${t}" data-val="${k}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Edytuj: {n}',{n:item.label}))}">${escapeHTML(T('Edytuj'))}</button>` : ''}
       ${item.special ? `<button class="mini" data-act="special-remove" data-tab="${t}" data-val="${k}" aria-label="${escapeHTML(T('Usuń: {n}',{n:item.label}))}">${escapeHTML(T('Usuń'))}</button>` : ''}
-      <button class="mini" data-act="tab-tile-hide" data-tab="${t}" data-val="${k}" aria-label="${escapeHTML(T(item.custom ? 'Usuń: {n}' : 'Ukryj: {n}',{n:item.label}))}">${escapeHTML(T(item.custom ? 'Usuń' : 'Ukryj'))}</button></div></div>`;
+      ${sharedEntity ? `<button class="mini" data-act="tab-tile-remove" data-tab="${t}" data-val="${k}" aria-label="${removeLabel}">${escapeHTML(T('Usuń'))}</button>` : ''}
+      <button class="mini" data-act="tab-tile-hide" data-tab="${t}" data-val="${k}" aria-label="${escapeHTML(T(item.custom && !sharedEntity ? 'Usuń: {n}' : 'Ukryj: {n}',{n:item.label}))}">${escapeHTML(T(item.custom && !sharedEntity ? 'Usuń' : 'Ukryj'))}</button></div></div>`;
   }
   customEntityTile(id,{hideArea = false} = {}) {
     const row = this.row(id);
@@ -4667,7 +4886,7 @@ class AuraDomu extends HTMLElement {
   agendaSourceAvailable(id) {
     const reg = this._hass?.entities?.[id];
     return available(this._hass?.states?.[id]) && !reg?.hidden && !reg?.hidden_by && !reg?.disabled_by &&
-      !this.prefs().entities[id]?.hidden;
+      !this.layoutPrefs('entities')[id]?.hidden;
   }
   armSaver() {
     clearTimeout(this.saverTimer);
@@ -5018,8 +5237,9 @@ class AuraDomu extends HTMLElement {
     });
     this.root.addEventListener('change', ev => {
       if (ev.target.matches('.hp-time') && /^\d\d:\d\d/.test(ev.target.value)) { const o = this.hpTarget(ev.target.dataset.room || ''); if (o) o[ev.target.dataset.k] = ev.target.value.slice(0,5); return; }
-      if (ev.target.matches('.ed-name')) { const v = ev.target.value.trim(); this.editEntity(ev.target.dataset.id,o=>{ if (v) o.name = v; else delete o.name; }); return; }
+      if (ev.target.matches('.ed-name')) { const v = ev.target.value.trim(); this.editTilePresentation(ev.target.dataset.id,o=>{ if (v) o.name = v; else delete o.name; },true); return; }
       if (ev.target.matches('.prefs-file-in')) { void this.readPrefsFile(ev.target); return; }
+      if (ev.target.matches('.shared-backup-file')) { void this.readSharedDashboardFile(ev.target); return; }
       if (ev.target.matches('[data-peak-field]')) { this.savePeakField(ev.target); return; }
       if (ev.target.matches('.bin-kind-name')) { this.setBinKind(ev.target.dataset.key,'name',ev.target.value.trim().slice(0,40)); return; }
       if (this.editMode && this.ui.page === 'room') return;
@@ -5211,7 +5431,7 @@ class AuraDomu extends HTMLElement {
     const byId = new Map();
     const vehicles = this.vehicleDevices(registry,devices);
     this.vehicleDevs = vehicles;
-    const E = this.prefs().entities;
+    const E = this.layoutPrefs('entities');
     this.camGroups = new Map();
     // żarówki należące do grupy świateł: ukryte, gdy włączono to w Ustawieniach (grupa zostaje)
     const groupHide = this.roomPrefs('@options').group_members === true ? new Set(Object.values(hass.states || {})
@@ -5259,7 +5479,7 @@ class AuraDomu extends HTMLElement {
     this.auto = this.buildAuto(areas,registry,byId);
     const own = Array.isArray(this.config?.rooms);
     // puste obszary HA wchodzą jako pokoje dopiero wtedy, gdy ktoś przeniósł do nich urządzenie
-    const target = new Set(Object.values(this.prefs().entities).filter(o=>isObj(o) && o.room != null && !o.hidden).map(o=>String(o.room)));
+    const target = new Set(Object.values(E).filter(o=>isObj(o) && o.room != null && !o.hidden).map(o=>String(o.room)));
     const roomsCfg = own ? this.withAutoSockets(this.config.rooms,areas) : [...this.auto.rooms,...this.auto.spare.filter(r=>target.has(String(r.id)))];
     const editedRooms = roomsCfg.length ? this.applyRoomPrefs(roomsCfg.filter(r=>r && r.id && !r.link && !r.hidden),byId) : [];
     if (!own && this.virtualStorageKey === this.virtualDashboardKey() && this.virtualDefinitions) {
@@ -5365,8 +5585,12 @@ class AuraDomu extends HTMLElement {
   }
 
   /* ---------- Entity Manager: ustawienia jednej encji i czujników pokoju (tylko w Aura domu, nie w HA) ---------- */
-  editEntity(id,change) {
+  editEntity(id,change,layout = false) {
     if (!id) return;
+    if (layout && this.editSharedArea('entities',entries=>{
+      if (!sharedEntityId(id) || !Object.hasOwn(this._hass?.states || {},id)) return;
+      this.editLayoutEntry(entries,id,change);
+    })) return;
     this.setPrefs(p=>{
       const o = isObj(p.entities[id]) ? {...p.entities[id]} : {};
       change(o);
@@ -5467,7 +5691,7 @@ class AuraDomu extends HTMLElement {
       return {title:T('Zewnętrzny głośnik'),value,options,search:true,back:`.media-open[data-id="${CSS.escape(id)}"]`};
     }
     if (kind === 'chip') {
-      const taken = new Set([id,...(this.prefs().entities[id]?.chips || []).map(c=>c.e)]);
+      const taken = new Set([id,...(this.tilePresentation(id)?.chips || []).map(c=>c.e)]);
       const rows = this.getModel().rows.filter(r=>!taken.has(r.id)).sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,1500);
       return {title:T('Dodaj chip'),value:'',search:true,options:this.pickerList(rows,r=>[available(r) ? this.stateText(r) : '',r.id].filter(Boolean).join(' · '))};
     }
@@ -5481,8 +5705,8 @@ class AuraDomu extends HTMLElement {
     }
     if (kind === 'ui') {
       const U = this.uiPrefs(), rows = this.getModel().rows.filter(r=>!r.hidden), byName = (a,b)=>collator.compare(this.labelFor(a),this.labelFor(b));
-      const save = list => this.setPrefs(q=>{ if (list.length) q.ui[id] = list; else delete q.ui[id]; });
-      const multi = (title,options,max = 30) => ({title:T(title),multi:true,selected:strList(U[id]).filter(v=>options.some(([o])=>o === v)),options,max,save});
+      const save = list => id === 'home_rooms' ? this.setHomeRoomPrefs(list) : this.setPrefs(q=>{ if (list.length) q.ui[id] = list; else delete q.ui[id]; });
+      const multi = (title,options,max = 30) => ({title:T(title),multi:true,selected:(id === 'home_rooms' ? this.homeRoomPrefs() : strList(U[id])).filter(v=>options.some(([o])=>o === v)),options,max,save});
       // duże instalacje: dużo pozycji (wyszukiwarka w oknie wyboru), żeby np. pomocnik na „W” nie wypadł z listy
       const ents = test => rows.filter(test).sort(byName).slice(0,1500);
       const entLabelOf = e => { const r = this.row(e); return r ? this.labelFor(r) : e; };
@@ -5496,7 +5720,17 @@ class AuraDomu extends HTMLElement {
         const ent = id.slice(5);
         return {title:`${T('Ikona')}: ${entLabelOf(ent)}`,value:U.quick_icons?.[ent] || '',options:[['',T('Automatycznie')],...QUICK_ICONS.map(([g,l])=>[g,T(l)])]};
       }
-      if (id === 'people') return multi('Domownicy',this.pickerList(ents(r=>r.domain === 'person')));
+      if (id === 'people') {
+        const people = this.sharedArea('people');
+        if (people) {
+          const options = this.pickerList(this.getModel().rows.filter(r=>r.domain === 'person'),r=>r.id);
+          const known = new Set(options.map(([id])=>id)), hidden = people.hidden || [];
+          const retained = hidden.filter(id=>!known.has(id));
+          return {title:`${T('Domownicy')} · ${T('Ukryj')}`,multi:true,options,selected:hidden.filter(id=>known.has(id)),
+            max:30 - retained.length,save:ids=>this.editSharedArea('people',draft=>{ draft.hidden = [...retained,...ids]; })};
+        }
+        return multi('Domownicy',this.pickerList(ents(r=>r.domain === 'person')));
+      }
       if (id === 'pets') return multi('Zwierzęta',this.pickerList(ents(r=>['device_tracker','person'].includes(r.domain) || r.domain === 'binary_sensor' && r.attrs.device_class === 'presence'),
         r=>r.domain === 'binary_sensor' ? (r.state === 'on' ? T('W domu') : r.state === 'off' ? T('Na zewnątrz') : T('Brak odczytu')) : this.personWhere(r)),10);
       if (id === 'calendars' || id === 'bins_calendar') {
@@ -5587,7 +5821,7 @@ class AuraDomu extends HTMLElement {
     }
     const row = kind === 'room' ? this.row(id) : null;
     if (!row) return null;
-    const own = this.prefs().entities[id], m = this.getModel(), rooms = Array.isArray(this.config?.rooms) ? m.roomsCfg : [...m.roomsCfg,...(this.auto?.spare || []).filter(r=>!m.roomsCfg.some(x=>String(x.id) === String(r.id)))].sort((a,b)=>collator.compare(String(a.name),String(b.name)));
+    const own = this.layoutPrefs('entities')[id], m = this.getModel(), rooms = Array.isArray(this.config?.rooms) ? m.roomsCfg : [...m.roomsCfg,...(this.auto?.spare || []).filter(r=>!m.roomsCfg.some(x=>String(x.id) === String(r.id)))].sort((a,b)=>collator.compare(String(a.name),String(b.name)));
     const auto = this.placeNeeds(row) === 'room' ? T('Wybierz pokój…') : `${T('Automatycznie')} (${this.displayText(this.haAreaName(id))})`;
     const value = isObj(own) && own.room != null && rooms.some(r=>String(r.id) === String(own.room)) ? String(own.room) : '';
     return {title:T('Pokój'),value,options:[['',auto],...rooms.map(r=>[String(r.id),String(this.displayText(r.name || r.id))])]};
@@ -5657,20 +5891,28 @@ class AuraDomu extends HTMLElement {
       setTimeout(()=>{ if (this.isConnected && this.ui.page === 'settings' && !this.shadowRoot.activeElement) this.$('.lang-pick')?.focus({preventScroll:true}); },120);
     }
     if (pick.kind === 'program' && val) void this.call(pick.id,'select','select_option',{entity_id:pick.id,option:val},'Nie udało się zmienić trybu.');
-    if (pick.kind === 'room') this.editEntity(pick.id,o=>{ if (val) o.room = val; else delete o.room; });
+    if (pick.kind === 'room') this.editEntity(pick.id,o=>{ if (val) o.room = val; else delete o.room; },true);
     if (pick.kind === 'media') {
-      this.editEntity(pick.id,o=>{
-        if (val === 'hide') { o.hidden = true; return; }
-        if (o.hidden === true) delete o.hidden;
-        if (val) o.kind = val; else if (MEDIA_KINDS.includes(o.kind)) delete o.kind;
-      });
-      if (val === 'hide' && this.mediaPins().includes(pick.id)) this.toggleMediaPin(pick.id);
+      const sharedVisibility = this.sharedArea('entities') || this.activeSharedDraft()?.base?.enabled && this.activeSharedDraft().base.sections.entities;
+      if (sharedVisibility) {
+        if (val === 'hide' || this.layoutPrefs('entities')[pick.id]?.hidden === true) {
+          this.editEntity(pick.id,o=>{ if (val === 'hide') o.hidden = true; else delete o.hidden; },true);
+        }
+        if (val !== 'hide') this.editEntity(pick.id,o=>{ if (val) o.kind = val; else delete o.kind; });
+      } else {
+        this.editEntity(pick.id,o=>{
+          if (val === 'hide') { o.hidden = true; return; }
+          if (o.hidden === true) delete o.hidden;
+          if (val) o.kind = val; else if (MEDIA_KINDS.includes(o.kind)) delete o.kind;
+        });
+      }
+      if (val === 'hide' && !sharedVisibility && !this.sharedArea('home') && this.mediaPins().includes(pick.id)) this.toggleMediaPin(pick.id);
     }
     if (pick.kind === 'media_audio' && this.playerRow(pick.id) && (!val || val === pick.id || this.playerAudioOptions(this.playerRow(pick.id)).some(r=>r.id === val))) {
       this.editEntity(pick.id,o=>{ if (val) o.media_audio = val; else delete o.media_audio; });
     }
     if (pick.kind === 'devicon') this.editEntity(pick.id,o=>{ if (val) o.icon = val; else delete o.icon; });
-    if (pick.kind === 'chip' && val && ENTITY_REF.test(val) && !val.includes('#')) this.editEntity(pick.id,o=>{ const now = Array.isArray(o.chips) ? o.chips.filter(c=>c.e !== val) : []; if (now.length < 3) o.chips = [...now,{e:val}]; });
+    if (pick.kind === 'chip' && val && ENTITY_REF.test(val) && !val.includes('#')) this.editTilePresentation(pick.id,o=>{ const now = Array.isArray(o.chips) ? o.chips.filter(c=>c.e !== val) : []; if (now.length < 3) o.chips = [...now,{e:val}]; });
     if (pick.kind === 'sockpow') this.editEntity(pick.id,o=>{ if (val) o.power = val; else delete o.power; });
     if (pick.kind === 'ui' && /^bin(?:icon|col):/.test(pick.id)) this.setBinKind(pick.id.slice(pick.id.indexOf(':') + 1),pick.id.startsWith('bincol:') ? 'color' : 'icon',val);
     else if (pick.kind === 'ui' && pick.id.startsWith('icon:')) this.setPrefs(q=>{ const m = {...(isObj(q.ui.quick_icons) ? q.ui.quick_icons : {})}, e = pick.id.slice(5); if (val) m[e] = val; else delete m[e]; if (Object.keys(m).length) q.ui.quick_icons = m; else delete q.ui.quick_icons; });
@@ -5696,7 +5938,7 @@ class AuraDomu extends HTMLElement {
   /* ---------- multimedia: rodzaj, chowanie, przypinanie na Domu ---------- */
   // {row, type, auto, manual, hidden, autoHide}: rodzaj z modelu i nazwy, potem typ z HA; ręczny wybór (kind) i chowanie z ustawień Aura
   mediaInfo(row) {
-    const reg = this._hass?.entities?.[row.id] || {}, dev = this._hass?.devices?.[reg.device_id] || {}, own = this.prefs().entities[row.id];
+    const reg = this._hass?.entities?.[row.id] || {}, dev = this._hass?.devices?.[reg.device_id] || {}, own = this.layoutPrefs('entities')[row.id];
     const text = fold(`${row.name} ${row.id.split('.')[1]} ${dev.name_by_user || ''} ${dev.name || ''} ${dev.model || ''} ${dev.manufacturer || ''}`);
     const dc = row.attrs.device_class;
     const auto = MEDIA_RULES.find(([,re])=>re.test(text))?.[0] || (dc === 'tv' ? 'tv' : dc === 'speaker' ? 'speaker' : dc === 'receiver' ? 'receiver' : 'other');
@@ -5716,16 +5958,18 @@ class AuraDomu extends HTMLElement {
     });
   }
   // przyciski na Domu: wybór tego ekranu, domyślnie `media_pins` z konfiguracji; tylko widoczne odtwarzacze, najwyżej 3
-  mediaPins() {
+  mediaPins(personal = false) {
     let v = null;
     try { v = JSON.parse(localStorage.getItem('aura-domu:mediapins') || 'null'); } catch {}
     const ok = new Set(this.mediaRows().filter(m=>!m.hidden).map(m=>m.row.id));
-    const list = Array.isArray(v) ? v : Array.isArray(this.config?.media_pins) ? this.config.media_pins : [];
+    const home = !personal && this.sharedArea('home');
+    const list = home ? home.pins || [] : Array.isArray(v) ? v : Array.isArray(this.config?.media_pins) ? this.config.media_pins : [];
     return [...new Set(list.filter(id=>typeof id === 'string' && ok.has(id)))].slice(0,MEDIA_PINS);
   }
   toggleMediaPin(id) {
     const list = this.mediaPins(), i = list.indexOf(id);
     if (i >= 0) list.splice(i,1); else if (list.length < MEDIA_PINS && this.mediaRows().some(m=>m.row.id === id && !m.hidden)) list.push(id); else return;
+    if (this.editSharedArea('home',home=>{ home.pins = list; })) return;
     try { localStorage.setItem('aura-domu:mediapins',JSON.stringify(list)); } catch {}
     this.queue();
   }
@@ -5793,7 +6037,7 @@ class AuraDomu extends HTMLElement {
         ${artwork}<span>${escapeHTML(title)}</span></button>${cmd ? chip : ''}</span>`;
     }).join('');
   }
-  mediaCard(m,pins) {
+  mediaCard(m,pins,{editing = this.tabEdit === 'media',manage = true} = {}) {
     const row = m.row, id = escapeHTML(row.id), sf = Number(row.attrs.supported_features) || 0, has = bit=>(sf & bit) > 0, on = this.mediaOn(row), playing = row.state === 'playing';
     const writable = this.mediaWritable(row), audio = this.mediaStepTarget(row), vol = audio ? this.mediaVol(audio) : null;
     const b = (cmd,label,glyph) => `<button class="round" data-act="media-shortcut" data-cmd="${cmd}" data-id="${id}" aria-label="${escapeHTML(T(label))}" ${this.pending.has(`${row.id}:${cmd}`) || !available(row) ? 'disabled' : ''}>${icon(glyph)}</button>`;
@@ -5809,12 +6053,12 @@ class AuraDomu extends HTMLElement {
     const power = writable && has(on ? MF.off : MF.on) ? b(on ? 'turn_off' : 'turn_on',on ? 'Wyłącz' : 'Włącz','power') : '';
     const controls = `${playback ? `<div class="media-ctl-group">${playback}</div>` : ''}${volume || power ? `<div class="media-ctl-group">${volume}${power}</div>` : ''}`;
     const pinLabel = escapeHTML(T(pinned ? 'Przypięte' : 'Przypnij do Domu'));
-    const title = this.tabEdit === 'media' ? `<span class="entity-name">${name}</span>`
+    const title = editing ? `<span class="entity-name">${name}</span>`
       : `<button class="entity-name media-open" data-act="media-open" data-id="${id}" aria-haspopup="dialog">${name}${icon('arrow')}</button>`;
     return `<article class="media-card" data-playing="${playing}" data-on="${on}"><div class="media-head"><span class="entity-icon">${icon(MEDIA_GLYPH[m.type])}</span><span class="media-text">${title}<span class="entity-state">${escapeHTML(this.stateText(row))}</span>
-      <button class="media-kind" data-act="media-kind" data-id="${id}" aria-haspopup="dialog">${T(m.manual ? 'Wybrano' : 'Wykryto')}: <b>${escapeHTML(T(MEDIA_LABEL[m.type]))}</b></button></span>
-      <button class="mini media-pin" data-act="media-pin" data-id="${id}" aria-pressed="${pinned}" aria-label="${pinLabel}" title="${pinLabel}" ${!pinned && pins.length >= MEDIA_PINS ? 'disabled' : ''}>${icon('pin')}</button></div>
-      <div class="media-ctl">${controls}</div></article>`;
+      ${manage ? `<button class="media-kind" data-act="media-kind" data-id="${id}" aria-haspopup="dialog">${T(m.manual ? 'Wybrano' : 'Wykryto')}: <b>${escapeHTML(T(MEDIA_LABEL[m.type]))}</b></button>` : ''}</span>
+      ${manage ? `<button class="mini media-pin" data-act="media-pin" data-id="${id}" aria-pressed="${pinned}" aria-label="${pinLabel}" title="${pinLabel}" ${!pinned && pins.length >= MEDIA_PINS ? 'disabled' : ''}>${icon('pin')}</button>` : ''}</div>
+      ${manage || !editing ? `<div class="media-ctl">${controls}</div>` : ''}</article>`;
   }
   playerRow(id) {
     if (this.tabEdit && this.tabEdit === this.ui.page) return;
@@ -5956,7 +6200,7 @@ class AuraDomu extends HTMLElement {
       !entry.hidden && !entry.hidden_by && !entry.disabled_by);
     if (matches.length !== 1) return;
     const [id,entry] = matches[0];
-    if (!available(states[id]) || states[id].state !== 'on' || this.prefs().entities[id]?.hidden || this.readOnly(id)) return;
+    if (!available(states[id]) || states[id].state !== 'on' || this.layoutPrefs('entities')[id]?.hidden || this.readOnly(id)) return;
     return {id,domain:'remote',service:'send_command',field:'command',keys:TV_REMOTE_KEYS[entry.platform]};
   }
   renderPlayerRemote(row) {
@@ -6016,8 +6260,9 @@ class AuraDomu extends HTMLElement {
     const app = type === 'tv' && on && a.app_name;
     const title = on && (a.media_title || app);
     const artist = on && [a.media_artist,a.media_album_name,app && app !== title && app].filter(Boolean).join(' · ');
-    const controllable = Object.keys(actions).length > 0;
-    const compact = !on || row.state === 'idle' || !controllable || (!picture && !artist);
+    const remote = this.renderPlayerRemote(row);
+    const controllable = Boolean(remote) || Object.keys(actions).length > 0;
+    const compact = Boolean(remote) || !on || row.state === 'idle' || !controllable || (!picture && !artist);
     const device = icon(MEDIA_GLYPH[type]);
     const audio = this.playerAudio(row);
     const progress = on && mediaPosition(row) != null, vol = this.mediaVol(audio || row);
@@ -6037,16 +6282,16 @@ class AuraDomu extends HTMLElement {
       return `<div class="mp-choice"><span>${escapeHTML(T(title))}</span><button class="pick" data-cmd="player_choice" data-val="${cmd}" aria-label="${escapeHTML(T(title)+' · '+(current || T('Brak')))}" aria-haspopup="dialog">
         ${escapeHTML(current || T('Brak'))}</button></div>`;
     }).join('');
-    const html = `${picture && !compact ? `<img class="mp-backart" alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}
+    const html = `${picture && !compact && type !== 'tv' ? `<img class="mp-backart" alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}
       <div class="mp-head"><div class="mp-name" id="mp-name">${device}${escapeHTML(this.labelFor(row))}</div>${button('close','Zamknij','cross')}</div>
-      <div class="mp-panel"><div class="mp-art">${device}${picture ? `<img alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}</div>
+      ${remote}<div class="mp-panel">${type !== 'tv' || picture ? `<div class="mp-art">${device}${picture ? `<img alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}</div>` : ''}
       <div class="mp-info"><small>${escapeHTML(stl(row.state))}</small>
       ${title ? `<h2>${escapeHTML(title)}</h2>` : ''}${artist ? `<div class="mp-artist">${escapeHTML(artist)}</div>` : ''}
       ${!controllable ? `<div class="mp-artist">${T('Brak dostępnych elementów sterowania')}</div>` : ''}
       ${progress ? `<div class="mp-rail"><span></span>${range('media_seek','Pozycja',a.media_duration)}<span>${mediaTime(a.media_duration)}</span></div>` : ''}
       <div class="mp-keys">${button('shuffle_set','Odtwarzanie losowe','shuffle',!!a.shuffle)}${button('media_previous_track','Poprzedni','prev')}${button('media_play','Graj','play')}${button('media_pause','Wstrzymaj','pause')}${button('turn_on','Włącz','power')}${button('media_next_track','Następny','next')}${button('media_stop','Stop','stop')}${button('repeat_set',repeat,'repeat',a.repeat === 'one' || a.repeat === 'all',a.repeat === 'one' ? ' data-one' : '')}</div>
       ${audio ? `<small>${escapeHTML(this.labelFor(audio))}</small>` : ''}
-      ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>${choices ? `<div class="mp-choices">${choices}</div>` : ''}${this.renderPlayerRemote(row)}${type === 'tv' && this.playerAudioOptions(row).length ?
+      ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>${choices ? `<div class="mp-choices">${choices}</div>` : ''}${type === 'tv' && this.playerAudioOptions(row).length ?
       `<button class="mini" data-cmd="configure_audio">${escapeHTML(T('Zewnętrzny głośnik'))}</button>` : ''}`;
     const track = JSON.stringify([a.media_content_id,title]);
     const adjusting = p.adjusting?.dataset.cmd;
@@ -6058,6 +6303,7 @@ class AuraDomu extends HTMLElement {
       p.html = html;
       p.adjusting = null;
       dlg.toggleAttribute('data-compact',compact);
+      dlg.toggleAttribute('data-tv',type === 'tv');
       dlg.innerHTML = html;
       if (focus?.cmd) {
         const selector = '[data-cmd="'+CSS.escape(focus.cmd)+'"]' + (focus.val ? '[data-val="'+CSS.escape(focus.val)+'"]' : '');
@@ -6111,7 +6357,7 @@ class AuraDomu extends HTMLElement {
   mediaShow(id) {
     const m = this.mediaRows().find(x=>x.row.id === id);
     if (!m) return;
-    this.editEntity(id,o=>{ delete o.hidden; if (m.autoHide) o.hidden = false; });
+    this.editEntity(id,o=>{ delete o.hidden; if (m.autoHide) o.hidden = false; },true);
   }
 
   /* ---------- szybkie menu pokoju (koło): światła, temperatura, rolety; domyślnie wyłączone ---------- */
@@ -6306,7 +6552,7 @@ class AuraDomu extends HTMLElement {
     this.press = null;
   }
   openSpecialTileEditor(tab,id,type) {
-    if (!OWN_TABS.includes(tab) || !this.ownTabs()[tab] || this.ui.page !== tab || this.editing) return;
+    if (!this.canEditOwnTabs() || !OWN_TABS.includes(tab) || !this.ownTabs()[tab] || this.ui.page !== tab || this.editing) return;
     const tc = this.tabCustom(tab), expected = id && specialId(id) && tc.special?.[id];
     if (id && (!expected || !this.canMoveSpecial(tab,'tile:' + id))) return;
     if (!id && (!SPECIAL_TILE_CREATION_ENABLED || this.tabEdit !== tab && tc.add.length)) return;
@@ -6406,15 +6652,16 @@ class AuraDomu extends HTMLElement {
       if (act === 'ed-owntab-save') {
         keep();
         const key = ed.key, n = ed.name, isNew = !this.ownTabs()[key];
-        this.ownSave(q=>{
+        if (!this.ownSave(q=>{
           const t = {...q.own[key],icon:ed.icon || 'spark',hero:ed.hero || 'rooms'};
+          if (isNew && this.sharedArea('customTabs')) t.hidden = false;
           if (n) t.name = n; else delete t.name;
           if (ed.heroDark === 'asis') t.hero_dark = 'asis'; else delete t.hero_dark;
           if (ed.heroTextMode !== undefined) t.hero_text_mode = ed.heroTextMode;
           if (ed.heroText !== undefined) t.hero_text = ed.heroText;
           q.own[key] = t;
-        });
-        if (isNew) {
+        })) return;
+        if (isNew && !this.sharedArea('customTabs')) {
           // a slot deleted earlier may still be hidden on this screen: a new tab is always visible
           const prefs = this.tabPrefs();
           if (key in prefs) { delete prefs[key]; try { localStorage.setItem('aura-domu:tabs',JSON.stringify(prefs)); } catch {} }
@@ -6427,10 +6674,10 @@ class AuraDomu extends HTMLElement {
         const confirmation = this.localKey() + JSON.stringify(this.ownTabs()[ed.key]);
         if (ed.armDel !== confirmation) { keep(); ed.armDel = confirmation; this.renderEditor(); return; }
         const key = ed.key;
-        this.ownSave(q=>{
+        if (!this.ownSave(q=>{
           delete q.own[key];
           if (isObj(q.ui.tab_names) && key in q.ui.tab_names) { const m = {...q.ui.tab_names}; delete m[key]; if (Object.keys(m).length) q.ui.tab_names = m; else delete q.ui.tab_names; }
-        });
+        })) return;
         this.$('.aura-dialog').close();
         this.toast(T('Usunięto'));
         if (this.ui.page === key) this.navigate('settings');
@@ -6450,7 +6697,14 @@ class AuraDomu extends HTMLElement {
       return;
     }
     if (ed.type === 'tabname') {
-      if (act === 'ed-tabname') { const v = String(this.$('.tab-name')?.value || '').trim().slice(0,24); this.setPrefs(q=>{ const m = {...(isObj(q.ui.tab_names) ? q.ui.tab_names : {})}; if (v && v !== T(tabNames[ed.key])) m[ed.key] = v; else delete m[ed.key]; if (Object.keys(m).length) q.ui.tab_names = m; else delete q.ui.tab_names; }); this.$('.aura-dialog').close(); this.toast(T('Zapisano')); }
+      if (act === 'ed-tabname') {
+        const name = String(this.$('.tab-name')?.value || '').trim().slice(0,24);
+        const rename = names=>{ if (name && name !== T(tabNames[ed.key])) names[ed.key] = name; else delete names[ed.key]; };
+        if (!this.editSharedArea('navigation',navigation=>rename(navigation.names ||= {}))) {
+          this.setPrefs(q=>{ const names = {...q.ui.tab_names}; rename(names); if (Object.keys(names).length) q.ui.tab_names = names; else delete q.ui.tab_names; });
+        }
+        this.$('.aura-dialog').close();
+      }
       return;
     }
     if (ed.type === 'notices') {
@@ -6477,10 +6731,10 @@ class AuraDomu extends HTMLElement {
       return;
     }
     if (act === 'ed-hide') {
-      const own = this.prefs().entities[id]?.hidden, wrap = Boolean(this.wrappedHidden?.has(id));
+      const own = this.layoutPrefs('entities')[id]?.hidden, wrap = Boolean(this.wrappedHidden?.has(id));
       const now = Boolean(own) || wrap && own !== false, home = Boolean(this.ensureStore().system.entities[id]?.hidden);
       // głowica pod termostatem-nakładką (#93) jest schowana sama: „Pokaż” zapisuje hidden: false, „Ukryj” wraca do domyślnego
-      this.editEntity(id,o=>{ if (!now) { if (wrap) delete o.hidden; else o.hidden = true; } else if (home || wrap) o.hidden = false; else delete o.hidden; });
+      this.editEntity(id,o=>{ if (!now) { if (wrap) delete o.hidden; else o.hidden = true; } else if (home || wrap) o.hidden = false; else delete o.hidden; },true);
     }
     if (act === 'ed-central-heat' && this.row(id)?.domain === 'climate' && ['','yes','no'].includes(val)) {
       this.editEntity(id,o=>{ if (val) o.central_heat = val === 'yes'; else delete o.central_heat; });
@@ -6488,7 +6742,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'ed-kind') this.editEntity(id,o=>{ if (val) o.kind = val; else delete o.kind; });
     if (act === 'ed-ro') this.editEntity(id,o=>{ if (o.readonly) delete o.readonly; else o.readonly = true; });
     if (act === 'ed-preset') this.editEntity(id,o=>{ const n = Number(button.dataset.val), cur = Array.isArray(o.presets) ? o.presets : [...COVER_PRESETS]; if (button.dataset.val === 'reset') { delete o.presets; return; } const next = cur.includes(n) ? cur.filter(x=>x !== n) : cur.length >= 4 ? cur : [...cur,n]; o.presets = next.sort((a,b)=>a - b); });
-    if (['ed-chip-zero','ed-chip-warn','ed-chip-del','ed-chip-up'].includes(act)) this.editEntity(id,o=>{
+    if (['ed-chip-zero','ed-chip-warn','ed-chip-del','ed-chip-up'].includes(act)) this.editTilePresentation(id,o=>{
       const list = Array.isArray(o.chips) ? o.chips.map(c=>({...c})) : [], i = Number(val);
       if (!list[i]) return;
       if (act === 'ed-chip-del') list.splice(i,1);
@@ -6501,6 +6755,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'ed-vehicle') { const row = this.row(id); this.editEntity(id,o=>{ if (row?.vehicle) o.vehicle = false; else delete o.vehicle; }); }
     if (act === 'ed-stream') { const g = this.camGroupOf(id); if (g) this.setPrefs(p=>{ if (val) p.cameras[g.key] = val; else delete p.cameras[g.key]; }); if (val) this.editing = {...ed,id:val}; }
     if (act === 'ed-reset') {
+      if (this.editSharedArea('entities',entries=>{ delete entries[id]; })) return;
       const g = this.camGroupOf(id);
       this.setPrefs(p=>{ delete p.entities[id]; if (g) delete p.cameras[g.key]; });
       this.toast(T('Przywrócono ustawienia automatyczne.'));
@@ -6610,7 +6865,7 @@ class AuraDomu extends HTMLElement {
       return;
     }
     if (ed.type === 'tabname') {
-      const own = this.uiPrefs().tab_names?.[ed.key] || '';
+      const own = this.tabNamePrefs()[ed.key] || '';
       this.setHTML('.aura-dialog',`<h2>${escapeHTML(T('Nazwa zakładki'))}</h2><p class="ed-sub">${escapeHTML(T(tabNames[ed.key]))}</p><form class="tab-name-form"><input class="ed-input tab-name" maxlength="24" value="${escapeHTML(own)}" placeholder="${escapeHTML(T(tabNames[ed.key]))}" autocomplete="off"></form>
         <p class="note-line">${T('Zapis: Twoje konto HA, wszystkie urządzenia. Puste pole przywraca nazwę domyślną.')}</p>${foot(`<button class="mini" data-act="ed-tabname">${T('Zapisz')}</button>`)}`);
       return;
@@ -6660,16 +6915,25 @@ class AuraDomu extends HTMLElement {
     }
     const row = this.row(ed.id);
     if (!row) { dlg.close(); return; }
-    const own = this.prefs().entities[row.id] || {}, cover = row.domain === 'cover', toggle = toggleDomains.has(row.domain);
+    const own = this.layoutPrefs('entities')[row.id] || {};
+    const shared = ed.tab && this.sharedArea('customTabs');
+    const name = `<p class="note-line">${T('Nazwa w Aura domu')}</p><input class="ed-input ed-name" data-id="${escapeHTML(row.id)}" value="${escapeHTML(shared ? this.tilePresentation(row.id)?.name || '' : own.name || '')}" placeholder="${escapeHTML(row.name)}" maxlength="60" aria-label="${escapeHTML(T('Nazwa w Aura domu'))}">`;
+    if (ed.tab) {
+      if (!shared || !this.canEditOwnTabs() || !shared[ed.tab]?.tiles?.add?.includes(row.id)) { dlg.close(); return; }
+      this.setHTML('.aura-dialog',`<h2>${escapeHTML(this.ownTileLabel(ed.tab,row.id,row))}</h2>${name}
+        ${this.chipEditor(row.id,this.tilePresentation(row.id)?.chips)}${foot('')}`);
+      return;
+    }
+    const cover = row.domain === 'cover', toggle = toggleDomains.has(row.domain);
     const now = cover ? this.coverKindOf(row) : toggle ? row.kind || (this.isLight(row) ? 'light' : row.domain === 'switch' && isSocketName(row,this._hass?.devices?.[this._hass?.entities?.[row.id]?.device_id]) ? 'socket' : 'other') : row.vehicle ? 'vehicle' : '';
     const kinds = cover ? ['shade','awning','window','gate','door','damper','other'] : toggle ? (row.domain === 'switch' ? ['light','fan','socket','other'] : ['light','fan','other']) : [];
     const rooms = this.getModel().roomsCfg;
     const group = row.domain === 'camera' ? this.camGroupOf(row.id) : null, stream = group ? this.prefs().cameras[group.key] || '' : '';
-    const changed = isObj(this.prefs().entities[row.id]) || Boolean(stream);
+    const changed = this.sharedArea('entities') ? Object.hasOwn(this.sharedArea('entities'),row.id) : isObj(this.prefs().entities[row.id]) || Boolean(stream);
     const needs = this.placeNeeds(row);
     const hint = text => `<p class="ed-need" role="status">${escapeHTML(T(text))}</p>`;
     this.setHTML('.aura-dialog',`<h2>${escapeHTML(this.labelFor(row))}</h2><p class="ed-sub">${escapeHTML(row.id)}${now ? ` · ${escapeHTML(T('Rozpoznane: {k}',{k:T(KIND_LABEL[now] || now)}))}` : ''}</p>
-      <p class="note-line">${T('Nazwa w Aura domu')}</p><input class="ed-input ed-name" data-id="${escapeHTML(row.id)}" value="${escapeHTML(own.name || '')}" placeholder="${escapeHTML(row.name)}" maxlength="60" aria-label="${escapeHTML(T('Nazwa w Aura domu'))}">
+      ${name}
       ${this.canHeat(row) || own.central_heat != null ? `<p class="note-line">${T('Część centralnego ogrzewania')}</p><div class="modes">${btn('ed-central-heat',T('Automatycznie'),'',own.central_heat == null)}${btn('ed-central-heat',T('Tak'),'yes',own.central_heat === true)}${btn('ed-central-heat',T('Nie'),'no',own.central_heat === false)}</div>` : ''}
       ${kinds.length ? `<p class="note-line">${T('Kategoria')}</p><div class="modes">${btn('ed-kind',T('Automatycznie'),'',!row.kind)}${kinds.map(k=>btn('ed-kind',T(KIND_LABEL[k]),k,row.kind === k)).join('')}</div>${cover && now === 'vehicle' && row.kind ? hint('Części samochodu są zawsze chronione. Jeśli to nie jest część samochodu, wybierz „To nie jest samochód”.') : ''}${cover && ['gate','door'].includes(now) && row.kind && row.kind !== now ? hint('Dla bezpieczeństwa Aura nadal chroni to urządzenie jak bramę lub drzwi. Wskazuje na to Home Assistant albo konfiguracja karty. Jeśli to na pewno roleta, popraw klasę w Home Assistant, listę „locks” albo „type”.') : ''}${needs === 'kind' ? hint('Aura nie wie, czym jest to urządzenie. Wybierz kategorię „Światło” albo „Wentylator”, żeby pokazać je w pokoju.') : ''}` : ''}
       <p class="note-line">${T('Ikona')}</p>${this.pickButton('devicon','devicon-pick',row.id)}
@@ -6940,13 +7204,13 @@ class AuraDomu extends HTMLElement {
   // Ustawienia → Urządzenia w Aura: zmienione / ukryte / do sprawdzenia albo wyszukiwanie po nazwie
   renderDevList() {
     if (!this.$('#dev-list')) return;
-    const m = this.getModel(), P = this.prefs(), q = fold(this.devQuery || ''), mode = this.devFilter || 'changed';
+    const m = this.getModel(), entities = this.layoutPrefs('entities'), q = fold(this.devQuery || ''), mode = this.devFilter || 'changed';
     let list;
     if (q.length >= 2) list = m.rows.filter(r=>r.search.includes(q) || fold(r.alias || '').includes(q));
     else if (mode === 'hidden') list = m.rows.filter(r=>r.hidden);
     else if (mode === 'check') list = m.rows.filter(r=>!r.hidden && (r.domain === 'cover' && this.coverKindOf(r) === 'other' || r.vehicle && ['cover','climate','lock'].includes(r.domain) || this.placeNeeds(r)));
-    else list = m.rows.filter(r=>isObj(P.entities[r.id]));
-    const badges = r => { const o = P.entities[r.id] || {}; return [r.hidden && 'ukryte',o.name && 'nazwa',o.kind && 'kategoria',o.room != null && 'pokój',r.vehicle && 'samochód'].filter(Boolean).map(b=>`<span class="badge">${escapeHTML(T(b))}</span>`).join(''); };
+    else list = m.rows.filter(r=>isObj(entities[r.id]));
+    const badges = r => { const o = entities[r.id] || {}; return [r.hidden && 'ukryte',o.name && 'nazwa',o.kind && 'kategoria',o.room != null && 'pokój',r.vehicle && 'samochód'].filter(Boolean).map(b=>`<span class="badge">${escapeHTML(T(b))}</span>`).join(''); };
     const shown = list.slice(0,40);
     const empty = q.length >= 2 ? 'Brak wyników.' : {changed:'Nic tu jeszcze nie zmieniono.',hidden:'Brak ukrytych urządzeń.',check:'Nic do sprawdzenia.'}[mode];
     this.setHTML('#dev-list',shown.length ? shown.map(r=>`<button class="dev-row" data-act="edit" data-id="${escapeHTML(r.id)}"><b>${escapeHTML(this.labelFor(r))}${badges(r)}</b><small>${escapeHTML(r.id)} · ${escapeHTML(this.displayText(r.roomName))}</small></button>`).join('')
@@ -6969,11 +7233,15 @@ class AuraDomu extends HTMLElement {
   // pokoje: ukrycia, nazwy, kategorie, wybrany czujnik temperatury / wilgotności, przeniesienie albo dodanie encji
   // kolejność z Ustawień („Kolejność pokoi”): pokoje bez zapisanej pozycji zostają na swoich miejscach
   // ustawienia pokoi z konta HA: `rooms[<id>]`, piętra jako `@floor:<nazwa>`, opcje jako `@options`
-  roomPrefs(key) { const v = this.prefs().rooms[key]; return isObj(v) ? v : {}; }
+  roomPrefs(key) { const v = this.layoutPrefs('rooms')[key]; return isObj(v) ? v : {}; }
   roomOff(r) { return this.roomPrefs(String(r.id)).hidden === true || (r.floor != null && r.floor !== '' && this.roomPrefs(`@floor:${String(r.floor).slice(0,56)}`).hidden === true); }
-  toggleRoomPref(key,field = 'hidden') { this.setPrefs(p=>{ const o = {...(isObj(p.rooms[key]) ? p.rooms[key] : {})}; if (o[field] === true) delete o[field]; else o[field] = true; if (Object.keys(o).length) p.rooms[key] = o; else delete p.rooms[key]; }); }
+  toggleRoomPref(key,field = 'hidden') {
+    const toggle = o=>{ if (o[field] === true) delete o[field]; else o[field] = true; };
+    if (field === 'hidden' && sharedRoomId(key) && this.editSharedArea('rooms',entries=>this.editLayoutEntry(entries,key,toggle))) return;
+    this.setPrefs(p=>this.editLayoutEntry(p.rooms,key,toggle));
+  }
   sortRooms(list) {
-    const R = this.prefs().rooms, pos = r => isObj(R[String(r.id)]) && Number.isInteger(R[String(r.id)].pos) ? R[String(r.id)].pos : null;
+    const R = this.layoutPrefs('rooms'), pos = r => isObj(R[String(r.id)]) && Number.isInteger(R[String(r.id)].pos) ? R[String(r.id)].pos : null;
     if (!list.some(r=>pos(r) != null)) return list;
     return list.map((r,i)=>({r,i,p:pos(r) ?? i})).sort((a,b)=>a.p - b.p || a.i - b.i).map(x=>x.r);
   }
@@ -6985,12 +7253,14 @@ class AuraDomu extends HTMLElement {
     while (j >= 0 && j < list.length && floorOf(j) !== floorOf(i)) j += step;
     if (i < 0 || j < 0 || j >= list.length) return;
     [list[i],list[j]] = [list[j],list[i]];
-    this.setPrefs(p=>{ list.forEach((rid,k)=>{ p.rooms[rid] = {...(isObj(p.rooms[rid]) ? p.rooms[rid] : {}),pos:k}; }); });
+    const move = (entries,ids)=>ids.forEach((rid,k)=>this.editLayoutEntry(entries,rid,o=>{ o.pos = k; }));
+    if (sharedRoomId(id) && this.editSharedArea('rooms',entries=>move(entries,list.filter(sharedRoomId)))) return;
+    this.setPrefs(p=>move(p.rooms,list));
   }
   applyRoomPrefs(rooms,byId) {
-    const P = this.prefs(), live = id => byId.has(String(id).split('#')[0]);
+    const entities = this.layoutPrefs('entities'), live = id => byId.has(String(id).split('#')[0]);
     // żarówki z grup ukryte w Ustawieniach traktujemy jak ukryte ręcznie
-    const E = this.groupHidden?.size ? {...P.entities,...Object.fromEntries([...this.groupHidden].map(id=>[id,{...(isObj(P.entities[id]) ? P.entities[id] : {}),hidden:true}]))} : P.entities;
+    const E = this.groupHidden?.size ? {...entities,...Object.fromEntries([...this.groupHidden].map(id=>[id,{...entities[id],hidden:true}]))} : entities;
     this.hiddenByRoom = new Map();
     const out = rooms.map(r=>{
       const c = {...r};
@@ -7005,7 +7275,7 @@ class AuraDomu extends HTMLElement {
       const toLight = listOf(c.sockets).filter(i=>isObj(E[i.entity]) && E[i.entity].kind === 'light');
       if (toLight.length) { c.sockets = listOf(c.sockets).filter(i=>!toLight.includes(i)); c.lights = [...listOf(c.lights),...toLight]; }
       if (Array.isArray(c.devices)) c.devices = c.devices.filter(d=>!(isObj(E[d.entity || d.status]) && E[d.entity || d.status].hidden));
-      const rp = isObj(P.rooms[String(r.id)]) ? P.rooms[String(r.id)] : {};
+      const rp = this.roomPrefs(String(r.id));
       for (const k of ['temperature','humidity']) if (typeof rp[k] === 'string' && live(rp[k])) c[k] = rp[k];
       return c;
     });
@@ -7085,7 +7355,7 @@ class AuraDomu extends HTMLElement {
     const inRoom = r => r.rows.some(x=>x.id === row.id);
     if (row.kind === 'light') return m.roomsCfg.some(r=>listOf(r.lights).some(i=>i.entity === row.id)) ? '' : 'room';
     if (row.kind === 'fan') return m.rooms.some(inRoom) ? '' : 'room';
-    const own = this.prefs().entities[row.id];
+    const own = this.layoutPrefs('entities')[row.id];
     if (row.kind || !isObj(own) || own.room == null) return '';
     const target = m.rooms.find(r=>String(r.id) === String(own.room));
     return !target || inRoom(target) ? '' : 'kind';
@@ -7153,7 +7423,7 @@ class AuraDomu extends HTMLElement {
     const sec = {windows:[],leaks:[],co:[],motion:[],batteries:[]}, secDevices = new Set();
     const heat = [];
     const rooms = [], spare = [];
-    const entities = this.prefs().entities;
+    const entities = this.layoutPrefs('entities');
     const list = [...areas.values()].sort((a,b)=>collator.compare(a.name,b.name));
     const cams = [], locks = [];
     const floors = this._hass?.floors || {};
@@ -7347,7 +7617,24 @@ class AuraDomu extends HTMLElement {
   uiPrefs() { const u = this.prefs().ui; return isObj(u) ? u : {}; }
   // saves own tabs; settings from the bundle45 test build (ui.own_tabs) are written out to `own` once and removed,
   // so a deleted tab cannot come back from the old place
+  canEditOwnTabs() {
+    const draft = this.activeSharedDraft();
+    if (draft?.sections.customTabs) return !draft.saving && !draft.status && !draft.backupRead && !draft.restore;
+    return !this.sharedArea('customTabs') && !(draft?.base?.enabled && draft.base.sections.customTabs);
+  }
   ownSave(change) {
+    if (!this.canEditOwnTabs()) { this.toast(T('Ustawia administrator pulpitu')); return false; }
+    const shared = this.sharedArea('customTabs');
+    if (shared) {
+      this.editSharedArea('customTabs',own=>{
+        change({own,ui:{}});
+        for (const tab of Object.values(own)) if (tab.presentation) {
+          tab.presentation = Object.fromEntries(Object.entries(tab.presentation).filter(([id])=>tab.tiles?.add?.includes(id)));
+          if (!Object.keys(tab.presentation).length) delete tab.presentation;
+        }
+      });
+      return this.sharedArea('customTabs') !== shared;
+    }
     const store = this.ensureStore(), legacy = isObj(store.user.ui?.own_tabs);
     this.setPrefs(q=>{
       change(q);
@@ -7356,6 +7643,7 @@ class AuraDomu extends HTMLElement {
       if (isObj(q.ui.tab_tiles)) { const t = {...q.ui.tab_tiles}; for (const k of OWN_TABS) delete t[k]; if (Object.keys(t).length) q.ui.tab_tiles = t; else delete q.ui.tab_tiles; }
     });
     if (legacy) for (const k of OWN_TABS) this.prefsDirty.set(`own\u0000${k}\u0000`,store.user.own[k]);
+    return true;
   }
   // icon search in the own tab dialog: filters the HA icons by name, a typed mdi name gets its own button
   filterOwnIcons() {
@@ -7370,7 +7658,20 @@ class AuraDomu extends HTMLElement {
     if (none) none.hidden = !q || Boolean(shown);
     if (typed) { typed.hidden = !ok; if (ok && typed.dataset.val !== `mdi:${q}`) { typed.dataset.val = `mdi:${q}`; typed.title = `mdi:${q}`; typed.setAttribute('aria-label',`mdi:${q}`); typed.innerHTML = ownIcon(`mdi:${q}`); } }
   }
-  ownTabs() { const o = this.prefs().own; return isObj(o) ? Object.fromEntries(OWN_TABS.filter(k=>isObj(o[k])).map(k=>[k,o[k]])) : {}; }
+  ownTabs(personal = false) {
+    const own = (!personal && this.sharedArea('customTabs')) || this.prefs().own;
+    return Object.fromEntries(OWN_TABS.filter(k=>isObj(own?.[k])).map(k=>[k,own[k]]));
+  }
+  tilePresentation(id) {
+    const tab = this.editing?.type === 'entity' && this.editing.tab;
+    return tab ? this.sharedArea('customTabs')?.[tab]?.presentation?.[id] : this.prefs().entities[id];
+  }
+  editTilePresentation(id,change,name = false) {
+    const tab = this.editing?.type === 'entity' && this.editing.tab;
+    if (!tab) return this.editEntity(id,change,name);
+    if (!this.sharedArea('customTabs')?.[tab]?.tiles?.add?.includes(id) || !this.ownTileReadable(id)) return;
+    this.ownSave(({own})=>this.editLayoutEntry(own[tab].presentation ||= {},id,change));
+  }
   // #34: potwierdzenie przed przełączeniem: ustawienie urządzenia w karcie albo confirm_toggles (true lub lista encji)
   needsConfirm(id) {
     const o = this.prefs().entities[id], c = this.config?.confirm_toggles;
@@ -7584,7 +7885,7 @@ class AuraDomu extends HTMLElement {
     return this.memo('security',()=>{
       const c = this.config?.security_page || this.config?.security || this.auto?.security_page;
       if (!c) return null;
-      const E = this.prefs().entities, out = {...c};
+      const E = this.layoutPrefs('entities'), out = {...c};
       for (const key of ['windows','motion','leaks','co','batteries','locks','cameras']) if (c[key]) out[key] = this.applyItems(c[key],key,E);
       // `alarm`: jedna encja albo lista (encje lub {entity, name}); ukryte w Aurze odpadają
       out.alarms = listOf(c.alarm).filter(item=>!(isObj(E[item.entity]) && (E[item.entity].hidden || E[item.entity].nosec)));
@@ -8444,28 +8745,73 @@ class AuraDomu extends HTMLElement {
   // ukryte zakładki: `hidden_tabs` z konfiguracji to ustawienie domyślne, a przełączniki w Ustawieniach
   // zapisują wybór tego urządzenia w localStorage (jak motyw) — karta nigdy nie zapisuje konfiguracji pulpitu
   tabPrefs() { try { return JSON.parse(localStorage.getItem('aura-domu:tabs') || '{}') || {}; } catch { return {}; } }
+  effectiveTabPrefs() {
+    const local = this.tabPrefs(), navigation = this.sharedArea('navigation'), shared = this.sharedArea('customTabs');
+    if (!navigation && !shared) return local;
+    return {...(navigation ? Object.fromEntries(Object.entries(navigation.hidden || {}).filter(([key])=>standardTab(key))) :
+      Object.fromEntries(Object.entries(local).filter(([key])=>standardTab(key)))),
+      ...(shared ? Object.fromEntries(Object.entries(shared).filter(([,tab])=>typeof tab.hidden === 'boolean').map(([key,tab])=>[key,tab.hidden])) :
+        Object.fromEntries(OWN_TABS.filter(k=>Object.hasOwn(local,k)).map(k=>[k,local[k]])))};
+  }
   // kolejność zakładek: wybór tego ekranu, potem `tab_order` z konfiguracji; Dom zawsze pierwszy, Ustawienia ostatnie
-  tabOrder() {
+  tabOrder(personal = false) {
     // own tab slots count only once created (none by default, so the order is as before)
-    const own = this.ownTabs(), known = Object.keys(tabNames).filter(k=>!OWN_TABS.includes(k) || own[k]), list = v => Array.isArray(v) ? v.filter(k=>typeof k === 'string' && known.includes(k)) : [];
+    const own = this.ownTabs(personal), known = Object.keys(tabNames).filter(k=>!OWN_TABS.includes(k) || own[k]), list = v => Array.isArray(v) ? v.filter(k=>typeof k === 'string' && known.includes(k)) : [];
     let v = null;
     try { v = JSON.parse(localStorage.getItem('aura-domu:taborder') || 'null'); } catch {}
-    return [...new Set([...list(v),...list(this.config?.tab_order),...known])];
+    const local = [...new Set([...list(v),...list(this.config?.tab_order),...known])];
+    const navigation = !personal && this.sharedArea('navigation');
+    const shared = !personal && this.sharedArea('customTabs');
+    const standard = navigation ? [...new Set([...list(navigation.order),...list(this.config?.tab_order),...known].filter(standardTab))] : local.filter(standardTab);
+    if (shared) {
+      for (const id of Object.keys(own).sort((a,b)=>(own[a].pos ?? Infinity) - (own[b].pos ?? Infinity))) {
+        standard.splice(own[id].pos ?? standard.length,0,id);
+      }
+      return standard;
+    }
+    if (!navigation) return local;
+    let index = 0;
+    return local.map(key=>standardTab(key) ? standard[index++] : key);
   }
   moveTab(act,key) {
-    const list = this.tabOrder(), i = list.indexOf(key), j = act === 'tab-up' ? i - 1 : i + 1;
+    const shared = this.sharedArea('customTabs');
+    if (OWN_TABS.includes(key) && !shared && !this.canEditOwnTabs()) return;
+    if (shared) {
+      const list = this.tabOrder(), i = list.indexOf(key), j = act === 'tab-up' ? i - 1 : i + 1;
+      if (i < 0 || j < 0 || j >= list.length) return;
+      if (OWN_TABS.includes(key) || OWN_TABS.includes(list[j])) {
+        this.editSharedArea('customTabs',tabs=>{
+          [list[i],list[j]] = [list[j],list[i]];
+          for (const id of Object.keys(tabs)) tabs[id].pos = list.indexOf(id);
+        });
+        return;
+      }
+    }
+    if (this.sharedArea('navigation') && standardTab(key)) {
+      this.editSharedArea('navigation',navigation=>{
+        const list = this.tabOrder().filter(standardTab), i = list.indexOf(key), j = act === 'tab-up' ? i - 1 : i + 1;
+        if (i >= 0 && j >= 0 && j < list.length) {
+          [list[i],list[j]] = [list[j],list[i]];
+          navigation.order = list;
+        }
+      });
+      return;
+    }
+    const personal = this.tabOrder(true), list = personal.filter(k=>!shared || standardTab(k)), i = list.indexOf(key), j = act === 'tab-up' ? i - 1 : i + 1;
     if (i < 0 || j < 0 || j >= list.length) return;
     [list[i],list[j]] = [list[j],list[i]];
-    try { localStorage.setItem('aura-domu:taborder',JSON.stringify(list)); } catch {}
+    let index = 0;
+    const order = shared ? personal.map(k=>standardTab(k) ? list[index++] : k) : list;
+    try { localStorage.setItem('aura-domu:taborder',JSON.stringify(order)); } catch {}
     this.queue();
   }
   hiddenTabs() {
-    const base = Array.isArray(this.config?.hidden_tabs) ? this.config.hidden_tabs : [], prefs = this.tabPrefs();
+    const base = Array.isArray(this.config?.hidden_tabs) ? this.config.hidden_tabs : [], prefs = this.effectiveTabPrefs();
     // bez klimatyzacji Klimat powtarzałby Ogrzewanie: ukryty automatycznie (Ogrzewanie przejmuje wilgotność i pokoje
     // bez termostatu); własny wybór w Ustawieniach albo `hidden_tabs` ma pierwszeństwo
     return Object.keys(tabNames).filter(key=>typeof prefs[key] === 'boolean' ? prefs[key] : base.includes(key) || key === 'climate' && this.climateMerged(prefs,base));
   }
-  climateMerged(prefs = this.tabPrefs(),base = Array.isArray(this.config?.hidden_tabs) ? this.config.hidden_tabs : []) {
+  climateMerged(prefs = this.effectiveTabPrefs(),base = Array.isArray(this.config?.hidden_tabs) ? this.config.hidden_tabs : []) {
     if (!this.tabAvailable('heating') || (typeof prefs.heating === 'boolean' ? prefs.heating : base.includes('heating'))) return false;
     return this.memo('climateMerged',()=>{
       if (this.climateFans().size) return false;
@@ -8474,6 +8820,12 @@ class AuraDomu extends HTMLElement {
     });
   }
   toggleTab(key) {
+    if (OWN_TABS.includes(key) && this.editSharedArea('customTabs',tabs=>{
+      if (tabs[key]) tabs[key].hidden = !this.hiddenTabs().includes(key);
+    })) return;
+    if (standardTab(key) && this.editSharedArea('navigation',navigation=>{
+      (navigation.hidden ||= {})[key] = !this.hiddenTabs().includes(key);
+    })) return;
     const prefs = this.tabPrefs();
     prefs[key] = !this.hiddenTabs().includes(key);
     try { localStorage.setItem('aura-domu:tabs',JSON.stringify(prefs)); } catch {}
@@ -8536,7 +8888,7 @@ class AuraDomu extends HTMLElement {
         const g = this.ownTabs()[key]?.icon || 'spark', ico = b.querySelector('.nav-ico');
         if (ico && b.dataset.glyph !== g) { b.dataset.glyph = g; ico.innerHTML = ownIcon(g); }
       }
-      if (b.dataset.label !== label) { b.dataset.label = label; b.title = label; const t = b.querySelector('.nav-txt'); if (t) t.textContent = label; const h = this.$(`#${key} .page-title`); if (h) { h.dataset.orig ??= h.textContent; h.textContent = this.uiPrefs().tab_names?.[key] || label !== T(tabNames[key]) ? label : h.dataset.orig; } }
+      if (b.dataset.label !== label) { b.dataset.label = label; b.title = label; const t = b.querySelector('.nav-txt'); if (t) t.textContent = label; const h = this.$(`#${key} .page-title`); if (h) { h.dataset.orig ??= h.textContent; h.textContent = this.tabNamePrefs()[key] || label !== T(tabNames[key]) ? label : h.dataset.orig; } }
     }
     {
       const navEl = this.$('.nav'), bottom = this.navMode() === 'bottom', order = this.tabOrder();
@@ -8842,7 +9194,7 @@ class AuraDomu extends HTMLElement {
   // własna nazwa zakładki z Ustawień (konto HA), np. „Ciepło” zamiast „Klimat”; bez niej nazwa z tłumaczenia
   tabLabel(key) {
     if (OWN_TABS.includes(key)) return this.ownTabs()[key]?.name || T('Własna zakładka');
-    const own = this.uiPrefs().tab_names?.[key];
+    const own = this.tabNamePrefs()[key];
     if (typeof own === 'string' && own.trim()) return own.trim();
     if (key === 'football' && this.footballTeams().some(r=>!this.fbSoccer(r))) return T('Sport');
     return T(tabNames[key] || key);
@@ -8950,7 +9302,7 @@ class AuraDomu extends HTMLElement {
       preview = `<img src="${escapeHTML(pic)}" alt="" loading="lazy" onerror="this.remove()">`;
     }
     const off = !available(row) || row.state === 'off';
-    return `<button class="tile cam" data-act="details" data-id="${escapeHTML(row.id)}" data-alert="${alert}">${src && !off ? preview : `<span class="cam-off">${icon('shield')}${escapeHTML(T(off ? 'Kamera wyłączona' : 'Brak podglądu'))}</span>`}<span class="cam-label">${icon('shield')}${name}<small>${escapeHTML(note || (row.state === 'idle' ? '' : this.stateText(row)))}</small></span></button>`;
+    return `<button class="tile cam" data-act="details" data-id="${escapeHTML(row.id)}" data-alert="${alert}">${src && !off ? preview : `<span class="cam-off">${icon('shield')}${escapeHTML(T(off ? 'Kamera wyłączona' : 'Brak podglądu'))}</span>`}<span class="cam-label">${icon('shield')}${name}<small>${escapeHTML(note || (row.state === 'idle' ? '' : this.stateText(row)))}</small>${item.chips || ''}</span></button>`;
   }
   // roleta / brama: ▲ ■ ▼ według możliwości encji (OPEN 1, CLOSE 2, STOP 8)
   coverTile(item) {
@@ -9067,13 +9419,13 @@ class AuraDomu extends HTMLElement {
   }
   // domownicy: encje person.* (albo lista `people`), zdjęcie z profilu HA, stan: w domu / poza domem / strefa
   peopleRows() {
-    const P = this.config?.people, own = strList(this.uiPrefs().people);
+    const P = this.config?.people, shared = this.sharedArea('people'), own = shared ? [] : strList(this.uiPrefs().people);
     if (P === false && !own.length) return [];
     const S = this._hass?.states || {};
     // wybór w Ustawieniach (np. bez konta technicznego) ma pierwszeństwo przed YAML i automatem
     const ids = own.length ? own : Array.isArray(P) ? listOf(P).map(x=>x.entity) : Object.keys(S).filter(id=>id.startsWith('person.')).sort();
     const pets = this.petIds();
-    return ids.filter(id=>!pets.has(id)).map(id=>this.row(id)).filter(r=>r && !r.hidden);
+    return ids.filter(id=>!pets.has(id) && !shared?.hidden?.includes(id)).map(id=>this.row(id)).filter(r=>r && !r.hidden);
   }
   personTile(row) {
     const pic = safePic(row.attrs.entity_picture), home = this.atHome(row), name = this.labelFor(row);
@@ -9145,7 +9497,8 @@ class AuraDomu extends HTMLElement {
   }
   personInfo(item) {
     const row = this.row(item.entity);
-    if (!row || (row.hidden && !Array.isArray(this.config?.persons))) return null;
+    if (!row || this.sharedArea('people')?.hidden?.includes(row.id) ||
+        (row.hidden && (this.sharedArea('entities') || !Array.isArray(this.config?.persons)))) return null;
     const {devices,...auto} = this.personPhone(row);
     const useDevice = key => item[key] !== false && typeof item[key] !== 'string';
     const savedDevice = row.domain === 'person' && this.uiPrefs()[personDevicePref(row.id)];
@@ -9604,7 +9957,7 @@ class AuraDomu extends HTMLElement {
     if (!row) return '';
     const heating = row.attrs.hvac_action === 'heating' || row.attrs.hvac_action === 'cooling';
     const ac = this.isAC(row) && available(row) && !this.readOnly(row.id);
-    return `<article class="tile${ac ? ' ac-tile' : ''}${heating || ac && row.state !== 'off' ? ' active' : ''}"><span class="label">${icon('thermo')}${escapeHTML(item.name ? this.displayText(item.name) : this.labelFor(row))}</span><div class="card-body">${available(row) ? this.climateBody(row) : `<span class="value">—</span><small>${T('Niedostępne')}</small>`}${ac ? this.acControls(row) : `${this.hvacModes(row)}${this.presetModes(row)}`}${item.note ? `<p class="note-line">${escapeHTML(this.displayText(item.note))}</p>` : ''}</div>${ac ? '' : drawing('climate')}</article>`;
+    return `<article class="tile${ac ? ' ac-tile' : ''}${heating || ac && row.state !== 'off' ? ' active' : ''}"><span class="label">${icon('thermo')}${escapeHTML(item.name ? this.displayText(item.name) : this.labelFor(row))}</span><div class="card-body">${available(row) ? this.climateBody(row) : `<span class="value">—</span><small>${T('Niedostępne')}</small>`}${item.chips || ''}${ac ? this.acControls(row) : `${this.hvacModes(row)}${this.presetModes(row)}`}${item.note ? `<p class="note-line">${escapeHTML(this.displayText(item.note))}</p>` : ''}</div>${ac ? '' : drawing('climate')}</article>`;
   }
   climateCards(items) {
     const html = items.map(item=>this.climateCard(item)).join('');
@@ -11088,7 +11441,9 @@ class AuraDomu extends HTMLElement {
     }
     await this.activateScene(id,false);
   }
-  secPrefs() {
+  secPrefs(personal = false) {
+    const shared = !personal && this.sharedArea('security');
+    if (shared) return {order:shared.order || [],off:shared.hidden || {}};
     let v = null;
     try { v = JSON.parse(localStorage.getItem('aura-domu:secsections') || 'null'); } catch {}
     return {order:isObj(v) && Array.isArray(v.order) ? v.order : [],off:isObj(v) && isObj(v.off) ? v.off : {}};
@@ -11103,7 +11458,7 @@ class AuraDomu extends HTMLElement {
     const hasAlarm = listOf(this.securityConfig()?.alarms).length > 0;
     if (!hasAlarm) known.splice(known.indexOf('alarm'),1);
     const base = [...new Set([...p.order.filter(k=>known.includes(k)),...known])];
-    const saved = this.uiPrefs().sections_security, keys = this.sectionKeys('security',base);
+    const saved = this.sectionOrderPrefs('security'), keys = this.sectionKeys('security',base);
     if (hasAlarm && !p.order.includes('alarm') && !(Array.isArray(saved) && saved.includes('alarm'))) keys.splice(0,0,...keys.splice(keys.indexOf('alarm'),1));
     return keys.map(key=>({key,on:typeof p.off[key] === 'boolean' ? !p.off[key] : !autoOff(key)}));
   }
@@ -11112,6 +11467,7 @@ class AuraDomu extends HTMLElement {
     if (i < 0) return;
     if (act !== 'sec-toggle') return this.moveSection('security',key,act === 'sec-up' ? -1 : 1,list.map(c=>c.key));
     list[i].on = !list[i].on;
+    if (this.editSharedArea('security',sec=>{ (sec.hidden ||= {})[key] = !list[i].on; })) return;
     try { localStorage.setItem('aura-domu:secsections',JSON.stringify({order:this.secPrefs().order,off:Object.fromEntries(list.filter(c=>!c.on || c.key === 'people' && this.tabVisible('persons')).map(c=>[c.key,!c.on]))})); } catch {}
     this.queue();
   }
@@ -11174,7 +11530,7 @@ class AuraDomu extends HTMLElement {
   }
   // #94: kamera z tego samego miejsca co czujnik ruchu: wpis kamery w YAML (motion/person), to samo urządzenie albo jedyna kamera w obszarze
   motionCamera(id,cameras = []) {
-    const reg = this._hass?.entities || {}, devs = this._hass?.devices || {}, E = this.prefs().entities;
+    const reg = this._hass?.entities || {}, devs = this._hass?.devices || {}, E = this.layoutPrefs('entities');
     const ok = cam => { const r = this.row(cam?.entity); return r && available(r) ? r.id : null; };
     const linked = cameras.find(c=>c?.motion === id || c?.person === id);
     if (linked) return ok(linked);
@@ -11232,7 +11588,7 @@ class AuraDomu extends HTMLElement {
     const sc = this.tabCustom('security'), hasSecAdd = Boolean(sc.add.length || sc.order.length || sc.hide.length || sc.noarea), secLabel = escapeHTML(T(editing ? 'Zakończ' : 'Dostosuj'));
     const secBtn = this.$('#security [data-act="sec-edit"]');
     if (secBtn?.setAttribute) { secBtn.setAttribute('aria-pressed',String(editing)); secBtn.setAttribute('aria-label',secLabel); secBtn.title = secLabel; }
-    const tools = editing ? `<article class="tile wide-tile sec-edit"><span class="label">${icon('shield')}${T('Sekcje ochrony')}</span><div class="card-body"><p class="note-line">${T('Kolejność jest zapisana na koncie HA, a widoczność sekcji na tym urządzeniu.')}</p><div class="card-list">${secRows}</div>${this.sectionReset('security')}
+    const tools = editing ? `<article class="tile wide-tile sec-edit"><span class="label">${icon('shield')}${T('Sekcje ochrony')}</span><div class="card-body"><p class="note-line">${T(this.sharedArea('security') ? 'Wspólna konfiguracja pulpitu' : 'Kolejność jest zapisana na koncie HA, a widoczność sekcji na tym urządzeniu.')}</p><div class="card-list">${secRows}</div>${this.sectionReset('security')}
         <p class="note-line">${T('Obrazek na górze')}</p><div class="modes">${[['large','Duży','sun'],['small','Mały','more'],['hidden','Ukryty','power']].map(([k,l,g])=>`<button class="preset" data-act="sec-hero" data-mode="${k}" aria-pressed="${heroSize === k}">${icon(g)}${T(l)}</button>`).join('')}</div>
         <p class="note-line">${T('Kamery na żywo')}</p><div class="modes">${['off','on'].map(k=>`<button class="preset" data-act="cam-live" data-mode="${k}" aria-pressed="${live === (k === 'on')}">${icon(k === 'on' ? 'spark' : 'power')}${T(k === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>
         <p class="note-line">${T('Obraz na żywo zużywa więcej danych. Działa tylko, gdy ta zakładka jest otwarta.')}</p>
@@ -14012,16 +14368,17 @@ class AuraDomu extends HTMLElement {
     const calendarTile = this.calIds().length ? tile('calendar','Kalendarz',`<div class="modes"><button class="preset" data-act="calendar-details" aria-pressed="${this.hideCalendarDetails()}">${icon('settings')}${T('Ukryj szczegóły wydarzeń')}</button></div>`) : '';
     const hidden = this.hiddenTabs();
     const order = this.tabOrder();
-    const ownTabs = this.ownTabs(), ownFree = OWN_TABS.filter(k=>!ownTabs[k]);
+    const ownTabs = this.ownTabs(), ownFree = OWN_TABS.filter(k=>!ownTabs[k]), canEditOwn = this.canEditOwnTabs();
     const toggles = order.map((key,i)=>[key,tabNames[key],i]).map(([key,name,i])=>{
       const own = OWN_TABS.includes(key), shown = this.tabLabel(key), renamed = !own && shown !== T(name);
       const avail = this.tabAvailable(key), on = avail && !hidden.includes(key);
-      return `<div class="f1-row${on ? '' : ' done'}">${own ? ownIcon(ownTabs[key].icon) : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[{rooms:'rooms',climate:'thermo',heating:'fire',covers:'blinds',media:'film',weather:'weather',calendar:'calendar',energy:'bolt',security:'shield',persons:'person',bins:'bin',f1:'flag',football:'ball'}[key]]}"/></svg>`}<div><b>${escapeHTML(shown)}</b><small>${escapeHTML([(renamed || own) && T(name),T(avail ? (on ? key === 'bins' && this.binsInCalendar() ? 'w zakładce Kalendarz' : 'widoczna w menu' : 'ukryta') : 'brak danych w Home Assistant')].filter(Boolean).join(' · '))}</small></div><button class="round" data-act="${own ? 'own-tab-edit' : 'tab-rename'}" data-val="${key}" aria-haspopup="dialog" aria-label="${escapeHTML(T(own ? 'Edytuj: {n}' : 'Zmień nazwę: {n}',{n:shown}))}" title="${escapeHTML(T(own ? 'Nazwa, ikona, usuń' : 'Zmień nazwę'))}">${icon('tune')}</button>
-        <button class="round" data-act="tab-up" data-val="${key}" aria-label="${escapeHTML(T('Przesuń wyżej: {n}',{n:T(name)}))}" ${i === 0 ? 'disabled' : ''}>▲</button><button class="round" data-act="tab-down" data-val="${key}" aria-label="${escapeHTML(T('Przesuń niżej: {n}',{n:T(name)}))}" ${i === order.length - 1 ? 'disabled' : ''}>▼</button>
-        <button class="toggle" data-act="tab-toggle" data-tab="${key}" aria-pressed="${on}" aria-label="${T(on ? 'Ukryj zakładkę {n}' : 'Pokaż zakładkę {n}',{n:escapeHTML(T(name))})}" ${!avail ? 'disabled' : ''}>${icon('power')}</button></div>`;
+      return `<div class="f1-row${on ? '' : ' done'}">${own ? ownIcon(ownTabs[key].icon) : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[{rooms:'rooms',climate:'thermo',heating:'fire',covers:'blinds',media:'film',weather:'weather',calendar:'calendar',energy:'bolt',security:'shield',persons:'person',bins:'bin',f1:'flag',football:'ball'}[key]]}"/></svg>`}<div><b>${escapeHTML(shown)}</b><small>${escapeHTML([(renamed || own) && T(name),T(avail ? (on ? key === 'bins' && this.binsInCalendar() ? 'w zakładce Kalendarz' : 'widoczna w menu' : 'ukryta') : 'brak danych w Home Assistant')].filter(Boolean).join(' · '))}</small></div><button class="round" data-act="${own ? 'own-tab-edit' : 'tab-rename'}" data-val="${key}" ${own && !canEditOwn ? 'disabled' : ''} aria-haspopup="dialog" aria-label="${escapeHTML(T(own ? 'Edytuj: {n}' : 'Zmień nazwę: {n}',{n:shown}))}" title="${escapeHTML(T(own ? 'Nazwa, ikona, usuń' : 'Zmień nazwę'))}">${icon('tune')}</button>
+        <button class="round" data-act="tab-up" data-val="${key}" aria-label="${escapeHTML(T('Przesuń wyżej: {n}',{n:T(name)}))}" ${i === 0 || own && !canEditOwn ? 'disabled' : ''}>▲</button><button class="round" data-act="tab-down" data-val="${key}" aria-label="${escapeHTML(T('Przesuń niżej: {n}',{n:T(name)}))}" ${i === order.length - 1 || own && !canEditOwn ? 'disabled' : ''}>▼</button>
+        <button class="toggle" data-act="tab-toggle" data-tab="${key}" aria-pressed="${on}" aria-label="${T(on ? 'Ukryj zakładkę {n}' : 'Pokaż zakładkę {n}',{n:escapeHTML(T(name))})}" ${!avail || own && !canEditOwn ? 'disabled' : ''}>${icon('power')}</button></div>`;
     }).join('');
-    const tabs = `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Zakładki w menu')}</span><div class="card-body"><p class="note-line">${T('Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.')}</p><div class="tab-toggles">${toggles}</div>
-      <div class="ui-pref own-tab-pref"><p>${escapeHTML(T('Własne zakładki'))}</p><p class="note-line">${escapeHTML(T('Pusta zakładka z własną nazwą i ikoną. Kafelki dodasz kołem zębatym na tej zakładce. Zapis: Twoje konto HA. Najwyżej {n}.',{n:OWN_TABS.length}))}</p><div class="device-actions"><button class="mini" data-act="own-tab-new" aria-haspopup="dialog" ${ownFree.length ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj zakładkę'))}</button></div></div></div></article>`;
+    const tabs = `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Zakładki w menu')}</span><div class="card-body"><p class="note-line">${T(this.sharedArea('navigation') ? 'Ustawia administrator pulpitu' : 'Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.')}</p><div class="tab-toggles">${toggles}</div>
+      <div class="ui-pref own-tab-pref"><p>${escapeHTML(T('Własne zakładki'))}</p><p class="note-line">${escapeHTML(T(this.sharedArea('customTabs') ? canEditOwn ? 'Podgląd tylko w tej sesji. Użyj zwykłych ustawień.' : 'Ustawia administrator pulpitu' :
+        'Pusta zakładka z własną nazwą i ikoną. Kafelki dodasz kołem zębatym na tej zakładce. Zapis: Twoje konto HA. Najwyżej {n}.',{n:OWN_TABS.length}))}</p><div class="device-actions"><button class="mini" data-act="own-tab-new" aria-haspopup="dialog" ${canEditOwn && ownFree.length ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj zakładkę'))}</button></div></div></div></article>`;
     const homeList = this.homeCards(), noCovers = !this.coverSummary(), noBins = !this.tabAvailable('bins');
     const homeRows = homeList.map(({key,on},i)=>{
       const [glyph] = HOME_CARDS[key], label = this.cardLabel(key), name = escapeHTML(label);
@@ -14034,7 +14391,7 @@ class AuraDomu extends HTMLElement {
     }).join('');
     const homeTile = `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Karty na Domu')}</span><div class="card-body"><p class="note-line">${T('Wybierz karty w części „Teraz” i ich kolejność. Wybór zapamiętuje to urządzenie.')}</p><div class="card-list">${homeRows}</div></div></article>`;
     // Dom i domownicy: wybory z menu zamiast YAML (konto HA, wszystkie urządzenia)
-    const U = this.uiPrefs();
+    const U = {...this.uiPrefs(),home_rooms:this.homeRoomPrefs()};
     const pickBtn = (id,text) => `<button class="mini" data-act="pick" data-pick="ui" data-id="${id}" aria-haspopup="dialog">${escapeHTML(text)}</button>`;
     const entLabel = id => { const r = this.row(id); return r ? this.labelFor(r) : id; };
     const iconBtn = v => `<button class="round" data-act="pick" data-pick="ui" data-id="icon:${escapeHTML(v)}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T('Ikona')}: ${entLabel(v)}`)}">${icon(U.quick_icons?.[v] || (['scene','script'].includes(v.split('.')[0]) ? presetIcon(entLabel(v)) : QUICK_GLYPH[v.split('.')[0]]) || 'spark')}</button>`;
@@ -14172,7 +14529,7 @@ class AuraDomu extends HTMLElement {
     const lang = this.pickOptions('lang'), langNow = (lang.options.find(([v])=>v === lang.value) || lang.options[0])[1];
     const homeOn = homeList.filter(c=>c.on).length, roomsOn = roomList.filter(r=>this.roomPrefs(r.id).hidden !== true).length;
     const energyCount = ENERGY_ORDER.reduce((n,key)=>{ const own = strList(E[key]); return n + (own.length || (fromHA[key] || []).filter(Boolean).length); },0);
-    const P = this.prefs(), changedDevs = rows.filter(r=>isObj(P.entities[r.id])).length, hiddenDevs = rows.filter(r=>r.hidden).length;
+    const changedDevs = rows.filter(r=>isObj(this.layoutPrefs('entities')[r.id])).length, hiddenDevs = rows.filter(r=>r.hidden).length;
     const states = {
       appearance:[T({light:'Jasny',dark:'Ciemny',auto:'Automatyczny'}[this.themeMode] || 'Automatyczny'),langNow,`${T('Menu')}: ${T({top:'Górne',side:'Boczne',bottom:'Dolne'}[navNow])}`],
       home:[`${T('Karty na Domu')}: ${homeOn}/${homeList.length}`,roomList.length && `${T('Pokoje')}: ${roomsOn}/${roomList.length}`],
@@ -14181,7 +14538,7 @@ class AuraDomu extends HTMLElement {
       advanced:[`${T('Twoje zmiany')}: ${own}`]
     };
     const state = key => (states[key] || []).filter(Boolean).join(' · ');
-    const appearance = `<div class="settings-top${calendarTile ? '' : ' solo'}">${screen}${calendarTile ? `<div class="settings-side">${calendarTile}</div>` : ''}</div>${menuTile}${saverTile}${tabs}`;
+    const appearance = `${this.renderSharedDashboardSettings()}<div class="settings-top${calendarTile ? '' : ' solo'}">${screen}${calendarTile ? `<div class="settings-side">${calendarTile}</div>` : ''}</div>${menuTile}${saverTile}${tabs}`;
     const homeSec = `${homeTile}${noticeTile}${homeData}${peopleTile}${calsTile}${binsTile}${weatherTile}${roomTile}${this.homeTypeTile()}`;
     const heatingSec = `${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}`;
     const addSecurityAction = this.tabAvailable('security') ? '' : this.securityActionAddButton();
@@ -14260,6 +14617,370 @@ class AuraDomu extends HTMLElement {
       fallback(); this.queue();
       this.toast(T('Przeglądarka nie pozwala na schowek. Zaznacz tekst poniżej i skopiuj ręcznie.'));
     }
+  }
+
+  sharedDashboardScope() {
+    const hass = this._hass, dashboard = dashboardSegment(location.pathname);
+    if (!this.isConnected || !dashboard || hass?.connected === false || hass?.connection?.connected === false || !hass?.user?.id || !hass.connection?.subscribeMessage ||
+        !Object.hasOwn(hass.panels || {},dashboard) || hass.panels[dashboard]?.component_name !== 'lovelace') return null;
+    return {dashboard,connection:hass.connection,userId:hass.user.id};
+  }
+  sharedDashboardState() {
+    const read = this.sharedDashboardRead;
+    return sameSharedDashboardScope(read?.scope,this.sharedDashboardScope()) ? read.state : {status:'unavailable'};
+  }
+  async startSharedDashboardPrefs() {
+    const scope = this.sharedDashboardScope();
+    if (this.sharedDashboardDraft && !this.activeSharedDraft()) this.finishSharedDashboardDraft();
+    if (sameSharedDashboardScope(this.sharedDashboardRead?.scope,scope)) return;
+    this.stopSharedDashboardPrefs();
+    if (!scope) return;
+    const disconnected = () => {
+      if (this.sharedDashboardRead !== read) return;
+      this.stopSharedDashboardPrefs();
+      this.queue();
+    };
+    const read = this.sharedDashboardRead = {scope,state:{status:'loading'},disconnected};
+    scope.connection.addEventListener?.('disconnected',disconnected);
+    const current = () => this.sharedDashboardRead === read && sameSharedDashboardScope(scope,this.sharedDashboardScope());
+    const key = sharedDashboardKey(scope.dashboard);
+    try {
+      const unsubscribe = await subscribeSystemData(scope.connection,key,value=>{
+        if (!read.failed && current()) this.receiveSharedDashboard(read,readSharedDashboard(value,scope.dashboard));
+      });
+      if (!current()) { await unsubscribe(); return; }
+      read.unsubscribe = unsubscribe;
+    } catch {
+      read.failed = true;
+      if (current()) this.receiveSharedDashboard(read,{status:'unavailable'});
+    }
+  }
+  stopSharedDashboardPrefs() {
+    const read = this.sharedDashboardRead;
+    this.sharedDashboardRead = null;
+    if (read?.state.snapshot?.sections.customTabs) this.closeOwnTabTools();
+    if (read) { this.sharedLayoutCache = null; this.invalidate(); }
+    this.finishSharedDashboardDraft();
+    read?.scope.connection.removeEventListener?.('disconnected',read.disconnected);
+    if (read?.unsubscribe) Promise.resolve().then(()=>read.unsubscribe()).catch(()=>{});
+  }
+
+  receiveSharedDashboard(read,state) {
+    if (!this.activeSharedDraft() && !sameSharedSnapshot(read.state.snapshot,state.snapshot) &&
+        (read.state.snapshot?.sections.customTabs || state.snapshot?.sections.customTabs)) this.closeOwnTabTools();
+    read.state = state;
+    this.invalidate();
+    const draft = this.activeSharedDraft();
+    if (draft && (!['ready','empty'].includes(state.status) || !sameSharedSnapshot(state.snapshot,draft.base)) &&
+        !(draft.pending && sameSharedSnapshot(state.snapshot,draft.pending))) {
+      draft.status = 'conflict';
+    }
+    this.queue();
+  }
+  activeSharedDraft() {
+    const draft = this.sharedDashboardDraft;
+    if (this._hass?.user?.is_admin && sameSharedDashboardScope(draft?.scope,this.sharedDashboardScope())) return draft;
+  }
+  sharedArea(area) {
+    const draft = this.activeSharedDraft();
+    if (draft) return draft.sections[area];
+    const snapshot = this.sharedDashboardState().snapshot;
+    return snapshot?.enabled ? snapshot.sections[area] : undefined;
+  }
+  editSharedArea(area,edit) {
+    const draft = this.activeSharedDraft();
+    if (!draft?.sections[area]) {
+      if (!this.sharedArea(area) && !(draft?.base?.enabled && draft.base.sections[area])) return false;
+      this.toast(T('Ustawia administrator pulpitu'));
+      return true;
+    }
+    if (draft.saving || draft.status || draft.backupRead || draft.restore) return true;
+    const copy = structuredClone(draft.sections[area]);
+    edit(copy);
+    if (!sharedSections[area](copy)) { this.toast(T('Nieprawidłowa wartość. Zachowano poprzednie ustawienie.')); return true; }
+    draft.sections[area] = copy;
+    this.invalidate();
+    this.queue();
+    return true;
+  }
+  editLayoutEntry(entries,id,edit) {
+    const entry = {...entries[id]};
+    edit(entry);
+    if (Object.keys(entry).length) entries[id] = entry; else delete entries[id];
+  }
+  layoutPrefs(section) {
+    const personal = this.prefs()[section], shared = this.sharedArea(section);
+    if (!shared) return personal;
+    const entity = section === 'entities', states = entity ? this._hass?.states : null;
+    const cache = this.sharedLayoutCache ||= {};
+    const previous = cache[section];
+    if (previous?.personal === personal && previous.shared === shared && previous.states === states) return previous.result;
+    const fields = entity ? sharedEntityFields : sharedRoomFields;
+    const keys = new Set([...Object.keys(personal),...Object.keys(shared)]);
+    const result = {};
+    for (const id of keys) {
+      if (!(entity ? sharedEntityId(id) && Object.hasOwn(states || {},id) : sharedRoomId(id))) {
+        if (Object.hasOwn(personal,id)) result[id] = personal[id];
+        continue;
+      }
+      const entry = {...personal[id]};
+      for (const key of Object.keys(fields)) delete entry[key];
+      Object.assign(entry,shared[id]);
+      if (Object.keys(entry).length) result[id] = entry;
+    }
+    cache[section] = {personal,shared,states,result};
+    return result;
+  }
+  tabNamePrefs() {
+    const navigation = this.sharedArea('navigation');
+    return navigation ? navigation.names || {} : this.uiPrefs().tab_names || {};
+  }
+  homeRoomPrefs() {
+    const home = this.sharedArea('home');
+    return home ? home.rooms || [] : strList(this.uiPrefs().home_rooms);
+  }
+  setHomeRoomPrefs(list) {
+    if (this.editSharedArea('home',home=>{ home.rooms = list; })) return;
+    this.setPrefs(q=>{ if (list.length) q.ui.home_rooms = list; else delete q.ui.home_rooms; });
+  }
+  closeOwnTabTools() {
+    const ed = this.editing, pick = this.picking;
+    if (OWN_TABS.includes(this.tabEdit)) this.tabEdit = null;
+    if (['owntab','ownsep','ownsepmove','special'].includes(ed?.type) || ed?.type === 'entity' && (ed.ownTab || ed.tab)) {
+      if (pick) this.closePicker();
+      this.$('.aura-dialog')?.close();
+      this.editing = null;
+    } else if (pick?.kind === 'tab_add' && OWN_TABS.includes(pick.id)) this.closePicker();
+  }
+  finishSharedDashboardDraft() {
+    if (!this.sharedDashboardDraft) return;
+    this.closeOwnTabTools();
+    this.sharedDashboardDraft = null;
+    if (this.tabEdit === 'home') this.tabEdit = null;
+    if (this.picking?.kind === 'ui' && ['home_rooms','people'].includes(this.picking.id) || this.picking?.kind === 'room' ||
+        this.picking?.kind === 'tab_add' && this.picking.id === 'home') this.closePicker();
+    if (['tabname','entity'].includes(this.editing?.type)) {
+      this.$('.aura-dialog')?.close();
+      this.editing = null;
+    }
+    this.invalidate();
+    this.queue();
+  }
+  openSharedDashboardDraft(state = this.sharedDashboardState()) {
+    const scope = this.sharedDashboardScope();
+    if (!scope || !this._hass?.user?.is_admin || !['empty','ready'].includes(state.status) ||
+        !sharedEditorSnapshot(state.snapshot)) return;
+    this.finishSharedDashboardDraft();
+    const base = state.snapshot;
+    this.sharedDashboardDraft = {scope,base,enabled:base?.enabled === true,sections:structuredClone(base?.sections || {})};
+    this.invalidate();
+    this.queue();
+  }
+  importSharedDashboard(draft) {
+    const ui = this.uiPrefs(), sections = {...draft.sections};
+    if (sections.home) {
+      const cards = this.homeCards(true), tiles = ui.tab_tiles?.home || {};
+      const home = {cards:{order:cards.map(c=>c.key),on:Object.fromEntries(cards.map(c=>[c.key,c.on]))},
+        rooms:[...new Set(strList(ui.home_rooms).filter(sharedRoomId))],pins:this.mediaPins(true),
+        tiles:Object.fromEntries(Object.entries(tiles).filter(([key])=>['order','hide','show','add','noarea','noforecast'].includes(key)))};
+      sections.home = home;
+    }
+    if (sections.navigation) {
+      const standard = (entries,valid)=>Object.fromEntries(Object.entries(entries || {}).filter(([key,value])=>standardTab(key) && valid(value)));
+      sections.navigation = {order:this.tabOrder(true).filter(standardTab),hidden:standard(this.tabPrefs(),sharedFlag),
+        names:standard(ui.tab_names,name=>sharedText(name,24) && Boolean(name.trim()))};
+    }
+    const personal = this.prefs();
+    const copy = (entries,idOk,fields)=>Object.fromEntries(Object.entries(entries).filter(([id])=>idOk(id)).flatMap(([id,entry])=>{
+      const selected = sharedProjection(entry,fields);
+      return Object.keys(selected).length ? [[id,selected]] : [];
+    }));
+    if (sections.entities) sections.entities = copy(personal.entities,id=>sharedEntityId(id) && Object.hasOwn(this._hass?.states || {},id),sharedEntityFields);
+    if (sections.rooms) sections.rooms = copy(personal.rooms,sharedRoomId,sharedRoomFields);
+    if (sections.security) {
+      const known = new Set([...Object.keys(SEC_SECTIONS),'extra']), local = this.secPrefs(true);
+      sections.security = {...sections.security,
+        order:[...new Set([...(ui.sections_security || []),...local.order])].filter(key=>known.has(key)),
+        hidden:Object.fromEntries(Object.entries(local.off).filter(([key,value])=>known.has(key) && sharedFlag(value)))};
+    }
+    if (sections.customTabs) {
+      const order = this.tabOrder(true), hidden = this.tabPrefs();
+      sections.customTabs = Object.fromEntries(Object.entries(this.ownTabs(true)).map(([id,tab])=>{
+        const tiles = cleanTabTileEntry(tab.tiles,false,true);
+        const presentation = copy(Object.fromEntries((tiles?.add || []).map(id=>[id,personal.entities[id]])),
+          sharedEntityId,sharedTilePresentation);
+        return [id,{...sharedProjection(tab,sharedTabFields),pos:order.indexOf(id),hidden:sharedFlag(hidden[id]) ? hidden[id] :
+          (Array.isArray(this.config?.hidden_tabs) && this.config.hidden_tabs.includes(id)),...(tiles ? {tiles} : {}),
+          ...(Object.keys(presentation).length ? {presentation} : {})}];
+      }));
+    }
+    if (sections.people) {
+      const selected = strList(ui.people), hiddenTiles = strList(ui.tab_tiles?.persons?.hide);
+      const ids = Object.keys(this._hass?.states || {}).filter(id=>id.startsWith('person.') && sharedEntityId(id));
+      sections.people = {hidden:ids.filter(id=>personal.entities[id]?.hidden || hiddenTiles.includes(`per:${id}`) ||
+        (selected.length && !selected.includes(id)))};
+    }
+    if (Object.entries(sections).every(([area,value])=>sharedSections[area](value))) {
+      if (sections.customTabs) this.closeOwnTabTools();
+      draft.sections = sections;
+    } else this.toast(T('Nieprawidłowa wartość. Zachowano poprzednie ustawienie.'));
+    this.invalidate();
+    this.queue();
+  }
+  sharedDashboardBackupText() {
+    const {snapshot} = this.sharedDashboardState(), scope = this.sharedDashboardScope();
+    if (!scope || !this._hass?.user?.is_admin || !snapshot || !sharedEditorSnapshot(snapshot)) return null;
+    const backup = JSON.stringify({kind:sharedBackupKind,v:1,dashboard:scope.dashboard,sections:snapshot.sections});
+    return readSharedDashboardBackup(backup,scope.dashboard) ? backup : null;
+  }
+  downloadSharedDashboardBackup() {
+    const backup = this.sharedDashboardBackupText();
+    if (backup) this.downloadSettingsFile(()=>backup,sharedBackupKind,'Nie udało się zapisać pliku.');
+  }
+  async readSharedDashboardFile(input) {
+    const draft = this.activeSharedDraft();
+    if (!draft || draft.saving || draft.status || !input?.files?.length) return;
+    const attempt = {};
+    draft.restore = null;
+    draft.backupRead = attempt;
+    const current = () => this.activeSharedDraft() === draft && draft.backupRead === attempt && !draft.status && !draft.saving;
+    this.queue();
+    try {
+      const text = await this.readSettingsFile(input,current);
+      if (text == null || !current()) return;
+      const restore = readSharedDashboardBackup(text,draft.scope.dashboard);
+      if (restore) draft.restore = restore;
+      else this.toast(T('Nieobsługiwana lub uszkodzona kopia wspólnego pulpitu.'));
+    } finally {
+      if (this.activeSharedDraft() === draft && draft.backupRead === attempt) { draft.backupRead = null; this.queue(); }
+    }
+  }
+  async sharedDashboardAction(act,area) {
+    if (act === 'shared-edit') { this.openSharedDashboardDraft(); return; }
+    if (act === 'shared-backup-download') { this.downloadSharedDashboardBackup(); return; }
+    const draft = this.activeSharedDraft();
+    if (!draft || draft.saving) return;
+    if (act === 'shared-cancel') { this.finishSharedDashboardDraft(); return; }
+    if (act === 'shared-reload') { await this.saveSharedDashboard(draft,true); return; }
+    if (act === 'shared-restore-cancel') {
+      draft.restore = draft.backupRead = null;
+      this.queue();
+      return;
+    }
+    if (draft.status) return;
+    if (act === 'shared-backup-file') { this.$('.shared-backup-file')?.click(); return; }
+    if (act === 'shared-restore-confirm' && draft.restore && area === draft.scope.dashboard) {
+      this.closeOwnTabTools();
+      draft.sections = draft.restore.sections;
+      draft.restore = null;
+      draft.restored = true;
+      draft.enabled = false;
+      this.invalidate(); this.queue();
+      return;
+    }
+    if (draft.restore || draft.backupRead) return;
+    if (act === 'shared-area' && Object.hasOwn(sharedEditorAreas,area)) {
+      if (area === 'customTabs') this.closeOwnTabTools();
+      if (Object.hasOwn(draft.sections,area)) delete draft.sections[area];
+      else draft.sections[area] = structuredClone(draft.base?.sections[area] || {});
+      this.invalidate();
+    }
+    if (act === 'shared-enabled' && !draft.restored) draft.enabled = !draft.enabled;
+    if (act === 'shared-import') this.importSharedDashboard(draft);
+    if (act === 'shared-save') { await this.saveSharedDashboard(draft,false); return; }
+    this.queue();
+  }
+  async saveSharedDashboard(draft,reload) {
+    const {scope} = draft, key = sharedDashboardKey(scope.dashboard);
+    const active = () => this.activeSharedDraft() === draft;
+    if (!active() || sharedDashboardWrites.has(key) || !reload && (draft.status || draft.restore || draft.backupRead)) return;
+    let value;
+    if (!reload) {
+      value = {v:1,dashboard:scope.dashboard,revision:Array.from(crypto.getRandomValues(new Uint8Array(16)),byte=>byte.toString(16).padStart(2,'0')).join(''),enabled:!draft.restored && draft.enabled,sections:structuredClone(draft.sections)};
+      if (value.enabled && !Object.keys(value.sections).length || readSharedDashboard(value,scope.dashboard).status !== 'ready') {
+        this.toast(T('Nieprawidłowa wartość. Zachowano poprzednie ustawienie.'));
+        return;
+      }
+    }
+    sharedDashboardWrites.add(key);
+    draft.saving = true;
+    this.queue();
+    const read = async () => readSharedDashboard((await this._hass.callWS({type:'frontend/get_system_data',key})).value,scope.dashboard);
+    try {
+      const latest = await read();
+      if (!active()) return;
+      if (reload) {
+        this.receiveSharedDashboard(this.sharedDashboardRead,latest);
+        this.finishSharedDashboardDraft();
+        this.openSharedDashboardDraft(latest);
+        return;
+      }
+      if (!['empty','ready'].includes(latest.status) || !sameSharedSnapshot(latest.snapshot,draft.base) || draft.status === 'conflict') {
+        draft.status = 'conflict';
+        return;
+      }
+      draft.pending = value;
+      await this._hass.callWS({type:'frontend/set_system_data',key,value});
+      if (!active()) return;
+      const confirmed = await read();
+      if (!active()) return;
+      if (!sameSharedSnapshot(confirmed.snapshot,value) || draft.status === 'conflict') { draft.status = 'conflict'; return; }
+      this.receiveSharedDashboard(this.sharedDashboardRead,confirmed);
+      this.finishSharedDashboardDraft();
+      this.toast(T('Zapisano'));
+    } catch (error) {
+      if (active()) {
+        if (error?.code === 'unauthorized') { this.finishSharedDashboardDraft(); this.toast(T('Ustawia administrator pulpitu')); }
+        else draft.status = 'uncertain';
+      }
+    } finally {
+      sharedDashboardWrites.delete(key);
+      draft.saving = false;
+      draft.pending = undefined;
+      this.queue();
+    }
+  }
+  renderSharedDashboardSettings() {
+    const {status,snapshot} = this.sharedDashboardState(), draft = this.activeSharedDraft();
+    const canEdit = this._hass?.user?.is_admin && ['ready','empty'].includes(status) && sharedEditorSnapshot(snapshot);
+    if (!snapshot?.enabled && !this._hass?.user?.is_admin) return '';
+    const button = (act,label,{pressed,area = '',disabled = false} = {}) =>
+      `<button class="mini" data-act="shared-${act}" data-val="${escapeHTML(area)}" ${pressed == null ? '' : `aria-pressed="${pressed}"`} ${disabled ? 'disabled' : ''}>${escapeHTML(T(label))}</button>`;
+    const available = draft ? Object.keys(draft.sections) : snapshot?.enabled ? Object.keys(snapshot.sections).filter(key=>Object.hasOwn(sharedEditorAreas,key)) : [];
+    const scope = this.sharedDashboardScope();
+    const title = scope && (this._hass.panels[scope.dashboard]?.title || scope.dashboard);
+    const state = draft?.status === 'conflict' ? 'Pulpit zmienił się w innej sesji. Wczytaj bieżące ustawienia.'
+      : draft?.status === 'uncertain' ? 'Nie udało się potwierdzić zapisu. Wczytaj bieżące ustawienia.'
+      : draft ? 'Podgląd tylko w tej sesji. Użyj zwykłych ustawień.'
+      : !canEdit && this._hass?.user?.is_admin ? 'Wspólny zapis jest niedostępny.'
+      : snapshot?.enabled ? 'Ustawia administrator pulpitu' : 'Wyłączone';
+    const blocked = Boolean(draft?.saving || draft?.status || draft?.backupRead || draft?.restore);
+    const review = draft?.restore;
+    const target = scope && title === scope.dashboard ? title : scope && `${title} (${scope.dashboard})`;
+    const replaceNotice = T('Zapis zastąpi wspólną konfigurację celu i pozostawi ją wyłączoną.');
+    const restore = draft ? `
+      <input class="shared-backup-file" type="file" accept=".json,application/json" hidden>
+      <div class="device-actions">${button('backup-file','Wczytaj z pliku',{disabled:blocked})}
+        ${draft.backupRead ? button('restore-cancel','Anuluj') : ''}</div>
+      ${review ? `<p class="note-line" role="status">${escapeHTML(T('Źródło: {source} · Cel: {target}',{source:review.source,target}))}</p>
+        <p class="note-line">${Object.keys(review.sections).map(key=>escapeHTML(T(sharedEditorAreas[key]))).join(', ') || escapeHTML(T('Brak'))}</p>
+        <p class="note-line">${escapeHTML(replaceNotice)}</p>
+        <div class="device-actions">${button('restore-confirm','Wczytaj do szkicu',{area:scope.dashboard,disabled:Boolean(draft.status)})}${button('restore-cancel','Anuluj')}</div>` : ''}
+      ${draft.restored && !review ? `<p class="note-line" role="status">${escapeHTML(replaceNotice)}</p>` : ''}` : '';
+    const download = canEdit && snapshot ? button('backup-download','Zapisz jako plik') : '';
+    return `<article class="tile wide-tile" id="shared-dashboard-settings"><span class="label">${icon('rooms')}${escapeHTML(T('Wspólna konfiguracja pulpitu'))}</span>
+      <div class="card-body">
+        ${title ? `<p class="note-line">${escapeHTML(title)}</p>` : ''}
+        <p class="note-line" role="status">${escapeHTML(T(state))}${available.length ? ` · ${available.map(key=>escapeHTML(T(sharedEditorAreas[key]))).join(', ')}` : ''}</p>
+        ${draft ? `<p class="note-line">${escapeHTML(T('Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.'))}</p>
+          <div class="modes">${Object.entries(sharedEditorAreas).map(([key,label])=>button('area',label,{area:key,pressed:Object.hasOwn(draft.sections,key),disabled:blocked})).join('')}
+          ${button('enabled','Włącz dla tego pulpitu',{pressed:draft.enabled,disabled:blocked || draft.restored})}</div>
+          <div class="device-actions">${button('import','Przejmij ustawienia osobiste',{disabled:blocked || !available.length})}
+          ${draft.status ? button('reload','Odrzuć szkic i wczytaj bieżące',{disabled:draft.saving}) : button('save','Zapisz',{disabled:blocked || draft.enabled && !available.length})}
+          ${button('cancel','Zamknij',{disabled:draft.saving})}</div>`
+          : canEdit ? `<div class="device-actions">${button('edit','Edytuj')}</div>` : ''}
+        ${canEdit && (draft || download) ? `<p class="note-line">${escapeHTML(T('Kopia wspólnego pulpitu'))}</p>${download ? `<div class="device-actions">${download}</div>` : ''}${restore}` : ''}
+      </div></article>`;
   }
 
   /* ---------- ustawienia Aura: konto HA (wszystkie urządzenia użytkownika) + kopia w przeglądarce ---------- */
@@ -14675,26 +15396,31 @@ class AuraDomu extends HTMLElement {
   }
   // kopia jako plik .json do pobrania (obok kopiowania do schowka)
   downloadPrefs() {
+    this.downloadSettingsFile(()=>this.backupText(),'aura-domu','Nie udało się zapisać pliku. Użyj „Kopia ustawień”.');
+  }
+  downloadSettingsFile(text,filename,failure) {
     try {
-      const text = this.backupText();
-      const file = new Blob([text],{type:'application/json'});
+      const file = new Blob([text()],{type:'application/json'});
       if (file.size > 512e3) { this.toast(T('Kopia ustawień jest za duża.')); return; }
       const url = URL.createObjectURL(file);
       const a = document.createElement('a');
-      a.href = url; a.download = `aura-domu-${new Date().toISOString().slice(0,10)}.json`;
+      a.href = url; a.download = `${filename}-${new Date().toISOString().slice(0,10)}.json`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(()=>URL.revokeObjectURL(url),1000);
       this.toast(T('Zapisano plik z kopią ustawień.'));
-    } catch { this.toast(T('Nie udało się zapisać pliku. Użyj „Kopia ustawień”.')); }
+    } catch { this.toast(T(failure)); }
   }
   async readPrefsFile(input) {
+    const text = await this.readSettingsFile(input);
+    if (text != null) this.importPrefs(text);
+  }
+  async readSettingsFile(input,current = ()=>true) {
     const file = input?.files?.[0];
     if (!file) return;
     input.value = '';
     if (file.size > 512e3) { this.toast(T('Kopia ustawień jest za duża.')); return; }
-    let text = '';
-    try { text = await file.text(); } catch { this.toast(T('Nie udało się odczytać pliku.')); return; }
-    this.importPrefs(text);
+    try { return await file.text(); }
+    catch { if (current()) this.toast(T('Nie udało się odczytać pliku.')); }
   }
   // przejście do strony Home Assistanta bez przeładowania
   openHaPage(path) {
@@ -14953,8 +15679,20 @@ class AuraDomu extends HTMLElement {
     if (act === 'ha-backup') this.openHaPage('/config/backup');
     if (act === 'prefs-undo') this.undoImport();
     if (act === 'edit-mode') { this.editMode = !this.editMode; this.queue(); }
-    if (act === 'tab-edit' && tabKeyOk(button.dataset.val)) { this.tabEdit = this.tabEdit === button.dataset.val ? null : button.dataset.val; this.queue(); return; }
-    if (act === 'tab-add' && tabKeyOk(button.dataset.val)) { this.openPicker('tab_add',button.dataset.val); return; }
+    if (act === 'tab-edit' && tabKeyOk(button.dataset.val)) {
+      if (button.dataset.val === 'home' && this.sharedArea('home') && !this.activeSharedDraft() ||
+          OWN_TABS.includes(button.dataset.val) && !this.canEditOwnTabs()) {
+        this.toast(T('Ustawia administrator pulpitu')); return;
+      }
+      this.tabEdit = this.tabEdit === button.dataset.val ? null : button.dataset.val; this.queue(); return; }
+    if (act === 'tab-add' && tabKeyOk(button.dataset.val)) {
+      if (!OWN_TABS.includes(button.dataset.val) || this.canEditOwnTabs()) this.openPicker('tab_add',button.dataset.val);
+      return;
+    }
+    if (act === 'tab-tile-remove' && OWN_TABS.includes(button.dataset.tab) && button.dataset.val?.startsWith('ent:')) {
+      this.editTabTile(button.dataset.tab,'remove',button.dataset.val);
+      return;
+    }
     if (act === 'sec-action-edit' && this.secEdit && this.securityActions()[id]) {
       this.openEditor({type:'securityAction',id,...this.securityActions()[id]});
       return;
@@ -14971,9 +15709,10 @@ class AuraDomu extends HTMLElement {
       this.editSpecialTile(button.dataset.tab,'remove',button.dataset.val.slice(5));
       return;
     }
-    if (act === 'own-sep-add' && OWN_TABS.includes(button.dataset.val)) { this.openEditor({type:'ownsep',tab:button.dataset.val,key:''}); return; }
+    if (act === 'own-sep-add' && OWN_TABS.includes(button.dataset.val) && this.canEditOwnTabs()) { this.openEditor({type:'ownsep',tab:button.dataset.val,key:''}); return; }
     if (['own-sep-up','own-sep-down','own-sep-remove','own-sep-rename','own-sep-moveto'].includes(act) && OWN_TABS.includes(button.dataset.tab)) {
       const tab = button.dataset.tab, key = String(button.dataset.val || '');
+      if (!this.canEditOwnTabs()) return;
       if (key.startsWith('tile:') && !this.canMoveSpecial(tab,key)) return;
       if (act === 'own-sep-rename') this.openEditor({type:'ownsep',tab,key});
       else if (act === 'own-sep-moveto') this.openEditor({type:'ownsepmove',tab,key});
@@ -15005,7 +15744,10 @@ class AuraDomu extends HTMLElement {
     }
     if (act === 'lamp-yes') { this.editEntity(button.dataset.id,o=>{ o.kind = 'light'; delete o.nolamp; }); this.toast(T('Pokazane jako światło. Zmienisz to w „Dostosuj”.')); }
     if (act === 'lamp-no') this.editEntity(button.dataset.id,o=>{ o.nolamp = true; });
-    if (act === 'edit') this.openEditor({type:'entity',id:button.dataset.id});
+    if (act === 'edit') {
+      const ownTab = OWN_TABS.includes(button.dataset.tab) ? button.dataset.tab : undefined;
+      if (!ownTab || this.canEditOwnTabs()) this.openEditor({type:'entity',id:button.dataset.id,ownTab,tab:ownTab && this.sharedArea('customTabs') ? ownTab : undefined});
+    }
     if (act === 'edit-room-sensor') this.openEditor({type:'room',room:this.ui.area,kind:button.dataset.kind});
     if (act === 'dev-filter') { this.devFilter = button.dataset.mode; this.queue(); }
     if (act === 'ring') this.openRing(button.dataset.ring,id);
@@ -15031,10 +15773,11 @@ class AuraDomu extends HTMLElement {
     }
     if (act === 'ed-ha') { const id = button.dataset.val || this.editing?.id; this.$('.aura-dialog').close(); if (id) this.details(id); }
     if (act && act.startsWith('ed-') && this.editing) this.editorAction(act,button.dataset.val);
+    if (act?.startsWith('shared-')) { this.sharedDashboardAction(act,button.dataset.val); return; }
     if (act === 'tab-toggle') this.toggleTab(button.dataset.tab);
     if (act === 'tab-up' || act === 'tab-down') this.moveTab(act,button.dataset.val);
-    if (act === 'own-tab-new') { const key = OWN_TABS.find(k=>!this.ownTabs()[k]); if (key) this.openEditor({type:'owntab',key,icon:'spark',hero:'rooms'}); return; }
-    if (act === 'own-tab-edit' && this.ownTabs()[button.dataset.val]) {
+    if (act === 'own-tab-new') { const key = OWN_TABS.find(k=>!this.ownTabs()[k]); if (key && this.canEditOwnTabs()) this.openEditor({type:'owntab',key,icon:'spark',hero:'rooms'}); return; }
+    if (act === 'own-tab-edit' && this.canEditOwnTabs() && this.ownTabs()[button.dataset.val]) {
       const t = this.ownTabs()[button.dataset.val];
       this.openEditor({type:'owntab',key:button.dataset.val,icon:t.icon,hero:t.hero || 'none',name:t.name || '',heroDark:t.hero_dark === 'asis' ? 'asis' : 'blend',heroTextMode:t.hero_text_mode,heroText:t.hero_text});
       return;
@@ -15086,6 +15829,13 @@ class AuraDomu extends HTMLElement {
     if (act === 'done-min' && [0,15,30,60].includes(Number(button.dataset.val))) this.setPrefs(q=>{ q.ui.notice_done_min = Number(button.dataset.val); delete q.ui.notice_done_keep; });
     if (act === 'bin-today') this.setPrefs(q=>{ q.ui.bins_today_until = button.dataset.val; });
     if (act === 'ui-flag' && ['persons_address','bins_tab','bins_in_events','pets_hidden','pollen_web'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
+    if ((act === 'ui-move' || act === 'ui-del') && button.dataset.key === 'home_rooms') {
+      const list = [...this.homeRoomPrefs()], i = list.indexOf(button.dataset.val), j = i + Number(button.dataset.dir || 0);
+      if (i < 0) return;
+      if (act === 'ui-del') list.splice(i,1); else if (j >= 0 && j < list.length) [list[i],list[j]] = [list[j],list[i]];
+      this.setHomeRoomPrefs(list);
+      return;
+    }
     if (act === 'ui-move' || act === 'ui-del') this.setPrefs(q=>{
       const key = button.dataset.key, list = strList(q.ui[key]), i = list.indexOf(button.dataset.val), j = i + Number(button.dataset.dir || 0);
       if (i < 0) return;
@@ -15122,7 +15872,10 @@ class AuraDomu extends HTMLElement {
     if (act === 'todo-list' && this.todoLists().includes(button.dataset.val)) { this.todoList = button.dataset.val; void this.loadTodo(this.todoList); delete this.signatures['.aura-dialog']; this.renderEditor(); }
     if (act === 'todo-tick' && button.dataset.val) void this.todoDo('update_item',{item:button.dataset.val,status:button.dataset.done === 'true' ? 'needs_action' : 'completed'});
     if (act === 'todo-clear') void this.todoDo('remove_completed_items',{});
-    if (act === 'tab-rename' && Object.hasOwn(tabNames,button.dataset.val)) this.openEditor({type:'tabname',key:button.dataset.val});
+    if (act === 'tab-rename' && standardTab(button.dataset.val)) {
+      if (this.sharedArea('navigation') && !this.activeSharedDraft()) this.toast(T('Ustawia administrator pulpitu'));
+      else this.openEditor({type:'tabname',key:button.dataset.val});
+    }
     if (act === 'tt-del' && button.dataset.val) void this.ttDelete(button.dataset.val);
     if (act === 'tt-pick') void this.ttSubmit({[button.dataset.name]:button.dataset.val});
     if (act === 'tt-opt') { const form = this.$('.tt-form'), inp = [...(form?.querySelectorAll('input[type=hidden]') || [])].find(el=>el.name === button.dataset.name); if (inp) inp.value = button.dataset.val; for (const el of form?.querySelectorAll('[data-act=tt-opt]') || []) if (el.dataset.name === button.dataset.name) el.setAttribute('aria-pressed',String(el === button)); }
@@ -15408,7 +16161,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.62 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.64 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

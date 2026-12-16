@@ -319,33 +319,63 @@ test('an edit that would exceed the UTF-8 backup limit cannot overwrite the acco
   assert.equal(c.backupText(),before);
 });
 
-test('parcel and departure tiles share one registry, tab layout and account backup', () => {
-  const tiles = {
-    ['t'+'1'.repeat(32)]:{type:'parcels',options:{entities:['sensor.parcels']}},
-    ['t'+'2'.repeat(32)]:{type:'departures',options:{departure:['sensor.departure']}}
-  };
-  const keys = Object.keys(tiles).map(id=>'tile:'+id);
-  const {c,run} = setup({special:tiles,sep:[{id:'s1',name:'Arrivals'}],order:['sep:s1',...keys]});
+test('media tile uses the shared card, editing state and backup',()=>{
+  const {c,run} = setup();
+  const entity = 'media_player.lounge_tv';
+  const id = 't' + 'c'.repeat(32);
+  const instance = {type:'media',options:{entity}};
+  const hidden = 'media_player.mobile';
   c._hass = makeHass({entities:[
-    {id:'sensor.parcels',state:'1',attrs:{parcels:[{contents:'Demo parcel',status:'in_transit'}]}},
-    {id:'sensor.departure',state:'20:13'},
-    {id:'light.lamp',state:'on'}
+    {id:entity,name:'Lounge TV',state:'playing',attrs:{device_class:'tv',media_title:'News'}},
+    {id:hidden,name:'Alexa Mobile',state:'idle',attrs:{device_class:'speaker'}}
   ]});
   c.invalidate();
-  assert.deepEqual(plain(run('specialTileTypes().map(type => type.type)')),['parcels','departures']);
-  const picker = plain(c.pickOptions('tab_add','own1').options).map(([key])=>key);
-  for (const key of ['special:parcels','special:departures','light.lamp']) assert.ok(picker.includes(key));
+  c.gotPrefs('user',prefs({special:{[id]:instance},order:['tile:'+id]}));
   c.renderOwnTab('own1');
-  assert.match(c.body,/Demo parcel/);
-  assert.match(c.body,/20:13/);
-  assert.deepEqual(plain(c.ownLayout('own1').at(-1).keys),keys);
-  c.editTabTile('own1','hide',keys[0]);
+  assert.match(c.body,/News/);
+  assert.doesNotMatch(c.body,/data-act="media-open"/);
+  assert.equal(c.specialTileItem('own1',id,instance).label,'Lounge TV');
+  assert.equal(c.specialTileItem('own1',id,{type:'media',options:{entity:'media_player.missing'}}).label,'media_player.missing');
+  c.editTabTile('own1','hide','tile:'+id);
   c.renderOwnTab('own1');
-  assert.doesNotMatch(c.body,/Demo parcel/);
-  assert.match(c.body,/20:13/);
-  c.editTabTile('own1','show',keys[0]);
+  assert.match(c.body, /data-act="tab-tile-show"[^>]+>\+ Lounge TV<\/button>/);
+  c.editTabTile('own1','show','tile:'+id);
+  c.tabEdit = null;
+  c.renderOwnTab('own1');
+  assert.match(c.body,/data-act="media-open"/);
+  assert.equal(c.playerRow(entity).id,entity);
+  const picker = run('specialTileType')('media').editor.picker('entity',{},c);
+  assert.equal(picker.accept(c.row(entity)),true);
+  assert.equal(picker.accept(c.row(hidden)),false);
+  const backup = c.backupText();
+  const restored = setup().c;
+  assert.equal(restored.importPrefs(backup),true);
+  assert.deepEqual(plain(restored.tabCustom('own1').special[id]),instance);
+  assert.equal(run('cleanSpecialTile')({type:'media',options:{entity:'sensor.bad'}}),null);
+});
+
+test('media, parcel and departure tiles can share one tab and one backup',()=>{
+  const {c,run} = setup();
+  const ids = ['a','b','c'].map(suffix=>'t'+suffix.repeat(32));
+  const instances = {
+    [ids[0]]:{type:'media',options:{entity:'media_player.lounge'}},
+    [ids[1]]:{type:'parcels',options:{entities:['sensor.parcels']}},
+    [ids[2]]:{type:'departures',options:{departure:['sensor.departure']}}
+  };
+  c._hass = makeHass({entities:[
+    {id:'media_player.lounge',state:'playing',attrs:{media_title:'Evening news'}},
+    {id:'sensor.parcels',state:'0',attrs:{parcels:[]}},
+    {id:'sensor.departure',state:'20:13'}
+  ]});
+  c.invalidate();
+  c.gotPrefs('user',prefs({special:instances,order:ids.map(id=>'tile:'+id)}));
+  const types = [...run('specialTileTypes')().map(def=>def.type)];
+  assert.deepEqual(types.sort(),['departures','media','parcels']);
+  c.renderOwnTab('own1');
+  for (const selector of ['media-card','parcel-tile','transport-card']) {
+    assert.match(c.body,new RegExp(selector));
+  }
   const restored = setup().c;
   assert.equal(restored.importPrefs(c.backupText()),true);
-  assert.deepEqual(plain(restored.tabCustom('own1').special),plain(c.tabCustom('own1').special));
-  assert.deepEqual(plain(restored.ownLayout('own1').at(-1).keys),keys);
+  assert.deepEqual(Object.keys(restored.tabCustom('own1').special).sort(),ids);
 });
