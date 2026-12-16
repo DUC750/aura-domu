@@ -33,7 +33,7 @@ const AURA_CSS = `
 .settings-sum::-webkit-details-marker{display:none}
 .settings-sum .settings-sec-head{margin:0;grid-column:1}
 .settings-sum::after{content:"";grid-column:2;grid-row:1 / span 2;width:9px;height:9px;margin-inline-end:4px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
-.setup-search{width:100%;padding:0 12px}
+.search.setup-search{flex:none;width:100%;padding:0 12px}
 .setup-diagnostic-results{display:grid;gap:8px;min-width:0;overflow-wrap:anywhere}
 .setup-diagnostic-results details{padding:9px 12px;border-radius:12px;background:var(--concave)}
 .setup-diagnostic-results summary{cursor:pointer;min-height:28px}
@@ -5642,7 +5642,7 @@ class AuraDomu extends HTMLElement {
   // Reolink „Clear / Fluent”, „main / sub”, „(insecure)”, „Snapshots”), to jedna kamera: zostaje najlepszy strumień.
   // Inne kamery tego samego urządzenia (np. kamera paczkowa dzwonka, drugi obiektyw) zostają osobno.
   // `camera_streams: all` wyłącza łączenie. Zwraca [{row, name}] — nazwa bez słów strumienia, gdy coś połączono.
-  pickCameras(rows) {
+  pickCameras(rows,record = true) {
     if (this.config?.camera_streams === 'all') return rows.map(row=>({row,name:row.name}));
     const reg = this._hass?.entities || {};
     const SEP = '[\\s_.()\\-]';
@@ -5663,7 +5663,7 @@ class AuraDomu extends HTMLElement {
       const best = list.find(r=>r.id === pref[key]) || [...list].sort((a,b)=>rank(fold(a.name)) - rank(fold(b.name)) || (a.id < b.id ? -1 : 1))[0];
       if (list.length === 1) return {row:best,name:best.name,key,options:[best.id]};
       const clean = String(best.name).replace(new RegExp(STREAM.source,'gi'),' ').replace(/[()]/g,' ').replace(/\s+/g,' ').trim();
-      (this.camGroups ||= new Map()).set(best.id,{key,options:list.map(r=>r.id)});
+      if (record) (this.camGroups ||= new Map()).set(best.id,{key,options:list.map(r=>r.id)});
       return {row:best,name:clean || best.name,key,options:list.map(r=>r.id)};
     });
   }
@@ -7589,7 +7589,7 @@ class AuraDomu extends HTMLElement {
         else if (!deviceSkip.has(key)) refs.push(value);
       }
     }
-    return refs.filter(id=>typeof id === 'string');
+    return refs.filter(id=>typeof id === 'string').map(id=>id.split('#')[0]);
   }
 
   setupFindings() {
@@ -7601,7 +7601,7 @@ class AuraDomu extends HTMLElement {
     const hiddenInHA = e=>Boolean(e?.hidden || e?.hidden_by || e?.disabled_by);
     const visible = row=>row && !row.hidden && !hiddenInHA(registry[row.id]);
     const inScope = id=>typeof id === 'string' && Object.hasOwn(hass.states || {},id);
-    const areaIds = new Set(model.rows.map(row=>row.room));
+    const areaIds = new Set(model.rows.filter(row=>inScope(row.id)).map(row=>row.room));
     const entities = this.layoutPrefs('entities');
     const roomRefs = new Map(rooms.map(room=>[String(room.id),this.setupRoomRefs(room)]));
     const manualRefs = new Set([...roomRefs.values()].flat());
@@ -7619,7 +7619,7 @@ class AuraDomu extends HTMLElement {
       const unassigned = model.rows.filter(row=>row.room === '__unassigned' && this.autoRoomEntity(row,registry) &&
         (!registry[row.id].device_id || isObj(hass.devices)));
       if (unassigned.length) {
-        const projected = this.memo('setup-unassigned',()=>this.buildAuto(new Map([['__unassigned',{id:'__unassigned',name:'',rows:unassigned}]]),registry,model.byId));
+        const projected = this.memo('setup-unassigned',()=>this.buildAuto(new Map([['__unassigned',{id:'__unassigned',name:'',rows:unassigned}]]),registry,model.byId,false));
         for (const room of projected.rooms) for (const id of this.setupRoomRefs(room)) supports.add(id);
         addSecurity(projected.security_page);
       }
@@ -7660,11 +7660,16 @@ class AuraDomu extends HTMLElement {
       if (reason) findings.features.push({label:T(label),id:row ? id : '',reason,section});
     };
     const energy = {...(isObj(this.config?.energy_page) ? this.config.energy_page : {}),...this.prefs().energy};
+    const gridPower = strList(energy.grid_power), batteryPower = strList(energy.battery_power);
+    const replaced = {grid_import_power:gridPower,grid_export_power:gridPower,
+      battery_discharge_power:batteryPower,battery_charge_power:batteryPower};
+    const home = this.energySources()?.home?.power, homeIds = new Set(home?.sum || (home?.rate ? [home.rate] : []));
     for (const key of ENERGY_ORDER) {
       const def = ENERGY_KEYS[key], valid = row => row.domain === 'sensor' &&
         (def.soc ? row.attrs.unit_of_measurement === '%' : Object.hasOwn(def.kwh ? ENERGY_UNIT : POWER_UNIT,
           fold(row.attrs.unit_of_measurement || (def.kwh ? '' : 'W'))));
-      for (const id of new Set(strList(energy[key]))) check(id,def.label,valid,'energy');
+      const selected = strList(energy[key]).filter((id,i)=>!replaced[key]?.[i] && (key !== 'home_power' || homeIds.has(id)));
+      for (const id of new Set(selected)) check(id,def.label,valid,'energy');
     }
     for (const [key,label,domain] of [['weather_entity','Pogoda','weather'],['greeting_entity','Powitanie','']]) {
       check(this.uiPrefs()[key] || this.config?.[key],label,row=>!domain || row.domain === domain,'home');
@@ -7673,9 +7678,9 @@ class AuraDomu extends HTMLElement {
   }
 
   renderSetupDiagnostics() {
-    const fold = this.$('.settings-fold[data-fold="diagnostics"]');
-    if (!fold || !this.$('#setup-diagnostic-results')) return;
-    if (!fold.open) {
+    const panel = this.$('.settings-fold[data-fold="diagnostics"]');
+    if (!panel || !this.$('#setup-diagnostic-results')) return;
+    if (!panel.open) {
       this.setHTML('#setup-diagnostic-results','');
       return;
     }
@@ -7707,7 +7712,7 @@ class AuraDomu extends HTMLElement {
     this.setHTML('#setup-diagnostic-results',html || `<p class="note-line">${escapeHTML(T('Brak wyników.'))}</p>`);
   }
 
-  buildAuto(areas,registry,byId) {
+  buildAuto(areas,registry,byId,recordCameraGroups = true) {
     const usable = row => this.autoRoomEntity(row,registry);
     const candidates = {};
     const short = (row,area) => {
@@ -7790,7 +7795,7 @@ class AuraDomu extends HTMLElement {
         }
       }
       // kamery: strumienie jednej kamery (High / Medium / Low, Clear / Fluent) jako jeden kafelek
-      for (const {row,name} of this.pickCameras(areaCams)) {
+      for (const {row,name} of this.pickCameras(areaCams,recordCameraGroups)) {
         const label = short({...row,name},area.name);
         cfg.cameras.push({entity:row.id,name:label});
         cams.push({entity:row.id,name:label === area.name ? area.name : `${label} · ${area.name}`});

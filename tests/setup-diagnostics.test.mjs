@@ -84,3 +84,42 @@ test('does not compute findings while the Settings section is collapsed', () => 
   c.setupFindings = () => assert.fail('inactive diagnostics must not inspect discovery');
   c.renderSetupDiagnostics();
 });
+
+test('renders open diagnostics and matches normalized search text without rendering private data', () => {
+  const c = cardWith(makeHass());
+  c.$ = sel=>sel.startsWith('.settings-fold') ? {open:true} : {};
+  c.setupFindings = () => ({rooms:[{label:'Küche <b>'},{label:'Office'}],unassigned:[],hidden:[],unsupported:[],offline:[],features:[]});
+  let html;
+  c.setHTML = (_,value)=>{ html = value; };
+  c.setupQuery = 'kuche';
+  c.renderSetupDiagnostics();
+  assert.match(html, /data-setup-group="rooms" open/);
+  assert.match(html, /Küche &lt;b&gt;/);
+  assert.doesNotMatch(html, /Office/);
+});
+
+test('reports only effective split sensors and skips redundant Home group members', () => {
+  const c = cardWith(makeHass({entities:[
+    {id:'sensor.replacement',state:'12',attrs:{unit_of_measurement:'W'}},
+    {id:'sensor.home_group',state:'12',attrs:{unit_of_measurement:'W',entity_id:['sensor.child']}},
+  ]}),{energy_page:{
+    grid_power:['sensor.replacement'],grid_import_power:['sensor.shadowed','sensor.still_used'],
+    battery_power:'sensor.replacement',battery_charge_power:'sensor.also_shadowed',
+    home_power:['sensor.home_group','sensor.child'],
+  }});
+  const features = c.setupFindings().features;
+  assert.equal(features.length,1);
+  assert.match(features[0].label,/pobór/i);
+  assert.equal(features[0].id,'');
+});
+
+test('incomplete registries do not imply an unsupported or unassigned entity', () => {
+  const hass = makeHass({entities:[{id:'light.unknown_area'},{id:'sensor.offline',state:'unavailable'}]});
+  delete hass.areas;
+  delete hass.entities;
+  const c = cardWith(hass);
+  const findings = c.setupFindings();
+  assert.deepEqual(ids(findings.unassigned),[]);
+  assert.deepEqual(ids(findings.unsupported),[]);
+  assert.deepEqual(ids(findings.offline),['sensor.offline']);
+});

@@ -30,7 +30,7 @@ const labels = body => [...body.matchAll(/<span class="label">(?:<svg[\s\S]*?<\/
 test('Ustawienia: każda sekcja to zwinięty <details>, nagłówek h2 w <summary> i krótki stan', () => {
   const {render} = setup();
   const secs = sections(render());
-  assert.deepEqual(Object.keys(secs), ['appearance', 'home', 'energy', 'heating', 'devices', 'advanced']);
+  assert.deepEqual(Object.keys(secs), ['appearance', 'home', 'energy', 'heating', 'devices', 'diagnostics', 'advanced']);
   for (const [key, body] of Object.entries(secs)) {
     assert.match(body, new RegExp(`^<details class="settings-fold" data-fold="${key}"><summary class="settings-sum"><h2 class="settings-sec-head" id="set-sec-${key}">`), key);
   }
