@@ -455,7 +455,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .filters{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0}
 .search{flex:1 0 220px;max-width:100%}
 .result-count{color:var(--muted);font-size:12px;margin:0 0 12px}
-.entity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px}.tile.cam{padding:0;aspect-ratio:16/9;min-height:0;justify-content:flex-end;cursor:pointer;font:inherit}.cam iframe{border:0;pointer-events:none}.cam img,.cam iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.cam-off{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;color:var(--muted);font-size:13px}.cam-off svg{width:26px;height:26px;opacity:.6}.cam-label{position:relative;z-index:1;width:100%;display:flex;align-items:center;gap:8px;padding:28px 16px 13px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,#000a)}.cam-label svg{width:16px;height:16px;flex:none}.cam-label small{margin-left:auto;font-weight:500;font-size:12px;color:#fff;opacity:.9}.cam[data-alert=true] .cam-label small{color:#ffb39b;opacity:1}.cam:not(:has(img,iframe)) .cam-label,.cam:not(:has(img,iframe)) .cam-label small{color:var(--ink);background:none}
+.entity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px}.tile.cam{padding:0;aspect-ratio:16/9;min-height:0;justify-content:flex-end;cursor:pointer;font:inherit}.overview .tile.cam{width:100%;min-height:0}.cam iframe{border:0;pointer-events:none}.cam img,.cam iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.cam-off{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;color:var(--muted);font-size:13px}.cam-off svg{width:26px;height:26px;opacity:.6}.cam-label{position:relative;z-index:1;width:100%;display:flex;align-items:center;gap:8px;padding:28px 16px 13px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,#000a)}.cam-label svg{width:16px;height:16px;flex:none}.cam-label small{margin-left:auto;font-weight:500;font-size:12px;color:#fff;opacity:.9}.cam[data-alert=true] .cam-label small{color:#ffb39b;opacity:1}.cam:not(:has(img,iframe)) .cam-label,.cam:not(:has(img,iframe)) .cam-label small{color:var(--ink);background:none}
 .entity{min-height:72px;border-radius:18px;display:flex;align-items:center;min-width:0;overflow:hidden;transition:background .3s,box-shadow .3s}
 .lamp-ask{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 12px;padding:10px 14px;border-radius:16px;background:var(--low);box-shadow:inset 2px 2px 5px var(--inset),inset -2px -2px 5px var(--glint)}.lamp-ask>svg{width:20px;height:20px;color:var(--accent);flex:none}.lamp-ask p{margin:0;flex:1 1 200px;min-width:0;font-size:13px;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}.lamp-ask-btns{display:flex;gap:8px;margin-left:auto}
 .entity[data-on=true]{background:linear-gradient(90deg,var(--wash),transparent 60%),var(--convex)}
@@ -3688,8 +3688,8 @@ class AuraDomu extends HTMLElement {
     // spoczynek animacji: po chwili bez dotyku pętle animacji stają (tablet na ścianie nie liczy klatek całą dobę)
     this.onActivity ||= () => { if (!this.idle && Date.now() - (this.lastActivity || 0) < 1500) return; this.lastActivity = Date.now(); this.wake(); };
     this.onVisibility ||= () => {
-      if (document.hidden) { this.stopLiveCameras(); this.setIdle(true); }
-      else { this.wake(); if (this.ui.page === 'security') this.queue(); }
+      if (document.hidden) { this.stopLiveCameras(); this.stopHomeCameras(); this.setIdle(true); }
+      else { this.wake(); if (['security','home'].includes(this.ui.page)) this.queue(); }
     };
     for (const type of ['pointerdown','pointermove','keydown','wheel']) window.addEventListener(type,this.onActivity,{passive:true});
     document.addEventListener('visibilitychange',this.onVisibility);
@@ -3707,6 +3707,7 @@ class AuraDomu extends HTMLElement {
   disconnectedCallback() {
     if (this.padKeys) window.removeEventListener('keydown',this.padKeys);
     this.stopLiveCameras();
+    this.stopHomeCameras();
     this.navLabels?.disconnect();
     this.closePlayer();
     cancelAnimationFrame(this.artFrame); this.artFrame = null;
@@ -3815,8 +3816,12 @@ class AuraDomu extends HTMLElement {
     if (includeAdd) for (const id of tc.add) {
       if (tab === 'climate' && this.climateFans().has(id)) continue;
       if (tab === 'security' && this.securityActions()[id]) continue;
-      const r = this.row(id), html = this.customEntityTile(id,{hideArea:tc.noarea});
-      if (html) items.push({key:`ent:${id}`,label:r ? this.labelFor(r) : id,html,on:true,canShow:true,custom:true});
+      const r = this.row(id), homeCamera = tab === 'home' && id.startsWith('camera.');
+      if (homeCamera && r?.hidden) continue;
+      const html = homeCamera && r
+        ? this.cameraTile({entity:id},'',false,'visible')
+        : this.customEntityTile(id,{hideArea:tc.noarea});
+      if (html) items.push({key:`ent:${id}`,label:r ? this.labelFor(r) : id,html,on:true,canShow:true,custom:!homeCamera,homeCamera});
     }
     const visible = [], hidden = [];
     for (const it of items) {
@@ -3875,10 +3880,11 @@ class AuraDomu extends HTMLElement {
           if (entry.order.length && !entry.sep && !entry.order.includes(`ent:${key}`)) entry.order.push(`ent:${key}`);
         }
         if (act === 'action' && entry.add.includes(key)) (entry.actions ||= {})[key] = actionOptions;
-      } else if (act === 'hide') {
-        if (key.startsWith('ent:')) {
+      } else if (act === 'hide' || act === 'remove-camera' && tab === 'home' && key.startsWith('ent:camera.')) {
+        if (key.startsWith('ent:') && (tab !== 'home' || !key.startsWith('ent:camera.') || act === 'remove-camera')) {
           const id = key.slice(4);
           entry.add = entry.add.filter(x=>x !== id);
+          entry.hide = entry.hide.filter(x=>x !== key);
           entry.order = entry.order.filter(x=>x !== key);
         } else {
           if (!entry.hide.includes(key)) entry.hide.push(key);
@@ -4406,6 +4412,7 @@ class AuraDomu extends HTMLElement {
       <button class="mini" data-act="own-sep-moveto" data-tab="${t}" data-val="${k}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Przenieś: {n}',{n:item.label}))}">${escapeHTML(T('Przenieś do…'))}</button>` : ''}
       ${item.special && item.editable ? `<button class="mini" data-act="special-edit" data-tab="${t}" data-val="${k}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Edytuj: {n}',{n:item.label}))}">${escapeHTML(T('Edytuj'))}</button>` : ''}
       ${item.special ? `<button class="mini" data-act="special-remove" data-tab="${t}" data-val="${k}" aria-label="${escapeHTML(T('Usuń: {n}',{n:item.label}))}">${escapeHTML(T('Usuń'))}</button>` : ''}
+      ${item.homeCamera ? `<button class="mini" data-act="tab-tile-remove-camera" data-tab="${t}" data-val="${k}" aria-label="${escapeHTML(T('Usuń: {n}',{n:item.label}))}">${escapeHTML(T('Usuń'))}</button>` : ''}
       <button class="mini" data-act="tab-tile-hide" data-tab="${t}" data-val="${k}" aria-label="${escapeHTML(T(item.custom ? 'Usuń: {n}' : 'Ukryj: {n}',{n:item.label}))}">${escapeHTML(T(item.custom ? 'Usuń' : 'Ukryj'))}</button></div></div>`;
   }
   customEntityTile(id,{hideArea = false} = {}) {
@@ -4680,8 +4687,8 @@ class AuraDomu extends HTMLElement {
     clearInterval(this.saverClock);
     // nie przy edycji pulpitu, w ukrytej karcie ani przy alarmie na ekranie
     if (on && (!el || !this.isConnected || document.hidden || this.haEditing() || this.ui.event?.priority)) { this.saverOn = false; this.saverKey = null; this.armSaver(); return; }
-    if (on) this.stopLiveCameras();
-    else if (this.saverOn && this.ui.page === 'security') this.queue();
+    if (on) { this.stopLiveCameras(); this.stopHomeCameras(); }
+    else if (this.saverOn && ['security','home'].includes(this.ui.page)) this.queue();
     this.saverOn = Boolean(on);
     if (!on) this.saverKey = null;
     if (el) el.hidden = !on;
@@ -5118,7 +5125,8 @@ class AuraDomu extends HTMLElement {
     const scrollBoxes = this.captureScrollPositions();
     if (this.litTile && container.contains(this.litTile)) this.resetTileLight();
     this.signatures[selector] = value;
-    container.innerHTML = value;
+    if (selector === '.overview' && this.homeCameraTiles?.size) this.updateCameraOverview(container,value);
+    else container.innerHTML = value;
     let restored = null;
     if (key) restored = [...container.querySelectorAll('[data-id]')].find(el => el.dataset.id === key && el.dataset.act === focus.dataset.act && el.dataset.step === focus.dataset.step && el.dataset.ring === focus.dataset.ring);
     else if (act) restored = [...container.querySelectorAll('[data-act]')].find(el => el.dataset.act === act && el.dataset.val === val && el.dataset.mode === focus.dataset.mode && el.dataset.tab === focus.dataset.tab);
@@ -8562,12 +8570,14 @@ class AuraDomu extends HTMLElement {
       this.revealTab();
     }
     if (page !== 'security') this.stopLiveCameras();
+    if (page !== 'home') this.stopHomeCameras();
     if (this.player) this.renderPlayer();
     if (this.enterSection && !this.playEnter) return;
     const named = rooms.filter(room=>room.id !== '__unassigned');
     if (page === 'home') {
       const homeEditing = this.tabEdit === 'home';
       this.setHTML('.overview',this.overview(rows,named));
+      this.observeHomeCameras();
       this.$('.overview').dataset.n = String(this.overviewNarrow || 4);
       const editBtn = this.$('#home [data-act=tab-edit][data-val=home]');
       if (editBtn) {
@@ -8927,25 +8937,82 @@ class AuraDomu extends HTMLElement {
     this.$('#security-cams')?.querySelectorAll('iframe').forEach(frame=>frame.remove());
     delete this.signatures['#security-cams'];
   }
+  cameraFrameHTML(src) {
+    // Removing the iframe document closes MJPEG requests that can outlive an image element.
+    const stream = src.replace('/api/camera_proxy/','/api/camera_proxy_stream/');
+    const image = `<img alt="" style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover" src="${escapeHTML(stream)}">`;
+    return `<iframe sandbox="allow-same-origin" tabindex="-1" aria-hidden="true" loading="lazy" srcdoc="${escapeHTML(image)}"></iframe>`;
+  }
+  homeCameraSource(row) {
+    if (this._hass?.connected === false || !available(row) || row.hidden || row.state === 'off') return '';
+    const src = safePic(row.attrs.entity_picture);
+    return src.startsWith('/api/camera_proxy/') ? src : '';
+  }
+  stopHomeCameras() {
+    this.homeCameraObserver?.disconnect();
+    this.homeCameraObserver = null;
+    this.homeCameraTiles?.forEach(tile=>tile.querySelector('iframe')?.remove());
+    this.homeCameraTiles = null;
+  }
+  observeHomeCameras() {
+    if (!this.isConnected || this.saverOn || document.hidden || typeof IntersectionObserver !== 'function') return;
+    const tiles = new Set(this.$('.overview').querySelectorAll('[data-home-camera]'));
+    if (!tiles.size) { this.stopHomeCameras(); return; }
+    if (!this.homeCameraObserver) {
+      this.homeCameraObserver = new IntersectionObserver((entries,observer)=>{
+        if (observer !== this.homeCameraObserver || this.ui.page !== 'home' || this.saverOn || document.hidden) return;
+        for (const {target,isIntersecting,intersectionRatio} of entries) {
+          if (!this.homeCameraTiles.has(target) || !target.isConnected) continue;
+          const frame = target.querySelector('iframe');
+          const src = isIntersecting && intersectionRatio >= .01 && this.homeCameraSource(this.row(target.dataset.id));
+          if (!src) frame?.remove();
+          else if (!frame) target.insertAdjacentHTML('afterbegin',this.cameraFrameHTML(src));
+        }
+      },{threshold:.01});
+    }
+    const previous = this.homeCameraTiles || new Set();
+    this.homeCameraTiles = tiles;
+    for (const tile of previous) if (!tiles.has(tile)) {
+      this.homeCameraObserver.unobserve(tile);
+      tile.querySelector('iframe')?.remove();
+    }
+    for (const tile of tiles) if (!previous.has(tile)) this.homeCameraObserver.observe(tile);
+  }
+  updateCameraOverview(container,value) {
+    // Keep an unchanged camera button connected while unrelated Home tiles refresh.
+    const template = document.createElement('template');
+    template.innerHTML = value;
+    const old = [...container.children].filter(el=>el.matches('[data-home-camera]'));
+    const next = [...template.content.children];
+    const wanted = next.filter(el=>el.matches('[data-home-camera]'));
+    if (old.length !== wanted.length || old.some((el,i)=>{
+      const clone = el.cloneNode(true);
+      clone.querySelector('iframe')?.remove();
+      return clone.outerHTML !== wanted[i].outerHTML;
+    })) { container.innerHTML = value; return; }
+    const keep = new Set(old);
+    for (const el of [...container.childNodes]) if (!keep.has(el)) el.remove();
+    let index = 0;
+    for (const el of next) {
+      if (el === wanted[index]) index++;
+      else container.insertBefore(el,old[index] || null);
+    }
+  }
   cameraTile(item,note = '',alert = false,live = false) {
     const row = this.row(item.entity);
     if (!row) return this.entityTile(null,item);
     const name = escapeHTML(item.name ? this.displayText(item.name) : this.labelFor(row));
     const src = available(row) ? safePic(row.attrs.entity_picture) : '';
     let preview = '';
-    if (live && src.includes('/api/camera_proxy/')) {
-      // Removing an img alone can leave MJPEG running. Removing its document closes the request.
-      if (!this.saverOn && !document.hidden) {
-        const stream = src.replace('/api/camera_proxy/','/api/camera_proxy_stream/');
-        const image = `<img alt="" style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover" src="${escapeHTML(stream)}">`;
-        preview = `<iframe sandbox="allow-same-origin" tabindex="-1" aria-hidden="true" loading="lazy" srcdoc="${escapeHTML(image)}"></iframe>`;
-      }
-    } else if (src) {
+    const visibleOnly = live === 'visible', observed = visibleOnly && this.homeCameraSource(row);
+    if (live === true && src.includes('/api/camera_proxy/')) {
+      if (!this.saverOn && !document.hidden) preview = this.cameraFrameHTML(src);
+    } else if (src && (!visibleOnly || !src.startsWith('/api/camera_proxy/'))) {
       const pic = `${src}${src.includes('?') ? '&' : '?'}t=${Math.floor(Date.now() / 30000)}`;
       preview = `<img src="${escapeHTML(pic)}" alt="" loading="lazy" onerror="this.remove()">`;
     }
     const off = !available(row) || row.state === 'off';
-    return `<button class="tile cam" data-act="details" data-id="${escapeHTML(row.id)}" data-alert="${alert}">${src && !off ? preview : `<span class="cam-off">${icon('shield')}${escapeHTML(T(off ? 'Kamera wyłączona' : 'Brak podglądu'))}</span>`}<span class="cam-label">${icon('shield')}${name}<small>${escapeHTML(note || (row.state === 'idle' ? '' : this.stateText(row)))}</small></span></button>`;
+    return `<button class="tile cam" data-act="details" data-id="${escapeHTML(row.id)}" data-alert="${alert}"${observed ? ' data-home-camera' : ''}>${src && !off && (!visibleOnly || observed || preview) ? preview : `<span class="cam-off">${icon('shield')}${escapeHTML(T(off ? 'Kamera wyłączona' : 'Brak podglądu'))}</span>`}<span class="cam-label">${icon('shield')}${name}<small>${escapeHTML(note || (row.state === 'idle' ? '' : this.stateText(row)))}</small></span></button>`;
   }
   // roleta / brama: ▲ ■ ▼ według możliwości encji (OPEN 1, CLOSE 2, STOP 8)
   coverTile(item) {
@@ -14984,6 +15051,10 @@ class AuraDomu extends HTMLElement {
       if (r?.domain === 'button') void this.call(id,'button','press',{entity_id:id},'Nie udało się wyciszyć syreny.');
       else if (r?.domain === 'siren') void this.call(id,'siren','turn_off',{entity_id:id},'Nie udało się wyciszyć syreny.');
       else if (r?.domain === 'switch') void this.call(id,'switch','turn_on',{entity_id:id},'Nie udało się wyciszyć syreny.');
+      return;
+    }
+    if (act === 'tab-tile-remove-camera' && this.ui.page === 'home' && this.tabEdit === 'home') {
+      this.editTabTile('home','remove-camera',button.dataset.val);
       return;
     }
     if (['tab-tile-show','tab-tile-hide','tab-tile-up','tab-tile-down','tab-tile-row-up','tab-tile-row-down'].includes(act) && tabKeyOk(button.dataset.tab)) {
