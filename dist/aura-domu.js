@@ -9033,18 +9033,18 @@ class AuraDomu extends HTMLElement {
     return this.entityTile(row,{...item,glyph:gate ? 'door' : 'blinds',toggle:false,warn:item.warn ?? (!on || gate && row.state !== 'closed')},extra);
   }
   // ▲ ■ ▼ bramy/rolety (kafelek i okienko Aura); brama otwiera się dopiero po drugim stuknięciu.
-  // `labels`: w okienku przyciski mają podpis i otwierają od razu, jednym stuknięciem (na kafelku brama nadal po drugim)
+  // `labels`: w okienku przyciski mają podpis, a po pierwszym stuknięciu otwierania widać „Stuknij ponownie”, jak przy Odblokuj
   coverButtons(row,item = {entity:row.id},labels = false) {
     const id = escapeHTML(row.id), sf = Number(row.attrs.supported_features), can = bit => !Number.isFinite(sf) || (sf & bit) > 0, on = available(row);
     const pos = row.attrs.current_position != null ? Number(row.attrs.current_position) : null;
-    const guarded = this.coverGuarded(row,item), armed = !labels && this.lockArm === `${row.id}:open`;
+    const guarded = this.coverGuarded(row,item), armed = this.lockArm === `${row.id}:open`;
     // brama (gate) jeździ na boki: ◀ otwiera (w lewo, jak na rysunku), ▶ zamyka; reszta ▲ / ▼
     const dc = row.attrs.device_class, side = dc === 'gate' || !dc && this.coverKindOf(row,item) === 'gate', up = side ? '◀' : '▲', down = side ? '▶' : '▼';
     const cls = labels ? 'mini' : 'round', face = (txt,label) => labels ? `<span class="pop-arrow" aria-hidden="true">${txt}</span>${escapeHTML(T(label))}` : txt;
     const b = (cmd,label,txt,ok = true) => `<button class="${cls}" data-act="cover" data-cmd="${cmd}" data-id="${id}" aria-label="${escapeHTML(T(label))}" ${!on || !ok || this.pending.has(`${row.id}:${cmd}`) ? 'disabled' : ''}>${face(txt,label)}</button>`;
     const openOk = !(row.state === 'open' && (pos == null || pos >= 100)), openLabel = armed ? 'Stuknij ponownie' : 'Otwórz';
     const openBtn = !can(1) ? '' : guarded
-      ? `<button class="${cls}${armed ? ' arm' : ''}" data-act="gate-open" data-id="${id}"${labels ? ' data-sure="1"' : ''} aria-label="${escapeHTML(T(openLabel))}" title="${escapeHTML(T(openLabel))}" ${!on || !openOk || this.pending.has(`${row.id}:open_cover`) ? 'disabled' : ''}>${face(up,openLabel)}</button>`
+      ? `<button class="${cls}${armed ? ' arm' : ''}" data-act="gate-open" data-id="${id}" aria-label="${escapeHTML(T(openLabel))}" title="${escapeHTML(T(openLabel))}" ${!on || !openOk || this.pending.has(`${row.id}:open_cover`) ? 'disabled' : ''}>${face(up,openLabel)}</button>`
       : b('open_cover','Otwórz',up,openOk);
     return `${openBtn}${can(8) ? b('stop_cover','Zatrzymaj','■',['opening','closing'].includes(row.state) || !can(1) || !can(2)) : ''}${can(2) ? b('close_cover','Zamknij',down,row.state !== 'closed') : ''}`;
   }
@@ -9056,12 +9056,11 @@ class AuraDomu extends HTMLElement {
     if (row.domain === 'cover') return this.coverTile(item);
     // oba przyciski zawsze widoczne; nieaktywny jest ten, który odpowiada obecnemu stanowi. Odblokowanie: drugie stuknięcie
     return this.entityTile(row,{...item,glyph:'lock',toggle:false,warn:['unlocked','open','jammed'].includes(row.state)},`<span class="entity-extra lock-btns">${this.lockButtons(row)}</span>`);
-  }  // `single`: w okienku Odblokuj i Otwórz drzwi działają od razu (okienko otwiera się świadomie); na kafelku dwa stuknięcia
-  lockButtons(row,single = false) {
-    const id = escapeHTML(row.id), st = row.state, armed = !single && this.lockArm === row.id, armedOpen = !single && this.lockArm === `${row.id}#open`, busy = ['locking','unlocking','opening'].includes(st);
+  }  lockButtons(row) {
+    const id = escapeHTML(row.id), st = row.state, armed = this.lockArm === row.id, armedOpen = this.lockArm === `${row.id}#open`, busy = ['locking','unlocking','opening'].includes(st);
     // LockEntityFeature.OPEN (1): zamek umie otworzyć drzwi (zwolnić zapadkę), np. Aqara, Nuki
     const canOpen = (Number(row.attrs.supported_features) & 1) > 0;
-    const lockBtn = (cmd,label,off,cls = '') => `<button class="mini${cls}" data-act="lock" data-cmd="${cmd}" data-id="${id}"${single ? ' data-sure="1"' : ''} ${off || this.pending.has(`${row.id}:${cmd}`) ? 'disabled' : ''}>${icon('lock')}${escapeHTML(T(label))}</button>`;
+    const lockBtn = (cmd,label,off,cls = '') => `<button class="mini${cls}" data-act="lock" data-cmd="${cmd}" data-id="${id}" ${off || this.pending.has(`${row.id}:${cmd}`) ? 'disabled' : ''}>${icon('lock')}${escapeHTML(T(label))}</button>`;
     return !available(row) || busy ? ''
       : lockBtn('unlock',armed ? 'Stuknij ponownie' : 'Odblokuj',['unlocked','open'].includes(st),armed ? ' arm' : '') + lockBtn('lock','Zablokuj',st === 'locked')
         + (canOpen ? lockBtn('open',armedOpen ? 'Stuknij ponownie' : 'Otwórz drzwi',st === 'open',armedOpen ? ' arm' : '') : '');
@@ -9251,7 +9250,7 @@ class AuraDomu extends HTMLElement {
       : ['opening','closing'].includes(st) ? 'busy' : st === 'closed' ? 'good' : gate ? 'warn' : 'open';
     const name = this.labelFor(row), pos = !lock && row.attrs.current_position != null ? Math.max(0,Math.min(100,Number(row.attrs.current_position))) : null;
     let controls = '';
-    if (lock) controls = `<div class="pop-lock-btns">${this.lockButtons(row,true)}</div>`;
+    if (lock) controls = `<div class="pop-lock-btns">${this.lockButtons(row)}</div>`;
     else {
       const sf = Number(row.attrs.supported_features), can = bit => !Number.isFinite(sf) || (sf & bit) > 0, val = Math.round(pos ?? (st === 'closed' ? 0 : 100));
       const slider = can(4) && on ? `<div class="blind-ctl has-slider"><input class="cover-pos" type="range" min="0" max="100" step="5" value="${val}" style="--pos:${val}" data-id="${escapeHTML(row.id)}" aria-label="${escapeHTML(T('Pozycja'))} · ${escapeHTML(name)}"></div>` : '';
@@ -15562,8 +15561,8 @@ class AuraDomu extends HTMLElement {
       const list = this.shadeRows().filter(r=>{ const sf = Number(r.attrs.supported_features); return available(r) && (!bit || !Number.isFinite(sf) || (sf & bit) > 0); });
       if (list.length) void this.call('covers','cover',cmd,{entity_id:list.map(r=>r.id),...(cmd === 'set_cover_position' ? {position:Number(button.dataset.val) || 50} : {})},'Rolety nie przyjęły polecenia.');
     }
-    if (act === 'lock') void this.lockCmd(id,button.dataset.cmd,button.dataset.sure === '1');
-    if (act === 'gate-open' && (button.dataset.sure === '1' || this.armTap(`${id}:open`))) void this.call(`${id}:open_cover`,'cover','open_cover',{entity_id:id},'Brama nie przyjęła polecenia.');
+    if (act === 'lock') void this.lockCmd(id,button.dataset.cmd);
+    if (act === 'gate-open' && this.armTap(`${id}:open`)) void this.call(`${id}:open_cover`,'cover','open_cover',{entity_id:id},'Brama nie przyjęła polecenia.');
     if (act === 'vacuum') void this.call(`${id}:${button.dataset.cmd}`,'vacuum',button.dataset.cmd,{entity_id:id},'Odkurzacz nie przyjął polecenia.');
     if (act === 'media-shortcut') void this.mediaCmd(id,button.dataset.cmd);
     if (act === 'media') void this.call(`${id}:${button.dataset.cmd}`,'media_player',button.dataset.cmd,{entity_id:id},'Odtwarzacz nie przyjął polecenia.');
@@ -15590,9 +15589,9 @@ class AuraDomu extends HTMLElement {
     this.queue();
     return false;
   }
-  async lockCmd(id,cmd,sure = false) {
+  async lockCmd(id,cmd) {
     const key = cmd === 'open' ? `${id}#open` : id;
-    if (!sure && (cmd === 'unlock' || cmd === 'open') && this.lockArm !== key) {
+    if ((cmd === 'unlock' || cmd === 'open') && this.lockArm !== key) {
       this.lockArm = key;
       clearTimeout(this.lockArmTimer);
       this.lockArmTimer = setTimeout(()=>{ this.lockArm = null; this.queue(); },5000);
