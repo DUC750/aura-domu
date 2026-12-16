@@ -57,6 +57,7 @@
     "Kafelek lub zakładka zmieniły się. Otwórz edytor ponownie.": "The tile or tab has changed. Reopen the editor.",
     "Sprawdź ustawienia kafelka i spróbuj ponownie.": "Check the tile settings and try again.",
     "Limit: 30 kafelków na zakładkę.": "You can add up to 30 tiles per tab.",
+    "Wyczyść zakładkę": "Clear tab",
     "Stuknij ponownie, aby usunąć wszystkie kafelki i grupy z tej zakładki.": "Tap again to delete all tiles and groups from this tab.",
     "Nieprawidłowe kafelki zostaną pominięte. Stuknij ponownie, aby wczytać kopię.": "Invalid tiles will be skipped. Tap again to restore the backup.",
     "Wirtualne urządzenie": "Virtual device",

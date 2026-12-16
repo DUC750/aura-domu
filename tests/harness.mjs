@@ -10,7 +10,7 @@ import {inject} from '../scripts/i18n.mjs';
 // tak jak plik dist: kod karty z wklejonymi językami z i18n/*.json
 const source = inject(fs.readFileSync(path.join(root, 'src', 'aura-domu.js'), 'utf8'));
 
-export function loadCard({specialTileCreation = false} = {}) {
+export function loadCard({specialTileCreation} = {}) {
   const store = new Map();
   const defined = {};
   class FakeElement { attachShadow() { this.shadowRoot = {innerHTML:'', querySelector:()=>null, querySelectorAll:()=>[]}; return this.shadowRoot; } get isConnected() { return false; } }
@@ -30,7 +30,11 @@ export function loadCard({specialTileCreation = false} = {}) {
   };
   sandbox.window = sandbox;
   vm.createContext(sandbox);
-  vm.runInContext(specialTileCreation ? source.replace("const SPECIAL_TILE_CREATION_ENABLED = false","const SPECIAL_TILE_CREATION_ENABLED = true") : source, sandbox, {filename:'aura-domu.js'});
+  const cardSource = specialTileCreation === undefined ? source : source.replace(
+    /const SPECIAL_TILE_CREATION_ENABLED = (?:true|false);/,
+    `const SPECIAL_TILE_CREATION_ENABLED = ${specialTileCreation};`
+  );
+  vm.runInContext(cardSource, sandbox, {filename:'aura-domu.js'});
   return {AuraDomu: defined['aura-domu'], storage: store, location: sandbox.location, run: code => vm.runInContext(code, sandbox)};
 }
 
