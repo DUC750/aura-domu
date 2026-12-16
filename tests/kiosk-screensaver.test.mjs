@@ -146,15 +146,20 @@ test('wygaszacz: nie zasłania alarmu ani edycji pulpitu, dotyk (wake) go zamyka
 });
 
 test('wygaszacz zamyka tylko okno odtwarzacza, bez poleceń do urządzenia', () => {
-  const {c} = card({screensaver:300, screensaver_style:'black'});
-  const el = {hidden:true, dataset:{}, innerHTML:''}, lock = {style:{overflowY:'hidden'}};
+  const {c, run} = card({screensaver:300, screensaver_style:'black'});
+  const el = {hidden:true, dataset:{}, innerHTML:''};
+  const lock = {style:{
+    overflowY:'hidden', getPropertyValue(){ return this.overflowY; }, getPropertyPriority(){ return ''; },
+    setProperty(name,value){ this.overflowY = value; }
+  }};
+  run("(el) => mediaScrollLocks.set(el,{count:1,value:'auto',priority:''})")(lock);
   Object.defineProperty(c, 'isConnected', {get: () => true});
   c.$ = sel => sel === '.saver' ? el : null;
   const calls = [];
   c._hass = {callService:(...args)=>calls.push(args)};
   c.ui = {page:'media', event:{priority:true}};
   const closed = [];
-  const player = {id:'media_player.radio', locks:[[lock,'auto']], dlg:{
+  const player = {id:'media_player.radio', locks:[lock], dlg:{
     close(){ closed.push('close'); }, remove(){ closed.push('remove'); }
   }};
   c.player = player;

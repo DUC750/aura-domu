@@ -3400,6 +3400,7 @@ const KIOSK_CSS = {
 };
 // multimedia: rodzaje odtwarzaczy (wykrywane albo wybrane ręcznie), funkcje z HA (supported_features) i limit przycisków na Domu
 const MEDIA_KINDS = ['tv','soundbar','speaker','radio','receiver','other'];
+const mediaScrollLocks = new WeakMap();
 const TV_REMOTE_KEYS = {
   androidtv_remote:{up:'DPAD_UP',down:'DPAD_DOWN',left:'DPAD_LEFT',right:'DPAD_RIGHT',select:'DPAD_CENTER',back:'BACK',home:'HOME',menu:'MENU'},
   apple_tv:{up:'up',down:'down',left:'left',right:'right',select:'select',back:'menu',home:'home',menu:'top_menu'},
@@ -6148,11 +6149,19 @@ class AuraDomu extends HTMLElement {
     dlg.onpointercancel = () => { player.adjusting = null; this.renderPlayer(); };
     this.renderPlayer();
     dlg.showModal();
-    // HA przewija czasem kontener w shadow DOM zamiast całej strony.
+    // HA can scroll a shadow host instead of the document. Multiple players can share that container.
     for (let el = this; el; el = el.parentElement || el.getRootNode()?.host) {
-      if (el !== document.scrollingElement && !(el.scrollHeight > el.clientHeight && /auto|scroll/.test(getComputedStyle(el).overflowY))) continue;
-      player.locks.push([el,el.style.overflowY]);
-      el.style.overflowY = 'hidden';
+      let lock = mediaScrollLocks.get(el);
+      if (!lock) {
+        const overflow = getComputedStyle(el).overflowY;
+        if (overflow === 'hidden' || (el !== document.scrollingElement && !(el.scrollHeight > el.clientHeight && /auto|scroll/.test(overflow)))) continue;
+        const {style} = el;
+        lock = {count:0,value:style.getPropertyValue('overflow-y'),priority:style.getPropertyPriority('overflow-y')};
+        style.setProperty('overflow-y','hidden',lock.priority);
+        mediaScrollLocks.set(el,lock);
+      }
+      lock.count++;
+      player.locks.push(el);
     }
   }
   closePlayer() {
@@ -6161,7 +6170,15 @@ class AuraDomu extends HTMLElement {
     this.player = null;
     if (this.picking?.kind === 'player_choice') this.closePicker();
     clearInterval(p.timer);
-    for (const [el,overflow] of p.locks) el.style.overflowY = overflow;
+    for (const el of p.locks) {
+      const lock = mediaScrollLocks.get(el);
+      if (--lock.count) continue;
+      mediaScrollLocks.delete(el);
+      const {style} = el;
+      if (style.getPropertyValue('overflow-y') === 'hidden' && style.getPropertyPriority('overflow-y') === lock.priority) {
+        style.setProperty('overflow-y',lock.value,lock.priority);
+      }
+    }
     p.dlg.close();
     p.dlg.remove();
     const origin = p.origin?.isConnected ? p.origin : this.$(':is(.media-open,.media-chip)[data-id="'+(p.originId || p.id)+'"]');
