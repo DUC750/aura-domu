@@ -48,6 +48,16 @@
     "Slovakia": "Slowakije"
   },
   "strings": {
+    "Wspólna konfiguracja pulpitu": "Gedeelde dashboardconfiguratie",
+    "Ustawia administrator pulpitu": "Beheerd door de dashboardbeheerder",
+    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień Domu i menu.": "Voorbeeld alleen in deze sessie. Gebruik de gebruikelijke instellingen voor Home en het menu.",
+    "Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.": "Alle HA-accounts kunnen de opgeslagen metadata lezen. Bewerk in één beheerderssessie.",
+    "Włącz dla tego pulpitu": "Inschakelen voor dit dashboard",
+    "Przejmij ustawienia osobiste": "Persoonlijke instellingen kopiëren",
+    "Wspólny zapis jest niedostępny.": "De gedeelde opslag is niet beschikbaar.",
+    "Pulpit zmienił się w innej sesji. Wczytaj bieżące ustawienia.": "Het dashboard is in een andere sessie gewijzigd. Laad de huidige instellingen.",
+    "Nie udało się potwierdzić zapisu. Wczytaj bieżące ustawienia.": "Het opslaan kon niet worden bevestigd. Laad de huidige instellingen.",
+    "Odrzuć szkic i wczytaj bieżące": "Concept verwerpen en huidige instellingen laden",
     "Pilot": "Afstandsbediening",
     "W górę": "Omhoog",
     "W dół": "Omlaag",

@@ -52,6 +52,16 @@
     "rzeczy": "veci"
   },
   "strings": {
+    "Wspólna konfiguracja pulpitu": "Zdieľaná konfigurácia nástenky",
+    "Ustawia administrator pulpitu": "Spravuje správca nástenky",
+    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień Domu i menu.": "Ukážka len v tejto relácii. Použite bežné nastavenia domovskej stránky a ponuky.",
+    "Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.": "Uložené metadáta môžu čítať všetky účty HA. Úpravy robte v jednej relácii správcu.",
+    "Włącz dla tego pulpitu": "Zapnúť pre túto nástenku",
+    "Przejmij ustawienia osobiste": "Skopírovať osobné nastavenia",
+    "Wspólny zapis jest niedostępny.": "Zdieľané úložisko nie je dostupné.",
+    "Pulpit zmienił się w innej sesji. Wczytaj bieżące ustawienia.": "Nástenka sa zmenila v inej relácii. Načítajte aktuálne nastavenia.",
+    "Nie udało się potwierdzić zapisu. Wczytaj bieżące ustawienia.": "Uloženie nebolo možné potvrdiť. Načítajte aktuálne nastavenia.",
+    "Odrzuć szkic i wczytaj bieżące": "Zahodiť koncept a načítať aktuálne nastavenia",
     "Pilot": "Diaľkové ovládanie",
     "W górę": "Hore",
     "W dół": "Dole",

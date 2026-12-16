@@ -24,7 +24,7 @@ const snapshot = dashboard => ({
 });
 
 function setup() {
-  const {AuraDomu,location,storage} = loadCard(), card = new AuraDomu();
+  const {AuraDomu,location,storage,run} = loadCard(), card = new AuraDomu();
   Object.defineProperty(card,'isConnected',{value:true});
   card.config = {};
   card.queue = card.loadEnergyPrefs = () => {};
@@ -43,10 +43,10 @@ function setup() {
   card._hass = {...makeHass({}),user:{id:'regular',is_admin:false},panels,connection,connected:true,
     callWS:async () => { assert.fail('The shared reader must not call a write command'); }};
   location.pathname = '/'+alpha+'/home';
-  return {card,location,storage,readings};
+  return {card,location,storage,readings,run};
 }
 
-test('a shared snapshot can manage any subset without applying or persisting it in PR 1',async ()=>{
+test('a shared snapshot preserves personal settings while stored separately',async ()=>{
   const {card,readings,storage} = setup();
   card.gotPrefs('user',{entities:{'light.desk':{name:'My desk'}}});
   const original = plain(card.prefs()), stored = [...storage];
@@ -154,4 +154,98 @@ test('a disconnect, replaced HA connection, unsupported API or non-dashboard pat
   assert.equal(readings.length,3);
   assert.equal(readings[0].closed,true);
   assert.equal(readings[1].closed,true);
+});
+
+async function editorSetup({admin = true} = {}) {
+  const {card,storage,readings,location,run} = setup();
+  run('globalThis.crypto = {getRandomValues: bytes => bytes.fill(42)}');
+  card._hass.user.is_admin = admin;
+  const messages = [];
+  let value = null;
+  const publish = next => {
+    value = next;
+    readings.at(-1).receive({value:next});
+  };
+  card._hass.callWS = async msg => {
+    assert.equal(msg.key,key(alpha));
+    messages.push(plain(msg));
+    if (msg.type === 'frontend/get_system_data') return {value};
+    assert.equal(msg.type,'frontend/set_system_data');
+    publish(msg.value);
+  };
+  const started = card.startSharedDashboardPrefs();
+  publish(null);
+  readings[0].finish();
+  await started;
+  return {card,messages,storage,publish,location};
+}
+
+test('admin previews Home and navigation using existing editors, then saves without changing personal values',async ()=>{
+  const {card,messages,storage} = await editorSetup();
+  storage.set('aura-domu:tabs',JSON.stringify({media:true,own1:true}));
+  storage.set('aura-domu:cards',JSON.stringify({order:['lights'],on:{lights:false}}));
+  storage.set('aura-domu:kiosk','on');
+  card.gotPrefs('user',{ui:{home_rooms:['personal'],tab_names:{rooms:'My rooms'}}});
+  const personal = plain(card.prefs()), screen = [...storage];
+  await card.sharedDashboardAction('shared-edit');
+  await card.sharedDashboardAction('shared-area','home');
+  await card.sharedDashboardAction('shared-area','navigation');
+  card.setHomeRoomPrefs(['shared']);
+  card.editCards('card-toggle','lights');
+  card.editSharedArea('navigation',nav=>{ nav.names = {rooms:'Our rooms'}; });
+  assert.equal(card.tabLabel('rooms'),'Our rooms');
+  assert.deepEqual(plain(card.homeRoomPrefs()),['shared']);
+  assert.deepEqual(plain(card.prefs()),personal);
+  assert.deepEqual([...storage],screen);
+  await card.sharedDashboardAction('shared-enabled');
+  await card.sharedDashboardAction('shared-save');
+  assert.deepEqual(messages.map(x=>x.type),['frontend/get_system_data','frontend/set_system_data','frontend/get_system_data']);
+  assert.equal(card.activeSharedDraft(),undefined);
+  assert.equal(card.tabLabel('rooms'),'Our rooms');
+  assert.equal(card.effectiveTabPrefs().media,undefined);
+  assert.equal(card.effectiveTabPrefs().own1,true);
+  assert.deepEqual(plain(card.prefs()),personal);
+  assert.deepEqual([...storage],screen);
+  await card.sharedDashboardAction('shared-edit');
+  await card.sharedDashboardAction('shared-enabled');
+  await card.sharedDashboardAction('shared-save');
+  assert.equal(card.tabLabel('rooms'),'My rooms');
+  assert.deepEqual(plain(card.homeRoomPrefs()),['personal']);
+  assert.deepEqual([...storage],screen);
+});
+
+test('readers and demoted admins cannot write, and a competing revision preserves the draft',async ()=>{
+  const {card,messages,publish} = await editorSetup({admin:false});
+  await card.sharedDashboardAction('shared-edit');
+  assert.equal(card.activeSharedDraft(),undefined);
+  assert.deepEqual(messages,[]);
+  card._hass.user.is_admin = true;
+  await card.sharedDashboardAction('shared-edit');
+  await card.sharedDashboardAction('shared-area','home');
+  card.setHomeRoomPrefs(['draft']);
+  publish({v:1,dashboard:alpha,enabled:false,revision:'other',sections:{home:{rooms:['other']}}});
+  await card.sharedDashboardAction('shared-save');
+  assert.equal(card.activeSharedDraft().status,'conflict');
+  assert.deepEqual(plain(card.activeSharedDraft().sections.home.rooms),['draft']);
+  assert.deepEqual(messages,[]);
+  await card.sharedDashboardAction('shared-reload');
+  assert.equal(card.activeSharedDraft().base.revision,'other');
+  card.hass = {...card._hass,user:{...card._hass.user,is_admin:false}};
+  assert.equal(card.sharedDashboardDraft,null);
+  assert.equal(messages.filter(x=>x.type === 'frontend/set_system_data').length,0);
+});
+
+test('a disconnect while waiting for the preflight read prevents a queued write',async ()=>{
+  const {card} = await editorSetup();
+  await card.sharedDashboardAction('shared-edit');
+  let finish;
+  card._hass.callWS = msg=>{
+    assert.equal(msg.type,'frontend/get_system_data');
+    return new Promise(resolve=>{ finish = resolve; });
+  };
+  const save = card.sharedDashboardAction('shared-save');
+  card.hass = {...card._hass,connected:false};
+  finish({value:null});
+  await save;
+  assert.equal(card.sharedDashboardDraft,null);
 });

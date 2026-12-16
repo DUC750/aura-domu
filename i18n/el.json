@@ -48,6 +48,16 @@
     "Slovakia": "Σλοβακία"
   },
   "strings": {
+    "Wspólna konfiguracja pulpitu": "Κοινόχρηστη διαμόρφωση πίνακα",
+    "Ustawia administrator pulpitu": "Διαχείριση από τον διαχειριστή του πίνακα",
+    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień Domu i menu.": "Προεπισκόπηση μόνο σε αυτή τη συνεδρία. Χρησιμοποιήστε τις συνήθεις ρυθμίσεις Αρχικής και μενού.",
+    "Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.": "Όλοι οι λογαριασμοί HA μπορούν να διαβάσουν τα αποθηκευμένα μεταδεδομένα. Επεξεργαστείτε τα σε μία συνεδρία διαχειριστή.",
+    "Włącz dla tego pulpitu": "Ενεργοποίηση για αυτόν τον πίνακα",
+    "Przejmij ustawienia osobiste": "Αντιγραφή προσωπικών ρυθμίσεων",
+    "Wspólny zapis jest niedostępny.": "Ο κοινόχρηστος χώρος αποθήκευσης δεν είναι διαθέσιμος.",
+    "Pulpit zmienił się w innej sesji. Wczytaj bieżące ustawienia.": "Ο πίνακας άλλαξε σε άλλη συνεδρία. Φορτώστε τις τρέχουσες ρυθμίσεις.",
+    "Nie udało się potwierdzić zapisu. Wczytaj bieżące ustawienia.": "Δεν επιβεβαιώθηκε η αποθήκευση. Φορτώστε τις τρέχουσες ρυθμίσεις.",
+    "Odrzuć szkic i wczytaj bieżące": "Απόρριψη προσχεδίου και φόρτωση τρεχουσών ρυθμίσεων",
     "Pilot": "Τηλεχειριστήριο",
     "W górę": "Πάνω",
     "W dół": "Κάτω",

@@ -48,6 +48,16 @@
     "Slovakia": "Slowakei"
   },
   "strings": {
+    "Wspólna konfiguracja pulpitu": "Gemeinsame Dashboard-Konfiguration",
+    "Ustawia administrator pulpitu": "Vom Dashboard-Administrator verwaltet",
+    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień Domu i menu.": "Vorschau nur in dieser Sitzung. Verwende die gewohnten Einstellungen für Home und Menü.",
+    "Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.": "Alle HA-Konten können die gespeicherten Metadaten lesen. Bearbeite sie in einer Admin-Sitzung.",
+    "Włącz dla tego pulpitu": "Für dieses Dashboard aktivieren",
+    "Przejmij ustawienia osobiste": "Persönliche Einstellungen übernehmen",
+    "Wspólny zapis jest niedostępny.": "Der gemeinsame Speicher ist nicht verfügbar.",
+    "Pulpit zmienił się w innej sesji. Wczytaj bieżące ustawienia.": "Das Dashboard wurde in einer anderen Sitzung geändert. Lade die aktuellen Einstellungen.",
+    "Nie udało się potwierdzić zapisu. Wczytaj bieżące ustawienia.": "Der Speichervorgang konnte nicht bestätigt werden. Lade die aktuellen Einstellungen.",
+    "Odrzuć szkic i wczytaj bieżące": "Entwurf verwerfen und aktuellen Stand laden",
     "Pilot": "Fernbedienung",
     "W górę": "Nach oben",
     "W dół": "Nach unten",

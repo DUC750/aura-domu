@@ -13,6 +13,16 @@
     "NV"
   ],
   "strings": {
+    "Wspólna konfiguracja pulpitu": "Delad panelkonfiguration",
+    "Ustawia administrator pulpitu": "Hanteras av panelens administratör",
+    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień Domu i menu.": "Förhandsvisning endast i den här sessionen. Använd de vanliga inställningarna för Hem och menyn.",
+    "Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.": "Alla HA-konton kan läsa sparade metadata. Redigera i en enda administratörssession.",
+    "Włącz dla tego pulpitu": "Aktivera för den här panelen",
+    "Przejmij ustawienia osobiste": "Kopiera personliga inställningar",
+    "Wspólny zapis jest niedostępny.": "Den delade lagringen är inte tillgänglig.",
+    "Pulpit zmienił się w innej sesji. Wczytaj bieżące ustawienia.": "Panelen ändrades i en annan session. Läs in de aktuella inställningarna.",
+    "Nie udało się potwierdzić zapisu. Wczytaj bieżące ustawienia.": "Det gick inte att bekräfta att inställningarna sparades. Läs in de aktuella inställningarna.",
+    "Odrzuć szkic i wczytaj bieżące": "Kasta utkastet och läs in de aktuella inställningarna",
     "Pilot": "Fjärrkontroll",
     "W górę": "Upp",
     "W dół": "Ned",

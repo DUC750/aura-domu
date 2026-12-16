@@ -48,6 +48,16 @@
     "Slovakia": "Eslováquia"
   },
   "strings": {
+    "Wspólna konfiguracja pulpitu": "Configuração partilhada do painel",
+    "Ustawia administrator pulpitu": "Gerido pelo administrador do painel",
+    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień Domu i menu.": "Pré-visualização apenas nesta sessão. Use as definições habituais da página inicial e do menu.",
+    "Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.": "Todas as contas do HA podem ler os metadados guardados. Edite numa única sessão de administrador.",
+    "Włącz dla tego pulpitu": "Ativar para este painel",
+    "Przejmij ustawienia osobiste": "Copiar definições pessoais",
+    "Wspólny zapis jest niedostępny.": "O armazenamento partilhado está indisponível.",
+    "Pulpit zmienił się w innej sesji. Wczytaj bieżące ustawienia.": "O painel mudou noutra sessão. Carregue as definições atuais.",
+    "Nie udało się potwierdzić zapisu. Wczytaj bieżące ustawienia.": "Não foi possível confirmar a gravação. Carregue as definições atuais.",
+    "Odrzuć szkic i wczytaj bieżące": "Descartar rascunho e carregar as definições atuais",
     "Pilot": "Comando",
     "W górę": "Cima",
     "W dół": "Baixo",

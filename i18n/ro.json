@@ -49,6 +49,16 @@
     "Slovakia": "Slovacia"
   },
   "strings": {
+    "Wspólna konfiguracja pulpitu": "Configurarea partajată a panoului",
+    "Ustawia administrator pulpitu": "Gestionat de administratorul panoului",
+    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień Domu i menu.": "Previzualizare doar în această sesiune. Folosește setările obișnuite pentru Acasă și meniu.",
+    "Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.": "Toate conturile HA pot citi metadatele stocate. Editează într-o singură sesiune de administrator.",
+    "Włącz dla tego pulpitu": "Activează pentru acest panou",
+    "Przejmij ustawienia osobiste": "Copiază setările personale",
+    "Wspólny zapis jest niedostępny.": "Stocarea partajată nu este disponibilă.",
+    "Pulpit zmienił się w innej sesji. Wczytaj bieżące ustawienia.": "Panoul s-a modificat într-o altă sesiune. Încarcă setările curente.",
+    "Nie udało się potwierdzić zapisu. Wczytaj bieżące ustawienia.": "Salvarea nu a putut fi confirmată. Încarcă setările curente.",
+    "Odrzuć szkic i wczytaj bieżące": "Renunță la schiță și încarcă setările curente",
     "Pilot": "Telecomandă",
     "W górę": "Sus",
     "W dół": "Jos",
