@@ -33,12 +33,12 @@ const secSplit = out => {
   return Object.fromEntries(matches.map(([, k, body]) => [k, body]));
 };
 
-test('Ustawienia: 6 sekcji w ustalonej kolejności (bez rzędu skrótów) oraz właściwe kafelki w każdej sekcji', () => {
+test('Ustawienia: 7 sekcji w ustalonej kolejności (bez rzędu skrótów) oraz właściwe kafelki w każdej sekcji', () => {
   const {out} = setup();
   assert.doesNotMatch(out, /settings-jump|settings-links/, 'zwinięte nagłówki sekcji zastępują rząd skrótów');
 
   const secs = secSplit(out);
-  assert.deepEqual(Object.keys(secs), ['appearance', 'home', 'energy', 'heating', 'devices', 'advanced']);
+  assert.deepEqual(Object.keys(secs), ['appearance', 'home', 'energy', 'heating', 'devices', 'diagnostics', 'advanced']);
   assert.match(secs.appearance, />Wygląd<\/h2>[\s\S]*Ten ekran[\s\S]*Kalendarz[\s\S]*Zakładki w menu/);
   assert.match(secs.home, />Dom<\/h2>[\s\S]*Karty na Domu[\s\S]*Komunikaty na Domu[\s\S]*Dom i domownicy[\s\S]*Pokoje i piętra[\s\S]*Rodzaj domu/);
   assert.match(secs.energy, />Energia<\/h2>[\s\S]*Czujniki energii[\s\S]*Cena prądu/);

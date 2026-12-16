@@ -33,6 +33,13 @@ const AURA_CSS = `
 .settings-sum::-webkit-details-marker{display:none}
 .settings-sum .settings-sec-head{margin:0;grid-column:1}
 .settings-sum::after{content:"";grid-column:2;grid-row:1 / span 2;width:9px;height:9px;margin-inline-end:4px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.search.setup-search{flex:none;width:100%;padding:0 12px}
+.setup-diagnostic-results{display:grid;gap:8px;min-width:0;overflow-wrap:anywhere}
+.setup-diagnostic-results details{padding:9px 12px;border-radius:12px;background:var(--concave)}
+.setup-diagnostic-results summary{cursor:pointer;min-height:28px}
+.setup-diagnostic-results ul{padding-inline-start:20px;margin-block:6px}
+.setup-diagnostic-results li+li{margin-block-start:6px}
+.setup-diagnostic-results small{display:block;color:var(--muted)}
 .settings-fold[open]>.settings-sum::after{transform:rotate(-135deg) translate(-2px,-2px)}
 .settings-sum:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .settings-state{grid-column:1;color:var(--muted);font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline-start:29px}
@@ -1759,6 +1766,24 @@ const EN = {
   'Zapisano ustawienia kosztów.':'Cost settings saved.',
   'Nie udało się zapisać ustawień kosztów.':'Could not save cost settings.',
   'Sprawdź stawkę, walutę i identyfikatory statystyk.':'Check the rate, currency and statistic IDs.',
+  'Diagnostyka konfiguracji':'Setup diagnostics',
+  'Wyniki na podstawie danych widocznych dla tego konta.':'Results use the data visible to this account.',
+  'Szukaj w diagnozie…':'Search diagnostics…',
+  'Obszary w Home Assistant':'Areas in Home Assistant',
+  'Pokoje bez wykrytych encji':'Rooms without discovered entities',
+  'Przypisz do pokoju obsługiwaną i widoczną encję.':'Assign a supported, visible entity to the room.',
+  'Encje bez pokoju':'Entities without a room',
+  'Sprawdź obszar encji lub urządzenia w HA i przypisanie w Aurze.':'Check the entity or device area in HA and its assignment in Aura.',
+  'Ukryta w Aurze':'Hidden in Aura',
+  'Ukryta lub wyłączona w Home Assistant':'Hidden or disabled in Home Assistant',
+  'Sprawdź widoczność tylko wtedy, gdy chcesz wyświetlić encję.':'Check visibility if you want to show the entity.',
+  'Bez automatycznego kafelka pokoju':'No automatic room tile',
+  'Ta encja może być używana w innej sekcji lub na własnej zakładce.':'This entity may be used in another section or on a custom tab.',
+  'Sprawdź urządzenie lub integrację w Home Assistant.':'Check the device or integration in Home Assistant.',
+  'Skonfigurowane źródła':'Configured sources',
+  'Sprawdź dostęp do encji, jej stan i wybrane źródło w ustawieniach.':'Check entity access, its state, and the selected source in Settings.',
+  'Encja niewidoczna dla tego konta':'Entity not visible to this account',
+  'Niepasujący typ lub jednostka':'Incompatible type or unit',
   // menu i ekran główny
   'Widoki dashboardu':'Dashboard views','Dom':'Home','Pokoje':'Rooms','Klimat':'Climate','Ogrzewanie':'Heating','Pogoda':'Weather','Energia':'Energy','Ochrona':'Security','Kosze':'Bins','Ustawienia':'Settings','Formuła 1':'Formula 1',
   'Status domu':'Home status','Aktualny czas':'Current time','Pokaż zdarzenie lub stan domu':'Show event or home status','Pobór prądu':'Power draw','Zamknij podgląd':'Close preview','Zamknij podgląd zdarzenia':'Close event preview',
@@ -3751,6 +3776,14 @@ class AuraDomu extends HTMLElement {
     if (!hass) return;
     const old = this._hass;
     this._hass = hass;
+    if (old?.user?.id !== hass.user?.id || old?.connection !== hass.connection || hass.connected === false) {
+      this.setupQuery = '';
+      const input = this.$('.setup-search');
+      if (input) input.value = '';
+      const results = this.$('#setup-diagnostic-results');
+      if (results) results.textContent = '';
+      delete this.signatures['#setup-diagnostic-results'];
+    }
     if (this.fcUnsubs?.length && (this.fcConn !== hass.connection || !hass.states?.[this.fcFor || this.fcFailed])) this.unsubscribeForecast();
     if (hass.connection !== old?.connection || hass.user?.id !== old?.user?.id) { this.startPrefs(); void this.loadEnergyPrefs(true); }
     else if (this.isConnected && this.virtualStorageKey !== this.virtualDashboardKey()) this.startPrefs();
@@ -5219,6 +5252,7 @@ class AuraDomu extends HTMLElement {
         return;
       }
       if (ev.target.matches('.own-icon-search')) { this.filterOwnIcons(); return; } if (ev.target.matches('.cover-pos')) ev.target.style.setProperty('--pos',ev.target.value); if (ev.target.matches('.dev-search')) { this.devQuery = ev.target.value; this.renderDevList(); } else if (ev.target.matches('.set-search')) { this.setQuery = ev.target.value; this.applySettingsSearch(); }
+      else if (ev.target.matches('.setup-search')) { this.setupQuery = ev.target.value; this.renderSetupDiagnostics(); }
       if (ev.target.matches('.virtual-fields input') && this.editing?.type === 'virtual-device') {
         this.captureVirtualDraft();
         this.renderVirtualPreview();
@@ -5236,6 +5270,7 @@ class AuraDomu extends HTMLElement {
       if (!fold?.matches?.('details.settings-fold') || this.setQuery) return;
       const set = this.setOpen || (this.setOpen = new Set());
       if (fold.open) set.add(fold.dataset.fold); else set.delete(fold.dataset.fold);
+      if (fold.dataset.fold === 'diagnostics') this.renderSetupDiagnostics();
       if (fold.open && this.foldClick === fold.dataset.fold) this.playFoldEnter(fold);
       this.foldClick = null;
     }, true);
@@ -5607,7 +5642,7 @@ class AuraDomu extends HTMLElement {
   // Reolink „Clear / Fluent”, „main / sub”, „(insecure)”, „Snapshots”), to jedna kamera: zostaje najlepszy strumień.
   // Inne kamery tego samego urządzenia (np. kamera paczkowa dzwonka, drugi obiektyw) zostają osobno.
   // `camera_streams: all` wyłącza łączenie. Zwraca [{row, name}] — nazwa bez słów strumienia, gdy coś połączono.
-  pickCameras(rows) {
+  pickCameras(rows,record = true) {
     if (this.config?.camera_streams === 'all') return rows.map(row=>({row,name:row.name}));
     const reg = this._hass?.entities || {};
     const SEP = '[\\s_.()\\-]';
@@ -5628,7 +5663,7 @@ class AuraDomu extends HTMLElement {
       const best = list.find(r=>r.id === pref[key]) || [...list].sort((a,b)=>rank(fold(a.name)) - rank(fold(b.name)) || (a.id < b.id ? -1 : 1))[0];
       if (list.length === 1) return {row:best,name:best.name,key,options:[best.id]};
       const clean = String(best.name).replace(new RegExp(STREAM.source,'gi'),' ').replace(/[()]/g,' ').replace(/\s+/g,' ').trim();
-      (this.camGroups ||= new Map()).set(best.id,{key,options:list.map(r=>r.id)});
+      if (record) (this.camGroups ||= new Map()).set(best.id,{key,options:list.map(r=>r.id)});
       return {row:best,name:clean || best.name,key,options:list.map(r=>r.id)};
     });
   }
@@ -7537,8 +7572,148 @@ class AuraDomu extends HTMLElement {
   }
 
   /* ---------- tryb automatyczny: konfiguracja zbudowana z obszarów HA ---------- */
-  buildAuto(areas,registry,byId) {
-    const usable = row => { const e = registry[row.id]; return e && !row.vehicle && !row.hidden && !e.entity_category && !e.hidden && !e.hidden_by && !e.disabled_by; };
+  autoRoomEntity(row,registry) {
+    const e = registry[row.id];
+    return e && !row.vehicle && !row.hidden && !e.entity_category && !e.hidden && !e.hidden_by && !e.disabled_by;
+  }
+
+  setupRoomRefs(cfg) {
+    const refs = [cfg.temperature,cfg.humidity];
+    for (const key of ['lights','sockets','climate','media','sensors','cameras','covers']) {
+      refs.push(...listOf(cfg[key]).map(item=>item.entity));
+    }
+    for (const device of cfg.devices || []) {
+      if (device[VIRTUAL_DEVICE]) refs.push(device.status,...device.rows.map(row=>row.entity));
+      else for (const [key,value] of Object.entries(device)) {
+        if (key === 'switches' || key === 'problems') refs.push(...listOf(value).map(item=>item.entity));
+        else if (!deviceSkip.has(key)) refs.push(value);
+      }
+    }
+    return refs.filter(id=>typeof id === 'string').map(id=>id.split('#')[0]);
+  }
+
+  setupFindings() {
+    const hass = this._hass;
+    if (!hass?.user?.id || hass.connected === false || hass.connection?.connected === false) return null;
+    const model = this.getModel(), registry = hass.entities || {};
+    const findings = {rooms:[],unassigned:[],hidden:[],unsupported:[],offline:[],features:[]};
+    const rooms = this.allRooms || [];
+    const hiddenInHA = e=>Boolean(e?.hidden || e?.hidden_by || e?.disabled_by);
+    const visible = row=>row && !row.hidden && !hiddenInHA(registry[row.id]);
+    const inScope = id=>typeof id === 'string' && Object.hasOwn(hass.states || {},id);
+    const areaIds = new Set(model.rows.filter(row=>inScope(row.id)).map(row=>row.room));
+    const entities = this.layoutPrefs('entities');
+    const roomRefs = new Map(rooms.map(room=>[String(room.id),this.setupRoomRefs(room)]));
+    const manualRefs = new Set([...roomRefs.values()].flat());
+    const supports = new Set([...this.auto.rooms.flatMap(room=>this.setupRoomRefs(room)),...manualRefs]);
+    const addSecurity = security => {
+      if (!security) return;
+      for (const key of ['windows','leaks','co','motion','locks','cameras','batteries']) {
+        for (const item of listOf(security[key])) supports.add(item.entity);
+      }
+      for (const id of strList(security.alarm)) supports.add(id);
+    };
+    addSecurity(this.auto.security_page);
+    // Reuse automatic room discovery for entities it could not place in a real area.
+    if (model.autoRooms && isObj(hass.areas)) {
+      const unassigned = model.rows.filter(row=>row.room === '__unassigned' && this.autoRoomEntity(row,registry) &&
+        (!registry[row.id].device_id || isObj(hass.devices)));
+      if (unassigned.length) {
+        const projected = this.memo('setup-unassigned',()=>this.buildAuto(new Map([['__unassigned',{id:'__unassigned',name:'',rows:unassigned}]]),registry,model.byId,false));
+        for (const room of projected.rooms) for (const id of this.setupRoomRefs(room)) supports.add(id);
+        addSecurity(projected.security_page);
+      }
+    }
+
+    const namedRooms = model.autoRooms ? this.auto.spare : rooms;
+    for (const room of namedRooms) {
+      const id = String(room.id);
+      if (!hass.user.is_admin && !areaIds.has(id) || this.roomOff(room) ||
+          roomRefs.get(id)?.some(ref=>inScope(ref) && visible(model.byId.get(ref)))) continue;
+      findings.rooms.push({label:String(room.name || id)});
+    }
+
+    for (const row of model.rows) {
+      if (!inScope(row.id)) continue;
+      const entry = registry[row.id], label = this.labelFor(row), item = {label,id:row.id};
+      if (entities[row.id]?.hidden === true || hiddenInHA(entry)) {
+        findings.hidden.push({...item,reason:entities[row.id]?.hidden === true ? 'Ukryta w Aurze' : 'Ukryta lub wyłączona w Home Assistant'});
+        continue;
+      }
+      // Group members and diagnostic/configuration entities are intentionally filtered.
+      if (row.hidden || row.vehicle || entry?.entity_category) continue;
+      const other = row.kind === 'other' && toggleDomains.has(row.domain);
+      if (row.state === 'unavailable') findings.offline.push(item);
+      if (model.autoRooms && this.autoRoomEntity(row,registry) && isObj(hass.areas) &&
+          (!entry.device_id || isObj(hass.devices))) {
+        if (row.room === '__unassigned' && (supports.has(row.id) || other)) findings.unassigned.push(item);
+        else if (row.room !== '__unassigned' && !supports.has(row.id) && !other) findings.unsupported.push(item);
+      }
+    }
+
+    const check = (id,label,valid,section) => {
+      if (!id) return;
+      const exposed = inScope(id), row = exposed ? model.byId.get(id) : null;
+      const reason = !row ? 'Encja niewidoczna dla tego konta'
+        : !available(row) ? 'Brak odczytu'
+        : !valid(row) ? 'Niepasujący typ lub jednostka' : '';
+      if (reason) findings.features.push({label:T(label),id:row ? id : '',reason,section});
+    };
+    const energy = {...(isObj(this.config?.energy_page) ? this.config.energy_page : {}),...this.prefs().energy};
+    const gridPower = strList(energy.grid_power), batteryPower = strList(energy.battery_power);
+    const replaced = {grid_import_power:gridPower,grid_export_power:gridPower,
+      battery_discharge_power:batteryPower,battery_charge_power:batteryPower};
+    const home = this.energySources()?.home?.power, homeIds = new Set(home?.sum || (home?.rate ? [home.rate] : []));
+    for (const key of ENERGY_ORDER) {
+      const def = ENERGY_KEYS[key], valid = row => row.domain === 'sensor' &&
+        (def.soc ? row.attrs.unit_of_measurement === '%' : Object.hasOwn(def.kwh ? ENERGY_UNIT : POWER_UNIT,
+          fold(row.attrs.unit_of_measurement || (def.kwh ? '' : 'W'))));
+      const selected = strList(energy[key]).filter((id,i)=>!replaced[key]?.[i] && (key !== 'home_power' || homeIds.has(id)));
+      for (const id of new Set(selected)) check(id,def.label,valid,'energy');
+    }
+    for (const [key,label,domain] of [['weather_entity','Pogoda','weather'],['greeting_entity','Powitanie','']]) {
+      check(this.uiPrefs()[key] || this.config?.[key],label,row=>!domain || row.domain === domain,'home');
+    }
+    return findings;
+  }
+
+  renderSetupDiagnostics() {
+    const panel = this.$('.settings-fold[data-fold="diagnostics"]');
+    if (!panel || !this.$('#setup-diagnostic-results')) return;
+    if (!panel.open) {
+      this.setHTML('#setup-diagnostic-results','');
+      return;
+    }
+    const findings = this.setupFindings();
+    if (!findings) return this.setHTML('#setup-diagnostic-results',`<p class="note-line">${escapeHTML(T('Brak połączenia'))}</p>`);
+    const words = fold(this.setupQuery || '').replace(/ß/g,'ss').split(/\s+/).filter(Boolean);
+    const sections = [
+      ['rooms','Pokoje bez wykrytych encji','Przypisz do pokoju obsługiwaną i widoczną encję.'],
+      ['unassigned','Encje bez pokoju','Sprawdź obszar encji lub urządzenia w HA i przypisanie w Aurze.'],
+      ['hidden','Ukryte','Sprawdź widoczność tylko wtedy, gdy chcesz wyświetlić encję.'],
+      ['unsupported','Bez automatycznego kafelka pokoju','Ta encja może być używana w innej sekcji lub na własnej zakładce.'],
+      ['offline','Niedostępne','Sprawdź urządzenie lub integrację w Home Assistant.'],
+      ['features','Skonfigurowane źródła','Sprawdź dostęp do encji, jej stan i wybrane źródło w ustawieniach.'],
+    ];
+    const html = sections.map(([key,title,hint])=>{
+      const label = T(title), help = T(hint);
+      const items = findings[key].filter(({label:name,id,reason})=>{
+        const text = fold(`${name} ${id || ''} ${reason ? T(reason) : ''} ${label} ${help}`).replace(/ß/g,'ss');
+        return words.every(word=>text.includes(word));
+      });
+      if (!items.length) return '';
+      const foldOpen = words.length || this.$(`[data-setup-group="${key}"]`)?.open;
+      return `<details data-setup-group="${key}"${foldOpen ? ' open' : ''}><summary>${escapeHTML(label)} (${number.format(items.length)})</summary>
+        <p class="note-line">${escapeHTML(help)}</p><ul>${items.slice(0,40).map(({label:name,id,reason,section})=>`<li><b>${escapeHTML(name)}</b>
+          ${id ? `<small>${escapeHTML(id)}</small>` : ''}${reason ? `<small>${escapeHTML(T(reason))}</small>` : ''}
+          ${section ? `<button class="mini" data-act="setup-settings" data-val="${section}">${escapeHTML(T('Ustawienia'))}</button>` : ''}</li>`).join('')}</ul>
+        ${items.length > 40 ? `<p class="note-line">${escapeHTML(T('{n} więcej — zawęź wyszukiwanie',{n:items.length - 40}))}</p>` : ''}</details>`;
+    }).join('');
+    this.setHTML('#setup-diagnostic-results',html || `<p class="note-line">${escapeHTML(T('Brak wyników.'))}</p>`);
+  }
+
+  buildAuto(areas,registry,byId,recordCameraGroups = true) {
+    const usable = row => this.autoRoomEntity(row,registry);
     const candidates = {};
     const short = (row,area) => {
       if (row.entityName) return row.entityName;
@@ -7620,7 +7795,7 @@ class AuraDomu extends HTMLElement {
         }
       }
       // kamery: strumienie jednej kamery (High / Medium / Low, Clear / Fluent) jako jeden kafelek
-      for (const {row,name} of this.pickCameras(areaCams)) {
+      for (const {row,name} of this.pickCameras(areaCams,recordCameraGroups)) {
         const label = short({...row,name},area.name);
         cfg.cameras.push({entity:row.id,name:label});
         cams.push({entity:row.id,name:label === area.name ? area.name : `${label} · ${area.name}`});
@@ -14770,12 +14945,18 @@ class AuraDomu extends HTMLElement {
     const addSecurityAction = this.tabAvailable('security') ? '' : this.securityActionAddButton();
     const devicesSec = `${devs}${addSecurityAction ? tile('shield','Ochrona',`<div class="device-actions">${addSecurityAction}</div>`) : ''}${this.sportTile()}`;
     const advancedSec = `${aura}${gen}<div class="settings-bottom">${dash}${ha}</div>`;
+    const diagnostics = tile('settings','Diagnostyka konfiguracji',`<p class="note-line">${escapeHTML(T('Wyniki na podstawie danych widocznych dla tego konta.'))}</p>
+      <input type="search" class="search setup-search" aria-label="${escapeHTML(T('Szukaj w diagnozie…'))}" placeholder="${escapeHTML(T('Szukaj w diagnozie…'))}">
+      <div id="setup-diagnostic-results" class="setup-diagnostic-results"></div>
+      <div class="device-actions">${admin ? `<button class="mini" data-act="ha-nav" data-to="/config/areas/dashboard">${escapeHTML(T('Obszary w Home Assistant'))}</button>` : ''}
+        <button class="mini" data-act="setup-settings" data-val="devices">${escapeHTML(T('Urządzenia'))}</button></div>`);
     const settingsHTML = `<div class="cards settings-layout">
       ${section('appearance','Wygląd','sun',appearance,state('appearance'))}
       ${section('home','Dom','home',homeSec,state('home'))}
       ${section('energy','Energia','bolt',`${energyTile}${priceTile}${peakTile}${this.pvForecastSettings()}`,state('energy'))}
       ${section('heating','Ogrzewanie','fire',heatingSec)}
       ${section('devices','Urządzenia','device',devicesSec,state('devices'))}
+      ${section('diagnostics','Diagnostyka konfiguracji','settings',diagnostics)}
       ${section('advanced','Zaawansowane','tune',advancedSec,state('advanced'))}
     </div>`;
     // Defer only replacement of the focused field's container until focusout.
@@ -14785,7 +14966,13 @@ class AuraDomu extends HTMLElement {
     const scrollBoxes = changed && !this.peakSettingsPending ? this.captureScrollPositions() : null;
     if (!this.peakSettingsPending) this.setHTML('#settings-body',settingsHTML);
     if (typed != null && this.$('.prefs-in') && !this.$('.prefs-in').value) this.$('.prefs-in').value = typed;
-    if (this.signatures['#settings-body'] !== before) { delete this.signatures['#dev-list']; const box = this.$('.dev-search'); if (box) box.value = this.devQuery || ''; }
+    if (this.signatures['#settings-body'] !== before) {
+      delete this.signatures['#dev-list'];
+      delete this.signatures['#setup-diagnostic-results'];
+      const box = this.$('.dev-search'), setup = this.$('.setup-search');
+      if (box) box.value = this.devQuery || '';
+      if (setup) setup.value = this.setupQuery || '';
+    }
     this.renderDevList();
     this.applySettingsSearch();
     if (scrollBoxes) this.restoreScrollPositions(scrollBoxes);
@@ -14809,7 +14996,7 @@ class AuraDomu extends HTMLElement {
     const text = el => {
       if (!el) return '';
       const copy = el.cloneNode(true);
-      copy.querySelectorAll('.dev-list,svg').forEach(x=>x.remove());
+      copy.querySelectorAll('.dev-list,.setup-diagnostic-results,svg').forEach(x=>x.remove());
       const extra = [...copy.querySelectorAll('[aria-label],[title],[placeholder]')].map(x=>[x.getAttribute('aria-label'),x.getAttribute('title'),x.getAttribute('placeholder')].join(' '));
       return norm(`${copy.textContent} ${extra.join(' ')}`);
     };
@@ -14834,6 +15021,7 @@ class AuraDomu extends HTMLElement {
     }
     const empty = this.$('.set-empty');
     if (empty) empty.hidden = !on || found > 0;
+    this.renderSetupDiagnostics();
   }
 
   async copyText(text,done = 'Skopiowano YAML do schowka',fallback = () => { this.showGen = true; }) {
@@ -15814,6 +16002,16 @@ class AuraDomu extends HTMLElement {
       this.calendarDetailsHidden = !this.hideCalendarDetails();
       try { localStorage.setItem('aura-domu:calendar-details-hidden',String(this.calendarDetailsHidden)); } catch {}
       button.setAttribute('aria-pressed',String(this.calendarDetailsHidden));
+      return;
+    }
+    if (act === 'setup-settings' && ['devices','energy','home'].includes(button.dataset.val)) {
+      const box = this.$('.set-search');
+      this.setQuery = ''; if (box) box.value = '';
+      this.applySettingsSearch();
+      const target = this.$('#settings-body [data-settings-section="'+button.dataset.val+'"]');
+      this.openSettingsSection(target);
+      target?.scrollIntoView({block:'start'});
+      target?.focus({preventScroll:true});
       return;
     }
     if (act === 'set-search-devices') {
