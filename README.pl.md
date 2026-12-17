@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.png">
+    <img src="docs/logo-light.png" alt="Aura domu logo" width="120" height="120">
+  </picture>
+</p>
+
 <h1 align="center">Aura domu</h1>
 
 <h3 align="center">Twój inteligentny dom. Pięknie połączony.</h3>
