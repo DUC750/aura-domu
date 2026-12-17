@@ -166,6 +166,12 @@ pets:                          # optional; default: pet trackers found in HA. pe
 ### Media
 A dedicated Media tab with a player dialog for supported speakers, soundbars, radios and receivers. See artwork and playback progress, seek, adjust volume or mute, and control shuffle and repeat when supported by the player. Controls adapt to the capabilities reported by Home Assistant.
 
+**Browse and play.** Open a device on **Media** and select **Media library**. Use **Player** to switch devices while browsing. Aura discovers compatible players from Home Assistant. If available, open a folder, search for a title, artist, album, playlist, station or podcast, and choose **Play**. The media source and player determine the categories, search results and formats. A player with queue support also offers **Play next** and **Add to queue**. A player without library support can still use its usual controls.
+
+**Music Assistant.** With the official Home Assistant integration, the matching speaker can also expose **Favourites** and **Queue**. Favourites come from that speaker's Music Assistant library. Where the integration exposes the favourite button, you can add the currently playing track. The queue shows the current item and the entries supplied by Home Assistant. Some versions supply only the current and next items. Use **Refresh** to pick up changes from another controller. If **Play** appears beside a queue entry, it jumps to that entry in the existing queue.
+
+Set up and authenticate media sources or Music Assistant in Home Assistant. Aura uses the signed-in Home Assistant account and its permissions. A player marked read-only in Aura can show media data where Home Assistant permits it, with playback and other write controls hidden. The list can be empty, or a request can fail if a source is unavailable. Setup in Aura needs no YAML, scripts or separate credentials. Library contents, search terms and the selected player are kept only while the dialog is open.
+
 ### Custom tabs
 Create up to five personal tabs in **Settings → Menu tabs → Add tab**. Choose a name, icon and optional header picture, then add and arrange entity tiles through Customise. Use them for a garden, workshop, favourite devices or any other collection of entities. Custom tabs are saved to your Home Assistant account. See [Change devices without YAML](#change-devices-without-yaml) for details.
 
