@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.19.68
+
+- PL: **Biblioteka multimediów (#36, #111):** w odtwarzaczu jest przycisk „Biblioteka multimediów”. Można przeglądać i przeszukiwać multimedia z Home Assistant i odtwarzać je na wybranym urządzeniu, a jeśli odtwarzacz to obsługuje, także dodać do kolejki. Z Music Assistant widać też ulubione i kolejkę.
+- EN: **Media library (#36, #111):** the player has a "Media library" button. You can browse and search Home Assistant media and play it on the selected device, and add it to the queue when the player supports it. With Music Assistant you also see favourites and the queue.
+- PL: **Grupa głośników:** suwaki grupy są domyślnie zwinięte, więc nie spychają zwykłych przycisków w dół. Przycisk „Zewnętrzny głośnik” zostaje, gdy zapisany głośnik TV zniknął, i ma odstęp od reszty okna (#283).
+- EN: **Speaker group:** the group sliders start collapsed, so they no longer push the regular controls down. The "External speaker" button stays when a saved TV speaker is gone, and it has a gap from the rest of the window (#283).
+- PL: **Szybszy ekran Domu (#284):** karty ukryte w trybie Dostosuj nie są już przygotowywane przy każdej zmianie w Home Assistant.
+- EN: **Faster Home screen (#284):** cards hidden in Customise are no longer built on every Home Assistant update.
+- PL: **Preferowane urządzenie (#281):** wybór urządzenia domownika jest teraz w Ustawienia → Osoby zamiast na kafelku osoby.
+- EN: **Preferred device (#281):** the choice of a household member's device is now in Settings → People instead of on the person tile.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.67
 
 - PL: **Odstępy między sekcjami (#274):** na zakładce Sport kafelki pod główną kartą meczu mają znów odstęp, a na własnej zakładce różne rodzaje kafelków w jednej sekcji (np. alarm, kamery, paczki) nie stykają się już ze sobą.

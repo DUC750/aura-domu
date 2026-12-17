@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.67
+// Aura domu — karta Home Assistanta · v0.19.68
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.67 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.68 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -571,8 +571,26 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .mp-name{min-width:0;font-size:17px;font-weight:600}
 .mp-name svg{width:21px;flex:none;color:var(--accent)}
 .mp-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:14px}
+.media-player .mini[data-cmd=configure_audio]{margin-top:14px}
 .mp-choice{display:grid;gap:4px;min-width:0;color:var(--muted);font-size:13px;text-align:start}
-.mp-library{margin-top:16px;display:grid;gap:8px}
+.mp-library:not([hidden]){display:grid;gap:10px}
+.media-player[data-library] .mp-player-body > :not(.mp-head){display:none}
+.mp-library-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mp-library-tools:empty{display:none}
+.mp-library-tools .mini{min-height:44px;max-width:100%;white-space:normal;text-align:start}
+.mp-library-tools input{flex:1;min-width:0;min-height:44px;border:1px solid var(--edge);border-radius:12px;padding:8px 12px;background:var(--low);color:var(--ink);font:inherit;font-size:16px}
+.mp-library-tools [type=submit]{width:44px;justify-content:center;padding:0}
+.mp-library-tools [type=submit] svg{width:18px;height:18px}
+.mp-library-entry{margin-bottom:14px}
+.mp-library ul{padding:0;margin:8px 0;list-style:none}
+.mp-library-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--edge)}
+.mp-library-item > span{min-width:0;flex:1 1 11rem}
+.mp-library-item small{display:block;color:var(--accent)}
+.mp-library-item[aria-current=true]{font-weight:600}
+.mp-group{margin-top:16px}
+.mp-group summary{cursor:pointer;min-height:44px;display:list-item;padding-block:10px}
+.mp-group-controls{display:grid;gap:8px}
+.mp-group-controls input{width:100%;margin:0;accent-color:var(--accent)}
 .mp-remote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:19rem;margin:12px auto 0}
 .mp-remote button[data-val=input]{grid-column:1 / -1}
 .media-player[data-tv] .mp-panel{grid-template-columns:minmax(0,1fr);gap:10px}
@@ -2009,6 +2027,25 @@ const EN = {
   'Szybkie menu w pokojach':'Quick menu in rooms','Szybkie menu':'Quick menu','Włączone':'On','Dodaje ikony na kafelkach pokoi. Stuknij ikonę albo przytrzymaj żarówkę, aby otworzyć menu.':'Adds icons to room tiles. Tap an icon or hold the bulb to open the menu.','Słabo':'Dim','Średnio':'Medium','Jasno':'Bright','Do połowy':'Halfway','Cieplej':'Warmer','Chłodniej':'Cooler',
   'Odblokuj':'Unlock','Zablokuj':'Lock','Dodaj czujnik mocy sieci w panelu Energia w Home Assistant, aby zobaczyć bieżące zużycie domu.':'Add a grid power sensor in the Home Assistant Energy dashboard to see your home\'s current consumption.',
   'Grupa głośników':'Speaker group','Dołącz głośnik':'Join speaker','Głośność grupy':'Group volume','Opuść grupę':'Leave group',
+  'Ulubione':'Favourites',
+  'Utwory':'Tracks',
+  'Playlisty':'Playlists',
+  'Biblioteka multimediów':'Media library',
+  'Szukaj multimediów':'Search media',
+  'Kolejka':'Queue',
+  'Dodaj do kolejki':'Add to queue',
+  'Dodaj utwór do ulubionych':'Add track to favourites',
+  'Wczytywanie multimediów…':'Loading media…',
+  'Nie udało się wczytać multimediów.':'Could not load media.',
+  'Albumy':'Albums',
+  'Artyści':'Artists',
+  'Podcasty':'Podcasts',
+  'Audiobooki':'Audiobooks',
+  'Odśwież':'Refresh',
+  'Teraz odtwarzane':'Now playing',
+  'Odtwórz jako następny':'Play next',
+  'Zamknij bibliotekę':'Close library',
+  'Ten odtwarzacz nie udostępnia biblioteki multimediów.':'This player does not provide a media library.',
   'Pilot':'Remote control','W górę':'Up','W dół':'Down','W lewo':'Left','W prawo':'Right','Wstecz':'Back','OK':'OK',
   'Zewnętrzny głośnik':'External speaker','Odtwarzacz':'Player','Tryb dźwięku':'Sound mode',
   'Telewizor':'TV','Soundbar':'Soundbar','Głośnik':'Speaker','Radio':'Radio','Amplituner':'Receiver','Wybrano':'Chosen','Schowane':'Hidden','Rodzaj urządzenia':'Device type','Schowaj w Aura domu':'Hide in Aura domu','Przypnij do Domu':'Pin to Home','Przypięte':'Pinned','Przypięte do Domu: {n} z {m}':'Pinned to Home: {n} of {m}','Nie są pokazywane w Aura domu.':'They aren\'t shown in Aura domu.','schowane ręcznie':'hidden by you','aplikacja w telefonie, nie urządzenie':'a phone app, not a device','integracja, nie urządzenie':'an integration, not a device','niedostępne od ponad doby':'unavailable for more than a day','Nie znalazłem odtwarzaczy w Home Assistant.':'No media players found in Home Assistant.','Graj':'Play','Stop':'Stop','Włącz':'Turn on','Wyłącz':'Turn off','Stuknij':'Tap','Przytrzymaj: menu':'Hold: menu',
@@ -3524,7 +3561,40 @@ const TV_REMOTE_KEYS = {
 };
 const MEDIA_LABEL = {tv:'Telewizor',soundbar:'Soundbar',speaker:'Głośnik',radio:'Radio',receiver:'Amplituner',other:'Inne'};
 const MEDIA_GLYPH = {tv:'tv',soundbar:'soundbar',speaker:'speaker',radio:'radio',receiver:'receiver',other:'mediaOther'};
-const MF = {pause:1,seek:2,volume:4,mute:8,prev:16,next:32,on:128,off:256,vstep:1024,source:2048,stop:4096,play:16384,shuffle:32768,sound:65536,repeat:262144,group:524288};
+const MF = {pause:1,seek:2,volume:4,mute:8,prev:16,next:32,on:128,off:256,vstep:1024,source:2048,stop:4096,play:16384,shuffle:32768,sound:65536,repeat:262144,group:524288,playMedia:512,browse:131072,enqueue:2097152,search:4194304};
+const MEDIA_FAVOURITES = {track:'Utwory',playlist:'Playlisty',radio:'Radio',album:'Albumy',artist:'Artyści',podcast:'Podcasty',audiobook:'Audiobooki'};
+function mediaLibraryResult(mode,data,mediaType) {
+  const title = typeof data?.title === 'string' ? data.title : '';
+  let entries, normalize;
+  if (mode === 'queue') {
+    const current = data?.current_item;
+    const queueId = typeof data?.queue_id === 'string' ? data.queue_id : '';
+    if (!queueId) throw new Error('Invalid queue response');
+    entries = Array.isArray(data.queue_items) ? data.queue_items : [current,data.next_item];
+    const items = entries.filter(entry=>typeof entry?.name === 'string').map(entry=>({
+      title:entry.name,queueId:typeof entry.queue_item_id === 'string' ? entry.queue_item_id : '',
+      current:entry === current || Boolean(current?.queue_item_id && entry.queue_item_id === current.queue_item_id),
+    }));
+    return {title,items,queueId,size:entries.length};
+  }
+  if (mode === 'favourites') {
+    entries = data?.items;
+    normalize = entry=>({title:entry?.name,id:entry?.uri,type:mediaType,canPlay:true});
+  } else {
+    entries = mode === 'search' ? (data?.result ?? data?.children ?? data) : data?.children;
+    // BrowseMedia can omit children for an empty container.
+    if (mode === 'browse' && entries == null && title && data.can_expand != null) entries = [];
+    normalize = entry=>({title:entry?.title,id:entry?.media_content_id,type:entry?.media_content_type,
+      canPlay:entry?.can_play === true,canExpand:entry?.can_expand === true});
+  }
+  if (!Array.isArray(entries)) throw new Error('Invalid media response');
+  const items = entries.map(normalize).filter(item=>typeof item.title === 'string' && item.title.trim()).map(item=>{
+    const actionable = typeof item.id === 'string' && item.id !== '' && typeof item.type === 'string' && item.type !== '';
+    return {...item,canPlay:actionable && item.canPlay,canExpand:actionable && item.canExpand};
+  });
+  return {title,items,size:entries.length};
+}
+
 const mediaTime = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2,'0')}`;
 function mediaPosition(row,now = Date.now(),fallback) {
   const {media_position:p,media_duration:d,media_position_updated_at:at} = row.attrs;
@@ -3863,6 +3933,7 @@ class AuraDomu extends HTMLElement {
     const old = this._hass;
     this._hass = hass;
     if (old?.user?.id !== hass.user?.id || old?.connection !== hass.connection || hass.connected === false) {
+      if (this.player?.library) this.closePlayer();
       this.setupQuery = '';
       const input = this.$('.setup-search');
       if (input) input.value = '';
@@ -5842,7 +5913,7 @@ class AuraDomu extends HTMLElement {
       if (!row) return null;
       const choice = this.playerChoices(row).find(choice=>choice.cmd === id);
       if (!choice) return null;
-      return {...choice,title:T(choice.title),search:choice.options.length > 10,back:`.media-player [data-val="${CSS.escape(id)}"]`,
+      return {...choice,title:T(choice.title),search:choice.options.length > 10,back:`.media-player ${player.library ? '.mp-library ':''}[data-val="${CSS.escape(id)}"]`,
         apply:value=>this.choosePlayerOption(player,id,value)};
     }
     if (kind === 'media') {
@@ -6245,18 +6316,32 @@ class AuraDomu extends HTMLElement {
     dlg.addEventListener('error',ev=>{ if (ev.target.tagName === 'IMG') ev.target.remove(); },true);
     dlg.onclick = ev => {
       ev.stopPropagation();
-      const cmd = ev.target.closest('button')?.dataset.cmd;
+      const target = ev.target.closest('button');
+      if (target?.dataset.libraryCmd) return void this.playerLibraryCommand(target.dataset.libraryCmd,target.dataset.val);
+      const cmd = target?.dataset.cmd;
       if (cmd === 'close') this.closePlayer();
-      else if (cmd === 'player_choice') this.openPicker('player_choice',ev.target.closest('button').dataset.val);
+      else if (cmd === 'player_choice') this.openPicker('player_choice',target.dataset.val);
       else if (cmd === 'configure_audio') {
         this.closePlayer();
         this.openPicker('media_audio',player.id);
       }
       else if (cmd === 'group_leave') void this.playerGroupCommand(player.id,cmd);
-      else if (cmd) void this.playerCommand(player.id,cmd,ev.target.closest('button').dataset.val);
+      else if (cmd) void this.playerCommand(player.id,cmd,target.dataset.val);
+    };
+    dlg.onsubmit = ev => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (!ev.isComposing && player.library) {
+        player.library.query = ev.target.querySelector('input').value;
+        void this.playerLibraryCommand('search');
+      }
     };
     dlg.oninput = ev => {
       ev.stopPropagation();
+      if (ev.target.hasAttribute('data-library-query') && player.library) {
+        player.library.query = ev.target.value;
+        return;
+      }
       if (ev.target.type !== 'range') return;
       this.paintPlayerRange(ev.target,ev.target.valueAsNumber);
       player.adjusting = ev.target;
@@ -6327,13 +6412,276 @@ class AuraDomu extends HTMLElement {
     if (cmd === 'switch_player') {
       if (!available(this.playerRow(value))) return;
       player.id = value;
+      player.adjusting = null;
       player.marker = null;
       player.html = null;
-      this.renderPlayer();
+      if (player.library) void this.playerLibraryCommand('switch');
+      else this.renderPlayer();
     } else if (cmd === 'group_join') {
       void this.playerGroupCommand(player.id,cmd,value);
     } else {
       void this.playerCommand(player.id,cmd,value);
+    }
+  }
+  playerLibraryFeatures(row) {
+    const hass = this._hass;
+    if (!available(row) || hass?.connected === false || !/^media_player\.[a-z0-9_]+$/.test(row.id)) return {};
+    const {services = {},entities = {},states = {}} = hass || {};
+    const sf = Number(row.attrs.supported_features) || 0;
+    const writable = !this.readOnly(row.id);
+    const entry = entities[row.id];
+    const music = entry?.platform === 'music_assistant' && row.attrs.device_class === 'speaker';
+    const ma = music && services.music_assistant;
+    const play = writable && Boolean((sf & MF.playMedia) && services.media_player?.play_media);
+    const queue = Boolean(ma?.get_queue && (sf & MF.playMedia));
+    const resolved = this.player?.library?.registry;
+    const configEntry = entry?.config_entry_id || (resolved && resolved.entity === entry ? resolved.configEntry : '');
+    let favorite;
+    if (music && entry.device_id && writable && services.button?.press && row.state === 'playing') {
+      const buttons = Object.entries(entities).filter(([id,e])=>/^button\.[a-z0-9_]+$/.test(id) &&
+        e?.device_id === entry.device_id && e.platform === 'music_assistant' && e.translation_key === 'favorite_now_playing' &&
+        (!entry.config_entry_id || !e.config_entry_id || entry.config_entry_id === e.config_entry_id) &&
+        !e.disabled_by && !e.hidden && !e.hidden_by && states[id] && states[id].state !== 'unavailable' &&
+        !this.readOnly(id) && !this.layoutPrefs('entities')[id]?.hidden);
+      if (buttons.length === 1) favorite = buttons[0][0];
+    }
+    const favTypes = ma?.get_library?.fields?.media_type?.selector?.select?.options;
+    const types = Array.isArray(favTypes) ? Object.keys(MEDIA_FAVOURITES).filter(type=>
+      favTypes.some(option=>option === type || option?.value === type)) : ['track','playlist','radio'];
+    return {
+      browse: Boolean(sf & MF.browse), search: Boolean(sf & MF.search), play,
+      enqueue: play && Boolean(sf & MF.enqueue), queue, queuePages: queue && Boolean(ma.get_queue.fields?.limit),
+      jump: queue && writable && Boolean(ma.play_queue_item), favorite,
+      favourites: ma?.get_library && types.length && typeof configEntry === 'string' ? configEntry : '',
+      lookup: Boolean(ma?.get_library && types.length && !configEntry),
+      types,instance:music ? entry.config_entry_id || entry.device_id : undefined,
+    };
+  }
+  playerLibraryCurrent(player,library,row = this.playerRow(player.id),features = this.playerLibraryFeatures(row)) {
+    return this.player === player && player.library === library && player.id === library.id &&
+      library.user === this._hass?.user?.id && library.connection === this._hass?.connection &&
+      this._hass?.connected !== false && available(row) && library.instance === features.instance &&
+      (!library.mode || features[library.mode] && library.capability === features[library.mode]) &&
+      library.readonly === this.readOnly(player.id);
+  }
+  async resolvePlayerLibraryEntry(player,library) {
+    // HA's compact entity registry omits config_entry_id. Look up only the selected entity.
+    const hass = this._hass, entity = hass.entities?.[library.id];
+    library.resolving = true;
+    try {
+      const entry = await hass.callWS({type:'config/entity_registry/get',entity_id:library.id});
+      if (this.playerLibraryCurrent(player,library) && this._hass.entities?.[library.id] === entity &&
+          entry?.platform === 'music_assistant' && entry.entity_id === library.id && typeof entry.config_entry_id === 'string') {
+        library.registry = {entity,configEntry:entry.config_entry_id};
+      }
+    } catch {
+      // The player can still browse or play through the standard HA actions.
+    } finally {
+      if (this.playerLibraryCurrent(player,library)) {
+        library.resolving = false;
+        const row = this.playerRow(library.id), features = this.playerLibraryFeatures(row);
+        if (!library.mode && features.favourites) void this.playerLibraryCommand('favourites');
+        else this.renderPlayerLibrary(row,player,features);
+      }
+    }
+  }
+  async favoritePlayerTrack(player,row,button) {
+    if (player.favoritePending) return;
+    const hass = this._hass, {id} = row;
+    const entity = hass.entities[id], favorite = hass.entities[button];
+    const entries = strList(hass.devices?.[entity.device_id]?.config_entries);
+    const user = hass.user?.id, connection = hass.connection;
+    const key = id+':media-library-action';
+    player.favoritePending = true;
+    try {
+      let speakerEntry = entity.config_entry_id, buttonEntry = favorite.config_entry_id;
+      if ((!speakerEntry || !buttonEntry) && entries.length === 1) {
+        speakerEntry ||= entries[0];
+        buttonEntry ||= entries[0];
+      }
+      if (!speakerEntry || !buttonEntry) {
+        const registry = await hass.callWS({type:'config/entity_registry/get_entries',entity_ids:[id,button]});
+        speakerEntry ||= registry?.[id]?.config_entry_id;
+        buttonEntry ||= registry?.[button]?.config_entry_id;
+      }
+      if (this.player !== player || player.id !== id || user !== this._hass?.user?.id || connection !== this._hass?.connection ||
+          this.pending.has(key) || this.playerLibraryFeatures(this.playerRow(id)).favorite !== button) return;
+      if (speakerEntry && speakerEntry === buttonEntry) {
+        await this.call(key,'button','press',{entity_id:button},'Odtwarzacz nie przyjął polecenia.');
+      } else this.toast(T('Odtwarzacz nie przyjął polecenia.'));
+    } catch {
+      if (this.player === player && player.id === id && user === this._hass?.user?.id && connection === this._hass?.connection) {
+        this.toast(T('Odtwarzacz nie przyjął polecenia.'));
+      }
+    } finally { player.favoritePending = false; }
+  }
+  async playerLibraryCommand(cmd,value) {
+    const p = this.player, row = p && this.playerRow(p.id);
+    if (!row) return;
+    const features = this.playerLibraryFeatures(row);
+    const library = p.library;
+    if (cmd === 'close') {
+      p.library = null;
+      this.renderPlayer();
+      (p.dlg.querySelector('[data-library-cmd=open]') || p.dlg.querySelector('[data-cmd=close]'))?.focus({preventScroll:true});
+      return;
+    }
+    if (cmd === 'open' || cmd === 'switch') {
+      if (library && cmd === 'open') return;
+      const mode = ['browse','search','favourites','queue'].find(key=>features[key]);
+      const {dlg} = p;
+      if (!p.libraryView) {
+        p.body = document.createElement('div');
+        p.body.className = 'mp-player-body';
+        p.body.append(...dlg.childNodes);
+        p.libraryView = document.createElement('section');
+        p.libraryView.className = 'mp-library';
+        dlg.append(p.body,p.libraryView);
+      }
+      p.library = {id:row.id,user:this._hass?.user?.id,connection:this._hass?.connection,readonly:this.readOnly(row.id),
+        path:[],items:[],query:'',mode,instance:features.instance,capability:features[mode]};
+      if (features.lookup) void this.resolvePlayerLibraryEntry(p,p.library);
+      this.renderPlayer();
+      p.libraryView.querySelector('[data-library-cmd=close]')?.focus({preventScroll:true});
+      dlg.scrollTop = 0;
+      if (mode && mode !== 'search') return this.playerLibraryCommand(mode);
+      return;
+    }
+    if (library && !this.playerLibraryCurrent(p,library,row,features)) return this.closePlayer();
+    const item = /^\d+$/.test(value) ? library?.items[Number(value)] : undefined;
+    const id = row.id;
+    if (cmd === 'favorite' && features.favorite) return this.favoritePlayerTrack(p,row,features.favorite);
+    const action = cmd === 'jump' && !library?.request && features.jump && item?.queueId && library.mode === 'queue'
+        ? ['music_assistant','play_queue_item',{entity_id:id,queue_item_id:item.queueId}]
+      : ['play','next','add'].includes(cmd) && !library?.request && features.play && item?.canPlay && (cmd === 'play' || features.enqueue)
+        ? ['media_player','play_media',{entity_id:id,media_content_id:item.id,media_content_type:item.type,...(cmd === 'play' ? {} : {enqueue:cmd})}]
+      : null;
+    if (action) {
+      const key = id+':media-library-action';
+      if (this.pending.has(key)) return;
+      const ok = await this.call(key,...action,'Odtwarzacz nie przyjął polecenia.');
+      if (ok && library?.mode === 'queue' && this.playerLibraryCurrent(p,library)) await this.playerLibraryCommand('refresh');
+      return;
+    }
+    if (!library) return;
+    if (cmd === 'more') {
+      library.shown += 50;
+      this.renderPlayerLibrary(row,p,features);
+      return;
+    }
+    if (!['browse','search','favourites','queue','back','expand','page','refresh'].includes(cmd)) return;
+    const {mode:previousMode,path:previousPath} = library;
+    const searchReturn = cmd === 'back' && previousPath.length === 1 ? library.searchReturn : null;
+    const mode = searchReturn ? 'search' : ['page','refresh'].includes(cmd) ? previousMode : ['back','expand'].includes(cmd) ? 'browse' : cmd;
+    const query = searchReturn?.query ?? library.query.trim();
+    if (!features[mode] || mode === 'search' && !query || cmd === 'expand' && (library.request || !item?.canExpand)) return;
+    if (cmd === 'page' && (library.request || !library.more)) return;
+    const scroller = p.dlg;
+    const path = cmd === 'expand' ? [...(previousMode === 'browse' ? previousPath : []),{...item,scroll:scroller.scrollTop}]
+      : cmd === 'back' ? previousPath.slice(0,-1) : [];
+    const node = path.at(-1), page = cmd === 'page', size = 50;
+    if (cmd === 'expand' && previousMode === 'search') library.searchReturn = {query:library.submittedQuery};
+    else if (!path.length) library.searchReturn = null;
+    const offset = page ? library.offset + size : 0;
+    const mediaType = features.types.includes(value) ? value : library.mediaType || features.types[0];
+    const queue = mode === 'queue', favourites = mode === 'favourites';
+    const domain = queue || favourites ? 'music_assistant' : 'media_player';
+    const service = queue ? 'get_queue' : favourites ? 'get_library' : mode+'_media';
+    const data = mode === 'search' ? {search_query:query} : queue ? (features.queuePages ? {limit:size,...(offset ? {offset} : {})} : {})
+      : favourites ? {config_entry_id:features.favourites,media_type:mediaType,favorite:true,limit:size,offset}
+      : node ? {media_content_id:node.id,media_content_type:node.type} : {};
+    const serviceAvailable = this._hass.services?.[domain]?.[service];
+    const signature = JSON.stringify([mode,data]);
+    if (library.request?.signature === signature) return;
+    const request = {signature};
+    const baseItems = page ? library.items : [];
+    const scroll = cmd === 'back' ? previousPath.at(-1)?.scroll : page || cmd === 'refresh' ? scroller.scrollTop : 0;
+    Object.assign(library,{mode,capability:features[mode],path,mediaType,request,error:false,loaded:false,more:false,items:baseItems});
+    if (mode === 'search') library.submittedQuery = query;
+    this.renderPlayerLibrary(row,p,features);
+    const current = () => library.request === request && this.playerLibraryCurrent(p,library);
+    try {
+      const hass = this._hass;
+      const raw = await hass.callWS(serviceAvailable
+        ? {type:'call_service',domain,service,...(favourites ? {} : {target:{entity_id:id}}),service_data:data,return_response:true}
+        : {type:domain+'/'+service,entity_id:id,...data});
+      if (!current()) return;
+      const response = serviceAvailable ? raw?.response : raw;
+      const result = response?.[id] ?? response;
+      const parsed = mediaLibraryResult(mode,result,mediaType);
+      if (queue && page && parsed.queueId !== library.queueId) {
+        library.request = null;
+        return this.playerLibraryCommand('refresh');
+      }
+      Object.assign(library,{items:[...baseItems,...parsed.items],title:parsed.title,queueId:parsed.queueId,
+        path,offset,more:(favourites || features.queuePages && queue) && parsed.size === size,
+        shown:page ? baseItems.length + size : size,loaded:true});
+    } catch (error) {
+      if (current()) {
+        const code = String(error?.error?.code ?? error?.code ?? error?.status ?? '').toLowerCase();
+        if (['unauthorized','forbidden','permission_denied','access_denied','401','403'].includes(code)) this.closePlayer();
+        else Object.assign(library,{title:'',error:true});
+      }
+    } finally {
+      if (current()) {
+        library.request = null;
+        this.renderPlayerLibrary(this.playerRow(id),p,this.playerLibraryFeatures(this.playerRow(id)));
+        if (scroll != null && (mode !== 'search' || searchReturn)) scroller.scrollTop = scroll;
+      }
+    }
+  }
+  renderPlayerLibrary(row,p,features) {
+    if (!p.libraryView) return;
+    const library = p.library, view = p.libraryView;
+    p.dlg.toggleAttribute('data-library',Boolean(library));
+    view.hidden = !library;
+    if (!library) return;
+    const button = (cmd,label,val,pressed,context) => `<button class="mini" type="button" data-library-cmd="${cmd}"${val == null ? '' : ' data-val="'+escapeHTML(val)+'"'}${pressed == null ? '' : ' aria-pressed="'+pressed+'"'}${context ? ' aria-label="'+escapeHTML(T(label)+' · '+context)+'"' : ''}>${escapeHTML(T(label))}</button>`;
+    const switcher = this.playerChoices(row,{}).some(choice=>choice.cmd === 'switch_player');
+    const tools = `<div class="mp-library-tools">${button('close','Zamknij bibliotekę')}${switcher ?
+      `<button class="mini" type="button" data-cmd="player_choice" data-val="switch_player" aria-haspopup="dialog">${escapeHTML(T('Odtwarzacz'))}</button>` : ''}
+      ${features.browse ? button('browse','Biblioteka multimediów',null,library.mode === 'browse') : ''}
+      ${features.queue ? button('queue','Kolejka',null,library.mode === 'queue') : ''}
+      ${features.favourites ? button('favourites','Ulubione',null,library.mode === 'favourites') : ''}
+      ${features.favorite ? button('favorite','Dodaj utwór do ulubionych') : ''}</div>`;
+    if (view.childElementCount === 0) view.innerHTML = '<div></div><div></div><div></div>';
+    const [toolbar,form,results] = view.children;
+    const active = this.shadowRoot.activeElement;
+    const focus = active && view.contains(active) && active.dataset.libraryCmd;
+    const val = active?.dataset.val;
+    const update = (node,html) => {
+      if (node.mediaLibraryHtml === html) return;
+      node.mediaLibraryHtml = html;
+      node.innerHTML = html;
+    };
+    update(toolbar,tools);
+    const searchLabel = escapeHTML(T('Szukaj multimediów'));
+    update(form,features.search ? `<form class="mp-library-tools" role="search"><input data-library-query type="search" enterkeyhint="search"
+      aria-label="${searchLabel}" placeholder="${searchLabel}" maxlength="160" autocomplete="off">
+      <button class="mini" type="submit" aria-label="${searchLabel}" title="${searchLabel}">${icon('search')}</button></form>` : '');
+    const input = form.querySelector('input');
+    if (input && input.value !== library.query) input.value = library.query;
+    const filters = library.mode === 'favourites' ? `<div class="mp-library-tools">${features.types.map(type=>
+      button('favourites',MEDIA_FAVOURITES[type],type,library.mediaType === type)).join('')}</div>` : '';
+    const items = library.items.slice(0,library.shown).map((item,i)=>`<li class="mp-library-item"${item.current ? ' aria-current="true"' : ''}>
+      <span>${escapeHTML(item.title)}${item.current ? `<small>${escapeHTML(T('Teraz odtwarzane'))}</small>` : ''}</span>
+      <div class="mp-library-tools">${features.browse && item.canExpand ? button('expand','Otwórz',i,null,item.title) : ''}
+      ${features.play && item.canPlay ? button('play','Graj',i,null,item.title) : ''}
+      ${features.enqueue && item.canPlay ? button('next','Odtwórz jako następny',i,null,item.title)+button('add','Dodaj do kolejki',i,null,item.title) : ''}
+      ${features.jump && item.queueId && !item.current ? button('jump','Graj',i,null,item.title) : ''}</div></li>`).join('');
+    const message = library.request || library.resolving && !library.mode ? T('Wczytywanie multimediów…') : library.error ? T('Nie udało się wczytać multimediów.')
+      : !library.mode ? T('Ten odtwarzacz nie udostępnia biblioteki multimediów.') : library.loaded && !items ? T('Brak danych') : '';
+    update(results,`${filters}<div class="mp-library-tools">${library.mode === 'browse' && library.path.length ? button('back','Wstecz') : ''}
+      ${library.mode === 'queue' && !library.request ? button('refresh','Odśwież') : ''}</div>
+      <div role="status">${escapeHTML(message)}</div>
+      ${library.title && !library.request ? `<strong>${escapeHTML(library.title)}</strong>` : ''}
+      ${items && !library.request ? `<ul>${items}</ul>` : ''}
+      ${!library.request && library.items.length > library.shown ? button('more','Więcej') : ''}
+      ${!library.request && library.more ? button('page','Dalej') : ''}`);
+    if (focus && !active.isConnected) {
+      const selector = '[data-library-cmd="'+CSS.escape(focus)+'"]' + (val == null ? '' : '[data-val="'+CSS.escape(val)+'"]');
+      (view.querySelector(selector) || view.querySelector('[data-library-cmd="'+CSS.escape(focus)+'"]') ||
+        view.querySelector('[data-library-cmd=back]') || view.querySelector('[data-library-cmd=close]'))?.focus({preventScroll:true});
     }
   }
   playerActions(row) {
@@ -6450,10 +6798,10 @@ class AuraDomu extends HTMLElement {
   renderPlayerGroup(group) {
     if (!group || !group.leave && !group.volumes.length) return '';
     const volume = (id,label) => `<label class="mp-choice">${escapeHTML(label)}<input type="range" min="0" max="100" step="1" data-cmd="group_volume" data-val="${escapeHTML(id)}"><span></span></label>`;
-    return `<section class="mp-library" aria-label="${escapeHTML(T('Grupa głośników'))}">
+    return `<details class="mp-group"><summary data-cmd="group_summary">${escapeHTML(T('Grupa głośników'))}</summary><div class="mp-group-controls">
       ${group.average ? volume('all',T('Głośność grupy')) : ''}
       ${group.volumes.map(r=>volume(r.id,this.labelFor(r))).join('')}
-      ${group.leave ? `<button class="mini" data-cmd="group_leave">${escapeHTML(T('Opuść grupę'))}</button>` : ''}</section>`;
+      ${group.leave ? `<button class="mini" data-cmd="group_leave">${escapeHTML(T('Opuść grupę'))}</button>` : ''}</div></details>`;
   }
   async playerCommand(id,cmd,value) {
     const row = this.playerRow(id), key = id+':'+cmd;
@@ -6496,7 +6844,9 @@ class AuraDomu extends HTMLElement {
   renderPlayer() {
     const p = this.player, row = this.playerRow(p.id);
     if (!row) return this.closePlayer();
-    const {dlg} = p, a = row.attrs, actions = this.playerActions(row), group = this.playerGroup(row);
+    const {dlg} = p, body = p.body || dlg, a = row.attrs, actions = this.playerActions(row), group = this.playerGroup(row);
+    const libraryFeatures = this.playerLibraryFeatures(row);
+    if (p.library && !this.playerLibraryCurrent(p,p.library,row,libraryFeatures)) return this.closePlayer();
     const playing = row.state === 'playing', on = this.mediaOn(row), picture = on && safePic(a.entity_picture);
     const type = this.mediaInfo(row).type;
     const app = type === 'tv' && on && a.app_name;
@@ -6524,8 +6874,13 @@ class AuraDomu extends HTMLElement {
       return `<div class="mp-choice"><span>${escapeHTML(T(title))}</span><button class="pick" data-cmd="player_choice" data-val="${cmd}" aria-label="${escapeHTML(T(title)+' · '+(current || T('Brak')))}" aria-haspopup="dialog">
         ${escapeHTML(current || T('Brak'))}</button></div>`;
     }).join('');
+    const libraryButton = libraryFeatures.browse || libraryFeatures.search || libraryFeatures.queue || libraryFeatures.favourites || libraryFeatures.lookup
+      ? `<button class="mini" data-library-cmd="open">${escapeHTML(T('Biblioteka multimediów'))}</button>` : '';
+    const favoriteButton = libraryFeatures.favorite
+      ? `<button class="mini" data-library-cmd="favorite">${escapeHTML(T('Dodaj utwór do ulubionych'))}</button>` : '';
     const html = `${picture && !compact && type !== 'tv' ? `<img class="mp-backart" alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}
       <div class="mp-head"><div class="mp-name" id="mp-name">${device}${escapeHTML(this.labelFor(row))}</div>${button('close','Zamknij','cross')}</div>
+      ${libraryButton || favoriteButton ? `<div class="mp-library-tools mp-library-entry">${libraryButton}${favoriteButton}</div>` : ''}
       ${remote}<div class="mp-panel">${type !== 'tv' || picture ? `<div class="mp-art">${device}${picture ? `<img alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}</div>` : ''}
       <div class="mp-info"><small>${escapeHTML(stl(row.state))}</small>
       ${title ? `<h2>${escapeHTML(title)}</h2>` : ''}${artist ? `<div class="mp-artist">${escapeHTML(artist)}</div>` : ''}
@@ -6533,7 +6888,7 @@ class AuraDomu extends HTMLElement {
       ${progress ? `<div class="mp-rail"><span></span>${range('media_seek','Pozycja',a.media_duration)}<span>${mediaTime(a.media_duration)}</span></div>` : ''}
       <div class="mp-keys">${button('shuffle_set','Odtwarzanie losowe','shuffle',!!a.shuffle)}${button('media_previous_track','Poprzedni','prev')}${button('media_play','Graj','play')}${button('media_pause','Wstrzymaj','pause')}${button('turn_on','Włącz','power')}${button('media_next_track','Następny','next')}${button('media_stop','Stop','stop')}${button('repeat_set',repeat,'repeat',a.repeat === 'one' || a.repeat === 'all',a.repeat === 'one' ? ' data-one' : '')}</div>
       ${audio ? `<small>${escapeHTML(this.labelFor(audio))}</small>` : ''}
-      ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>${choices ? `<div class="mp-choices">${choices}</div>` : ''}${type === 'tv' && this.playerAudioOptions(row).length ?
+      ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>${choices ? `<div class="mp-choices">${choices}</div>` : ''}${type === 'tv' && (this.prefs().entities[row.id]?.media_audio || this.playerAudioOptions(row).length) ?
       `<button class="mini" data-cmd="configure_audio">${escapeHTML(T('Zewnętrzny głośnik'))}</button>` : ''}${this.renderPlayerGroup(group)}`;
     const track = JSON.stringify([a.media_content_id,title]);
     const adjusting = p.adjusting?.dataset.cmd;
@@ -6543,17 +6898,23 @@ class AuraDomu extends HTMLElement {
       adjusting === 'group_volume' && (p.members !== members || !group);
     if (p.html !== html || cancelSeek || cancelVolume) {
       if (adjusting && (actions[adjusting] || adjusting === 'group_volume' && group?.volumes.length) && !cancelSeek && !cancelVolume && p.features === a.supported_features) return;
-      const focus = this.shadowRoot.activeElement?.dataset;
+      const active = this.shadowRoot.activeElement;
+      const focus = active && (!p.body || body.contains(active)) ? active.dataset : null;
+      const groupOpen = p.row?.id === row.id && dlg.querySelector('.mp-group')?.open;
       p.html = html;
       p.adjusting = null;
       dlg.toggleAttribute('data-compact',compact);
       dlg.toggleAttribute('data-tv',type === 'tv');
-      dlg.innerHTML = html;
+      body.innerHTML = html;
+      const groupDetails = dlg.querySelector('.mp-group');
+      if (groupOpen && groupDetails) groupDetails.open = true;
+      if (focus?.libraryCmd) (body.querySelector('[data-library-cmd='+CSS.escape(focus.libraryCmd)+']') || body.querySelector('[data-cmd=close]'))?.focus({preventScroll:true});
       if (focus?.cmd) {
         const selector = '[data-cmd="'+CSS.escape(focus.cmd)+'"]' + (focus.val ? '[data-val="'+CSS.escape(focus.val)+'"]' : '');
         (dlg.querySelector(selector) || dlg.querySelector('.mp-main') || dlg.querySelector('button'))?.focus({preventScroll:true});
       }
     }
+    this.renderPlayerLibrary(row,p,libraryFeatures);
     p.track = track;
     p.audio = audio?.id;
     p.members = members;
@@ -8474,34 +8835,14 @@ class AuraDomu extends HTMLElement {
     const climate = rows.filter(row=>row.domain === 'climate' && available(row) && !row.vehicle && this.prefs().entities[row.id]?.central_heat !== false);
     const climateRow = this.mainClimate();
     const energy = this.powerRow(rows);
-    const priceId = this.config?.price_entity || this.config?.energy_page?.el_rate;
-    const price = this.row(priceId) || rows.find(row=>row.domain === 'sensor' && available(row) && /\/\s*[kmg]?wh$/i.test(String(row.attrs.unit_of_measurement || '').trim()) && /agile|tariff|taryfa|octopus.*(rate|price)/.test(row.search));
     const flow = this.energyNow();
     const flowHome = !energy && flow?.home != null ? flow.home : null;
     const power = available(energy) ? format(energy.state,energy.attrs.unit_of_measurement || 'W') : flowHome != null ? fmtW(flowHome) : '';
-    const car = (flow?.evs || this.evList().map(ev=>this.evState(ev))).find(e=>e.soc != null);
-    const flowNote = [flow?.solar != null && flow.src.solar.length && `${T('PV')} ${fmtW(flow.solar)}`,car && `${T('auto')} ${format(car.soc)}%${car.charging ? ` · ${T('ładuje')}` : ''}`].filter(Boolean).join(' · ');
-    let homeBat = '';
-    if (flow?.soc != null) {
-      const batPct = Math.max(0,Math.min(100,Number(flow.soc)));
-      const batW = flow.battery != null && Number.isFinite(flow.battery) ? flow.battery : null;
-      const batDir = batW == null || Math.abs(batW) < 5 ? '' : batW < 0 ? T('ładowanie') : T('rozładowanie');
-      const batPower = batW == null ? '' : Math.abs(batW) < 5 ? '0 W' : `${fmtW(Math.abs(batW))} · ${batDir}`;
-      const socBats = (flow.batteries || []).filter(b=>b.soc != null), capBats = socBats.filter(b=>b.capacity > 0);
-      const batKwh = capBats.length && capBats.length === socBats.length
-        ? `${format(Math.round(capBats.reduce((a,b)=>a + b.capacity * Math.max(0,Math.min(100,b.soc)) / 100,0) * 10) / 10)} / ${format(Math.round(capBats.reduce((a,b)=>a + b.capacity,0) * 10) / 10,'kWh')}`
-        : '';
-      const batTone = batW != null && batW < -5 || batPct >= 25 ? 'var(--good)' : batPct >= 15 ? 'var(--warn)' : 'var(--bad)';
-      const batMeta = [batKwh,batPower].filter(Boolean).join(' · ');
-      homeBat = `<div class="home-bat" style="--bat:${batPct.toFixed(1)}%;--bat-c:${batTone}"><div class="home-bat-row"><span>${escapeHTML(`${T('magazyn')} ${format(flow.soc)}%`)}</span>${batMeta ? `<small>${escapeHTML(batMeta)}</small>` : ''}</div><span class="home-bat-bar" role="img" aria-label="${escapeHTML(`${T('magazyn')} ${format(flow.soc)}%`)}"><i></i></span></div>`;
-    }
     const security = this.securityRows(rows), secConfig = this.securityConfig();
     const urgent = [...new Set([...security.filter(row=>(criticalClasses.has(row.attrs.device_class) && row.state === 'on') || row.state === 'triggered'),...this.lifeAlarms(rows)])];
     const alarmPanels = secConfig ? secConfig.alarms.map(item=>this.row(item.entity)) : security.filter(row=>row.domain === 'alarm_control_panel');
-    const alarmState = alarmCombined(alarmPanels);
     const configuredOpenings = listOf(secConfig?.windows).map(item=>this.row(item.entity));
     const openings = configuredOpenings.length ? configuredOpenings : security.filter(row=>row.domain === 'binary_sensor' && openingClasses.has(row.attrs.device_class));
-    const open = openings.filter(row=>openingReading(row) === 'open');
     const weatherId = this.weatherChoice(), weather = rows.find(row=>row.id === weatherId && row.domain === 'weather' && available(row)) || rows.find(row=>row.domain === 'weather' && available(row));
     const heating = climate.some(row=>row.attrs.hvac_action === 'heating');
     const unit = this.tempUnit();
@@ -8538,7 +8879,9 @@ class AuraDomu extends HTMLElement {
     if (fbc) { const r = this.sportHomeTeam(); chips.push([r && !this.fbSoccer(r) ? this.sportProfile(this.sportKey(r)).glyph : 'ball',fbc]); }
     const baseCards = this.homeCards(), homeTc = this.tabCustom('home');
     const homeCardOn = key => homeTc.hide.includes(key) ? false : homeTc.show.includes(key) ? true : Boolean(baseCards.find(c=>c.key === key)?.on);
-    const calNext = this.tabVisible('calendar') && !homeCardOn('calendar') ? (this.calEventsSorted() || []).find(e=>!e.allDay && this.dayDiff(e.k) === 0) : null;
+    const calendarVisible = this.tabVisible('calendar');
+    const calendarEvents = calendarVisible ? this.calendarHomeEvents() : [];
+    const calNext = !homeCardOn('calendar') ? calendarEvents.find(e=>!e.allDay && this.dayDiff(e.k) === 0) : null;
     const people = this.peopleRows();
     if (people.length) chips.push(['person',T('W domu {n}/{m}',{n:people.filter(r=>this.atHome(r)).length,m:people.length})]);
     const cs = this.coverSummary();
@@ -8562,65 +8905,97 @@ class AuraDomu extends HTMLElement {
       caption:T({alert:'Uwaga',night:'Dom odpoczywa',active:'Dom pracuje',calm:'Spokojnie'}[mood]),
     };
 
-    const roomsOn = [...new Set(lightsOn.map(row=>row.roomName).filter(name=>name !== T('Bez pokoju')))];
-    const lightsBody = `<span class="value">${lights.some(available) ? `${lightsOn.length} ${T('wł.')}` : '—'}</span><small>${T('{n} w pokojach',{n:plN(lights.length,'światło','światła','świateł')})}</small>
-      ${roomsOn.length ? `<div class="tags">${roomsOn.slice(0,4).map(name=>`<span class="tag">${escapeHTML(this.displayText(name))}</span>`).join('')}</div>` : ''}
-      ${lightsOn.length ? `<button class="mini" data-act="all-off" ${this.pending.has('all-off') ? 'disabled' : ''}>${icon('power')}${T('Zgaś wszystkie')}</button>` : ''}`;
-
-    const rate = this.energyRate(price), pence = rate?.pence;
-    const usage = this.usageEnergy();
-    const cheap = this.config?.price_cheap ?? 15, dear = this.config?.price_expensive ?? 25;
-    const priceLevel = pence != null && pence < cheap ? ['var(--good)',T('tanio')] : pence != null && pence < dear ? ['var(--warn)',T('średnio')] : ['var(--bad)',T('drogo')];
-    const energyBody = `<span class="value">${escapeHTML(power || '—')}</span>${this.spark()}${rate ? `<span class="price"${pence == null ? '' : ` style="color:${priceLevel[0]}"`}>${pence == null ? '' : '<i></i>'}${escapeHTML(rate.text)}${pence == null ? '' : ` · ${priceLevel[1]}`}</span>` : `<small>${escapeHTML(energy ? this.labelFor(energy) : flowHome != null ? T('Pobór domu') : T('Brak czujnika mocy'))}</small>`}${usage ? `<small class="usage">${escapeHTML([format(usage.kwh,'kWh'),usage.label].filter(Boolean).join(' · '))}</small>` : ''}${homeBat}${flowNote ? `<small>${escapeHTML(flowNote)}</small>` : ''}`;
-
+    const lightsCard = () => {
+      const roomsOn = [...new Set(lightsOn.map(row=>row.roomName).filter(name=>name !== T('Bez pokoju')))];
+      const lightsBody = `<span class="value">${lights.some(available) ? `${lightsOn.length} ${T('wł.')}` : '—'}</span><small>${T('{n} w pokojach',{n:plN(lights.length,'światło','światła','świateł')})}</small>
+        ${roomsOn.length ? `<div class="tags">${roomsOn.slice(0,4).map(name=>`<span class="tag">${escapeHTML(this.displayText(name))}</span>`).join('')}</div>` : ''}
+        ${lightsOn.length ? `<button class="mini" data-act="all-off" ${this.pending.has('all-off') ? 'disabled' : ''}>${icon('power')}${T('Zgaś wszystkie')}</button>` : ''}`;
+      return this.card('lights',lightsOn.length > 0,lightsBody,drawing('light'),true);
+    };
+    const energyCard = () => {
+      const priceId = this.config?.price_entity || this.config?.energy_page?.el_rate;
+      const price = this.row(priceId) || rows.find(row=>row.domain === 'sensor' && available(row) && /\/\s*[kmg]?wh$/i.test(String(row.attrs.unit_of_measurement || '').trim()) && /agile|tariff|taryfa|octopus.*(rate|price)/.test(row.search));
+      const car = (flow?.evs || this.evList().map(ev=>this.evState(ev))).find(e=>e.soc != null);
+      const flowNote = [flow?.solar != null && flow.src.solar.length && `${T('PV')} ${fmtW(flow.solar)}`,car && `${T('auto')} ${format(car.soc)}%${car.charging ? ` · ${T('ładuje')}` : ''}`].filter(Boolean).join(' · ');
+      let homeBat = '';
+      if (flow?.soc != null) {
+        const batPct = Math.max(0,Math.min(100,Number(flow.soc)));
+        const batW = flow.battery != null && Number.isFinite(flow.battery) ? flow.battery : null;
+        const batDir = batW == null || Math.abs(batW) < 5 ? '' : batW < 0 ? T('ładowanie') : T('rozładowanie');
+        const batPower = batW == null ? '' : Math.abs(batW) < 5 ? '0 W' : `${fmtW(Math.abs(batW))} · ${batDir}`;
+        const socBats = (flow.batteries || []).filter(b=>b.soc != null), capBats = socBats.filter(b=>b.capacity > 0);
+        const batKwh = capBats.length && capBats.length === socBats.length
+          ? `${format(Math.round(capBats.reduce((a,b)=>a + b.capacity * Math.max(0,Math.min(100,b.soc)) / 100,0) * 10) / 10)} / ${format(Math.round(capBats.reduce((a,b)=>a + b.capacity,0) * 10) / 10,'kWh')}`
+          : '';
+        const batTone = batW != null && batW < -5 || batPct >= 25 ? 'var(--good)' : batPct >= 15 ? 'var(--warn)' : 'var(--bad)';
+        const batMeta = [batKwh,batPower].filter(Boolean).join(' · ');
+        homeBat = `<div class="home-bat" style="--bat:${batPct.toFixed(1)}%;--bat-c:${batTone}"><div class="home-bat-row"><span>${escapeHTML(`${T('magazyn')} ${format(flow.soc)}%`)}</span>${batMeta ? `<small>${escapeHTML(batMeta)}</small>` : ''}</div><span class="home-bat-bar" role="img" aria-label="${escapeHTML(`${T('magazyn')} ${format(flow.soc)}%`)}"><i></i></span></div>`;
+      }
+      const rate = this.energyRate(price), pence = rate?.pence;
+      const usage = this.usageEnergy();
+      const cheap = this.config?.price_cheap ?? 15, dear = this.config?.price_expensive ?? 25;
+      const priceLevel = pence != null && pence < cheap ? ['var(--good)',T('tanio')] : pence != null && pence < dear ? ['var(--warn)',T('średnio')] : ['var(--bad)',T('drogo')];
+      const energyBody = `<span class="value">${escapeHTML(power || '—')}</span>${this.spark()}${rate ? `<span class="price"${pence == null ? '' : ` style="color:${priceLevel[0]}"`}>${pence == null ? '' : '<i></i>'}${escapeHTML(rate.text)}${pence == null ? '' : ` · ${priceLevel[1]}`}</span>` : `<small>${escapeHTML(energy ? this.labelFor(energy) : flowHome != null ? T('Pobór domu') : T('Brak czujnika mocy'))}</small>`}${usage ? `<small class="usage">${escapeHTML([format(usage.kwh,'kWh'),usage.label].filter(Boolean).join(' · '))}</small>` : ''}${homeBat}${flowNote ? `<small>${escapeHTML(flowNote)}</small>` : ''}`;
+      return this.card('energy',available(energy) || flowHome != null,energyBody,'',true);
+    };
     // ruch i obecność same nie robią z karty „Ochrona” (bez okien, drzwi, zamków, kamer, alarmu i czujek dymu/zalania karta znika),
     // a niedostępny czujnik ruchu nie daje „Niepełne dane”
     const quiet = row => row.domain === 'binary_sensor' && ['motion','occupancy','presence'].includes(row.attrs.device_class);
-    const missing = security.filter(row=>!available(row) && !quiet(row));
     const entranceRows = secConfig ? listOf(secConfig.locks).map(item=>this.row(item.entity)) : security.filter(securityLock);
-    const entrances = entranceRows.filter(Boolean);
-    const entrancesMissing = entranceRows.some(row=>incompleteSecurityReading(entranceReading(row)));
-    missing.push(...entrances.filter(row=>incompleteSecurityReading(entranceReading(row)) && !missing.includes(row)));
-    const openingsMissing = openings.some(row=>incompleteSecurityReading(openingReading(row)));
-    const names = list => this.distinctNames(list).join(', ');
-    // jak w zakładce Ochrona: kamery i czujniki zamiast samej liczby encji
-    const camCount = this.securityConfig() ? listOf(this.securityConfig().cameras).length : security.filter(row=>row.domain === 'camera').length;
-    const sensorCount = security.filter(row=>row.domain === 'binary_sensor').length;
-    const securityCount = [camCount && plN(camCount,'kamera','kamery','kamer'),sensorCount && plN(sensorCount,'czujnik','czujniki','czujników')].filter(Boolean).join(' · ') || plN(security.length,'czujnik','czujniki','czujników');
-    const securityNote = urgent.length ? names(urgent) : openings.length ? openingSummary(openings,openingsMissing,names(open)) : securityCount;
-    const missingNote = missing.length ? `<small class="warn">${T('Brak odczytu')}: ${escapeHTML(this.distinctNames(missing).slice(0,3).join(', '))}${this.distinctNames(missing).length > 3 ? ` ${T('i {n} więcej',{n:this.distinctNames(missing).length - 3})}` : ''}</small>` : '';
-    const guard = this.row(secConfig?.guard);
-    const guardName = guard && available(guard) ? this.displayText(secConfig.guard_options?.[guard.state]?.name || guard.state) : '';
-    const unsecured = entrances.filter(row=>entranceReading(row) === 'open');
-    const alarmText = alarmState ? this.alarmLabel(alarmState,alarmPanels.filter(Boolean)) : '';
-    const securityGaps = entrancesMissing || openingsMissing || alarmPanels.some(row=>!available(row)) || Boolean(secConfig?.guard && !available(guard)) || missing.length > 0;
-    const securityValue = securityStatus({
-      alert:urgent.length,open:open.length,unsecured,guard:guardName,alarm:alarmText,entrances,missing:securityGaps,
-      fallback:security.length ? T('Spokój') : '—'
-    });
-    const lockNote = !unsecured.length || urgent.length ? '' : [[unsecured.filter(unlockedReading),'Odryglowane'],[unsecured.filter(row=>!unlockedReading(row)),'Otwarte']]
-      .filter(([list])=>list.length).map(([list,label])=>`<small class="warn">${T(label)}: ${escapeHTML(names(list))}</small>`).join('');
-    const alarmNote = alarmText && alarmState !== 'triggered' && alarmText !== securityValue ? `<small>${escapeHTML(`${T('Alarm')}: ${alarmText}`)}</small>` : '';
-    const securityBody = `<span class="value">${escapeHTML(securityValue)}</span><small>${escapeHTML(securityNote)}</small>${alarmNote}${lockNote}${missingNote}`;
-
-    const shadesOpen = cs ? cs.list.filter(r=>r.state !== 'closed').length : 0;
-    const coversBody = cs ? `<span class="value">${escapeHTML(cs.text.split(' · ').slice(1).join(' · ') || '—')}</span><small>${escapeHTML(T('{x} z {n}',{x:plN(shadesOpen,'otwarta','otwarte','otwartych'),n:cs.list.length}))}</small>
-      <div class="device-actions"><button class="mini" data-act="covers" data-cmd="open_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▲ ${T('Otwórz')}</button><button class="mini" data-act="covers" data-cmd="close_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▼ ${T('Zamknij')}</button></div>` : '';
-    const cards = {
-      // bez żadnego światła kafelek nic nie mówi („0 świateł”): znika jak Rolety bez rolet
-      lights:lights.length ? this.card('lights',lightsOn.length > 0,lightsBody,drawing('light'),true) : '',
-      climate:this.card('climate',heating,houseT.mode === 'thermostat' ? this.climateBody(climateRow) : this.houseTempBody(houseT,true),drawing('climate'),true),
-      energy:this.card('energy',available(energy) || flowHome != null,energyBody,'',true),
-      security:security.some(row=>!quiet(row)) || camCount > 0 || entranceRows.length > 0 || openings.length || alarmPanels.length || urgent.length ? this.card('security',urgent.length > 0 || open.length > 0 || securityGaps || unsecured.length > 0,securityBody,drawing('shield'),true) : '',
-      covers:cs ? this.card('covers',shadesOpen > 0,coversBody,drawing('blinds'),true) : '',
-      bins:binsVisible ? this.binHomeCard(binNext) : '',
-      football:this.tabVisible('football') ? this.footballHomeCard() : '',
-      shopping:this.todoHomeCard(),
-      calendar:this.tabVisible('calendar') ? this.calendarHomeCard() : '',
-      calendar_month:this.tabVisible('calendar') ? this.calendarMonthCard() : '',
+    const camCount = secConfig ? listOf(secConfig.cameras).length : security.filter(row=>row.domain === 'camera').length;
+    const securityCard = () => {
+      const alarmState = alarmCombined(alarmPanels);
+      const open = openings.filter(row=>openingReading(row) === 'open');
+      const missing = security.filter(row=>!available(row) && !quiet(row));
+      const entrances = entranceRows.filter(Boolean);
+      const entrancesMissing = entranceRows.some(row=>incompleteSecurityReading(entranceReading(row)));
+      missing.push(...entrances.filter(row=>incompleteSecurityReading(entranceReading(row)) && !missing.includes(row)));
+      const openingsMissing = openings.some(row=>incompleteSecurityReading(openingReading(row)));
+      const names = list => this.distinctNames(list).join(', ');
+      // jak w zakładce Ochrona: kamery i czujniki zamiast samej liczby encji
+      const sensorCount = security.filter(row=>row.domain === 'binary_sensor').length;
+      const securityCount = [camCount && plN(camCount,'kamera','kamery','kamer'),sensorCount && plN(sensorCount,'czujnik','czujniki','czujników')].filter(Boolean).join(' · ') || plN(security.length,'czujnik','czujniki','czujników');
+      const securityNote = urgent.length ? names(urgent) : openings.length ? openingSummary(openings,openingsMissing,names(open)) : securityCount;
+      const missingNote = missing.length ? `<small class="warn">${T('Brak odczytu')}: ${escapeHTML(this.distinctNames(missing).slice(0,3).join(', '))}${this.distinctNames(missing).length > 3 ? ` ${T('i {n} więcej',{n:this.distinctNames(missing).length - 3})}` : ''}</small>` : '';
+      const guard = this.row(secConfig?.guard);
+      const guardName = guard && available(guard) ? this.displayText(secConfig.guard_options?.[guard.state]?.name || guard.state) : '';
+      const unsecured = entrances.filter(row=>entranceReading(row) === 'open');
+      const alarmText = alarmState ? this.alarmLabel(alarmState,alarmPanels.filter(Boolean)) : '';
+      const securityGaps = entrancesMissing || openingsMissing || alarmPanels.some(row=>!available(row)) || Boolean(secConfig?.guard && !available(guard)) || missing.length > 0;
+      const securityValue = securityStatus({
+        alert:urgent.length,open:open.length,unsecured,guard:guardName,alarm:alarmText,entrances,missing:securityGaps,
+        fallback:security.length ? T('Spokój') : '—'
+      });
+      const lockNote = !unsecured.length || urgent.length ? '' : [[unsecured.filter(unlockedReading),'Odryglowane'],[unsecured.filter(row=>!unlockedReading(row)),'Otwarte']]
+        .filter(([list])=>list.length).map(([list,label])=>`<small class="warn">${T(label)}: ${escapeHTML(names(list))}</small>`).join('');
+      const alarmNote = alarmText && alarmState !== 'triggered' && alarmText !== securityValue ? `<small>${escapeHTML(`${T('Alarm')}: ${alarmText}`)}</small>` : '';
+      const securityBody = `<span class="value">${escapeHTML(securityValue)}</span><small>${escapeHTML(securityNote)}</small>${alarmNote}${lockNote}${missingNote}`;
+      return this.card('security',urgent.length > 0 || open.length > 0 || securityGaps || unsecured.length > 0,securityBody,drawing('shield'),true);
     };
-    const items = baseCards.map(({key})=>cards[key] ? {key,label:this.cardLabel(key),html:cards[key],on:homeCardOn(key),canShow:true} : null).filter(Boolean);
+    const coversCard = () => {
+      const shadesOpen = cs.list.filter(r=>r.state !== 'closed').length;
+      const coversBody = `<span class="value">${escapeHTML(cs.text.split(' · ').slice(1).join(' · ') || '—')}</span><small>${escapeHTML(T('{x} z {n}',{x:plN(shadesOpen,'otwarta','otwarte','otwartych'),n:cs.list.length}))}</small>
+        <div class="device-actions"><button class="mini" data-act="covers" data-cmd="open_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▲ ${T('Otwórz')}</button><button class="mini" data-act="covers" data-cmd="close_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▼ ${T('Zamknij')}</button></div>`;
+      return this.card('covers',shadesOpen > 0,coversBody,drawing('blinds'),true);
+    };
+    const footballTeam = this.tabVisible('football') && this.sportHomeTeam();
+    const todoLists = this.todoLists();
+    const renderCards = {
+      lights:lights.length && lightsCard,
+      climate:()=>this.card('climate',heating,houseT.mode === 'thermostat' ? this.climateBody(climateRow) : this.houseTempBody(houseT,true),drawing('climate'),true),
+      energy:energyCard,
+      security:(security.some(row=>!quiet(row)) || camCount > 0 || entranceRows.length > 0 || openings.length || alarmPanels.length || urgent.length) && securityCard,
+      covers:cs && coversCard,
+      bins:binsVisible && (()=>this.binHomeCard(binNext)),
+      football:footballTeam && (()=>this.footballHomeCard(footballTeam)),
+      shopping:todoLists.length && (()=>this.todoHomeCard(todoLists)),
+      calendar:calendarEvents.length && (()=>this.calendarHomeCard(calendarEvents)),
+      calendar_month:calendarVisible && this.calIds().length && (()=>this.calendarMonthCard()),
+    };
+    // Hidden cards only need metadata for the restore controls.
+    const items = baseCards.filter(({key})=>renderCards[key]).map(({key,on})=>({key,label:this.cardLabel(key),on}));
     const {visible,hidden} = this.resolveTabGroup('home',items,{includeAdd:true});
+    for (const item of visible) item.html ??= renderCards[item.key]();
     this.homeHidden = hidden;
     this.overviewCount = visible.length;
     // #211: a full-width card takes its own row, so it does not count for the number of columns
@@ -10419,11 +10794,6 @@ class AuraDomu extends HTMLElement {
     const since = this.config?.persons_since === true ? this.personSince(row) : '';
     const head = `<button class="person-head" data-act="details" data-id="${escapeHTML(row.id)}" title="${escapeHTML(row.id)}"><span class="entity-icon person-ava">${ava}</span><span class="person-txt"><span class="person-name">${escapeHTML(p.name)}</span></span></button>`;
     const lines = [];
-    if (p.devicePicker) {
-      const title = T('Preferowane urządzenie');
-      const choice = p.selectedDevice ? this.personDeviceName(p.selectedDevice) : T('Automatycznie');
-      lines.push(`<button class="person-line" data-act="pick" data-pick="person-device" data-id="${escapeHTML(row.id)}" aria-haspopup="dialog" aria-label="${escapeHTML(`${title}: ${choice}`)}">${icon('device')}<span class="pl-txt"><b>${escapeHTML(title)}</b><small>${escapeHTML(choice)}</small></span></button>`);
-    }
     const bat = this.personBattery(p);
     if (bat) {
       const pct = Math.max(0,Math.min(100,bat.pct)), level = pct <= 15 ? 'low' : pct <= 35 ? 'mid' : 'ok', charging = this.personCharging(p);
@@ -13058,8 +13428,7 @@ class AuraDomu extends HTMLElement {
     this.queue();
     if (this.editing?.type === 'todo') { delete this.signatures['.aura-dialog']; this.renderEditor(); }
   }
-  todoHomeCard() {
-    const lists = this.todoLists();
+  todoHomeCard(lists = this.todoLists()) {
     if (!lists.length) return '';
     const open = lists.flatMap(id=>this.todoItems(id).filter(x=>!x.done));
     const count = lists.reduce((n,id)=>{ const v = Number(this.row(id)?.state); return n + (Number.isFinite(v) ? v : 0); },0);
@@ -13101,8 +13470,7 @@ class AuraDomu extends HTMLElement {
     await this.call(`todo:${id}`,'todo',service,{entity_id:id,...data},'Nie udało się zmienić listy.');
     void this.loadTodo(id);
   }
-  footballHomeCard() {
-    const row = this.sportHomeTeam();
+  footballHomeCard(row = this.sportHomeTeam()) {
     if (!row) return '';
     const m = this.fbMatch(row), live = m.st === 'IN';
     const value = live ? (this.fbSpoil() || m.ts == null ? T('Na żywo') : `${m.ts} – ${m.os}`) : `${m.team.abbr} – ${m.opp.abbr}`;
@@ -13780,9 +14148,12 @@ class AuraDomu extends HTMLElement {
       .sort((a,b)=>a.k.localeCompare(b.k) || (a.allDay ? -1 : b.allDay ? 1 : a.t - b.t));
   }
   calColor(ev) { return /^#[0-9a-f]{3,8}$/i.test(String(ev.cal?.color || '')) ? ev.cal.color : CAL_COLORS[(ev.ci || 0) % CAL_COLORS.length]; }
+  calendarHomeEvents() {
+    const now = Date.now();
+    return (this.calEventsSorted() || []).filter(ev=>ev.allDay ? this.dayDiff(ev.k) >= 0 : ev.te > now);
+  }
   // karta „Kalendarz” na Domu: najbliższe wydarzenia z kalendarzy zakładki Kalendarz; bez wydarzeń karta się nie pokazuje
-  calendarHomeCard() {
-    const list = (this.calEventsSorted() || []).filter(ev=>ev.allDay ? this.dayDiff(ev.k) >= 0 : ev.te > Date.now());
+  calendarHomeCard(list = this.calendarHomeEvents()) {
     if (!list.length) return '';
     const now = Date.now(), hidden = this.hideCalendarDetails();
     const day = k => { const n = this.dayDiff(k); return n === 0 ? T('Dziś') : n === 1 ? T('Jutro') : cap(this.binDate(k,{weekday:'short',day:'numeric',month:'short'})); };
@@ -15246,9 +15617,15 @@ class AuraDomu extends HTMLElement {
       ${line('Listy zakupów',names(strList(U.todo_lists),entLabel,'Wszystkie listy z Home Assistant'),pickBtn('todo_lists',T('Wybierz listy')))}
       ${line('Powitanie',T('Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.'),pickBtn('greeting_entity',single('greeting_entity')))}
       ${line('Duża liczba na kafelku Energia',T('Np. pobór z sieci zamiast poboru domu. Wykres pod liczbą pokazuje ten sam czujnik.'),pickBtn('energy_tile',single('energy_tile')))}</div></article>`;
+    const personDeviceLines = this.personCards().filter(p=>p.devicePicker).map(p=>{
+      const choice = p.selectedDevice ? this.personDeviceName(p.selectedDevice) : T('Automatycznie');
+      const heading = `${p.name} – ${T('Preferowane urządzenie')}`;
+      return `<div class="ui-pref"><p>${escapeHTML(heading)}</p><button class="mini" data-act="pick" data-pick="person-device" data-id="${escapeHTML(p.row.id)}" aria-haspopup="dialog" aria-label="${escapeHTML(`${heading}: ${choice}`)}">${escapeHTML(choice)}</button></div>`;
+    }).join('');
     // dawny kafelek „Dom i domownicy” podzielony według tematu (te same ustawienia i zapis)
     const peopleTile = `<article class="tile wide-tile"><span class="label">${icon('person')}${T('Osoby')}</span><div class="card-body">
       ${line('Domownicy',names(strList(U.people),entLabel,'Wszystkie osoby z Home Assistant'),pickBtn('people',T('Wybierz osoby')))}
+      ${personDeviceLines}
       ${line('Zwierzęta',T('Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.'),`${pickBtn('pets',strList(U.pets).length ? names(strList(U.pets),entLabel,'') : T('Wybierz zwierzęta'))}<div class="modes">${[[false,'Widoczne'],[true,'Ukryte']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="pets_hidden" data-val="${v}" aria-pressed="${(U.pets_hidden === true) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`)}
       ${line('Adres na zakładce Osoby',T('Ulica i miasto z aplikacji HA na telefonie. Domyślnie ukryte, bo pulpit mogą widzieć goście.'),`<div class="modes">${[[true,'Widoczny'],[false,'Ukryty']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="persons_address" data-val="${v}" aria-pressed="${this.personAddressOn({}) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`)}</div></article>`;
     const calsTile = `<article class="tile wide-tile"><span class="label">${icon('calendar')}${T('Kalendarze')}</span><div class="card-body">
@@ -17039,7 +17416,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.67 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.68 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];
