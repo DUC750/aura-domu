@@ -8,6 +8,20 @@
 </head>
 <body>
 <div id="host"></div>
+<script>
+// ?at=HH:MM: zegar demo startuje dziś o tej godzinie i dalej tyka (stała pora na zrzutach do README i strony)
+(() => {
+  const m = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(new URLSearchParams(location.search).get('at') || '');
+  if (!m) return;
+  const Real = Date, t = new Real(); t.setHours(+m[1], +m[2], 0, 0);
+  const off = t.getTime() - Real.now();
+  window.demoShot = true;
+  window.Date = class extends Real {
+    constructor(...a) { if (a.length) super(...a); else super(Real.now() + off); }
+    static now() { return Real.now() + off; }
+  };
+})();
+</script>
 <script type="module">
 // Demo Aura domu: wymyślony dom, bez Home Assistanta. Przyciski zmieniają stan tylko w przeglądarce.
 const q = new URLSearchParams(location.search);
@@ -399,6 +413,8 @@ async function localize() {
     document.documentElement.lang = lang;
     el.hass = hass;
     if (!el.isConnected) document.getElementById('host').append(el);
+    // zrzuty (?at=): pasek zakładek przewija się od razu, bo płynne przewijanie nie kończy się w Chrome bez okna
+    if (globalThis.demoShot && el.shadowRoot && !el.shadowRoot.querySelector('#demo-shot')) el.shadowRoot.append(Object.assign(document.createElement('style'), {id: 'demo-shot', textContent: '.nav{scroll-behavior:auto!important}'}));
   } else pending = null;
   if (el.$('.top-right [data-pick=lang]')) return;
   const picker = el.pickOptions('lang');

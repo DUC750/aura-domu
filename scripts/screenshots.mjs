@@ -33,10 +33,12 @@ for (const lang of langs) {
 }
 for (const lang of langs) fs.mkdirSync(path.resolve('site-shots', lang), {recursive: true});
 const only = process.argv.slice(3);
+const at = '19:30';
 for (const [name, theme, hash, [w, h], page = '', extra = ''] of shots) {
   if (only.length && !only.includes(name)) continue;
   const file = path.join(out, `${name}.png`);
-  const url = `http://127.0.0.1:8788/demo/${page}?theme=${theme}${extra ? `&${extra}` : ''}${hash ? `#${hash}` : ''}`;
+  // at=: the same evening time on every run, so the clock and greeting do not depend on when the workflow ran.
+  const url = `http://127.0.0.1:8788/demo/${page}?theme=${theme}&at=${at}${extra ? `&${extra}` : ''}${hash ? `#${hash}` : ''}`;
   execFileSync(chrome, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-prefers-reduced-motion', `--user-data-dir=${path.join(out, '.profile-' + name.replace(/[./]+/g, '-'))}`,
     `--window-size=${w},${h}`, '--virtual-time-budget=7000', '--force-device-scale-factor=1', `--screenshot=${file}`, url], {stdio: 'ignore'});
   fs.rmSync(path.join(out, '.profile-' + name.replace(/[./]+/g, '-')), {recursive: true, force: true});

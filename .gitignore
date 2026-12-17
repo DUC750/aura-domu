@@ -5,3 +5,6 @@ private/
 *.log
 promo/out/
 docs/overlap/
+
+# website screenshots made by scripts/screenshots.mjs (published to the site-screenshots branch)
+site-shots/
