@@ -9946,10 +9946,10 @@ class AuraDomu extends HTMLElement {
     const attr = '© OpenStreetMap';
     return `<div class="pop-map" aria-hidden="true"><div class="pm-tiles" style="left:calc(50% - ${(256 + fx).toFixed(1)}px);top:calc(50% - ${(256 + fy).toFixed(1)}px)">${tiles.join('')}</div>${zones}${ring}${pin}<small class="pm-attr">${attr}</small></div>`;
   }
-  // Mapa wysyła serwerowi kafelków przybliżone położenie, więc nie ładuje się sama: dopiero po „Pokaż mapę” w tym okienku,
-  // albo od razu, gdy w YAML jest `person_map: auto` lub własny serwer kafelków (`map_tiles`)
+  // Mapa pokazuje się od razu, jak w okienku osoby w HA: kafelki idą przez własny Home Assistant (map_tiles), więc położenie
+  // nie trafia do obcego serwera. `person_map: button` w YAML: mapa dopiero po „Pokaż mapę” w tym okienku
   popMapAllowed(id) {
-    return this.config?.person_map === 'auto' || (typeof this.config?.map_tiles === 'string' && this.config.map_tiles !== '') || Boolean(this.popMapShown?.has(id));
+    return this.config?.person_map !== 'button' || Boolean(this.popMapShown?.has(id));
   }
   // czas zmiany: dziś sama godzina, wcześniej dzień i godzina
   popWhen(t) {
