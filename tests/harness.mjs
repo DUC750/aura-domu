@@ -8,7 +8,9 @@ import {fileURLToPath} from 'node:url';
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 import {inject} from '../scripts/i18n.mjs';
 // tak jak plik dist: kod karty z wklejonymi językami z i18n/*.json
-const source = inject(fs.readFileSync(path.join(root, 'src', 'aura-domu.js'), 'utf8'));
+const moduleUrl = new URL('../src/aura-domu.js', import.meta.url).href;
+const source = inject(fs.readFileSync(path.join(root, 'src', 'aura-domu.js'), 'utf8'))
+  .replaceAll('import.meta.url', JSON.stringify(moduleUrl));
 
 export function loadCard({specialTileCreation} = {}) {
   const store = new Map();

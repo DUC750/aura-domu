@@ -38,7 +38,21 @@ async function verify(cwd,expected) {
   const manifest = JSON.parse(read(cwd,'hacs.json'));
   assert.equal(manifest.filename,'aura-domu.js');
   const dictionaries = languages(path.join(cwd,'i18n'));
-  assert(read(cwd,'dist/aura-domu.js') === inject(src,dictionaries),'dist differs from the build input');
+  let code = src;
+  const imageBuild = path.join(cwd,'scripts/header-images.mjs');
+  if (cwd === root || fs.existsSync(imageBuild)) {
+    const {headerImages} = await import(pathToFileURL(imageBuild).href);
+    const images = headerImages(src,cwd);
+    code = images.code;
+    assert(images.files.size, 'No header images in the release build');
+    const imageDir = path.join(cwd,'dist/img');
+    const names = fs.readdirSync(imageDir).filter(name=>name.startsWith('header-')).sort();
+    assert.deepEqual(names,[...images.files.keys()].sort(),'Wrong header image set');
+    for (const [name, bytes] of images.files) {
+      assert(fs.readFileSync(path.join(imageDir,name)).equals(bytes),'Wrong header image: '+name);
+    }
+  }
+  assert(read(cwd,'dist/aura-domu.js') === inject(code,dictionaries),'dist differs from the build input');
   const english = englishStrings(src);
   for (const locale of ['de','ro']) {
     assert(dictionaries[locale], 'Missing required locale: '+locale);
