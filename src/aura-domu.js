@@ -926,10 +926,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .aura[data-theme=dark] .illustrated-hero:has([data-active=true],[data-electric=true],[data-gas=true]) .glow{opacity:.7}
 .illustration .tint{fill:currentColor;fill-opacity:.065}
 .illustrated-hero:has([data-active=true]) .tint,.illustrated-hero[data-scene=settings] .tint{color:var(--scene-accent);fill-opacity:.20}
-.page-scene.compact{min-height:146px;grid-template-columns:minmax(220px,1fr) 1fr}
-.page-scene.compact .illustration{max-height:176px}
-.page-scene.compact .page-scene-value{font-size:clamp(32px,4.4vw,49px)}
-@media(max-width:950px){:is(.illustrated-hero,.sec-hero){min-height:0}:is(.illustrated-hero,.sec-hero) .wx-copy{padding:24px 24px 0}.page-scene.compact{grid-template-columns:minmax(0,1fr) minmax(112px,40%)}.page-scene.compact .wx-copy{padding:18px 0 18px 20px}}
+@media(max-width:950px){:is(.illustrated-hero,.sec-hero){min-height:0}:is(.illustrated-hero,.sec-hero) .wx-copy{padding:24px 24px 0}}
 .energy-hero .energy-main{font-weight:300;font-size:clamp(34px,4.6vw,56px);letter-spacing:-.06em;line-height:1.08;overflow-wrap:anywhere}
 .energy-hero .energy-main small{font-size:.57em;font-weight:400;letter-spacing:-.045em;white-space:nowrap}
 .energy-hero .note-line{margin:2px 0 0}
@@ -2183,7 +2180,7 @@ const T = (text, vars) => {
   return out;
 };
 const loc = () => I18N[LANG]?.locale || LANG_LOCALE[LANG] || 'en-GB';
-const setLang = lang => { if (lang === LANG) return; LANG = lang; pluralRules = null; number = new Intl.NumberFormat(loc(),{maximumFractionDigits:1}); rateNumber = new Intl.NumberFormat(loc(),{maximumFractionDigits:4}); };
+const setLang = lang => { if (lang === LANG) return; LANG = lang; pluralRules = null; number = nf(loc(),{maximumFractionDigits:1}); rateNumber = nf(loc(),{maximumFractionDigits:4}); };
 const labels = {light:'Światła',switch:'Przełączniki',climate:'Termostaty i klima',sensor:'Czujniki',binary_sensor:'Czujniki dwustanowe',weather:'Pogoda',media_player:'Multimedia',cover:'Rolety i bramy',fan:'Wentylatory',vacuum:'Odkurzacze',camera:'Kamery',lock:'Zamki',alarm_control_panel:'Alarmy',automation:'Automatyzacje',script:'Skrypty',scene:'Sceny',person:'Osoby',device_tracker:'Lokalizacja',update:'Aktualizacje',button:'Przyciski',event:'Zdarzenia',input_boolean:'Przełączniki pomocnicze',number:'Pola liczbowe',select:'Listy wyboru',humidifier:'Nawilżacze',water_heater:'Podgrzewacze wody',calendar:'Kalendarze',timer:'Minutniki',sun:'Słońce',counter:'Liczniki'};
 const glyphFor = {light:'light',switch:'power',climate:'thermo',sensor:'sensor',binary_sensor:'sensor',weather:'weather',fan:'fan',lock:'door',cover:'door',camera:'shield',alarm_control_panel:'shield',automation:'bolt',event:'bell',input_boolean:'power',humidifier:'water',water_heater:'water',update:'arrow',button:'power',sun:'sun',scene:'spark'};
 const stateLabels = {unavailable:'Niedostępne',unknown:'Nieznany stan',on:'Wł.',off:'Wył.',heat:'Grzanie',cool:'Chłodzenie',heat_cool:'Grzanie i chłodzenie',auto:'Auto',idle:'Bezczynne',heating:'Grzeje',cooling:'Chłodzi',dry:'Osuszanie',fan_only:'Nawiew',open:'Otwarte',closed:'Zamknięte',locked:'Zamknięty',unlocked:'Odblokowany',disarmed:'Rozbrojony',armed_home:'Uzbrojony w domu',armed_away:'Uzbrojony poza domem',armed_night:'Tryb nocny',triggered:'Alarm',playing:'Odtwarzanie',paused:'Wstrzymane',home:'W domu',not_home:'Poza domem',cloudy:'Pochmurno',partlycloudy:'Częściowe zachmurzenie',rainy:'Deszcz',pouring:'Ulewa',sunny:'Słonecznie','clear-night':'Pogodna noc',snowy:'Śnieg',fog:'Mgła',windy:'Wietrznie',docked:'W stacji',cleaning:'Sprząta',returning:'Wraca',active:'Aktywne',finished:'Zakończone',standby:'Czuwanie',online:'Online',offline:'Offline',excellent:'Doskonała',good:'Dobra',moderate:'Umiarkowana',fair:'Umiarkowana',poor:'Słaba',very_poor:'Bardzo słaba',finish:'Zakończony',failed:'Błąd',running:'Pracuje',printing:'Drukuje',prepare:'Przygotowanie',pause:'Pauza',ready:'Gotowe',error:'Błąd',opening:'Otwiera się',closing:'Zamyka się',locking:'Zamykanie',unlocking:'Otwieranie',jammed:'Zacięty',recording:'Nagrywa',streaming:'Na żywo'};
@@ -2724,6 +2721,10 @@ const TT_STATES = ['PRE','IN','POST','BYE','NOT_FOUND'];
 const SPORT_BY_PLATFORM = {nfl:'football',ncaaf:'football',nba:'basketball',wnba:'basketball',nhl:'hockey',mlb:'baseball',mls:'soccer'};
 const CHARGER_PLATFORMS = /^(easee|wallbox|myenergi|ohme|goecharger|go_e|tesla_wall_connector|openevse|ocpp|zaptec|pod_point|alfen_wallbox|keba|evse_wifi|peblar|blue_current|nrgkick|smappee|chargepoint|webasto)$/;
 const COVER_KINDS = ['shade','awning','window','gate','door','damper','other'];
+// #286: formaty dat i liczb są drogie w tworzeniu, więc trzymamy je w pamięci według języka i opcji (strefa czasowa jest w opcjach)
+const fmtCache = new Map();
+const fmtOf = (Kind,l,o) => { const k = Kind.name+'|'+l+'|'+JSON.stringify(o || {}); let f = fmtCache.get(k); if (!f) { f = new Kind(l,o); fmtCache.set(k,f); } return f; };
+const dtf = (l,o) => fmtOf(Intl.DateTimeFormat,l,o), nf = (l,o) => fmtOf(Intl.NumberFormat,l,o);
 let number = new Intl.NumberFormat('pl-PL',{maximumFractionDigits:1});
 let rateNumber = new Intl.NumberFormat('pl-PL',{maximumFractionDigits:4});
 // przyciski jednostek ceny prądu w Ustawieniach, według waluty (inne waluty: jednostka z czujnika)
@@ -3123,7 +3124,7 @@ const stl = state => stateLabels[state] ? T(stateLabels[state]) : state;
 const ownText = (map,key) => map && Object.prototype.hasOwnProperty.call(map,key) && typeof map[key] === 'string' ? map[key] : '';
 const country = c => (LANG === 'pl' ? ownText(F1_COUNTRY,c) : ownText(I18N[LANG]?.countries,c)) || c;
 const windNames = () => LANG === 'pl' ? windDirs : Array.isArray(I18N[LANG]?.wind) && I18N[LANG].wind.length === 8 ? I18N[LANG].wind : windDirsEn;
-const decSep = () => new Intl.NumberFormat(loc()).format(1.5).charAt(1);
+const decSep = () => nf(loc()).format(1.5).charAt(1);
 const rnd = i => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
 const cloudPath = 'M-58 24c-14 0-23-10-21-21s13-18 25-16c4-16 20-26 38-24s30 14 32 30c12-4 26 2 30 14s-2 23-17 23z';
 function weatherScene(cond,night,temp) {
@@ -3414,7 +3415,7 @@ function illustrateTab(key) {
 }
 
 function pageScene(key) {
-  return `<div class="weather-hero illustrated-hero page-scene sizeable-hero${key === 'settings' ? ' compact' : ''}" data-scene="${key}">
+  return `<div class="weather-hero illustrated-hero page-scene sizeable-hero" data-scene="${key}">
     <div class="wx-copy" id="${key}-scene-copy"></div>
     ${illustrateTab(key)}${key === 'heating' ? heatPumpScene : ''}
   </div>`;
@@ -4471,7 +4472,7 @@ class AuraDomu extends HTMLElement {
   // planowane okno dostawy: „dziś 14:00–16:00”, „jutro od 9:00”, „pt 12 gru”; bez daty pusty tekst
   parcelDay(t,past = false) {
     const n = this.dayDiff(this.dayKey(t));
-    return n === 0 ? T('dziś') : !past && n === 1 ? T('jutro') : past && n === -1 ? T('wczoraj') : new Intl.DateTimeFormat(loc(),{weekday:'short',day:'numeric',month:'short',timeZone:this._hass?.config?.time_zone}).format(t);
+    return n === 0 ? T('dziś') : !past && n === 1 ? T('jutro') : past && n === -1 ? T('wczoraj') : dtf(loc(),{weekday:'short',day:'numeric',month:'short',timeZone:this._hass?.config?.time_zone}).format(t);
   }
   parcelWindow(p) {
     const from = Date.parse(p.planned_from || ''), to = Date.parse(p.planned_to || ''), base = Number.isFinite(from) ? from : to;
@@ -5117,7 +5118,7 @@ class AuraDomu extends HTMLElement {
     const daily = (this.forecast?.daily || []).slice(0,5);
     if (!daily.length) return '';
     const tz = this._hass?.config?.time_zone;
-    const fmtDay = new Intl.DateTimeFormat(loc(),{weekday:'short',timeZone:tz});
+    const fmtDay = dtf(loc(),{weekday:'short',timeZone:tz});
     const deg = v => v == null || !Number.isFinite(Number(v)) ? '—' : `${format(Math.round(Number(v)))}°`;
     return daily.map(d=>{
       const ts = Date.parse(d.datetime);
@@ -5138,8 +5139,8 @@ class AuraDomu extends HTMLElement {
       return;
     }
     const now = new Date(), timeZone = this._hass?.config?.time_zone;
-    const time = new Intl.DateTimeFormat(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12() ?? false,timeZone}).format(now);
-    const date = new Intl.DateTimeFormat(loc(),{weekday:'long',day:'numeric',month:'long',timeZone}).format(now);
+    const time = dtf(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12() ?? false,timeZone}).format(now);
+    const date = dtf(loc(),{weekday:'long',day:'numeric',month:'long',timeZone}).format(now);
     const w = this.weatherRow();
     const hasW = Boolean(w && available(w));
     if (hasW && style === 'station') this.subscribeForecast(w);
@@ -5558,11 +5559,11 @@ class AuraDomu extends HTMLElement {
         if (node.textContent !== left) node.textContent = left;
       }
     }
-    this.$('.clock').textContent = new Intl.DateTimeFormat(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12() ?? false,timeZone}).format(now);
-    if (!this.ui.event) this.$('.date').textContent = new Intl.DateTimeFormat(loc(),{weekday:'long',day:'numeric',month:'long',timeZone}).format(now);
+    this.$('.clock').textContent = dtf(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12() ?? false,timeZone}).format(now);
+    if (!this.ui.event) this.$('.date').textContent = dtf(loc(),{weekday:'long',day:'numeric',month:'long',timeZone}).format(now);
   }
 
-  hour() { return Number(new Intl.DateTimeFormat('en-GB',{hour:'numeric',hourCycle:'h23',timeZone:this._hass?.config?.time_zone}).format(new Date())); }
+  hour() { return Number(dtf('en-GB',{hour:'numeric',hourCycle:'h23',timeZone:this._hass?.config?.time_zone}).format(new Date())); }
 
   greeting() {
     // własne powitanie z czujnika HA (#28), np. szablon „Dzień dobry, Ewa i Jan” dla tabletu na koncie technicznym
@@ -8722,7 +8723,7 @@ class AuraDomu extends HTMLElement {
     const p = r?.attrs.meter_period;
     if (METER_PERIOD[p]) return {key:p,label:T(METER_PERIOD[p])};
     const reset = Date.parse(r?.attrs.last_reset || '');
-    if (Number.isFinite(reset)) return {key:`reset:${new Date(reset).toDateString()}`,label:T('od {d}',{d:new Date(reset).toLocaleDateString(loc(),{day:'numeric',month:'short'})})};
+    if (Number.isFinite(reset)) return {key:`reset:${new Date(reset).toDateString()}`,label:T('od {d}',{d:dtf(loc(),{day:'numeric',month:'short'}).format(new Date(reset))})};
     return {key:'',label:''};
   }
   meterText(r) { const v = this.meterKwh(r); return [format(v == null ? null : +v.toFixed(3),'kWh'),this.meterPeriod(r).label].filter(Boolean).join(' · '); }
@@ -9764,12 +9765,12 @@ class AuraDomu extends HTMLElement {
     const m = this.clockMode(), ha = String(this._hass?.locale?.time_format || '');
     if (m !== 'auto') return m === '12';
     if (ha === '12' || ha === '24') return ha === '12';
-    if (ha === 'system') { try { return new Intl.DateTimeFormat(undefined,{hour:'numeric'}).resolvedOptions().hour12; } catch {} }
+    if (ha === 'system') { try { return dtf(undefined,{hour:'numeric'}).resolvedOptions().hour12; } catch {} }
     return undefined;
   }
   // dzisiaj: sama godzina; inny dzień: data i godzina
-  when(at) { return this.dayKey(at) === this.dayKey(Date.now()) ? this.time(at) : `${new Intl.DateTimeFormat(loc(),{day:'numeric',month:'short',timeZone:this._hass?.config?.time_zone}).format(at)} · ${this.time(at)}`; }
-  time(at) { return new Intl.DateTimeFormat(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:this._hass?.config?.time_zone}).format(at); }
+  when(at) { return this.dayKey(at) === this.dayKey(Date.now()) ? this.time(at) : `${dtf(loc(),{day:'numeric',month:'short',timeZone:this._hass?.config?.time_zone}).format(at)} · ${this.time(at)}`; }
+  time(at) { return dtf(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:this._hass?.config?.time_zone}).format(at); }
 
   stageForecastHTML(awake) {
     if (awake || this.snapshot?.mood === 'alert' || !this.homeForecastOn()) return '';
@@ -9778,7 +9779,7 @@ class AuraDomu extends HTMLElement {
     const daily = (this.forecast?.daily || []).slice(0,5);
     if (!daily.length) return '';
     const tz = this._hass?.config?.time_zone;
-    const fmtDay = new Intl.DateTimeFormat(loc(),{weekday:'short',timeZone:tz});
+    const fmtDay = dtf(loc(),{weekday:'short',timeZone:tz});
     const deg = v => v == null || !Number.isFinite(Number(v)) ? '—' : `${format(Math.round(Number(v)))}°`;
     return daily.map(d=>{
       const ts = Date.parse(d.datetime);
@@ -10357,8 +10358,8 @@ class AuraDomu extends HTMLElement {
   personSince(row) {
     const at = Date.parse(this._hass?.states?.[row.id]?.last_changed || '');
     if (!Number.isFinite(at)) return '';
-    const tz = this._hass?.config?.time_zone, day = d => new Intl.DateTimeFormat('en-CA',{timeZone:tz}).format(d);
-    const when = day(new Date(at)) === day(new Date()) ? this.time(at) : new Intl.DateTimeFormat(loc(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:tz}).format(at);
+    const tz = this._hass?.config?.time_zone, day = d => dtf('en-CA',{timeZone:tz}).format(d);
+    const when = day(new Date(at)) === day(new Date()) ? this.time(at) : dtf(loc(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:tz}).format(at);
     return T('od {t}',{t:when});
   }
   healthGlyph(h,r) {
@@ -11358,7 +11359,7 @@ class AuraDomu extends HTMLElement {
     if (!plan.enabled) { this.setHTML('#energy-cost-results',''); return; }
     void this.loadEnergyCosts(plan);
     const result = this.energyCostSummary(plan,e);
-    const label = x=>x ? new Intl.NumberFormat(loc(),{style:'currency',currency:x.currency,currencyDisplay:'code'}).format(x.value)
+    const label = x=>x ? nf(loc(),{style:'currency',currency:x.currency,currencyDisplay:'code'}).format(x.value)
       + (x.estimate ? ` · ${T('Szacunek')}` : '') : '—';
     // jeden opis pod tabelą zamiast „Odczyt” przy każdej linii
     const anyEstimate = [result.today,result.month,result.mean,result.forecast,...result.devices.flatMap(d=>[d.today,d.month])].some(x=>x?.estimate);
@@ -11417,7 +11418,7 @@ class AuraDomu extends HTMLElement {
     const sum = ids => { let t = 0; for (const id of ids) { if (id == null || day[id] == null) return null; t += day[id]; } return t; };
     const volume = sum(list.map(x=>x.stat)), costValue = sum(list.map(x=>x.cost)), currency = costCurrency(this._hass?.config?.currency);
     let cost = null;
-    if (costValue != null && currency) try { cost = new Intl.NumberFormat(loc(),{style:'currency',currency}).format(costValue); } catch {}
+    if (costValue != null && currency) try { cost = nf(loc(),{style:'currency',currency}).format(costValue); } catch {}
     return {text:volume == null ? '—' : format(volume,this.waterVolume()),cost};
   }
   gasVolume() { return this._hass?.config?.unit_system?.length === 'mi' ? 'ft³' : 'm³'; }
@@ -11512,7 +11513,7 @@ class AuraDomu extends HTMLElement {
       const timeZone = this._hass?.config?.time_zone || 'UTC';
       try {
         if (this.peakClock?.zone !== timeZone) {
-          const fmt = new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone});
+          const fmt = dtf('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone});
           this.peakClock = {zone:timeZone,fmt};
         }
         const [h,m] = this.peakClock.fmt.format(now).split(':').map(Number);
@@ -11929,7 +11930,7 @@ class AuraDomu extends HTMLElement {
     const toU = id => { const r = v(id), x = n(id); if (x == null) return null; const u = fold(r.attrs.unit_of_measurement || 'bar'); const barV = u === 'psi' ? x / 14.5038 : u === 'kpa' ? x / 100 : x; return tu === 'psi' ? barV * 14.5038 : tu === 'kpa' ? barV * 100 : barV; };
     const ty = ev.tyres || {}, tv = ['fl','fr','rl','rr'].map(k=>ty[k] ? toU(ty[k]) : null);
     if (tv.some(x=>x != null)) {
-      const f = x => x == null ? '—' : tu === 'bar' ? new Intl.NumberFormat(loc(),{minimumFractionDigits:1,maximumFractionDigits:1}).format(x) : format(Math.round(x));
+      const f = x => x == null ? '—' : tu === 'bar' ? nf(loc(),{minimumFractionDigits:1,maximumFractionDigits:1}).format(x) : format(Math.round(x));
       const warn = strList(ev.tyre_warnings).some(id=>v(id)?.state === 'on');
       add('Opony',`${f(tv[0])} · ${f(tv[1])} / ${f(tv[2])} · ${f(tv[3])} ${tu === 'kpa' ? 'kPa' : tu}${warn ? ` · ${T('sprawdź')}` : ''}`,warn ? 'warn' : '');
     }
@@ -12041,7 +12042,7 @@ class AuraDomu extends HTMLElement {
   dayStart(offset = 0) {
     const key = this.dayKey(Date.now() + offset * 864e5), [y,m,d] = key.split('-').map(Number);
     let t = Date.UTC(y,m - 1,d);
-    for (let i = 0; i < 3; i++) { const p = this.dayKey(t), h = Number(new Intl.DateTimeFormat('en-GB',{hour:'numeric',minute:'numeric',hourCycle:'h23',timeZone:this._hass?.config?.time_zone}).format(t).replace(':','.')); t -= (p === key ? h : h - 24) * 3600e3; }
+    for (let i = 0; i < 3; i++) { const p = this.dayKey(t), h = Number(dtf('en-GB',{hour:'numeric',minute:'numeric',hourCycle:'h23',timeZone:this._hass?.config?.time_zone}).format(t).replace(':','.')); t -= (p === key ? h : h - 24) * 3600e3; }
     return t;
   }
   // encja z cenami: wybrana w Ustawieniach, „off” = bez wykresu, a domyślnie pierwsza z rozpoznanych
@@ -12600,7 +12601,7 @@ class AuraDomu extends HTMLElement {
   f1Live() { const s = this.row(this.f1E().status), v = available(s) ? String(s.state).toLowerCase() : ''; return {live:['live','suspended','started'].includes(v),pre:v === 'pre'}; }
   f1Track() { const s = this.row(this.f1E().track); if (!available(s)) return null; const tr = F1_TRACK[String(s.state).toUpperCase().replace(/\s+/g,'_')]; return tr ? [tr[0],T(tr[1]),T(tr[2])] : ['warn',s.state,T('stan toru')]; }
   f1Until(ms) { if (ms <= 0) return ''; const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5), m = Math.round(ms / 6e4); return d >= 1 ? T('za {x}',{x:plN(d,'dzień','dni','dni')}) : h >= 1 ? T('za {n} godz.',{n:h}) : T('za {n} min',{n:Math.max(1,m)}); }
-  f1Day(t,long = false) { return new Date(t).toLocaleDateString(loc(),long ? {weekday:'long',day:'numeric',month:'long',timeZone:this._hass?.config?.time_zone} : {weekday:'short',day:'numeric',month:'short',timeZone:this._hass?.config?.time_zone}).replace(/\./g,''); }
+  f1Day(t,long = false) { return dtf(loc(),long ? {weekday:'long',day:'numeric',month:'long',timeZone:this._hass?.config?.time_zone} : {weekday:'short',day:'numeric',month:'short',timeZone:this._hass?.config?.time_zone}).format(new Date(t)).replace(/\./g,''); }
   f1SessionName(s) { const k = F1_SNAME[String(s || '').toLowerCase()]; return k ? T(k) : s || T('Sesja'); }
   // krótka informacja na ekran główny: w tygodniu wyścigowym i na żywo
   f1Chip() {
@@ -13185,7 +13186,7 @@ class AuraDomu extends HTMLElement {
     const unknown = all.filter(r=>!known(r));
     return all.find(fits) || (league || path ? unknown.find(hasTeam) || unknown[0] : all.find(hasTeam) || all[0]);
   }
-  f1DayShort(t) { return new Date(t).toLocaleDateString(loc(),{day:'numeric',month:'short',timeZone:this._hass?.config?.time_zone}); }
+  f1DayShort(t) { return dtf(loc(),{day:'numeric',month:'short',timeZone:this._hass?.config?.time_zone}).format(new Date(t)); }
   // Ustawienia → Sport: co śledzić, ulubiona drużyna, bez spoilerów, herby
   sportTile() {
     const f1 = this.tabAvailable('f1'), fb = this.tabAvailable('football'), hid = this.hiddenTabs(), on = k => !hid.includes(k);
@@ -13466,13 +13467,13 @@ class AuraDomu extends HTMLElement {
   // data RRRR-MM-DD w strefie HA; jeden formatter zamiast nowego przy każdym wywołaniu
   dayKey(d) {
     const tz = this._hass?.config?.time_zone;
-    if (!this.dayFmt || this.dayFmtTz !== tz) { try { this.dayFmt = new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}); } catch { this.dayFmt = new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit'}); } this.dayFmtTz = tz; }
+    if (!this.dayFmt || this.dayFmtTz !== tz) { try { this.dayFmt = dtf('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}); } catch { this.dayFmt = dtf('en-CA',{year:'numeric',month:'2-digit',day:'2-digit'}); } this.dayFmtTz = tz; }
     return this.dayFmt.format(new Date(d));
   }
   // minuta doby w strefie czasowej HA (jak dayKey)
   minuteOfDay(d = Date.now()) {
     const tz = this._hass?.config?.time_zone;
-    if (!this.minFmt || this.minFmtTz !== tz) { try { this.minFmt = new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}); } catch { this.minFmt = new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}); } this.minFmtTz = tz; }
+    if (!this.minFmt || this.minFmtTz !== tz) { try { this.minFmt = dtf('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}); } catch { this.minFmt = dtf('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}); } this.minFmtTz = tz; }
     const [h,m] = this.minFmt.format(new Date(d)).split(':').map(Number);
     return h % 24 * 60 + m;
   }
@@ -13554,7 +13555,7 @@ class AuraDomu extends HTMLElement {
     return Object.keys(by).filter(k=>{ const n = this.dayDiff(k); return n > 0 || n === 0 && !todayDone; }).sort().map(k=>({k,n:this.dayDiff(k),bins:Object.values(by[k])}));
   }
   binRel(n) { return n === 0 ? T('dziś') : n === 1 ? T('jutro') : T('za {n} dni',{n}); }
-  binDate(k,opts) { const [y,m,d] = k.split('-').map(Number); return new Date(Date.UTC(y,m - 1,d,12)).toLocaleDateString(loc(),{...opts,timeZone:'UTC'}); }
+  binDate(k,opts) { const [y,m,d] = k.split('-').map(Number); return dtf(loc(),{...opts,timeZone:'UTC'}).format(new Date(Date.UTC(y,m - 1,d,12))); }
   binWhat(bins) { return bins.length > 1 ? cap(andList(bins.map(b=>b.adj))) : bins[0].name; }
   // Visibility follows the original type, even when several types share a colour or a keyword rule.
   binKindsList() { return this.memo('binKinds',()=>{
@@ -13641,7 +13642,7 @@ class AuraDomu extends HTMLElement {
     const x = list[0];
     const types = bins => cap(andList(bins.filter(b=>b.type && !(bins.length === 1 && fold(b.type) === fold(b.name))).map(b=>b.type)));
     const [y,m,d] = x.k.split('-').map(Number);
-    const eve = new Date(Date.UTC(y,m - 1,d - 1,12)).toLocaleDateString(loc(),{weekday:'long',timeZone:'UTC'});
+    const eve = dtf(loc(),{weekday:'long',timeZone:'UTC'}).format(new Date(Date.UTC(y,m - 1,d - 1,12)));
     const tip = x.n === 0 ? T('Odbiór jest dziś. Kosze powinny już stać przy drodze.') : x.n === 1 ? T('Wystaw dziś wieczorem.') : LANG === 'pl' ? `Wystaw ${W_ACC[eve] || 'dzień wcześniej'} wieczorem.` : T('Wystaw {d} wieczorem.',{d:eve});
     const next = `<article class="tile bins-next${x.n <= 1 ? ' active' : ''}"><div class="bin-art">${x.bins.map((b,i)=>binArt(b,i)).join('')}</div><div class="card-body">
       <span class="label">${icon('bin')}${T('Co wystawić jako następne')} · ${escapeHTML(this.binRel(x.n))}</span>
@@ -13851,7 +13852,7 @@ class AuraDomu extends HTMLElement {
   calMonthHTML() {
     const ym = this.calMonthKey(), data = this.calMonthDays(ym), today = this.dayKey(Date.now()), hidden = this.hideCalendarDetails();
     const [y,m] = ym.split('-').map(Number), grid = this.calGrid(ym);
-    const title = cap(new Date(Date.UTC(y,m - 1,15,12)).toLocaleDateString(loc(),{month:'long',year:'numeric',timeZone:'UTC'}));
+    const title = cap(dtf(loc(),{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(y,m - 1,15,12))));
     const sel = this.calSel && grid.includes(this.calSel) ? this.calSel : today.startsWith(ym) ? today : `${ym}-01`;
     const heads = grid.slice(0,7).map(k=>`<span class="cal-wd" aria-hidden="true">${escapeHTML(this.binDate(k,{weekday:'short'}).replace('.',''))}</span>`).join('');
     const cells = grid.map(k=>{
@@ -14188,7 +14189,7 @@ class AuraDomu extends HTMLElement {
     const unit = a.temperature_unit || this.tempUnit();
     const rainUnit = this.weatherUnit(a,'rain'), windUnit = this.weatherUnit(a,'wind'), pressureUnit = this.weatherUnit(a,'pressure');
     const ts = Date.parse(d.datetime), key = this.dayKey(ts);
-    const fullDate = new Intl.DateTimeFormat(loc(),{weekday:'long',day:'numeric',month:'long',timeZone:tz}).format(new Date(ts)).replace(/^./,ch=>ch.toUpperCase());
+    const fullDate = dtf(loc(),{weekday:'long',day:'numeric',month:'long',timeZone:tz}).format(new Date(ts)).replace(/^./,ch=>ch.toUpperCase());
     const condLabel = weatherLabels[d.condition] ? T(weatherLabels[d.condition]) : stl(d.condition || '');
     const stats = [];
     if (num(d.temperature) && num(d.templow)) stats.push([T('Temperatura'),`${format(d.temperature,unit)} / ${format(d.templow,unit)}`]);
@@ -14210,7 +14211,7 @@ class AuraDomu extends HTMLElement {
     const dayHours = (allHourly || []).filter(h=>this.weatherDayKey(h) === key);
     let hoursHTML = '';
     if (dayHours.length) {
-      const fmt = new Intl.DateTimeFormat(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:tz});
+      const fmt = dtf(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:tz});
       hoursHTML = `<div class="day-hours">${dayHours.map(h=>{
         const rain = num(h.precipitation) && Number(h.precipitation) > 0 ? format(h.precipitation,rainUnit) : num(h.precipitation_probability) && Number(h.precipitation_probability) > 0 ? `${format(h.precipitation_probability)}%` : '';
         return `<div class="day-hour"><time>${escapeHTML(fmt.format(new Date(h.datetime)))}</time>${icon(weatherGlyph[h.condition] || 'weather')}<b>${num(h.temperature) ? `${format(h.temperature)}°` : '—'}</b>${rain ? `<small>${escapeHTML(rain)}</small>` : ''}</div>`;
@@ -14282,7 +14283,7 @@ class AuraDomu extends HTMLElement {
   sunTile(sun,night,row) {
     const ts = v => { const t = Date.parse(v); return v && Number.isFinite(t) ? t : null; };
     const rise = sun ? ts(sun.attrs.next_rising) : null, set = sun ? ts(sun.attrs.next_setting) : null;
-    const day = t => { const d = this.dayDiff(this.dayKey(t)); return d === 0 ? T('dziś') : d === 1 ? T('jutro') : new Intl.DateTimeFormat(loc(),{weekday:'short',timeZone:this._hass?.config?.time_zone}).format(t); };
+    const day = t => { const d = this.dayDiff(this.dayKey(t)); return d === 0 ? T('dziś') : d === 1 ? T('jutro') : dtf(loc(),{weekday:'short',timeZone:this._hass?.config?.time_zone}).format(t); };
     const [main,mainKey,other,otherKey] = night ? [rise,'Wschód',set,'Zachód'] : [set,'Zachód',rise,'Wschód'];
     const value = main == null ? '—' : this.time(main);
     const caption = main == null ? '' : `<span class="sun-when">${escapeHTML(`${T(mainKey)} ${day(main)}`)}</span>`;
@@ -14311,7 +14312,7 @@ class AuraDomu extends HTMLElement {
     const deg = v => v == null || !Number.isFinite(Number(v)) ? '—' : `${format(v)}°`;
     const dir = Number.isFinite(Number(a.wind_bearing)) ? windNames()[Math.round(Number(a.wind_bearing) / 45) % 8] : '';
     const chip = (g,t) => `<span class="state-chip">${icon(g)}${escapeHTML(t)}</span>`;
-    const date = new Intl.DateTimeFormat(loc(),{weekday:'long',day:'numeric',month:'long',timeZone:tz}).format(new Date());
+    const date = dtf(loc(),{weekday:'long',day:'numeric',month:'long',timeZone:tz}).format(new Date());
     this.$('#weather-intro').textContent = `${label}, ${format(a.temperature,unit)}${a.wind_speed != null ? ` · ${T('wiatr')} ${format(a.wind_speed,windUnit)}${dir ? ` ${T('z kierunku {d}',{d:dir})}` : ''}` : ''}`;
     const hero = `<div class="weather-hero sizeable-hero" data-night="${night}"><div class="wx-copy"><span class="date">${escapeHTML(date)}</span><span class="wx-temp">${deg(a.temperature)}</span><span class="wx-cond">${escapeHTML(label)}</span>${fromHour ? `<small class="note-line">${escapeHTML(`${T('wg prognozy na tę godzinę')}${Number(hourNow.precipitation) > 0 ? ` · ${format(hourNow.precipitation,rainUnit)}` : ''}`)}</small>` : ''}
       <div class="chips">${today ? chip('thermo',`${deg(today.temperature)} / ${deg(today.templow)}`) : ''}${a.humidity != null ? chip('water',`${format(a.humidity)}%`) : ''}${a.wind_speed != null ? chip('wind',`${format(a.wind_speed,windUnit)}`) : ''}</div></div>
@@ -14331,14 +14332,14 @@ class AuraDomu extends HTMLElement {
       const temps = hourly.map(h=>Number(h.temperature)), min = Math.min(...temps), span = (Math.max(...temps) - min) || 1, step = 84;
       const pts = temps.map((t,i)=>[i * step + 37,52 - (t - min) / span * 40]);
       const d = pts.map(([x,y],i)=>`${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
-      const fmt = new Intl.DateTimeFormat(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:tz});
+      const fmt = dtf(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:tz});
       hours = `<div class="hours"><div class="hours-track" style="width:${hourly.length * step - 10}px"><svg class="temp-curve" width="${hourly.length * step - 10}" viewBox="0 0 ${hourly.length * step - 10} 64"><path class="line" d="${d}"/>${pts.map(([x,y])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6"/>`).join('')}</svg>
         <div class="hour-row">${hourly.map((h,i)=>`<div class="hour${i === 0 ? ' now' : ''}"><time>${i === 0 ? T('Teraz') : fmt.format(new Date(h.datetime))}</time>${icon(weatherGlyph[h.condition] || 'weather')}<b>${deg(h.temperature)}</b><small>${Number(h.precipitation) > 0 ? format(h.precipitation,rainUnit) : Number(h.precipitation_probability) > 0 ? `${format(h.precipitation_probability)}%` : ''}</small></div>`).join('')}</div></div></div>`;
     }
     let days = '';
     if (daily.length) {
       const list = daily.slice(0,7), lo = Math.min(...list.map(d=>Number(d.templow ?? d.temperature))), hi = Math.max(...list.map(d=>Number(d.temperature))), span = (hi - lo) || 1;
-      const name = (d,i) => i === 0 ? T('Dziś') : i === 1 ? T('Jutro') : new Intl.DateTimeFormat(loc(),{weekday:'long',timeZone:tz}).format(new Date(d.datetime)).replace(/^./,ch=>ch.toUpperCase());
+      const name = (d,i) => i === 0 ? T('Dziś') : i === 1 ? T('Jutro') : dtf(loc(),{weekday:'long',timeZone:tz}).format(new Date(d.datetime)).replace(/^./,ch=>ch.toUpperCase());
       days = `<div class="days">${list.map((d,i)=>{ const l = Number(d.templow ?? d.temperature), h = Number(d.temperature), key = this.weatherDayKey(d), open = Boolean(key && this.weatherDay === key);
         return `<div class="day-item${open ? ' open' : ''}"><button type="button" class="day" data-act="weather-day" data-day="${escapeHTML(key)}" aria-expanded="${open}"><b>${escapeHTML(name(d,i))}</b>${icon(weatherGlyph[d.condition] || 'weather')}<span class="muted label-col">${escapeHTML(weatherLabels[d.condition] ? T(weatherLabels[d.condition]) : d.condition || '')}</span><span class="rain">${Number(d.precipitation) > 0 ? format(d.precipitation,rainUnit) : ''}</span><span class="lo">${deg(d.templow)}</span><span class="range"><i style="left:${((l - lo) / span * 100).toFixed(1)}%;right:${(100 - (h - lo) / span * 100).toFixed(1)}%"></i></span><b>${deg(d.temperature)}</b></button>${open ? this.weatherDayDetailHTML(d,a,allHourly,tz) : ''}</div>`; }).join('')}</div>`;
     }
