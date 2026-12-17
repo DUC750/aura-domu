@@ -150,8 +150,13 @@ test('person popup: where they are on a map (tiles from HA\'s own map_tiles), zo
   c._hass = {...c._hass, callWS: async msg => { ws.push(msg.type); return {token:'tok 1'}; }};
   c.details('person.anna');
   assert.deepEqual({...c.editing}, {type:'devpop', id:'person.anna'});
-  // the map shows straight away, like HA's own person dialog (no "Show map" button by default)
-  assert.doesNotMatch(html['.aura-dialog'], /pop-map-off|data-act="pop-map"/);
+  // no map (and so no tile request, not even the token) until "Show map"
+  assert.match(html['.aura-dialog'], /<div class="pop-map pop-map-off"><button class="mini" data-act="pop-map" data-id="person\.anna">/);
+  assert.match(text(html['.aura-dialog']), /The map loads through Home Assistant from OpenStreetMap\./);
+  assert.doesNotMatch(html['.aura-dialog'], /<img/);
+  await new Promise(r => setTimeout(r, 0));
+  assert.deepEqual(ws, [], 'not even the token is asked for before "Show map"');
+  c.popMapShown.add('person.anna'); c.renderEditor();
   await new Promise(r => setTimeout(r, 0));
   c.renderEditor();
   assert.deepEqual(ws, ['map_tiles/access_token']);
@@ -172,6 +177,7 @@ test('person popup: where they are on a map (tiles from HA\'s own map_tiles), zo
   // own tile server
   const own = card([{id:'person.anna', name:'Anna', state:'home', attrs:{latitude:52, longitude:5}}], {map_tiles:'https://tiles.example/{z}/{x}/{y}.png'});
   own.c.details('person.anna');
+  own.c.popMapShown.add('person.anna'); own.c.renderEditor();
   assert.match(own.html['.aura-dialog'], /src="https:\/\/tiles\.example\/15\//);
 });
 
@@ -320,19 +326,20 @@ test('two taps everywhere a protected cover opens: popup ▲, presets on a gate 
   assert.doesNotMatch(html['.aura-dialog'], /data-sure/);
 });
 
-test('person map shows straight away; person_map: button waits for "Show map"', () => {
+test('person map waits for "Show map" by default (also with an own tile server); person_map: auto shows it straight away', () => {
   const ent = [{id:'person.anna', name:'Anna', state:'not_home', attrs:{latitude:52.003, longitude:5.004}}];
-  for (const [cfg, auto] of [[{}, true], [{map_tiles:'https://tiles.example/{z}/{x}/{y}.png'}, true], [{person_map:'button'}, false]]) {
+  for (const [cfg, auto] of [[{}, false], [{map_tiles:'https://tiles.example/{z}/{x}/{y}.png'}, false], [{person_map:'auto'}, true]]) {
     const {c, html} = card(ent, cfg);
     c.details('person.anna');
     assert.equal(!/data-act="pop-map"/.test(html['.aura-dialog']), auto, JSON.stringify(cfg));
   }
-  const {c, html} = card(ent, {person_map:'button', map_tiles:'https://tiles.example/{z}/{x}/{y}.png'});
+  const {c, html} = card(ent, {map_tiles:'https://tiles.example/{z}/{x}/{y}.png'});
   c.details('person.anna');
   assert.doesNotMatch(html['.aura-dialog'], /<img/, 'nothing loads before the tap');
-  assert.match(text(html['.aura-dialog']), /The map loads through Home Assistant from OpenStreetMap\./);
   c.popMapShown.add('person.anna'); c.renderEditor();
   assert.match(html['.aura-dialog'], /(<img src="https:\/\/tiles\.example\/15\/\d+\/\d+\.png"[^>]*>){9}/);
+  c.details('person.anna');
+  assert.match(html['.aura-dialog'], /data-act="pop-map"/, 'reopening asks again');
 });
 
 test('camera popup: stream stops with the dashboard (hidden, screensaver), falls back to a snapshot when it fails', () => {
@@ -416,7 +423,7 @@ test('review 2: confirmation is cleared when the popup closes or reopens, and no
 
 test('review 2: a temporary map token error says so and retries; only an HA without map_tiles gets the version note', async () => {
   const anna = [{id:'person.anna', name:'Anna', state:'not_home', attrs:{latitude:52.003, longitude:5.004}}];
-  const {c, html} = card(anna);
+  const {c, html} = card(anna, {person_map:'auto'});
   let fail = true, asked = 0;
   c._hass = {...c._hass, callWS: async () => { asked++; if (fail) throw {code:'timeout'}; return {token:'t2'}; }};
   c.details('person.anna');
