@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.19.69
+
+- PL: **Pogoda na Domu (#222):** w Ustawienia → Pogoda można włączyć wilgotność i wiatr obok pogody na ekranie Domu. Dni prognozy na zakładce Pogoda można rozwinąć i zobaczyć szczegóły (opady, odczuwalna temperatura, wiatr, porywy i inne), a stuknięcie dnia w prognozie na Domu otwiera go na zakładce Pogoda.
+- EN: **Weather on Home (#222):** in Settings → Weather you can show humidity and wind next to the weather on the Home screen. Forecast days on the Weather tab can be expanded to show details (precipitation, feels like, wind, gusts and more), and tapping a day in the Home forecast opens it on the Weather tab.
+- PL: **Obrazek u góry w Ustawieniach (#293):** rozmiar „Duży” na zakładce Ustawienia jest teraz taki sam jak na innych zakładkach.
+- EN: **Picture at top in Settings (#293):** the "Large" size on the Settings tab now matches the other tabs.
+- PL: **Szybsza karta (#286):** formaty dat, godzin i liczb są tworzone raz i używane ponownie, więc karta mniej pracuje przy każdej zmianie w Home Assistant.
+- EN: **Faster card (#286):** date, time and number formats are created once and reused, so the card does less work on every Home Assistant update.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.68
 
 - PL: **Biblioteka multimediów (#36, #111):** w odtwarzaczu jest przycisk „Biblioteka multimediów”. Można przeglądać i przeszukiwać multimedia z Home Assistant i odtwarzać je na wybranym urządzeniu, a jeśli odtwarzacz to obsługuje, także dodać do kolejki. Z Music Assistant widać też ulubione i kolejkę.
