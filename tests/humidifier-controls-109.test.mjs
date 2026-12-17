@@ -25,8 +25,8 @@ test('humidifier tile has a power button that calls humidifier.turn_off', async 
 
 test('device tiles with an entity offer More (HA details) as fallback', () => {
   const {body} = setup([{id:'humidifier.xiaomi',name:'Humidifier',state:'off',area:'bed'},{id:'fan.purifier_core',name:'Air purifier',state:'off',area:'bed'}]);
-  assert.match(body, /data-act="details" data-id="humidifier\.xiaomi"/);
-  assert.match(body, /data-act="details" data-id="fan\.purifier_core"/);
+  assert.match(body, /data-act="details" data-ha="1" data-id="humidifier\.xiaomi"/, '"More" opens HA more-info directly (speed, presets)');
+  assert.match(body, /data-act="details" data-ha="1" data-id="fan\.purifier_core"/, '"More" opens HA more-info directly (speed, presets)');
   assert.match(body, /Więcej/);
 });
 

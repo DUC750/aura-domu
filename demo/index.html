@@ -111,11 +111,14 @@ put('cover.salon_taras', 'open', {friendly_name: L('Roleta tarasowa', 'Patio bli
 put('cover.sypialnia_roleta', 'closed', {friendly_name: L('Roleta', 'Blind'), device_class: 'blind', current_position: 0, supported_features: 15});
 put('cover.dziecko_roleta', 'open', {friendly_name: L('Roleta', 'Blind'), device_class: 'blind', current_position: 35, supported_features: 15});
 put('cover.brama', 'closed', {friendly_name: L('Brama wjazdowa', 'Driveway gate'), device_class: 'gate', supported_features: 11});
-put('lock.drzwi_wejsciowe', 'locked', {friendly_name: L('Drzwi wejściowe', 'Front door')});
-put('person.ania', 'home', {friendly_name: L('Ania', 'Anna'), device_trackers: ['device_tracker.telefon_ani']});
-put('person.tomek', 'home', {friendly_name: L('Tomek', 'Tom'), device_trackers: ['device_tracker.telefon_tomka']});
+put('lock.drzwi_wejsciowe', 'locked', {friendly_name: L('Drzwi wejściowe', 'Front door'), supported_features: 1});
+// demo: strefy i położenie z GPS do okienka osoby z mapą
+put('zone.home', 'zoning', {friendly_name: L('Dom', 'Home'), latitude: 50.0614, longitude: 19.9372, radius: 90});
+put('zone.praca', '1', {friendly_name: L('Praca', 'Work'), latitude: 50.0672, longitude: 19.9461, radius: 120});
+put('person.ania', 'home', {friendly_name: L('Ania', 'Anna'), device_trackers: ['device_tracker.telefon_ani'], latitude: 50.06148, longitude: 19.93735, gps_accuracy: 14});
+put('person.tomek', 'home', {friendly_name: L('Tomek', 'Tom'), device_trackers: ['device_tracker.telefon_tomka'], latitude: 50.06125, longitude: 19.93695, gps_accuracy: 22});
 put('person.zosia', 'home', {friendly_name: L('Zosia', 'Sophie')});
-put('person.babcia', L('Praca', 'Work'), {friendly_name: L('Babcia', 'Grandma'), device_trackers: ['device_tracker.telefon_babci']});
+put('person.babcia', L('Praca', 'Work'), {friendly_name: L('Babcia', 'Grandma'), device_trackers: ['device_tracker.telefon_babci'], latitude: 50.06705, longitude: 19.94585, gps_accuracy: 35});
 // --- telefony z aplikacją Home Assistant (zakładka Osoby): bateria, stan ładowania, adres z geokodowania ---
 const countryName = lang === 'pl' ? 'Polska' : new Intl.DisplayNames([lang], {type:'region'}).of('GB');
 const geo = (id, street, no, city, country) => put(id, `${street} ${no}, ${city}, ${country}`, {friendly_name: L('Lokalizacja', 'Geocoded location'), Thoroughfare: street, 'Sub Thoroughfare': no, Locality: city, Country: country});
@@ -343,6 +346,24 @@ const el = document.createElement('aura-domu');
 let hass;
 const update = changes => { const states = {...hass.states}; for (const [id, patch] of Object.entries(changes)) states[id] = {...states[id], ...patch, attributes: {...states[id].attributes, ...(patch.attributes || {})}, last_changed: iso(Date.now())}; hass = {...hass, states}; el.hass = hass; };
 const ids = v => (Array.isArray(v) ? v : [v]).filter(Boolean);
+// demo: covers move in steps (current_position every few hundred ms) and ■ stops them where they are; a gate takes ~15 s
+const coverMoves = {};
+const moveCover = (id, service, data) => {
+  const cur = hass.states[id], a = cur.attributes, now = Number(a.current_position ?? (cur.state === 'closed' ? 0 : 100));
+  clearInterval(coverMoves[id]); delete coverMoves[id];
+  if (service === 'stop_cover') return update({[id]: {state: now > 0 ? 'open' : 'closed', attributes: {current_position: now}}});
+  const target = service === 'open_cover' ? 100 : service === 'close_cover' ? 0 : Math.max(0, Math.min(100, Number(data.position)));
+  if (!['open_cover', 'close_cover', 'set_cover_position'].includes(service) || target === now) return;
+  const full = {gate: 15000, garage: 12000}[a.device_class] || 8000, dir = Math.sign(target - now);
+  let pos = now;
+  update({[id]: {state: dir > 0 ? 'opening' : 'closing', attributes: {current_position: pos}}});
+  coverMoves[id] = setInterval(() => {
+    pos = dir > 0 ? Math.min(target, pos + 5) : Math.max(target, pos - 5);
+    const done = pos === target;
+    if (done) { clearInterval(coverMoves[id]); delete coverMoves[id]; }
+    update({[id]: {state: done ? (pos > 0 ? 'open' : 'closed') : dir > 0 ? 'opening' : 'closing', attributes: {current_position: pos}}});
+  }, full / 20);
+};
 // own tab (#79, demo: ?own_tab): a tab created in Settings and filled with Customise
 const chipPrefs = {v: 1, ui: {tab_tiles: {home: {add: ['sensor.odjazd']}}}, entities: {'sensor.odjazd': {chips: [{e: 'sensor.opoznienie', zero: true, warn: true}, {e: 'sensor.peron'}]}}};
 const ownTabPrefs = () => ({v: 1, own: {own1: {name: data.garden, icon: 'mdi:flower', hero: 'covers',
@@ -358,6 +379,9 @@ hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', i
     if (msg.type !== 'history/history_during_period') return {};
     if (msg.entity_ids?.[0] === 'sensor.team_tracker_northfield') return {'sensor.team_tracker_northfield': window.fbHistory};
     // przykładowa historia poboru mocy z ostatnich 3 godzin (wykres na kafelku Energia)
+    // a sensor with a small value (temperature, humidity): a day around its own value, for the chart in its popup
+    const own = Number(hass.states[msg.entity_ids[0]]?.state), unit = hass.states[msg.entity_ids[0]]?.attributes?.unit_of_measurement;
+    if (Number.isFinite(own) && unit !== 'W' && Math.abs(own) < 500) return {[msg.entity_ids[0]]: Array.from({length: 48}, (_, i) => ({lu: (now - (48 - i) * 30 * 60e3) / 1000, s: String(Math.round((own * (1 + .12 * Math.sin(i / 6)) + (i % 11 === 0 ? own * .05 : 0)) * 10) / 10)}))};
     const pts = Array.from({length: 60}, (_, i) => ({lu: (now - (60 - i) * 3 * 60e3) / 1000, s: String(Math.round(700 + 450 * Math.sin(i / 7) + (i % 9 === 0 ? 900 : 0) + i * 6))}));
     return {[msg.entity_ids[0]]: pts};
   },
@@ -378,8 +402,10 @@ hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', i
       if (service === 'set_preset_mode') c[id] = {attributes: {preset_mode: data.preset_mode}};
       if (service === 'select_option') c[id] = {state: data.option};
       if (domain === 'scene') c[id] = {state: iso(Date.now())};
-      if (domain === 'cover') c[id] = service === 'open_cover' ? {state: 'open', attributes: {current_position: 100}} : service === 'close_cover' ? {state: 'closed', attributes: {current_position: 0}} : service === 'set_cover_position' ? {state: data.position > 0 ? 'open' : 'closed', attributes: {current_position: data.position}} : {};
-      if (domain === 'lock') c[id] = {state: service === 'unlock' ? 'unlocked' : 'locked'};
+      if (domain === 'cover') { moveCover(id, service, data); continue; }
+      if (domain === 'lock') c[id] = {state: service === 'unlock' ? 'unlocked' : service === 'open' ? 'open' : 'locked'};
+      // „Otwórz drzwi” (np. Nuki): zapadka zwolniona na chwilę, potem drzwi zostają odblokowane
+      if (domain === 'lock' && service === 'open') setTimeout(() => update({[id]: {state: 'unlocked'}}), 4000);
       // #15: centrala demo: kod 1234; uzbrajanie trwa chwilę („Uzbrajanie”), jak w prawdziwej centrali
       if (domain === 'alarm_control_panel') {
         const a = cur.attributes, codeNeeded = a.code_format && (service === 'alarm_disarm' || a.code_arm_required !== false);
