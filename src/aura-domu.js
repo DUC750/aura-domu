@@ -1286,7 +1286,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .pop-map .pm-pin{--tc:var(--good);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;overflow:hidden;background:var(--convex);border:3px solid var(--tc);box-shadow:0 4px 14px color-mix(in srgb,var(--ink) 35%,transparent);font-weight:600;color:var(--tc)}
 .pop-map .pm-pin[data-tone=open]{--tc:var(--accent)}.pop-map .pm-pin[data-tone=bad]{--tc:var(--bad)}.pop-map .pm-pin img{width:100%;height:100%;object-fit:cover}
 .pop-map .pm-attr{position:absolute;right:8px;bottom:6px;padding:1px 6px;border-radius:6px;font-size:10px;background:color-mix(in srgb,var(--base) 80%,transparent);color:var(--muted)}
-.pop-nomap{display:flex;align-items:center;gap:8px;margin:0 0 14px}.pop-nomap svg{width:16px;height:16px;flex:none}.aura-dialog a.mini{text-decoration:none;color:inherit}.pop-ico.person-ava{overflow:hidden;font-weight:600;font-size:18px;border:2px solid var(--tc)}.pop-ico.person-ava img{width:100%;height:100%;object-fit:cover}
+.pop-nomap{display:flex;align-items:center;gap:8px;margin:0 0 14px}.pop-map-off{display:grid;place-items:center;align-content:center;gap:8px;height:150px;text-align:center;padding:0 16px}.pop-map-off small{font-size:11px;color:var(--muted)}.pop-nomap svg{width:16px;height:16px;flex:none}.aura-dialog a.mini{text-decoration:none;color:inherit}.pop-ico.person-ava{overflow:hidden;font-weight:600;font-size:18px;border:2px solid var(--tc)}.pop-ico.person-ava img{width:100%;height:100%;object-fit:cover}
 .aura-dialog:has(.pop-map){width:min(560px,calc(100vw / var(--aura-zoom,1) - 30px))}
 .pop-cam{position:relative;aspect-ratio:16/9;margin:14px 0 16px;border-radius:16px;overflow:hidden;background:#000;box-shadow:var(--sunken-sm)}
 .pop-cam iframe,.pop-cam img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
@@ -2113,7 +2113,7 @@ const EN = {
   'Wygląd':'Appearance','Zaawansowane':'Advanced',
   // okienko Aura dla zamków i bram
   'Ostatnia zmiana':'Last changed','Urządzenie jest niedostępne.':'The device is unavailable.',
-  'Brak położenia z GPS.':'No GPS location.','Ostatnia lokalizacja':'Location updated','Dokładność':'Accuracy','Otwórz mapę':'Open map','Uruchom':'Run','Adres':'Address','Od kiedy':'Since',
+  'Brak położenia z GPS.':'No GPS location.','Ostatnia lokalizacja':'Location updated','Dokładność':'Accuracy','Otwórz mapę':'Open map','Pokaż mapę':'Show map','Mapa ładuje się z OpenStreetMap/CARTO.':'The map loads from OpenStreetMap/CARTO.','Uruchom':'Run','Adres':'Address','Od kiedy':'Since',
   'Dodaj kafelek':'Add tile','Ukryte kafelki':'Hidden tiles','Dodatkowe kafelki':'Extra tiles','Ukryj':'Hide',
   'Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.':'Move with arrows, hide or add a custom tile. Saved to your HA account.',
   'Baterie':'Batteries','Tylko gdy słabe':'Only when low','Zawsze (wszystkie)':'Always (all)','Próg słabej baterii':'Low battery threshold',
@@ -3765,7 +3765,7 @@ class AuraDomu extends HTMLElement {
     this.onActivity ||= () => { if (!this.idle && Date.now() - (this.lastActivity || 0) < 1500) return; this.lastActivity = Date.now(); this.wake(); };
     this.onVisibility ||= () => {
       if (document.hidden) { this.stopLiveCameras(); this.setIdle(true); }
-      else { this.wake(); if (this.ui.page === 'security') this.queue(); }
+      else { this.wake(); if (this.ui.page === 'security' || this.editing?.type === 'devpop') this.queue(); }
     };
     for (const type of ['pointerdown','pointermove','keydown','wheel']) window.addEventListener(type,this.onActivity,{passive:true});
     document.addEventListener('visibilitychange',this.onVisibility);
@@ -9000,6 +9000,9 @@ class AuraDomu extends HTMLElement {
   }
   // podgląd odświeżany co 30 s (token z entity_picture HA zmienia się sam); stuknięcie = okno HA z obrazem na żywo
   stopLiveCameras() {
+    // podgląd w okienku też: następne rysowanie (np. po powrocie na panel) wstawi go od nowa
+    const pop = this.$('.aura-dialog [data-part="visual"]');
+    if (pop?.querySelector?.('.pop-cam iframe')) { pop.querySelectorAll('.pop-cam iframe').forEach(frame=>frame.remove()); delete this.signatures['.aura-dialog [data-part="visual"]']; }
     if (!this.signatures['#security-cams']?.includes('camera_proxy_stream')) return;
     this.$('#security-cams')?.querySelectorAll('iframe').forEach(frame=>frame.remove());
     delete this.signatures['#security-cams'];
@@ -9141,15 +9144,25 @@ class AuraDomu extends HTMLElement {
     const vars = `--o:${m.o};--from:${m.from}${m.anim ? `;--ms:${m.ms}ms` : ''}${d ? `;--d:${d.o};--dfrom:${d.from}${d.anim ? `;--dms:${d.ms}ms` : ''}` : ''}`;
     return `<div class="blind-art pop-scene${bare ? ' bare' : ''}${on ? '' : ' off'}" data-kind="${kind}" data-anim="${m.anim}"${t0}${dd} style="${vars}" aria-hidden="true">${bare ? '' : '<div class="blind-casing"></div>'}<div class="blind-well">${inner}</div>${bare ? '' : '<div class="blind-sill"></div>'}</div>`;
   }
-  // kamera: podgląd na żywo (MJPEG w osobnym dokumencie, który znika z okienkiem) albo odświeżany zrzut
+  // kamera: podgląd na żywo (MJPEG w osobnym dokumencie, który znika z okienkiem) albo odświeżany zrzut. Strumień staje,
+  // gdy panel jest ukryty, włącza się wygaszacz albo okienko się zamyka (stopLiveCameras); gdy się nie połączy, zostaje zrzut
   popCamera(row) {
     const src = available(row) ? safePic(row.attrs.entity_picture) : '';
     if (!src) return `<div class="pop-cam off">${icon('shield')}<span>${escapeHTML(T(available(row) ? 'Brak podglądu' : 'Kamera wyłączona'))}</span></div>`;
-    if (src.includes('/api/camera_proxy/') && !document.hidden) {
+    if (src.includes('/api/camera_proxy/') && !document.hidden && !this.saverOn && !this.popCamFailed?.has(row.id)) {
       const image = `<img alt="" style="position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000" src="${escapeHTML(src.replace('/api/camera_proxy/','/api/camera_proxy_stream/'))}">`;
-      return `<div class="pop-cam"><iframe sandbox="allow-same-origin" tabindex="-1" aria-hidden="true" srcdoc="${escapeHTML(image)}"></iframe></div>`;
+      return `<div class="pop-cam"><iframe sandbox="allow-same-origin" tabindex="-1" aria-hidden="true" data-cam="${escapeHTML(row.id)}" srcdoc="${escapeHTML(image)}"></iframe></div>`;
     }
     return `<div class="pop-cam"><img src="${escapeHTML(`${src}${src.includes('?') ? '&' : '?'}t=${Math.floor(Date.now() / 10000)}`)}" alt="" onerror="this.remove()"></div>`;
+  }
+  // strumień, który się nie łączy (błąd obrazu w dokumencie podglądu): zostaje odświeżany zrzut, aż okienko otworzy się na nowo
+  popCamWatch() {
+    this.shadowRoot?.querySelectorAll?.('.aura-dialog .pop-cam iframe[data-cam]:not([data-watched])').forEach(frame=>{
+      frame.dataset.watched = '';
+      const id = frame.dataset.cam, fail = ()=>{ if (!frame.isConnected) return; (this.popCamFailed ||= new Set()).add(id); this.renderEditor(); };
+      const watch = ()=>{ const img = frame.contentDocument?.querySelector('img'); if (!img) return; if (img.complete && !img.naturalWidth && img.currentSrc) fail(); else img.addEventListener('error',fail,{once:true}); };
+      if (frame.contentDocument?.readyState === 'complete' && frame.contentDocument.querySelector('img')) watch(); else frame.addEventListener('load',watch,{once:true});
+    });
   }
   // bateria urządzenia, do którego należy encja (czujnik baterii albo binarny „niska bateria”)
   deviceBatteryRow(id) {
@@ -9190,6 +9203,11 @@ class AuraDomu extends HTMLElement {
     const attr = tpl.includes('cartocdn') ? '© OpenStreetMap · © CARTO' : '© OpenStreetMap';
     return `<div class="pop-map" aria-hidden="true"><div class="pm-tiles" style="left:calc(50% - ${(256 + fx).toFixed(1)}px);top:calc(50% - ${(256 + fy).toFixed(1)}px)">${tiles.join('')}</div>${zones}${ring}${pin}<small class="pm-attr">${attr}</small></div>`;
   }
+  // Mapa wysyła serwerowi kafelków przybliżone położenie, więc nie ładuje się sama: dopiero po „Pokaż mapę” w tym okienku,
+  // albo od razu, gdy w YAML jest `person_map: auto` lub własny serwer kafelków (`map_tiles`)
+  popMapAllowed(id) {
+    return this.config?.person_map === 'auto' || (typeof this.config?.map_tiles === 'string' && this.config.map_tiles !== '') || Boolean(this.popMapShown?.has(id));
+  }
   // czas zmiany: dziś sama godzina, wcześniej dzień i godzina
   popWhen(t) {
     if (!Number.isFinite(t)) return '';
@@ -9227,7 +9245,8 @@ class AuraDomu extends HTMLElement {
     return {
       head:`<span class="pop-ico person-ava" data-tone="${tone}">${pic ? `<img src="${escapeHTML(pic)}" alt="" onerror="this.remove()">` : escapeHTML(initial)}</span><div><h2>${escapeHTML(name)}</h2></div>`,
       state:this.popState(row.domain === 'person' ? this.personWhere(row) : this.stateText(row),tone),
-      visual:geo ? this.popMap(lat,lon,{acc,pic,initial,tone}) : `<p class="note-line pop-nomap">${icon('pin')}${escapeHTML(T('Brak położenia z GPS.'))}</p>`,
+      visual:!geo ? `<p class="note-line pop-nomap">${icon('pin')}${escapeHTML(T('Brak położenia z GPS.'))}</p>` : this.popMapAllowed(row.id) ? this.popMap(lat,lon,{acc,pic,initial,tone})
+        : `<div class="pop-map pop-map-off"><button class="mini" data-act="pop-map" data-id="${escapeHTML(row.id)}">${icon('pin')}${escapeHTML(T('Pokaż mapę'))}</button><small>${escapeHTML(T('Mapa ładuje się z OpenStreetMap/CARTO.'))}</small></div>`,
       info:this.popRows([
         ad && (ad.city || ad.street) && [T('Adres'),[ad.street,ad.city].filter(Boolean).join(', ')],
         Number.isFinite(at) && [T('Od kiedy'),this.popWhen(at)],
@@ -9253,9 +9272,9 @@ class AuraDomu extends HTMLElement {
     if (lock) controls = `<div class="pop-lock-btns">${this.lockButtons(row)}</div>`;
     else {
       const sf = Number(row.attrs.supported_features), can = bit => !Number.isFinite(sf) || (sf & bit) > 0, val = Math.round(pos ?? (st === 'closed' ? 0 : 100));
-      const slider = can(4) && on ? `<div class="blind-ctl has-slider"><input class="cover-pos" type="range" min="0" max="100" step="5" value="${val}" style="--pos:${val}" data-id="${escapeHTML(row.id)}" aria-label="${escapeHTML(T('Pozycja'))} · ${escapeHTML(name)}"></div>` : '';
+      const slider = can(4) && on && this.coverKindOf(row,item) === 'shade' ? `<div class="blind-ctl has-slider"><input class="cover-pos" type="range" min="0" max="100" step="5" value="${val}" style="--pos:${val}" data-id="${escapeHTML(row.id)}" aria-label="${escapeHTML(T('Pozycja'))} · ${escapeHTML(name)}"></div>` : '';
       const presets = can(4) && on ? this.coverPresets(row.id) : [];
-      const presetRow = presets.length ? `<div class="blind-presets">${presets.map(p=>`<button class="mini${pos != null && Math.round(pos) === p ? ' on' : ''}" data-act="cover-preset" data-id="${escapeHTML(row.id)}" data-val="${p}" aria-label="${escapeHTML(T('Pozycja'))} ${p}%" ${this.pending.has(`${row.id}:set_cover_position`) ? 'disabled' : ''}>${p}%</button>`).join('')}</div>` : '';
+      const presetRow = presets.length ? `<div class="blind-presets">${presets.map(p=>{ const armed = this.lockArm === `${row.id}:preset:${p}`; return `<button class="mini${pos != null && Math.round(pos) === p ? ' on' : ''}${armed ? ' arm' : ''}" data-act="cover-preset" data-id="${escapeHTML(row.id)}" data-val="${p}" aria-label="${escapeHTML(armed ? T('Stuknij ponownie') : `${T('Pozycja')} ${p}%`)}" ${this.pending.has(`${row.id}:set_cover_position`) ? 'disabled' : ''}>${armed ? escapeHTML(T('Stuknij ponownie')) : `${p}%`}</button>`; }).join('')}</div>` : '';
       controls = `${slider}${presetRow}<div class="pop-lock-btns pop-cover-btns">${this.coverButtons(row,item,true)}</div>`;
     }
     const bat = this.deviceBatteryRow(row.id);
@@ -9345,7 +9364,7 @@ class AuraDomu extends HTMLElement {
       for (const k of keys) delete this.signatures[`.aura-dialog [data-part="${k}"]`];
     }
     for (const k of keys) if (this.$(`.aura-dialog [data-part="${k}"]`)) this.setHTML(`.aura-dialog [data-part="${k}"]`,parts[k]);
-    this.popLag();
+    this.popLag(); this.popCamWatch();
   }
   // #15: kod potrzebny, gdy centrala ma code_format: zawsze przy rozbrajaniu, przy uzbrajaniu chyba że code_arm_required = false
   alarmNeedsCode(row,service) { return Boolean(row?.attrs?.code_format) && (service === 'alarm_disarm' || row.attrs.code_arm_required !== false); }
@@ -9765,7 +9784,7 @@ class AuraDomu extends HTMLElement {
     const b = (cmd,label,txt,ok = true) => `<button class="round" data-act="cover" data-cmd="${cmd}" data-id="${id}" aria-label="${escapeHTML(T(label))}" ${!on || !ok || this.pending.has(`${row.id}:${cmd}`) ? 'disabled' : ''}>${txt}</button>`;
     const slider = can(4) && on ? `<input class="cover-pos" type="range" min="0" max="100" step="5" value="${Math.round(pos)}" style="--pos:${Math.round(pos)}" data-id="${id}" aria-label="${escapeHTML(T('Pozycja'))} · ${escapeHTML(item.name ? this.displayText(item.name) : this.labelFor(row))}">` : '<span style="flex:1"></span>';
     const presets = can(4) && on ? this.coverPresets(row.id) : [];
-    const presetRow = presets.length ? `<div class="blind-presets">${presets.map(p=>`<button class="mini${known && Math.round(pos) === p ? ' on' : ''}" data-act="cover-preset" data-id="${id}" data-val="${p}" aria-label="${escapeHTML(T('Pozycja'))} ${p}%" ${this.pending.has(`${row.id}:set_cover_position`) ? 'disabled' : ''}>${p}%</button>`).join('')}</div>` : '';
+    const presetRow = presets.length ? `<div class="blind-presets">${presets.map(p=>{ const armed = this.lockArm === `${row.id}:preset:${p}`; return `<button class="mini${known && Math.round(pos) === p ? ' on' : ''}${armed ? ' arm' : ''}" data-act="cover-preset" data-id="${id}" data-val="${p}" aria-label="${escapeHTML(armed ? T('Stuknij ponownie') : `${T('Pozycja')} ${p}%`)}" ${this.pending.has(`${row.id}:set_cover_position`) ? 'disabled' : ''}>${armed ? escapeHTML(T('Stuknij ponownie')) : `${p}%`}</button>`; }).join('')}</div>` : '';
     const moving = ['opening','closing'].includes(row.state);
     return `<article class="tile blind${on && pos > 0 ? ' active' : ''}${moving ? ' moving' : ''}${on ? '' : ' off'}"><span class="label">${icon('blinds')}<span>${escapeHTML(item.name ? this.displayText(item.name) : this.labelFor(row))}${room ? `<small>${escapeHTML(room)}</small>` : ''}</span></span>
       <div class="card-body">${art}<span class="value">${escapeHTML(this.stateText(row))}</span><div class="blind-ctl${can(4) && on ? ' has-slider' : ''}">${slider}${can(1) ? b('open_cover','Otwórz','▲',!(row.state === 'open' && pos >= 100)) : ''}${can(8) ? b('stop_cover','Zatrzymaj','■',moving || !can(1) || !can(2)) : ''}${can(2) ? b('close_cover','Zamknij','▼',row.state !== 'closed') : ''}</div>${presetRow}</div></article>`;
@@ -10047,13 +10066,13 @@ class AuraDomu extends HTMLElement {
       if (row.domain === 'button') return `<button class="mini${sure && this.lockArm === `confirm:${row.id}` ? ' arm' : ''}" data-act="press" data-id="${id}"${sure ? this.confirmAttrs(row.id) : ''} ${!available(row) || this.pending.has(row.id) ? 'disabled' : ''}>${icon('arrow')}${escapeHTML(sure ? this.confirmLabel(row.id,this.displayText(name)) : this.displayText(name))}</button>`;
       if (powerDomains.has(row.domain)) return `<button class="mini" data-act="toggle" data-id="${id}" aria-pressed="${row.state === 'on'}" ${!['on','off'].includes(row.state) || this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}${escapeHTML(this.displayText(name))}</button>`;
       return '';
-    }).join('') + (valve ? this.valveButton(valve) : '') + (main && !appliance ? `<button class="mini" data-act="details" data-id="${escapeHTML(main.id)}">${icon('more')}${escapeHTML(T('Więcej'))}</button>` : '');
+    }).join('') + (valve ? this.valveButton(valve) : '') + (main && !appliance ? `<button class="mini" data-act="details" data-ha="1" data-id="${escapeHTML(main.id)}">${icon('more')}${escapeHTML(T('Więcej'))}</button>` : '');
     const glyph = device[VIRTUAL_DEVICE] ? device.icon : deviceGlyph[device.type] || (main?.domain === 'humidifier' ? 'water' : 'device');
     const program = appliance && !busy ? this.programPicker(device) : '';
     const statusText = device[VIRTUAL_DEVICE] ? (device.status ? (available(status) ? this.stateText(status) : T('Brak odczytu')) : '') : status ? this.applianceState(status) : '—';
     const virtualAction = device[VIRTUAL_DEVICE] && !preview && (editing && this.canManageVirtual() ?
       `<button class="mini" data-act="virtual-edit" data-val="${escapeHTML(device[VIRTUAL_DEVICE])}">${icon('settings')}${T('Edytuj')}</button>` :
-      status ? `<button class="mini" data-act="details" data-id="${escapeHTML(status.id)}">${icon('more')}${T('Więcej')}</button>` : '');
+      status ? `<button class="mini" data-act="details" data-ha="1" data-id="${escapeHTML(status.id)}">${icon('more')}${T('Więcej')}</button>` : '');
     const controls = actions || virtualAction;
     const name = device[VIRTUAL_DEVICE] ? device.name : this.displayText(main?.alias || device.name || T('Urządzenie'));
     return `<article class="tile${busy ? ' active' : ''}"><span class="label">${icon(glyph)}${escapeHTML(name)}</span>
@@ -15536,7 +15555,9 @@ class AuraDomu extends HTMLElement {
     if (act === 'orb') this.ui.event ? this.showEvent(null) : this.showEvent(this.events[0] || {title:T('Stan domu'),text:this.snapshot.brief,kind:'status'});
     if (act === 'power' && this.snapshot.power) this.showEvent({text:T('Chwilowy pobór mocy domu'),kind:'energy',livePower:true});
     if (act === 'close-event') this.showEvent(null);
-    if (act === 'details') this.details(id);
+    // „Więcej” prowadzi prosto do okna HA (prędkość wentylatora, tryby itd.); stuknięcie w nazwę kafelka otwiera okienko Aura
+    if (act === 'details') this.details(id,button.dataset.ha === '1');
+    if (act === 'pop-map' && id && this.editing?.type === 'devpop') { (this.popMapShown ||= new Set()).add(id); this.renderEditor(); }
     if (act === 'toggle') void this.toggle(id);
     if (act === 'room') void this.toggleRoom(id,ev);
     if (act === 'all-off') void this.allOff();
@@ -15548,7 +15569,13 @@ class AuraDomu extends HTMLElement {
     if (act === 'hvac') void this.call(`${id}:set_hvac_mode`,'climate','set_hvac_mode',{entity_id:id,hvac_mode:button.dataset.val},'Termostat nie przyjął zmiany.');
     if (act === 'preset') void this.call(`${id}:set_preset_mode`,'climate','set_preset_mode',{entity_id:id,preset_mode:button.dataset.val},'Termostat nie przyjął zmiany.');
     if (act === 'ac') { const data = {entity_id:id}; if (button.dataset.field) data[button.dataset.field] = button.dataset.val; void this.call(`${id}:${button.dataset.cmd}`,'climate',button.dataset.cmd,data,'Klimatyzacja nie przyjęła polecenia.'); }
-    if (act === 'cover-preset') { const n = Number(button.dataset.val); if (Number.isFinite(n)) void this.call(`${id}:set_cover_position`,'cover','set_cover_position',{entity_id:id,position:n},'Roleta nie przyjęła polecenia.'); }
+    if (act === 'cover-preset') {
+      // brama, drzwi i nieznane urządzenie: pozycja, która otwiera, dopiero po drugim stuknięciu (jak ▲)
+      const n = Number(button.dataset.val), row = this.row(id), cur = Number(row?.attrs.current_position);
+      if (!Number.isFinite(n)) return;
+      if (row && this.coverGuarded(row) && !(Number.isFinite(cur) && n <= cur) && !this.armTap(`${id}:preset:${n}`)) return;
+      void this.call(`${id}:set_cover_position`,'cover','set_cover_position',{entity_id:id,position:n},'Roleta nie przyjęła polecenia.');
+    }
     if (act === 'cover') {
       // brama, drzwi i nieznane urządzenie: otwarcie zawsze po drugim stuknięciu, także gdy przycisk powstał przed zmianą rodzaju
       const row = this.row(id), cmd = button.dataset.cmd;
@@ -15613,7 +15640,7 @@ class AuraDomu extends HTMLElement {
   }
 
   details(id,ha = false) {
-    if (!ha && this.devicePopup(this.row(id))) { this.openEditor({type:'devpop',id}); return; }
+    if (!ha && this.devicePopup(this.row(id))) { this.popMapShown = new Set(); this.popCamFailed = new Set(); this.openEditor({type:'devpop',id}); return; }
     if (this.config?.demo) {
       const row = this.row(id);
       if (!row) return;

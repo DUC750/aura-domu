@@ -1679,7 +1679,9 @@
     "Otwórz mapę": "เปิดแผนที่",
     "Adres": "ที่อยู่",
     "Od kiedy": "ตั้งแต่",
-    "Uruchom": "เรียกใช้"
+    "Uruchom": "เรียกใช้",
+    "Pokaż mapę": "แสดงแผนที่",
+    "Mapa ładuje się z OpenStreetMap/CARTO.": "แผนที่โหลดจาก OpenStreetMap/CARTO"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

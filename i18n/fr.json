@@ -1679,7 +1679,9 @@
     "Otwórz mapę": "Ouvrir la carte",
     "Adres": "Adresse",
     "Od kiedy": "Depuis",
-    "Uruchom": "Exécuter"
+    "Uruchom": "Exécuter",
+    "Pokaż mapę": "Afficher la carte",
+    "Mapa ładuje się z OpenStreetMap/CARTO.": "La carte est chargée depuis OpenStreetMap/CARTO."
   },
   "demo": {
     "Sufit": "Plafonnier",

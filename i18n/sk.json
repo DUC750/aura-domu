@@ -1683,7 +1683,9 @@
     "Otwórz mapę": "Otvoriť mapu",
     "Adres": "Adresa",
     "Od kiedy": "Od",
-    "Uruchom": "Spustiť"
+    "Uruchom": "Spustiť",
+    "Pokaż mapę": "Zobraziť mapu",
+    "Mapa ładuje się z OpenStreetMap/CARTO.": "Mapa sa načítava z OpenStreetMap/CARTO."
   },
   "demo": {
     "Sufit": "Stropné svetlo",

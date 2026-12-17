@@ -1679,7 +1679,9 @@
     "Otwórz mapę": "Karte öffnen",
     "Adres": "Adresse",
     "Od kiedy": "Seit",
-    "Uruchom": "Ausführen"
+    "Uruchom": "Ausführen",
+    "Pokaż mapę": "Karte anzeigen",
+    "Mapa ładuje się z OpenStreetMap/CARTO.": "Die Karte wird von OpenStreetMap/CARTO geladen."
   },
   "demo": {
     "Sufit": "Deckenlicht",

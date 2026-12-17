@@ -1679,7 +1679,9 @@
     "Otwórz mapę": "Åbn kort",
     "Adres": "Adresse",
     "Od kiedy": "Siden",
-    "Uruchom": "Kør"
+    "Uruchom": "Kør",
+    "Pokaż mapę": "Vis kort",
+    "Mapa ładuje się z OpenStreetMap/CARTO.": "Kortet hentes fra OpenStreetMap/CARTO."
   },
   "demo": {
     "Sufit": "Loftlys",

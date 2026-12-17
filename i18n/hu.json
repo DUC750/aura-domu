@@ -1679,7 +1679,9 @@
     "Otwórz mapę": "Térkép megnyitása",
     "Adres": "Cím",
     "Od kiedy": "Mióta",
-    "Uruchom": "Futtatás"
+    "Uruchom": "Futtatás",
+    "Pokaż mapę": "Térkép megjelenítése",
+    "Mapa ładuje się z OpenStreetMap/CARTO.": "A térkép az OpenStreetMap/CARTO szolgáltatásból töltődik be."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

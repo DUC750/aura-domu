@@ -1679,7 +1679,9 @@
     "Otwórz mapę": "Kaart openen",
     "Adres": "Adres",
     "Od kiedy": "Sinds",
-    "Uruchom": "Uitvoeren"
+    "Uruchom": "Uitvoeren",
+    "Pokaż mapę": "Kaart tonen",
+    "Mapa ładuje się z OpenStreetMap/CARTO.": "De kaart wordt geladen van OpenStreetMap/CARTO."
   },
   "demo": {
     "Sufit": "Plafondlamp",

@@ -1683,7 +1683,9 @@
     "Otwórz mapę": "Відкрити мапу",
     "Adres": "Адреса",
     "Od kiedy": "З",
-    "Uruchom": "Запустити"
+    "Uruchom": "Запустити",
+    "Pokaż mapę": "Показати мапу",
+    "Mapa ładuje się z OpenStreetMap/CARTO.": "Мапа завантажується з OpenStreetMap/CARTO."
   },
   "demo": {
     "Sufit": "Стельове світло",

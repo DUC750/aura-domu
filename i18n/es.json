@@ -1679,7 +1679,9 @@
     "Otwórz mapę": "Abrir mapa",
     "Adres": "Dirección",
     "Od kiedy": "Desde",
-    "Uruchom": "Ejecutar"
+    "Uruchom": "Ejecutar",
+    "Pokaż mapę": "Mostrar mapa",
+    "Mapa ładuje się z OpenStreetMap/CARTO.": "El mapa se carga desde OpenStreetMap/CARTO."
   },
   "demo": {
     "Sufit": "Luz del techo",

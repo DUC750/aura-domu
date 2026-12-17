@@ -1680,7 +1680,9 @@
     "Otwórz mapę": "Deschide harta",
     "Adres": "Adresă",
     "Od kiedy": "De la",
-    "Uruchom": "Rulează"
+    "Uruchom": "Rulează",
+    "Pokaż mapę": "Arată harta",
+    "Mapa ładuje się z OpenStreetMap/CARTO.": "Harta se încarcă de la OpenStreetMap/CARTO."
   },
   "demo": {
     "Sufit": "Plafonieră",

@@ -1682,7 +1682,9 @@
     "Otwórz mapę": "Открыть карту",
     "Adres": "Адрес",
     "Od kiedy": "С",
-    "Uruchom": "Запустить"
+    "Uruchom": "Запустить",
+    "Pokaż mapę": "Показать карту",
+    "Mapa ładuje się z OpenStreetMap/CARTO.": "Карта загружается с OpenStreetMap/CARTO."
   },
   "demo": {
     "Sufit": "Потолочный свет",

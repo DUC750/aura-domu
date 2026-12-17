@@ -1644,7 +1644,9 @@
     "Otwórz mapę": "Öppna karta",
     "Adres": "Adress",
     "Od kiedy": "Sedan",
-    "Uruchom": "Kör"
+    "Uruchom": "Kör",
+    "Pokaż mapę": "Visa karta",
+    "Mapa ładuje się z OpenStreetMap/CARTO.": "Kartan laddas från OpenStreetMap/CARTO."
   },
   "countries": {
     "Australia": "Australien",

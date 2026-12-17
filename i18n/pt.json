@@ -1679,7 +1679,9 @@
     "Otwórz mapę": "Abrir mapa",
     "Adres": "Endereço",
     "Od kiedy": "Desde",
-    "Uruchom": "Executar"
+    "Uruchom": "Executar",
+    "Pokaż mapę": "Mostrar mapa",
+    "Mapa ładuje się z OpenStreetMap/CARTO.": "O mapa é carregado a partir do OpenStreetMap/CARTO."
   },
   "demo": {
     "Sufit": "Luz do teto",

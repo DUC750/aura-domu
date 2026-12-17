@@ -1679,7 +1679,9 @@
     "Otwórz mapę": "Άνοιγμα χάρτη",
     "Adres": "Διεύθυνση",
     "Od kiedy": "Από",
-    "Uruchom": "Εκτέλεση"
+    "Uruchom": "Εκτέλεση",
+    "Pokaż mapę": "Εμφάνιση χάρτη",
+    "Mapa ładuje się z OpenStreetMap/CARTO.": "Ο χάρτης φορτώνεται από το OpenStreetMap/CARTO."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

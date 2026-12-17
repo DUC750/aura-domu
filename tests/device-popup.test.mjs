@@ -73,7 +73,7 @@ test('lock popup: state, Unlock needs a second tap, Lock is off when locked, Ope
   assert.match(html['.aura-dialog'], /class="mini arm" data-act="lock" data-cmd="unlock"/);
 });
 
-test('garage popup: guarded ▲ (two taps), ■ ▼, position slider; unavailable shows a note instead of buttons', () => {
+test('garage popup: guarded ▲ (two taps), ■ ▼, no slider (only blinds have one, as on the tile); unavailable shows a note instead of buttons', () => {
   const {c, html} = card([GARAGE, {id:'cover.gate', name:'Gate', state:'unavailable', attrs:{device_class:'gate'}}]);
   c.openEditor({type:'devpop', id:'cover.garage_door'});
   const out = html['.aura-dialog'];
@@ -83,7 +83,7 @@ test('garage popup: guarded ▲ (two taps), ■ ▼, position slider; unavailabl
   assert.match(html['.aura-dialog'], /class="mini arm" data-act="gate-open"[^>]*><span class="pop-arrow" aria-hidden="true">▲<\/span>Tap again</, 'after the first tap it says to tap again, like Unlock');
   c.lockArm = null; c.renderEditor();
   assert.match(out, /data-act="cover" data-cmd="close_cover" data-id="cover\.garage_door" aria-label="Close" disabled/);
-  assert.match(out, /<input class="cover-pos" type="range"[^>]*data-id="cover\.garage_door"/);
+  assert.doesNotMatch(out, /class="cover-pos"/, 'the tile only lets the slider move blinds (coverPos), so the popup has none for a garage door');
   assert.match(text(out), /Position 0%/);
   c.openEditor({type:'devpop', id:'cover.gate'});
   assert.match(html['.aura-dialog'], /pop-state" data-tone="bad"/);
@@ -148,6 +148,11 @@ test('person popup: where they are on a map (person or phone GPS), zones, accura
   ]);
   c.details('person.anna');
   assert.deepEqual({...c.editing}, {type:'devpop', id:'person.anna'});
+  // no map tiles (and so no location sent to the tile server) until "Show map"
+  assert.doesNotMatch(html['.aura-dialog'], /cartocdn|pm-tiles|<img/);
+  assert.match(html['.aura-dialog'], /<div class="pop-map pop-map-off"><button class="mini" data-act="pop-map" data-id="person\.anna">/);
+  assert.match(text(html['.aura-dialog']), /The map loads from OpenStreetMap\/CARTO\./);
+  c.popMapShown.add('person.anna'); c.renderEditor();
   const out = html['.aura-dialog'];
   assert.match(out, /<div class="pop-state" data-tone="open"[^>]*>Away<\/div>/);
   assert.match(out, /<div class="pop-map"[^>]*><div class="pm-tiles"[^>]*>(<img src="https:\/\/basemaps\.cartocdn\.com\/light_all\/15\/\d+\/\d+\.png"[^>]*>){9}/);
@@ -282,4 +287,65 @@ test('the popup redraws only the part that changed: map, camera and drawing are 
   assert.deepEqual(set, ['.aura-dialog [data-part="info"]']);
   set.length = 0; c.renderEditor();
   assert.deepEqual(set, [], 'nothing at all when nothing changed');
+});
+
+test('two taps everywhere a protected cover opens: popup ▲, presets on a gate (tile and popup); closing presets and blinds stay one tap', () => {
+  const GATE = {id:'cover.gate', name:'Gate', state:'open', attrs:{device_class:'gate', supported_features:15, current_position:30}};
+  const BLIND = {id:'cover.blind', name:'Blind', state:'open', attrs:{device_class:'shade', supported_features:15, current_position:30}};
+  const {c, html} = card([GATE, BLIND]);
+  const sent = [];
+  c.call = async (key, d, sv, data) => { sent.push(`${d}.${sv}:${data.entity_id}:${data.position ?? ''}`); return true; };
+  // a real tap through the card's click dispatcher
+  const click = (act, id, val) => {
+    const button = {tagName:'BUTTON', dataset:{act, id, val}, disabled:false, matches: () => false, closest: sel => /button|data-act/.test(sel) ? button : null, getAttribute: () => null};
+    c.click({target:button, preventDefault(){}, stopPropagation(){}});
+  };
+  click('cover-preset', 'cover.gate', '75');
+  assert.deepEqual(sent, [], 'first tap on an opening preset only arms');
+  c.openEditor({type:'devpop', id:'cover.gate'});
+  assert.match(html['.aura-dialog'], /class="mini arm" data-act="cover-preset" data-id="cover\.gate" data-val="75" aria-label="Tap again"/);
+  click('cover-preset', 'cover.gate', '75');
+  assert.deepEqual(sent, ['cover.set_cover_position:cover.gate:75'], 'second tap moves the gate');
+  click('cover-preset', 'cover.gate', '25');
+  assert.deepEqual(sent.length, 2, 'closing to 25% (below the current 30%) needs no second tap, like ▼');
+  click('cover-preset', 'cover.blind', '75');
+  assert.equal(sent.at(-1), 'cover.set_cover_position:cover.blind:75', 'a blind is not protected: one tap');
+  clearTimeout(c.lockArmTimer);
+  // lock popup: Unlock and Open door arm first, like the tile
+  assert.doesNotMatch(html['.aura-dialog'], /data-sure/);
+});
+
+test('person map loads by itself only with person_map: auto or an own tile server', () => {
+  const ent = [{id:'person.anna', name:'Anna', state:'not_home', attrs:{latitude:52.003, longitude:5.004}}];
+  for (const [cfg, auto] of [[{}, false], [{person_map:'auto'}, true], [{map_tiles:'https://tiles.example/{z}/{x}/{y}.png'}, true]]) {
+    const {c, html} = card(ent, cfg);
+    c.details('person.anna');
+    assert.equal(/pm-tiles/.test(html['.aura-dialog']), auto, JSON.stringify(cfg));
+  }
+});
+
+test('camera popup: stream stops with the dashboard (hidden, screensaver), falls back to a snapshot when it fails', () => {
+  const {c, html} = card([{id:'camera.doorbell', name:'Doorbell', state:'idle', attrs:{entity_picture:'/api/camera_proxy/camera.doorbell?token=abc'}}]);
+  c.details('camera.doorbell');
+  assert.match(html['.aura-dialog'], /<iframe sandbox="allow-same-origin"[^>]*data-cam="camera\.doorbell"/);
+  c.popCamFailed.add('camera.doorbell'); c.renderEditor();
+  assert.doesNotMatch(html['.aura-dialog'], /<iframe/, 'a failed stream is replaced by the snapshot');
+  assert.match(html['.aura-dialog'], /<img src="\/api\/camera_proxy\/camera\.doorbell\?token=abc&amp;t=\d+"/);
+  c.popCamFailed.clear(); c.saverOn = true; c.renderEditor();
+  assert.doesNotMatch(html['.aura-dialog'], /<iframe/, 'no stream behind the screensaver');
+  c.saverOn = false;
+  const src = c.constructor.toString();
+  assert.match(src, /stopLiveCameras\(\) \{\n    \/\/ [^\n]*\n    const pop = this\.\$\('\.aura-dialog \[data-part="visual"\]'\);/, 'stopLiveCameras (hidden page, screensaver, leaving) also removes the popup stream');
+});
+
+test('"More" on device and appliance tiles opens HA more-info directly; the tile name still opens the popup', () => {
+  const {c, events} = card([{id:'fan.bedroom', name:'Bedroom fan', state:'on', attrs:{percentage:50}}]);
+  c.details('fan.bedroom', true);
+  assert.ok(!c.editing, 'no Aura popup');
+  assert.deepEqual(events, ['fan.bedroom']);
+  const src = c.constructor.toString();
+  assert.equal((src.match(/data-act="details" data-ha="1"/g) || []).length, 2, 'both "More" buttons are marked');
+  assert.match(src, /if \(act === 'details'\) this\.details\(id,button\.dataset\.ha === '1'\);/);
+  c.details('fan.bedroom');
+  assert.equal(c.editing?.type, 'devpop');
 });

@@ -1589,6 +1589,8 @@
     "Ostatnia lokalizacja": "Location updated",
     "Dokładność": "Accuracy",
     "Otwórz mapę": "Open map",
+    "Pokaż mapę": "Show map",
+    "Mapa ładuje się z OpenStreetMap/CARTO.": "The map loads from OpenStreetMap/CARTO.",
     "Uruchom": "Run",
     "Adres": "Address",
     "Od kiedy": "Since",
