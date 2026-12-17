@@ -5,6 +5,12 @@ on:
   workflow_dispatch:
   release:
     types: [published]
+  # A change to the screenshot scripts rebuilds the pictures right away, so nobody has to start it by hand.
+  push:
+    branches: [main]
+    paths:
+      - scripts/feature-shots.mjs
+      - scripts/screenshots.mjs
 
 permissions:
   contents: write
@@ -55,6 +61,11 @@ jobs:
           python3 -m http.server 8788 --bind 127.0.0.1 >/dev/null 2>&1 &
           curl --retry 10 --retry-connrefused --retry-delay 1 -sf http://127.0.0.1:8788/demo/ >/dev/null
           node scripts/screenshots.mjs "$(command -v google-chrome)"
+          node scripts/feature-shots.mjs --check
+          # Pictures of recent features for the website cards (clicks through the demo).
+          # Not fatal: without a picture the website card shows text only.
+          npm install --no-save --no-audit --no-fund playwright-core \
+            && node scripts/feature-shots.mjs "$(command -v google-chrome)" || echo "Feature screenshots skipped."
           python3 scripts/to-webp.py
       - uses: actions/upload-artifact@v4
         with:
