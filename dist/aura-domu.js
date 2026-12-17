@@ -8751,34 +8751,14 @@ class AuraDomu extends HTMLElement {
     const climate = rows.filter(row=>row.domain === 'climate' && available(row) && !row.vehicle && this.prefs().entities[row.id]?.central_heat !== false);
     const climateRow = this.mainClimate();
     const energy = this.powerRow(rows);
-    const priceId = this.config?.price_entity || this.config?.energy_page?.el_rate;
-    const price = this.row(priceId) || rows.find(row=>row.domain === 'sensor' && available(row) && /\/\s*[kmg]?wh$/i.test(String(row.attrs.unit_of_measurement || '').trim()) && /agile|tariff|taryfa|octopus.*(rate|price)/.test(row.search));
     const flow = this.energyNow();
     const flowHome = !energy && flow?.home != null ? flow.home : null;
     const power = available(energy) ? format(energy.state,energy.attrs.unit_of_measurement || 'W') : flowHome != null ? fmtW(flowHome) : '';
-    const car = (flow?.evs || this.evList().map(ev=>this.evState(ev))).find(e=>e.soc != null);
-    const flowNote = [flow?.solar != null && flow.src.solar.length && `${T('PV')} ${fmtW(flow.solar)}`,car && `${T('auto')} ${format(car.soc)}%${car.charging ? ` · ${T('ładuje')}` : ''}`].filter(Boolean).join(' · ');
-    let homeBat = '';
-    if (flow?.soc != null) {
-      const batPct = Math.max(0,Math.min(100,Number(flow.soc)));
-      const batW = flow.battery != null && Number.isFinite(flow.battery) ? flow.battery : null;
-      const batDir = batW == null || Math.abs(batW) < 5 ? '' : batW < 0 ? T('ładowanie') : T('rozładowanie');
-      const batPower = batW == null ? '' : Math.abs(batW) < 5 ? '0 W' : `${fmtW(Math.abs(batW))} · ${batDir}`;
-      const socBats = (flow.batteries || []).filter(b=>b.soc != null), capBats = socBats.filter(b=>b.capacity > 0);
-      const batKwh = capBats.length && capBats.length === socBats.length
-        ? `${format(Math.round(capBats.reduce((a,b)=>a + b.capacity * Math.max(0,Math.min(100,b.soc)) / 100,0) * 10) / 10)} / ${format(Math.round(capBats.reduce((a,b)=>a + b.capacity,0) * 10) / 10,'kWh')}`
-        : '';
-      const batTone = batW != null && batW < -5 || batPct >= 25 ? 'var(--good)' : batPct >= 15 ? 'var(--warn)' : 'var(--bad)';
-      const batMeta = [batKwh,batPower].filter(Boolean).join(' · ');
-      homeBat = `<div class="home-bat" style="--bat:${batPct.toFixed(1)}%;--bat-c:${batTone}"><div class="home-bat-row"><span>${escapeHTML(`${T('magazyn')} ${format(flow.soc)}%`)}</span>${batMeta ? `<small>${escapeHTML(batMeta)}</small>` : ''}</div><span class="home-bat-bar" role="img" aria-label="${escapeHTML(`${T('magazyn')} ${format(flow.soc)}%`)}"><i></i></span></div>`;
-    }
     const security = this.securityRows(rows), secConfig = this.securityConfig();
     const urgent = [...new Set([...security.filter(row=>(criticalClasses.has(row.attrs.device_class) && row.state === 'on') || row.state === 'triggered'),...this.lifeAlarms(rows)])];
     const alarmPanels = secConfig ? secConfig.alarms.map(item=>this.row(item.entity)) : security.filter(row=>row.domain === 'alarm_control_panel');
-    const alarmState = alarmCombined(alarmPanels);
     const configuredOpenings = listOf(secConfig?.windows).map(item=>this.row(item.entity));
     const openings = configuredOpenings.length ? configuredOpenings : security.filter(row=>row.domain === 'binary_sensor' && openingClasses.has(row.attrs.device_class));
-    const open = openings.filter(row=>openingReading(row) === 'open');
     const weatherId = this.weatherChoice(), weather = rows.find(row=>row.id === weatherId && row.domain === 'weather' && available(row)) || rows.find(row=>row.domain === 'weather' && available(row));
     const heating = climate.some(row=>row.attrs.hvac_action === 'heating');
     const unit = this.tempUnit();
@@ -8815,7 +8795,9 @@ class AuraDomu extends HTMLElement {
     if (fbc) { const r = this.sportHomeTeam(); chips.push([r && !this.fbSoccer(r) ? this.sportProfile(this.sportKey(r)).glyph : 'ball',fbc]); }
     const baseCards = this.homeCards(), homeTc = this.tabCustom('home');
     const homeCardOn = key => homeTc.hide.includes(key) ? false : homeTc.show.includes(key) ? true : Boolean(baseCards.find(c=>c.key === key)?.on);
-    const calNext = this.tabVisible('calendar') && !homeCardOn('calendar') ? (this.calEventsSorted() || []).find(e=>!e.allDay && this.dayDiff(e.k) === 0) : null;
+    const calendarVisible = this.tabVisible('calendar');
+    const calendarEvents = calendarVisible ? this.calendarHomeEvents() : [];
+    const calNext = !homeCardOn('calendar') ? calendarEvents.find(e=>!e.allDay && this.dayDiff(e.k) === 0) : null;
     const people = this.peopleRows();
     if (people.length) chips.push(['person',T('W domu {n}/{m}',{n:people.filter(r=>this.atHome(r)).length,m:people.length})]);
     const cs = this.coverSummary();
@@ -8839,65 +8821,97 @@ class AuraDomu extends HTMLElement {
       caption:T({alert:'Uwaga',night:'Dom odpoczywa',active:'Dom pracuje',calm:'Spokojnie'}[mood]),
     };
 
-    const roomsOn = [...new Set(lightsOn.map(row=>row.roomName).filter(name=>name !== T('Bez pokoju')))];
-    const lightsBody = `<span class="value">${lights.some(available) ? `${lightsOn.length} ${T('wł.')}` : '—'}</span><small>${T('{n} w pokojach',{n:plN(lights.length,'światło','światła','świateł')})}</small>
-      ${roomsOn.length ? `<div class="tags">${roomsOn.slice(0,4).map(name=>`<span class="tag">${escapeHTML(this.displayText(name))}</span>`).join('')}</div>` : ''}
-      ${lightsOn.length ? `<button class="mini" data-act="all-off" ${this.pending.has('all-off') ? 'disabled' : ''}>${icon('power')}${T('Zgaś wszystkie')}</button>` : ''}`;
-
-    const rate = this.energyRate(price), pence = rate?.pence;
-    const usage = this.usageEnergy();
-    const cheap = this.config?.price_cheap ?? 15, dear = this.config?.price_expensive ?? 25;
-    const priceLevel = pence != null && pence < cheap ? ['var(--good)',T('tanio')] : pence != null && pence < dear ? ['var(--warn)',T('średnio')] : ['var(--bad)',T('drogo')];
-    const energyBody = `<span class="value">${escapeHTML(power || '—')}</span>${this.spark()}${rate ? `<span class="price"${pence == null ? '' : ` style="color:${priceLevel[0]}"`}>${pence == null ? '' : '<i></i>'}${escapeHTML(rate.text)}${pence == null ? '' : ` · ${priceLevel[1]}`}</span>` : `<small>${escapeHTML(energy ? this.labelFor(energy) : flowHome != null ? T('Pobór domu') : T('Brak czujnika mocy'))}</small>`}${usage ? `<small class="usage">${escapeHTML([format(usage.kwh,'kWh'),usage.label].filter(Boolean).join(' · '))}</small>` : ''}${homeBat}${flowNote ? `<small>${escapeHTML(flowNote)}</small>` : ''}`;
-
+    const lightsCard = () => {
+      const roomsOn = [...new Set(lightsOn.map(row=>row.roomName).filter(name=>name !== T('Bez pokoju')))];
+      const lightsBody = `<span class="value">${lights.some(available) ? `${lightsOn.length} ${T('wł.')}` : '—'}</span><small>${T('{n} w pokojach',{n:plN(lights.length,'światło','światła','świateł')})}</small>
+        ${roomsOn.length ? `<div class="tags">${roomsOn.slice(0,4).map(name=>`<span class="tag">${escapeHTML(this.displayText(name))}</span>`).join('')}</div>` : ''}
+        ${lightsOn.length ? `<button class="mini" data-act="all-off" ${this.pending.has('all-off') ? 'disabled' : ''}>${icon('power')}${T('Zgaś wszystkie')}</button>` : ''}`;
+      return this.card('lights',lightsOn.length > 0,lightsBody,drawing('light'),true);
+    };
+    const energyCard = () => {
+      const priceId = this.config?.price_entity || this.config?.energy_page?.el_rate;
+      const price = this.row(priceId) || rows.find(row=>row.domain === 'sensor' && available(row) && /\/\s*[kmg]?wh$/i.test(String(row.attrs.unit_of_measurement || '').trim()) && /agile|tariff|taryfa|octopus.*(rate|price)/.test(row.search));
+      const car = (flow?.evs || this.evList().map(ev=>this.evState(ev))).find(e=>e.soc != null);
+      const flowNote = [flow?.solar != null && flow.src.solar.length && `${T('PV')} ${fmtW(flow.solar)}`,car && `${T('auto')} ${format(car.soc)}%${car.charging ? ` · ${T('ładuje')}` : ''}`].filter(Boolean).join(' · ');
+      let homeBat = '';
+      if (flow?.soc != null) {
+        const batPct = Math.max(0,Math.min(100,Number(flow.soc)));
+        const batW = flow.battery != null && Number.isFinite(flow.battery) ? flow.battery : null;
+        const batDir = batW == null || Math.abs(batW) < 5 ? '' : batW < 0 ? T('ładowanie') : T('rozładowanie');
+        const batPower = batW == null ? '' : Math.abs(batW) < 5 ? '0 W' : `${fmtW(Math.abs(batW))} · ${batDir}`;
+        const socBats = (flow.batteries || []).filter(b=>b.soc != null), capBats = socBats.filter(b=>b.capacity > 0);
+        const batKwh = capBats.length && capBats.length === socBats.length
+          ? `${format(Math.round(capBats.reduce((a,b)=>a + b.capacity * Math.max(0,Math.min(100,b.soc)) / 100,0) * 10) / 10)} / ${format(Math.round(capBats.reduce((a,b)=>a + b.capacity,0) * 10) / 10,'kWh')}`
+          : '';
+        const batTone = batW != null && batW < -5 || batPct >= 25 ? 'var(--good)' : batPct >= 15 ? 'var(--warn)' : 'var(--bad)';
+        const batMeta = [batKwh,batPower].filter(Boolean).join(' · ');
+        homeBat = `<div class="home-bat" style="--bat:${batPct.toFixed(1)}%;--bat-c:${batTone}"><div class="home-bat-row"><span>${escapeHTML(`${T('magazyn')} ${format(flow.soc)}%`)}</span>${batMeta ? `<small>${escapeHTML(batMeta)}</small>` : ''}</div><span class="home-bat-bar" role="img" aria-label="${escapeHTML(`${T('magazyn')} ${format(flow.soc)}%`)}"><i></i></span></div>`;
+      }
+      const rate = this.energyRate(price), pence = rate?.pence;
+      const usage = this.usageEnergy();
+      const cheap = this.config?.price_cheap ?? 15, dear = this.config?.price_expensive ?? 25;
+      const priceLevel = pence != null && pence < cheap ? ['var(--good)',T('tanio')] : pence != null && pence < dear ? ['var(--warn)',T('średnio')] : ['var(--bad)',T('drogo')];
+      const energyBody = `<span class="value">${escapeHTML(power || '—')}</span>${this.spark()}${rate ? `<span class="price"${pence == null ? '' : ` style="color:${priceLevel[0]}"`}>${pence == null ? '' : '<i></i>'}${escapeHTML(rate.text)}${pence == null ? '' : ` · ${priceLevel[1]}`}</span>` : `<small>${escapeHTML(energy ? this.labelFor(energy) : flowHome != null ? T('Pobór domu') : T('Brak czujnika mocy'))}</small>`}${usage ? `<small class="usage">${escapeHTML([format(usage.kwh,'kWh'),usage.label].filter(Boolean).join(' · '))}</small>` : ''}${homeBat}${flowNote ? `<small>${escapeHTML(flowNote)}</small>` : ''}`;
+      return this.card('energy',available(energy) || flowHome != null,energyBody,'',true);
+    };
     // ruch i obecność same nie robią z karty „Ochrona” (bez okien, drzwi, zamków, kamer, alarmu i czujek dymu/zalania karta znika),
     // a niedostępny czujnik ruchu nie daje „Niepełne dane”
     const quiet = row => row.domain === 'binary_sensor' && ['motion','occupancy','presence'].includes(row.attrs.device_class);
-    const missing = security.filter(row=>!available(row) && !quiet(row));
     const entranceRows = secConfig ? listOf(secConfig.locks).map(item=>this.row(item.entity)) : security.filter(securityLock);
-    const entrances = entranceRows.filter(Boolean);
-    const entrancesMissing = entranceRows.some(row=>incompleteSecurityReading(entranceReading(row)));
-    missing.push(...entrances.filter(row=>incompleteSecurityReading(entranceReading(row)) && !missing.includes(row)));
-    const openingsMissing = openings.some(row=>incompleteSecurityReading(openingReading(row)));
-    const names = list => this.distinctNames(list).join(', ');
-    // jak w zakładce Ochrona: kamery i czujniki zamiast samej liczby encji
-    const camCount = this.securityConfig() ? listOf(this.securityConfig().cameras).length : security.filter(row=>row.domain === 'camera').length;
-    const sensorCount = security.filter(row=>row.domain === 'binary_sensor').length;
-    const securityCount = [camCount && plN(camCount,'kamera','kamery','kamer'),sensorCount && plN(sensorCount,'czujnik','czujniki','czujników')].filter(Boolean).join(' · ') || plN(security.length,'czujnik','czujniki','czujników');
-    const securityNote = urgent.length ? names(urgent) : openings.length ? openingSummary(openings,openingsMissing,names(open)) : securityCount;
-    const missingNote = missing.length ? `<small class="warn">${T('Brak odczytu')}: ${escapeHTML(this.distinctNames(missing).slice(0,3).join(', '))}${this.distinctNames(missing).length > 3 ? ` ${T('i {n} więcej',{n:this.distinctNames(missing).length - 3})}` : ''}</small>` : '';
-    const guard = this.row(secConfig?.guard);
-    const guardName = guard && available(guard) ? this.displayText(secConfig.guard_options?.[guard.state]?.name || guard.state) : '';
-    const unsecured = entrances.filter(row=>entranceReading(row) === 'open');
-    const alarmText = alarmState ? this.alarmLabel(alarmState,alarmPanels.filter(Boolean)) : '';
-    const securityGaps = entrancesMissing || openingsMissing || alarmPanels.some(row=>!available(row)) || Boolean(secConfig?.guard && !available(guard)) || missing.length > 0;
-    const securityValue = securityStatus({
-      alert:urgent.length,open:open.length,unsecured,guard:guardName,alarm:alarmText,entrances,missing:securityGaps,
-      fallback:security.length ? T('Spokój') : '—'
-    });
-    const lockNote = !unsecured.length || urgent.length ? '' : [[unsecured.filter(unlockedReading),'Odryglowane'],[unsecured.filter(row=>!unlockedReading(row)),'Otwarte']]
-      .filter(([list])=>list.length).map(([list,label])=>`<small class="warn">${T(label)}: ${escapeHTML(names(list))}</small>`).join('');
-    const alarmNote = alarmText && alarmState !== 'triggered' && alarmText !== securityValue ? `<small>${escapeHTML(`${T('Alarm')}: ${alarmText}`)}</small>` : '';
-    const securityBody = `<span class="value">${escapeHTML(securityValue)}</span><small>${escapeHTML(securityNote)}</small>${alarmNote}${lockNote}${missingNote}`;
-
-    const shadesOpen = cs ? cs.list.filter(r=>r.state !== 'closed').length : 0;
-    const coversBody = cs ? `<span class="value">${escapeHTML(cs.text.split(' · ').slice(1).join(' · ') || '—')}</span><small>${escapeHTML(T('{x} z {n}',{x:plN(shadesOpen,'otwarta','otwarte','otwartych'),n:cs.list.length}))}</small>
-      <div class="device-actions"><button class="mini" data-act="covers" data-cmd="open_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▲ ${T('Otwórz')}</button><button class="mini" data-act="covers" data-cmd="close_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▼ ${T('Zamknij')}</button></div>` : '';
-    const cards = {
-      // bez żadnego światła kafelek nic nie mówi („0 świateł”): znika jak Rolety bez rolet
-      lights:lights.length ? this.card('lights',lightsOn.length > 0,lightsBody,drawing('light'),true) : '',
-      climate:this.card('climate',heating,houseT.mode === 'thermostat' ? this.climateBody(climateRow) : this.houseTempBody(houseT,true),drawing('climate'),true),
-      energy:this.card('energy',available(energy) || flowHome != null,energyBody,'',true),
-      security:security.some(row=>!quiet(row)) || camCount > 0 || entranceRows.length > 0 || openings.length || alarmPanels.length || urgent.length ? this.card('security',urgent.length > 0 || open.length > 0 || securityGaps || unsecured.length > 0,securityBody,drawing('shield'),true) : '',
-      covers:cs ? this.card('covers',shadesOpen > 0,coversBody,drawing('blinds'),true) : '',
-      bins:binsVisible ? this.binHomeCard(binNext) : '',
-      football:this.tabVisible('football') ? this.footballHomeCard() : '',
-      shopping:this.todoHomeCard(),
-      calendar:this.tabVisible('calendar') ? this.calendarHomeCard() : '',
-      calendar_month:this.tabVisible('calendar') ? this.calendarMonthCard() : '',
+    const camCount = secConfig ? listOf(secConfig.cameras).length : security.filter(row=>row.domain === 'camera').length;
+    const securityCard = () => {
+      const alarmState = alarmCombined(alarmPanels);
+      const open = openings.filter(row=>openingReading(row) === 'open');
+      const missing = security.filter(row=>!available(row) && !quiet(row));
+      const entrances = entranceRows.filter(Boolean);
+      const entrancesMissing = entranceRows.some(row=>incompleteSecurityReading(entranceReading(row)));
+      missing.push(...entrances.filter(row=>incompleteSecurityReading(entranceReading(row)) && !missing.includes(row)));
+      const openingsMissing = openings.some(row=>incompleteSecurityReading(openingReading(row)));
+      const names = list => this.distinctNames(list).join(', ');
+      // jak w zakładce Ochrona: kamery i czujniki zamiast samej liczby encji
+      const sensorCount = security.filter(row=>row.domain === 'binary_sensor').length;
+      const securityCount = [camCount && plN(camCount,'kamera','kamery','kamer'),sensorCount && plN(sensorCount,'czujnik','czujniki','czujników')].filter(Boolean).join(' · ') || plN(security.length,'czujnik','czujniki','czujników');
+      const securityNote = urgent.length ? names(urgent) : openings.length ? openingSummary(openings,openingsMissing,names(open)) : securityCount;
+      const missingNote = missing.length ? `<small class="warn">${T('Brak odczytu')}: ${escapeHTML(this.distinctNames(missing).slice(0,3).join(', '))}${this.distinctNames(missing).length > 3 ? ` ${T('i {n} więcej',{n:this.distinctNames(missing).length - 3})}` : ''}</small>` : '';
+      const guard = this.row(secConfig?.guard);
+      const guardName = guard && available(guard) ? this.displayText(secConfig.guard_options?.[guard.state]?.name || guard.state) : '';
+      const unsecured = entrances.filter(row=>entranceReading(row) === 'open');
+      const alarmText = alarmState ? this.alarmLabel(alarmState,alarmPanels.filter(Boolean)) : '';
+      const securityGaps = entrancesMissing || openingsMissing || alarmPanels.some(row=>!available(row)) || Boolean(secConfig?.guard && !available(guard)) || missing.length > 0;
+      const securityValue = securityStatus({
+        alert:urgent.length,open:open.length,unsecured,guard:guardName,alarm:alarmText,entrances,missing:securityGaps,
+        fallback:security.length ? T('Spokój') : '—'
+      });
+      const lockNote = !unsecured.length || urgent.length ? '' : [[unsecured.filter(unlockedReading),'Odryglowane'],[unsecured.filter(row=>!unlockedReading(row)),'Otwarte']]
+        .filter(([list])=>list.length).map(([list,label])=>`<small class="warn">${T(label)}: ${escapeHTML(names(list))}</small>`).join('');
+      const alarmNote = alarmText && alarmState !== 'triggered' && alarmText !== securityValue ? `<small>${escapeHTML(`${T('Alarm')}: ${alarmText}`)}</small>` : '';
+      const securityBody = `<span class="value">${escapeHTML(securityValue)}</span><small>${escapeHTML(securityNote)}</small>${alarmNote}${lockNote}${missingNote}`;
+      return this.card('security',urgent.length > 0 || open.length > 0 || securityGaps || unsecured.length > 0,securityBody,drawing('shield'),true);
     };
-    const items = baseCards.map(({key})=>cards[key] ? {key,label:this.cardLabel(key),html:cards[key],on:homeCardOn(key),canShow:true} : null).filter(Boolean);
+    const coversCard = () => {
+      const shadesOpen = cs.list.filter(r=>r.state !== 'closed').length;
+      const coversBody = `<span class="value">${escapeHTML(cs.text.split(' · ').slice(1).join(' · ') || '—')}</span><small>${escapeHTML(T('{x} z {n}',{x:plN(shadesOpen,'otwarta','otwarte','otwartych'),n:cs.list.length}))}</small>
+        <div class="device-actions"><button class="mini" data-act="covers" data-cmd="open_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▲ ${T('Otwórz')}</button><button class="mini" data-act="covers" data-cmd="close_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▼ ${T('Zamknij')}</button></div>`;
+      return this.card('covers',shadesOpen > 0,coversBody,drawing('blinds'),true);
+    };
+    const footballTeam = this.tabVisible('football') && this.sportHomeTeam();
+    const todoLists = this.todoLists();
+    const renderCards = {
+      lights:lights.length && lightsCard,
+      climate:()=>this.card('climate',heating,houseT.mode === 'thermostat' ? this.climateBody(climateRow) : this.houseTempBody(houseT,true),drawing('climate'),true),
+      energy:energyCard,
+      security:(security.some(row=>!quiet(row)) || camCount > 0 || entranceRows.length > 0 || openings.length || alarmPanels.length || urgent.length) && securityCard,
+      covers:cs && coversCard,
+      bins:binsVisible && (()=>this.binHomeCard(binNext)),
+      football:footballTeam && (()=>this.footballHomeCard(footballTeam)),
+      shopping:todoLists.length && (()=>this.todoHomeCard(todoLists)),
+      calendar:calendarEvents.length && (()=>this.calendarHomeCard(calendarEvents)),
+      calendar_month:calendarVisible && this.calIds().length && (()=>this.calendarMonthCard()),
+    };
+    // Hidden cards only need metadata for the restore controls.
+    const items = baseCards.filter(({key})=>renderCards[key]).map(({key,on})=>({key,label:this.cardLabel(key),on}));
     const {visible,hidden} = this.resolveTabGroup('home',items,{includeAdd:true});
+    for (const item of visible) item.html ??= renderCards[item.key]();
     this.homeHidden = hidden;
     this.overviewCount = visible.length;
     // #211: a full-width card takes its own row, so it does not count for the number of columns
@@ -12985,8 +12999,7 @@ class AuraDomu extends HTMLElement {
     this.queue();
     if (this.editing?.type === 'todo') { delete this.signatures['.aura-dialog']; this.renderEditor(); }
   }
-  todoHomeCard() {
-    const lists = this.todoLists();
+  todoHomeCard(lists = this.todoLists()) {
     if (!lists.length) return '';
     const open = lists.flatMap(id=>this.todoItems(id).filter(x=>!x.done));
     const count = lists.reduce((n,id)=>{ const v = Number(this.row(id)?.state); return n + (Number.isFinite(v) ? v : 0); },0);
@@ -13028,8 +13041,7 @@ class AuraDomu extends HTMLElement {
     await this.call(`todo:${id}`,'todo',service,{entity_id:id,...data},'Nie udało się zmienić listy.');
     void this.loadTodo(id);
   }
-  footballHomeCard() {
-    const row = this.sportHomeTeam();
+  footballHomeCard(row = this.sportHomeTeam()) {
     if (!row) return '';
     const m = this.fbMatch(row), live = m.st === 'IN';
     const value = live ? (this.fbSpoil() || m.ts == null ? T('Na żywo') : `${m.ts} – ${m.os}`) : `${m.team.abbr} – ${m.opp.abbr}`;
@@ -13707,9 +13719,12 @@ class AuraDomu extends HTMLElement {
       .sort((a,b)=>a.k.localeCompare(b.k) || (a.allDay ? -1 : b.allDay ? 1 : a.t - b.t));
   }
   calColor(ev) { return /^#[0-9a-f]{3,8}$/i.test(String(ev.cal?.color || '')) ? ev.cal.color : CAL_COLORS[(ev.ci || 0) % CAL_COLORS.length]; }
+  calendarHomeEvents() {
+    const now = Date.now();
+    return (this.calEventsSorted() || []).filter(ev=>ev.allDay ? this.dayDiff(ev.k) >= 0 : ev.te > now);
+  }
   // karta „Kalendarz” na Domu: najbliższe wydarzenia z kalendarzy zakładki Kalendarz; bez wydarzeń karta się nie pokazuje
-  calendarHomeCard() {
-    const list = (this.calEventsSorted() || []).filter(ev=>ev.allDay ? this.dayDiff(ev.k) >= 0 : ev.te > Date.now());
+  calendarHomeCard(list = this.calendarHomeEvents()) {
     if (!list.length) return '';
     const now = Date.now(), hidden = this.hideCalendarDetails();
     const day = k => { const n = this.dayDiff(k); return n === 0 ? T('Dziś') : n === 1 ? T('Jutro') : cap(this.binDate(k,{weekday:'short',day:'numeric',month:'short'})); };
