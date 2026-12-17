@@ -493,6 +493,12 @@
       "weather-222.test.mjs",
       "settings-hero-size-293.test.mjs",
       "formatter-cache-286.test.mjs"
+    ],
+    "0.19.70 Aura-style popups; virtual devices shared grid and row controls; never-used buttons usable": [
+      "device-popup.test.mjs",
+      "virtual-devices-218.test.mjs",
+      "unknown-button.test.mjs",
+      "humidifier-controls-109.test.mjs"
     ]
   },
   "translationKeys": [
@@ -669,6 +675,21 @@
     "Pokazuje wilgotność i prędkość wiatru obok pogody na ekranie Domu, gdy encja pogody podaje te odczyty.",
     "Opady",
     "Odczuwalna",
-    "Porywy wiatru"
+    "Porywy wiatru",
+    "Ostatnia zmiana",
+    "Urządzenie jest niedostępne.",
+    "Brak położenia z GPS.",
+    "Ostatnia lokalizacja",
+    "Dokładność",
+    "Otwórz mapę",
+    "Pokaż mapę",
+    "Mapa ładuje się przez Home Assistant z OpenStreetMap.",
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.",
+    "Mapa jest chwilowo niedostępna.",
+    "Uruchom",
+    "Adres",
+    "Od kiedy",
+    "Ukryj niedostępne wiersze",
+    "Wybierz"
   ]
 }

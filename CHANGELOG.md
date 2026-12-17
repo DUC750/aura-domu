@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.19.70
+
+- PL: **Okienka w stylu Aury (#243):** stuknięcie w kafelek otwiera okienko Aury zamiast okna Home Assistant: zamki (drzwi z kłódką, odblokowanie dopiero po drugim stuknięciu), bramy, bramy garażowe i rolety z rysunkiem, kamery z podglądem na żywo, osoby z mapą (po „Pokaż mapę”), światła, przełączniki i czujniki z wykresem z 24 godzin. „Szczegóły w Home Assistant” w każdym okienku otwiera okno HA, a `popups: false` w YAML wraca do okien HA wszędzie. Termostaty, odtwarzacze, odkurzacze i alarmy zostają w oknie HA.
+- EN: **Aura-style popups (#243):** tapping a tile opens an Aura popup instead of the Home Assistant dialog: locks (a front door with a padlock, unlock only after a second tap), gates, garage doors and blinds with a drawing, cameras with a live view, people with a map (after "Show map"), lights, switches and sensors with a 24-hour chart. "Details in Home Assistant" in every popup opens the HA dialog, and `popups: false` in YAML switches back to the HA dialog everywhere. Thermostats, media players, vacuums and alarm panels keep the HA dialog.
+- PL: **Wirtualne urządzenia (#218):** w pokoju wirtualne urządzenia stoją w tej samej siatce co zwykłe. Niedostępne wiersze można ukryć, a wiersze z przełącznikiem, przyciskiem albo wyborem mają własne przyciski. Przycisk z włączonym potwierdzeniem działa dopiero po drugim stuknięciu.
+- EN: **Virtual devices (#218):** in a room, virtual devices share the grid with regular devices. Unavailable rows can be hidden, and rows with a switch, button or select get their own controls. A button with confirmation turned on works only after a second tap.
+- PL: **Nieużyte przyciski i sceny:** przycisk albo scena, których nikt jeszcze nie użył (stan „nieznany” w HA), nie są już pokazane jako niedostępne i działają.
+- EN: **Never-used buttons and scenes:** a button or scene that has never been used (state "unknown" in HA) is no longer shown as unavailable and works.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.69
 
 - PL: **Pogoda na Domu (#222):** w Ustawienia → Pogoda można włączyć wilgotność i wiatr obok pogody na ekranie Domu. Dni prognozy na zakładce Pogoda można rozwinąć i zobaczyć szczegóły (opady, odczuwalna temperatura, wiatr, porywy i inne), a stuknięcie dnia w prognozie na Domu otwiera go na zakładce Pogoda.
