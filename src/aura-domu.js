@@ -10379,8 +10379,8 @@ class AuraDomu extends HTMLElement {
   // czas zmiany: dziś sama godzina, wcześniej dzień i godzina
   popWhen(t) {
     if (!Number.isFinite(t)) return '';
-    const tz = this._hass?.config?.time_zone, day = d => new Intl.DateTimeFormat('en-CA',{timeZone:tz}).format(d);
-    return day(new Date(t)) === day(new Date()) ? this.time(t) : new Intl.DateTimeFormat(loc(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:tz}).format(t);
+    const tz = this._hass?.config?.time_zone, day = d => dtf('en-CA',{timeZone:tz}).format(d);
+    return day(new Date(t)) === day(new Date()) ? this.time(t) : dtf(loc(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:tz}).format(t);
   }
   popRows(info) {
     return info.length ? `<div class="device-rows pop-info">${info.map(([k,v,warn])=>`<div${warn ? ' data-warn="true"' : ''}><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`).join('')}</div>` : '';
