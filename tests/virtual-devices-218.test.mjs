@@ -188,3 +188,35 @@ test('virtual device rows render interactive controls for switch, button, input_
     {domain:'input_select',service:'select_option',data:{entity_id:'input_select.pool_schedule',option:'night'}},
   ]);
 });
+
+test('virtual device row buttons need a second tap when confirmation is on, like switches (#34, #226 review)', async () => {
+  const calls = [];
+  const {card,html} = setup({
+    calls,
+    devices:{[first]:{name:'Gate',room:'garden',icon:'water',status:'',rows:[
+      {entity:'button.gate_open',label:'Open gate'},
+      {entity:'switch.gate_relay',label:'Relay'},
+      {entity:'button.pool_calibrate',label:'Calibrate'},
+    ]}},
+    entities:[
+      {id:'button.gate_open',name:'Open gate',noRegistry:true,state:'unknown'},
+      {id:'switch.gate_relay',name:'Relay',noRegistry:true,state:'off'},
+      {id:'button.pool_calibrate',name:'Calibrate',noRegistry:true,state:'unknown'},
+    ],
+  });
+  // the same per-device setting as #34 (confirm: true in the device settings or confirm_toggles)
+  card.needsConfirm = id => ['button.gate_open','switch.gate_relay'].includes(id);
+  const body = roomHTML(card,html,'garden');
+  assert.match(body,/data-act="press" data-id="button\.gate_open" data-confirm="1"/);
+  assert.doesNotMatch(body,/data-id="button\.pool_calibrate" data-confirm/);
+  const press = id => card.click({target:{closest:sel=>sel === 'button' ? {dataset:{act:'press',id,confirm:'1'}} : null},preventDefault(){},stopPropagation(){}});
+  await card.toggle('switch.gate_relay');
+  press('button.gate_open');
+  await new Promise(resolve=>setTimeout(resolve,0));
+  assert.deepEqual(calls,[]);
+  assert.match(roomHTML(card,html,'garden'),/class="mini vrow-ctl arm" data-act="press" data-id="button\.gate_open" data-confirm="1" data-armed="1"/);
+  press('button.gate_open');
+  await new Promise(resolve=>setTimeout(resolve,0));
+  assert.deepEqual(JSON.parse(JSON.stringify(calls)),[{domain:'button',service:'press',data:{entity_id:'button.gate_open'}}]);
+  clearTimeout(card.lockArmTimer);
+});

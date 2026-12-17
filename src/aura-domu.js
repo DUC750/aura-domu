@@ -10836,7 +10836,9 @@ class AuraDomu extends HTMLElement {
           return `<div><span>${escapeHTML(rowLabel)}</span><button class="mini vrow-ctl" data-act="toggle" data-id="${escapeHTML(row.id)}" aria-pressed="${row.state === 'on'}" aria-label="${escapeHTML(`${rowLabel}: ${this.stateText(row)}`)}" ${preview || this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}${escapeHTML(this.stateText(row))}</button></div>`;
         }
         if (isBtn && rowAvailable) {
-          return `<div><span>${escapeHTML(rowLabel)}</span><button class="mini vrow-ctl" data-act="press" data-id="${escapeHTML(row.id)}" aria-label="${escapeHTML(`${rowLabel}: ${T('Start')}`)}" ${preview || this.pending.has(row.id) ? 'disabled' : ''}>${icon('arrow')}${escapeHTML(T('Start'))}</button></div>`;
+          // jak przy przełącznikach (#34): przycisk, np. otwierający bramę, z włączonym potwierdzeniem działa dopiero po drugim stuknięciu
+          const sure = this.needsConfirm(row.id);
+          return `<div><span>${escapeHTML(rowLabel)}</span><button class="mini vrow-ctl${sure && this.lockArm === `confirm:${row.id}` ? ' arm' : ''}" data-act="press" data-id="${escapeHTML(row.id)}"${sure ? this.confirmAttrs(row.id) : ''} aria-label="${escapeHTML(`${rowLabel}: ${T('Start')}`)}" ${preview || this.pending.has(row.id) ? 'disabled' : ''}>${icon('arrow')}${escapeHTML(T('Start'))}</button></div>`;
         }
         if (['select','input_select'].includes(row.domain) && rowAvailable && Array.isArray(row.attrs.options) && row.attrs.options.length) {
           const ctl = preview
