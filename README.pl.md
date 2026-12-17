@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.png">
+    <img src="docs/logo-light.png" alt="Aura domu logo" width="120" height="120">
+  </picture>
+</p>
+
 <h1 align="center">Aura domu</h1>
 
 <h3 align="center">Twój inteligentny dom. Pięknie połączony.</h3>
@@ -183,7 +190,7 @@ Marketplace i HACS same dodają zasób pulpitu i informują o nowych wersjach. J
 
 ### Ręcznie
 1. Pobierz `aura-domu.js` z [najnowszego wydania](../../releases/latest) i skopiuj do `/config/www/aura-domu.js`.
-2. **Ustawienia → Pulpity → ⋮ → Zasoby → Dodaj zasób**: `/local/aura-domu.js?v=0.19.62`, typ **Moduł JavaScript**.
+2. **Ustawienia → Pulpity → ⋮ → Zasoby → Dodaj zasób**: `/local/aura-domu.js?v=0.19.67`, typ **Moduł JavaScript**.
 3. Przy każdej aktualizacji zmień `?v=` na nowy numer — przeglądarka trzyma pliki z `/local` nawet 31 dni.
 
 ### Dodanie pulpitu
@@ -429,7 +436,7 @@ Kołem zębatym obok tytułu zakładki wybierz **Duży**, **Mały** lub **Ukryty
 
 **Ustawienia przetrwają aktualizację.** Ustawienia Aury (na koncie HA albo na tym ekranie) i YAML pulpitu zostają. Aktualizacja podmienia tylko `aura-domu.js`, więc nie zmieniaj tego pliku ręcznie: zmiany wpisuj w YAML albo w Ustawieniach.
 
-Przy instalacji przez Marketplace (dawniej HACS) zaktualizuj tam Aurę i odśwież pulpit. Przy instalacji ręcznej podmień plik modułu i zmień adres zasobu na `/local/aura-domu.js?v=0.19.62`. Zachowaj dotychczasowy YAML i ustawienia przeglądarki.
+Przy instalacji przez Marketplace (dawniej HACS) zaktualizuj tam Aurę i odśwież pulpit. Przy instalacji ręcznej podmień plik modułu i zmień adres zasobu na `/local/aura-domu.js?v=0.19.67`. Zachowaj dotychczasowy YAML i ustawienia przeglądarki.
 
 ### Pokój (`rooms[]`)
 | Opcja | Opis |

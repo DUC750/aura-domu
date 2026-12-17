@@ -1,5 +1,56 @@
 # Changelog
 
+## 0.19.67
+
+- PL: **Odstępy między sekcjami (#274):** na zakładce Sport kafelki pod główną kartą meczu mają znów odstęp, a na własnej zakładce różne rodzaje kafelków w jednej sekcji (np. alarm, kamery, paczki) nie stykają się już ze sobą.
+- EN: **Spacing between sections (#274):** on the Sport tab the cards under the main match card have a gap again, and on a custom tab different kinds of tiles in one section (for example alarm, cameras, parcels) no longer touch each other.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.66
+
+- PL: **Diagnostyka konfiguracji (#264):** w Ustawieniach jest nowa sekcja, która wyjaśnia, dlaczego brakuje pokoju albo urządzenia: puste pokoje, encje bez przypisanego obszaru, ukryte i niedostępne encje, encje bez automatycznego kafelka oraz niedostępne albo niezgodne źródła ustawione ręcznie. Można w niej szukać, a odnośniki prowadzą do właściwych ustawień. Sekcja niczego nie zmienia, tylko pokazuje.
+- EN: **Setup diagnostics (#264):** Settings has a new section that explains why a room or device is missing: empty rooms, entities without an area, hidden and unavailable entities, entities without an automatic tile, and unavailable or incompatible sources you set up yourself. You can search it, and links take you to the right settings. The section only shows information and changes nothing.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.65
+
+- PL: **Nowe logo:** obok napisu „Aura domu” jest teraz znak domku z kulą i orbitą, taki sam jak na stronie aura-domu.org. Napis zostaje także przy nawigacji z samymi ikonami.
+- EN: **New logo:** next to the "Aura domu" name there is now a house mark with an orb and an orbit, the same as on the aura-domu.org website. The name stays visible also in icon-only navigation.
+- PL: **Grupy głośników:** w odtwarzaczu można dołączać zgodne głośniki do grupy i je z niej usuwać. Wspólny suwak głośności zachowuje proporcje między głośnikami, a osobne suwaki zostają.
+- EN: **Speaker groups:** in the player you can add compatible speakers to a group and remove them. The group volume slider keeps the balance between speakers, and each speaker still has its own slider.
+- PL: **Kamery na Domu (#223):** w trybie Dostosuj → Dodaj kafelek można dodać kamerę na zakładkę Dom. Obraz działa tylko wtedy, gdy kafelek jest widoczny, i zatrzymuje się po przewinięciu, zmianie zakładki albo włączeniu wygaszacza.
+- EN: **Cameras on Home (#223):** in Customise → Add tile you can add a camera to the Home tab. The live view runs only while the tile is visible and stops when you scroll away, change tab or the screensaver starts.
+- PL: **Grupy i kolejność kafelków w pokojach:** w trybie Dostosuj można zmieniać kolejność kafelków w sekcjach pokoju (światła, gniazdka, klimat, rolety, czujniki i inne) i dodawać nagłówki grup. „Przywróć domyślne” cofa te zmiany dla danego pokoju.
+- EN: **Tile groups and order in rooms:** in Customise you can reorder tiles in room sections (lights, sockets, climate, covers, sensors and more) and add group headers. "Restore defaults" undoes these changes for that room.
+- PL: **Przewijanie po zamknięciu odtwarzacza (#242):** po zamknięciu odtwarzacza przewijanie strony i okien HA działa znowu normalnie.
+- EN: **Scrolling after closing the player (#242):** after closing the player, scrolling the page and HA dialogs works normally again.
+- PL: **Powitanie na kuli (#248):** długie powiadomienia na Domu nie ściskają już powitania na kuli.
+- EN: **Orb greeting (#248):** long notices on Home no longer squeeze the Orb greeting.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.64
+
+- PL: **Pilot TV w zasięgu na niskich ekranach:** w odtwarzaczu telewizora pilot jest teraz nad szczegółami odtwarzania, więc strzałki i OK są pod ręką także na niskich ekranach i telefonie trzymanym poziomo. Dodatkowe przyciski są w osobnych rzędach, a mała okładka zostaje.
+- EN: **TV remote within reach on short screens:** in the TV player the remote is now above the playback details, so the arrows and OK are within reach also on short screens and phones held sideways. Extra keys are in their own rows, and the small cover art stays.
+- PL: **Odtwarzacze na własnych zakładkach:** na własnej zakładce można teraz dodać kafelek odtwarzacza. To ta sama karta co na zakładce Multimedia i otwiera ten sam odtwarzacz.
+- EN: **Media players on custom tabs:** you can now add a media player tile to a custom tab. It is the same card as on the Media tab and opens the same player.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.63
+
+- PL: **Wspólna konfiguracja pulpitu (#247):** administrator może raz ustawić wygląd pulpitu, a wszyscy użytkownicy i urządzenia dostaną ten sam układ. Obejmuje Dom, menu, nazwy i widoczność encji, pokoje, sekcje Ochrony, domowników i własne zakładki. Szkic i podgląd są w Ustawieniach (tylko dla administratora), a włączenie wymaga osobnego potwierdzenia. Jest też kopia wspólnego układu do pliku i jej wczytanie, także z innego pulpitu. Ustawienia osobiste i ustawienia ekranu zostają bez zmian. Zapisany układ mogą odczytać wszystkie konta HA.
+- EN: **Shared dashboard configuration (#247):** an administrator can set up the dashboard once and every user and device gets the same layout. It covers Home, the menu, entity names and visibility, rooms, Security sections, household members and custom tabs. The draft and preview are in Settings (administrators only), and turning it on needs a separate confirmation. You can also save the shared layout to a file and load it, also from another dashboard. Personal and screen settings stay as they are. All HA accounts can read the saved layout.
+- PL: **Kafelki Paczki i Odjazdy na własnych zakładkach (#217):** na własnej zakładce można teraz dodać kafelek Paczki (przesyłki w drodze i do odbioru) albo Odjazdy (najbliższe odjazdy z czujników komunikacji).
+- EN: **Parcels and Departures tiles on custom tabs (#217):** you can now add a Parcels tile (parcels on the way and ready for pickup) or a Departures tile (next departures from transport sensors) to a custom tab.
+- PL: **„Wyczyść zakładkę”:** na własnej zakładce przycisk „Przywróć domyślne” nazywa się teraz „Wyczyść zakładkę”, bo usuwa wszystkie kafelki i grupy z tej zakładki.
+- EN: **"Clear tab":** on a custom tab the "Restore defaults" button is now called "Clear tab", because it removes all tiles and groups from that tab.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.62
 
 - PL: **Przyciski odtwarzacza w jednym rzędzie (#246):** od 0.19.60 przyciski na karcie odtwarzacza na zakładce Multimedia układały się w kolumny. Teraz odtwarzanie jest znów po lewej, a głośność i zasilanie po prawej.

@@ -8,13 +8,27 @@
 </head>
 <body>
 <div id="host"></div>
+<script>
+// ?at=HH:MM: zegar demo startuje dziś o tej godzinie i dalej tyka (stała pora na zrzutach do README i strony)
+(() => {
+  const m = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(new URLSearchParams(location.search).get('at') || '');
+  if (!m) return;
+  const Real = Date, t = new Real(); t.setHours(+m[1], +m[2], 0, 0);
+  const off = t.getTime() - Real.now();
+  window.demoShot = true;
+  window.Date = class extends Real {
+    constructor(...a) { if (a.length) super(...a); else super(Real.now() + off); }
+    static now() { return Real.now() + off; }
+  };
+})();
+</script>
 <script type="module">
 // Demo Aura domu: wymyślony dom, bez Home Assistanta. Przyciski zmieniają stan tylko w przeglądarce.
 const q = new URLSearchParams(location.search);
 // ?theme=light|dark ustawia motyw tylko dla tej strony (bez zapisu, żeby kilka ramek demo mogło mieć różne motywy)
 const forcedTheme = ['light', 'dark'].includes(q.get('theme')) ? q.get('theme') : null;
 if ((forcedTheme || localStorage.getItem('aura-domu:theme')) === 'dark') document.body.classList.add('dark');
-await import(q.get('src') || '../dist/aura-domu.js?v=0.19.62');
+await import(q.get('src') || '../dist/aura-domu.js?v=0.19.67');
 await import('./mdi-demo.js');
 
 const now = Date.now(), H = 3600e3, D = 864e5;
@@ -317,7 +331,7 @@ const config = {
   pets: ['device_tracker.mruczek', 'binary_sensor.burek'],
   air_quality: {entities: ['sensor.stacja_aqi', 'sensor.stacja_pm2_5', 'sensor.stacja_pm10', 'sensor.stacja_no2', 'sensor.stacja_o3', 'sensor.stacja_so2']},
   notices: q.has('own_notices') ? ['sensor.moje_komunikaty'] : undefined,
-  bins: {types: {czarny: L('odpady zmieszane', 'general waste'), 'brązowy': L('bio', 'food & garden'), zielony: L('recykling', 'recycling')}, ...(q.get('bins_until') ? {today_until: q.get('bins_until')} : {})},
+  bins: {...(q.get('bins') === 'tab' ? {own_tab: true} : {}), types: {czarny: L('odpady zmieszane', 'general waste'), 'brązowy': L('bio', 'food & garden'), zielony: L('recykling', 'recycling')}, ...(q.get('bins_until') ? {today_until: q.get('bins_until')} : {})},
 };
 
 const notice = {
@@ -425,6 +439,8 @@ async function localize() {
     document.documentElement.lang = lang;
     el.hass = hass;
     if (!el.isConnected) document.getElementById('host').append(el);
+    // zrzuty (?at=): pasek zakładek przewija się od razu, bo płynne przewijanie nie kończy się w Chrome bez okna
+    if (globalThis.demoShot && el.shadowRoot && !el.shadowRoot.querySelector('#demo-shot')) el.shadowRoot.append(Object.assign(document.createElement('style'), {id: 'demo-shot', textContent: '.nav{scroll-behavior:auto!important}'}));
   } else pending = null;
   if (el.$('.top-right [data-pick=lang]')) return;
   const picker = el.pickOptions('lang');
