@@ -194,10 +194,13 @@ Od Home Assistant 2026.11 HACS jest wbudowany w Home Assistant jako **Marketplac
 
 Marketplace i HACS same dodają zasób pulpitu i informują o nowych wersjach. Jeśli zasoby pulpitu masz w YAML, dopisz linię zasobu, którą pokaże okno instalacji. Aura była już zainstalowana przez HACS? Po aktualizacji Home Assistant do 2026.11 Marketplace przejmuje ją razem z zasobem, więc nie trzeba nic instalować od nowa. Jeśli Aura była wcześniej dodana jako repozytorium niestandardowe, ten wpis można usunąć, bo Aura domu jest na domyślnej liście. Więcej: [Marketplace w dokumentacji Home Assistant](https://www.home-assistant.io/integrations/marketplace/) (po angielsku).
 
+Marketplace i HACS instalują ilustracje nagłówków obok modułu. Aura wczytuje je po wyświetleniu odpowiedniej zakładki.
+
 ### Ręcznie
 1. Pobierz `aura-domu.js` z [najnowszego wydania](../../releases/latest) i skopiuj do `/config/www/aura-domu.js`.
 2. **Ustawienia → Pulpity → ⋮ → Zasoby → Dodaj zasób**: `/local/aura-domu.js?v=0.19.70`, typ **Moduł JavaScript**.
-3. Przy każdej aktualizacji zmień `?v=` na nowy numer — przeglądarka trzyma pliki z `/local` nawet 31 dni.
+3. Aby wyświetlać wbudowane ilustracje nagłówków, pobierz wszystkie pliki `header-*.webp` z tego samego wydania do `/config/www/img/`. Sam moduł również działa i wyświetla grafikę zastępczą w miejscu każdej brakującej ilustracji.
+4. Przy każdej aktualizacji zmień `?v=` na nowy numer — przeglądarka trzyma pliki z `/local` nawet 31 dni.
 
 ### Dodanie pulpitu
 1. **Ustawienia → Pulpity → Dodaj pulpit → Nowy pulpit od zera**, np. „Dom”.
@@ -440,9 +443,9 @@ Zakładka Pogoda sama znajduje stację jakości powietrza: GIOŚ, Airly, Nettigo
 ### Ilustracje zakładek i piktogramy pokojów
 Kołem zębatym obok tytułu zakładki wybierz **Duży**, **Mały** lub **Ukryty**. Wybór zapisuje się na tym ekranie osobno dla każdej zakładki. **Ochrona → Dostosuj** ma osobną opcję ilustracji. Brak odczytu w Ochronie jest oznaczony jako niepełne dane. Piktogram pokoju dobierany jest według nazwy.
 
-**Ustawienia przetrwają aktualizację.** Ustawienia Aury (na koncie HA albo na tym ekranie) i YAML pulpitu zostają. Aktualizacja podmienia tylko `aura-domu.js`, więc nie zmieniaj tego pliku ręcznie: zmiany wpisuj w YAML albo w Ustawieniach.
+**Ustawienia przetrwają aktualizację.** Ustawienia Aury (na koncie HA albo na tym ekranie) i YAML pulpitu zostają. Własne zmiany zapisuj w YAML albo w Ustawieniach.
 
-Przy instalacji przez Marketplace (dawniej HACS) zaktualizuj tam Aurę i odśwież pulpit. Przy instalacji ręcznej podmień plik modułu i zmień adres zasobu na `/local/aura-domu.js?v=0.19.70`. Zachowaj dotychczasowy YAML i ustawienia przeglądarki.
+Przy instalacji przez Marketplace (dawniej HACS) zaktualizuj tam Aurę i odśwież pulpit. Przy instalacji ręcznej podmień plik modułu i zmień adres zasobu na `/local/aura-domu.js?v=0.19.70`. Jeśli zainstalowano ilustracje nagłówków, skopiuj pliki z nowego wydania do `/config/www/img/`. Zachowaj dotychczasowy YAML i ustawienia przeglądarki.
 
 ### Pokój (`rooms[]`)
 | Opcja | Opis |
