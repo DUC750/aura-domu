@@ -26,6 +26,20 @@ const AURA_CSS = `
 .settings-top{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
 .settings-side{display:grid;gap:16px}.settings-top.solo{grid-template-columns:minmax(0,1fr)}.settings-bottom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.settings-bottom .tile{min-height:0}
 .settings-top .tile{min-height:0}
+.settings-layout .tile.settings-language{min-width:0;min-height:0;padding:10px 14px}
+.settings-language .card-body{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;min-width:0;gap:4px 16px}
+.settings-language-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+#settings .tile.settings-language .pick{max-width:100%;min-width:0;min-height:44px}
+#settings .tile.settings-language .settings-language-row .set-label{margin:0}
+.settings-language-row .pick span{min-width:0;overflow-wrap:anywhere}
+.settings-language :is(.language-manager[open],p[role=status]){flex-basis:100%}
+.settings-language .language-manager summary{display:list-item;width:fit-content;max-width:100%;min-height:44px;padding-block:12px;box-sizing:border-box;cursor:pointer;color:var(--ink);overflow-wrap:anywhere}
+.settings-language :is(summary,.pick){scroll-margin-top:calc(var(--header-height,0px) + 82px)}
+.settings-language .language-manager .f1-row{display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.settings-language .language-manager .f1-row>span{min-width:0;overflow-wrap:anywhere}
+.settings-language .language-manager .mini{min-height:44px}
+.settings-language progress{width:3rem;height:.55rem;vertical-align:middle;accent-color:var(--accent)}
+
 .settings-layout [data-settings-section]{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;scroll-margin-block-start:calc(var(--header-height,0px) + 80px)}
 .settings-sec-head{display:flex;align-items:center;gap:9px;font-weight:500;font-size:21px;letter-spacing:-.04em;margin:4px 0 -2px}
 .settings-fold-body{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
@@ -2257,6 +2271,27 @@ const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
 const langName = code => LANGUAGE_CATALOG?.find(entry=>entry.code === code)?.name || ({pl:'Polski',en:'English'})[code] || I18N[code]?.name || code;
 const languageDownloads = new Map();
+const languageSettingsLabels = {
+  pl:['Zarządzaj innymi językami','Instalowanie…','Aura używa angielskiego.'],
+  en:['Manage more languages','Installing…','Aura is using English.'],
+  cs:['Spravovat další jazyky','Instalace…','Aura používá angličtinu.'],
+  da:['Administrer flere sprog','Installerer…','Aura bruger engelsk.'],
+  de:['Weitere Sprachen verwalten','Wird installiert …','Aura verwendet Englisch.'],
+  el:['Διαχείριση άλλων γλωσσών','Εγκατάσταση…','Το Aura χρησιμοποιεί αγγλικά.'],
+  es:['Gestionar más idiomas','Instalando…','Aura usa inglés.'],
+  fr:['Gérer d’autres langues','Installation…','Aura utilise l’anglais.'],
+  hu:['További nyelvek kezelése','Telepítés folyamatban…','Az Aura angolul jelenik meg.'],
+  it:['Gestisci altre lingue','Installazione in corso…','Aura usa l’inglese.'],
+  nl:['Meer talen beheren','Bezig met installeren…','Aura gebruikt Engels.'],
+  pt:['Gerir mais idiomas','A instalar…','A Aura usa inglês.'],
+  ro:['Gestionează alte limbi','Se instalează…','Aura folosește limba engleză.'],
+  ru:['Управление другими языками','Установка…','Aura использует английский язык.'],
+  sk:['Spravovať ďalšie jazyky','Inštaluje sa…','Aura používa angličtinu.'],
+  sv:['Hantera fler språk','Installerar…','Aura använder engelska.'],
+  th:['จัดการภาษาเพิ่มเติม','กำลังติดตั้ง…','Aura กำลังใช้ภาษาอังกฤษ'],
+  uk:['Керувати іншими мовами','Установлення…','Aura використовує англійську мову.'],
+};
+
 const languageCacheKey = code => 'aura-domu:language:' + code;
 const languageStatusKey = code => 'aura-domu:language-installed:' + code;
 function removeCachedLanguage(code) {
@@ -4107,6 +4142,13 @@ class AuraDomu extends HTMLElement {
     try { localStorage.removeItem('aura-domu:lang'); } catch {}
     this.applyLang();
   }
+  preferredLanguage(want) {
+    const src = want !== 'auto' ? want : this._hass?.locale?.language || this._hass?.language ||
+      (LANGUAGE_CATALOG && !this._hass ? 'en' : navigator.language || 'en');
+    const code = String(src).toLowerCase().replaceAll('_','-');
+    const codes = langCodes();
+    return codes.find(k=>code === k) || codes.find(k=>code.startsWith(k+'-')) || 'en';
+  }
   applyLang() {
     const pref = this.langPref();
     const want = pref !== 'auto' ? pref : String(this.config?.language || 'auto').toLowerCase();
@@ -4125,14 +4167,11 @@ class AuraDomu extends HTMLElement {
       }
       return;
     }
-    const src = want !== 'auto' ? want : this._hass?.locale?.language || this._hass?.language ||
-      (LANGUAGE_CATALOG && !this._hass ? 'en' : navigator.language || 'en');
-    const code = String(src).toLowerCase().replaceAll('_','-');
-    const codes = langCodes();
-    const lang = codes.find(k=>code === k) || codes.find(k=>code.startsWith(k+'-')) || 'en';
+    const lang = this.preferredLanguage(want);
     if (lang === this.requestedLang) return;
     this.requestedLang = lang;
     this.languageError = '';
+    this.languageFallback = false;
     const entry = LANGUAGE_CATALOG?.find(item=>item.code === lang);
     if (!entry?.filename || Object.hasOwn(I18N,lang)) {
       this.languageTask = null;
@@ -4146,7 +4185,7 @@ class AuraDomu extends HTMLElement {
     },()=>{
       if (this.requestedLang === lang) {
         this.showLanguage('en');
-        this.reportLanguageFailure(entry);
+        this.reportLanguageFailure(entry,true);
       }
     });
   }
@@ -4164,18 +4203,33 @@ class AuraDomu extends HTMLElement {
     }
   }
 
-  reportLanguageFailure(entry) {
+  languageErrorMessage() {
+    if (!this.languageError) return '';
+    const error = T('Nie udało się wczytać języka: {name}.',{name:this.languageError});
+    if (!this.languageFallback) return error;
+    const fallback = languageSettingsLabels[LANG]?.[2] || T('Brak pliku języka lub połączenia. Aura używa angielskiego.');
+    return error+' '+fallback;
+  }
+  reportLanguageFailure(entry,fallback = false) {
     this.languageError = entry.name;
+    this.languageFallback = fallback;
     setLang(this.lang || 'en');
-    if (this.$('.toast')) this.toast(T('Nie udało się wczytać języka: {name}.',{name:entry.name}));
+    if (this.$('.toast')) this.toast(this.languageErrorMessage());
     this.queue();
   }
   async manageLanguage(action,code) {
     const entry = LANGUAGE_CATALOG?.find(item=>item.code === code && item.filename);
     if (!entry || languageDownloads.has(code)) return;
     this.languageError = '';
+    this.languageFallback = false;
     if (action === 'language-remove') {
       removeCachedLanguage(code);
+      if ([this.lang,this.requestedLang,this.langPref()].includes(code)) {
+        const automatic = this.preferredLanguage(String(this.config?.language || 'auto').toLowerCase());
+        const alternative = LANGUAGE_CATALOG.find(item=>item.code === automatic);
+        const useAutomatic = automatic !== code && alternative && languageInstalled(alternative);
+        this.setLangPref(useAutomatic ? 'auto' : 'en');
+      }
     } else {
       const task = loadLanguage(entry);
       this.queue();
@@ -4186,18 +4240,25 @@ class AuraDomu extends HTMLElement {
     }
     this.queue();
   }
+  rememberLanguageManager(details) {
+    this.languageManagerOpen = details.open;
+  }
   renderLanguageSettings() {
-    const catalog = LANGUAGE_CATALOG || [];
-    const rows = catalog.map(entry=>{
+    const [manage,installing] = languageSettingsLabels[LANG] || languageSettingsLabels.en;
+    const rows = (LANGUAGE_CATALOG || []).map(entry=>{
       const {code,name,filename} = entry;
-      const installed = languageInstalled(entry);
+      const installed = languageInstalled(entry), busy = languageDownloads.has(code);
       const action = installed ? 'remove' : 'install';
       const label = T(installed ? 'Usuń' : 'Zainstaluj');
-      return `<div class="f1-row"><span><b>${escapeHTML(name)}</b> <small>${escapeHTML(T(installed ? 'Zainstalowany' : 'Niezainstalowany'))}</small></span>
-        ${filename ? `<button class="mini" data-act="language-${action}" data-val="${escapeHTML(code)}" aria-label="${escapeHTML(label+' · '+name)}"${languageDownloads.has(code) ? ' disabled' : ''}>${escapeHTML(label)}</button>` : ''}</div>`;
+      return `<div class="f1-row"><span><b>${escapeHTML(name)}</b> <small>${busy ? `${escapeHTML(installing)} <progress aria-hidden="true"></progress>` : escapeHTML(T(installed ? 'Zainstalowany' : 'Niezainstalowany'))}</small></span>
+        ${filename ? `<button class="mini" data-act="language-${action}" data-val="${escapeHTML(code)}" aria-label="${escapeHTML(label+' · '+name)}"${busy ? ' disabled' : ''}>${escapeHTML(label)}</button>` : ''}</div>`;
     }).join('');
-    const error = this.languageError ? `<p class="note-line" role="status">${escapeHTML(T('Nie udało się wczytać języka: {name}.',{name:this.languageError}))} ${this.lang === 'en' && this.requestedLang !== 'en' ? escapeHTML(T('Brak pliku języka lub połączenia. Aura używa angielskiego.')) : ''}</p>` : '';
-    return `<article class="tile wide-tile"><div class="card-body"><p class="note-line set-label">${T('Język')}</p>${this.pickButton('lang','lang-pick')}${error}<div class="card-list">${rows}</div></div></article>`;
+    const error = this.languageErrorMessage();
+    return `<article class="tile wide-tile settings-language" aria-label="${escapeHTML(T('Języki'))}"><div class="card-body">
+      <div class="settings-language-row"><p class="note-line set-label">${escapeHTML(T('Język'))}</p>${this.pickButton('lang','lang-pick')}</div>
+      ${error ? `<p class="note-line" role="status">${escapeHTML(error)}</p>` : ''}
+      ${rows ? `<details class="language-manager"${this.languageManagerOpen ? ' open' : ''}><summary>${escapeHTML(manage)}</summary><div class="card-list">${rows}</div></details>` : ''}
+    </div></article>`;
   }
 
   connectedCallback() {
@@ -5616,6 +5677,10 @@ class AuraDomu extends HTMLElement {
     }, true);
     this.root.addEventListener('toggle', ev => {
       const fold = ev.target;
+      if (fold?.matches?.('details.language-manager')) {
+        this.rememberLanguageManager(fold);
+        return;
+      }
       if (!fold?.matches?.('details.settings-fold') || this.setQuery) return;
       const set = this.setOpen || (this.setOpen = new Set());
       if (fold.open) set.add(fold.dataset.fold); else set.delete(fold.dataset.fold);
@@ -5627,7 +5692,13 @@ class AuraDomu extends HTMLElement {
       if (!ev.target.matches?.('.set-search')) return;
       if (ev.key === 'Escape' && ev.target.value) { ev.preventDefault(); ev.stopPropagation(); ev.target.value = ''; this.setQuery = ''; this.applySettingsSearch(); }
       // Enter: zur ersten passenden Kachel
-      if (ev.key === 'Enter') { ev.preventDefault(); this.$('#settings-body article.tile:not(.search-miss)')?.scrollIntoView({block:'start',behavior:'smooth'}); }
+      if (ev.key === 'Enter') {
+        ev.preventDefault();
+        const tile = this.$('#settings-body article.tile:not(.search-miss)');
+        const picker = tile?.querySelector('.lang-pick');
+        picker?.focus({preventScroll:true});
+        (picker || tile)?.scrollIntoView({block:'start',behavior:'smooth'});
+      }
     });
     this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); if (this.editing?.type === 'devpop') { this.$('.aura-dialog').querySelectorAll('iframe').forEach(f=>f.remove()); this.disarm(); } this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
     this.$('.aura-dialog').addEventListener('cancel',ev=>{ if (this.editing?.saving) ev.preventDefault(); });
@@ -6104,7 +6175,12 @@ class AuraDomu extends HTMLElement {
       if (!list.length) return null;
       return {title:this.labelFor(sel),value:list.includes(sel.state) ? sel.state : '',options:[...(list.includes(sel.state) ? [] : [['',T('Wybierz')]]),...list.map(o=>[o,this.programLabel(sel,o)])]};
     }
-    if (kind === 'lang') return {title:T('Język'),value:this.langPref(),options:[['auto',T('Jak w Home Assistant')],...langCodes().map(k=>[k,langName(k)])]};
+    if (kind === 'lang') {
+      const installed = LANGUAGE_CATALOG?.filter(languageInstalled).map(entry=>entry.code) || langCodes();
+      const pref = this.langPref();
+      const value = installed.includes(pref) ? pref : pref === 'auto' ? 'auto' : 'en';
+      return {title:T('Język'),value,clearCurrent:pref !== value,options:[['auto',T('Jak w Home Assistant')],...installed.map(code=>[code,langName(code)])]};
+    }
     if (kind === 'player_choice') {
       const player = this.player, row = player && this.playerRow(player.id);
       if (!row) return null;
@@ -16042,7 +16118,7 @@ class AuraDomu extends HTMLElement {
       advanced:[`${T('Twoje zmiany')}: ${own}`]
     };
     const state = key => (states[key] || []).filter(Boolean).join(' · ');
-    const appearance = `${this.renderSharedDashboardSettings()}<div class="settings-top${calendarTile ? '' : ' solo'}">${screen}${calendarTile ? `<div class="settings-side">${calendarTile}</div>` : ''}</div>${menuTile}${saverTile}${tabs}`;
+    const appearance = `${this.renderLanguageSettings()}${this.renderSharedDashboardSettings()}<div class="settings-top${calendarTile ? '' : ' solo'}">${screen}${calendarTile ? `<div class="settings-side">${calendarTile}</div>` : ''}</div>${menuTile}${saverTile}${tabs}`;
     const homeSec = `${homeTile}${noticeTile}${homeData}${peopleTile}${calsTile}${binsTile}${weatherTile}${roomTile}${this.homeTypeTile()}`;
     const heatingSec = `${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}`;
     const addSecurityAction = this.tabAvailable('security') ? '' : this.securityActionAddButton();
@@ -16055,7 +16131,6 @@ class AuraDomu extends HTMLElement {
         <button class="mini" data-act="setup-settings" data-val="devices">${escapeHTML(T('Urządzenia'))}</button></div>`);
     const settingsHTML = `<div class="cards settings-layout">
       ${section('appearance','Wygląd','sun',appearance,state('appearance'))}
-      ${section('languages','Języki','settings',this.renderLanguageSettings(),langNow)}
       ${section('home','Dom','home',homeSec,state('home'))}
       ${section('energy','Energia','bolt',`${energyTile}${priceTile}${peakTile}${this.pvForecastSettings()}`,state('energy'))}
       ${section('heating','Ogrzewanie','fire',heatingSec)}
@@ -16100,9 +16175,9 @@ class AuraDomu extends HTMLElement {
     const text = el => {
       if (!el) return '';
       const copy = el.cloneNode(true);
-      copy.querySelectorAll('.dev-list,.setup-diagnostic-results,svg').forEach(x=>x.remove());
+      copy.querySelectorAll('.dev-list,.setup-diagnostic-results,.language-manager .card-list,svg').forEach(x=>x.remove());
       const extra = [...copy.querySelectorAll('[aria-label],[title],[placeholder]')].map(x=>[x.getAttribute('aria-label'),x.getAttribute('title'),x.getAttribute('placeholder')].join(' '));
-      return norm(`${copy.textContent} ${extra.join(' ')}`);
+      return norm(`${copy.textContent} ${copy.getAttribute?.('aria-label') || ''} ${extra.join(' ')}`);
     };
     const hit = el => { const t = text(el); return words.every(w=>t.includes(w)); };
     layout.classList.toggle('searching',on);

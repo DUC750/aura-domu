@@ -30,7 +30,7 @@ const labels = body => [...body.matchAll(/<span class="label">(?:<svg[\s\S]*?<\/
 test('Ustawienia: każda sekcja to zwinięty <details>, nagłówek h2 w <summary> i krótki stan', () => {
   const {render} = setup();
   const secs = sections(render());
-  assert.deepEqual(Object.keys(secs), ['appearance', 'languages', 'home', 'energy', 'heating', 'devices', 'diagnostics', 'advanced']);
+  assert.deepEqual(Object.keys(secs), ['appearance', 'home', 'energy', 'heating', 'devices', 'diagnostics', 'advanced']);
   for (const [key, body] of Object.entries(secs)) {
     assert.match(body, new RegExp(`^<details class="settings-fold" data-fold="${key}"><summary class="settings-sum"><h2 class="settings-sec-head" id="set-sec-${key}">`), key);
   }
@@ -72,7 +72,7 @@ test('Ustawienia: trzy duże kafelki podzielone w tych samych sekcjach, wszystki
   const tileOf = (body, name) => body.split('<article').find(t => t.includes(`${name}</span>`)) || '';
   const screen = tileOf(secs.appearance, 'Ten ekran'), menu = tileOf(secs.appearance, 'Menu i ekran Domu'), saver = tileOf(secs.appearance, 'Wygaszacz i animacje');
   for (const act of ['theme-mode', 'clock-mode', 'kiosk-mode', 'screen-scale', 'screen-reset']) assert.match(screen, new RegExp(act), act);
-  assert.match(secs.languages, /lang-pick/);
+  assert.match(secs.appearance, /settings-language[\s\S]*lang-pick/);
   for (const act of ['nav-mode', 'nav-style', 'room-menu', 'header-mode', 'home-cols']) assert.match(menu, new RegExp(act), act);
   for (const act of ['anim-mode', 'saver-time', 'saver-style', 'saver-test']) assert.match(saver, new RegExp(act), act);
   const home = tileOf(secs.home, 'Dom i domownicy'), people = tileOf(secs.home, 'Osoby'), cals = tileOf(secs.home, 'Kalendarze'), bins = tileOf(secs.home, 'Kosze'), weather = tileOf(secs.home, 'Pogoda');

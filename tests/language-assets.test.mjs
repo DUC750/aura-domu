@@ -57,21 +57,57 @@ test('missing or invalid language assets leave English active', async () => {
   }
 });
 
-test('an account language stays selected after removal and reload', async () => {
-  const {card,storage} = start('en');
+test('the language picker lists only installed languages after Automatic', async () => {
+  const {card,calls} = start('en');
+  const options = () => Array.from(card.pickOptions('lang').options,([code])=>code);
+  assert.deepEqual(options(),['auto','pl','en']);
+  assert.deepEqual(calls,[]);
+  await card.manageLanguage('language-install','fr');
+  assert.deepEqual(options(),['auto','pl','en','fr']);
+  assert.equal(card.lang,'en');
+  assert.equal(calls.length,1);
+  await card.manageLanguage('language-remove','fr');
+  assert.deepEqual(options(),['auto','pl','en']);
+});
+
+test('the language manager is collapsed initially and respects opening and closing', () => {
+  const {card,calls} = start('en');
+  const markup = () => card.renderLanguageSettings();
+  assert.match(markup(),/<details class="language-manager"><summary>Manage more languages/);
+  card.rememberLanguageManager({open:true});
+  assert.match(markup(),/<details class="language-manager" open>/);
+  card.rememberLanguageManager({open:false});
+  assert.match(markup(),/<details class="language-manager">/);
+  assert.deepEqual(calls,[]);
+});
+
+test('removing the selected language chooses Automatic when the profile language is installed', async () => {
+  const {card,storage} = start('pl');
   card.setLangPref('fr');
   await card.languageTask;
   await card.manageLanguage('language-remove','fr');
-  assert.equal(card.langPref(),'fr');
-  assert.equal(card.lang,'fr');
+  assert.equal(card.langPref(),'auto');
+  assert.equal(card.pickOptions('lang').value,'auto');
+  assert.equal(card.lang,'pl');
   assert(!storage.has('aura-domu:language:fr'));
   clearTimeout(card.prefsTimer);
 
-  const next = start('en',{storage,missing:true});
-  await next.card.languageTask;
-  assert.equal(next.card.langPref(),'fr');
-  assert.equal(next.card.lang,'en');
-  assert.equal(next.calls.length,1);
+  const next = start('pl',{storage,missing:true});
+  assert.equal(next.card.langPref(),'auto');
+  assert.equal(next.card.lang,'pl');
+  assert.deepEqual(next.calls,[]);
+});
+
+test('removing the active profile language selects English without reinstalling it', async () => {
+  const {card,calls} = start('fr');
+  await card.languageTask;
+  await card.manageLanguage('language-remove','fr');
+  assert.equal(card.langPref(),'en');
+  assert.equal(card.pickOptions('lang').value,'en');
+  assert.equal(card.lang,'en');
+  card.applyLang();
+  assert.equal(calls.length,1);
+  clearTimeout(card.prefsTimer);
 });
 
 test('catalog lists all built-in and external languages with matching content hashes', () => {
