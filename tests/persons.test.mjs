@@ -213,8 +213,13 @@ test('preferred devices are deduplicated and restricted to a person’s eligible
   assert.match(picker.options[2][1],/Work <phone>.*37 %.*Standort verfügbar/);
   assert.doesNotMatch(picker.options[2][1],/Work street|Work town/);
   const html = renderPeople(c)['#persons-body'];
-  assert.match(html,/data-pick="person-device" data-id="person\.anna"/);
-  assert.doesNotMatch(html,/data-pick="person-device" data-id="person\.ben"|Work street|Musterstraße/);
+  assert.doesNotMatch(html,/data-pick="person-device"|Work street|Musterstraße/,'preferred device picker lives in Settings -> People, not on the person tile');
+  const settingsHtml = {};
+  c.setHTML = (key,value) => { settingsHtml[key] = value; };
+  c.renderSettings([], []);
+  const settingsOut = Object.values(settingsHtml).join('');
+  assert.match(settingsOut,/Anna – .*data-pick="person-device" data-id="person\.anna"/);
+  assert.doesNotMatch(settingsOut,/data-pick="person-device" data-id="person\.ben"/);
   const noTracker = preferredCard(phone(),{persons:[{entity:'person.ben'}]});
   noTracker.hass = {...noTracker._hass,states:{...noTracker._hass.states,'person.ben':st('person.ben','not_home')}};
   assert.equal(noTracker.personCards()[0].tracker,'');

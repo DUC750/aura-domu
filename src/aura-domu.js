@@ -10360,11 +10360,6 @@ class AuraDomu extends HTMLElement {
     const since = this.config?.persons_since === true ? this.personSince(row) : '';
     const head = `<button class="person-head" data-act="details" data-id="${escapeHTML(row.id)}" title="${escapeHTML(row.id)}"><span class="entity-icon person-ava">${ava}</span><span class="person-txt"><span class="person-name">${escapeHTML(p.name)}</span></span></button>`;
     const lines = [];
-    if (p.devicePicker) {
-      const title = T('Preferowane urządzenie');
-      const choice = p.selectedDevice ? this.personDeviceName(p.selectedDevice) : T('Automatycznie');
-      lines.push(`<button class="person-line" data-act="pick" data-pick="person-device" data-id="${escapeHTML(row.id)}" aria-haspopup="dialog" aria-label="${escapeHTML(`${title}: ${choice}`)}">${icon('device')}<span class="pl-txt"><b>${escapeHTML(title)}</b><small>${escapeHTML(choice)}</small></span></button>`);
-    }
     const bat = this.personBattery(p);
     if (bat) {
       const pct = Math.max(0,Math.min(100,bat.pct)), level = pct <= 15 ? 'low' : pct <= 35 ? 'mid' : 'ok', charging = this.personCharging(p);
@@ -15188,9 +15183,15 @@ class AuraDomu extends HTMLElement {
       ${line('Listy zakupów',names(strList(U.todo_lists),entLabel,'Wszystkie listy z Home Assistant'),pickBtn('todo_lists',T('Wybierz listy')))}
       ${line('Powitanie',T('Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.'),pickBtn('greeting_entity',single('greeting_entity')))}
       ${line('Duża liczba na kafelku Energia',T('Np. pobór z sieci zamiast poboru domu. Wykres pod liczbą pokazuje ten sam czujnik.'),pickBtn('energy_tile',single('energy_tile')))}</div></article>`;
+    const personDeviceLines = this.personCards().filter(p=>p.devicePicker).map(p=>{
+      const choice = p.selectedDevice ? this.personDeviceName(p.selectedDevice) : T('Automatycznie');
+      const heading = `${p.name} – ${T('Preferowane urządzenie')}`;
+      return `<div class="ui-pref"><p>${escapeHTML(heading)}</p><button class="mini" data-act="pick" data-pick="person-device" data-id="${escapeHTML(p.row.id)}" aria-haspopup="dialog" aria-label="${escapeHTML(`${heading}: ${choice}`)}">${escapeHTML(choice)}</button></div>`;
+    }).join('');
     // dawny kafelek „Dom i domownicy” podzielony według tematu (te same ustawienia i zapis)
     const peopleTile = `<article class="tile wide-tile"><span class="label">${icon('person')}${T('Osoby')}</span><div class="card-body">
       ${line('Domownicy',names(strList(U.people),entLabel,'Wszystkie osoby z Home Assistant'),pickBtn('people',T('Wybierz osoby')))}
+      ${personDeviceLines}
       ${line('Zwierzęta',T('Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.'),`${pickBtn('pets',strList(U.pets).length ? names(strList(U.pets),entLabel,'') : T('Wybierz zwierzęta'))}<div class="modes">${[[false,'Widoczne'],[true,'Ukryte']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="pets_hidden" data-val="${v}" aria-pressed="${(U.pets_hidden === true) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`)}
       ${line('Adres na zakładce Osoby',T('Ulica i miasto z aplikacji HA na telefonie. Domyślnie ukryte, bo pulpit mogą widzieć goście.'),`<div class="modes">${[[true,'Widoczny'],[false,'Ukryty']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="persons_address" data-val="${v}" aria-pressed="${this.personAddressOn({}) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`)}</div></article>`;
     const calsTile = `<article class="tile wide-tile"><span class="label">${icon('calendar')}${T('Kalendarze')}</span><div class="card-body">
