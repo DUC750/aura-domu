@@ -3434,6 +3434,13 @@ function illustrateTab(key) {
   </svg>`;
 }
 
+// współrzędne GPS z atrybutów: tylko liczba (lub tekst z liczbą) w zakresie; null, '', true itp. to brak położenia,
+// bo Number(null) === 0 dałoby punkt 0,0. Prawdziwe 0,0 i krawędzie (±90, ±180) zostają
+function gpsOf(a) {
+  const num = v => typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN;
+  const lat = num(a?.latitude), lon = num(a?.longitude);
+  return Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? {lat,lon} : null;
+}
 function pageScene(key) {
   return `<div class="weather-hero illustrated-hero page-scene sizeable-hero${key === 'settings' ? ' compact' : ''}" data-scene="${key}">
     <div class="wx-copy" id="${key}-scene-copy"></div>
@@ -9901,7 +9908,7 @@ class AuraDomu extends HTMLElement {
     const now = Date.now(), c = this.popZoneCache;
     if (c && now - c.at < 30000) return c.list;
     const list = Object.values(this._hass?.states || {}).filter(s=>s.entity_id?.startsWith('zone.') && !s.attributes?.passive)
-      .map(s=>({id:s.entity_id,lat:Number(s.attributes.latitude),lon:Number(s.attributes.longitude),r:Number(s.attributes.radius)})).filter(z=>[z.lat,z.lon,z.r].every(Number.isFinite));
+      .map(s=>({id:s.entity_id,...gpsOf(s.attributes),r:Number(s.attributes.radius)})).filter(z=>[z.lat,z.lon,z.r].every(Number.isFinite));
     this.popZoneCache = {at:now,list};
     return list;
   }
@@ -9981,8 +9988,8 @@ class AuraDomu extends HTMLElement {
     const name = p?.name || this.labelFor(row), pic = p?.picture || safePic(row.attrs.entity_picture), initial = String(name).trim().charAt(0).toUpperCase();
     const tone = !available(row) ? 'bad' : this.atHome(row) ? 'good' : 'open';
     // współrzędne osoby, a bez nich z jej telefonu (trackera)
-    const geo = [row,this.row(p?.tracker)].find(r=>r && Number.isFinite(Number(r.attrs.latitude)) && Number.isFinite(Number(r.attrs.longitude)));
-    const lat = Number(geo?.attrs.latitude), lon = Number(geo?.attrs.longitude), acc = Number(geo?.attrs.gps_accuracy) || 0;
+    const geo = [row,this.row(p?.tracker)].find(r=>r && gpsOf(r.attrs));
+    const {lat = NaN,lon = NaN} = geo ? gpsOf(geo.attrs) : {}, acc = Number(geo?.attrs.gps_accuracy) || 0;
     const at = Date.parse(this._hass?.states?.[row.id]?.last_changed || ''), seen = Date.parse(this._hass?.states?.[geo?.id]?.last_updated || '');
     const devBat = row.domain === 'person' ? null : this.deviceBatteryRow(row.id);
     const bat = p && row.domain === 'person' ? this.personBattery(p) : devBat && !this.isBinBattery(devBat) ? {pct:Number(devBat.state)} : Number.isFinite(Number(row.attrs.battery_level)) ? {pct:Number(row.attrs.battery_level)} : null;
@@ -10522,7 +10529,7 @@ class AuraDomu extends HTMLElement {
     }
     // mapa: okno HA lokalizatora (albo osoby) pokazuje, gdzie jest zwierzę
     const gps = this.row(p.tracker) || row;
-    if (Number.isFinite(Number(gps.attrs.latitude)) && Number.isFinite(Number(gps.attrs.longitude)) && gps.attrs.latitude !== '' && gps.attrs.latitude != null) {
+    if (gpsOf(gps.attrs)) {
       lines.push(`<button class="person-line" data-act="details" data-id="${escapeHTML(gps.id)}" title="${escapeHTML(gps.id)}">${icon('pin')}<span class="pl-txt"><b>${escapeHTML(T('Pokaż na mapie'))}</b><small>${escapeHTML(this.petWhere(p))}</small></span></button>`);
     }
     return `<article class="tile person-card pet-card${home ? ' active' : ''}" data-away="${!home}"><span class="label">${icon('paw')}${escapeHTML([this.petWhere(p),since].filter(Boolean).join(' '))}</span><div class="card-body">${head}${lines.length ? `<div class="person-lines">${lines.join('')}</div>` : ''}</div></article>`;

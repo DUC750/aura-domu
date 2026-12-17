@@ -448,3 +448,24 @@ test('review 2: sensor history memory starts over for another user or a new HA c
   c._hass = {...c._hass, connection:{}};
   assert.equal(c.popHistMemo()['sensor.t'], undefined, 'new connection');
 });
+
+test('review 3: person map only for real coordinates (null, empty, out of range = no GPS; 0,0 and edges stay valid)', () => {
+  const cases = [
+    [{latitude:null, longitude:null}, false],
+    [{latitude:'', longitude:''}, false],
+    [{latitude:91, longitude:10}, false],
+    [{latitude:52, longitude:181}, false],
+    [{latitude:'abc', longitude:5}, false],
+    [{latitude:true, longitude:5}, false],
+    [{latitude:0, longitude:0}, true],
+    [{latitude:-90, longitude:180}, true],
+    [{latitude:'52.003', longitude:'5.004'}, true],
+  ];
+  for (const [attrs, ok] of cases) {
+    const {c, html} = card([{id:'person.anna', name:'Anna', state:'not_home', attrs}], {person_map:'auto', map_tiles:'https://tiles.example/{z}/{x}/{y}.png'});
+    c.details('person.anna');
+    const out = html['.aura-dialog'];
+    assert.equal(/tiles\.example/.test(out), ok, JSON.stringify(attrs));
+    if (!ok) assert.match(text(out), /No GPS location/, JSON.stringify(attrs));
+  }
+});
