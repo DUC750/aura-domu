@@ -109,6 +109,43 @@ test('control feedback paints while pending and after a service acknowledgement'
   assert.match(f.html(),/aria-pressed="true"/);
 });
 
+test('late feedback without user context paints at the next passive deadline', async () => {
+  const f = fixture();
+  f.card._hass.callService = async () => {};
+  await f.card.toggle('light.desk');
+  f.run('paint(); advance(2501)');
+  assert.match(f.html(),/aria-pressed="false"/);
+
+  const arrived = f.run('Date.now()');
+  f.update('on');
+  assert.equal(f.card.row('light.desk').state,'on');
+  f.run('paint(); advance(499); paint()');
+  assert.match(f.html(),/aria-pressed="false"/);
+  assert.equal(f.renders(),1);
+  f.run('advance(1); paint()');
+  assert.match(f.html(),/aria-pressed="true"/);
+  assert.equal(f.run('Date.now()') - arrived,500);
+  assert.equal(f.renders(),2);
+});
+
+test('late feedback without user context joins an existing passive batch', async () => {
+  const f = fixture();
+  f.card._hass.callService = async () => {};
+  await f.card.toggle('light.desk');
+  f.run('paint(); advance(2501)');
+  f.update('150',{},'sensor.grid');
+  f.run('advance(400)');
+
+  const arrived = f.run('Date.now()');
+  f.update('on');
+  f.run('advance(99); paint()');
+  assert.match(f.html(),/aria-pressed="false"/);
+  f.run('advance(1); paint()');
+  assert.match(f.html(),/aria-pressed="true"/);
+  assert.equal(f.run('Date.now()') - arrived,100);
+  assert.equal(f.renders(),2);
+});
+
 test('an alarm is recorded and queued before a passive batch expires', () => {
   const f = fixture();
   f.card.wake = () => {};
