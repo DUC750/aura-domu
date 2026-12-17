@@ -4040,6 +4040,9 @@ const money = (row) => {
   return /gbp|£/i.test(unit) ? `£${v.toFixed(2)}` : /eur|€/i.test(unit) ? `${v.toFixed(2)} €` : format(v,unit);
 };
 
+const HASS_RENDER_INTERVAL = 500;
+const HASS_ACTION_GRACE = 2000;
+
 class AuraDomu extends HTMLElement {
   constructor() {
     super();
@@ -4072,7 +4075,8 @@ class AuraDomu extends HTMLElement {
     if (!hass) return;
     const old = this._hass;
     this._hass = hass;
-    if (old?.user?.id !== hass.user?.id || old?.connection !== hass.connection || hass.connected === false) {
+    const sessionChanged = old?.user?.id !== hass.user?.id || old?.connection !== hass.connection;
+    if (sessionChanged || hass.connected === false) {
       if (this.player?.library) this.closePlayer();
       this.setupQuery = '';
       const input = this.$('.setup-search');
@@ -4082,15 +4086,31 @@ class AuraDomu extends HTMLElement {
       delete this.signatures['#setup-diagnostic-results'];
     }
     if (this.fcUnsubs?.length && (this.fcConn !== hass.connection || !hass.states?.[this.fcFor || this.fcFailed])) this.unsubscribeForecast();
-    if (hass.connection !== old?.connection || hass.user?.id !== old?.user?.id) { this.startPrefs(); void this.loadEnergyPrefs(true); }
+    if (sessionChanged) { this.startPrefs(); void this.loadEnergyPrefs(true); }
     else if (this.isConnected && this.virtualStorageKey !== this.virtualDashboardKey()) this.startPrefs();
     this.startSharedDashboardPrefs();
     this.applyLang();
-    if (old?.states && old.states !== hass.states && old.connected !== false && hass.connected !== false && this.isConnected) this.observeEvents(old.states, hass.states || {});
+    const statesChanged = old?.states !== hass.states;
+    // Inspect each snapshot so transient events still reach the card between renders.
+    const urgentUpdate = old?.states && statesChanged && old.connected !== false && hass.connected !== false &&
+      this.isConnected && this.observeEvents(old.states,hass.states || {});
     // rejestry, obszary, użytkownik: pełna przebudowa; same stany: aktualizacja wierszy w miejscu (bez przeliczania pokoi)
-    if (old?.areas !== hass.areas || old?.devices !== hass.devices || old?.entities !== hass.entities || old?.floors !== hass.floors || old?.user?.id !== hass.user?.id) this.invalidate();
-    else if (old?.states !== hass.states && !this.refreshStates(old?.states || {},hass.states || {})) this.invalidate();
-    this.queue();
+    const rebuild = old?.areas !== hass.areas || old?.devices !== hass.devices || old?.entities !== hass.entities ||
+      old?.floors !== hass.floors || old?.user?.id !== hass.user?.id ||
+      statesChanged && !this.refreshStates(old?.states || {},hass.states || {});
+    if (rebuild) this.invalidate();
+    if (!old || sessionChanged || old.connected !== hass.connected || rebuild || urgentUpdate ||
+        this.pending.size || this.dragging || Date.now() < (this.hassActionUntil || 0)) this.queue();
+    else {
+      // The sparkline records readings from the selected meter even between paints.
+      const id = this.powerId;
+      if (id && this.isConnected && this.root && !document.hidden &&
+          hass.states?.[id]?.state !== old.states?.[id]?.state) {
+        const power = this.powerRow(this.model?.rows || []);
+        if (power?.id === id && available(power)) this.trackPower(power);
+      }
+      this.queueHassRender();
+    }
   }
 
   // zmiana samych stanów: podmieniamy stan i atrybuty w istniejących wierszach. Pełna przebudowa, gdy encja doszła
@@ -4292,7 +4312,10 @@ class AuraDomu extends HTMLElement {
     this.onActivity ||= () => { if (!this.idle && Date.now() - (this.lastActivity || 0) < 1500) return; this.lastActivity = Date.now(); this.wake(); };
     this.onVisibility ||= () => {
       if (document.hidden) { this.stopLiveCameras(true); this.stopHomeCameras(); this.setIdle(true); }
-      else { this.wake(); if (['security','home'].includes(this.ui.page) || this.editing?.type === 'devpop') this.queue(); }
+      else {
+        this.wake();
+        if (this.hassRenderTimer != null || ['security','home'].includes(this.ui.page) || this.editing?.type === 'devpop') this.queue();
+      }
     };
     for (const type of ['pointerdown','pointermove','keydown','wheel']) window.addEventListener(type,this.onActivity,{passive:true});
     document.addEventListener('visibilitychange',this.onVisibility);
@@ -4308,6 +4331,7 @@ class AuraDomu extends HTMLElement {
   }
 
   disconnectedCallback() {
+    this.cancelHassRender();
     if (this.padKeys) window.removeEventListener('keydown',this.padKeys);
     this.stopLiveCameras(true);
     this.stopHomeCameras();
@@ -5561,7 +5585,19 @@ class AuraDomu extends HTMLElement {
     el.innerHTML = `<div class="saver-box saver-aura" style="transform:${shift.box}"><div class="saver-aura-copy"><span class="saver-date saver-date-line">${escapeHTML(date)}</span><time class="saver-time">${escapeHTML(time)}</time><div class="saver-meta"${meta ? '' : ' hidden'}>${meta}</div><div class="saver-status"${status ? '' : ' hidden'}>${escapeHTML(status)}</div>${agendaBox}</div><div class="saver-aura-orb" aria-hidden="true"><svg class="saver-orbit" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width=".65"><circle cx="120" cy="120" r="76" opacity=".55"/><circle cx="120" cy="120" r="94" stroke-dasharray="3 5" opacity=".68" class="s-ring"/><ellipse cx="120" cy="120" rx="104" ry="48" transform="rotate(-28 120 120)" opacity=".5"/><circle cx="120" cy="44" r="3.4" fill="var(--hot)" stroke="none" class="s-pt"/><circle cx="120" cy="214" r="2.4" fill="var(--aqua)" stroke="none" class="s-pt rev"/></svg><div class="saver-orb"></div></div></div>${hint}`;
   }
 
+  queueHassRender() {
+    if (!this.isConnected || !this.root || this.frame || this.hassRenderTimer != null) return;
+    this.hassRenderTimer = setTimeout(()=>this.queue(),HASS_RENDER_INTERVAL);
+  }
+
+  cancelHassRender() {
+    if (this.hassRenderTimer == null) return;
+    clearTimeout(this.hassRenderTimer);
+    this.hassRenderTimer = null;
+  }
+
   queue() {
+    this.cancelHassRender();
     if (!this.isConnected || !this.root || this.frame) return;
     this.frame = requestAnimationFrame(() => { this.frame = null; if (this.isConnected) this.render(); });
   }
@@ -9889,6 +9925,7 @@ class AuraDomu extends HTMLElement {
   }
 
   render() {
+    this.cancelHassRender();
     setLang(this.lang || 'pl');
     this.nameMap = null;
     const {rows,rooms} = this.getModel();
@@ -17660,7 +17697,12 @@ class AuraDomu extends HTMLElement {
     if (strList(data?.entity_id).some(id=>this.readOnly(id))) { this.toast(T('To urządzenie jest w Aurze tylko do podglądu.')); return false; }
     this.pending.add(key);
     this.queue();
-    try { await this._hass.callService(domain,service,data); return true; }
+    try {
+      await this._hass.callService(domain,service,data);
+      // Some integrations report the new state after acknowledging a call, without its user context.
+      this.hassActionUntil = Date.now() + HASS_ACTION_GRACE;
+      return true;
+    }
     catch { this.toast(T(error)); return false; }
     finally { this.pending.delete(key); this.queue(); }
   }
@@ -17771,9 +17813,13 @@ class AuraDomu extends HTMLElement {
   }
   observeEvents(previous,current) {
     const next = [];
+    const userId = this._hass?.user?.id;
+    let userAction = false;
     for (const id of Object.keys(current)) {
       const state = current[id], before = previous[id];
-      if (!before || before === state || before.state === state.state || !available(state)) continue;
+      if (!before || before === state) continue;
+      if (userId && state.context?.user_id === userId && state.context.id !== before.context?.id) userAction = true;
+      if (before.state === state.state || !available(state)) continue;
       const domain = id.split('.')[0];
       const {device_class:deviceClass,friendly_name:name = id} = state.attributes || {};
       const custom = this.config?.event_entities?.[id];
@@ -17793,13 +17839,14 @@ class AuraDomu extends HTMLElement {
       const kind = priority ? 'alert' : doorbell ? 'bell' : laundry || custom?.kind === 'laundry' ? 'laundry' : custom?.kind === 'energy' ? 'energy' : 'status';
       next.push({title,text:custom?.text || details,at,priority,kind});
     }
-    if (!next.length) return;
+    if (!next.length) return userAction;
     next.sort((a,b)=>b.at-a.at);
     this.events = [...next,...this.events].slice(0,24);
     if (next.some(event=>event.priority)) this.closeRing();
     // dzwonek i alarm zamykają wygaszacz na każdej zakładce
     if (this.saverOn && next.some(event=>event.priority || event.kind === 'bell')) this.wake();
     if (this.ui.page === 'home') this.showEvent(next.find(event=>event.priority) || next[0]);
+    return true;
   }
 }
 

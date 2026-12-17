@@ -58,6 +58,7 @@ function setup(nested) {
     updatePower: value => {
       const state = {...hass.states['sensor.grid'], state:String(value)};
       card.hass = {...hass, states:{...hass.states, 'sensor.grid':state}};
+      render();
     },
   };
 }
