@@ -203,6 +203,12 @@ Marketplace and HACS install the header illustrations alongside the module. Aura
 3. For the built-in header illustrations, download all `header-*.webp` assets from the same release into `/config/www/img/`. The module also works on its own and shows a placeholder in place of each missing header illustration.
 4. Change `?v=` after every update — browsers cache `/local` files for up to 31 days.
 
+### Languages
+
+Open **Settings → Languages** to choose a language and see which languages are installed in this browser. In automatic mode Aura uses your Home Assistant profile language. The selected language is saved with your Aura account settings. **Install** downloads a language for offline use. **Remove** clears that browser’s cached copy and keeps the selected language. If you still have that language selected, Aura will try to download it again next time it starts.
+
+Marketplace and HACS install the language files from the release alongside `aura-domu.js`. For a manual installation, the JavaScript file alone includes English and Polish. To use other languages, copy the matching release’s `dist/i18n/` directory and `dist/languages.json` next to the module. If Aura cannot load the selected language, it shows English and a notice in **Settings → Languages**.
+
 ### Add the dashboard
 Create a new dashboard from scratch, open **⋮ → Edit dashboard → ⋮ → Raw configuration editor** and paste:
 ```yaml

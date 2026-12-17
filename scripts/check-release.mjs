@@ -1,10 +1,34 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const root = fileURLToPath(new URL('..',import.meta.url));
+function verifyLanguageFiles(cwd,assets,flat = false) {
+  const dist = flat ? cwd : path.join(cwd,'dist');
+  const files = flat ? dist : path.join(dist,'i18n');
+  const manifest = fs.readFileSync(path.join(dist,'languages.json'),'utf8');
+  assert.equal(manifest,assets.manifest,'languages.json differs from the build catalog');
+  const names = fs.readdirSync(files).filter(name=>name.startsWith('language-')).sort();
+  assert.deepEqual(names,[...assets.files.keys()].sort(),'Wrong language asset set');
+  for (const {filename,checksum} of JSON.parse(manifest)) {
+    if (!filename) continue;
+    const bytes = fs.readFileSync(path.join(files,filename));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),checksum,'Wrong language checksum: '+filename);
+    assert(bytes.equals(assets.files.get(filename)),'Wrong language asset: '+filename);
+  }
+}
+
+if (process.argv[2] === '--assets') {
+  assert(process.argv[3], 'Usage: node scripts/check-release.mjs --assets RELEASE_DIRECTORY');
+  const {languageAssets} = await import('./i18n.mjs');
+  const assets = languageAssets(fs.readFileSync(path.join(root,'src/aura-domu.js'),'utf8'));
+  verifyLanguageFiles(process.argv[3],assets,true);
+  console.log(`Verified languages.json and ${assets.files.size} flat language assets.`);
+  process.exit(0);
+}
 const [version, baseline, devPath, devVersion] = process.argv.slice(2);
 const candidateOnly = devPath === '--candidate-only' && devVersion == null;
 const publicRef = process.env.AURA_PUBLIC_REF || 'origin/main';
@@ -23,7 +47,7 @@ async function verify(cwd,expected) {
   assert.equal(git(cwd,'status','--porcelain'),'','Commit and review the exact tree before verification');
   git(cwd,'merge-base','--is-ancestor',previous,'HEAD');
   const src = read(cwd,'src/aura-domu.js');
-  const {englishStrings, inject, languages} = await import(pathToFileURL(path.join(cwd,'scripts/i18n.mjs')).href);
+  const {englishStrings, inject, languages, languageAssets} = await import(pathToFileURL(path.join(cwd,'scripts/i18n.mjs')).href);
   const ver = expected.replaceAll('.','\\.');
   assert.match(src.split(/\r?\n/,1)[0],new RegExp('^// .* · v'+ver+'$'),'Wrong source version');
   assert(new RegExp('AURA-DOMU %c v'+ver+' ').test(src),'Wrong console version');
@@ -52,7 +76,9 @@ async function verify(cwd,expected) {
       assert(fs.readFileSync(path.join(imageDir,name)).equals(bytes),'Wrong header image: '+name);
     }
   }
-  assert(read(cwd,'dist/aura-domu.js') === inject(code,dictionaries),'dist differs from the build input');
+  const assets = languageAssets?.(code,dictionaries);
+  if (assets) verifyLanguageFiles(cwd,assets);
+  assert(read(cwd,'dist/aura-domu.js') === (assets?.code ?? inject(code,dictionaries)),'dist differs from the build input');
   const english = englishStrings(src);
   for (const locale of ['de','ro']) {
     assert(dictionaries[locale], 'Missing required locale: '+locale);

@@ -48,6 +48,12 @@
     "Slovakia": "Slovaquie"
   },
   "strings": {
+    "Języki": "Langues",
+    "Zainstaluj": "Installer",
+    "Zainstalowany": "Installé",
+    "Niezainstalowany": "Non installé",
+    "Nie udało się wczytać języka: {name}.": "Impossible de charger {name}.",
+    "Brak pliku języka lub połączenia. Aura używa angielskiego.": "Le fichier de langue ou le réseau est indisponible. Aura utilise l’anglais.",
     "Ulubione": "Favoris",
     "Utwory": "Titres",
     "Playlisty": "Listes de lecture",

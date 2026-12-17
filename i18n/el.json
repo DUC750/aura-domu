@@ -48,6 +48,12 @@
     "Slovakia": "Σλοβακία"
   },
   "strings": {
+    "Języki": "Γλώσσες",
+    "Zainstaluj": "Εγκατάσταση",
+    "Zainstalowany": "Εγκατεστημένο",
+    "Niezainstalowany": "Μη εγκατεστημένο",
+    "Nie udało się wczytać języka: {name}.": "Δεν ήταν δυνατή η φόρτωση της γλώσσας {name}.",
+    "Brak pliku języka lub połączenia. Aura używa angielskiego.": "Το αρχείο γλώσσας ή το δίκτυο δεν είναι διαθέσιμο. Το Aura χρησιμοποιεί αγγλικά.",
     "Ulubione": "Αγαπημένα",
     "Utwory": "Κομμάτια",
     "Playlisty": "Λίστες αναπαραγωγής",

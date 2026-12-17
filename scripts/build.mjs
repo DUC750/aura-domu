@@ -2,7 +2,7 @@
 // Usage: node scripts/build.mjs
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
-import {inject, languages} from './i18n.mjs';
+import {languageAssets, languages} from './i18n.mjs';
 import {headerImages} from './header-images.mjs';
 
 const src = fs.readFileSync('src/aura-domu.js', 'utf8');
@@ -15,7 +15,7 @@ fs.mkdirSync('dist', {recursive: true});
 // (bez --dev plik dist to src z wklejonymi językami, tak jak sprawdza CI przed wydaniem)
 const dev = process.argv.includes('--dev');
 const stamp = new Date().toISOString().slice(0,16).replace(/[-:T]/g,'');
-// języki z i18n/*.json wklejane do pliku karty
+// Additional languages are loaded on demand.
 const langs = languages();
 const {code, files} = headerImages(src);
 const imageDir = 'dist/img';
@@ -24,7 +24,15 @@ for (const [name, bytes] of files) fs.writeFileSync(imageDir + '/' + name, bytes
 for (const name of fs.readdirSync(imageDir)) {
   if (/^header-[a-f0-9]{16}\.webp$/.test(name) && !files.has(name)) fs.unlinkSync(imageDir + '/' + name);
 }
-const out = inject(code, langs);
+const assets = languageAssets(code, langs);
+const languageDir = 'dist/i18n';
+fs.mkdirSync(languageDir, {recursive: true});
+for (const [name, bytes] of assets.files) fs.writeFileSync(languageDir + '/' + name, bytes);
+fs.writeFileSync('dist/languages.json', assets.manifest);
+for (const name of fs.readdirSync(languageDir)) {
+  if (/^language-[a-z0-9-]+-[a-f0-9]{16}\.json$/.test(name) && !assets.files.has(name)) fs.unlinkSync(languageDir + '/' + name);
+}
+const out = assets.code;
 fs.writeFileSync('dist/aura-domu.js', dev ? out.replace(`%c v${version} '`, `%c v${version}-dev.${stamp} '`) : out);
 // demo: adres pliku karty z numerem wersji, żeby GitHub Pages nie podawał starej kopii z pamięci podręcznej
 const demo = 'demo/index.html';

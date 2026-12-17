@@ -48,6 +48,12 @@
     "Slovakia": "Szlovákia"
   },
   "strings": {
+    "Języki": "Nyelvek",
+    "Zainstaluj": "Telepítés",
+    "Zainstalowany": "Telepítve",
+    "Niezainstalowany": "Nincs telepítve",
+    "Nie udało się wczytać języka: {name}.": "A(z) {name} nyelv nem tölthető be.",
+    "Brak pliku języka lub połączenia. Aura używa angielskiego.": "A nyelvi fájl vagy a hálózat nem érhető el. Az Aura angolul jelenik meg.",
     "Ulubione": "Kedvencek",
     "Utwory": "Dalok",
     "Playlisty": "Lejátszási listák",

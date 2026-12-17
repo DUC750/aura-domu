@@ -49,6 +49,12 @@
     "Slovakia": "Slovacia"
   },
   "strings": {
+    "Języki": "Limbi",
+    "Zainstaluj": "Instalează",
+    "Zainstalowany": "Instalată",
+    "Niezainstalowany": "Neinstalată",
+    "Nie udało się wczytać języka: {name}.": "Limba {name} nu a putut fi încărcată.",
+    "Brak pliku języka lub połączenia. Aura używa angielskiego.": "Fișierul de limbă sau rețeaua nu este disponibilă. Aura folosește limba engleză.",
     "Ulubione": "Favorite",
     "Utwory": "Piese",
     "Playlisty": "Liste de redare",

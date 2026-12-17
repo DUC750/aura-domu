@@ -48,6 +48,12 @@
     "Slovakia": "Slowakei"
   },
   "strings": {
+    "Języki": "Sprachen",
+    "Zainstaluj": "Installieren",
+    "Zainstalowany": "Installiert",
+    "Niezainstalowany": "Nicht installiert",
+    "Nie udało się wczytać języka: {name}.": "{name} konnte nicht geladen werden.",
+    "Brak pliku języka lub połączenia. Aura używa angielskiego.": "Die Sprachdatei oder die Netzwerkverbindung fehlt. Aura verwendet Englisch.",
     "Ulubione": "Favoriten",
     "Utwory": "Titel",
     "Playlisty": "Wiedergabelisten",
