@@ -1754,7 +1754,19 @@
     "Pokazuje wilgotność i prędkość wiatru obok pogody na ekranie Domu, gdy encja pogody podaje te odczyty.": "แสดงความชื้นและความเร็วลมข้างสภาพอากาศบนแท็บบ้าน เมื่อเอนทิตีสภาพอากาศให้ค่าเหล่านี้",
     "Opady": "ปริมาณฝน",
     "Odczuwalna": "รู้สึกเหมือน",
-    "Porywy wiatru": "ลมกระโชก"
+    "Porywy wiatru": "ลมกระโชก",
+    "Mapa w okienku osoby": "แผนที่ในหน้าต่างบุคคล",
+    "Mapa z OpenStreetMap po stuknięciu w osobę. Domyślnie dopiero po „Pokaż mapę”, bo pulpit mogą widzieć goście.": "แผนที่ OpenStreetMap เมื่อแตะที่บุคคล ค่าเริ่มต้นจะแสดงหลังจากกด “แสดงแผนที่” เท่านั้น เพราะแขกอาจเห็นแดชบอร์ด",
+    "Po „Pokaż mapę”": "หลังจากกด “แสดงแผนที่”",
+    "Od razu": "ทันที",
+    "Średni koszt dzienny liczony": "คำนวณค่าใช้จ่ายเฉลี่ยต่อวัน",
+    "Dane od operatora (np. eLicznik) spóźniają się 1–2 dni? Wybierz „Do wczoraj”.": "ข้อมูลจากผู้ให้บริการไฟฟ้า (เช่น eLicznik) มาช้า 1–2 วันใช่ไหม? เลือก “ถึงเมื่อวาน”",
+    "Do dziś": "ถึงวันนี้",
+    "Do wczoraj": "ถึงเมื่อวาน",
+    "Stacja jakości powietrza": "สถานีวัดคุณภาพอากาศ",
+    "Druga stacja powietrza": "สถานีวัดคุณภาพอากาศที่สอง",
+    "Automatycznie: stacja z największą liczbą działających czujników.": "อัตโนมัติ: สถานีที่มีเซนเซอร์ทำงานมากที่สุด",
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "บล็อกแยกในแท็บสภาพอากาศ เช่น เพื่อเปรียบเทียบกับเซนเซอร์ใกล้เคียง"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

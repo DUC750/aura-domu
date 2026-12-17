@@ -1754,7 +1754,19 @@
     "Pokazuje wilgotność i prędkość wiatru obok pogody na ekranie Domu, gdy encja pogody podaje te odczyty.": "Megjeleníti a páratartalmat és a szélsebességet az időjárás mellett az Otthon lapon, ha az időjárás-entitás megadja ezeket.",
     "Opady": "Csapadék",
     "Odczuwalna": "Hőérzet",
-    "Porywy wiatru": "Széllökések"
+    "Porywy wiatru": "Széllökések",
+    "Mapa w okienku osoby": "Térkép a személy ablakában",
+    "Mapa z OpenStreetMap po stuknięciu w osobę. Domyślnie dopiero po „Pokaż mapę”, bo pulpit mogą widzieć goście.": "OpenStreetMap-térkép, ha egy személyre koppintasz. Alapból csak a „Térkép megjelenítése” után, mert a vendégek is láthatják az irányítópultot.",
+    "Po „Pokaż mapę”": "A „Térkép megjelenítése” után",
+    "Od razu": "Azonnal",
+    "Średni koszt dzienny liczony": "Átlagos napi költség számítása",
+    "Dane od operatora (np. eLicznik) spóźniają się 1–2 dni? Wybierz „Do wczoraj”.": "A hálózati szolgáltató adatai (pl. eLicznik) 1–2 napot késnek? Válaszd: „Tegnapig”.",
+    "Do dziś": "Mától",
+    "Do wczoraj": "Tegnapig",
+    "Stacja jakości powietrza": "Levegőminőség-mérő állomás",
+    "Druga stacja powietrza": "Második levegőminőség-mérő állomás",
+    "Automatycznie: stacja z największą liczbą działających czujników.": "Automatikus: a legtöbb működő érzékelővel rendelkező állomás.",
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Külön blokk az Időjárás lapon, pl. egy közeli érzékelővel való összevetéshez."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

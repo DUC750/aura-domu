@@ -1754,7 +1754,19 @@
     "Pokazuje wilgotność i prędkość wiatru obok pogody na ekranie Domu, gdy encja pogody podaje te odczyty.": "Mostra umidità e velocità del vento accanto al meteo nella schermata Casa, quando l’entità meteo fornisce questi valori.",
     "Opady": "Precipitazioni",
     "Odczuwalna": "Percepita",
-    "Porywy wiatru": "Raffiche di vento"
+    "Porywy wiatru": "Raffiche di vento",
+    "Mapa w okienku osoby": "Mappa nella finestra della persona",
+    "Mapa z OpenStreetMap po stuknięciu w osobę. Domyślnie dopiero po „Pokaż mapę”, bo pulpit mogą widzieć goście.": "Mappa OpenStreetMap quando tocchi una persona. Di default solo dopo «Mostra mappa», perché gli ospiti possono vedere la dashboard.",
+    "Po „Pokaż mapę”": "Dopo «Mostra mappa»",
+    "Od razu": "Subito",
+    "Średni koszt dzienny liczony": "Calcolare il costo medio giornaliero",
+    "Dane od operatora (np. eLicznik) spóźniają się 1–2 dni? Wybierz „Do wczoraj”.": "I dati del distributore (es. eLicznik) arrivano con 1–2 giorni di ritardo? Scegli «Fino a ieri».",
+    "Do dziś": "Fino a oggi",
+    "Do wczoraj": "Fino a ieri",
+    "Stacja jakości powietrza": "Stazione della qualità dell’aria",
+    "Druga stacja powietrza": "Seconda stazione della qualità dell’aria",
+    "Automatycznie: stacja z największą liczbą działających czujników.": "Automatico: la stazione con più sensori funzionanti.",
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Un blocco separato nella scheda Meteo, ad es. per confrontare con un sensore vicino."
   },
   "demo": {
     "Sufit": "Plafoniera",

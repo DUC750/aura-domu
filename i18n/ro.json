@@ -1755,7 +1755,19 @@
     "Pokazuje wilgotność i prędkość wiatru obok pogody na ekranie Domu, gdy encja pogody podaje te odczyty.": "Afișează umiditatea și viteza vântului lângă vreme pe ecranul Acasă, când entitatea meteo oferă aceste valori.",
     "Opady": "Precipitații",
     "Odczuwalna": "Resimțită",
-    "Porywy wiatru": "Rafale de vânt"
+    "Porywy wiatru": "Rafale de vânt",
+    "Mapa w okienku osoby": "Hartă în fereastra persoanei",
+    "Mapa z OpenStreetMap po stuknięciu w osobę. Domyślnie dopiero po „Pokaż mapę”, bo pulpit mogą widzieć goście.": "Hartă OpenStreetMap când atingi o persoană. Implicit doar după „Arată harta”, pentru că oaspeții pot vedea panoul.",
+    "Po „Pokaż mapę”": "După „Arată harta”",
+    "Od razu": "Imediat",
+    "Średni koszt dzienny liczony": "Calculează costul mediu zilnic",
+    "Dane od operatora (np. eLicznik) spóźniają się 1–2 dni? Wybierz „Do wczoraj”.": "Datele de la operatorul de rețea (ex. eLicznik) vin cu 1–2 zile întârziere? Alege „Până ieri”.",
+    "Do dziś": "Până azi",
+    "Do wczoraj": "Până ieri",
+    "Stacja jakości powietrza": "Stație de calitate a aerului",
+    "Druga stacja powietrza": "A doua stație de calitate a aerului",
+    "Automatycznie: stacja z największą liczbą działających czujników.": "Automat: stația cu cei mai mulți senzori funcționali.",
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Un bloc separat în fila Vreme, de ex. pentru comparație cu un senzor din apropiere."
   },
   "demo": {
     "Sufit": "Plafonieră",

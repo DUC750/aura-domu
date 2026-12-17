@@ -1719,7 +1719,19 @@
     "Pokazuje wilgotność i prędkość wiatru obok pogody na ekranie Domu, gdy encja pogody podaje te odczyty.": "Visar luftfuktighet och vindhastighet bredvid vädret på Hem-skärmen när väderentiteten ger dessa värden.",
     "Opady": "Nederbörd",
     "Odczuwalna": "Känns som",
-    "Porywy wiatru": "Vindbyar"
+    "Porywy wiatru": "Vindbyar",
+    "Mapa w okienku osoby": "Karta i personfönstret",
+    "Mapa z OpenStreetMap po stuknięciu w osobę. Domyślnie dopiero po „Pokaż mapę”, bo pulpit mogą widzieć goście.": "OpenStreetMap-karta när du trycker på en person. Som standard först efter ”Visa karta”, eftersom gäster kan se instrumentpanelen.",
+    "Po „Pokaż mapę”": "Efter ”Visa karta”",
+    "Od razu": "Direkt",
+    "Średni koszt dzienny liczony": "Räkna genomsnittlig dagskostnad",
+    "Dane od operatora (np. eLicznik) spóźniają się 1–2 dni? Wybierz „Do wczoraj”.": "Kommer nätägarens data (t.ex. eLicznik) 1–2 dagar sent? Välj ”Till i går”.",
+    "Do dziś": "Till i dag",
+    "Do wczoraj": "Till i går",
+    "Stacja jakości powietrza": "Luftkvalitetsstation",
+    "Druga stacja powietrza": "Andra luftkvalitetsstation",
+    "Automatycznie: stacja z największą liczbą działających czujników.": "Automatiskt: stationen med flest fungerande sensorer.",
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Ett eget block på fliken Väder, t.ex. för att jämföra med en sensor i närheten."
   },
   "countries": {
     "Australia": "Australien",

@@ -1754,7 +1754,19 @@
     "Pokazuje wilgotność i prędkość wiatru obok pogody na ekranie Domu, gdy encja pogody podaje te odczyty.": "Toont luchtvochtigheid en windsnelheid naast het weer op het Thuis-scherm als de weerentiteit deze waarden levert.",
     "Opady": "Neerslag",
     "Odczuwalna": "Gevoelstemperatuur",
-    "Porywy wiatru": "Windstoten"
+    "Porywy wiatru": "Windstoten",
+    "Mapa w okienku osoby": "Kaart in het persoonvenster",
+    "Mapa z OpenStreetMap po stuknięciu w osobę. Domyślnie dopiero po „Pokaż mapę”, bo pulpit mogą widzieć goście.": "OpenStreetMap-kaart als je op een persoon tikt. Standaard pas na “Kaart tonen”, omdat gasten het dashboard kunnen zien.",
+    "Po „Pokaż mapę”": "Na “Kaart tonen”",
+    "Od razu": "Meteen",
+    "Średni koszt dzienny liczony": "Gemiddelde dagkosten rekenen",
+    "Dane od operatora (np. eLicznik) spóźniają się 1–2 dni? Wybierz „Do wczoraj”.": "Komen de gegevens van je netbeheerder (bijv. eLicznik) 1–2 dagen later? Kies “Tot gisteren”.",
+    "Do dziś": "Tot vandaag",
+    "Do wczoraj": "Tot gisteren",
+    "Stacja jakości powietrza": "Luchtkwaliteitsstation",
+    "Druga stacja powietrza": "Tweede luchtkwaliteitsstation",
+    "Automatycznie: stacja z największą liczbą działających czujników.": "Automatisch: het station met de meeste werkende sensoren.",
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Een apart blok op het tabblad Weer, bijv. om te vergelijken met een sensor in de buurt."
   },
   "demo": {
     "Sufit": "Plafondlamp",

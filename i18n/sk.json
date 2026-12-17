@@ -1758,7 +1758,19 @@
     "Pokazuje wilgotność i prędkość wiatru obok pogody na ekranie Domu, gdy encja pogody podaje te odczyty.": "Zobrazí vlhkosť a rýchlosť vetra vedľa počasia na obrazovke Domov, ak ich entita počasia poskytuje.",
     "Opady": "Zrážky",
     "Odczuwalna": "Pocitovo",
-    "Porywy wiatru": "Nárazy vetra"
+    "Porywy wiatru": "Nárazy vetra",
+    "Mapa w okienku osoby": "Mapa v okne osoby",
+    "Mapa z OpenStreetMap po stuknięciu w osobę. Domyślnie dopiero po „Pokaż mapę”, bo pulpit mogą widzieć goście.": "Mapa z OpenStreetMap po ťuknutí na osobu. Predvolene až po „Zobraziť mapu“, lebo nástenku môžu vidieť hostia.",
+    "Po „Pokaż mapę”": "Po „Zobraziť mapu“",
+    "Od razu": "Hneď",
+    "Średni koszt dzienny liczony": "Priemerné denné náklady počítať",
+    "Dane od operatora (np. eLicznik) spóźniają się 1–2 dni? Wybierz „Do wczoraj”.": "Údaje od distribútora (napr. eLicznik) chodia o 1–2 dni neskôr? Vyberte „Do včera“.",
+    "Do dziś": "Do dneška",
+    "Do wczoraj": "Do včera",
+    "Stacja jakości powietrza": "Stanica kvality ovzdušia",
+    "Druga stacja powietrza": "Druhá stanica kvality ovzdušia",
+    "Automatycznie: stacja z największą liczbą działających czujników.": "Automaticky: stanica s najviac fungujúcimi senzormi.",
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Samostatný blok na karte Počasie, napr. na porovnanie s blízkym senzorom."
   },
   "demo": {
     "Sufit": "Stropné svetlo",

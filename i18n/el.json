@@ -1754,7 +1754,19 @@
     "Pokazuje wilgotność i prędkość wiatru obok pogody na ekranie Domu, gdy encja pogody podaje te odczyty.": "Εμφανίζει την υγρασία και την ταχύτητα ανέμου δίπλα στον καιρό στο Σπίτι, όταν η οντότητα καιρού παρέχει αυτές τις τιμές.",
     "Opady": "Υετός",
     "Odczuwalna": "Αίσθηση",
-    "Porywy wiatru": "Ριπές ανέμου"
+    "Porywy wiatru": "Ριπές ανέμου",
+    "Mapa w okienku osoby": "Χάρτης στο παράθυρο ατόμου",
+    "Mapa z OpenStreetMap po stuknięciu w osobę. Domyślnie dopiero po „Pokaż mapę”, bo pulpit mogą widzieć goście.": "Χάρτης OpenStreetMap όταν πατάτε σε ένα άτομο. Από προεπιλογή μόνο μετά το «Εμφάνιση χάρτη», γιατί οι επισκέπτες μπορεί να βλέπουν τον πίνακα.",
+    "Po „Pokaż mapę”": "Μετά το «Εμφάνιση χάρτη»",
+    "Od razu": "Αμέσως",
+    "Średni koszt dzienny liczony": "Υπολογισμός μέσου ημερήσιου κόστους",
+    "Dane od operatora (np. eLicznik) spóźniają się 1–2 dni? Wybierz „Do wczoraj”.": "Τα δεδομένα του διαχειριστή δικτύου (π.χ. eLicznik) έρχονται με 1–2 ημέρες καθυστέρηση; Επιλέξτε «Έως χθες».",
+    "Do dziś": "Έως σήμερα",
+    "Do wczoraj": "Έως χθες",
+    "Stacja jakości powietrza": "Σταθμός ποιότητας αέρα",
+    "Druga stacja powietrza": "Δεύτερος σταθμός ποιότητας αέρα",
+    "Automatycznie: stacja z największą liczbą działających czujników.": "Αυτόματα: ο σταθμός με τους περισσότερους αισθητήρες σε λειτουργία.",
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Ξεχωριστό μπλοκ στην καρτέλα Καιρός, π.χ. για σύγκριση με κοντινό αισθητήρα."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

@@ -1754,7 +1754,19 @@
     "Pokazuje wilgotność i prędkość wiatru obok pogody na ekranie Domu, gdy encja pogody podaje te odczyty.": "Mostra a humidade e a velocidade do vento junto ao tempo no ecrã Casa, quando a entidade meteorológica fornece esses valores.",
     "Opady": "Precipitação",
     "Odczuwalna": "Sensação",
-    "Porywy wiatru": "Rajadas de vento"
+    "Porywy wiatru": "Rajadas de vento",
+    "Mapa w okienku osoby": "Mapa na janela da pessoa",
+    "Mapa z OpenStreetMap po stuknięciu w osobę. Domyślnie dopiero po „Pokaż mapę”, bo pulpit mogą widzieć goście.": "Mapa do OpenStreetMap ao tocar numa pessoa. Por omissão só depois de «Mostrar mapa», porque os convidados podem ver o painel.",
+    "Po „Pokaż mapę”": "Depois de «Mostrar mapa»",
+    "Od razu": "De imediato",
+    "Średni koszt dzienny liczony": "Calcular o custo médio diário",
+    "Dane od operatora (np. eLicznik) spóźniają się 1–2 dni? Wybierz „Do wczoraj”.": "Os dados do operador de rede (ex. eLicznik) chegam com 1–2 dias de atraso? Escolha «Até ontem».",
+    "Do dziś": "Até hoje",
+    "Do wczoraj": "Até ontem",
+    "Stacja jakości powietrza": "Estação de qualidade do ar",
+    "Druga stacja powietrza": "Segunda estação de qualidade do ar",
+    "Automatycznie: stacja z największą liczbą działających czujników.": "Automático: a estação com mais sensores a funcionar.",
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Um bloco separado no separador Tempo, por ex. para comparar com um sensor próximo."
   },
   "demo": {
     "Sufit": "Luz do teto",

@@ -1758,7 +1758,19 @@
     "Pokazuje wilgotność i prędkość wiatru obok pogody na ekranie Domu, gdy encja pogody podaje te odczyty.": "Показує вологість і швидкість вітру поруч із погодою на вкладці Дім, якщо погодна сутність надає ці дані.",
     "Opady": "Опади",
     "Odczuwalna": "Відчувається",
-    "Porywy wiatru": "Пориви вітру"
+    "Porywy wiatru": "Пориви вітру",
+    "Mapa w okienku osoby": "Мапа у вікні людини",
+    "Mapa z OpenStreetMap po stuknięciu w osobę. Domyślnie dopiero po „Pokaż mapę”, bo pulpit mogą widzieć goście.": "Мапа OpenStreetMap після натискання на людину. Типово лише після «Показати мапу», бо панель можуть бачити гості.",
+    "Po „Pokaż mapę”": "Після «Показати мапу»",
+    "Od razu": "Одразу",
+    "Średni koszt dzienny liczony": "Рахувати середню вартість за день",
+    "Dane od operatora (np. eLicznik) spóźniają się 1–2 dni? Wybierz „Do wczoraj”.": "Дані оператора мережі (напр. eLicznik) надходять із запізненням на 1–2 дні? Виберіть «До вчора».",
+    "Do dziś": "До сьогодні",
+    "Do wczoraj": "До вчора",
+    "Stacja jakości powietrza": "Станція якості повітря",
+    "Druga stacja powietrza": "Друга станція якості повітря",
+    "Automatycznie: stacja z największą liczbą działających czujników.": "Автоматично: станція з найбільшою кількістю робочих датчиків.",
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Окремий блок на вкладці Погода, напр. для порівняння з найближчим датчиком."
   },
   "demo": {
     "Sufit": "Стельове світло",

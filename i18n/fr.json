@@ -1754,7 +1754,19 @@
     "Pokazuje wilgotność i prędkość wiatru obok pogody na ekranie Domu, gdy encja pogody podaje te odczyty.": "Affiche l’humidité et la vitesse du vent à côté de la météo sur l’écran Accueil lorsque l’entité météo fournit ces valeurs.",
     "Opady": "Précipitations",
     "Odczuwalna": "Ressenti",
-    "Porywy wiatru": "Rafales"
+    "Porywy wiatru": "Rafales",
+    "Mapa w okienku osoby": "Carte dans la fenêtre de la personne",
+    "Mapa z OpenStreetMap po stuknięciu w osobę. Domyślnie dopiero po „Pokaż mapę”, bo pulpit mogą widzieć goście.": "Carte OpenStreetMap quand vous touchez une personne. Par défaut seulement après « Afficher la carte », car les invités peuvent voir le tableau de bord.",
+    "Po „Pokaż mapę”": "Après « Afficher la carte »",
+    "Od razu": "Tout de suite",
+    "Średni koszt dzienny liczony": "Calculer le coût moyen par jour",
+    "Dane od operatora (np. eLicznik) spóźniają się 1–2 dni? Wybierz „Do wczoraj”.": "Les données de votre gestionnaire de réseau (ex. eLicznik) arrivent avec 1–2 jours de retard ? Choisissez « Jusqu’à hier ».",
+    "Do dziś": "Jusqu’à aujourd’hui",
+    "Do wczoraj": "Jusqu’à hier",
+    "Stacja jakości powietrza": "Station de qualité de l’air",
+    "Druga stacja powietrza": "Deuxième station de qualité de l’air",
+    "Automatycznie: stacja z największą liczbą działających czujników.": "Automatique : la station avec le plus de capteurs en marche.",
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Un bloc séparé dans l’onglet Météo, par ex. pour comparer avec un capteur proche."
   },
   "demo": {
     "Sufit": "Plafonnier",
