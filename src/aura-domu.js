@@ -2754,7 +2754,10 @@ const batteryLabels = new Set([EN,...Object.values(I18N).map(l=>l.strings)].flat
   const name = t?.Bateria, status = t?.Stan;
   return name && status ? [fold(name),fold(name + status),fold(name + ' ' + status)] : name ? [fold(name)] : [];
 }));
-const available = row => row && !['unknown','unavailable'].includes(row.state);
+// Przycisk, input_button i scena trzymają w stanie czas ostatniego użycia: `unknown` znaczy tylko „jeszcze nie użyty”
+// i dalej działa (https://www.home-assistant.io/integrations/button/). Dla reszty `unknown` jak `unavailable`
+const TIMESTAMP_STATE = new Set(['button','input_button','scene']);
+const available = row => Boolean(row) && row.state !== 'unavailable' && (row.state !== 'unknown' || TIMESTAMP_STATE.has(row.domain ?? String(row.id).split('.')[0]));
 const securityReading = (row, closed, opened) => !row || row.state === 'unavailable' ? 'unavailable'
   : row.state === closed ? 'closed' : opened.includes(row.state) ? 'open' : 'unknown';
 const openingReading = row => row?.domain === 'cover' ? securityReading(row,'closed',['open','opening']) : securityReading(row,'off',['on']);
