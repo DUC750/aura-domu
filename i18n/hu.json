@@ -1721,7 +1721,8 @@
     "Uruchom": "Futtatás",
     "Pokaż mapę": "Térkép megjelenítése",
     "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "A térkép a Home Assistanton keresztül töltődik be az OpenStreetMapből.",
-    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "A térképhez Home Assistant 2026.9 vagy újabb szükséges."
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "A térképhez Home Assistant 2026.9 vagy újabb szükséges.",
+    "Mapa jest chwilowo niedostępna.": "A térkép jelenleg nem érhető el."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

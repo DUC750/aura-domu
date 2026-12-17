@@ -1631,6 +1631,7 @@
     "Pokaż mapę": "Show map",
     "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "The map loads through Home Assistant from OpenStreetMap.",
     "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "The map needs Home Assistant 2026.9 or newer.",
+    "Mapa jest chwilowo niedostępna.": "The map is not available right now.",
     "Uruchom": "Run",
     "Adres": "Address",
     "Od kiedy": "Since",

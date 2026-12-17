@@ -1725,7 +1725,8 @@
     "Uruchom": "Запустити",
     "Pokaż mapę": "Показати мапу",
     "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "Мапа завантажується з OpenStreetMap через Home Assistant.",
-    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "Для мапи потрібен Home Assistant 2026.9 або новіший."
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "Для мапи потрібен Home Assistant 2026.9 або новіший.",
+    "Mapa jest chwilowo niedostępna.": "Мапа зараз недоступна."
   },
   "demo": {
     "Sufit": "Стельове світло",

@@ -1722,7 +1722,8 @@
     "Uruchom": "Rulează",
     "Pokaż mapę": "Arată harta",
     "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "Harta se încarcă de la OpenStreetMap prin Home Assistant.",
-    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "Harta necesită Home Assistant 2026.9 sau mai nou."
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "Harta necesită Home Assistant 2026.9 sau mai nou.",
+    "Mapa jest chwilowo niedostępna.": "Harta nu este disponibilă momentan."
   },
   "demo": {
     "Sufit": "Plafonieră",

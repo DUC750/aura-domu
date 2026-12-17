@@ -1721,7 +1721,8 @@
     "Uruchom": "Kør",
     "Pokaż mapę": "Vis kort",
     "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "Kortet hentes fra OpenStreetMap via Home Assistant.",
-    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "Kortet kræver Home Assistant 2026.9 eller nyere."
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "Kortet kræver Home Assistant 2026.9 eller nyere.",
+    "Mapa jest chwilowo niedostępna.": "Kortet er ikke tilgængeligt lige nu."
   },
   "demo": {
     "Sufit": "Loftlys",

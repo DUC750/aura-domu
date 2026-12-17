@@ -1721,7 +1721,8 @@
     "Uruchom": "Exécuter",
     "Pokaż mapę": "Afficher la carte",
     "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "La carte est chargée depuis OpenStreetMap via Home Assistant.",
-    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "La carte nécessite Home Assistant 2026.9 ou une version plus récente."
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "La carte nécessite Home Assistant 2026.9 ou une version plus récente.",
+    "Mapa jest chwilowo niedostępna.": "La carte est momentanément indisponible."
   },
   "demo": {
     "Sufit": "Plafonnier",

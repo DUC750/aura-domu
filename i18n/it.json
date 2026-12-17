@@ -1721,7 +1721,8 @@
     "Uruchom": "Esegui",
     "Pokaż mapę": "Mostra mappa",
     "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "La mappa viene caricata da OpenStreetMap tramite Home Assistant.",
-    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "La mappa richiede Home Assistant 2026.9 o successivo."
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "La mappa richiede Home Assistant 2026.9 o successivo.",
+    "Mapa jest chwilowo niedostępna.": "La mappa al momento non è disponibile."
   },
   "demo": {
     "Sufit": "Plafoniera",

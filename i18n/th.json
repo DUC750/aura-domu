@@ -1721,7 +1721,8 @@
     "Uruchom": "เรียกใช้",
     "Pokaż mapę": "แสดงแผนที่",
     "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "แผนที่โหลดจาก OpenStreetMap ผ่าน Home Assistant",
-    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "แผนที่ต้องใช้ Home Assistant 2026.9 หรือใหม่กว่า"
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "แผนที่ต้องใช้ Home Assistant 2026.9 หรือใหม่กว่า",
+    "Mapa jest chwilowo niedostępna.": "แผนที่ไม่พร้อมใช้งานในขณะนี้"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

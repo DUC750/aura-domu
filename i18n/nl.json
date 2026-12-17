@@ -1721,7 +1721,8 @@
     "Uruchom": "Uitvoeren",
     "Pokaż mapę": "Kaart tonen",
     "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "De kaart wordt via Home Assistant van OpenStreetMap geladen.",
-    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "De kaart vereist Home Assistant 2026.9 of nieuwer."
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "De kaart vereist Home Assistant 2026.9 of nieuwer.",
+    "Mapa jest chwilowo niedostępna.": "De kaart is op dit moment niet beschikbaar."
   },
   "demo": {
     "Sufit": "Plafondlamp",

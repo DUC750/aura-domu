@@ -1686,7 +1686,8 @@
     "Uruchom": "Kör",
     "Pokaż mapę": "Visa karta",
     "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "Kartan laddas från OpenStreetMap via Home Assistant.",
-    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "Kartan kräver Home Assistant 2026.9 eller senare."
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "Kartan kräver Home Assistant 2026.9 eller senare.",
+    "Mapa jest chwilowo niedostępna.": "Kartan är inte tillgänglig just nu."
   },
   "countries": {
     "Australia": "Australien",

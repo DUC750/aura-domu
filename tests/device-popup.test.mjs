@@ -346,7 +346,10 @@ test('camera popup: stream stops with the dashboard (hidden, screensaver), falls
   assert.doesNotMatch(html['.aura-dialog'], /<iframe/, 'no stream behind the screensaver');
   c.saverOn = false;
   const src = c.constructor.toString();
-  assert.match(src, /stopLiveCameras\(\) \{\n    \/\/ [^\n]*\n    const pop = this\.\$\('\.aura-dialog \[data-part="visual"\]'\);/, 'stopLiveCameras (hidden page, screensaver, leaving) also removes the popup stream');
+  // hidden page, screensaver and leaving stop the popup stream too; an ordinary redraw outside Security does not
+  assert.match(src, /if \(document\.hidden\) \{ this\.stopLiveCameras\(true\);/);
+  assert.match(src, /if \(on\) \{ this\.stopLiveCameras\(true\);/);
+  assert.match(src, /if \(page !== 'security'\) this\.stopLiveCameras\(\);/);
 });
 
 test('"More" on device and appliance tiles opens HA more-info directly; the tile name still opens the popup', () => {
@@ -369,4 +372,72 @@ test('map on a Home Assistant without map_tiles (older than 2026.9): a note, no 
   c.renderEditor();
   assert.match(text(html['.aura-dialog']), /The map needs Home Assistant 2026\.9 or newer\./);
   assert.doesNotMatch(html['.aura-dialog'], /<img/);
+});
+
+test('review 2: a redraw outside Security keeps the popup camera stream (no restart on every HA update)', () => {
+  const {c} = card([{id:'camera.door', name:'Door', state:'idle', attrs:{entity_picture:'/api/camera_proxy/camera.door?token=a'}}]);
+  c.details('camera.door');
+  let removed = 0;
+  const frame = {remove(){ removed++; }}, visual = {querySelector: () => frame, querySelectorAll: () => [frame]};
+  const sig = c.signatures['.aura-dialog [data-part="visual"]'];
+  c.$ = sel => sel === '.aura-dialog [data-part="visual"]' ? visual : null;
+  c.stopLiveCameras();
+  assert.equal(removed, 0, 'render() outside Security leaves the popup stream alone');
+  assert.equal(c.signatures['.aura-dialog [data-part="visual"]'], sig);
+  c.stopLiveCameras(true);
+  assert.equal(removed, 1, 'hidden page / screensaver / leaving stop it');
+});
+
+test('review 2: confirmation is cleared when the popup closes or reopens, and nothing is sent to an unavailable device', async () => {
+  const lock = {id:'lock.front_door', name:'Front door', state:'locked', attrs:{supported_features:1}};
+  const {c} = card([lock, {id:'cover.gate', name:'Gate', state:'closed', attrs:{device_class:'gate', supported_features:15, current_position:0}}]);
+  const sent = []; c.call = async (...a) => { sent.push(a[2]); return true; };
+  c.details('lock.front_door');
+  await c.lockCmd('lock.front_door','unlock');
+  assert.equal(c.lockArm, 'lock.front_door');
+  c.details('lock.front_door');
+  assert.equal(c.lockArm, null, 'reopening the popup clears the armed Unlock');
+  await c.lockCmd('lock.front_door','unlock');
+  assert.deepEqual(sent, [], 'one tap after reopening only arms again');
+  c.disarm();
+  // armed, then the lock drops off: the second tap sends nothing
+  await c.lockCmd('lock.front_door','unlock');
+  c.hass = {...c._hass, states:{...c._hass.states, 'lock.front_door':{...c._hass.states['lock.front_door'], state:'unavailable'}}};
+  await c.lockCmd('lock.front_door','unlock');
+  assert.deepEqual(sent, []);
+  assert.equal(c.lockArm, null);
+  // same for a gate preset (armTap)
+  assert.equal(c.armTap('cover.gate:preset:50'), false);
+  c.hass = {...c._hass, states:{...c._hass.states, 'cover.gate':{...c._hass.states['cover.gate'], state:'unavailable'}}};
+  assert.equal(c.armTap('cover.gate:preset:50'), false, 'unavailable: the second tap does not go through');
+  assert.equal(c.lockArm, null);
+  assert.match(c.constructor.toString(), /if \(this\.editing\?\.type === 'devpop'\) \{ [^}]*this\.disarm\(\); \}/, 'closing the popup clears it too');
+});
+
+test('review 2: a temporary map token error says so and retries; only an HA without map_tiles gets the version note', async () => {
+  const anna = [{id:'person.anna', name:'Anna', state:'not_home', attrs:{latitude:52.003, longitude:5.004}}];
+  const {c, html} = card(anna);
+  let fail = true, asked = 0;
+  c._hass = {...c._hass, callWS: async () => { asked++; if (fail) throw {code:'timeout'}; return {token:'t2'}; }};
+  c.details('person.anna');
+  await new Promise(r => setTimeout(r, 0)); c.renderEditor();
+  assert.match(text(html['.aura-dialog']), /The map is not available right now\./);
+  assert.doesNotMatch(text(html['.aura-dialog']), /2026\.9/);
+  fail = false;
+  c.popTileToken.at -= 31e3;
+  c.renderEditor(); await new Promise(r => setTimeout(r, 0)); c.renderEditor();
+  assert.equal(asked, 2, 'asked again after ~30 s');
+  assert.match(html['.aura-dialog'], /\/api\/map_tiles\/raster\/15\/\d+\/\d+\.png\?token=t2/);
+});
+
+test('review 2: sensor history memory starts over for another user or a new HA connection', async () => {
+  const {c} = card([{id:'sensor.t', name:'T', state:'21', attrs:{unit_of_measurement:'°C'}}]);
+  c._hass = {...c._hass, user:{id:'u1'}, connection:{}, callWS: async () => ({'sensor.t':[{lu:Date.now() / 1000 - 60, s:'20'}]})};
+  await c.loadPopHistory('sensor.t');
+  assert.equal(c.popHistMemo()['sensor.t'].pts.length, 1);
+  c._hass = {...c._hass, user:{id:'u2'}};
+  assert.equal(c.popHistMemo()['sensor.t'], undefined, 'other user');
+  await c.loadPopHistory('sensor.t');
+  c._hass = {...c._hass, connection:{}};
+  assert.equal(c.popHistMemo()['sensor.t'], undefined, 'new connection');
 });

@@ -1721,7 +1721,8 @@
     "Uruchom": "Ejecutar",
     "Pokaż mapę": "Mostrar mapa",
     "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "El mapa se carga desde OpenStreetMap a través de Home Assistant.",
-    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "El mapa necesita Home Assistant 2026.9 o posterior."
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "El mapa necesita Home Assistant 2026.9 o posterior.",
+    "Mapa jest chwilowo niedostępna.": "El mapa no está disponible en este momento."
   },
   "demo": {
     "Sufit": "Luz del techo",

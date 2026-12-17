@@ -1725,7 +1725,8 @@
     "Uruchom": "Spustiť",
     "Pokaż mapę": "Zobraziť mapu",
     "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "Mapa sa načítava z OpenStreetMap cez Home Assistant.",
-    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "Mapa vyžaduje Home Assistant 2026.9 alebo novší."
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "Mapa vyžaduje Home Assistant 2026.9 alebo novší.",
+    "Mapa jest chwilowo niedostępna.": "Mapa je momentálne nedostupná."
   },
   "demo": {
     "Sufit": "Stropné svetlo",

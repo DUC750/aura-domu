@@ -1721,7 +1721,8 @@
     "Uruchom": "Ausführen",
     "Pokaż mapę": "Karte anzeigen",
     "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "Die Karte wird über Home Assistant von OpenStreetMap geladen.",
-    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "Die Karte benötigt Home Assistant 2026.9 oder neuer."
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "Die Karte benötigt Home Assistant 2026.9 oder neuer.",
+    "Mapa jest chwilowo niedostępna.": "Die Karte ist gerade nicht verfügbar."
   },
   "demo": {
     "Sufit": "Deckenlicht",

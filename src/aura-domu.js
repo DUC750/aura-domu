@@ -2174,7 +2174,7 @@ const EN = {
   'Wygląd':'Appearance','Zaawansowane':'Advanced',
   // okienko Aura dla zamków i bram
   'Ostatnia zmiana':'Last changed','Urządzenie jest niedostępne.':'The device is unavailable.',
-  'Brak położenia z GPS.':'No GPS location.','Ostatnia lokalizacja':'Location updated','Dokładność':'Accuracy','Otwórz mapę':'Open map','Pokaż mapę':'Show map','Mapa ładuje się przez Home Assistant z OpenStreetMap.':'The map loads through Home Assistant from OpenStreetMap.','Mapa wymaga Home Assistant 2026.9 lub nowszego.':'The map needs Home Assistant 2026.9 or newer.','Uruchom':'Run','Adres':'Address','Od kiedy':'Since',
+  'Brak położenia z GPS.':'No GPS location.','Ostatnia lokalizacja':'Location updated','Dokładność':'Accuracy','Otwórz mapę':'Open map','Pokaż mapę':'Show map','Mapa ładuje się przez Home Assistant z OpenStreetMap.':'The map loads through Home Assistant from OpenStreetMap.','Mapa wymaga Home Assistant 2026.9 lub nowszego.':'The map needs Home Assistant 2026.9 or newer.','Mapa jest chwilowo niedostępna.':'The map is not available right now.','Uruchom':'Run','Adres':'Address','Od kiedy':'Since',
   'Dodaj kafelek':'Add tile','Ukryte kafelki':'Hidden tiles','Dodatkowe kafelki':'Extra tiles','Ukryj':'Hide',
   'Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.':'Move with arrows, hide or add a custom tile. Saved to your HA account.',
   'Baterie':'Batteries','Tylko gdy słabe':'Only when low','Zawsze (wszystkie)':'Always (all)','Próg słabej baterii':'Low battery threshold',
@@ -3968,7 +3968,7 @@ class AuraDomu extends HTMLElement {
     // spoczynek animacji: po chwili bez dotyku pętle animacji stają (tablet na ścianie nie liczy klatek całą dobę)
     this.onActivity ||= () => { if (!this.idle && Date.now() - (this.lastActivity || 0) < 1500) return; this.lastActivity = Date.now(); this.wake(); };
     this.onVisibility ||= () => {
-      if (document.hidden) { this.stopLiveCameras(); this.stopHomeCameras(); this.setIdle(true); }
+      if (document.hidden) { this.stopLiveCameras(true); this.stopHomeCameras(); this.setIdle(true); }
       else { this.wake(); if (['security','home'].includes(this.ui.page) || this.editing?.type === 'devpop') this.queue(); }
     };
     for (const type of ['pointerdown','pointermove','keydown','wheel']) window.addEventListener(type,this.onActivity,{passive:true});
@@ -3986,7 +3986,7 @@ class AuraDomu extends HTMLElement {
 
   disconnectedCallback() {
     if (this.padKeys) window.removeEventListener('keydown',this.padKeys);
-    this.stopLiveCameras();
+    this.stopLiveCameras(true);
     this.stopHomeCameras();
     this.navLabels?.disconnect();
     this.closePlayer();
@@ -5058,7 +5058,7 @@ class AuraDomu extends HTMLElement {
     clearInterval(this.saverClock);
     // nie przy edycji pulpitu, w ukrytej karcie ani przy alarmie na ekranie
     if (on && (!el || !this.isConnected || document.hidden || this.haEditing() || this.ui.event?.priority)) { this.saverOn = false; this.saverKey = null; this.armSaver(); return; }
-    if (on) { this.stopLiveCameras(); this.stopHomeCameras(); }
+    if (on) { this.stopLiveCameras(true); this.stopHomeCameras(); }
     else if (this.saverOn && ['security','home'].includes(this.ui.page)) this.queue();
     this.saverOn = Boolean(on);
     if (!on) this.saverKey = null;
@@ -5359,7 +5359,7 @@ class AuraDomu extends HTMLElement {
       // Enter: zur ersten passenden Kachel
       if (ev.key === 'Enter') { ev.preventDefault(); this.$('#settings-body article.tile:not(.search-miss)')?.scrollIntoView({block:'start',behavior:'smooth'}); }
     });
-    this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); if (this.editing?.type === 'devpop') this.$('.aura-dialog').querySelectorAll('iframe').forEach(f=>f.remove()); this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
+    this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); if (this.editing?.type === 'devpop') { this.$('.aura-dialog').querySelectorAll('iframe').forEach(f=>f.remove()); this.disarm(); } this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
     this.$('.aura-dialog').addEventListener('cancel',ev=>{ if (this.editing?.saving) ev.preventDefault(); });
     this.picking = null;
     const pick = this.$('.pick-dialog');
@@ -9667,9 +9667,10 @@ class AuraDomu extends HTMLElement {
     }).join('');
   }
   // podgląd odświeżany co 30 s (token z entity_picture HA zmienia się sam); stuknięcie = okno HA z obrazem na żywo
-  stopLiveCameras() {
-    // podgląd w okienku też: następne rysowanie (np. po powrocie na panel) wstawi go od nowa
-    const pop = this.$('.aura-dialog [data-part="visual"]');
+  stopLiveCameras(popup = false) {
+    // popup = true (panel ukryty, wygaszacz, odłączenie): podgląd w okienku też; wraca przy następnym rysowaniu okienka.
+    // Zwykłe rysowanie poza Ochroną zatrzymuje tylko siatkę kamer, inaczej każda zmiana w HA otwierałaby strumień od nowa
+    const pop = popup ? this.$('.aura-dialog [data-part="visual"]') : null;
     if (pop?.querySelector?.('.pop-cam iframe')) { pop.querySelectorAll('.pop-cam iframe').forEach(frame=>frame.remove()); delete this.signatures['.aura-dialog [data-part="visual"]']; }
     if (!this.signatures['#security-cams']?.includes('camera_proxy_stream')) return;
     this.$('#security-cams')?.querySelectorAll('iframe').forEach(frame=>frame.remove());
@@ -9914,7 +9915,7 @@ class AuraDomu extends HTMLElement {
       this.popTileToken = {...t,busy:true};
       this._hass.callWS({type:'map_tiles/access_token'}).then(
         r=>{ this.popTileToken = {at:Date.now(),token:typeof r?.token === 'string' && r.token ? r.token : false}; this.queue(); },
-        ()=>{ this.popTileToken = {at:Date.now(),token:false}; this.queue(); });
+        e=>{ const old = e?.code === 'unknown_command'; this.popTileToken = {at:old ? Date.now() : Date.now() - 11.7e5,token:old ? false : 0}; this.queue(); });
     }
     return t?.token ?? null;
   }
@@ -9924,7 +9925,9 @@ class AuraDomu extends HTMLElement {
   popMap(lat,lon,{acc = 0,pic = '',initial = '',tone = 'good'} = {}) {
     const own = typeof this.config?.map_tiles === 'string' && /^(https?:\/\/|\.?\/)[^\s"'<>]*\{z\}[^\s"'<>]*\{x\}[^\s"'<>]*\{y\}/.test(this.config.map_tiles) ? this.config.map_tiles : '';
     const token = own ? '' : this.popMapToken();
+    // false: ten HA nie ma map_tiles; 0: chwilowy błąd (sieć, uprawnienia), kolejna próba za ok. 30 s
     if (!own && token === false) return `<p class="note-line pop-nomap">${icon('pin')}${escapeHTML(T('Mapa wymaga Home Assistant 2026.9 lub nowszego.'))}</p>`;
+    if (!own && token === 0) return `<p class="note-line pop-nomap">${icon('pin')}${escapeHTML(T('Mapa jest chwilowo niedostępna.'))}</p>`;
     const z = 15, n = 2 ** z, rad = Math.PI / 180;
     const xf = (lon + 180) / 360 * n, yf = (1 - Math.log(Math.tan(lat * rad) + 1 / Math.cos(lat * rad)) / Math.PI) / 2 * n;
     const tx = Math.floor(xf), ty = Math.floor(yf), fx = (xf - tx) * 256, fy = (yf - ty) * 256;
@@ -10036,8 +10039,14 @@ class AuraDomu extends HTMLElement {
     };
   }
   // historia z ostatniej doby do wykresu w okienku czujnika: jedno zapytanie przy otwarciu, potem z pamięci przez 5 minut
+  // pamięć historii należy do jednego użytkownika i połączenia z HA: po zmianie którejkolwiek z nich zaczyna od nowa
+  popHistMemo() {
+    const who = this._hass?.user?.id ?? '', conn = this._hass?.connection;
+    if (!this.popHist || this.popHistWho !== who || this.popHistConn !== conn) { this.popHist = {}; this.popHistWho = who; this.popHistConn = conn; }
+    return this.popHist;
+  }
   async loadPopHistory(id) {
-    const memo = this.popHist ||= {}, h = memo[id];
+    const memo = this.popHistMemo(), h = memo[id];
     if (h?.busy || !this._hass?.callWS) return;
     memo[id] = {at:h?.at || 0,pts:h?.pts || [],busy:true};
     let pts = [];
@@ -10047,11 +10056,13 @@ class AuraDomu extends HTMLElement {
       const step = Math.ceil(pts.length / 120);
       if (step > 1) pts = pts.filter((_,i)=>i % step === 0 || i === pts.length - 1);
     } catch {}
+    // odpowiedź dla poprzedniego użytkownika lub połączenia nie trafia do nowej pamięci
+    if (this.popHist !== memo) return;
     memo[id] = {at:Date.now(),pts};
     this.queue();
   }
   popSpark(row) {
-    const h = this.popHist?.[row.id];
+    const h = this.popHistMemo()[row.id];
     if (!h || !h.busy && Date.now() - h.at > 300000) void this.loadPopHistory(row.id);
     const v = Number(row.state), pts = [...(h?.pts || []),{t:Date.now(),v}].filter(p=>Number.isFinite(p.v));
     if (pts.length < 3) return `<div class="pop-spark empty" aria-hidden="true"></div>`;
@@ -10106,7 +10117,15 @@ class AuraDomu extends HTMLElement {
       this.setHTML('.aura-dialog',skel);
       for (const k of keys) delete this.signatures[`.aura-dialog [data-part="${k}"]`];
     }
+    // klawiatura: gdy przycisk z fokusem zniknął przy odświeżeniu (np. zamek „otwiera się” i przyciski chowają się),
+    // fokus wraca na ten sam przycisk, jeśli jest, albo na nagłówek okienka, a nie ucieka poza okienko
+    const dlg = this.$('.aura-dialog'), had = this.shadowRoot?.activeElement, inside = Boolean(had && dlg?.contains?.(had));
+    const was = inside ? [had.dataset?.act,had.dataset?.cmd,had.dataset?.val] : null;
     for (const k of keys) if (this.$(`.aura-dialog [data-part="${k}"]`)) this.setHTML(`.aura-dialog [data-part="${k}"]`,parts[k]);
+    if (inside && !dlg.contains(this.shadowRoot.activeElement)) {
+      const same = [...dlg.querySelectorAll('button:not([disabled])')].find(b=>b.dataset.act === was[0] && b.dataset.cmd === was[1] && b.dataset.val === was[2]);
+      (same || dlg.querySelector('[data-part="head"]'))?.focus({preventScroll:true});
+    }
     this.popLag(); this.popCamWatch();
   }
   // #15: kod potrzebny, gdy centrala ma code_format: zawsze przy rozbrajaniu, przy uzbrajaniu chyba że code_arm_required = false
@@ -16810,7 +16829,11 @@ class AuraDomu extends HTMLElement {
   }
 
   // uzbrojenie drugiego stuknięcia: zamek (id) albo brama (id:open); kasowane po 5 s i po zmianie zakładki
+  // potwierdzenie (drugie stuknięcie) kasuje się przy otwarciu i zamknięciu okienka, po 5 s i gdy urządzenie przestało być dostępne
+  disarm() { if (this.lockArm == null) return; this.lockArm = null; clearTimeout(this.lockArmTimer); this.queue(); }
   armTap(key) {
+    const dev = this.row(String(key).split(/[:#]/)[0]);
+    if (dev && !available(dev)) { this.disarm(); return false; }
     if (this.lockArm === key) { this.lockArm = null; clearTimeout(this.lockArmTimer); return true; }
     this.lockArm = key;
     clearTimeout(this.lockArmTimer);
@@ -16829,6 +16852,8 @@ class AuraDomu extends HTMLElement {
       this.stopSectionEnter();
       return this.queue();
     }
+    const dev = this.row(id);
+    if (!dev || !available(dev)) return this.disarm();
     this.lockArm = null;
     clearTimeout(this.lockArmTimer);
     await this.call(`${id}:${cmd}`,'lock',cmd,{entity_id:id},'Zamek nie przyjął polecenia.');
@@ -16844,7 +16869,7 @@ class AuraDomu extends HTMLElement {
   }
 
   details(id,ha = false) {
-    if (!ha && this.devicePopup(this.row(id))) { this.popMapShown = new Set(); this.popCamFailed = new Set(); this.openEditor({type:'devpop',id}); return; }
+    if (!ha && this.devicePopup(this.row(id))) { this.disarm(); this.popMapShown = new Set(); this.popCamFailed = new Set(); this.openEditor({type:'devpop',id}); return; }
     if (this.config?.demo) {
       const row = this.row(id);
       if (!row) return;
