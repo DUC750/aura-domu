@@ -1720,7 +1720,8 @@
     "Od kiedy": "Seit",
     "Uruchom": "Ausführen",
     "Pokaż mapę": "Karte anzeigen",
-    "Mapa ładuje się z OpenStreetMap/CARTO.": "Die Karte wird von OpenStreetMap/CARTO geladen."
+    "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "Die Karte wird über Home Assistant von OpenStreetMap geladen.",
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "Die Karte benötigt Home Assistant 2026.9 oder neuer."
   },
   "demo": {
     "Sufit": "Deckenlicht",

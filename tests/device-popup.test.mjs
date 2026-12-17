@@ -139,23 +139,32 @@ test('a gate slides sideways, so its buttons are ◀ (open) ■ ▶ (close), til
   assert.match(c.coverButtons(c.row('cover.garage_door')), /data-act="gate-open"[^>]*>▲<[\s\S]*data-cmd="close_cover"[^>]*>▼</);
 });
 
-test('person popup: where they are on a map (person or phone GPS), zones, accuracy, since, phone battery; no GPS = no map', () => {
+test('person popup: where they are on a map (tiles from HA\'s own map_tiles), zones, accuracy, since, phone battery; no GPS = no map', async () => {
   const {c, html} = card([
     {id:'zone.home', name:'Home', state:'1', attrs:{latitude:52.0, longitude:5.0, radius:100}},
     {id:'person.anna', name:'Anna', state:'not_home', attrs:{latitude:52.003, longitude:5.004, gps_accuracy:25, device_trackers:['device_tracker.anna_phone']}},
     {id:'device_tracker.anna_phone', name:'Anna phone', state:'not_home', attrs:{source_type:'gps', latitude:52.003, longitude:5.004, battery_level:41}},
     {id:'person.tom', name:'Tom', state:'home', attrs:{}},
   ]);
+  const ws = [];
+  c._hass = {...c._hass, callWS: async msg => { ws.push(msg.type); return {token:'tok 1'}; }};
   c.details('person.anna');
   assert.deepEqual({...c.editing}, {type:'devpop', id:'person.anna'});
-  // no map tiles (and so no location sent to the tile server) until "Show map"
-  assert.doesNotMatch(html['.aura-dialog'], /cartocdn|pm-tiles|<img/);
+  // no map tiles (and so no location sent anywhere) until "Show map"
+  assert.doesNotMatch(html['.aura-dialog'], /map_tiles|pm-tiles|<img/);
+  assert.deepEqual(ws, [], 'not even the token is asked for before "Show map"');
   assert.match(html['.aura-dialog'], /<div class="pop-map pop-map-off"><button class="mini" data-act="pop-map" data-id="person\.anna">/);
-  assert.match(text(html['.aura-dialog']), /The map loads from OpenStreetMap\/CARTO\./);
+  assert.match(text(html['.aura-dialog']), /The map loads through Home Assistant from OpenStreetMap\./);
   c.popMapShown.add('person.anna'); c.renderEditor();
+  await new Promise(r => setTimeout(r, 0));
+  c.renderEditor();
+  assert.deepEqual(ws, ['map_tiles/access_token']);
   const out = html['.aura-dialog'];
   assert.match(out, /<div class="pop-state" data-tone="open"[^>]*>Away<\/div>/);
-  assert.match(out, /<div class="pop-map"[^>]*><div class="pm-tiles"[^>]*>(<img src="https:\/\/basemaps\.cartocdn\.com\/light_all\/15\/\d+\/\d+\.png"[^>]*>){9}/);
+  assert.match(out, /<div class="pop-map"[^>]*><div class="pm-tiles"[^>]*>(<img src="\/api\/map_tiles\/raster\/15\/\d+\/\d+\.png\?token=tok%201"[^>]*>){9}/, 'same-origin tiles from HA, like HA\'s own maps');
+  assert.doesNotMatch(out, /cartocdn|CARTO/);
+  c.renderEditor(); c.renderEditor();
+  assert.equal(ws.length, 1, 'the token is reused (renewed every 20 minutes), not asked for on every render');
   assert.match(out, /class="pm-zone home"/, 'the home zone is drawn when it is near');
   assert.match(out, /class="pm-acc"/);
   assert.match(text(out), /Accuracy ± 25 m/);
@@ -348,4 +357,14 @@ test('"More" on device and appliance tiles opens HA more-info directly; the tile
   assert.match(src, /if \(act === 'details'\) this\.details\(id,button\.dataset\.ha === '1'\);/);
   c.details('fan.bedroom');
   assert.equal(c.editing?.type, 'devpop');
+});
+
+test('map on a Home Assistant without map_tiles (older than 2026.9): a note, no outside tile server', async () => {
+  const {c, html} = card([{id:'person.anna', name:'Anna', state:'not_home', attrs:{latitude:52.003, longitude:5.004}}], {person_map:'auto'});
+  c._hass = {...c._hass, callWS: async () => { throw {code:'unknown_command'}; }};
+  c.details('person.anna');
+  await new Promise(r => setTimeout(r, 0));
+  c.renderEditor();
+  assert.match(text(html['.aura-dialog']), /The map needs Home Assistant 2026\.9 or newer\./);
+  assert.doesNotMatch(html['.aura-dialog'], /<img/);
 });

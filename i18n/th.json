@@ -1720,7 +1720,8 @@
     "Od kiedy": "ตั้งแต่",
     "Uruchom": "เรียกใช้",
     "Pokaż mapę": "แสดงแผนที่",
-    "Mapa ładuje się z OpenStreetMap/CARTO.": "แผนที่โหลดจาก OpenStreetMap/CARTO"
+    "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "แผนที่โหลดจาก OpenStreetMap ผ่าน Home Assistant",
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "แผนที่ต้องใช้ Home Assistant 2026.9 หรือใหม่กว่า"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

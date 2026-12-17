@@ -1724,7 +1724,8 @@
     "Od kiedy": "З",
     "Uruchom": "Запустити",
     "Pokaż mapę": "Показати мапу",
-    "Mapa ładuje się z OpenStreetMap/CARTO.": "Мапа завантажується з OpenStreetMap/CARTO."
+    "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "Мапа завантажується з OpenStreetMap через Home Assistant.",
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "Для мапи потрібен Home Assistant 2026.9 або новіший."
   },
   "demo": {
     "Sufit": "Стельове світло",

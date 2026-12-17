@@ -1720,7 +1720,8 @@
     "Od kiedy": "Mióta",
     "Uruchom": "Futtatás",
     "Pokaż mapę": "Térkép megjelenítése",
-    "Mapa ładuje się z OpenStreetMap/CARTO.": "A térkép az OpenStreetMap/CARTO szolgáltatásból töltődik be."
+    "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "A térkép a Home Assistanton keresztül töltődik be az OpenStreetMapből.",
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "A térképhez Home Assistant 2026.9 vagy újabb szükséges."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

@@ -1720,7 +1720,8 @@
     "Od kiedy": "Από",
     "Uruchom": "Εκτέλεση",
     "Pokaż mapę": "Εμφάνιση χάρτη",
-    "Mapa ładuje się z OpenStreetMap/CARTO.": "Ο χάρτης φορτώνεται από το OpenStreetMap/CARTO."
+    "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "Ο χάρτης φορτώνεται από το OpenStreetMap μέσω του Home Assistant.",
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "Ο χάρτης απαιτεί Home Assistant 2026.9 ή νεότερο."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

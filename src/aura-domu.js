@@ -2174,7 +2174,7 @@ const EN = {
   'Wygląd':'Appearance','Zaawansowane':'Advanced',
   // okienko Aura dla zamków i bram
   'Ostatnia zmiana':'Last changed','Urządzenie jest niedostępne.':'The device is unavailable.',
-  'Brak położenia z GPS.':'No GPS location.','Ostatnia lokalizacja':'Location updated','Dokładność':'Accuracy','Otwórz mapę':'Open map','Pokaż mapę':'Show map','Mapa ładuje się z OpenStreetMap/CARTO.':'The map loads from OpenStreetMap/CARTO.','Uruchom':'Run','Adres':'Address','Od kiedy':'Since',
+  'Brak położenia z GPS.':'No GPS location.','Ostatnia lokalizacja':'Location updated','Dokładność':'Accuracy','Otwórz mapę':'Open map','Pokaż mapę':'Show map','Mapa ładuje się przez Home Assistant z OpenStreetMap.':'The map loads through Home Assistant from OpenStreetMap.','Mapa wymaga Home Assistant 2026.9 lub nowszego.':'The map needs Home Assistant 2026.9 or newer.','Uruchom':'Run','Adres':'Address','Od kiedy':'Since',
   'Dodaj kafelek':'Add tile','Ukryte kafelki':'Hidden tiles','Dodatkowe kafelki':'Extra tiles','Ukryj':'Hide',
   'Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.':'Move with arrows, hide or add a custom tile. Saved to your HA account.',
   'Baterie':'Batteries','Tylko gdy słabe':'Only when low','Zawsze (wszystkie)':'Always (all)','Próg słabej baterii':'Low battery threshold',
@@ -9904,15 +9904,33 @@ class AuraDomu extends HTMLElement {
     this.popZoneCache = {at:now,list};
     return list;
   }
-  // mapa w okienku osoby: kafelki OpenStreetMap (CARTO, jak mapa w HA) 3×3 wokół punktu, znacznik ze zdjęciem, krąg dokładności GPS
+  // token do kafelków mapy z Home Assistanta (integracja map_tiles, HA 2026.9+): HA zmienia go co 30 min, my odświeżamy co 20.
+  // null = jeszcze nie ma, false = ten HA nie ma map_tiles
+  popMapToken() {
+    const t = this.popTileToken;
+    if (t && !t.busy && Date.now() - t.at < 12e5) return t.token;
+    if (!t?.busy) {
+      if (!this._hass?.callWS) return false;
+      this.popTileToken = {...t,busy:true};
+      this._hass.callWS({type:'map_tiles/access_token'}).then(
+        r=>{ this.popTileToken = {at:Date.now(),token:typeof r?.token === 'string' && r.token ? r.token : false}; this.queue(); },
+        ()=>{ this.popTileToken = {at:Date.now(),token:false}; this.queue(); });
+    }
+    return t?.token ?? null;
+  }
+  // mapa w okienku osoby: kafelki OpenStreetMap 3×3 wokół punktu z własnego Home Assistanta (/api/map_tiles, jak mapy HA:
+  // przeglądarka pyta tylko HA, a HA pobiera je z OpenStreetMap i trzyma w pamięci), znacznik ze zdjęciem, krąg dokładności GPS
   // i strefy HA w zasięgu. `map_tiles` w YAML wskazuje inny serwer kafelków ({z}/{x}/{y}); w ciemnym motywie kafelki są odwrócone
   popMap(lat,lon,{acc = 0,pic = '',initial = '',tone = 'good'} = {}) {
+    const own = typeof this.config?.map_tiles === 'string' && /^(https?:\/\/|\.?\/)[^\s"'<>]*\{z\}[^\s"'<>]*\{x\}[^\s"'<>]*\{y\}/.test(this.config.map_tiles) ? this.config.map_tiles : '';
+    const token = own ? '' : this.popMapToken();
+    if (!own && token === false) return `<p class="note-line pop-nomap">${icon('pin')}${escapeHTML(T('Mapa wymaga Home Assistant 2026.9 lub nowszego.'))}</p>`;
     const z = 15, n = 2 ** z, rad = Math.PI / 180;
     const xf = (lon + 180) / 360 * n, yf = (1 - Math.log(Math.tan(lat * rad) + 1 / Math.cos(lat * rad)) / Math.PI) / 2 * n;
     const tx = Math.floor(xf), ty = Math.floor(yf), fx = (xf - tx) * 256, fy = (yf - ty) * 256;
-    const tpl = typeof this.config?.map_tiles === 'string' && /^(https?:\/\/|\.?\/)[^\s"'<>]*\{z\}[^\s"'<>]*\{x\}[^\s"'<>]*\{y\}/.test(this.config.map_tiles) ? this.config.map_tiles : 'https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png';
+    const tpl = own || (token ? `/api/map_tiles/raster/{z}/{x}/{y}.png?token=${encodeURIComponent(token)}` : '');
     const tiles = [];
-    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+    if (tpl) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
       const url = tpl.replace('{z}',z).replace('{x}',((tx + dx) % n + n) % n).replace('{y}',ty + dy);
       tiles.push(`<img src="${escapeHTML(url)}" alt="" loading="lazy" style="left:${(dx + 1) * 256}px;top:${(dy + 1) * 256}px" onerror="this.style.visibility='hidden'">`);
     }
@@ -9925,7 +9943,7 @@ class AuraDomu extends HTMLElement {
     }).join('');
     const ring = acc > 0 ? `<i class="pm-acc" style="--r:${Math.max(8,Math.min(px(acc),200)).toFixed(1)}px"></i>` : '';
     const pin = `<span class="pm-pin" data-tone="${tone}">${pic ? `<img src="${escapeHTML(pic)}" alt="" onerror="this.remove()">` : escapeHTML(initial)}</span>`;
-    const attr = tpl.includes('cartocdn') ? '© OpenStreetMap · © CARTO' : '© OpenStreetMap';
+    const attr = '© OpenStreetMap';
     return `<div class="pop-map" aria-hidden="true"><div class="pm-tiles" style="left:calc(50% - ${(256 + fx).toFixed(1)}px);top:calc(50% - ${(256 + fy).toFixed(1)}px)">${tiles.join('')}</div>${zones}${ring}${pin}<small class="pm-attr">${attr}</small></div>`;
   }
   // Mapa wysyła serwerowi kafelków przybliżone położenie, więc nie ładuje się sama: dopiero po „Pokaż mapę” w tym okienku,
@@ -9971,7 +9989,7 @@ class AuraDomu extends HTMLElement {
       head:`<span class="pop-ico person-ava" data-tone="${tone}">${pic ? `<img src="${escapeHTML(pic)}" alt="" onerror="this.remove()">` : escapeHTML(initial)}</span><div><h2>${escapeHTML(name)}</h2></div>`,
       state:this.popState(row.domain === 'person' ? this.personWhere(row) : this.stateText(row),tone),
       visual:!geo ? `<p class="note-line pop-nomap">${icon('pin')}${escapeHTML(T('Brak położenia z GPS.'))}</p>` : this.popMapAllowed(row.id) ? this.popMap(lat,lon,{acc,pic,initial,tone})
-        : `<div class="pop-map pop-map-off"><button class="mini" data-act="pop-map" data-id="${escapeHTML(row.id)}">${icon('pin')}${escapeHTML(T('Pokaż mapę'))}</button><small>${escapeHTML(T('Mapa ładuje się z OpenStreetMap/CARTO.'))}</small></div>`,
+        : `<div class="pop-map pop-map-off"><button class="mini" data-act="pop-map" data-id="${escapeHTML(row.id)}">${icon('pin')}${escapeHTML(T('Pokaż mapę'))}</button><small>${escapeHTML(T('Mapa ładuje się przez Home Assistant z OpenStreetMap.'))}</small></div>`,
       info:this.popRows([
         ad && (ad.city || ad.street) && [T('Adres'),[ad.street,ad.city].filter(Boolean).join(', ')],
         Number.isFinite(at) && [T('Od kiedy'),this.popWhen(at)],

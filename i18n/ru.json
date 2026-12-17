@@ -1723,7 +1723,8 @@
     "Od kiedy": "С",
     "Uruchom": "Запустить",
     "Pokaż mapę": "Показать карту",
-    "Mapa ładuje się z OpenStreetMap/CARTO.": "Карта загружается с OpenStreetMap/CARTO."
+    "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "Карта загружается с OpenStreetMap через Home Assistant.",
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "Для карты нужен Home Assistant 2026.9 или новее."
   },
   "demo": {
     "Sufit": "Потолочный свет",

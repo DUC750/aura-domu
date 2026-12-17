@@ -1720,7 +1720,8 @@
     "Od kiedy": "Desde",
     "Uruchom": "Ejecutar",
     "Pokaż mapę": "Mostrar mapa",
-    "Mapa ładuje się z OpenStreetMap/CARTO.": "El mapa se carga desde OpenStreetMap/CARTO."
+    "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "El mapa se carga desde OpenStreetMap a través de Home Assistant.",
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "El mapa necesita Home Assistant 2026.9 o posterior."
   },
   "demo": {
     "Sufit": "Luz del techo",

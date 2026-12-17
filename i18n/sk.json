@@ -1724,7 +1724,8 @@
     "Od kiedy": "Od",
     "Uruchom": "Spustiť",
     "Pokaż mapę": "Zobraziť mapu",
-    "Mapa ładuje się z OpenStreetMap/CARTO.": "Mapa sa načítava z OpenStreetMap/CARTO."
+    "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "Mapa sa načítava z OpenStreetMap cez Home Assistant.",
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "Mapa vyžaduje Home Assistant 2026.9 alebo novší."
   },
   "demo": {
     "Sufit": "Stropné svetlo",

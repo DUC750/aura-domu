@@ -1720,7 +1720,8 @@
     "Od kiedy": "Da",
     "Uruchom": "Esegui",
     "Pokaż mapę": "Mostra mappa",
-    "Mapa ładuje się z OpenStreetMap/CARTO.": "La mappa viene caricata da OpenStreetMap/CARTO."
+    "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "La mappa viene caricata da OpenStreetMap tramite Home Assistant.",
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "La mappa richiede Home Assistant 2026.9 o successivo."
   },
   "demo": {
     "Sufit": "Plafoniera",

@@ -1720,7 +1720,8 @@
     "Od kiedy": "Sinds",
     "Uruchom": "Uitvoeren",
     "Pokaż mapę": "Kaart tonen",
-    "Mapa ładuje się z OpenStreetMap/CARTO.": "De kaart wordt geladen van OpenStreetMap/CARTO."
+    "Mapa ładuje się przez Home Assistant z OpenStreetMap.": "De kaart wordt via Home Assistant van OpenStreetMap geladen.",
+    "Mapa wymaga Home Assistant 2026.9 lub nowszego.": "De kaart vereist Home Assistant 2026.9 of nieuwer."
   },
   "demo": {
     "Sufit": "Plafondlamp",
