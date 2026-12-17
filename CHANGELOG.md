@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.67
+
+- PL: **Odstępy między sekcjami (#274):** na zakładce Sport kafelki pod główną kartą meczu mają znów odstęp, a na własnej zakładce różne rodzaje kafelków w jednej sekcji (np. alarm, kamery, paczki) nie stykają się już ze sobą.
+- EN: **Spacing between sections (#274):** on the Sport tab the cards under the main match card have a gap again, and on a custom tab different kinds of tiles in one section (for example alarm, cameras, parcels) no longer touch each other.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.66
 
 - PL: **Diagnostyka konfiguracji (#264):** w Ustawieniach jest nowa sekcja, która wyjaśnia, dlaczego brakuje pokoju albo urządzenia: puste pokoje, encje bez przypisanego obszaru, ukryte i niedostępne encje, encje bez automatycznego kafelka oraz niedostępne albo niezgodne źródła ustawione ręcznie. Można w niej szukać, a odnośniki prowadzą do właściwych ustawień. Sekcja niczego nie zmienia, tylko pokazuje.

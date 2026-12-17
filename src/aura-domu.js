@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.66
+// Aura domu — karta Home Assistanta · v0.19.67
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.66 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.67 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -1081,6 +1081,9 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @keyframes lane{to{stroke-dashoffset:40}}
 @keyframes shake{to{transform:translateY(-1px)}}
 .f1-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+/* #274: the Sport cards sit right under the match hero (F1 has a .block there), and a custom tab section stacks one grid per tile kind (alarm, cameras, parcels): keep the same gap between them as inside a grid */
+.fb-hero + .f1-grid{margin-top:17px}
+.own-sep > :is(.cards,.cams,.entity-grid) + :is(.cards,.cams,.entity-grid){margin-top:15px}
 .f1-grid > .wide,.cards > .wide-tile{grid-column:1 / -1}
 .gen-yaml{width:100%;max-height:360px;overflow:auto;margin:6px 0 0;padding:14px 16px;border-radius:16px;background:var(--concave);box-shadow:var(--sunken-sm);font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);white-space:pre;user-select:text}
 .mini.arm{outline:2px dashed var(--accent);outline-offset:2px}
@@ -16586,7 +16589,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.66 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.67 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

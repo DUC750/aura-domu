@@ -478,6 +478,9 @@
       "settings-folds.test.mjs",
       "settings-sections.test.mjs",
       "setup-diagnostics.test.mjs"
+    ],
+    "0.19.67 section spacing on Sport and custom tabs": [
+      "section-spacing-274.test.mjs"
     ]
   },
   "translationKeys": [
