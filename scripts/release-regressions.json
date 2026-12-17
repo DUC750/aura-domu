@@ -481,6 +481,13 @@
     ],
     "0.19.67 section spacing on Sport and custom tabs": [
       "section-spacing-274.test.mjs"
+    ],
+    "0.19.68 media library; compact speaker groups; external speaker spacing; hidden Home cards skipped; preferred device in Settings": [
+      "media-library.test.mjs",
+      "media.test.mjs",
+      "media-external-speaker-spacing-283.test.mjs",
+      "tab-customise.test.mjs",
+      "persons.test.mjs"
     ]
   },
   "translationKeys": [
@@ -633,6 +640,25 @@
     "Skonfigurowane źródła",
     "Sprawdź dostęp do encji, jej stan i wybrane źródło w ustawieniach.",
     "Encja niewidoczna dla tego konta",
-    "Niepasujący typ lub jednostka"
+    "Niepasujący typ lub jednostka",
+    "Ulubione",
+    "Utwory",
+    "Playlisty",
+    "Biblioteka multimediów",
+    "Szukaj multimediów",
+    "Kolejka",
+    "Dodaj do kolejki",
+    "Dodaj utwór do ulubionych",
+    "Wczytywanie multimediów…",
+    "Nie udało się wczytać multimediów.",
+    "Albumy",
+    "Artyści",
+    "Podcasty",
+    "Audiobooki",
+    "Odśwież",
+    "Teraz odtwarzane",
+    "Odtwórz jako następny",
+    "Zamknij bibliotekę",
+    "Ten odtwarzacz nie udostępnia biblioteki multimediów."
   ]
 }
