@@ -15,6 +15,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  release-languages:
+    name: Verify published language assets
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify language manifest and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          release_dir="$RUNNER_TEMP/aura-release-languages"
+          gh release download --repo "$GITHUB_REPOSITORY" --dir "$release_dir" \
+            --pattern 'languages.json' --pattern 'language-*.json' -- "$RELEASE_TAG"
+          node scripts/check-release.mjs --assets "$release_dir"
+
   screenshots:
     runs-on: ubuntu-latest
     timeout-minutes: 45

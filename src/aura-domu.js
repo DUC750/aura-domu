@@ -26,6 +26,20 @@ const AURA_CSS = `
 .settings-top{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
 .settings-side{display:grid;gap:16px}.settings-top.solo{grid-template-columns:minmax(0,1fr)}.settings-bottom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.settings-bottom .tile{min-height:0}
 .settings-top .tile{min-height:0}
+.settings-layout .tile.settings-language{min-width:0;min-height:0;padding:10px 14px}
+.settings-language .card-body{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;min-width:0;gap:4px 16px}
+.settings-language-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+#settings .tile.settings-language .pick{max-width:100%;min-width:0;min-height:44px}
+#settings .tile.settings-language .settings-language-row .set-label{margin:0}
+.settings-language-row .pick span{min-width:0;overflow-wrap:anywhere}
+.settings-language :is(.language-manager[open],p[role=status]){flex-basis:100%}
+.settings-language .language-manager summary{display:list-item;width:fit-content;max-width:100%;min-height:44px;padding-block:12px;box-sizing:border-box;cursor:pointer;color:var(--ink);overflow-wrap:anywhere}
+.settings-language :is(summary,.pick){scroll-margin-top:calc(var(--header-height,0px) + 82px)}
+.settings-language .language-manager .f1-row{display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.settings-language .language-manager .f1-row>span{min-width:0;overflow-wrap:anywhere}
+.settings-language .language-manager .mini{min-height:44px}
+.settings-language progress{width:3rem;height:.55rem;vertical-align:middle;accent-color:var(--accent)}
+
 .settings-layout [data-settings-section]{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;scroll-margin-block-start:calc(var(--header-height,0px) + 80px)}
 .settings-sec-head{display:flex;align-items:center;gap:9px;font-weight:500;font-size:21px;letter-spacing:-.04em;margin:4px 0 -2px}
 .settings-fold-body{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
@@ -1790,6 +1804,12 @@ const signalScenes = `
 /* ---------- język: polski (teksty w kodzie) albo angielski (słownik EN, klucz = polski tekst) ---------- */
 let LANG = 'pl';
 const EN = {
+  'Języki':'Languages',
+  'Zainstaluj':'Install',
+  'Zainstalowany':'Installed',
+  'Niezainstalowany':'Not installed',
+  'Nie udało się wczytać języka: {name}.':'Could not load {name}.',
+  'Brak pliku języka lub połączenia. Aura używa angielskiego.':'The language file or network is unavailable. Aura is using English.',
   'Wspólna konfiguracja pulpitu':'Shared dashboard configuration',
   'Ustawia administrator pulpitu':'Managed by the dashboard administrator',
   'Podgląd tylko w tej sesji. Użyj zwykłych ustawień.':'Preview in this session only. Use the usual settings.',
@@ -2244,12 +2264,92 @@ const EN = {
   'Wilgotność i wiatr na Domu':'Humidity and wind on Home','Pokazuje wilgotność i prędkość wiatru obok pogody na ekranie Domu, gdy encja pogody podaje te odczyty.':'Shows humidity and wind speed next to the weather on the Home screen when the weather entity provides them.','Opady':'Precipitation','Odczuwalna':'Feels like','Porywy wiatru':'Wind gusts',
   'Ukryj niedostępne wiersze':'Hide unavailable rows','Wybierz':'Choose',
 };
-// języki spoza kodu (i18n/<kod>.json): przy budowaniu w to miejsce trafiają słowniki {nazwa, locale, and, wind, plural,
-// countries, strings}; w src zostaje pusty obiekt. Tekst bez tłumaczenia w danym języku pokazuje się po angielsku.
+// The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {/*I18N*/};
+const LANGUAGE_CATALOG = null;
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
-const langCodes = () => ['pl','en',...Object.keys(I18N)];
-const langName = code => ({pl:'Polski',en:'English'})[code] || I18N[code]?.name || code;
+const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
+const langName = code => LANGUAGE_CATALOG?.find(entry=>entry.code === code)?.name || ({pl:'Polski',en:'English'})[code] || I18N[code]?.name || code;
+const languageDownloads = new Map();
+const languageSettingsLabels = {
+  pl:['Zarządzaj innymi językami','Instalowanie…','Aura używa angielskiego.'],
+  en:['Manage more languages','Installing…','Aura is using English.'],
+  cs:['Spravovat další jazyky','Instalace…','Aura používá angličtinu.'],
+  da:['Administrer flere sprog','Installerer…','Aura bruger engelsk.'],
+  de:['Weitere Sprachen verwalten','Wird installiert …','Aura verwendet Englisch.'],
+  el:['Διαχείριση άλλων γλωσσών','Εγκατάσταση…','Το Aura χρησιμοποιεί αγγλικά.'],
+  es:['Gestionar más idiomas','Instalando…','Aura usa inglés.'],
+  fr:['Gérer d’autres langues','Installation…','Aura utilise l’anglais.'],
+  hu:['További nyelvek kezelése','Telepítés folyamatban…','Az Aura angolul jelenik meg.'],
+  it:['Gestisci altre lingue','Installazione in corso…','Aura usa l’inglese.'],
+  nl:['Meer talen beheren','Bezig met installeren…','Aura gebruikt Engels.'],
+  pt:['Gerir mais idiomas','A instalar…','A Aura usa inglês.'],
+  ro:['Gestionează alte limbi','Se instalează…','Aura folosește limba engleză.'],
+  ru:['Управление другими языками','Установка…','Aura использует английский язык.'],
+  sk:['Spravovať ďalšie jazyky','Inštaluje sa…','Aura používa angličtinu.'],
+  sv:['Hantera fler språk','Installerar…','Aura använder engelska.'],
+  th:['จัดการภาษาเพิ่มเติม','กำลังติดตั้ง…','Aura กำลังใช้ภาษาอังกฤษ'],
+  uk:['Керувати іншими мовами','Установлення…','Aura використовує англійську мову.'],
+};
+
+const languageCacheKey = code => 'aura-domu:language:' + code;
+const languageStatusKey = code => 'aura-domu:language-installed:' + code;
+function removeCachedLanguage(code) {
+  try {
+    localStorage.removeItem(languageCacheKey(code));
+    localStorage.removeItem(languageStatusKey(code));
+  } catch {}
+}
+function languageInstalled(entry) {
+  if (!entry.filename) return true;
+  try { return localStorage.getItem(languageStatusKey(entry.code)) === entry.checksum; }
+  catch { return false; }
+}
+function cachedLanguage(entry) {
+  try {
+    const value = localStorage.getItem(languageCacheKey(entry.code));
+    return value?.startsWith(entry.checksum+'\n') ? value.slice(entry.checksum.length+1) : null;
+  } catch { return null; }
+}
+async function verifiedLanguage(text,entry,integrity) {
+  if (globalThis.crypto?.subtle) {
+    const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+    if ('sha256-'+btoa(String.fromCharCode(...new Uint8Array(digest))) !== integrity) throw new Error('Invalid language checksum');
+  } else {
+    // Home Assistant also runs on local HTTP, where SubtleCrypto may be unavailable.
+    const url = URL.createObjectURL(new Blob([text],{type:'application/json'}));
+    try { await (await fetch(url,{integrity})).arrayBuffer(); } finally { URL.revokeObjectURL(url); }
+  }
+  const lang = JSON.parse(text);
+  if (!isObj(lang) || lang.name !== entry.name || typeof lang.locale !== 'string' || !isObj(lang.strings)) throw new Error('Invalid language file');
+  return lang;
+}
+function loadLanguage(entry) {
+  if (languageDownloads.has(entry.code)) return languageDownloads.get(entry.code);
+  const bytes = entry.checksum.match(/../g).map(hex=>parseInt(hex,16));
+  const integrity = 'sha256-'+btoa(String.fromCharCode(...bytes));
+  const task = (async () => {
+    const cached = cachedLanguage(entry);
+    if (cached !== null) {
+      try { return await verifiedLanguage(cached,entry,integrity); }
+      catch { removeCachedLanguage(entry.code); }
+    }
+    const base = new URL(import.meta.url);
+    const flat = /^\/(?:hacsfiles|local\/community)\//.test(base.pathname);
+    const url = new URL((flat ? './' : './i18n/')+entry.filename,base);
+    const response = await fetch(url,{integrity,cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)});
+    if (!response.ok) throw new Error('Missing language file');
+    const text = await response.text();
+    const lang = await verifiedLanguage(text,entry,integrity);
+    try {
+      localStorage.setItem(languageCacheKey(entry.code),entry.checksum+'\n'+text);
+      localStorage.setItem(languageStatusKey(entry.code),entry.checksum);
+    } catch {}
+    return lang;
+  })().finally(()=>languageDownloads.delete(entry.code));
+  languageDownloads.set(entry.code,task);
+  return task;
+}
 const T = (text, vars) => {
   const own = LANG !== 'pl' && LANG !== 'en' ? I18N[LANG]?.strings : null;
   let out = LANG === 'pl' ? text : own && Object.prototype.hasOwnProperty.call(own,text) && own[text] ? own[text] : Object.prototype.hasOwnProperty.call(EN,text) ? EN[text] : text;
@@ -2665,6 +2765,7 @@ const PREF_CLEAN = {
     : prim(v) ? v : undefined,
   // ustawienia z menu zamiast YAML: domownicy, kalendarze, kosze, czujnik na zewnątrz, pokoje na Domu, szybkie akcje
   ui:(id,v)=>['people','pets','calendars','quick','todo_lists','notice_entities','stop_devices'].includes(id) || id === 'bins_calendar' && Array.isArray(v) ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && ENTITY_REF.test(x)) ? v : undefined)
+    : id === 'language' ? (v === 'auto' || langCodes().includes(v) ? v : undefined)
     : id === 'home_rooms' ? (Array.isArray(v) && v.length <= 60 && v.every(x=>typeof x === 'string' && x.length <= 64) ? v : undefined)
     : ['bins_calendar','outdoor_temp','energy_tile','greeting_entity','weather_entity'].includes(id) ? (typeof v === 'string' && ENTITY_REF.test(v) ? v : undefined)
     : id === 'quick_icons' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,g])=>ENTITY_REF.test(k) && QUICK_ICONS.some(([x])=>x === g)) ? v : undefined)
@@ -2827,7 +2928,7 @@ const ENERGY_SUFFIX = /[\s_·:\-–—]+(energy|energia|energie|energi|énergie|
 const energyLabel = text => { const t = String(text ?? '').replace(ENERGY_SUFFIX,'').trim(); return t || String(text ?? ''); };
 const GENERIC_NAME = /^(energy|energia|power|moc|consumption|zuzycie|motion|ruch|occupancy|obecnosc|presence|temperature|temperatura|humidity|wilgotnosc|battery|bateria|illuminance|voltage|napiecie|current|natezenie|signal|sygnal|contact|kontakt|door|drzwi|window|okno|switch|przelacznik|light|swiatlo|status|state|stan|sensor|czujnik)( \d+)?$/;
 const fold = value => String(value ?? '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l');
-const batteryLabels = new Set([EN,...Object.values(I18N).map(l=>l.strings)].flatMap(t=>{
+const batteryLabels = new Set([EN,...(typeof LANGUAGE_BATTERY_LABELS === 'undefined' ? Object.values(I18N).map(l=>l.strings) : LANGUAGE_BATTERY_LABELS)].flatMap(t=>{
   const name = t?.Bateria, status = t?.Stan;
   return name && status ? [fold(name),fold(name + status),fold(name + ' ' + status)] : name ? [fold(name)] : [];
 }));
@@ -4027,21 +4128,68 @@ class AuraDomu extends HTMLElement {
 
   getCardSize() { return 8; }
 
-  // język: wybór tego urządzenia (Ustawienia, localStorage), potem `language: en|pl` z konfiguracji,
-  // a domyślnie język profilu użytkownika HA (polski → pl, każdy inny → en)
-  langPref() { try { const v = localStorage.getItem('aura-domu:lang'); return langCodes().includes(v) ? v : 'auto'; } catch { return 'auto'; } }
+  langPref() {
+    const saved = this.ensureStore().user.ui?.language;
+    if (saved) return saved;
+    try {
+      const legacy = localStorage.getItem('aura-domu:lang');
+      return langCodes().includes(legacy) ? legacy : 'auto';
+    } catch { return 'auto'; }
+  }
   setLangPref(mode) {
-    try { if (mode === 'auto' || !langCodes().includes(mode)) localStorage.removeItem('aura-domu:lang'); else localStorage.setItem('aura-domu:lang',mode); } catch {}
+    const next = langCodes().includes(mode) ? mode : 'auto';
+    this.setPrefs(p=>{ p.ui.language = next; });
+    try { localStorage.removeItem('aura-domu:lang'); } catch {}
     this.applyLang();
-    this.queue();
+  }
+  preferredLanguage(want) {
+    const src = want !== 'auto' ? want : this._hass?.locale?.language || this._hass?.language ||
+      (LANGUAGE_CATALOG && !this._hass ? 'en' : navigator.language || 'en');
+    const code = String(src).toLowerCase().replaceAll('_','-');
+    const codes = langCodes();
+    return codes.find(k=>code === k) || codes.find(k=>code.startsWith(k+'-')) || 'en';
   }
   applyLang() {
     const pref = this.langPref();
     const want = pref !== 'auto' ? pref : String(this.config?.language || 'auto').toLowerCase();
-    const src = want !== 'auto' ? want : this._hass?.locale?.language || this._hass?.language || navigator.language || 'en';
-    // kod języka HA/przeglądarki (np. nl, nl-BE, ro_RO) → dostępny język karty, inaczej angielski
-    const code = String(src).toLowerCase().replace('_','-');
-    const lang = langCodes().find(k=>code === k || code.startsWith(`${k}-`)) || 'en';
+    // On a fresh browser, give the account preference a chance to arrive before downloading the profile language.
+    if (LANGUAGE_CATALOG && want === 'auto' && this._hass?.user?.id && this._hass.connection?.subscribeMessage &&
+        this._hass.connected !== false && !this.ensureStore().user.ui?.language && this.languagePrefsReady !== this.localKey()) {
+      const account = this.localKey();
+      if (this.languagePrefsWaiting !== account) {
+        this.languagePrefsWaiting = account;
+        setTimeout(()=>{
+          if (this.languagePrefsWaiting === account) this.languagePrefsWaiting = null;
+          if (this.localKey() !== account || this.languagePrefsReady === account) return;
+          this.languagePrefsReady = account;
+          this.applyLang();
+        },1000);
+      }
+      return;
+    }
+    const lang = this.preferredLanguage(want);
+    if (lang === this.requestedLang) return;
+    this.requestedLang = lang;
+    this.languageError = '';
+    this.languageFallback = false;
+    const entry = LANGUAGE_CATALOG?.find(item=>item.code === lang);
+    if (!entry?.filename || Object.hasOwn(I18N,lang)) {
+      this.languageTask = null;
+      this.showLanguage(lang);
+      return;
+    }
+    if (!this.lang) this.showLanguage('en');
+    this.languageTask = loadLanguage(entry).then(dictionary=>{
+      I18N[lang] = dictionary;
+      if (this.requestedLang === lang) this.showLanguage(lang);
+    },()=>{
+      if (this.requestedLang === lang) {
+        this.showLanguage('en');
+        this.reportLanguageFailure(entry,true);
+      }
+    });
+  }
+  showLanguage(lang) {
     if (lang === this.lang) return;
     this.lang = lang;
     setLang(lang);
@@ -4053,6 +4201,64 @@ class AuraDomu extends HTMLElement {
       this.invalidate();
       this.queue();
     }
+  }
+
+  languageErrorMessage() {
+    if (!this.languageError) return '';
+    const error = T('Nie udało się wczytać języka: {name}.',{name:this.languageError});
+    if (!this.languageFallback) return error;
+    const fallback = languageSettingsLabels[LANG]?.[2] || T('Brak pliku języka lub połączenia. Aura używa angielskiego.');
+    return error+' '+fallback;
+  }
+  reportLanguageFailure(entry,fallback = false) {
+    this.languageError = entry.name;
+    this.languageFallback = fallback;
+    setLang(this.lang || 'en');
+    if (this.$('.toast')) this.toast(this.languageErrorMessage());
+    this.queue();
+  }
+  async manageLanguage(action,code) {
+    const entry = LANGUAGE_CATALOG?.find(item=>item.code === code && item.filename);
+    if (!entry || languageDownloads.has(code)) return;
+    this.languageError = '';
+    this.languageFallback = false;
+    if (action === 'language-remove') {
+      removeCachedLanguage(code);
+      if ([this.lang,this.requestedLang,this.langPref()].includes(code)) {
+        const automatic = this.preferredLanguage(String(this.config?.language || 'auto').toLowerCase());
+        const alternative = LANGUAGE_CATALOG.find(item=>item.code === automatic);
+        const useAutomatic = automatic !== code && alternative && languageInstalled(alternative);
+        this.setLangPref(useAutomatic ? 'auto' : 'en');
+      }
+    } else {
+      const task = loadLanguage(entry);
+      this.queue();
+      try {
+        I18N[code] = await task;
+        if (this.requestedLang === code) this.showLanguage(code);
+      } catch { this.reportLanguageFailure(entry); }
+    }
+    this.queue();
+  }
+  rememberLanguageManager(details) {
+    this.languageManagerOpen = details.open;
+  }
+  renderLanguageSettings() {
+    const [manage,installing] = languageSettingsLabels[LANG] || languageSettingsLabels.en;
+    const rows = (LANGUAGE_CATALOG || []).map(entry=>{
+      const {code,name,filename} = entry;
+      const installed = languageInstalled(entry), busy = languageDownloads.has(code);
+      const action = installed ? 'remove' : 'install';
+      const label = T(installed ? 'Usuń' : 'Zainstaluj');
+      return `<div class="f1-row"><span><b>${escapeHTML(name)}</b> <small>${busy ? `${escapeHTML(installing)} <progress aria-hidden="true"></progress>` : escapeHTML(T(installed ? 'Zainstalowany' : 'Niezainstalowany'))}</small></span>
+        ${filename ? `<button class="mini" data-act="language-${action}" data-val="${escapeHTML(code)}" aria-label="${escapeHTML(label+' · '+name)}"${busy ? ' disabled' : ''}>${escapeHTML(label)}</button>` : ''}</div>`;
+    }).join('');
+    const error = this.languageErrorMessage();
+    return `<article class="tile wide-tile settings-language" aria-label="${escapeHTML(T('Języki'))}"><div class="card-body">
+      <div class="settings-language-row"><p class="note-line set-label">${escapeHTML(T('Język'))}</p>${this.pickButton('lang','lang-pick')}</div>
+      ${error ? `<p class="note-line" role="status">${escapeHTML(error)}</p>` : ''}
+      ${rows ? `<details class="language-manager"${this.languageManagerOpen ? ' open' : ''}><summary>${escapeHTML(manage)}</summary><div class="card-list">${rows}</div></details>` : ''}
+    </div></article>`;
   }
 
   connectedCallback() {
@@ -5471,6 +5677,10 @@ class AuraDomu extends HTMLElement {
     }, true);
     this.root.addEventListener('toggle', ev => {
       const fold = ev.target;
+      if (fold?.matches?.('details.language-manager')) {
+        this.rememberLanguageManager(fold);
+        return;
+      }
       if (!fold?.matches?.('details.settings-fold') || this.setQuery) return;
       const set = this.setOpen || (this.setOpen = new Set());
       if (fold.open) set.add(fold.dataset.fold); else set.delete(fold.dataset.fold);
@@ -5482,7 +5692,13 @@ class AuraDomu extends HTMLElement {
       if (!ev.target.matches?.('.set-search')) return;
       if (ev.key === 'Escape' && ev.target.value) { ev.preventDefault(); ev.stopPropagation(); ev.target.value = ''; this.setQuery = ''; this.applySettingsSearch(); }
       // Enter: zur ersten passenden Kachel
-      if (ev.key === 'Enter') { ev.preventDefault(); this.$('#settings-body article.tile:not(.search-miss)')?.scrollIntoView({block:'start',behavior:'smooth'}); }
+      if (ev.key === 'Enter') {
+        ev.preventDefault();
+        const tile = this.$('#settings-body article.tile:not(.search-miss)');
+        const picker = tile?.querySelector('.lang-pick');
+        picker?.focus({preventScroll:true});
+        (picker || tile)?.scrollIntoView({block:'start',behavior:'smooth'});
+      }
     });
     this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); if (this.editing?.type === 'devpop') { this.$('.aura-dialog').querySelectorAll('iframe').forEach(f=>f.remove()); this.disarm(); } this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
     this.$('.aura-dialog').addEventListener('cancel',ev=>{ if (this.editing?.saving) ev.preventDefault(); });
@@ -5959,7 +6175,12 @@ class AuraDomu extends HTMLElement {
       if (!list.length) return null;
       return {title:this.labelFor(sel),value:list.includes(sel.state) ? sel.state : '',options:[...(list.includes(sel.state) ? [] : [['',T('Wybierz')]]),...list.map(o=>[o,this.programLabel(sel,o)])]};
     }
-    if (kind === 'lang') return {title:T('Język'),value:this.langPref(),options:[['auto',T('Jak w Home Assistant')],...langCodes().map(k=>[k,langName(k)])]};
+    if (kind === 'lang') {
+      const installed = LANGUAGE_CATALOG?.filter(languageInstalled).map(entry=>entry.code) || langCodes();
+      const pref = this.langPref();
+      const value = installed.includes(pref) ? pref : pref === 'auto' ? 'auto' : 'en';
+      return {title:T('Język'),value,clearCurrent:pref !== value,options:[['auto',T('Jak w Home Assistant')],...installed.map(code=>[code,langName(code)])]};
+    }
     if (kind === 'player_choice') {
       const player = this.player, row = player && this.playerRow(player.id);
       if (!row) return null;
@@ -15690,7 +15911,6 @@ class AuraDomu extends HTMLElement {
     const head = (key,label,glyph) => `<button class="preset" data-act="header-mode" data-mode="${key}" aria-pressed="${headNow === key}">${icon(glyph)}${T(label)}</button>`;
     const screen = tile('sun','Ten ekran',`<p class="note-line">${T('Te ustawienia zapamiętuje to urządzenie. Inne ekrany mają własny wybór.')}</p><div class="modes">${mode('light','Jasny','sun')}${mode('dark','Ciemny','moon')}${mode('auto','Automatyczny','spark')}</div>
       <p class="note-line">${T('Automatyczny motyw: jasny od wschodu słońca, ciemny po zachodzie.')}</p>
-      <p class="note-line set-label">${T('Język')}</p>${this.pickButton('lang','lang-pick')}
       <p class="note-line set-label">${T('Zegar')}</p><div class="modes">${[['auto','Jak w Home Assistant'],['24','24 h'],['12','12 h (AM/PM)']].map(([k,l])=>`<button class="preset" data-act="clock-mode" data-mode="${k}" aria-pressed="${this.clockMode() === k}">${icon('clock')}${escapeHTML(T(l))}</button>`).join('')}</div>
       <p class="note-line set-label">${T('Pełny ekran (bez paska i menu Home Assistanta)')}</p><div class="modes">${['on','off'].map(k=>`<button class="preset" data-act="kiosk-mode" data-mode="${k}" aria-pressed="${this.kioskOn() === (k === 'on')}">${icon(k === 'on' ? 'spark' : 'power')}${T(k === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>
       <p class="note-line">${T('Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.')}</p>
@@ -15898,7 +16118,7 @@ class AuraDomu extends HTMLElement {
       advanced:[`${T('Twoje zmiany')}: ${own}`]
     };
     const state = key => (states[key] || []).filter(Boolean).join(' · ');
-    const appearance = `${this.renderSharedDashboardSettings()}<div class="settings-top${calendarTile ? '' : ' solo'}">${screen}${calendarTile ? `<div class="settings-side">${calendarTile}</div>` : ''}</div>${menuTile}${saverTile}${tabs}`;
+    const appearance = `${this.renderLanguageSettings()}${this.renderSharedDashboardSettings()}<div class="settings-top${calendarTile ? '' : ' solo'}">${screen}${calendarTile ? `<div class="settings-side">${calendarTile}</div>` : ''}</div>${menuTile}${saverTile}${tabs}`;
     const homeSec = `${homeTile}${noticeTile}${homeData}${peopleTile}${calsTile}${binsTile}${weatherTile}${roomTile}${this.homeTypeTile()}`;
     const heatingSec = `${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}`;
     const addSecurityAction = this.tabAvailable('security') ? '' : this.securityActionAddButton();
@@ -15955,9 +16175,9 @@ class AuraDomu extends HTMLElement {
     const text = el => {
       if (!el) return '';
       const copy = el.cloneNode(true);
-      copy.querySelectorAll('.dev-list,.setup-diagnostic-results,svg').forEach(x=>x.remove());
+      copy.querySelectorAll('.dev-list,.setup-diagnostic-results,.language-manager .card-list,svg').forEach(x=>x.remove());
       const extra = [...copy.querySelectorAll('[aria-label],[title],[placeholder]')].map(x=>[x.getAttribute('aria-label'),x.getAttribute('title'),x.getAttribute('placeholder')].join(' '));
-      return norm(`${copy.textContent} ${extra.join(' ')}`);
+      return norm(`${copy.textContent} ${copy.getAttribute?.('aria-label') || ''} ${extra.join(' ')}`);
     };
     const hit = el => { const t = text(el); return words.every(w=>t.includes(w)); };
     layout.classList.toggle('searching',on);
@@ -16510,14 +16730,18 @@ class AuraDomu extends HTMLElement {
     unsubs.forEach(release=>release());
   }
   gotPrefs(scope,value) {
-    if (scope === 'user') this.prefsSeen = true;
+    if (scope === 'user') {
+      this.prefsSeen = true;
+      this.languagePrefsReady = this.localKey();
+      this.languagePrefsWaiting = null;
+    }
     const store = this.ensureStore();
     if (scope === 'user') {
       // własny zapis czeka albo trwa: nie nadpisujemy go teraz, ale zapamiętujemy ostatnią wersję z HA — HA rozsyła zmianę
       // subskrybentom przed potwierdzeniem zapisu, więc nadpisanie przez drugie urządzenie może przyjść właśnie teraz
       if (this.prefsTimer || this.prefsSaving) { this.prefsIncoming = value; return; }
       // pierwszy raz na tym koncie, a w przeglądarce są ustawienia (np. zapisane bez połączenia): wysyłamy je do HA
-      if (value == null && (prefsCount(store.user) || this.prefsDirty?.size)) { void this.savePrefs(); return; }
+      if (value == null && (prefsCount(store.user) || this.prefsDirty?.size)) { this.applyLang(); void this.savePrefs(); return; }
       // HA nie ma zapisu warunkowego: dwa urządzenia mogą zapisać tę samą wersję naraz i wygrywa ostatni. Każdy zapis ma
       // numer (_rev) i autora (_by). Gdy przychodzi wersja o naszym numerze, ale od innego urządzenia, to nasz zapis został
       // nadpisany: nakładamy nasze zmiany jeszcze raz i zapisujemy (wersja +1)
@@ -16531,6 +16755,7 @@ class AuraDomu extends HTMLElement {
       if (this.prefsDirty?.size) this.prefsTimer = setTimeout(()=>void this.savePrefs(),600);
     } else store.system = normPrefs(value);
     this.prefsCache = null;
+    if (scope === 'user') this.applyLang();
     this.invalidate(); this.queue();
   }
   prefs() { const s = this.ensureStore(); return this.prefsCache ||= mergePrefs(s.system,s.user); }
@@ -17156,6 +17381,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'ring-run') this.ringRun(button.dataset.val);
     if (act === 'ring-close' && this.ring?.ready) this.closeRing();
     if (act === 'room-menu') { try { localStorage.setItem('aura-domu:roommenu',button.dataset.mode); } catch {} this.queue(); }
+    if (act === 'language-install' || act === 'language-remove') void this.manageLanguage(act,button.dataset.val);
     if (act === 'pick') this.openPicker(button.dataset.pick,button.dataset.id);
     if (act === 'pick-set') this.choosePicked(button.dataset.val,button);
     if (act === 'pick-save') this.savePowerSelection();

@@ -52,6 +52,12 @@
     "rzeczy": "položky"
   },
   "strings": {
+    "Języki": "Jazyky",
+    "Zainstaluj": "Nainstalovat",
+    "Zainstalowany": "Nainstalováno",
+    "Niezainstalowany": "Nenainstalováno",
+    "Nie udało się wczytać języka: {name}.": "Jazyk {name} se nepodařilo načíst.",
+    "Brak pliku języka lub połączenia. Aura używa angielskiego.": "Jazykový soubor nebo síť nejsou dostupné. Aura používá angličtinu.",
     "Ulubione": "Oblíbené",
     "Utwory": "Skladby",
     "Playlisty": "Seznamy skladeb",

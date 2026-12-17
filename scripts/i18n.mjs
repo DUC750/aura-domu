@@ -1,9 +1,10 @@
 // Języki karty: polski i angielski są w src/aura-domu.js, pozostałe w i18n/<kod>.json.
-// Przy budowaniu słowniki trafiają do jednego pliku karty (dist) w miejsce `const I18N = {/*I18N*/};`.
+// Build writes the additional dictionaries as content-addressed JSON files.
 //
 //   node scripts/i18n.mjs template        → i18n/TEMPLATE.json: wszystkie teksty do przetłumaczenia (klucz polski, wartość angielska)
 //   node scripts/i18n.mjs check [kod]     → braki, zbędne klucze i niezgodne {zmienne} w tłumaczeniach
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -105,6 +106,28 @@ export function inject(src, langs = languages()) {
   // „<” zapisane jako \u003c; funkcja zamiast tekstu, bo w tekście replace() traktuje „$&” jako polecenie
   const json = JSON.stringify(langs).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
   return src.replace(MARK, () => `const I18N = ${json};`);
+}
+
+export function languageAssets(src, langs = languages()) {
+  const marker = 'const LANGUAGE_CATALOG = null;';
+  if (!src.includes(marker)) throw new Error('Missing language catalog marker');
+  const catalog = [
+    {code:'pl',name:'Polski',filename:null,checksum:null},
+    {code:'en',name:'English',filename:null,checksum:null},
+  ];
+  const files = new Map();
+  for (const [code,lang] of Object.entries(langs)) {
+    const bytes = Buffer.from(JSON.stringify(lang)+'\n');
+    const checksum = createHash('sha256').update(bytes).digest('hex');
+    const filename = `language-${code}-${checksum.slice(0,16)}.json`;
+    files.set(filename,bytes);
+    catalog.push({code,name:lang.name,filename,checksum});
+  }
+  const manifest = JSON.stringify(catalog,null,2)+'\n';
+  const battery = Object.values(langs).map(({strings})=>({Bateria:strings.Bateria,Stan:strings.Stan}));
+  const code = inject(src,{}).replace(marker,()=>`const LANGUAGE_CATALOG = ${JSON.stringify(catalog)};
+const LANGUAGE_BATTERY_LABELS = ${JSON.stringify(battery)};`);
+  return {code,files,manifest};
 }
 
 function template() {

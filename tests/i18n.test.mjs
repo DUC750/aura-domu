@@ -76,16 +76,18 @@ test('pliki języków: zmienne {…} zgodne z oryginałem, plik karty bez znaczn
   assert.throws(() => inject('nic', {}));
 });
 
-test('wybór języka z listy: zapis na tym ekranie, „jak w HA” czyści wybór, nieznany kod nie jest zapisywany', () => {
+test('wybór języka z listy: zapis na koncie, nieznany kod wraca do automatycznego', () => {
   const {c, storage} = card('pl');
   c.queue = () => {};
   c.setLangPref('ro');
-  assert.equal(storage.get('aura-domu:lang'), 'ro');
+  assert.equal(JSON.parse(storage.get(c.localKey()+':prefs')).ui.language, 'ro');
   assert.equal(c.lang, 'ro');
   c.setLangPref('xx');
   assert.equal(storage.has('aura-domu:lang'), false);
   c.setLangPref('auto');
+  assert.equal(c.langPref(), 'auto');
   assert.equal(c.lang, 'pl');
+  clearTimeout(c.prefsTimer);
 });
 
 /* ---------- niezaufane pliki języków (audyt 109073a) ---------- */

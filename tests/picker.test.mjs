@@ -38,11 +38,13 @@ test('język: przycisk pokazuje wybór, okienko ma wszystkie języki, a wybór s
   assert.equal((dlg.innerHTML.match(/aria-pressed="true"/g) || []).length, 1);
   c.choosePicked('ro');
   assert.equal(dlg.open, false);
-  assert.equal(storage.get('aura-domu:lang'), 'ro');
+  assert.equal(JSON.parse(storage.get(c.localKey()+':prefs')).ui.language, 'ro');
   assert.match(c.pickButton('lang','lang-pick'), /Română/);
   c.openPicker('lang');
   c.choosePicked('auto');
+  assert.equal(c.langPref(), 'auto');
   assert.equal(storage.has('aura-domu:lang'), false);
+  clearTimeout(c.prefsTimer);
 });
 
 test('pokój: wybór, powrót do automatu i prośba o pokój', () => {

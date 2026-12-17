@@ -52,6 +52,12 @@
     "rzeczy": "veci"
   },
   "strings": {
+    "Języki": "Jazyky",
+    "Zainstaluj": "Nainštalovať",
+    "Zainstalowany": "Nainštalované",
+    "Niezainstalowany": "Nenainštalované",
+    "Nie udało się wczytać języka: {name}.": "Jazyk {name} sa nepodarilo načítať.",
+    "Brak pliku języka lub połączenia. Aura używa angielskiego.": "Jazykový súbor alebo sieť nie sú dostupné. Aura používa angličtinu.",
     "Ulubione": "Obľúbené",
     "Utwory": "Skladby",
     "Playlisty": "Zoznamy skladieb",

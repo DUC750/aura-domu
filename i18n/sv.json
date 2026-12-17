@@ -13,6 +13,12 @@
     "NV"
   ],
   "strings": {
+    "Języki": "Språk",
+    "Zainstaluj": "Installera",
+    "Zainstalowany": "Installerat",
+    "Niezainstalowany": "Inte installerat",
+    "Nie udało się wczytać języka: {name}.": "Det gick inte att läsa in {name}.",
+    "Brak pliku języka lub połączenia. Aura używa angielskiego.": "Språkfilen eller nätverket är inte tillgängligt. Aura använder engelska.",
     "Ulubione": "Favoriter",
     "Utwory": "Låtar",
     "Playlisty": "Spellistor",

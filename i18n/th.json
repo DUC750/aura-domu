@@ -48,6 +48,12 @@
     "Slovakia": "สโลวะเกีย"
   },
   "strings": {
+    "Języki": "ภาษา",
+    "Zainstaluj": "ติดตั้ง",
+    "Zainstalowany": "ติดตั้งแล้ว",
+    "Niezainstalowany": "ยังไม่ได้ติดตั้ง",
+    "Nie udało się wczytać języka: {name}.": "ไม่สามารถโหลดภาษา {name} ได้",
+    "Brak pliku języka lub połączenia. Aura używa angielskiego.": "ไม่สามารถเข้าถึงไฟล์ภาษาหรือเครือข่ายได้ Aura จึงใช้ภาษาอังกฤษ",
     "Ulubione": "รายการโปรด",
     "Utwory": "เพลง",
     "Playlisty": "เพลย์ลิสต์",

@@ -6,18 +6,19 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-import {inject} from '../scripts/i18n.mjs';
-// tak jak plik dist: kod karty z wklejonymi językami z i18n/*.json
+import {inject, languageAssets} from '../scripts/i18n.mjs';
+// Existing translation tests use preloaded dictionaries. Asset tests exercise the production build.
 const moduleUrl = new URL('../src/aura-domu.js', import.meta.url).href;
-const source = inject(fs.readFileSync(path.join(root, 'src', 'aura-domu.js'), 'utf8'))
-  .replaceAll('import.meta.url', JSON.stringify(moduleUrl));
+const raw = fs.readFileSync(path.join(root, 'src', 'aura-domu.js'), 'utf8');
+const source = inject(raw).replaceAll('import.meta.url', JSON.stringify(moduleUrl));
+let productionSource;
 
-export function loadCard({specialTileCreation} = {}) {
-  const store = new Map();
+export function loadCard({specialTileCreation, fetchLanguage, storage: store = new Map()} = {}) {
   const defined = {};
   class FakeElement { attachShadow() { this.shadowRoot = {innerHTML:'', querySelector:()=>null, querySelectorAll:()=>[]}; return this.shadowRoot; } get isConnected() { return false; } }
   const sandbox = {
     console: {info(){}, log: console.log, warn: console.warn, error: console.error},
+    ...(fetchLanguage ? {fetch:fetchLanguage, btoa, crypto:globalThis.crypto, AbortSignal, Blob} : {}),
     Intl, URL, TextEncoder, Date, Math, JSON, Number, String, Array, Object, Set, Map, RegExp, Promise, Symbol, Error,
     setTimeout, clearTimeout, setInterval, clearInterval, structuredClone,
     requestAnimationFrame: fn => setTimeout(fn, 0), cancelAnimationFrame: clearTimeout,
@@ -32,7 +33,10 @@ export function loadCard({specialTileCreation} = {}) {
   };
   sandbox.window = sandbox;
   vm.createContext(sandbox);
-  const cardSource = specialTileCreation === undefined ? source : source.replace(
+  const cardCode = fetchLanguage
+    ? (productionSource ||= languageAssets(raw).code.replaceAll('import.meta.url', JSON.stringify('https://example.test/aura-domu/aura-domu.js')))
+    : source;
+  const cardSource = specialTileCreation === undefined ? cardCode : cardCode.replace(
     /const SPECIAL_TILE_CREATION_ENABLED = (?:true|false);/,
     `const SPECIAL_TILE_CREATION_ENABLED = ${specialTileCreation};`
   );

@@ -202,6 +202,12 @@ Marketplace i HACS instalują ilustracje nagłówków obok modułu. Aura wczytuj
 3. Aby wyświetlać wbudowane ilustracje nagłówków, pobierz wszystkie pliki `header-*.webp` z tego samego wydania do `/config/www/img/`. Sam moduł również działa i wyświetla grafikę zastępczą w miejscu każdej brakującej ilustracji.
 4. Przy każdej aktualizacji zmień `?v=` na nowy numer — przeglądarka trzyma pliki z `/local` nawet 31 dni.
 
+### Języki
+
+Otwórz **Ustawienia → Wygląd → Język**, aby wybrać zainstalowany język. Tryb automatyczny korzysta z języka Home Assistanta. Wybór zapisuje się w ustawieniach konta Aury. Otwórz **Zarządzaj innymi językami**, aby zainstalować język do użytku bez sieci lub usunąć go z tej przeglądarki. Po usunięciu aktywnego języka Aura wybiera tryb automatyczny, jeśli jego język jest nadal zainstalowany. W przeciwnym razie używa angielskiego.
+
+Marketplace i HACS instalują pliki języków z wydania obok `aura-domu.js`. Przy instalacji ręcznej sam plik JavaScript zawiera polski i angielski. Aby użyć innych języków, skopiuj katalog `dist/i18n/` i plik `dist/languages.json` z tego samego wydania obok modułu. Jeśli Aura nie może wczytać wybranego języka, użyje angielskiego i wyświetli informację w **Ustawienia → Wygląd → Język**.
+
 ### Dodanie pulpitu
 1. **Ustawienia → Pulpity → Dodaj pulpit → Nowy pulpit od zera**, np. „Dom”.
 2. Otwórz go, **⋮ → Edytuj pulpit → ⋮ → Edytor kodu (YAML)** i wklej:

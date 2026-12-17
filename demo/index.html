@@ -450,7 +450,7 @@ async function localize() {
   button.dataset.pick = 'lang';
   button.setAttribute('aria-haspopup', 'dialog');
   button.title = picker.title;
-  button.setAttribute('aria-label', picker.title + ' · ' + picker.options.find(([id]) => id === lang)[1]);
+  button.setAttribute('aria-label', picker.title + ' · ' + (picker.options.find(([id]) => id === lang)?.[1] || lang.toUpperCase()));
   button.textContent = lang.toUpperCase();
   el.$('#connection').after(button);
 }

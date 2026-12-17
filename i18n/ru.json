@@ -51,6 +51,12 @@
     "rzeczy": "пункта"
   },
   "strings": {
+    "Języki": "Языки",
+    "Zainstaluj": "Установить",
+    "Zainstalowany": "Установлен",
+    "Niezainstalowany": "Не установлен",
+    "Nie udało się wczytać języka: {name}.": "Не удалось загрузить язык {name}.",
+    "Brak pliku języka lub połączenia. Aura używa angielskiego.": "Языковой файл или сеть недоступны. Aura использует английский язык.",
     "Ulubione": "Избранное",
     "Utwory": "Треки",
     "Playlisty": "Плейлисты",
