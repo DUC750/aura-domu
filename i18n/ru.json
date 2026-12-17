@@ -1736,7 +1736,9 @@
     "Nie pracują": "Не работают",
     "Urządzenia, które mają stale pracować": "Устройства, которые должны работать постоянно",
     "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Датчик мощности от розетки или счётчика. Уведомление «Важно» появляется, когда мощность падает примерно до 0 Вт дольше времени рядом с названием. Нажмите на время, чтобы изменить его.",
-    "Czas postoju: {n}": "Время простоя: {n}"
+    "Czas postoju: {n}": "Время простоя: {n}",
+    "Ukryj niedostępne wiersze": "Скрывать недоступные строки",
+    "Wybierz": "Выбрать"
   },
   "demo": {
     "Sufit": "Потолочный свет",

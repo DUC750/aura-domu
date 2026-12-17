@@ -1706,6 +1706,8 @@
     "Pokazuje wilgotność i prędkość wiatru obok pogody na ekranie Domu, gdy encja pogody podaje te odczyty.": "Shows humidity and wind speed next to the weather on the Home screen when the weather entity provides them.",
     "Opady": "Precipitation",
     "Odczuwalna": "Feels like",
-    "Porywy wiatru": "Wind gusts"
+    "Porywy wiatru": "Wind gusts",
+    "Ukryj niedostępne wiersze": "Hide unavailable rows",
+    "Wybierz": "Choose"
   }
 }

@@ -1733,7 +1733,9 @@
     "Nie pracują": "Laufen nicht",
     "Urządzenia, które mają stale pracować": "Geräte, die immer laufen sollen",
     "Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.": "Ein Leistungssensor von Zwischenstecker oder Zähler. Ein „Wichtig”-Hinweis erscheint, wenn die Leistung länger als die Zeit neben dem Namen auf etwa 0 W fällt. Tippe auf die Zeit, um sie zu ändern.",
-    "Czas postoju: {n}": "Stillstandszeit: {n}"
+    "Czas postoju: {n}": "Stillstandszeit: {n}",
+    "Ukryj niedostępne wiersze": "Nicht verfügbare Zeilen ausblenden",
+    "Wybierz": "Auswählen"
   },
   "demo": {
     "Sufit": "Deckenlicht",
