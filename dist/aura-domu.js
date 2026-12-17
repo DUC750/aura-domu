@@ -572,7 +572,10 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .mp-name svg{width:21px;flex:none;color:var(--accent)}
 .mp-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:14px}
 .mp-choice{display:grid;gap:4px;min-width:0;color:var(--muted);font-size:13px;text-align:start}
-.mp-library{margin-top:16px;display:grid;gap:8px}
+.mp-group{margin-top:16px}
+.mp-group summary{cursor:pointer;min-height:44px;display:list-item;padding-block:10px}
+.mp-group-controls{display:grid;gap:8px}
+.mp-group-controls input{width:100%;margin:0;accent-color:var(--accent)}
 .mp-remote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:19rem;margin:12px auto 0}
 .mp-remote button[data-val=input]{grid-column:1 / -1}
 .media-player[data-tv] .mp-panel{grid-template-columns:minmax(0,1fr);gap:10px}
@@ -6367,10 +6370,10 @@ class AuraDomu extends HTMLElement {
   renderPlayerGroup(group) {
     if (!group || !group.leave && !group.volumes.length) return '';
     const volume = (id,label) => `<label class="mp-choice">${escapeHTML(label)}<input type="range" min="0" max="100" step="1" data-cmd="group_volume" data-val="${escapeHTML(id)}"><span></span></label>`;
-    return `<section class="mp-library" aria-label="${escapeHTML(T('Grupa głośników'))}">
+    return `<details class="mp-group"><summary data-cmd="group_summary">${escapeHTML(T('Grupa głośników'))}</summary><div class="mp-group-controls">
       ${group.average ? volume('all',T('Głośność grupy')) : ''}
       ${group.volumes.map(r=>volume(r.id,this.labelFor(r))).join('')}
-      ${group.leave ? `<button class="mini" data-cmd="group_leave">${escapeHTML(T('Opuść grupę'))}</button>` : ''}</section>`;
+      ${group.leave ? `<button class="mini" data-cmd="group_leave">${escapeHTML(T('Opuść grupę'))}</button>` : ''}</div></details>`;
   }
   async playerCommand(id,cmd,value) {
     const row = this.playerRow(id), key = id+':'+cmd;
@@ -6450,7 +6453,7 @@ class AuraDomu extends HTMLElement {
       ${progress ? `<div class="mp-rail"><span></span>${range('media_seek','Pozycja',a.media_duration)}<span>${mediaTime(a.media_duration)}</span></div>` : ''}
       <div class="mp-keys">${button('shuffle_set','Odtwarzanie losowe','shuffle',!!a.shuffle)}${button('media_previous_track','Poprzedni','prev')}${button('media_play','Graj','play')}${button('media_pause','Wstrzymaj','pause')}${button('turn_on','Włącz','power')}${button('media_next_track','Następny','next')}${button('media_stop','Stop','stop')}${button('repeat_set',repeat,'repeat',a.repeat === 'one' || a.repeat === 'all',a.repeat === 'one' ? ' data-one' : '')}</div>
       ${audio ? `<small>${escapeHTML(this.labelFor(audio))}</small>` : ''}
-      ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>${choices ? `<div class="mp-choices">${choices}</div>` : ''}${type === 'tv' && this.playerAudioOptions(row).length ?
+      ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>${choices ? `<div class="mp-choices">${choices}</div>` : ''}${type === 'tv' && (this.prefs().entities[row.id]?.media_audio || this.playerAudioOptions(row).length) ?
       `<button class="mini" data-cmd="configure_audio">${escapeHTML(T('Zewnętrzny głośnik'))}</button>` : ''}${this.renderPlayerGroup(group)}`;
     const track = JSON.stringify([a.media_content_id,title]);
     const adjusting = p.adjusting?.dataset.cmd;
@@ -6461,11 +6464,14 @@ class AuraDomu extends HTMLElement {
     if (p.html !== html || cancelSeek || cancelVolume) {
       if (adjusting && (actions[adjusting] || adjusting === 'group_volume' && group?.volumes.length) && !cancelSeek && !cancelVolume && p.features === a.supported_features) return;
       const focus = this.shadowRoot.activeElement?.dataset;
+      const groupOpen = p.row?.id === row.id && dlg.querySelector('.mp-group')?.open;
       p.html = html;
       p.adjusting = null;
       dlg.toggleAttribute('data-compact',compact);
       dlg.toggleAttribute('data-tv',type === 'tv');
       dlg.innerHTML = html;
+      const groupDetails = dlg.querySelector('.mp-group');
+      if (groupOpen && groupDetails) groupDetails.open = true;
       if (focus?.cmd) {
         const selector = '[data-cmd="'+CSS.escape(focus.cmd)+'"]' + (focus.val ? '[data-val="'+CSS.escape(focus.val)+'"]' : '');
         (dlg.querySelector(selector) || dlg.querySelector('.mp-main') || dlg.querySelector('button'))?.focus({preventScroll:true});

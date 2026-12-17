@@ -46,7 +46,7 @@ function card({config = {}, own = {}, storage = {}} = {}) {
   const empty = {v:1, entities:{}, rooms:{}, cameras:{}, energy:{}};
   c.store = {user:{...empty, entities:own}, system:{...empty}, status:'local'}; c.storeFor = c.localKey(); c.prefsCache = null; c.invalidate();
   c.editEntity = (id, change) => { const o = {...(c.store.user.entities[id] || {})}; change(o); if (Object.keys(o).length) c.store.user.entities[id] = o; else delete c.store.user.entities[id]; c.prefsCache = null; c.invalidate(); };
-  return {c, sent, storage:k.storage};
+  return {c, sent, storage:k.storage, run:k.run};
 }
 const kinds = c => Object.fromEntries(c.mediaRows().map(m => [m.row.id, `${m.type}${m.hidden ? ' (hidden)' : ''}`]));
 
@@ -314,4 +314,38 @@ test('group volume preserves speaker balance at limits and excludes inaccessible
   await c.playerGroupCommand(id,'group_volume',20,'all');
   assert.equal(sent.length,3);
   assert.equal(c.playerGroup(c.playerRow(id)).leave,true);
+});
+
+test('speaker group starts collapsed and keeps its open state on playback refreshes', () => {
+  const {c} = card(), id = 'media_player.beam', other = 'media_player.kitchen_echo';
+  for (const entity of [id,other]) Object.assign(c.playerRow(entity).attrs,{
+    supported_features:524288|4,group_members:[id,other],volume_level:.4,
+  });
+  let details = null, html = '';
+  const dlg = {
+    toggleAttribute(){},
+    querySelector(selector){ return selector === '.mp-group' ? details : null; },
+    set innerHTML(markup){ html = markup; details = {open:false}; },
+  };
+  c.player = {id,dlg};
+  c.renderPlayer();
+  assert.match(html,/<details class="mp-group">/);
+  assert.equal(details.open,false);
+  details.open = true;
+  c.playerRow(id).attrs.media_title = 'Second recording';
+  c.renderPlayer();
+  assert.equal(details.open,true);
+});
+
+test('TV can reset a saved external speaker even when no candidates are left', () => {
+  const id = 'media_player.fire_tv', missing = 'media_player.old_soundbar';
+  const {c,run} = card({own:{[id]:{media_audio:missing}}});
+  run('globalThis.CSS = {escape: text => text}');
+  c.playerAudioOptions = ()=>[];
+  const dlg = {toggleAttribute(){},querySelector(){return null;}};
+  c.player = {id,dlg};
+  c.renderPlayer();
+  assert.match(dlg.innerHTML,/data-cmd="configure_audio"/);
+  assert.equal(c.playerAudio(c.playerRow(id)),null);
+  assert.ok(c.pickOptions('media_audio',id).options.some(([value])=>value === ''));
 });
