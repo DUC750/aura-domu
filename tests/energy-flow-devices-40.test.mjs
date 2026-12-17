@@ -56,7 +56,7 @@ test('#40: diagram ma gałąź każdego odbiornika (najwyżej 4), a kafelki są 
     {name:'Pool pump', power:'sensor.pool_pump_power'}, {name:'Sauna', power:'sensor.sauna_power'}, {name:'Garage', power:'sensor.garage_power'},
   ]}});
   const d = c.energyDiagram(c.energyNow());
-  assert.match(d.html, /viewBox="0 0 452 \d+"/);
+  assert.match(d.html, /viewBox="0 0 640 420"/);
   for (const k of ['d0', 'd1', 'd2', 'd3']) assert.match(d.html, new RegExp(`data-k="${k}"`), k);
   assert.doesNotMatch(d.html, /data-k="d4"/);
   assert.match(d.html, /<foreignObject[^>]*><ha-icon icon="mdi:water-boiler"/);
@@ -64,8 +64,8 @@ test('#40: diagram ma gałąź każdego odbiornika (najwyżej 4), a kafelki są 
   assert.equal(d.labels['d0-s'], 'Ohmpilot');
   assert.equal(d.labels.d3, '0 W');
   assert.match(d.labels.aria, /Ohmpilot 1\.5 kW/);
-  // kropki: sieć, PV, dom i trzy odbiorniki z poborem (Sauna 0 W = bez kropek)
-  assert.equal((d.html.match(/<animateMotion/g) || []).length, 3 * 6);
+  // kropki: sieć, PV i trzy odbiorniki z poborem (Sauna 0 W = bez kropek); dom to poświata, bez własnej linii
+  assert.equal((d.html.match(/<animateMotion/g) || []).length, 3 * 5);
   const {html} = render(c);
   const tiles = html['#energy-body'].match(/class="tile flow-dev[^"]*"/g) || [];
   assert.equal(tiles.length, 5);
@@ -75,7 +75,7 @@ test('#40: diagram ma gałąź każdego odbiornika (najwyżej 4), a kafelki są 
 test('#40: bez odbiorników diagram jest jak dawniej; sam odbiornik przy sieci też go pokazuje', () => {
   const plain = card();
   const d = plain.energyDiagram(plain.energyNow());
-  assert.match(d.html, /viewBox="0 0 340 236"/);
+  assert.match(d.html, /viewBox="0 0 640 330"/);
   assert.doesNotMatch(d.html, /data-k="d0"/);
   assert.equal(card({solar:false}).energyDiagram(card({solar:false}).energyNow()), null);
   const own = card({solar:false, prefs:{flow_devices:['sensor.ohmpilot_power']}});

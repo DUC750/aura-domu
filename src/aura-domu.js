@@ -499,15 +499,40 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .demo-dialog{max-width:min(440px,calc(100vw - 30px));border:1px solid var(--edge);border-radius:22px;background:var(--convex);box-shadow:var(--raised);color:var(--ink);padding:20px}
 .demo-dialog::backdrop{background:#16192470}
 .flow-wrap{margin:0 0 14px;padding:10px 8px 4px;border-radius:24px;background:var(--concave);box-shadow:var(--sunken-sm)}
-.flow-svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;overflow:visible}
-.flow-svg .ln{stroke:currentColor;stroke-opacity:.18;stroke-width:2.2;fill:none;stroke-linecap:round}
-.flow-svg .ln.off{stroke-dasharray:2 6}
-.flow-svg .nd{fill:var(--base);stroke:var(--edge);stroke-width:1.2}
-.flow-svg .ic{fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
-.flow-svg .lb{font-size:12.5px;font-weight:500;fill:currentColor;text-anchor:middle}
-.flow-svg .sub{font-size:10.5px;font-weight:400;fill:var(--muted);text-anchor:middle}
-.flow-svg.has-devs{max-width:680px}
-@media (max-width:600px){.flow-svg.has-devs .lb{font-size:15px}.flow-svg.has-devs .sub{font-size:12.5px}}
+.flow-svg{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;overflow:visible;color:var(--symbol)}
+.flow-svg .art :is(path,rect,circle,ellipse){fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.flow-svg .art .sf{fill:var(--high)}
+.flow-svg .art .pl{fill:currentColor;fill-opacity:.12;stroke:none}
+.flow-svg .art .fo{stroke:color-mix(in srgb,currentColor 80%,var(--ink));stroke-width:1.55}
+.flow-svg .art .far{opacity:.45}
+.flow-svg .art .orbit-ring{stroke-dasharray:2 6;opacity:.25}
+.flow-svg .art .cloud{fill:var(--high);stroke-width:1;filter:drop-shadow(1px 3px 2px #27314429)}
+.flow-svg .art .ln{stroke-width:1.1;stroke-dasharray:2 6;opacity:.55}
+.flow-svg .art .ln.off{opacity:.2}
+.flow-svg .art .ln.on{stroke:var(--hot);opacity:.5}
+.flow-svg .art .dot{fill:var(--hot);stroke:none}
+.flow-svg .art .home-glow{fill:url(#flow-home-glow);stroke:none;opacity:.55}
+.flow-svg .art .home-glow.lit{opacity:1;animation:flow-breathe 3.6s ease-in-out infinite;transform-origin:320px 168px}
+.flow-svg .art .sun-glow{fill:url(#flow-sun-glow);stroke:none}
+.flow-svg .art .sun{stroke:var(--wx-sun)}
+.flow-svg .art .tint{fill:var(--hot);fill-opacity:.22;stroke:none}
+.flow-svg .art .hot-line{stroke:var(--hot)}
+.flow-svg .art .lvl{fill:var(--hot);fill-opacity:.6;stroke:none}
+.flow-svg .art .win{fill:var(--hot);fill-opacity:.3;stroke:none}
+.flow-svg .art .win.lit{fill-opacity:.9}
+.flow-svg .art .win.dim{fill-opacity:.3}
+.flow-svg .art .nd.on{stroke:var(--hot)}
+.flow-svg .art .ic{stroke-width:1.45}
+.flow-svg .chip{fill:var(--high);stroke:var(--edge);filter:drop-shadow(0 2px 3px var(--drop))}
+.flow-svg .lb{font-size:26px;font-weight:300;letter-spacing:-.04em;fill:var(--ink)}
+.flow-svg .lb.small{font-size:16px;font-weight:400;letter-spacing:-.02em}
+.flow-svg .sub{font-size:11.5px;font-weight:400;fill:var(--muted)}
+.flow-svg .lb.small + .sub{font-size:10.5px}
+.aura[data-theme=dark] .flow-svg .art .cloud{filter:none}
+.aura[data-still] .flow-svg .art :is(.dot,.home-glow){animation:none}
+@keyframes flow-breathe{50%{opacity:.75;transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.flow-svg .art .dot{display:none}.flow-svg .art .home-glow.lit{animation:none}}
+@media (max-width:600px){.flow-svg .lb{font-size:30px}.flow-svg .lb.small{font-size:19px}.flow-svg .sub{font-size:14px}.flow-svg .lb.small + .sub{font-size:13px}}
 .flow-dev .label ha-icon{--mdc-icon-size:17px;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs);color:var(--muted)}
 .flow-dev.active .label ha-icon{color:var(--accent)}
 .aura-dialog{border:1px solid var(--edge);border-radius:22px;background:var(--convex);box-shadow:var(--raised);color:var(--ink);padding:20px;width:min(470px,calc(100vw / var(--aura-zoom,1) - 30px));max-height:calc(100vh / var(--aura-zoom,1) - 40px);overflow:auto;box-sizing:border-box}
@@ -12559,16 +12584,17 @@ class AuraDomu extends HTMLElement {
     // #40: odbiorniki jako gałęzie domu (najwyżej FLOW_DIAGRAM_MAX, kolejne tylko na kafelkach)
     const devs = (now.devices || []).slice(0,FLOW_DIAGRAM_MAX);
     if (!src.solar.length && !src.battery.length && !hasEv && !devs.length) return null;
-    const C = {grid:'var(--accent)',solar:'var(--warn)',battery:'var(--good)',home:'var(--hot)',ev:'var(--accent)'};
-    const pos = {grid:[52,118],home:[288,118],solar:[170,34],battery:[170,202],ev:[288,206]}, hub = [170,118];
-    const seg = {grid:`M74 118H162`,home:`M178 118H266`,solar:`M170 56V110`,battery:`M170 180V126`,ev:`M288 140V184`};
+    // „Orbita” w stylu rysunków Aury: dom z poświatą w środku, źródła na orbicie, kreska jak w nagłówkach zakładek
+    const n = devs.length, H = n ? 420 : 330;
+    const seg = {solar:'M142 118C190 150 230 160 276 170',grid:'M494 112C455 120 420 140 366 162',battery:'M156 246C200 240 240 228 282 206',ev:'M360 206C405 226 440 240 482 250'};
+    const pos = {};
     devs.forEach((d,i)=>{
-      const k = `d${i}`, y = Math.round(118 + (i - (devs.length - 1) / 2) * 64);
-      C[k] = 'var(--hot)'; pos[k] = [400,y];
-      seg[k] = y === 118 ? `M310 118H382` : `M309 ${118 + Math.sign(y - 118) * 6}C346 ${118 + Math.sign(y - 118) * 6} 348 ${y} 383 ${y}`;
+      const k = `d${i}`, x = Math.round(320 + (i - (n - 1) / 2) * 118);
+      pos[k] = [x,340];
+      seg[k] = `M320 276C320 300 ${x} 296 ${x} 322`;
     });
     const tempo = w => Math.round(Math.max(.8,Math.min(5,6 - Math.log10(Math.max(1,Math.abs(w))) * 1.2)) * 4) / 4;
-    // kierunek względem ścieżki: +1 = jak narysowana (do środka / do domu), −1 = odwrotnie, 0 = brak przepływu, null = brak odczytu
+    // kierunek względem ścieżki: +1 = jak narysowana (do domu, z domu do auta i odbiorników), −1 = odwrotnie, 0 = brak przepływu, null = brak odczytu
     const flows = {home:now.home};
     if (src.grid.length) flows.grid = now.grid;
     if (src.solar.length) flows.solar = now.solar;
@@ -12576,27 +12602,51 @@ class AuraDomu extends HTMLElement {
     if (hasEv) flows.ev = now.ev;
     devs.forEach((d,i)=>{ flows[`d${i}`] = d.power; });
     const line = key => {
+      if (!seg[key]) return '';
       const w = flows[key], dir = w == null ? null : Math.abs(w) < 5 ? 0 : w > 0 ? 1 : -1;
-      if (!dir) return `<path class="ln${dir === null ? ' off' : ''}" d="${seg[key]}"/>`;
+      if (!dir) return `<path class="ln${dir === null ? ' off' : ' idle'}" d="${seg[key]}"/>`;
       const d = tempo(w), pts = dir > 0 ? '0;1' : '1;0';
-      const dots = [0,1,2].map(i=>`<circle r="3.3" fill="${C[key]}"><animateMotion dur="${d}s" begin="${(-i * d / 3).toFixed(2)}s" repeatCount="indefinite" keyPoints="${pts}" keyTimes="0;1" calcMode="linear" path="${seg[key]}"/></circle>`).join('');
-      return `<path class="ln" d="${seg[key]}" style="stroke:${C[key]};stroke-opacity:.35"/>${dots}`;
+      const dots = [0,1,2].map(i=>`<circle class="dot" r="2.6"><animateMotion dur="${d}s" begin="${(-i * d / 3).toFixed(2)}s" repeatCount="indefinite" keyPoints="${pts}" keyTimes="0;1" calcMode="linear" path="${seg[key]}"/></circle>`).join('');
+      return `<path class="ln on" d="${seg[key]}"/>${dots}`;
     };
-    const glyph = {grid:'pylon',home:'home',solar:'sun',battery:'battery',ev:'car'};
+    const on = key => flows[key] != null && Math.abs(flows[key]) >= 5;
+    const soc = Math.max(0,Math.min(100,Number(now.soc) || 0)), lvl = Math.round(22 * soc / 100);
+    const art = {
+      solar:()=>`<circle class="sun-glow" cx="118" cy="96" r="46"/><circle class="sf fo sun" cx="118" cy="96" r="15"/><path class="sun" d="M118 72v-7M118 127v-7M94 96h-7M149 96h-7M101 79l-5-5M135 113l5 5M101 113l-5 5M135 79l5-5"/>`,
+      grid:()=>`<path class="pl" d="M524 62l8-5v66l-8 4z"/><path class="fo" d="M500 126 514 58 528 126"/><path d="M496 74h36M500 74l-5 7M528 74l5 7M507 92h14M504 106h20M507 92l14 14M521 92l-14 14M510 74l11 18M518 74l-11 18"/><path class="far" d="M495 81C470 95 455 100 440 104"/>`,
+      battery:()=>`<path class="pl" d="M140 232l10-6v42l-10 6z"/><rect class="sf" x="110" y="232" width="30" height="42" rx="7"/><path d="M119 232v-5h12v5"/><rect x="117" y="243" width="16" height="24" rx="3" stroke-width="1"/>${lvl ? `<rect class="lvl" x="119" y="${265 - lvl}" width="12" height="${lvl}" rx="1.5"/>` : ''}`,
+      ev:()=>`<path class="pl" d="M474 270h70l-8-14h-54z"/><path class="sf" d="M470 272v-10l10-14h40l12 14h4q8 0 8 8v2z"/><path d="M484 250l-6 12h52l-10-12"/><circle class="sf" cx="487" cy="274" r="7"/><circle class="sf" cx="530" cy="274" r="7"/><path class="far" d="M556 270h12v-14"/>${on('ev') ? '<path class="hot-line" d="M560 248l-4 6h6l-4 6"/>' : ''}`
+    };
+    const house = `<circle class="home-glow${on('home') ? ' lit' : ''}" cx="320" cy="168" r="104"/>
+      <path class="pl" d="M362 176l18-11v44l-18 11z"/><path class="pl" d="M278 176l42-42 18-11 42 42-18 11z"/>
+      <path class="sf" d="M282 176V220H362V176L320 134Z"/><path class="fo" d="M274 182 320 134 366 182"/><path d="M320 134l18-11 42 42-14 9"/>
+      ${src.solar.length ? '<path class="tint" d="M292 168l24-24 9 9-24 24z"/><path class="hot-line" d="M292 168l24-24 9 9-24 24zM300 160l9 9M308 152l9 9"/>' : ''}
+      <rect x="312" y="194" width="16" height="26" rx="2"/><rect class="win${on('home') ? ' lit' : ''}" x="292" y="186" width="13" height="11" rx="2"/><rect class="win dim" x="337" y="186" width="13" height="11" rx="2"/><path class="fo" d="M282 220h80"/>`;
+    const glyph = {};
     devs.forEach((d,i)=>{ glyph[`d${i}`] = d.icon; });
     const node = key => {
-      const [x,y] = pos[key], dev = key[0] === 'd' && key !== 'home', r = dev ? 16 : 21, g = glyph[key];
+      const [x,y] = pos[key], r = 17, g = glyph[key];
       // ikona MDI z YAML rysuje Home Assistant (<ha-icon>), reszta to własne symbole karty
-      const ic = OWN_ICON_MDI.test(g) ? `<foreignObject x="${x - 9}" y="${y - 9}" width="18" height="18"><ha-icon icon="${escapeHTML(g)}" style="--mdc-icon-size:18px;display:flex;color:${C[key]}"></ha-icon></foreignObject>`
-        : `<g transform="translate(${x - r * .514} ${y - r * .514}) scale(${(r * .0428).toFixed(3)})" style="color:${C[key]}"><path class="ic" d="${glyphs[g] || glyphs.bolt}"/></g>`;
-      return `<circle class="nd" cx="${x}" cy="${y}" r="${r}"/>${ic}`;
+      const ic = OWN_ICON_MDI.test(g) ? `<foreignObject x="${x - 9}" y="${y - 9}" width="18" height="18"><ha-icon icon="${escapeHTML(g)}" style="--mdc-icon-size:18px;display:flex"></ha-icon></foreignObject>`
+        : `<g transform="translate(${x - r * .514} ${y - r * .514}) scale(${(r * .0428).toFixed(3)})"><path class="ic" d="${glyphs[g] || glyphs.bolt}"/></g>`;
+      return `<circle class="nd sf${on(key) ? ' on' : ''}" cx="${x}" cy="${y}" r="${r}"/>${ic}`;
     };
     const keys = Object.keys(flows);
-    const labelAt = {grid:[52,156],home:hasEv ? [288,74] : [288,156],solar:[226,30],battery:hasEv ? [170,238] : [226,198],ev:[288,244]};
-    devs.forEach((d,i)=>{ labelAt[`d${i}`] = [400,pos[`d${i}`][1] + 29]; });
-    const height = Math.max(hasEv ? 266 : 236,...devs.map((d,i)=>pos[`d${i}`][1] + 48));
-    const html = `<svg class="flow-svg${devs.length ? ' has-devs' : ''}" viewBox="0 0 ${devs.length ? 452 : 340} ${height}" role="img" aria-label="">${keys.map(line).join('')}<circle cx="${hub[0]}" cy="${hub[1]}" r="4" fill="currentColor" fill-opacity=".3"/>${keys.map(node).join('')}
-      ${keys.map(k=>{ const [x,y] = labelAt[k]; return `<text class="lb" x="${x}" y="${y}" data-k="${k}"></text><text class="sub" x="${x}" y="${y + 14}" data-k="${k}-s"></text>`; }).join('')}</svg>`;
+    const labelAt = {solar:[148,58,'start'],grid:[490,40,'end'],home:[320,257,'middle'],battery:[152,264,'start'],ev:[462,232,'end']};
+    devs.forEach((d,i)=>{ labelAt[`d${i}`] = [pos[`d${i}`][0],pos[`d${i}`][1] + 34,'middle']; });
+    const ground = n ? H - 6 : H - 30;
+    const html = `<svg class="flow-svg flow-orbit${n ? ' has-devs' : ''}" viewBox="0 0 640 ${H}" role="img" aria-label="">
+      <defs><radialGradient id="flow-home-glow"><stop stop-color="var(--hot)" stop-opacity=".5"/><stop offset=".55" stop-color="var(--hot)" stop-opacity=".14"/><stop offset="1" stop-color="var(--hot)" stop-opacity="0"/></radialGradient>
+      <radialGradient id="flow-sun-glow"><stop stop-color="var(--wx-sun)" stop-opacity=".35"/><stop offset="1" stop-color="var(--wx-sun)" stop-opacity="0"/></radialGradient></defs>
+      <g class="art"><ellipse class="orbit-ring" cx="320" cy="180" rx="232" ry="118"/>
+      <path class="cloud" d="M318 58h46a11 11 0 0 0-3-22 16 16 0 0 0-30-5 12 12 0 0 0-13 27z"/><path class="cloud" d="M548 160h48a11 11 0 0 0-3-22 16 16 0 0 0-30-5 12 12 0 0 0-15 27z"/>
+      <path class="far" d="M0 ${ground} Q110 ${ground - 30} 230 ${ground - 12} T470 ${ground - 18} T640 ${ground - 10}"/>${n ? '' : `<path class="far" d="M0 ${ground + 22} Q190 ${ground} 360 ${ground + 16} T640 ${ground + 6}"/>`}
+      <path class="far" d="M598 ${ground - 8}v-24M598 ${ground - 20}l-7-6M598 ${ground - 24}l6-6"/><ellipse class="sf far" cx="598" cy="${ground - 38}" rx="9" ry="12"/>
+      <path class="far" d="M40 ${ground - 4}v-18M40 ${ground - 14}l-5-4"/><ellipse class="sf far" cx="40" cy="${ground - 26}" rx="7" ry="9"/>
+      ${keys.map(line).join('')}
+      ${house}${keys.filter(k=>art[k]).map(k=>art[k]()).join('')}${keys.filter(k=>pos[k]).map(node).join('')}</g>
+      <rect class="chip" x="266" y="234" width="108" height="42" rx="21"/>
+      ${keys.map(k=>{ const [x,y,anchor] = labelAt[k], small = k === 'home' || pos[k]; return `<text class="lb${small ? ' small' : ''}" x="${x}" y="${y}" text-anchor="${anchor}" data-k="${k}"></text><text class="sub" x="${x}" y="${y + (small ? 14 : 17)}" text-anchor="${anchor}" data-k="${k}-s"></text>`; }).join('')}</svg>`;
     const name = {grid:'Sieć',home:'Dom',solar:'Fotowoltaika',battery:'Magazyn energii',ev:'Samochód'};
     const sub = {grid:now.grid == null || Math.abs(now.grid) < 5 ? T('Sieć') : T(now.grid > 0 ? 'pobór z sieci' : 'oddawanie do sieci'),home:T('Dom'),solar:T('Fotowoltaika'),
       battery:now.soc != null ? `${format(now.soc)}% · ${T(now.battery == null || Math.abs(now.battery) < 5 ? 'Magazyn energii' : now.battery > 0 ? 'rozładowanie' : 'ładowanie')}` : T('Magazyn energii'),

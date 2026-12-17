@@ -68,7 +68,7 @@ test('diagram: gałąź dom → auto, kropki w stronę auta podczas ładowania',
   const now = c.energyNow();
   assert.equal(now.ev, 7200);
   const {html, labels} = c.energyDiagram(now);
-  assert.match(html, /keyPoints="0;1"[^>]*path="M288 140V184"/);
+  assert.match(html, /keyPoints="0;1"[^>]*path="M360 206C405 226 440 240 482 250"/);
   assert.equal(labels['ev-s'], '64% · ładuje');
 });
 

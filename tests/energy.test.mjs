@@ -160,10 +160,10 @@ test('diagram: kierunek kropek z danych (oddawanie do sieci i ładowanie magazyn
   const c = pvBattery(-510, 2400, -650);
   const {html, labels} = c.energyDiagram(c.energyNow());
   const motion = path => html.match(new RegExp(`keyPoints="([^"]+)"[^>]*path="${path}"`))?.[1];
-  assert.equal(motion('M74 118H162'), '1;0');
-  assert.equal(motion('M170 56V110'), '0;1');
-  assert.equal(motion('M170 180V126'), '1;0');
-  assert.equal(motion('M178 118H266'), '0;1');
+  assert.equal(motion('M494 112C455 120 420 140 366 162'), '1;0');
+  assert.equal(motion('M142 118C190 150 230 160 276 170'), '0;1');
+  assert.equal(motion('M156 246C200 240 240 228 282 206'), '1;0');
+  assert.match(html, /class="home-glow lit"/);
   assert.equal(labels.grid, '510 W');
   assert.equal(labels['battery-s'], '72% · ładowanie');
   assert.match(labels.aria, /Fotowoltaika 2,4 kW/);
@@ -173,12 +173,14 @@ test('diagram: podpis magazynu pod węzłem tylko przy widocznym aucie (#140)', 
   const c = pvBattery(300, 0, 0);
   const now = c.energyNow();
   const {html} = c.energyDiagram({...now, ev:0});
-  assert.match(html, /x="170" y="238" data-k="battery"/);
-  assert.match(html, /x="170" y="252" data-k="battery-s"/);
+  // Orbita: magazyn i auto mają osobne miejsca, podpis magazynu stoi tak samo z autem i bez
+  assert.match(html, /x="152" y="264" text-anchor="start" data-k="battery"/);
+  assert.match(html, /x="152" y="281" text-anchor="start" data-k="battery-s"/);
+  assert.match(html, /data-k="ev"/);
 
   const withoutEv = c.energyDiagram(now).html;
-  assert.match(withoutEv, /x="226" y="198" data-k="battery"/);
-  assert.match(withoutEv, /x="226" y="212" data-k="battery-s"/);
+  assert.match(withoutEv, /x="152" y="264" text-anchor="start" data-k="battery"/);
+  assert.doesNotMatch(withoutEv, /data-k="ev"/);
 });
 
 test('diagram: brak odczytu = linia przerywana bez kropek, nie zero', () => {
@@ -187,8 +189,8 @@ test('diagram: brak odczytu = linia przerywana bez kropek, nie zero', () => {
     {type:'solar', stat_energy_from:'s.pv', stat_rate:'sensor.pv'},
   ]);
   const {html, labels} = c.energyDiagram(c.energyNow());
-  assert.match(html, /class="ln off" d="M170 56V110"/);
-  assert.doesNotMatch(html, /path="M170 56V110"/);
+  assert.match(html, /class="ln off" d="M142 118C190 150 230 160 276 170"/);
+  assert.doesNotMatch(html, /path="M142 118C190 150 230 160 276 170"/);
   assert.equal(labels.solar, '—');
 });
 
