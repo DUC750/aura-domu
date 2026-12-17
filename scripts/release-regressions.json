@@ -510,6 +510,13 @@
       "settings-folds.test.mjs",
       "settings-scroll-position.test.mjs",
       "settings-sections.test.mjs"
+    ],
+    "0.19.72 person map setting, average cost up to yesterday, air quality stations": [
+      "issues-0.19.72.test.mjs",
+      "device-popup.test.mjs",
+      "energy-costs-0181.test.mjs",
+      "air-quality-236.test.mjs",
+      "tab-customise.test.mjs"
     ]
   },
   "translationKeys": [
@@ -707,6 +714,11 @@
     "Zainstalowany",
     "Niezainstalowany",
     "Nie udało się wczytać języka: {name}.",
-    "Brak pliku języka lub połączenia. Aura używa angielskiego."
+    "Brak pliku języka lub połączenia. Aura używa angielskiego.",
+    "Mapa w okienku osoby",
+    "Od razu",
+    "Do wczoraj",
+    "Stacja jakości powietrza",
+    "Druga stacja powietrza"
   ]
 }

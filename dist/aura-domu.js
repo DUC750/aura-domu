@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.71
+// Aura domu — karta Home Assistanta · v0.19.72
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.71 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.72 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -1878,6 +1878,9 @@ const EN = {
   'Koszt poboru z sieci. Średnia obejmuje dni od początku miesiąca, w tym dzisiejszy dzień.':'Grid import cost. The average covers the elapsed calendar days this month, including today.',
   'Koszty energii':'Energy costs',
   'Średni dzienny koszt w miesiącu':'Average daily cost this month',
+  'Mapa w okienku osoby':'Map in the person popup','Mapa z OpenStreetMap po stuknięciu w osobę. Domyślnie dopiero po „Pokaż mapę”, bo pulpit mogą widzieć goście.':'OpenStreetMap map when you tap a person. By default only after “Show map”, because guests may see the dashboard.','Po „Pokaż mapę”':'After “Show map”','Od razu':'Right away',
+  'Średni koszt dzienny liczony':'Count the average daily cost','Dane od operatora (np. eLicznik) spóźniają się 1–2 dni? Wybierz „Do wczoraj”.':'Does your grid operator’s data (e.g. eLicznik) arrive 1–2 days late? Choose “Up to yesterday”.','Do dziś':'Up to today','Do wczoraj':'Up to yesterday',
+  'Stacja jakości powietrza':'Air quality station','Druga stacja powietrza':'Second air quality station','Automatycznie: stacja z największą liczbą działających czujników.':'Automatic: the station with the most working sensors.','Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.':'A separate block on the Weather tab, e.g. to compare with a nearby sensor.',
   'Koszt prądu w miesiącu':'Electricity cost this month',
   'Koszt prądu dziś':'Electricity cost today',
   'Całkowite zużycie domu w miesiącu':'Total home consumption this month',
@@ -2266,7 +2269,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"cs","name":"Čeština","filename":"language-cs-29588d1f7ce32588.json","checksum":"29588d1f7ce325881fbc36f79967e51465dea9346b198080d88c5067bca0303c"},{"code":"da","name":"Dansk","filename":"language-da-d9fad9c6e98d8d43.json","checksum":"d9fad9c6e98d8d43ac9d251a516502d4515b6e7c1c4fa5dd05fafb5ee8ef56fb"},{"code":"de","name":"Deutsch","filename":"language-de-cb5f16915cd23c98.json","checksum":"cb5f16915cd23c982d5250b3c7b64afa2e67da03f98759af2da51cc2f19572b0"},{"code":"el","name":"Ελληνικά","filename":"language-el-184cac260ad136cf.json","checksum":"184cac260ad136cfa09a40b42999e2f0a8c1e4498e19c057d9ce0ed52156029c"},{"code":"es","name":"Español","filename":"language-es-71f2cd06aa3d1c05.json","checksum":"71f2cd06aa3d1c055334a1d7b66819d3c2478847cab9885311537134847da48a"},{"code":"fr","name":"Français","filename":"language-fr-48dddd11cbfb7691.json","checksum":"48dddd11cbfb76915fe0dab7ed7f032fdb7ae9f239de03f00ff1f837ce1c45b9"},{"code":"hu","name":"Magyar","filename":"language-hu-dc4e721f87a6087f.json","checksum":"dc4e721f87a6087f7a5b44e181e9504e8e4978511636a2a0bdef3c47c83635d4"},{"code":"it","name":"Italiano","filename":"language-it-921af7a2f4a7939b.json","checksum":"921af7a2f4a7939bc583076a44c2be4ac221a9d87475cfcb819e34a484ad647c"},{"code":"nl","name":"Nederlands","filename":"language-nl-dd43165845fcd9b8.json","checksum":"dd43165845fcd9b8699aefcb33c66e42c1da8afcfbad4198ae764d5fbb07ff0a"},{"code":"pt","name":"Português","filename":"language-pt-d2ec2863547b8255.json","checksum":"d2ec2863547b8255278488bced8761bc3de2abef375921f2178876bc9a7f3666"},{"code":"ro","name":"Română","filename":"language-ro-27dc383f16a5eacc.json","checksum":"27dc383f16a5eacc6d05ffd2dde74992424a36bd345c72b58aa907eaaec806ac"},{"code":"ru","name":"Русский","filename":"language-ru-37c81f1d25870efb.json","checksum":"37c81f1d25870efbcd147204b64e505a55db72be6603cef775428aa681eeee8b"},{"code":"sk","name":"Slovenčina","filename":"language-sk-b48e9108847cd05e.json","checksum":"b48e9108847cd05ec293a503030dc2214c01fdfa68f2e2694a7cd5d2c5030943"},{"code":"sv","name":"Svenska","filename":"language-sv-d7738257981633c6.json","checksum":"d7738257981633c6e099bee8a0a8a1c05d1097641e40d7989f896210afedc7cd"},{"code":"th","name":"ไทย","filename":"language-th-52c073eb2b873ae8.json","checksum":"52c073eb2b873ae83d3ff6fd98658e12a68413004815ac0fbc8eb7ade4b2e103"},{"code":"uk","name":"Українська","filename":"language-uk-c3778f087ab8667c.json","checksum":"c3778f087ab8667cdd66aee22c144e157be95a6f109167e8970ca8a4a9f83d2a"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"cs","name":"Čeština","filename":"language-cs-aca82bd84705d057.json","checksum":"aca82bd84705d0578f889a72e7a7fffa2f9ae6d05adac78a6708a03898fd115a"},{"code":"da","name":"Dansk","filename":"language-da-e4794d6db5e465a4.json","checksum":"e4794d6db5e465a46736730409dc9656560ecb03b2652d7bc323c45205c92126"},{"code":"de","name":"Deutsch","filename":"language-de-a0f354d44a5b919a.json","checksum":"a0f354d44a5b919a443c53a5c95392afa1873b69f0bd39475bff4f798a06191e"},{"code":"el","name":"Ελληνικά","filename":"language-el-5dbfed1fc310e5a0.json","checksum":"5dbfed1fc310e5a0276f2916a928415095c9a2a1ecb951909682f52728cb5bc6"},{"code":"es","name":"Español","filename":"language-es-dacd4088f16cd7e3.json","checksum":"dacd4088f16cd7e308c661483b59dbb4f71e76df0b8d8117926d4a7f1d6fe9e0"},{"code":"fr","name":"Français","filename":"language-fr-a3757deaff34334f.json","checksum":"a3757deaff34334f3200dfa8151fcfb4d8342917987e95cb29a6adeca4374f94"},{"code":"hu","name":"Magyar","filename":"language-hu-87a54c57c399a530.json","checksum":"87a54c57c399a5302b46dca7c10d655242a44a7ee8e9742aa5ca4bcfac81f7aa"},{"code":"it","name":"Italiano","filename":"language-it-8697561b344667d1.json","checksum":"8697561b344667d199d3a1656c3d8725be0022bf10b2af5b781f69f6db940067"},{"code":"nl","name":"Nederlands","filename":"language-nl-87654fc25ac2e175.json","checksum":"87654fc25ac2e1750a619951d495d0c073e39aca67dcfba015cda368ddfa84bc"},{"code":"pt","name":"Português","filename":"language-pt-d478a86de1b2bd60.json","checksum":"d478a86de1b2bd600ac12f76e0ae3f9ad8aed7dd606e2c55a5f16a4160aa427e"},{"code":"ro","name":"Română","filename":"language-ro-0100b758e69e7dcd.json","checksum":"0100b758e69e7dcda7a8a361dc96124e866a4744a120a9fce79b9cbe6bc1bf3d"},{"code":"ru","name":"Русский","filename":"language-ru-2fb2cb6ab17f6fa2.json","checksum":"2fb2cb6ab17f6fa27306b6a8a25e51bb4f6858d6cbdffd561a28640b1afcb406"},{"code":"sk","name":"Slovenčina","filename":"language-sk-fe942c7f19cb5e23.json","checksum":"fe942c7f19cb5e23bac113bde2e342ddd2621ac0d568c2edd2365d5b4e669667"},{"code":"sv","name":"Svenska","filename":"language-sv-d16c89338d145de2.json","checksum":"d16c89338d145de26db459ec25b83d87622b9607219ab1a073e567ac5d9150d1"},{"code":"th","name":"ไทย","filename":"language-th-6fc752e9cc46b49a.json","checksum":"6fc752e9cc46b49a12067fcd7569a834263eff0b852eed4b1778ecb3fcffa150"},{"code":"uk","name":"Українська","filename":"language-uk-0eda89edbf10f9b7.json","checksum":"0eda89edbf10f9b7ef4a9d97029078de65b6c5e331e13522296479d5a913f4fd"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3758,7 +3761,7 @@ const STAGE_MAX = 379, STAGE_SHORT = 345, STAGE_MINI = 250, STAGE_MIN = 164, FIT
 // czujniki mocy wybierane w Ustawieniach (Twoje konto HA); kilka paneli i magazynów, jeden dom
 // do 10 czujników na listę: tyle przyjmuje zapis ustawień na koncie HA (`refList`)
 // własne czujniki kosztu z HA (np. koszt miesiąca z opustem, prognoza rachunku): pokazywane zamiast wyliczenia Aury
-const COST_SENSORS = {cost_today:'Koszt prądu dziś',cost_month:'Koszt prądu w miesiącu',cost_forecast:'Prognoza rachunku'};
+const COST_SENSORS = {cost_today:'Koszt prądu dziś',cost_month:'Koszt prądu w miesiącu',cost_mean:'Średni dzienny koszt w miesiącu',cost_forecast:'Prognoza rachunku'};
 // osobne dodatnie czujniki (np. Growatt): pobór i oddawanie do sieci, ładowanie i rozładowanie magazynu; parę liczymy jak
 // „od/do” z panelu Energia HA (sieć: pobór − oddawanie, magazyn: rozładowanie − ładowanie), bez pomocniczych czujników netto
 const SPLIT_POWER = {grid_import_power:{label:'Sieć – pobór (moc)',glyph:'pylon',max:10,split:true},grid_export_power:{label:'Sieć – oddawanie (moc)',glyph:'pylon',max:10,split:true},
@@ -10654,7 +10657,12 @@ class AuraDomu extends HTMLElement {
   // pyta OpenStreetMap o współrzędne kafelka, czyli przybliżone położenie (ważne np. na wspólnym tablecie na ścianie).
   // `person_map: auto` w YAML: mapa od razu, jak w okienku osoby w HA
   popMapAllowed(id) {
-    return this.config?.person_map === 'auto' || Boolean(this.popMapShown?.has(id));
+    return this.personMapAuto() || Boolean(this.popMapShown?.has(id));
+  }
+  // mapa w okienku osoby od razu (Ustawienia → Osoby albo `person_map: auto`); domyślnie po stuknięciu (prywatność)
+  personMapAuto() {
+    const u = this.uiPrefs().persons_map;
+    return typeof u === 'boolean' ? u : this.config?.person_map === 'auto';
   }
   // czas zmiany: dziś sama godzina, wcześniej dzień i godzina
   popWhen(t) {
@@ -12055,7 +12063,9 @@ class AuraDomu extends HTMLElement {
     const month = total('month');
     const since = plan.cfg?.since, monthStart = new Date(); monthStart.setHours(0,0,0,0); monthStart.setDate(1);
     const days = since && since > monthStart.getTime() ? this.dayDiff(this.dayKey(since)) * -1 + 1 : Number(day.slice(-2));
-    const mean = month ? {...month,value:month.value / Math.max(1,days)} : null;
+    // koszt od operatora (np. Tauron eLicznik) spóźnia się 1–2 dni: „do wczoraj” nie liczy dzisiejszego dnia
+    const lag = this.prefs().energy.cost_lag === true ? 1 : 0, span = Math.max(1,days - lag);
+    const mean = month ? {...month,value:month.value / span} : null;
     const kwh = period => {
       const readings = plan.consumption.map(([id,sign])=>{
         const value = data?.energy[period][id];
@@ -12067,8 +12077,8 @@ class AuraDomu extends HTMLElement {
     };
     // czujniki kosztu wskazane w Ustawieniach: odczyt z HA zamiast wyliczenia (np. z opustem albo z własnej taryfy)
     const own = key => { const r = this.row(this.prefs().energy[key]); const v = available(r) ? costNumber(r.state) : null, c = costCurrency(r?.attrs.unit_of_measurement) || costCurrency(this._hass?.config?.currency); return r && v != null && c ? {value:v,currency:c,estimate:false} : null; };
-    const ownToday = own('cost_today'), ownMonth = own('cost_month'), forecast = own('cost_forecast');
-    return {today:ownToday || today,month:ownMonth || month,mean:ownMonth ? {...ownMonth,value:ownMonth.value / Math.max(1,days)} : mean,forecast,totalToday:kwh('day'),totalMonth:kwh('month'),
+    const ownToday = own('cost_today'), ownMonth = own('cost_month'), ownMean = own('cost_mean'), forecast = own('cost_forecast');
+    return {today:ownToday || today,month:ownMonth || month,mean:ownMean || (ownMonth ? {...ownMonth,value:ownMonth.value / span} : mean),forecast,totalToday:kwh('day'),totalMonth:kwh('month'),
       devices:plan.devices.map(d=>({...d,today:recorded(d.id,'day'),month:recorded(d.id,'month')}))};
   }
 
@@ -12094,6 +12104,7 @@ class AuraDomu extends HTMLElement {
     const settings = `<details class="tile wide-tile"${costOpen ? ' open' : ''}><summary>${T('Ustawienia kosztów energii')}</summary>
       <p class="note-line">${T('Najprościej: wskaż czujniki kosztu z Home Assistant, np. koszt miesiąca z opustem albo prognozę rachunku. Zapis: Twoje konto HA.')}</p>
       <div class="cost-sensors">${Object.entries(COST_SENSORS).map(([key,label])=>`<div class="ui-pref"><p>${escapeHTML(T(label))}</p>${this.pickButton('cost',`cost-pick`,key)}</div>`).join('')}</div>
+      <div class="ui-pref"><p>${escapeHTML(T('Średni koszt dzienny liczony'))}<small>${escapeHTML(T('Dane od operatora (np. eLicznik) spóźniają się 1–2 dni? Wybierz „Do wczoraj”.'))}</small></p><div class="modes">${[[false,'Do dziś'],[true,'Do wczoraj']].map(([v,l])=>`<button class="preset" data-act="cost-lag" data-val="${v}" aria-pressed="${(this.prefs().energy.cost_lag === true) === v}">${escapeHTML(T(l))}</button>`).join('')}</div></div>
       <p class="note-line">${T('Bez czujników Aura liczy koszt sama: z ceny za kWh albo ze statystyk Home Assistant.')}</p>
       <form class="energy-cost-form">${input('price','Stała cena za kWh','number','min="0" step="any"')}
       ${input('currency','Waluta (puste = z Home Assistant)','text',`maxlength="3" placeholder="${escapeHTML(this._hass?.config?.currency || 'EUR')}"`)}
@@ -14687,7 +14698,8 @@ class AuraDomu extends HTMLElement {
 
   /* ---------- jakość powietrza (zakładka Pogoda i ekran Dom) ---------- */
   // `air_quality: {entities: [...]}` albo bez konfiguracji: czujniki z integracji stacji pomiarowych (GIOŚ, Airly, NAM…); `air_quality: false` wyłącza
-  airRows() {
+  // which: 'main' (wybrana w Ustawieniach albo najlepsza stacja), 'second' (druga do porównania) albo 'stations' (lista do Ustawień)
+  airRows(which = 'main') {
     const C = this.config?.air_quality;
     if (C === false) return [];
     const S = this._hass?.states || {}, R = this._hass?.entities || {};
@@ -14704,7 +14716,8 @@ class AuraDomu extends HTMLElement {
     };
     let rows;
     const own = listOf(Array.isArray(C) ? C : C?.entities);
-    if (own.length) rows = own.map(i=>({...i,row:this.row(i.entity)})).filter(x=>x.row);
+    let station = '';
+    if (own.length) { if (which !== 'main') return []; rows = own.map(i=>({...i,row:this.row(i.entity)})).filter(x=>x.row); }
     else {
       const all = Object.keys(S).filter(id=>id.startsWith('sensor.') && AQ_PLATFORMS.test(R[id]?.platform || '') && !R[id]?.hidden_by && !R[id]?.disabled_by && !R[id]?.entity_category).map(id=>({entity:id,row:this.row(id)})).filter(x=>x.row);
       // jedna stacja (urządzenie HA), a nie cała integracja: dwie lokalizacje Airly to dwie stacje; wygrywa ta z największą
@@ -14712,7 +14725,16 @@ class AuraDomu extends HTMLElement {
       const by = new Map();
       all.forEach(x=>{ const e = R[x.entity], st = e?.device_id || `${e?.platform}:${e?.config_entry_id || ''}`; if (!by.has(st)) by.set(st,[]); by.get(st).push(x); });
       const score = list => list.filter(x=>available(x.row) && keyOf(x.row)).length;
-      rows = [...by.values()].filter(list=>score(list) > 0).sort((a,b)=>score(b) - score(a))[0] || [];
+      const D = this._hass?.devices || {};
+      const stations = [...by.entries()].filter(([,list])=>score(list) > 0).sort((a,b)=>score(b[1]) - score(a[1])).map(([key,list])=>{
+        const dev = D[R[list[0].entity]?.device_id];
+        return {key,list,name:String(dev?.name_by_user || dev?.name || '').trim(),platform:R[list[0].entity]?.platform || ''};
+      });
+      if (which === 'stations') return stations;
+      const U = this.uiPrefs(), main = stations.find(x=>x.key === U.air_station) || stations[0];
+      const pick = which === 'second' ? stations.find(x=>x.key === U.air_station2 && x !== main) : main;
+      rows = pick?.list || [];
+      station = pick?.name || '';
     }
     const overall = x => /(air_quality_index|(^|_)c?aqi$|indeks_jakosci)/.test(fold(x.row.id.split('.')[1])) ? 0 : 1;
     // dwa indeksy jednej stacji (np. InPost Air: polski i europejski): wygrywa ten, którego wartość karta rozumie
@@ -14723,7 +14745,7 @@ class AuraDomu extends HTMLElement {
       const key = x.type || keyOf(x.row);
       if (!key || seen.has(key) || !available(x.row)) continue;
       seen.add(key);
-      out.push({key,row:x.row,name:x.name,platform:R[x.row.id]?.platform || ''});
+      out.push({key,row:x.row,name:x.name,platform:R[x.row.id]?.platform || '',station});
     }
     return out.sort((a,b)=>AQ_KEYS.findIndex(([k])=>k === a.key) - AQ_KEYS.findIndex(([k])=>k === b.key));
   }
@@ -14743,18 +14765,20 @@ class AuraDomu extends HTMLElement {
     const i = scale.findIndex(t=>v <= t);
     return i < 0 ? 5 : i;
   }
-  airSummary() {
-    const rows = this.airRows();
+  airSummary(which = 'main') {
+    const rows = this.airRows(which);
     if (!rows.length) return null;
     const levels = rows.map(x=>this.airLevel(x)), idx = rows.find(x=>x.key === 'aqi');
     const level = idx && this.airLevel(idx) != null ? this.airLevel(idx) : Math.max(-1,...levels.filter(l=>l != null));
     return {rows,levels,level:level >= 0 ? level : null};
   }
-  airBlock() {
-    const a = this.airSummary();
+  airBlock(which = 'main') {
+    const a = this.airSummary(which);
     if (!a) return '';
     const pf = {gios:'GIOŚ',airly:'Airly',nam:'Nettigo Air Monitor',sensor_community:'Sensor.Community',luftdaten:'Sensor.Community',waqi:'WAQI',airvisual:'AirVisual',openweathermap:'OpenWeatherMap',syngeos:'Syngeos',looko2:'LookO2',accuweather:'AccuWeather',inpost_air:'InPost Air'};
-    const src = a.rows.map(x=>pf[x.platform] || '').find(Boolean) || '';
+    // źródło i nazwa stacji (urządzenie HA), np. „GIOŚ · Zdzieszowice”; nazwa zawierająca już źródło stoi sama
+    const brand = a.rows.map(x=>pf[x.platform] || '').find(Boolean) || '', where = a.rows[0]?.station || '';
+    const src = where && brand && fold(where).includes(fold(brand)) ? where : [brand,where].filter(Boolean).join(' · ');
     const lab = a.level != null ? T(AQ_LEVELS[a.level]) : '—', col = a.level != null ? AQ_COLORS[a.level] : 'var(--muted)';
     const idx = a.rows.find(x=>x.key === 'aqi');
     const sub = [idx && Number.isFinite(Number(idx.row.state)) ? `${/caqi/.test(idx.row.id) || idx.platform === 'airly' ? 'CAQI' : 'AQI'} ${format(idx.row.state)}` : '',src].filter(Boolean).join(' · ');
@@ -14764,7 +14788,7 @@ class AuraDomu extends HTMLElement {
       const label = x.name ? this.displayText(x.name) : AQ_KEYS.find(([k])=>k === x.key)?.[1] || x.key;
       return `<div class="air-row" style="--aq:${l != null ? AQ_COLORS[l] : 'var(--muted)'}"><b>${escapeHTML(label)}</b><span class="air-bar"><i style="width:${pct.toFixed(0)}%"></i></span><small>${escapeHTML(this.stateText(x.row))}</small></div>`;
     }).join('');
-    return this.block('Jakość powietrza','fan',`<div class="air"><article class="tile air-hero" style="--aq:${col}"><span class="label">${icon('fan')}${escapeHTML(T('Na zewnątrz'))}</span><span class="big-value"><i class="air-dot"></i>${escapeHTML(lab)}</span>${sub ? `<small>${escapeHTML(sub)}</small>` : ''}</article>${rows ? `<div class="air-rows">${rows}</div>` : ''}</div>`);
+    return this.block(which === 'second' ? 'Druga stacja powietrza' : 'Jakość powietrza','fan',`<div class="air"><article class="tile air-hero" style="--aq:${col}"><span class="label">${icon('fan')}${escapeHTML(T('Na zewnątrz'))}</span><span class="big-value"><i class="air-dot"></i>${escapeHTML(lab)}</span>${sub ? `<small>${escapeHTML(sub)}</small>` : ''}</article>${rows ? `<div class="air-rows">${rows}</div>` : ''}</div>`);
   }
 
   /* ---------- pyłki (zakładka Pogoda) ---------- */
@@ -15101,9 +15125,10 @@ class AuraDomu extends HTMLElement {
         !Object.hasOwn(this.forecast || {},type) && Date.now() - this.fcStarted < 15000;
       return `<p class="empty">${T(pending ? 'Czekam na prognozę z Home Assistant…' : 'Prognoza niedostępna w Home Assistant.')}</p>`;
     };
-    const air = this.airBlock(), pollen = this.pollenBlock();
+    const air = this.airBlock(), air2 = this.airBlock('second'), pollen = this.pollenBlock();
     const bg = this.tabStackItems('weather',[
       air && {key:'wx:air',label:T('Jakość powietrza'),html:air},
+      air2 && {key:'wx:air2',label:T('Druga stacja powietrza'),html:air2},
       pollen && {key:'wx:pollen',label:T('Pyłki'),html:pollen},
       {key:'wx:hourly',label:T('Najbliższe godziny'),html:this.block('Najbliższe godziny','clock',hours || forecastEmpty('hourly',2))},
       {key:'wx:daily',label:T('Kolejne dni'),html:this.block('Kolejne dni','weather',days || forecastEmpty('daily',1))}
@@ -16029,7 +16054,8 @@ class AuraDomu extends HTMLElement {
       ${line('Domownicy',names(strList(U.people),entLabel,'Wszystkie osoby z Home Assistant'),pickBtn('people',T('Wybierz osoby')))}
       ${personDeviceLines}
       ${line('Zwierzęta',T('Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.'),`${pickBtn('pets',strList(U.pets).length ? names(strList(U.pets),entLabel,'') : T('Wybierz zwierzęta'))}<div class="modes">${[[false,'Widoczne'],[true,'Ukryte']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="pets_hidden" data-val="${v}" aria-pressed="${(U.pets_hidden === true) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`)}
-      ${line('Adres na zakładce Osoby',T('Ulica i miasto z aplikacji HA na telefonie. Domyślnie ukryte, bo pulpit mogą widzieć goście.'),`<div class="modes">${[[true,'Widoczny'],[false,'Ukryty']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="persons_address" data-val="${v}" aria-pressed="${this.personAddressOn({}) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`)}</div></article>`;
+      ${line('Adres na zakładce Osoby',T('Ulica i miasto z aplikacji HA na telefonie. Domyślnie ukryte, bo pulpit mogą widzieć goście.'),`<div class="modes">${[[true,'Widoczny'],[false,'Ukryty']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="persons_address" data-val="${v}" aria-pressed="${this.personAddressOn({}) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`)}
+      ${line('Mapa w okienku osoby',T('Mapa z OpenStreetMap po stuknięciu w osobę. Domyślnie dopiero po „Pokaż mapę”, bo pulpit mogą widzieć goście.'),`<div class="modes">${[[false,'Po „Pokaż mapę”'],[true,'Od razu']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="persons_map" data-val="${v}" aria-pressed="${this.personMapAuto() === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`)}</div></article>`;
     const calsTile = `<article class="tile wide-tile"><span class="label">${icon('calendar')}${T('Kalendarze')}</span><div class="card-body">
       ${line('Kalendarze',names(strList(U.calendars),entLabel,'Wszystkie kalendarze'),pickBtn('calendars',T('Wybierz kalendarze')))}
       ${this.config?.calendar !== false && this.binSource()?.calendars.length ? line('Odbiory odpadów wśród wydarzeń','',`<div class="modes">${[[true,'Włączone'],[false,'Wyłączone']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="bins_in_events" data-val="${v}" aria-pressed="${(U.bins_in_events === true) === v}">${T(l)}</button>`).join('')}</div>`) : ''}
@@ -16039,10 +16065,16 @@ class AuraDomu extends HTMLElement {
       ${line('Kalendarze koszy',`${strList(U.bins_calendar).length ? T('Wybrane: {n}',{n:names(strList(U.bins_calendar),entLabel,'')}) : T('Automatycznie')}. ${T('Zwykle wystarczy jeden. Kilka wybierz tylko, gdy gmina ma osobny kalendarz dla każdego kosza.')}`,pickBtn('bins_calendar',T('Wybierz kalendarze')))}
       ${line('Dzisiejszy odbiór',T('Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.'),`<div class="modes">${['all','09:00','12:00','15:00'].map(v=>{ const cur = this.binTodayUntil(), on = v === 'all' ? cur == null : cur === Number(v.slice(0,2)) * 60; return `<button class="preset" data-act="bin-today" data-val="${v}" aria-pressed="${on}">${escapeHTML(v === 'all' ? T('Cały dzień') : T('do {t}',{t:v}))}</button>`; }).join('')}</div>`)}
       ${this.binKindsPref(line)}</div></article>`;
+    // stacje jakości powietrza (np. GIOŚ i InPost Air): główna i druga do porównania, tylko gdy HA ma więcej niż jedną
+    const airStations = this.airRows('stations'), airName = x => [{gios:'GIOŚ',airly:'Airly',inpost_air:'InPost Air'}[x.platform] || '',x.name].filter(Boolean).join(' · ') || x.key;
+    const airBtns = (key,first) => `<div class="modes">${[['',T(first)],...airStations.map(x=>[x.key,airName(x)])].map(([v,l])=>`<button class="preset" data-act="air-station" data-key="${key}" data-val="${escapeHTML(v)}" aria-pressed="${(U[key] || '') === v || (v === '' && !airStations.some(x=>x.key === U[key]))}">${escapeHTML(l)}</button>`).join('')}</div>`;
+    const airStationLines = airStations.length > 1 ? `${line('Stacja jakości powietrza',T('Automatycznie: stacja z największą liczbą działających czujników.'),airBtns('air_station','Automatycznie'))}
+      ${line('Druga stacja powietrza',T('Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.'),airBtns('air_station2','Brak'))}` : '';
     const weatherTile = `<article class="tile wide-tile"><span class="label">${icon('weather')}${T('Pogoda')}</span><div class="card-body">
       ${this.getModel().rows.some(r=>r.domain === 'weather') ? line('Źródło pogody',T('Prognoza dla zakładki Pogoda, Domu i Ogrzewania, np. inna stacja albo inny dostawca. Automatycznie: pierwsza dostępna pogoda z HA.'),pickBtn('weather_entity',single('weather_entity'))) : ''}
       ${line('Temperatura na zewnątrz','',pickBtn('outdoor_temp',single('outdoor_temp')))}
       ${this.getModel().rows.some(r=>r.domain === 'weather') ? line('Wilgotność i wiatr na Domu',T('Pokazuje wilgotność i prędkość wiatru obok pogody na ekranie Domu, gdy encja pogody podaje te odczyty.'),`<div class="modes">${[[true,'Widoczne'],[false,'Ukryte']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="home_weather_details" data-val="${v}" aria-pressed="${this.homeWeatherDetailsOn() === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`) : ''}
+      ${airStationLines}
       ${this.pollenCfg() === false ? '' : line('Pyłki z internetu',T('Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.'),`<div class="modes">${[[true,'Włączone'],[false,'Wyłączone']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="pollen_web" data-val="${v}" aria-pressed="${this.pollenWebOn() === v}">${icon(v ? 'tree' : 'power')}${T(l)}</button>`).join('')}</div>`)}</div></article>`;
     // komunikaty na Domu: źródła do wyłączenia i własne czujniki (np. poczta w skrzynce)
     const noticeSrc = [['ha','bell','Komunikaty Home Assistanta',T('Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.')],
@@ -17488,7 +17520,9 @@ class AuraDomu extends HTMLElement {
     if (act === 'silent-hrs' && [12,24,48].includes(Number(button.dataset.val))) this.setPrefs(q=>{ q.ui.silent_hours = Number(button.dataset.val); });
     if (act === 'done-min' && [0,15,30,60].includes(Number(button.dataset.val))) this.setPrefs(q=>{ q.ui.notice_done_min = Number(button.dataset.val); delete q.ui.notice_done_keep; });
     if (act === 'bin-today') this.setPrefs(q=>{ q.ui.bins_today_until = button.dataset.val; });
-    if (act === 'ui-flag' && ['persons_address','bins_tab','bins_in_events','pets_hidden','pollen_web','home_weather_details'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
+    if (act === 'air-station' && ['air_station','air_station2'].includes(button.dataset.key)) this.setPrefs(q=>{ if (button.dataset.val) q.ui[button.dataset.key] = button.dataset.val; else delete q.ui[button.dataset.key]; });
+    if (act === 'cost-lag') this.setPrefs(q=>{ if (button.dataset.val === 'true') q.energy.cost_lag = true; else delete q.energy.cost_lag; });
+    if (act === 'ui-flag' && ['persons_address','persons_map','bins_tab','bins_in_events','pets_hidden','pollen_web','home_weather_details'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
     if ((act === 'ui-move' || act === 'ui-del') && button.dataset.key === 'home_rooms') {
       const list = [...this.homeRoomPrefs()], i = list.indexOf(button.dataset.val), j = i + Number(button.dataset.dir || 0);
       if (i < 0) return;
@@ -17850,7 +17884,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.71 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.72 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

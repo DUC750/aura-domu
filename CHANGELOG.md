@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.19.72
+
+- PL: **Mapa osoby od razu (#301):** w Ustawienia → Osoby można wybrać, czy mapa w okienku osoby pokazuje się od razu, czy dopiero po „Pokaż mapę”. Domyślnie, ze względu na prywatność, po stuknięciu.
+- EN: **Person map right away (#301):** in Settings → People you can choose whether the map in the person popup shows right away or only after “Show map”. By default, for privacy, it waits for the tap.
+- PL: **Średni koszt prądu przy spóźnionych danych (#296):** w ustawieniach kosztów energii średni koszt dzienny można liczyć „do wczoraj”, gdy dane od operatora (np. eLicznik) przychodzą z opóźnieniem. Można też wskazać własny czujnik średniego kosztu.
+- EN: **Average electricity cost with late data (#296):** in the energy cost settings the average daily cost can be counted “up to yesterday” when your grid operator's data (e.g. eLicznik) arrive late. You can also pick your own average-cost sensor.
+- PL: **Stacje jakości powietrza (#291):** przy źródle widać nazwę stacji, np. „GIOŚ · Zdzieszowice”. W Ustawienia → Pogoda można wybrać stację główną i drugą stację, pokazaną obok w osobnym bloku do porównania.
+- EN: **Air quality stations (#291):** the station name now shows next to the source, e.g. “GIOŚ · Zdzieszowice”. In Settings → Weather you can choose the main station and a second one, shown in its own block for comparison.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.71
 
 - PL: **Szybszy start (#294):** obrazki nagłówków zakładek i języki inne niż polski i angielski są osobnymi plikami, wczytywanymi dopiero wtedy, gdy są potrzebne. Plik karty jest ponad dwa razy mniejszy. Marketplace (dawniej HACS) instaluje te pliki sam. Przy instalacji ręcznej skopiuj z wydania obrazki `header-*.webp` do `/config/www/img/` oraz `languages.json` i pliki `language-*.json` (szczegóły w README); bez nich karta działa z grafiką zastępczą i po polsku albo angielsku.
