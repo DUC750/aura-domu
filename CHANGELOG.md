@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.19.71
+
+- PL: **Szybszy start (#294):** obrazki nagłówków zakładek i języki inne niż polski i angielski są osobnymi plikami, wczytywanymi dopiero wtedy, gdy są potrzebne. Plik karty jest ponad dwa razy mniejszy. Marketplace (dawniej HACS) instaluje te pliki sam. Przy instalacji ręcznej skopiuj z wydania obrazki `header-*.webp` do `/config/www/img/` oraz `languages.json` i pliki `language-*.json` (szczegóły w README); bez nich karta działa z grafiką zastępczą i po polsku albo angielsku.
+- EN: **Faster start (#294):** tab header pictures and languages other than Polish and English are separate files that load only when needed. The card file is more than twice as small. Marketplace (formerly HACS) installs these files for you. For a manual install, copy the `header-*.webp` pictures to `/config/www/img/` and `languages.json` with the `language-*.json` files from the release (see the README); without them the card works with placeholder pictures and in Polish or English.
+- PL: **Języki w Ustawieniach:** w Ustawienia → Wygląd można zarządzać językami: zainstalować kolejny albo usunąć go z tej przeglądarki.
+- EN: **Languages in Settings:** in Settings → Appearance you can manage languages: install another one or remove it from this browser.
+- PL: **Mniej odświeżeń (#295):** zmiany z Home Assistant, których nie wywołał użytkownik, są zbierane i rysowane razem co pół sekundy. Przyciski dalej reagują od razu, a tablety mają dużo mniej pracy.
+- EN: **Fewer redraws (#295):** Home Assistant updates that you did not trigger are collected and drawn together every half second. Buttons still react at once, and wall tablets have much less work.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.70
 
 - PL: **Okienka w stylu Aury (#243):** stuknięcie w kafelek otwiera okienko Aury zamiast okna Home Assistant: zamki (drzwi z kłódką, odblokowanie dopiero po drugim stuknięciu), bramy, bramy garażowe i rolety z rysunkiem, kamery z podglądem na żywo, osoby z mapą (po „Pokaż mapę”), światła, przełączniki i czujniki z wykresem z 24 godzin. „Szczegóły w Home Assistant” w każdym okienku otwiera okno HA, a `popups: false` w YAML wraca do okien HA wszędzie. Termostaty, odtwarzacze, odkurzacze i alarmy zostają w oknie HA.

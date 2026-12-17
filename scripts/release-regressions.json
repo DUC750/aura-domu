@@ -499,6 +499,17 @@
       "virtual-devices-218.test.mjs",
       "unknown-button.test.mjs",
       "humidifier-controls-109.test.mjs"
+    ],
+    "0.19.71 header images and languages on demand; batched Home Assistant renders": [
+      "football-dark-scene.test.mjs",
+      "hass-render-batching-295.test.mjs",
+      "header-images.test.mjs",
+      "i18n.test.mjs",
+      "language-assets.test.mjs",
+      "picker.test.mjs",
+      "settings-folds.test.mjs",
+      "settings-scroll-position.test.mjs",
+      "settings-sections.test.mjs"
     ]
   },
   "translationKeys": [
@@ -690,6 +701,12 @@
     "Adres",
     "Od kiedy",
     "Ukryj niedostępne wiersze",
-    "Wybierz"
+    "Wybierz",
+    "Języki",
+    "Zainstaluj",
+    "Zainstalowany",
+    "Niezainstalowany",
+    "Nie udało się wczytać języka: {name}.",
+    "Brak pliku języka lub połączenia. Aura używa angielskiego."
   ]
 }
