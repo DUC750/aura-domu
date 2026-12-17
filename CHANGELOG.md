@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.73
+
+- PL: **Nowy przepływ energii:** diagram na zakładce Energia jest teraz rysunkiem w stylu Aury. Dom z ciepłą poświatą stoi w środku, a słońce, sieć, magazyn i samochód krążą wokół niego na orbicie. Kropki płyną w prawdziwym kierunku, magazyn pokazuje poziom naładowania, a własne odbiorniki stoją w rzędzie pod domem. Działa w jasnym i ciemnym motywie; przy ograniczonych animacjach kropki znikają.
+- EN: **New energy flow:** the diagram on the Energy tab is now a drawing in the Aura style. The house with a warm glow sits in the middle, and the sun, grid, battery and car sit around it on an orbit. Dots move in the real direction, the battery shows its charge level, and your own consumers stand in a row under the house. It works in light and dark themes; with reduced motion the dots are hidden.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.72
 
 - PL: **Mapa osoby od razu (#301):** w Ustawienia → Osoby można wybrać, czy mapa w okienku osoby pokazuje się od razu, czy dopiero po „Pokaż mapę”. Domyślnie, ze względu na prywatność, po stuknięciu.

@@ -517,6 +517,11 @@
       "energy-costs-0181.test.mjs",
       "air-quality-236.test.mjs",
       "tab-customise.test.mjs"
+    ],
+    "0.19.73 energy flow Orbit drawing": [
+      "energy.test.mjs",
+      "ev.test.mjs",
+      "energy-flow-devices-40.test.mjs"
     ]
   },
   "translationKeys": [
