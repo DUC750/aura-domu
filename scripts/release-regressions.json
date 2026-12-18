@@ -522,6 +522,15 @@
       "energy.test.mjs",
       "ev.test.mjs",
       "energy-flow-devices-40.test.mjs"
+    ],
+    "0.19.74 PRs #307-#312 #314 (#287 #288 #295 #305 #306)": [
+      "security-readings.test.mjs",
+      "room-presence.test.mjs",
+      "home-forecast.test.mjs",
+      "tile-art-fit.test.mjs",
+      "home-energy-dom.test.mjs",
+      "energy-peak-42.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
@@ -724,6 +733,8 @@
     "Od razu",
     "Do wczoraj",
     "Stacja jakości powietrza",
-    "Druga stacja powietrza"
+    "Druga stacja powietrza",
+    "Pokaż obecność w pokojach",
+    "Tylko obecność"
   ]
 }

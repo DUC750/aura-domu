@@ -1767,7 +1767,8 @@
     "Stacja jakości powietrza": "Estación de calidad del aire",
     "Druga stacja powietrza": "Segunda estación de calidad del aire",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automático: la estación con más sensores funcionando.",
-    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Un bloque aparte en la pestaña Tiempo, p. ej. para comparar con un sensor cercano."
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Un bloque aparte en la pestaña Tiempo, p. ej. para comparar con un sensor cercano.",
+    "Tylko obecność": "Solo presencia"
   },
   "demo": {
     "Sufit": "Luz del techo",

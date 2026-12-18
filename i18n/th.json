@@ -1767,7 +1767,8 @@
     "Stacja jakości powietrza": "สถานีวัดคุณภาพอากาศ",
     "Druga stacja powietrza": "สถานีวัดคุณภาพอากาศที่สอง",
     "Automatycznie: stacja z największą liczbą działających czujników.": "อัตโนมัติ: สถานีที่มีเซนเซอร์ทำงานมากที่สุด",
-    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "บล็อกแยกในแท็บสภาพอากาศ เช่น เพื่อเปรียบเทียบกับเซนเซอร์ใกล้เคียง"
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "บล็อกแยกในแท็บสภาพอากาศ เช่น เพื่อเปรียบเทียบกับเซนเซอร์ใกล้เคียง",
+    "Tylko obecność": "เฉพาะการมีคนอยู่"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

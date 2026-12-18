@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.73
+// Aura domu — karta Home Assistanta · v0.19.74
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.73 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.74 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -2158,7 +2158,7 @@ const EN = {
   'Pokaż: {n}':'Show: {n}',
   'Ukryj: {n}':'Hide: {n}',
   'Piętro':'Floor',
-  'Pokoje i piętra':'Rooms and floors','Pokaż obecność w pokojach':'Show room presence',
+  'Pokoje i piętra':'Rooms and floors','Pokaż obecność w pokojach':'Show room presence','Tylko obecność':'Presence only',
   'Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.':'Set the room order and hide rooms or whole floors you don’t need. Saved to your HA account.',
   'Ukryj żarówki z grup świateł':'Hide bulbs that belong to light groups',
   'Grupa zostaje, znikają jej pojedyncze żarówki.':'The group stays, its single bulbs are hidden.',
@@ -2800,7 +2800,7 @@ const PREF_CLEAN = {
     : ['bins_calendar','outdoor_temp','energy_tile','greeting_entity','weather_entity'].includes(id) ? (typeof v === 'string' && ENTITY_REF.test(v) ? v : undefined)
     : id === 'quick_icons' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,g])=>ENTITY_REF.test(k) && QUICK_ICONS.some(([x])=>x === g)) ? v : undefined)
     : id === 'cal_hide' ? (typeof v === 'string' && v.length <= 200 ? v : undefined)
-    : ['bins_in_events','room_presence'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
+    : ['bins_in_events','room_presence','room_presence_motion'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
     : id === 'heat_pump' ? (['on','off'].includes(v) ? v : undefined)
     : id.startsWith('heat_pump_') ? (HP_KEYS.includes(id.slice(10)) && typeof v === 'string' && (v === 'none' || ENTITY_REF.test(v) && !v.includes('#')) ? v : undefined)
     : id.startsWith('person_device:') ? (/^person_device:person\.[a-z0-9_]{1,255}$/.test(id) && personDeviceIdOk(v) ? v : undefined)
@@ -9674,11 +9674,12 @@ class AuraDomu extends HTMLElement {
     return {html:this.tabSections('rooms',blocks),hidden};
   }
 
-  roomPresenceSensors(room) {
+  roomPresenceSensors(room,withMotion = this.uiPrefs().room_presence_motion === true) {
     if (room.id === '__unassigned') return [];
+    const classes = withMotion ? ['occupancy','presence','motion'] : ['occupancy','presence'];
     const registry = this._hass?.entities || {};
     return room.rows.filter(row=>row.domain === 'binary_sensor' &&
-      ['occupancy','presence'].includes(row.attrs.device_class) && !row.hidden &&
+      classes.includes(row.attrs.device_class) && !row.hidden &&
       (!registry[row.id] || this.autoRoomEntity(row,registry)));
   }
 
@@ -11524,13 +11525,14 @@ class AuraDomu extends HTMLElement {
     const E = this.prefs().entities, shown = new Set(Object.values(cfg).flatMap(v=>Array.isArray(v) ? v.map(i=>i?.entity) : []));
     const others = this.getModel().rows.filter(r=>r.kind === 'other' && toggleDomains.has(r.domain) && !shown.has(r.id) && !(isObj(E[r.id]) && E[r.id].hidden)
       && String(isObj(E[r.id]) && E[r.id].room ? E[r.id].room : r.room) === String(room.id)).map(r=>({entity:r.id}));
+    const sensors = this.securitySensorNames(listOf(cfg.sensors).map(item=>({item,row:this.row(item.entity)}))).map(x=>x.item);
     return [
       {id:'lights',title:'Światła',glyph:'light',items:lightItems.filter(i=>i.type !== 'fan'),render:i=>this.lampTile(i)},
       {id:'fans',title:'Wentylatory',glyph:'fan',items:lightItems.filter(i=>i.type === 'fan'),render:i=>this.entityTile(this.row(i.entity),{...i,glyph:'fan'})},
       {id:'sockets',title:'Gniazdka',glyph:'plug',items:sockets,render:i=>this.socketTile(i),intro:()=>this.lampAsk(sockets)},
       {id:'climate',title:this.climateTitle(climate),glyph:'thermo',items:climate,render:i=>this.climateCard(i),grid:'cards'},
       {id:'media',title:'Multimedia',glyph:'film',items:listOf(cfg.media),render:i=>this.mediaTile(i)},
-      {id:'sensors',title:'Czujniki',glyph:'sensor',items:listOf(cfg.sensors),render:i=>this.entityTile(this.row(i.entity),i)},
+      {id:'sensors',title:'Czujniki',glyph:'sensor',items:sensors,render:i=>this.entityTile(this.row(i.entity),i)},
       {id:'covers',title:'Rolety i bramy',glyph:'blinds',items:listOf(cfg.covers),render:i=>this.coverTile(i)},
       {id:'other',title:'Inne',glyph:'power',items:others,render:i=>this.entityTile(this.row(i.entity),{...i,glyph:'power'}),intro:()=>this.lampAsk(others)}
     ];
@@ -13354,13 +13356,13 @@ class AuraDomu extends HTMLElement {
   renderSecurity() {
     const security = this.securityConfig(), cfg = security || {}, actions = this.securityActions();
     const groupOf = key => listOf(cfg[key]).map(item=>({item,row:this.row(item.entity)}));
-    const windows = groupOf('windows'), motion = this.securitySensorNames(groupOf('motion'));
-    const leaks = this.securitySensorNames(groupOf('leaks')), co = groupOf('co'), batteries = groupOf('batteries');
+    const windows = this.securitySensorNames(groupOf('windows')), motion = this.securitySensorNames(groupOf('motion'));
+    const leaks = this.securitySensorNames(groupOf('leaks')), co = this.securitySensorNames(groupOf('co')), batteries = groupOf('batteries');
     const listed = new Set([...leaks,...co].map(({item})=>item.entity));
-    const extra = this.lifeAlarms(this.getModel().rows).filter(r=>!listed.has(r.id)).map(row=>({item:{entity:row.id},row}));
+    const extra = this.securitySensorNames(this.lifeAlarms(this.getModel().rows).filter(r=>!listed.has(r.id)).map(row=>({item:{entity:row.id},row})));
     const alerts = [...[...leaks,...co].filter(({row})=>row?.state === 'on'),...extra];
     const open = windows.filter(({row})=>openingReading(row) === 'open');
-    const locks = groupOf('locks');
+    const locks = this.securitySensorNames(groupOf('locks'));
     const windowGaps = windows.filter(({row})=>incompleteSecurityReading(openingReading(row)));
     const lockGaps = locks.filter(({row})=>incompleteSecurityReading(entranceReading(row)));
     const lowBattery = batteries.filter(({row})=>row && this.batteryWeak(row));
@@ -13475,7 +13477,7 @@ class AuraDomu extends HTMLElement {
     const sensorGrid = list => this.grid(list,secSensorTile);
     const typed = (list,type) => list.map(x=>({...x,type}));
     parts.people = this.block('Domownicy','person',people.length ? `<div class="entity-grid">${people.map(r=>this.personTile(r)).join('')}</div>` : '',people.length ? `<span class="floor-sum">${escapeHTML(T('W domu {n}/{m}',{n:people.filter(r=>this.atHome(r)).length,m:people.length}))}</span>` : '');
-    parts.locks = this.block('Zamki i bramy','lock',this.grid(listOf(cfg.locks),item=>this.lockTile(item)));
+    parts.locks = this.block('Zamki i bramy','lock',this.grid(locks,({item})=>this.lockTile(item)));
     // #32: nagłówek wg device_class: same drzwi, same okna albo oba
     parts.windows = this.block(openingGroup(windows.map(({row})=>row)),'door',sensorGrid(typed(windows,'window')));
     parts.leaks = this.block('Wycieki i czad','water',sensorGrid([...extra.map(x=>({...x,type:x.row.attrs.device_class === 'moisture' ? 'leak' : 'co'})),...typed(leaks,'leak'),...typed(co,'co')]));
@@ -16390,10 +16392,12 @@ class AuraDomu extends HTMLElement {
     }).join('');
     const groupsOn = this.roomPrefs('@options').group_members === true;
     const groupRow = `<div class="f1-row${groupsOn ? '' : ' done'}">${icon('light')}<div><b>${T('Ukryj żarówki z grup świateł')}</b><small>${T('Grupa zostaje, znikają jej pojedyncze żarówki.')}</small></div><button class="toggle" data-act="group-members" aria-pressed="${groupsOn}" aria-label="${escapeHTML(T('Ukryj żarówki z grup świateł'))}">${icon('power')}</button></div>`;
-    const presenceOn = this.uiPrefs().room_presence === true;
-    const presenceRow = presenceOn || rooms.some(room=>this.roomPresenceSensors(room).length)
+    const presenceOn = this.uiPrefs().room_presence === true, presMotion = this.uiPrefs().room_presence_motion === true;
+    const hasMotion = rooms.some(room=>this.roomPresenceSensors(room,true).some(r=>r.attrs.device_class === 'motion'));
+    const presenceRow = presenceOn || rooms.some(room=>this.roomPresenceSensors(room,true).length)
       ? `<div class="f1-row${presenceOn ? '' : ' done'}">${icon('person')}<div><b>${escapeHTML(T('Pokaż obecność w pokojach'))}</b></div><button class="toggle" data-act="room-presence" aria-pressed="${presenceOn}" aria-label="${escapeHTML(T('Pokaż obecność w pokojach'))}">${icon('power')}</button></div>` : '';
-    const roomTile = roomList.length ? `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Pokoje i piętra')}</span><div class="card-body"><p class="note-line">${T('Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.')}</p><div class="card-list">${roomRows}${groupRow}${presenceRow}</div></div></article>` : '';
+    const presenceModes = presenceOn && hasMotion ? `<div class="modes">${[[false,'Tylko obecność','person'],[true,'Ruch i obecność','sensor']].map(([v,l,g])=>`<button class="preset" data-act="room-presence-motion" data-val="${v}" aria-pressed="${presMotion === v}">${icon(g)}${escapeHTML(T(l))}</button>`).join('')}</div>` : '';
+    const roomTile = roomList.length ? `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Pokoje i piętra')}</span><div class="card-body"><p class="note-line">${T('Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.')}</p><div class="card-list">${roomRows}${groupRow}${presenceRow}</div>${presenceModes}</div></article>` : '';
     // gotowa konfiguracja: to, co karta teraz pokazuje, jako YAML do skopiowania (karta nie zapisuje pulpitu sama)
     const eff = this.effective(), m = this.getModel();
     const yaml = `type: custom:aura-domu\n${toYaml(eff)}`;
@@ -17854,6 +17858,10 @@ class AuraDomu extends HTMLElement {
       if (p.ui.room_presence === true) delete p.ui.room_presence;
       else p.ui.room_presence = true;
     });
+    if (act === 'room-presence-motion') this.setPrefs(p=>{
+      if (button.dataset.val === 'true') p.ui.room_presence_motion = true;
+      else delete p.ui.room_presence_motion;
+    });
     if (act === 'cost-stat') this.setCostStat(button.dataset.key,button.dataset.val);
     if (act === 'price-day') { this.priceDay = Number(button.dataset.val) === 1 ? 1 : 0; this.queue(); }
     if (act === 'cost-reset') {
@@ -18142,7 +18150,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.73 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.74 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

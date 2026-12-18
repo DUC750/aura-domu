@@ -1767,7 +1767,8 @@
     "Stacja jakości powietrza": "Station de qualité de l’air",
     "Druga stacja powietrza": "Deuxième station de qualité de l’air",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automatique : la station avec le plus de capteurs en marche.",
-    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Un bloc séparé dans l’onglet Météo, par ex. pour comparer avec un capteur proche."
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Un bloc séparé dans l’onglet Météo, par ex. pour comparer avec un capteur proche.",
+    "Tylko obecność": "Présence uniquement"
   },
   "demo": {
     "Sufit": "Plafonnier",

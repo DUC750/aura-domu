@@ -1767,7 +1767,8 @@
     "Stacja jakości powietrza": "Stazione della qualità dell’aria",
     "Druga stacja powietrza": "Seconda stazione della qualità dell’aria",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automatico: la stazione con più sensori funzionanti.",
-    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Un blocco separato nella scheda Meteo, ad es. per confrontare con un sensore vicino."
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Un blocco separato nella scheda Meteo, ad es. per confrontare con un sensore vicino.",
+    "Tylko obecność": "Solo presenza"
   },
   "demo": {
     "Sufit": "Plafoniera",

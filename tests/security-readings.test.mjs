@@ -100,3 +100,39 @@ test('Security distinguishes duplicate sensor labels without changing unique or 
   card.renderSecurity();
   assert.ok(names().includes('Treppe unten'));
 });
+
+test('Security and room view also disambiguate duplicate window, smoke and room sensor labels', () => {
+  const hass = makeHass({
+    language:'de',
+    areas:[{id:'living',name:'Wohnzimmer'}],
+    devices:[
+      {id:'win_l',area:'living',name:'Fenster Links'},
+      {id:'win_r',area:'living',name:'Fenster Rechts'},
+      {id:'smoke_1',area:'living',name:'Rauchmelder Sofa'},
+      {id:'smoke_2',area:'living',name:'Rauchmelder Esstisch'},
+    ],
+    entities:[
+      {id:'binary_sensor.win_l',device:'win_l',name:'Fenster',state:'on',attrs:{device_class:'window'}},
+      {id:'binary_sensor.win_r',device:'win_r',name:'Fenster',state:'off',attrs:{device_class:'window'}},
+      {id:'binary_sensor.smoke_1',device:'smoke_1',name:'Rauch',state:'off',attrs:{device_class:'smoke'}},
+      {id:'binary_sensor.smoke_2',device:'smoke_2',name:'Rauch',state:'off',attrs:{device_class:'smoke'}},
+    ],
+  });
+  const card = cardWith(hass,{});
+  const html = {};
+  card.$ = () => ({});
+  card.setHTML = (key,value) => { html[key] = value; };
+  card.renderSecurity();
+  const secNames = [...Object.values(html).join('').matchAll(/class="entity-name">([^<]+)</g)].map(m=>m[1]);
+  assert.ok(secNames.some(n=>n.includes('Fenster Links')));
+  assert.ok(secNames.some(n=>n.includes('Fenster Rechts')));
+  assert.ok(secNames.some(n=>n.includes('Rauchmelder Sofa')));
+  assert.ok(secNames.some(n=>n.includes('Rauchmelder Esstisch')));
+
+  const room = card.getModel().rooms.find(r=>r.id === 'living');
+  const roomSensors = card.roomTileSections(room).find(s=>s.id === 'sensors').items.map(i=>i.name);
+  assert.ok(roomSensors.some(n=>n.includes('Fenster Links')));
+  assert.ok(roomSensors.some(n=>n.includes('Fenster Rechts')));
+  assert.ok(roomSensors.some(n=>n.includes('Rauchmelder Sofa')));
+  assert.ok(roomSensors.some(n=>n.includes('Rauchmelder Esstisch')));
+});

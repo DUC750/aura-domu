@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.19.74
+
+- PL: **Czytelne nazwy czujników na Ochronie (#305):** gdy w jednym pokoju są dwa takie same czujniki (np. dwa czujniki zalania, ruchu, dymu albo dwa okna), zakładka Ochrona i widok pokoju dopisują nazwę urządzenia i zawijają dłuższy podpis na telefonie zamiast powtarzać ten sam ogólny napis.
+- EN: **Clear sensor names on Security (#305):** when one room has two sensors of the same kind (for example two flood, motion, smoke or window sensors), the Security tab and the room view add the device name and wrap longer labels on phones instead of repeating the same generic label.
+- PL: **Obecność na kafelkach pokoi (#306):** w Ustawienia → Pokoje i piętra można włączyć chip z ikoną osoby pod nazwą pokoju, widoczny tylko wtedy, gdy pokój jest zajęty (domyślnie wyłączone; do wyboru same czujniki obecności albo ruch i obecność).
+- EN: **Presence on room tiles (#306):** in Settings → Rooms and floors you can turn on a person-icon chip under the room name, shown only while the room is occupied (off by default; presence sensors only, or motion and presence).
+- PL: **Lżejsze odświeżanie (#287, #288, #295):** karta liczy widoczne zakładki raz na odświeżenie, dopasowuje rysunki tylko na zmienionych kafelkach, wpisuje zegar i nagłówki tylko po rzeczywistej zmianie, aktualizuje odczyt i wykres Energii na Domu bez przebudowy całej siatki kart, a zamknięte przyciski wyboru szczytu mocy w Ustawieniach formatują tylko wybrany licznik. Tablety mają mniej pracy, wygląd się nie zmienia.
+- EN: **Lighter redraws (#287, #288, #295):** the card works out the visible tabs once per redraw, fits illustrations only on changed tiles, writes the clock and headings only when they really change, updates the Home Energy reading and sparkline without rebuilding the card grid, and formats only the selected meter on closed power-peak pickers in Settings. Wall tablets have less work, and nothing looks different.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.73
 
 - PL: **Nowy przepływ energii:** diagram na zakładce Energia jest teraz rysunkiem w stylu Aury. Dom z ciepłą poświatą stoi w środku, a słońce, sieć, magazyn i samochód krążą wokół niego na orbicie. Kropki płyną w prawdziwym kierunku, magazyn pokazuje poziom naładowania, a własne odbiorniki stoją w rzędzie pod domem. Działa w jasnym i ciemnym motywie; przy ograniczonych animacjach kropki znikają.

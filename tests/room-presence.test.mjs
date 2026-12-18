@@ -48,3 +48,34 @@ test('the room presence setting persists for the account and can be turned off',
   assert.equal(reopened.uiPrefs().room_presence,undefined);
   assert.equal(cardWith(fixture(),config,{storage}).uiPrefs().room_presence,undefined);
 });
+
+test('motion sensors can optionally be included for room presence', () => {
+  const hass = makeHass({
+    areas:[{id:'corridor',name:'Corridor'}],
+    entities:[sensor('corridor_pir','corridor','motion','on'),{id:'light.corridor',area:'corridor',state:'off'}],
+  });
+  const card = cardWith(hass,{language:'en'});
+  const html = {};
+  card.setHTML = (k,v) => { html[k] = v; };
+  const tile = () => card.roomTile(card.getModel().rooms.find(r=>r.id === 'corridor'));
+  const chip = /class="state-chip room-presence" role="img" aria-label="Presence detected"/;
+
+  // Settings shows the toggle even when the home only has motion sensors
+  card.renderSettings(card.getModel().rooms, card.getModel().rows);
+  assert.match(html['#settings-body'] || '', /data-act="room-presence"/);
+
+  card.setPrefs(p=>{ p.ui.room_presence = true; });
+  assert.doesNotMatch(tile(), chip);
+  card.renderSettings(card.getModel().rooms, card.getModel().rows);
+  assert.match(html['#settings-body'] || '', /data-act="room-presence-motion" data-val="true"/);
+
+  const btnOn = {dataset:{act:'room-presence-motion',val:'true'},closest:()=>null};
+  card.click({target:{closest:s=>s === 'button' ? btnOn : null},composedPath:()=>[btnOn],preventDefault(){},stopPropagation(){}});
+  assert.equal(card.uiPrefs().room_presence_motion, true);
+  assert.match(tile(), chip);
+
+  const btnOff = {dataset:{act:'room-presence-motion',val:'false'},closest:()=>null};
+  card.click({target:{closest:s=>s === 'button' ? btnOff : null},composedPath:()=>[btnOff],preventDefault(){},stopPropagation(){}});
+  assert.equal(card.uiPrefs().room_presence_motion, undefined);
+  assert.doesNotMatch(tile(), chip);
+});

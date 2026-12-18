@@ -1771,7 +1771,8 @@
     "Stacja jakości powietrza": "Stanice kvality ovzduší",
     "Druga stacja powietrza": "Druhá stanice kvality ovzduší",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automaticky: stanice s nejvíce fungujícími senzory.",
-    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Samostatný blok na kartě Počasí, např. pro srovnání s blízkým senzorem."
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Samostatný blok na kartě Počasí, např. pro srovnání s blízkým senzorem.",
+    "Tylko obecność": "Jen přítomnost"
   },
   "demo": {
     "Sufit": "Stropní světlo",

@@ -1767,7 +1767,8 @@
     "Stacja jakości powietrza": "Luftqualitätsstation",
     "Druga stacja powietrza": "Zweite Luftqualitätsstation",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automatisch: die Station mit den meisten funktionierenden Sensoren.",
-    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Ein eigener Block auf dem Tab Wetter, z. B. zum Vergleich mit einem Sensor in der Nähe."
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Ein eigener Block auf dem Tab Wetter, z. B. zum Vergleich mit einem Sensor in der Nähe.",
+    "Tylko obecność": "Nur Anwesenheit"
   },
   "demo": {
     "Sufit": "Deckenlicht",

@@ -1767,7 +1767,8 @@
     "Stacja jakości powietrza": "Σταθμός ποιότητας αέρα",
     "Druga stacja powietrza": "Δεύτερος σταθμός ποιότητας αέρα",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Αυτόματα: ο σταθμός με τους περισσότερους αισθητήρες σε λειτουργία.",
-    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Ξεχωριστό μπλοκ στην καρτέλα Καιρός, π.χ. για σύγκριση με κοντινό αισθητήρα."
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Ξεχωριστό μπλοκ στην καρτέλα Καιρός, π.χ. για σύγκριση με κοντινό αισθητήρα.",
+    "Tylko obecność": "Μόνο παρουσία"
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

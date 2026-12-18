@@ -1767,7 +1767,8 @@
     "Stacja jakości powietrza": "Luftkvalitetsstation",
     "Druga stacja powietrza": "Anden luftkvalitetsstation",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automatisk: stationen med flest fungerende sensorer.",
-    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "En separat blok på fanen Vejr, f.eks. til sammenligning med en sensor i nærheden."
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "En separat blok på fanen Vejr, f.eks. til sammenligning med en sensor i nærheden.",
+    "Tylko obecność": "Kun tilstedeværelse"
   },
   "demo": {
     "Sufit": "Loftlys",

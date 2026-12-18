@@ -1771,7 +1771,8 @@
     "Stacja jakości powietrza": "Станція якості повітря",
     "Druga stacja powietrza": "Друга станція якості повітря",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Автоматично: станція з найбільшою кількістю робочих датчиків.",
-    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Окремий блок на вкладці Погода, напр. для порівняння з найближчим датчиком."
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Окремий блок на вкладці Погода, напр. для порівняння з найближчим датчиком.",
+    "Tylko obecność": "Лише присутність"
   },
   "demo": {
     "Sufit": "Стельове світло",

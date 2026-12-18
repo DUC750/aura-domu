@@ -1732,7 +1732,8 @@
     "Stacja jakości powietrza": "Luftkvalitetsstation",
     "Druga stacja powietrza": "Andra luftkvalitetsstation",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automatiskt: stationen med flest fungerande sensorer.",
-    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Ett eget block på fliken Väder, t.ex. för att jämföra med en sensor i närheten."
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Ett eget block på fliken Väder, t.ex. för att jämföra med en sensor i närheten.",
+    "Tylko obecność": "Endast närvaro"
   },
   "countries": {
     "Australia": "Australien",

@@ -1768,7 +1768,8 @@
     "Stacja jakości powietrza": "Stație de calitate a aerului",
     "Druga stacja powietrza": "A doua stație de calitate a aerului",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automat: stația cu cei mai mulți senzori funcționali.",
-    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Un bloc separat în fila Vreme, de ex. pentru comparație cu un senzor din apropiere."
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Un bloc separat în fila Vreme, de ex. pentru comparație cu un senzor din apropiere.",
+    "Tylko obecność": "Doar prezență"
   },
   "demo": {
     "Sufit": "Plafonieră",
