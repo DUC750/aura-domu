@@ -118,10 +118,18 @@ test('piktogramy: ręcznie dodane kafelki dobierają pasujący rysunek, a neutra
 
 test('#175: render() dopasowuje piktogramy synchronicznie przed animacją i nie zostawia odłączonych kafelków w ResizeObserver', () => {
   const {AuraDomu, run} = loadCard();
-  const observed = new Set(), unobserved = [];
+  const observed = new Set(), unobserved = [], records = [];
+  let reads = 0;
   run(`
     document.createRange = () => ({selectNodeContents(){}, getClientRects(){ return []; }});
+    let artFrame;
+    requestAnimationFrame = fn => { artFrame = fn; return 1; };
+    globalThis.MutationObserver = class {
+      observe() {}
+      takeRecords() { return globalThis.__records.splice(0); }
+    };
     globalThis.ResizeObserver = class {
+      constructor(callback) { this.callback = callback; }
       observe(el) { globalThis.__obs.add(el); }
       unobserve(el) { globalThis.__obs.delete(el); globalThis.__unobs.push(el); }
       disconnect() { globalThis.__obs.clear(); }
@@ -130,6 +138,7 @@ test('#175: render() dopasowuje piktogramy synchronicznie przed animacją i nie 
   const g = run('globalThis');
   g.__obs = observed;
   g.__unobs = unobserved;
+  g.__records = records;
 
   const makeArtTile = () => {
     const props = new Map(), attrs = new Map();
@@ -141,7 +150,8 @@ test('#175: render() dopasowuje piktogramy synchronicznie przed animacją i nie 
     };
     const path = {getBoundingClientRect(){ const k = Number(props.get('--art-k') ?? 1); return rect(226 - 134 * k,220 - 94 * k,226,220); }};
     const btn = {tagName:'BUTTON', childNodes:[], parentElement:null, closest:()=>null, matches:sel=>sel.includes('button'), getBoundingClientRect:()=>rect(20,180,200,214)};
-    const tile = {closest:()=>null, offsetParent:{}, clientWidth:226, clientHeight:220, className:'tile card', textContent:'Wohnkomfort', contains:()=>true, querySelectorAll:()=>[btn]};
+    const tile = {nodeType:1,closest(){ return this; },offsetParent:{},width:226,get clientWidth() { reads++; return this.width; },
+      clientHeight:220,className:'tile card',textContent:'Wohnkomfort',contains:()=>true,querySelectorAll:()=>[btn]};
     art.parentElement = tile;
     btn.parentElement = tile;
     return {tile, art, attrs};
@@ -155,10 +165,23 @@ test('#175: render() dopasowuje piktogramy synchronicznie przed animacją i nie 
   c.fitArt();
   assert.equal(cur.attrs.get('data-fit'), 'off');
   assert.equal(observed.size, 1);
+  assert.equal(reads, 1);
+  c.fitArt();
+  assert.equal(reads, 1, 'an unchanged render does not read tile geometry');
+
+  cur.tile.width = 260;
+  c.artWatch.callback([{target:cur.tile}],c.artWatch);
+  run('artFrame()');
+  assert.equal(reads, 2, 'ResizeObserver marks the resized tile');
+
+  records.push({type:'characterData',target:{nodeType:3,parentElement:cur.tile}});
+  c.fitArt();
+  assert.equal(reads, 3, 'pending text mutations are flushed synchronously by the render');
 
   // po przerenderowaniu (np. nowe waty na Energii) powstają nowe węzły DOM: stary kafelek jest odpinany, nowy dopasowany od razu
   const first = cur.tile;
   cur = makeArtTile();
+  records.push({type:'childList',target:{nodeType:11},addedNodes:[cur.tile],removedNodes:[first]});
   c.fitArt();
   assert.equal(cur.attrs.get('data-fit'), 'off');
   assert.equal(observed.size, 1);
