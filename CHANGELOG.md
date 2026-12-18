@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.77
+
+- PL: **Skróty w menu do innych pulpitów HA (#190):** w *Ustawienia → Zakładki w menu → Skróty do innych pulpitów HA* można dodać do 8 własnych przycisków (nazwa, ścieżka zaczynająca się od `/`, ikona lub obrazek), które otwierają inne pulpity i strony Home Assistanta bezpośrednio z menu Aury.
+- EN: **Menu shortcuts to other HA dashboards (#190):** in *Settings → Menu tabs → Shortcuts to other HA dashboards* you can add up to 8 custom buttons (name, path starting with `/`, icon or picture) that open other Home Assistant dashboards and pages directly from the Aura menu.
+- PL: **Kafelek „Wczoraj” na Domu (#189):** w *Ustawienia → Dom → Karty na Domu* oraz trybikiem *Dostosuj* na Domu można włączyć małą kartę *Wczoraj* z wczorajszym kosztem prądu, poborem z sieci i czujnikiem COP; stuknięcie otwiera zakładkę *Energia*.
+- EN: **“Yesterday” card on Home (#189):** in *Settings → Home → Home screen cards* and via the Home *Customise* gear you can enable a compact *Yesterday* card showing yesterday’s electricity cost, grid import and COP sensor; tapping it opens the *Energy* tab.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.76
 
 - PL: **Asystent głosowy pod kulą (#289):** w *Ustawienia → Dom → Asystent głosowy* można włączyć rozmowę z asystentem HA po przytrzymaniu kuli (albo prawym kliku na komputerze; domyślnie wyłączone). Kula może słuchać, pulsować i odpowiadać głosem (także wybranym głosem TTS) albo otworzyć okno Assist z Home Assistanta.

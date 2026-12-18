@@ -550,6 +550,9 @@
     "0.19.76 PRs #344-#345 (#289 #316 #319 #323 and columns on other tabs)": [
       "issues-0.19.76.test.mjs",
       "orb-assist-289.test.mjs"
+    ],
+    "0.19.77 (#190 part 2 menu shortcuts and #189 point 3 Yesterday Home card)": [
+      "menu-links-yesterday-190-189.test.mjs"
     ]
   },
   "translationKeys": [
@@ -765,6 +768,9 @@
     "Odświeżanie migawek kamer",
     "Brak odczytu ze źródła gazu",
     "Asystent głosowy",
-    "Przytrzymaj kulę"
+    "Przytrzymaj kulę",
+    "Skróty do innych pulpitów HA",
+    "Dodaj skrót",
+    "Wczoraj"
   ]
 }
