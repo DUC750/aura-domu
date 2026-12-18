@@ -15,10 +15,6 @@ import {createRequire} from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const require = createRequire(import.meta.url);
-let chromium;
-try { ({chromium} = require('playwright-core')); } catch { ({chromium} = require('playwright')); }
-
 // steps: ['click', selector] | ['wait', ms] | ['scroll', selector] (element in the middle of the page)
 //        | ['top', selector] (element just below the top bar)
 const shots = [
@@ -48,6 +44,10 @@ function checkChangelog() {
 }
 if (process.argv[2] === '--check') { checkChangelog(); process.exit(0); }
 checkChangelog();
+
+const require = createRequire(import.meta.url);
+let chromium;
+try { ({chromium} = require('playwright-core')); } catch { ({chromium} = require('playwright')); }
 
 const langs = ['de', 'en', 'es', 'fr', 'hu', 'it', 'nl', 'pl', 'pt', 'ru', 'sv'];
 const chromePath = process.argv[2];
