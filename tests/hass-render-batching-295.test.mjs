@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {loadCard} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
-function fixture() {
+function fixture(extraEntities = []) {
   const {AuraDomu, run} = loadCard();
   run(`
     let now = 10000, nextId = 0;
@@ -30,7 +30,7 @@ function fixture() {
   card.config = {power_entity:'sensor.grid',rooms:[{id:'room',name:'Room',lights:['light.desk']}]};
   card._hass = {...makeHass({entities:[{id:'light.desk',name:'Desk',state:'off'},
     {id:'sensor.grid',name:'Power',state:'100',attrs:{device_class:'power',unit_of_measurement:'W'}},
-    {id:'binary_sensor.smoke',name:'Smoke',state:'off',attrs:{device_class:'smoke'}}]}),user:{id:'local-user'}};
+    {id:'binary_sensor.smoke',name:'Smoke',state:'off',attrs:{device_class:'smoke'}},...extraEntities]}),user:{id:'local-user'}};
   card.applyLang();
   Object.defineProperty(card,'isConnected',{value:true});
   card.root = card.shadowRoot;
@@ -168,4 +168,58 @@ test('the power sparkline retains changes between paints', () => {
   f.run('advance(500); paint()');
   assert.equal(f.renders(),1);
   assert.match(f.card.spark(),/class="spark"/);
+});
+
+test('Settings skip unrelated numeric updates and keep live readings, controls and configuration current', () => {
+  const noise = 'sensor.unrelated_power';
+  const f = fixture([{id:noise,name:'Unrelated power',state:'10',attrs:{unit_of_measurement:'W'}}]);
+  const {card,run} = f;
+  card.config.energy_page = {grid_power:'sensor.grid'};
+  card.invalidate();
+  card.ui.page = 'settings';
+  card.$ = () => null;
+  let renders = 0;
+  const html = {};
+  card.setHTML = (selector,value)=>{ html[selector] = value; };
+  card.render = () => {
+    card.cancelHassRender();
+    renders++;
+    const {rooms,rows} = card.getModel();
+    card.renderSettings(rooms,rows);
+  };
+  card.render();
+  assert.match(html['#settings-body'],/100 W/);
+  const attrs = card._hass.states[noise].attributes;
+  f.update('20',{attributes:{...attrs}},noise);
+  run('advance(500); paint()');
+  assert.equal(card.row(noise).state,'20');
+  assert.equal(renders,1,'an unreferenced reading with equivalent attributes leaves Settings untouched');
+
+  f.update('210',{},'sensor.grid');
+  f.update('22',{},noise);
+  run('advance(500); paint()');
+  assert.equal(renders,2,'a following unrelated update cannot cancel a queued relevant render');
+  assert.match(html['#settings-body'],/210 W/);
+
+  f.update('24',{attributes:{...attrs,extra:'a new attribute'}},noise);
+  run('advance(500); paint()');
+  assert.equal(renders,3,'attribute changes remain conservative');
+  f.update('unavailable',{},noise);
+  run('paint()');
+  assert.equal(renders,4,'availability changes rebuild the model and Settings');
+
+  f.update('on',{},'binary_sensor.smoke');
+  run('paint()');
+  assert.equal(renders,5,'critical events still use the urgent render path');
+  assert.equal(card.events.some(event=>event.priority),true);
+
+  const hass = card._hass;
+  card.hass = {...hass,user:{...hass.user,name:'Updated account name'}};
+  run('advance(500); paint()');
+  assert.equal(renders,6,'HA metadata updates remain visible');
+  assert.match(html['#settings-body'],/Updated account name/);
+
+  card.setConfig({...card.config,title:'New configuration'});
+  run('paint()');
+  assert.equal(renders,7,'explicit configuration renders remain available');
 });

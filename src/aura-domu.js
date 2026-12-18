@@ -4126,13 +4126,19 @@ class AuraDomu extends HTMLElement {
     this.startSharedDashboardPrefs();
     this.applyLang();
     const statesChanged = old?.states !== hass.states;
+    // A numeric reading outside Settings can leave its blocks alone. A full update still wins for
+    // changes outside the states map and while live controls, popups or the screensaver are visible.
+    const settingsUpdate = statesChanged && old && this.ui.page === 'settings' && this.settingsSensors &&
+      !this.editing && !this.player && !this.picking && !this.ring && !this.saverOn &&
+      Object.keys(old).length === Object.keys(hass).length &&
+      Object.keys(hass).every(key=>key === 'states' || Object.hasOwn(old,key) && hass[key] === old[key]) ? {relevant:false} : null;
     // Inspect each snapshot so transient events still reach the card between renders.
     const urgentUpdate = old?.states && statesChanged && old.connected !== false && hass.connected !== false &&
       this.isConnected && this.observeEvents(old.states,hass.states || {});
     // rejestry, obszary, użytkownik: pełna przebudowa; same stany: aktualizacja wierszy w miejscu (bez przeliczania pokoi)
     const rebuild = old?.areas !== hass.areas || old?.devices !== hass.devices || old?.entities !== hass.entities ||
       old?.floors !== hass.floors || old?.user?.id !== hass.user?.id ||
-      statesChanged && !this.refreshStates(old?.states || {},hass.states || {});
+      statesChanged && !this.refreshStates(old?.states || {},hass.states || {},settingsUpdate);
     if (rebuild) this.invalidate();
     if (!old || sessionChanged || old.connected !== hass.connected || rebuild || urgentUpdate ||
         this.pending.size || this.dragging || Date.now() < (this.hassActionUntil || 0)) this.queue();
@@ -4144,13 +4150,13 @@ class AuraDomu extends HTMLElement {
         const power = this.powerRow(this.model?.rows || []);
         if (power?.id === id && available(power)) this.trackPower(power);
       }
-      this.queueHassRender();
+      if (!settingsUpdate || settingsUpdate.relevant) this.queueHassRender();
     }
   }
 
   // zmiana samych stanów: podmieniamy stan i atrybuty w istniejących wierszach. Pełna przebudowa, gdy encja doszła
   // albo zniknęła, zmieniła nazwę (kolejność) albo dostępność (od niej zależą wybory automatu, np. termostat pokoju).
-  refreshStates(prev,next) {
+  refreshStates(prev,next,settingsUpdate) {
     const m = this.model;
     if (!m) return false;
     let n = 0;
@@ -4176,10 +4182,21 @@ class AuraDomu extends HTMLElement {
       for (const k of ['device_class','supported_features','unit_of_measurement','state_class']) if (a[k] !== attrs[k]) return false;
       if (String(a.hvac_modes || '') !== String(attrs.hvac_modes || '')) return false;
       if ((a.device_class === 'temperature' || a.device_class === 'humidity') && row.domain === 'sensor' && roomRange(row.state,a) !== roomRange(s.state,attrs)) return false;
+      if (settingsUpdate && !settingsUpdate.relevant && !this.isQuietSettingsReading(row,s,attrs)) settingsUpdate.relevant = true;
       row.state = s.state;
       row.attrs = attrs;
     }
     return n === m.byId.size;
+  }
+
+  isQuietSettingsReading(row,state,attrs) {
+    // Keep temperature updates conservative: room readings can select a sensor while scanning the room's rows.
+    if (row.domain !== 'sensor' || attrs.device_class === 'temperature' || this.settingsSensors.has(row.id)) return false;
+    const numeric = value=>typeof value === 'string' && value.trim() !== '' && Number.isFinite(Number(value));
+    if (!numeric(row.state) || !numeric(state.state)) return false;
+    const previous = row.attrs;
+    return previous === attrs || Object.keys(previous).length === Object.keys(attrs).length &&
+      Object.keys(attrs).every(key=>Object.hasOwn(previous,key) && attrs[key] === previous[key]);
   }
 
   getCardSize() { return 8; }
@@ -8810,7 +8827,11 @@ class AuraDomu extends HTMLElement {
     return out;
   }
 
-  row(id) { return id ? this.getModel().byId.get(id) : undefined; }
+  row(id) {
+    if (!id) return;
+    this.readingSettingsSensors?.add(id);
+    return this.getModel().byId.get(id);
+  }
   canControl(row) { return Boolean(row) && ['light','switch','fan','input_boolean','cover','climate','media_player','lock','vacuum','humidifier','water_heater','valve','siren','button','input_button','scene','script','number','select','input_select'].includes(row.domain); }
   securityKind(row) { return Boolean(row) && (['lock','alarm_control_panel','camera'].includes(row.domain) || row.domain === 'binary_sensor' && (securityClasses.has(row.attrs.device_class) || openingClasses.has(row.attrs.device_class))); }
   uiPrefs() { const u = this.prefs().ui; return isObj(u) ? u : {}; }
@@ -16204,6 +16225,15 @@ class AuraDomu extends HTMLElement {
       <div class="cost-sensors">${rows}${fields}</div>`;
   }
   renderSettings(rooms,rows) {
+    const sensors = this.readingSettingsSensors = new Set();
+    this.settingsSensors = null;
+    try {
+      this.renderSettingsBlocks(rooms,rows);
+      this.settingsSensors = sensors;
+    } finally { this.readingSettingsSensors = null; }
+  }
+
+  renderSettingsBlocks(rooms,rows) {
     const user = this._hass?.user;
     const admin = Boolean(user?.is_admin);
     const online = Boolean(this._hass && this._hass.connected !== false);
