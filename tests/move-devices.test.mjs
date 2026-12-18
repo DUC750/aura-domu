@@ -48,6 +48,16 @@ test('pozostałe przełączniki karty zostają, a pusta karta znika', () => {
   assert.equal(gone.room('a').devices, undefined);
 });
 
+test('moving an extra device row removes only its reference from the original card', () => {
+  const rows = [{entity:'sensor.filtr',label:'Filter'},{entity:'sensor.stan',label:'State'}];
+  const config = own([{type:'printer',name:'D',rows}]), before = JSON.stringify(config);
+  const {room,where} = setup(config,{'sensor.filtr':{room:'b'}});
+  assert.deepEqual(plain(room('a').devices[0].rows),[{entity:'sensor.stan',label:'State'}]);
+  assert.equal(where('sensor.filtr'),'b');
+  assert.equal(where('sensor.stan'),'a');
+  assert.equal(JSON.stringify(config),before);
+});
+
 test('oczyszczacz przenosi się jako cała karta, raz, i nie jest światłem (własne rooms)', async () => {
   const {card, sent, room, where} = setup(own([{type:'purifier', name:'Oczyszczacz', entity:'fan.oczyszczacz', filter:'sensor.filtr'}]),{'fan.oczyszczacz':{room:'b', name:'Nowa nazwa'}});
   assert.equal(room('a').devices, undefined);
