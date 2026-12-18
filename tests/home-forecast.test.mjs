@@ -372,3 +372,53 @@ test('Dom: powrót prognozy po zamknięciu komunikatów lub zdarzenia uruchamia 
   assert.equal(classes.has('emerge'), false);
   clearTimeout(c.fcEnterTimer);
 });
+
+test('unchanged Home header text stays in place and the clock and date still advance', () => {
+  const {AuraDomu,run} = loadCard();
+  run(`
+    let headerTime = '2026-12-17T19:30:00Z';
+    Date = class extends Date {
+      constructor(...args) { super(...(args.length ? args : [headerTime])); }
+    };
+  `);
+  const c = new AuraDomu();
+  c.config = {};
+  c._hass = makeHass({language:'en'});
+  c._hass.config.time_zone = 'UTC';
+  c.applyLang();
+  c.applyKiosk = () => {};
+  c.setHTML = () => {};
+  c.stageForecastHTML = c.stageNoticesHTML = c.mediaChips = () => '';
+  c.greeting = () => 'Good morning';
+  c.snapshot = {mood:'calm',hue:30,tempo:6,caption:'Calm',chips:[]};
+  const dummy = {dataset:{},style:{setProperty(){}},setAttribute(){},toggleAttribute(){},classList:{toggle(){},remove(){},add(){}}};
+  const tracked = new Map(['.orb-caption','.headline','.clock','.date'].map(selector=>{
+    const node = {writes:0,text:'',get textContent() { return this.text; },set textContent(value) { this.text = value; this.writes++; }};
+    return [selector,node];
+  }));
+  c.$ = selector=>tracked.get(selector) || dummy;
+  c.renderStage();
+  const date = tracked.get('.date').text;
+  c.renderStage();
+  assert.deepEqual([...tracked.values()].map(node=>node.writes),[1,1,1,1]);
+
+  c.ui.event = {kind:'energy',title:'Power changed'};
+  c.renderStage();
+  c.renderStage();
+  assert.equal(tracked.get('.headline').text,'Power changed');
+  assert.notEqual(tracked.get('.date').text,date);
+  assert.equal(tracked.get('.date').writes,2);
+
+  c.ui.event = null;
+  c.snapshot.caption = 'Active';
+  c.renderStage();
+  assert.equal(tracked.get('.headline').text,'Good morning');
+  assert.equal(tracked.get('.date').text,date);
+  assert.equal(tracked.get('.orb-caption').text,'Active');
+
+  const clock = tracked.get('.clock').text;
+  run(`headerTime = '2026-12-18T19:31:00Z'`);
+  c.renderStage();
+  assert.notEqual(tracked.get('.clock').text,clock);
+  assert.notEqual(tracked.get('.date').text,date);
+});

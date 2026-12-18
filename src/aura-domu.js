@@ -2943,6 +2943,10 @@ const RATE_UNITS = Object.freeze({
 });
 const rateUnitsOf = code => typeof code === 'string' && Object.hasOwn(RATE_UNITS,code) ? RATE_UNITS[code] : null;
 const collator = new Intl.Collator('pl',{numeric:true,sensitivity:'base'});
+const setText = (node,value) => {
+  const text = String(value ?? '');
+  if (node.textContent !== text) node.textContent = text;
+};
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
 const icon = key => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[key] || glyphs.device}"/></svg>`;
 function drawing(key,room=false) {
@@ -5950,8 +5954,8 @@ class AuraDomu extends HTMLElement {
         if (node.textContent !== left) node.textContent = left;
       }
     }
-    this.$('.clock').textContent = dtf(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12() ?? false,timeZone}).format(now);
-    if (!this.ui.event) this.$('.date').textContent = dtf(loc(),{weekday:'long',day:'numeric',month:'long',timeZone}).format(now);
+    setText(this.$('.clock'),dtf(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12() ?? false,timeZone}).format(now));
+    if (!this.ui.event) setText(this.$('.date'),dtf(loc(),{weekday:'long',day:'numeric',month:'long',timeZone}).format(now));
   }
 
   hour() { return Number(dtf('en-GB',{hour:'numeric',hourCycle:'h23',timeZone:this._hass?.config?.time_zone}).format(new Date())); }
@@ -9983,7 +9987,7 @@ class AuraDomu extends HTMLElement {
       this.revealedTab = null;
     }
     this.applyScreen();
-    this.$('#brand').textContent = this.displayText(this.config?.title || 'Aura domu');
+    setText(this.$('#brand'),this.displayText(this.config?.title || 'Aura domu'));
     const online = Boolean(this._hass && this._hass.connected !== false);
     this.$('#connection').toggleAttribute('data-offline',!online);
     this.setHTML('#connection',`<span class="led"></span>${T(this.config?.demo ? 'Dane demonstracyjne' : online ? 'Połączono z HA' : 'Brak połączenia')}`);
@@ -10024,7 +10028,9 @@ class AuraDomu extends HTMLElement {
       more.toggleAttribute('aria-current',inMore && !this.navOpen);
       if (inMore && !this.navOpen) more.setAttribute('aria-current','page');
       more.setAttribute('aria-expanded',String(Boolean(this.navOpen)));
-      more.title = more.querySelector('.nav-txt').textContent = this.navOpen ? T('Zwiń') : inMore ? OWN_TABS.includes(tab) ? this.tabLabel(tab) : T({...tabNames,home:'Dom',settings:'Ustawienia'}[tab] || 'Więcej') : T('Więcej');
+      const moreLabel = this.navOpen ? T('Zwiń') : inMore ? OWN_TABS.includes(tab) ? this.tabLabel(tab) : T({...tabNames,home:'Dom',settings:'Ustawienia'}[tab] || 'Więcej') : T('Więcej');
+      if (more.title !== moreLabel) more.title = moreLabel;
+      setText(more.querySelector('.nav-txt'),moreLabel);
     }
     const activeTab = this.$(`.nav [data-go=${tab}]`);
     if (activeTab !== this.revealedTab) {
@@ -10230,11 +10236,11 @@ class AuraDomu extends HTMLElement {
     stage.style.setProperty('--orb-tempo',`${s.tempo}s`);
     this.$('.orb').setAttribute('aria-pressed',String(awake));
     this.$('.orb').setAttribute('aria-label',T(awake ? 'Zamknij podgląd zdarzenia' : 'Pokaż zdarzenie lub stan domu'));
-    this.$('.orb-caption').textContent = s.caption;
+    setText(this.$('.orb-caption'),s.caption);
     this.$('.stage-copy').classList.toggle('is-event',awake);
     this.$('.stage-foot [data-act=close-event]').hidden = !awake;
     this.$('[data-act=power]').hidden = awake || !s.power;
-    this.$('.headline').textContent = evt?.livePower ? s.power || T('Brak odczytu') : evt?.title || this.greeting();
+    setText(this.$('.headline'),evt?.livePower ? s.power || T('Brak odczytu') : evt?.title || this.greeting());
     const status = evt?.text || (this._hass?.connected === false ? T('Brak połączenia z Home Assistantem') : '');
     const chips = s.chips.map(([glyph,text,act])=>act ? `<button class="state-chip" type="button" data-act="${act}" aria-haspopup="dialog">${icon(glyph)}${escapeHTML(text)}</button>` : `<span class="state-chip">${icon(glyph)}${escapeHTML(text)}</span>`).join('');
     const media = status ? '' : this.mediaChips();
@@ -10271,7 +10277,7 @@ class AuraDomu extends HTMLElement {
         fcEl.classList?.remove('emerge');
       }
     }
-    if (evt) this.$('.date').textContent = evt.at ? `${T('Zdarzenie')} · ${this.time(evt.at)}` : T(evt.kind === 'energy' ? 'Energia · na żywo' : 'Stan domu');
+    if (evt) setText(this.$('.date'),evt.at ? `${T('Zdarzenie')} · ${this.time(evt.at)}` : T(evt.kind === 'energy' ? 'Energia · na żywo' : 'Stan domu'));
     const progress = this.$('.signal-progress');
     progress.hidden = !awake;
     if (evt !== this.visibleEvent) {
