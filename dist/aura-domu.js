@@ -15396,11 +15396,17 @@ class AuraDomu extends HTMLElement {
     return this.memo('heatCfg',()=>{
       const p = this.config?.heating_page, auto = this.auto?.heating_page, entities = this.prefs().entities;
       const excluded = id => entities[id]?.central_heat === false;
-      if (!p) {
-        if (auto || !this.heatPumpOn()) return auto || null;
-        return Object.keys(entities).some(id=>id.startsWith('climate.') && excluded(id)) ? {source:null,system:'rooms',rooms:[]} : null;
+      if (!p?.source) {
+        if (!p && auto) return auto;
+        if (!this.heatPumpOn()) return null;
+        if (!p && Object.keys(entities).some(id=>id.startsWith('climate.') && excluded(id))) return {source:null,system:'rooms',rooms:[]};
+        const ui = this.uiPrefs(), yaml = this.heatPumpYaml();
+        const hasPumpSensor = HP_KEYS.some(role=>{
+          const own = ui[`heat_pump_${role}`], configured = yaml?.[role];
+          return own !== 'none' && (this.row(own) || typeof configured === 'string' && this.row(configured.trim()));
+        });
+        return hasPumpSensor ? {...p,source:null,system:'rooms',rooms:[],sensorOnly:true} : null;
       }
-      if (!p.source) return null;
       if (!Object.values(entities).some(e=>e.central_heat != null)) return p;
       const rooms = [];
       for (const r of Array.isArray(p.rooms) ? p.rooms : []) {
@@ -16142,12 +16148,15 @@ class AuraDomu extends HTMLElement {
     // które pokoje grzeją (nazwy, nie liczba „x / n”); na chipie najwyżej 3 nazwy i „+n”
     const names = rooms.filter((r,i)=>states[i].wants).map(r=>this.displayText(r.name));
     const who = names.length ? names.join(', ') : T('żaden'), short = names.length > 3 ? `${names.slice(0,3).join(', ')} +${names.length - 3}` : names.join(', ');
-    this.renderPageScene('heating','Ogrzewanie',T(want ? 'Grzeje' : 'Nie grzeje'),
+    if (p.sensorOnly) {
+      const status = this.row(this.heatPumpEntity('status'));
+      this.renderPageScene('heating','Ogrzewanie',status ? this.heatPumpWord(status) : '', '', [], this.heatPumpActive(status));
+    } else this.renderPageScene('heating','Ogrzewanie',T(want ? 'Grzeje' : 'Nie grzeje'),
       avgNow != null ? `${T('średnia')} ${format(avgNow,unit)} · ${plN(cur.length,'pokój','pokoje','pokoi')}` : '',[
         ['fire',names.length ? `${T('Grzeje')}: ${short}` : '']
       ],want > 0);
     const row = (k,v) => `<div><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`;
-    const summary = `<article class="tile boiler heat-summary${want ? ' active' : ''}"><span class="label">${icon('thermo')}${T('Przegląd')}</span><div class="card-body">
+    const summary = p.sensorOnly ? '' : `<article class="tile boiler heat-summary${want ? ' active' : ''}"><span class="label">${icon('thermo')}${T('Przegląd')}</span><div class="card-body">
       <span class="big-value">${avgNow != null ? escapeHTML(format(avgNow,unit)) : '—'}</span><small>${T('średnia temperatura pokoi')}</small>
       <div class="device-rows">${row(T('Pokoje grzeją'),who)}${row(T('Średnia zadana'),avgSet != null ? format(avgSet,unit) : '—')}${cold ? row(T('Najchłodniej'),`${this.displayText(cold.r.name)} · ${format(cold.t,unit)}`) : ''}${off ? row(T('Wyłączone'),`${off} / ${rooms.length}`) : ''}</div></div></article>`;
     const editing = this.tabEdit === 'heating';
@@ -16160,11 +16169,11 @@ class AuraDomu extends HTMLElement {
     // ten sam układ co z kotłem, bez czasu pracy kotła: w mieszkaniu „jak długo grzał któryś pokój” nic nie mówi
     // (brak kosztu kotła), więc dół to gaz (gdy jest licznik) i tryby
     const hide = this.heatHidden();
-    if (hide.has('plan')) this.hpSync();
+    if (!p.sensorOnly && hide.has('plan')) this.hpSync();
     const footItems = [
       gasKwh && {key:'heat:gas',label:T('Gaz dziś'),w:'1fr',html:`<article class="tile"><span class="label">${icon('fire')}${T('Gaz dziś')}</span><div class="card-body"><span class="big-value">${escapeHTML(this.stateText(gasKwh))}</span>${gasCost ? `<small>${T('koszt')} ${escapeHTML(money(gasCost))}</small>` : ''}</div>${drawing('gas')}</article>`},
-      !hide.has('modes') && {key:'heat:modes',label:T('Tryb ogrzewania'),w:'1.6fr',html:this.heatModesTile()},
-      !hide.has('plan') && {key:'heat:plan',label:T('Plan ogrzewania'),w:'1.2fr',html:this.hpTile(true)}
+      !p.sensorOnly && !hide.has('modes') && {key:'heat:modes',label:T('Tryb ogrzewania'),w:'1.6fr',html:this.heatModesTile()},
+      !p.sensorOnly && !hide.has('plan') && {key:'heat:plan',label:T('Plan ogrzewania'),w:'1.2fr',html:this.hpTile(true)}
     ].filter(Boolean);
     const fg = this.resolveTabGroup('heating',footItems), fgKeys = fg.visible.map(x=>x.key);
     const foot = this.heatFoot(`heat-foot rooms-foot${gasKwh ? '' : ' no-gas'}`,fg.visible.map((it,i)=>[editing ? this.wrapEditableTile('heating',it,i,fg.visible.length,fgKeys) : it.html,it.w]),hide.size > 0 || fg.hidden.length > 0 || Boolean(this.tabCustom('heating').order.length));

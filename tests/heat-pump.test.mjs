@@ -141,3 +141,74 @@ test('bad saved values are dropped', () => {
 test('no heating configured: no settings tile', () => {
   assert.equal(cardWith(makeHass({entities:[]}), {}).heatPumpTile(), '');
 });
+
+const sensorOnly = (heating_page, options = {}) => cardWith(makeHass({
+  entities:[...pump.filter(({id}) => id.startsWith('sensor.') || id.startsWith('binary_sensor.')),
+    {id:'binary_sensor.compressor', name:'Compressor', state:'on'}],
+}), {...(heating_page && {heating_page}), ...options});
+
+test('#324: mapped sensors enable the Heating tab without a thermostat or a source', () => {
+  const heat_pump = {
+    status:'binary_sensor.compressor',
+    power:'sensor.heat_pump_compressor_power',
+    flow_temp:'sensor.heat_pump_flow',
+  };
+
+  for (const config of [{system:'auto'}, {system:'boiler', boiler:heat_pump.power, boiler_on_power:50, hide_tiles:['plan']}]) {
+    const c = sensorOnly({...config, heat_pump});
+    let writes = 0;
+    c._hass.callApi = async () => { writes++; };
+    c._hass.states['automation.heating_plan'] = {entity_id:'automation.heating_plan', state:'on', attributes:{id:'aura_domu_heating_plan'}};
+    c.setPrefs(p => { p.rooms['@heatplan'] = {eid:'schedule.heating', ids:'climate.former_thermostat'}; });
+    assert.equal(c.hpPrefs().eid, 'schedule.heating');
+    assert.equal(c.heatCfg()?.source, null);
+    assert.equal(c.heatSystem(), 'rooms');
+    assert.equal(c.tabVisible('heating'), true);
+    assert.match(c.heatPumpTile(), /heat-pump-pick/);
+    const {body: html} = body(c);
+    assert.match(html, /class="tile wide-tile heatpump side/);
+    assert.match(html, /Temperatura zasilania/);
+    assert.doesNotMatch(html, /data-act="(?:heat-mode|heat-all|hp-toggle|hp-open)"/);
+    assert.equal(writes, 0, 'opening a sensor-only tab does not rewrite an existing heating automation');
+    assert.equal(c.heatRooms().length, 0);
+  }
+});
+
+test('#324: saved compressor status enables the tab and respects manual hiding', () => {
+  const c = sensorOnly(null, {hidden_tabs:['heating']});
+  c.setPrefs(p => {
+    p.ui.heat_pump = 'on';
+    p.ui.heat_pump_status = 'binary_sensor.compressor';
+  });
+  assert.equal(c.tabAvailable('heating'), true);
+  assert.equal(c.tabVisible('heating'), false);
+
+  const model = c.getModel();
+  let settings;
+  c.queue = () => {};
+  c.setHTML = (selector, html) => { if (selector === '#settings-body') settings = html; };
+  c.renderSettings(model.rooms, model.rows);
+  const toggle = settings.match(/<button[^>]*data-act="tab-toggle" data-tab="heating"[^>]*>/)?.[0];
+  assert.ok(toggle);
+  assert.doesNotMatch(toggle, /\bdisabled\b/);
+  assert.match(toggle, /aria-pressed="false"/);
+  c.toggleTab('heating');
+  assert.equal(c.tabVisible('heating'), true);
+  assert.match(body(c).body, /class="tile wide-tile heatpump side/);
+});
+
+test('#324: missing or disabled mappings do not create a Heating tab', () => {
+  const power = 'sensor.heat_pump_compressor_power';
+  for (const heat_pump of [{}, {power:'sensor.missing'}]) {
+    const c = sensorOnly({system:'auto', heat_pump});
+    assert.equal(c.tabAvailable('heating'), false);
+  }
+  const c = sensorOnly({system:'auto', heat_pump:{power}});
+  c.setPrefs(p => { p.ui.heat_pump_power = 'none'; });
+  assert.equal(c.tabAvailable('heating'), false);
+  c.setPrefs(p => {
+    delete p.ui.heat_pump_power;
+    p.ui.heat_pump = 'off';
+  });
+  assert.equal(c.tabAvailable('heating'), false);
+});
