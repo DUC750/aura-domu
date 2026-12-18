@@ -1329,7 +1329,7 @@
     "Logo z integracji": "Логотипы из интеграции",
     "Wybór zapamiętuje to urządzenie.": "Выбор запоминается на этом устройстве.",
     "Temperatura domu": "Температура дома",
-    "Co pokazuje kafelek Klimat na Domu, pigułka pod powitaniem i nagłówek zakładki Klimat.": "Что отображается на плитке \"Климат\" на главном экране, в значке под приветствием и в заголовке вкладки \"Климат\".",
+    "Co pokazuje kafelek „{card}” na Domu, pigułka pod powitaniem i nagłówek zakładki „{tab}”.": "Что отображается на плитке «{card}» на главном экране, в значке под приветствием и в заголовке вкладки «{tab}».",
     "Jedno pomieszczenie": "Одна комната",
     "Średnia wszystkich": "Средняя по всем комнатам",
     "Średnia wybranych": "Средняя по выбранным комнатам",

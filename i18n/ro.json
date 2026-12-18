@@ -1323,7 +1323,7 @@
     "Logo z integracji": "Logo din integrare",
     "Wybór zapamiętuje to urządzenie.": "Acest dispozitiv îți reține alegerea.",
     "Temperatura domu": "Temperatura casei",
-    "Co pokazuje kafelek Klimat na Domu, pigułka pod powitaniem i nagłówek zakładki Klimat.": "Ce arată cardul Climat pe Acasă, eticheta de sub salut și antetul filei Climat.",
+    "Co pokazuje kafelek „{card}” na Domu, pigułka pod powitaniem i nagłówek zakładki „{tab}”.": "Ce arată cardul „{card}” pe Acasă, eticheta de sub salut și antetul filei „{tab}”.",
     "Jedno pomieszczenie": "O cameră",
     "Średnia wszystkich": "Media tuturor camerelor",
     "Średnia wybranych": "Media camerelor alese",

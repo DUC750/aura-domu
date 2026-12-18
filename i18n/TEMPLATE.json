@@ -1443,7 +1443,7 @@
     "Logo z integracji": "Logos from the integration",
     "Wybór zapamiętuje to urządzenie.": "This device remembers your choice.",
     "Temperatura domu": "House temperature",
-    "Co pokazuje kafelek Klimat na Domu, pigułka pod powitaniem i nagłówek zakładki Klimat.": "What the Climate tile on Home, the pill under the greeting and the Climate tab header show.",
+    "Co pokazuje kafelek „{card}” na Domu, pigułka pod powitaniem i nagłówek zakładki „{tab}”.": "What the “{card}” tile on Home, the pill under the greeting and the “{tab}” tab header show.",
     "Jedno pomieszczenie": "One room",
     "Średnia wszystkich": "Average of all rooms",
     "Średnia wybranych": "Average of selected rooms",

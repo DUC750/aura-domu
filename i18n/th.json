@@ -1322,7 +1322,7 @@
     "Logo z integracji": "โลโก้จากอินทิเกรชัน",
     "Wybór zapamiętuje to urządzenie.": "อุปกรณ์นี้จะจำสิ่งที่คุณเลือก",
     "Temperatura domu": "อุณหภูมิบ้าน",
-    "Co pokazuje kafelek Klimat na Domu, pigułka pod powitaniem i nagłówek zakładki Klimat.": "สิ่งที่แสดงบนไทล์อุณหภูมิในหน้าบ้าน ป้ายใต้คำทักทาย และหัวแท็บอุณหภูมิ",
+    "Co pokazuje kafelek „{card}” na Domu, pigułka pod powitaniem i nagłówek zakładki „{tab}”.": "สิ่งที่แสดงบนไทล์ “{card}” ในหน้าบ้าน ป้ายใต้คำทักทาย และส่วนหัวของแท็บ “{tab}”",
     "Jedno pomieszczenie": "ห้องเดียว",
     "Średnia wszystkich": "ค่าเฉลี่ยทุกห้อง",
     "Średnia wybranych": "ค่าเฉลี่ยห้องที่เลือก",
