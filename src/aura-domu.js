@@ -3921,6 +3921,7 @@ const SEC_SECTIONS = {actions:['play','Akcje'],alarm:['shield','Centrala alarmow
 const CAL_COLORS = ['#e68768','#5b8def','#3fae7a','#b07ad6','#d4a13a','#4fb3bf'];
 const HOME_CARDS = {lights:['light','Światła'],climate:['thermo','Klimat'],energy:['bolt','Energia'],security:['shield','Ochrona'],covers:['blinds','Rolety'],calendar:['calendar','Kalendarz'],calendar_month:['calendar','Kalendarz: miesiąc'],football:['ball','Piłka nożna'],bins:['bin','Kosze'],shopping:['bullets','Zakupy']};
 const deviceSkip = new Set(['type','name','switches','problems','camera','image','style','program','start','remote_start']);
+const deviceListField = (key,value) => key === 'switches' || key === 'problems' || key === 'rows' && Array.isArray(value);
 const costNumber = value => (typeof value === 'number' || typeof value === 'string' && value.trim()) && Number.isFinite(Number(value)) ? Number(value) : null;
 const costCurrency = value => {
   const unit = String(value ?? '').trim();
@@ -6162,8 +6163,7 @@ class AuraDomu extends HTMLElement {
         for (const id of room.lightIds) this.lightIds.add(id);
         for (const key of ['sockets','climate','media','sensors','cameras','covers']) for (const item of listOf(cfg[key])) add(item.entity);
         for (const device of (cfg.devices || []).filter(device=>!device[VIRTUAL_DEVICE])) for (const [key,value] of Object.entries(device)) {
-          if (key === 'switches') listOf(value).forEach(item=>add(item.entity));
-          else if (key === 'problems') listOf(value).forEach(item=>add(item.entity));
+          if (deviceListField(key,value)) listOf(value).forEach(item=>add(item.entity));
           else if (!deviceSkip.has(key)) add(value);
         }
         for (const id of ids) {
@@ -8346,7 +8346,7 @@ class AuraDomu extends HTMLElement {
       return false;
     });
     const lightSwitches = new Set(listOf(this.config?.light_switches).map(i=>i.entity));
-    const refs = ([k,v]) => k === 'switches' || k === 'problems' ? listOf(v).length : k === 'camera' || !deviceSkip.has(k) && typeof v === 'string' && /^[a-z_]+\.\S+$/.test(v);
+    const refs = ([k,v]) => deviceListField(k,v) ? listOf(v).length : k === 'camera' || !deviceSkip.has(k) && typeof v === 'string' && /^[a-z_]+\.\S+$/.test(v);
     // karty z `devices`, których główną encją jest ta przenoszona: cała karta (np. oczyszczacz z filtrem) idzie do nowego pokoju
     const takeCards = id => out.flatMap(c=>{
       if (!Array.isArray(c.devices)) return [];
@@ -8361,7 +8361,7 @@ class AuraDomu extends HTMLElement {
         let hit = false;
         const n = {};
         for (const [k,v] of Object.entries(d)) {
-          if (k === 'switches' || k === 'problems') {
+          if (deviceListField(k,v)) {
             const left = listOf(v).filter(i=>i.entity !== id);
             if (left.length === listOf(v).length) n[k] = v; else { hit = true; if (left.length) n[k] = left; }
           } else if (!deviceSkip.has(k) && v === id) hit = true;
@@ -8475,7 +8475,7 @@ class AuraDomu extends HTMLElement {
     for (const device of cfg.devices || []) {
       if (device[VIRTUAL_DEVICE]) refs.push(device.status,...device.rows.map(row=>row.entity));
       else for (const [key,value] of Object.entries(device)) {
-        if (key === 'switches' || key === 'problems') refs.push(...listOf(value).map(item=>item.entity));
+        if (deviceListField(key,value)) refs.push(...listOf(value).map(item=>item.entity));
         else if (!deviceSkip.has(key)) refs.push(value);
       }
     }
@@ -11746,10 +11746,10 @@ class AuraDomu extends HTMLElement {
   }
 
   // stan AGD: czujnik enum (np. Home Connect „run”) w tłumaczeniu z Home Assistanta, gdy HA je podaje
-  applianceState(row) {
+  applianceState(row,{useRawState = true} = {}) {
     const st = this._hass?.states?.[row.id];
     if (row.domain === 'sensor' && row.attrs.device_class === 'enum' && available(row) && st && typeof this._hass.formatEntityState === 'function') {
-      try { const t = this._hass.formatEntityState(st); if (typeof t === 'string' && t.trim()) return t; } catch {}
+      try { const t = this._hass.formatEntityState(st); if (typeof t === 'string' && t.trim() && (useRawState || t !== st.state)) return t; } catch {}
     }
     return this.stateText(row);
   }
@@ -11786,16 +11786,20 @@ class AuraDomu extends HTMLElement {
       }
       return line(rowLabel,available(row) ? this.stateText(row) : T('Brak odczytu'));
     };
-    const rowsHTML = device[VIRTUAL_DEVICE] ? device.rows.map(virtualRow).join('') : Object.entries(device).filter(([key,value])=>!deviceSkip.has(key) && key !== 'status' && key !== 'entity' && !deviceActions[key] && typeof value === 'string').map(([key,id])=>{
+    const extraRow = (id,key,label) => {
       const row = this.row(id);
       if (!row || ['button','switch','light','select'].includes(row.domain)) return '';
       // AGD w spoczynku: koniec, pozostały czas i postęp są niedostępne do startu programu, więc ich nie pokazujemy
       if (appliance && !busy && !available(row)) return '';
-      const text = row.domain === 'binary_sensor' && openingClasses.has(row.attrs.device_class) ? this.stateText(row) : row.domain === 'binary_sensor' ? T(row.state === 'on' ? (key === 'bin_full' ? 'Pełny' : key === 'water_full' ? 'Pełny' : 'Tak') : (key === 'bin_full' || key === 'water_full') ? 'OK' : 'Nie') : this.stateText(row);
+      const text = row.domain === 'binary_sensor' && openingClasses.has(row.attrs.device_class) ? this.stateText(row) : row.domain === 'binary_sensor' ? T(row.state === 'on' ? (key === 'bin_full' ? 'Pełny' : key === 'water_full' ? 'Pełny' : 'Tak') : (key === 'bin_full' || key === 'water_full') ? 'OK' : 'Nie') : this.applianceState(row,{useRawState:false});
       // #219: kuweta ma własny opis czasu (wizyta), AGD — czas trwania programu
       const name = key === 'duration' && device.type === 'litter_box' ? 'Czas wizyty' : deviceLabels[key];
-      return line(name ? T(name) : key,text);
-    }).join('');
+      return line(label || (name ? T(name) : key || this.labelFor(row)),text);
+    };
+    const rowsHTML = device[VIRTUAL_DEVICE] ? device.rows.map(virtualRow).join('') : [
+      ...Object.entries(device).filter(([key,value])=>!deviceSkip.has(key) && key !== 'status' && key !== 'entity' && !deviceActions[key] && typeof value === 'string').map(([key,id])=>extraRow(id,key)),
+      ...(Array.isArray(device.rows) ? listOf(device.rows).map(({entity,label})=>extraRow(entity,undefined,typeof label === 'string' ? label.trim() : '')) : []),
+    ].join('');
     const problems = listOf(device.problems).map(item=>this.row(item.entity)).filter(row=>row?.state === 'on');
     const actions = [
       ...(main && powerDomains.has(main.domain) ? [{key:'entity',row:main,name:T('Zasilanie')}] : []),

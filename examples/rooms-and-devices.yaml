@@ -38,6 +38,8 @@ rooms:
         status: sensor.pralka_status
         remaining: sensor.pralka_pozostaly_czas
         temperature: select.pralka_temperatura
+        rows:
+          - {entity: sensor.pralka_faza_programu, label: Program}
       - type: dryer
         name: Suszarka
         status: sensor.suszarka_faza
