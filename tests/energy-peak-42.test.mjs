@@ -276,3 +276,29 @@ test('#42: live settings updates keep the focused input and refresh the device l
   c.renderSettings([],[]);
   assert.equal(bodies,1);
 });
+
+test('closed power peak pickers only read the selected meter and keep the open list intact', () => {
+  const c = card({prefs:{peak_current:'sensor.peak_current'}});
+  const read = c.peakW.bind(c), calls = [];
+  c.peakW = id => { calls.push(id); return read(id); };
+
+  assert.match(c.peakSettingsHTML(),/sensor\.peak_current · 4\.2 kW/);
+  assert.deepEqual(calls.splice(0),['sensor.peak_current']);
+
+  c.row('sensor.peak_current').state = '5.5';
+  assert.match(c.peakSettingsHTML(),/sensor\.peak_current · 5\.5 kW/);
+  assert.deepEqual(calls.splice(0),['sensor.peak_current']);
+
+  const open = c.pickOptions('peak','current');
+  assert.match(open.options.find(([id])=>id === open.value)[1],/5\.5 kW/);
+  assert.equal(calls.length,4);
+  assert.ok(open.options.some(([id])=>id === 'sensor.peak_forecast'));
+});
+
+test('closed power peak pickers preserve the defaults and missing selections', () => {
+  const c = card({prefs:{peak_forecast:'sensor.missing'}});
+  c.peakW = () => assert.fail('There is no selected power meter to read');
+  const html = c.peakSettingsHTML();
+  assert.match(html,/YAML: sensor\.peak_current/);
+  assert.match(html,/sensor\.missing · /);
+});

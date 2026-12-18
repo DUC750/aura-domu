@@ -6252,10 +6252,37 @@ class AuraDomu extends HTMLElement {
   }
   /* ---------- okienko wyboru z listy (język, pokój) zamiast listy przeglądarki ---------- */
   pickButton(kind,cls,id = '') {
-    const p = this.pickOptions(kind,id);
+    const p = kind === 'peak' ? this.peakPickOptions(id,true) : this.pickOptions(kind,id);
     if (!p) return '';
     const now = p.options.find(([v])=>v === p.value) || p.options[0];
     return `<button class="pick ${cls}" data-act="pick" data-pick="${kind}"${id ? ` data-id="${escapeHTML(id)}"` : ''} aria-haspopup="dialog" aria-label="${escapeHTML(`${p.title}: ${now[1]}`)}"><span>${escapeHTML(now[1])}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
+  }
+  peakPickOptions(id,selectedOnly = false) {
+    if (!Object.hasOwn(PEAK_KEYS,id)) return null;
+    const energy = this.prefs().energy, own = energy[`peak_${id}`];
+    const yamlConfig = (this.config?.energy_page || this.config?.energy)?.peak;
+    const yaml = peakRef(id === 'limit_entity' ? energy.peak_limit ?? yamlConfig?.limit : yamlConfig?.[id],id);
+    const yamlRow = yaml && this.row(yaml);
+    const options = [['',yaml ? `YAML: ${yamlRow ? this.labelFor(yamlRow) : yaml}` : T('Brak')]];
+    const picker = {title:T(PEAK_KEYS[id]),back:`[data-pick=peak][data-id=${id}]`,value:own || '',options};
+    if (selectedOnly && !own) return picker;
+
+    const end = id === 'interval_end';
+    const rows = this.getModel().rows.filter(r=>!r.hidden && peakRef(r.id) &&
+      (end ? r.domain === 'sensor' && (r.attrs.device_class === 'timestamp' || Number.isFinite(peakEnd(r))) : peakUnit(r)));
+    const detail = r=>{
+      if (!end) return fmtW(this.peakW(r.id));
+      const at = peakEnd(r);
+      return Number.isFinite(at) ? this.when(at) : T('Brak odczytu');
+    };
+    if (selectedOnly) {
+      const row = rows.find(r=>r.id === own);
+      if (row) options.push([own,[this.pickerNames(rows).get(own),detail(row)].filter(Boolean).join(' · ')]);
+    } else {
+      options.push(...this.pickerList(rows,detail));
+    }
+    if (own && !options.some(([value])=>value === own)) options.splice(1,0,[own,`${own} · ${T('Brak odczytu')}`]);
+    return picker;
   }
   // listy wyboru w Ustawieniach: pełna nazwa z HA (z nazwą urządzenia) zamiast krótkiej nazwy z kafelka;
   // własna nazwa wygrywa, powtórki dostają urządzenie, potem integrację, a na końcu identyfikator encji
@@ -6424,19 +6451,7 @@ class AuraDomu extends HTMLElement {
       const opts = this.pickerList(rows,r=>available(r) ? money(r) : T('Brak odczytu'));
       return {title:T(COST_SENSORS[id]),value:typeof own === 'string' && opts.some(([v])=>v === own) ? own : '',options:[['',T(id === 'cost_forecast' ? 'Brak' : 'Liczone przez Aurę')],...opts]};
     }
-    if (kind === 'peak' && Object.hasOwn(PEAK_KEYS,id)) {
-      const own = this.prefs().energy[`peak_${id}`], e = this.config?.energy_page || this.config?.energy;
-      const fallback = id === 'limit_entity' ? this.prefs().energy.peak_limit ?? e?.peak?.limit : e?.peak?.[id];
-      const yaml = peakRef(fallback,id), end = id === 'interval_end';
-      const rows = this.getModel().rows.filter(r=>!r.hidden && peakRef(r.id) && (end ? r.domain === 'sensor' && (r.attrs.device_class === 'timestamp' || Number.isFinite(peakEnd(r))) : peakUnit(r)));
-      const opts = this.pickerList(rows,r=>{
-        if (!end) return fmtW(this.peakW(r.id));
-        const at = peakEnd(r);
-        return Number.isFinite(at) ? this.when(at) : T('Brak odczytu');
-      });
-      if (own && !opts.some(([v])=>v === own)) opts.unshift([own,`${own} · ${T('Brak odczytu')}`]);
-      return {title:T(PEAK_KEYS[id]),back:`[data-pick=peak][data-id=${id}]`,value:own || '',options:[['',yaml ? `YAML: ${this.row(yaml) ? this.labelFor(this.row(yaml)) : yaml}` : T('Brak')],...opts]};
-    }
+    if (kind === 'peak') return this.peakPickOptions(id);
     if (kind === 'price') {
       const own = this.prefs().energy.price_chart, auto = this.priceSource({auto:true});
       const opts = this.pickerList(this.getModel().rows.filter(r=>!r.hidden && this.priceSlots(r).length).sort((a,b)=>collator.compare(a.name,b.name)).slice(0,100));
