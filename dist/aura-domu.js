@@ -10480,7 +10480,7 @@ class AuraDomu extends HTMLElement {
     stage.style.setProperty('--orb-hue',s.hue);
     stage.style.setProperty('--orb-tempo',`${s.tempo}s`);
     this.$('.orb').setAttribute('aria-pressed',String(awake));
-    this.$('.orb').setAttribute('aria-label',T(awake ? 'Zamknij podgląd zdarzenia' : 'Pokaż zdarzenie lub stan domu'));
+    this.$('.orb').setAttribute('aria-label',T(awake ? 'Zamknij podgląd zdarzenia' : 'Pokaż zdarzenie lub stan domu') + (this.orbAssist() ? `. ${T('Przytrzymaj kulę, aby mówić do Asystenta')}` : ''));
     setText(this.$('.orb-caption'),s.caption);
     this.$('.stage-copy').classList.toggle('is-event',awake);
     this.$('.stage-foot [data-act=close-event]').hidden = !awake;
@@ -11049,8 +11049,8 @@ class AuraDomu extends HTMLElement {
   syncOrbAssist() {
     const orb = this.$('.orb[data-act="orb"]'), on = Boolean(this.orbAssist());
     if (!orb || (orb.dataset.ring === 'orb') === on) return;
+    // etykietę (z podpowiedzią o przytrzymaniu) ustawia rysowanie sceny przy każdej zmianie
     if (on) orb.dataset.ring = 'orb'; else delete orb.dataset.ring;
-    orb.setAttribute('aria-label',on ? `${T('Pokaż zdarzenie lub stan domu')}. ${T('Przytrzymaj kulę, aby mówić do Asystenta')}` : T('Pokaż zdarzenie lub stan domu'));
   }
   personMapAuto() {
     const u = this.uiPrefs().persons_map;

@@ -84,7 +84,7 @@ test('the orb takes part in the hold gesture only when the setting is on; a hold
   c.uiPrefs = () => ({orb_assist:'preferred'});
   c.syncOrbAssist();
   assert.equal(orb.dataset.ring, 'orb');
-  assert.match(attrs['aria-label'], /Hold the orb to talk to Assist/);
+  assert.match(c.constructor.toString(), /'Pokaż zdarzenie lub stan domu'\) \+ \(this\.orbAssist\(\) \? `\. \$\{T\('Przytrzymaj kulę, aby mówić do Asystenta'\)\}` : ''\)/, 'screen readers hear the hold hint, kept on every redraw');
   // press and hold (the card's 420 ms hold timer)
   c.ringDown({target:orb, button:0, isPrimary:true, pointerId:1, clientX:10, clientY:10});
   assert.ok(c.press, 'hold started');
