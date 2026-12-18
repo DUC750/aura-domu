@@ -64,3 +64,39 @@ test('Home includes missing configured window sensors in the assessment', () => 
   assert.match(html,/No window readings/);
   assert.doesNotMatch(html,/Windows closed/);
 });
+
+test('Security distinguishes duplicate sensor labels without changing unique or custom labels', () => {
+  const hass = makeHass({
+    language:'de',
+    areas:[{id:'basement',name:'Heizungskeller'},{id:'office',name:'Studio'}],
+    devices:[
+      {id:'heater',area:'basement',name:'Shelly Flood Heizung'},
+      {id:'washer',area:'basement',name:'Shelly Flood Waschmaschine'},
+      {id:'motion_a',area:'basement',name:'Hue Kellertür'},
+      {id:'motion_b',area:'basement',name:'Hue Treppe'},
+    ],
+    entities:[
+      {id:'binary_sensor.heater',device:'heater',name:'Überflutung',state:'on',attrs:{device_class:'moisture'}},
+      {id:'binary_sensor.washer',device:'washer',name:'Überflutung',state:'unavailable',attrs:{device_class:'moisture'}},
+      {id:'binary_sensor.office',area:'office',name:'Überflutung',state:'off',attrs:{device_class:'moisture'}},
+      {id:'binary_sensor.motion_a',device:'motion_a',name:'Bewegung',state:'on',attrs:{device_class:'motion'}},
+      {id:'binary_sensor.motion_b',device:'motion_b',name:'Bewegung',state:'off',attrs:{device_class:'motion'}},
+    ],
+  });
+  const card = cardWith(hass,{});
+  const html = {};
+  card.$ = () => ({});
+  card.setHTML = (key,value) => { html[key] = value; };
+  card.renderSecurity();
+  const names = () => [...Object.values(html).join('').matchAll(/class="entity-name">([^<]+)</g)].map(match=>match[1]);
+  assert.ok(names().some(name=>name.includes('Shelly Flood Heizung')));
+  assert.ok(names().some(name=>name.includes('Shelly Flood Waschmaschine')));
+  assert.ok(names().some(name=>name.includes('Hue Kellertür')));
+  assert.ok(names().some(name=>name.includes('Hue Treppe')));
+  assert.ok(names().includes('Überflutung · Studio'));
+
+  card.config = {security_page:{motion:[{entity:'binary_sensor.motion_a',name:'Treppe unten'},'binary_sensor.motion_b']}};
+  card.invalidate();
+  card.renderSecurity();
+  assert.ok(names().includes('Treppe unten'));
+});

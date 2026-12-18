@@ -488,7 +488,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .entity-name,.entity-state{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .entity-name{font-weight:550;font-size:13px}
 .entity-state{color:var(--muted);font-size:12px;margin-top:3px}
-.security-action .entity-name{white-space:normal;overflow-wrap:anywhere}
+:is(.security-action,.security-sensor-named) .entity-name{white-space:normal;overflow-wrap:anywhere}
 .security-action .entity-icon ha-icon{--mdc-icon-size:17px}
 .security-action .entity-extra .mini{min-height:44px;white-space:normal}
 .toggle{display:grid;place-items:center;width:41px;height:41px;margin-right:12px;flex:none;border-radius:50%;color:var(--muted)}
@@ -13150,10 +13150,23 @@ class AuraDomu extends HTMLElement {
     const here = cameras.filter(c=>c?.entity && areaOf(c.entity) === area);
     return here.length === 1 ? ok(here[0]) : null;
   }
+  securitySensorNames(entries) {
+    const label = (item,row) => item.name ? this.displayText(item.name) : this.labelFor(row);
+    const rows = entries.filter(entry=>entry.row).map(({item,row})=>({...row,alias:label(item,row)}));
+    if (new Set(rows.map(row=>fold(row.alias))).size === rows.length) return entries;
+    const names = this.pickerNames(rows);
+    return entries.map(entry=>{
+      const name = names.get(entry.row?.id);
+      if (!name || name === label(entry.item,entry.row)) return entry;
+      const tileClass = [entry.item.tileClass,'security-sensor-named'].filter(Boolean).join(' ');
+      return {...entry,item:{...entry.item,name,tileClass}};
+    });
+  }
   renderSecurity() {
     const security = this.securityConfig(), cfg = security || {}, actions = this.securityActions();
     const groupOf = key => listOf(cfg[key]).map(item=>({item,row:this.row(item.entity)}));
-    const windows = groupOf('windows'), motion = groupOf('motion'), leaks = groupOf('leaks'), co = groupOf('co'), batteries = groupOf('batteries');
+    const windows = groupOf('windows'), motion = this.securitySensorNames(groupOf('motion'));
+    const leaks = this.securitySensorNames(groupOf('leaks')), co = groupOf('co'), batteries = groupOf('batteries');
     const listed = new Set([...leaks,...co].map(({item})=>item.entity));
     const extra = this.lifeAlarms(this.getModel().rows).filter(r=>!listed.has(r.id)).map(row=>({item:{entity:row.id},row}));
     const alerts = [...[...leaks,...co].filter(({row})=>row?.state === 'on'),...extra];
