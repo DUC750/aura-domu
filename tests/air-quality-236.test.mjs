@@ -22,7 +22,7 @@ test('#236: InPost Air is detected without configuration and named as the source
   const a = c.airSummary();
   assert.ok(a, 'air quality block expected');
   assert.deepEqual([...keys(a)], ['aqi', 'pm25', 'pm10', 'pm1']);
-  assert.match(c.airBlock(), /InPost Air/);
+  assert.match(c.airCard(a,false), /InPost Air/);
 });
 
 test('#236: two parcel lockers are two stations, rows come from one of them only', () => {

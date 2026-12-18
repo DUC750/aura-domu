@@ -55,16 +55,15 @@ test('#291: station name next to the source; main and second station chosen in S
   const c = airCard();
   // bez wyboru: stacja z największą liczbą czujników (InPost, 3), nazwa urządzenia zawiera już źródło
   assert.ok(c.airSummary().rows.every(r => r.row.id.startsWith('sensor.locker')));
-  assert.match(c.airBlock(), /<small>[^<]*InPost Air Leśnica<\/small>/);
-  assert.equal(c.airBlock('second'), '', 'no second block until chosen');
+  assert.match(c.airCard(c.airSummary(),false), /<small>[^<]*InPost Air Leśnica<\/small>/);
+  assert.equal(c.airSummary('second'), null, 'no second station until chosen');
   c.setPrefs(q=>{ q.ui.air_station = 'gios1'; q.ui.air_station2 = 'lock1'; });
   assert.ok(c.airSummary().rows.every(r => r.row.id.startsWith('sensor.gios')));
-  assert.match(c.airBlock(), /GIOŚ · Zdzieszowice, ul\. Piastów/);
-  assert.match(c.airBlock('second'), /Second air quality station|Druga stacja powietrza/);
-  assert.match(c.airBlock('second'), /InPost Air Leśnica/);
+  assert.match(c.airCard(c.airSummary(),false), /GIOŚ · Zdzieszowice, ul\. Piastów/);
+  assert.match(c.airCard(c.airSummary('second'),true), /InPost Air Leśnica/);
   // druga = główna: bez podwójnego bloku
   c.setPrefs(q=>{ q.ui.air_station2 = 'gios1'; });
-  assert.equal(c.airBlock('second'), '');
+  assert.equal(c.airSummary('second'), null);
   assert.deepEqual([...c.airRows('stations').map(x => x.key)], ['lock1', 'gios1']);
 });
 
@@ -78,7 +77,20 @@ test('#291: second station block can be hidden and moved from the gear (wx:air2)
   c.tabEdit = 'weather';
   c.renderWeather();
   assert.match(html['#weather-body'] || '', /data-act="tab-tile-hide" data-tab="weather" data-val="wx:air2"/);
+  assert.match(html['#weather-body'], /class="air-stations"/);
+  assert.equal((html['#weather-body'].match(/<\/svg>Jakość powietrza<\/h2>/g) || []).length, 1);
+  assert.match(html['#weather-body'], /<span>InPost Air Leśnica<\/span>/);
+  assert.match(html['#weather-body'], /<span>Zdzieszowice, ul\. Piastów<\/span>/);
+  c.editTabTile('weather', 'up', 'wx:air2', ['wx:air','wx:air2']);
+  c.renderWeather();
+  assert.match(html['#weather-body'], /<span>Zdzieszowice, ul\. Piastów<\/span>[\s\S]*<span>InPost Air Leśnica<\/span>/);
+  c._hass.devices.gios1.name = ' ';
+  c.renderWeather();
+  assert.match(html['#weather-body'], /<span>Na zewnątrz<\/span>/);
   c.editTabTile('weather', 'hide', 'wx:air2');
   c.renderWeather();
   assert.match(html['#weather-body'], /data-act="tab-tile-show" data-tab="weather" data-val="wx:air2"/);
+  assert.doesNotMatch(html['#weather-body'], /class="air-stations"/);
+  assert.match(html['#weather-body'], /Na zewnątrz<\/span>/);
+  assert.match(html['#weather-body'], /<small>InPost Air Leśnica<\/small>/);
 });
