@@ -66,6 +66,8 @@ Clock, greeting and a **home mood orb**: its colour follows room temperatures, i
 
 
 ### Rooms
+
+Enable **Settings → Rooms and floors → Show room presence** to display a person icon on room cards on Home and Rooms when a presence or occupancy sensor in the room reports presence. The option is off by default. Motion-only sensors do not mark a room as occupied.
 Room tiles with temperature and light count (the bulb switches the whole room). Inside a room: **Lights** (with brightness slider), **Climate**, **Media**, **Sensors** and **Devices** — washer, dryer, 3D printer, litter box, pet feeder, air purifier… plus a room switcher at the bottom. Rooms are grouped by **floor** (Ground floor, First floor…) with the lights on and the temperature range, and the Rooms tab shows all **blinds** with Open all / Close all. A room also has **Blinds and gates** with ▲ ■ ▼.
 
 | Rooms | Room | Room on a phone |

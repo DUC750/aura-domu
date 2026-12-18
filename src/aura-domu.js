@@ -424,6 +424,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .room.active .value{color:var(--accent)}
 .room-hit{position:absolute;inset:0;border-radius:inherit;z-index:0}
 .room .label{max-width:calc(100% - 54px)}
+.room .room-presence{display:flex;width:max-content;margin-bottom:4px;padding:3px 6px}
 .bulb{position:absolute;top:9px;right:9px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--muted);background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs);transition:color .25s,box-shadow .25s,background .25s}
 .bulb svg{width:19px;height:19px}
 .bulb:hover{color:var(--accent)}
@@ -2156,7 +2157,7 @@ const EN = {
   'Pokaż: {n}':'Show: {n}',
   'Ukryj: {n}':'Hide: {n}',
   'Piętro':'Floor',
-  'Pokoje i piętra':'Rooms and floors',
+  'Pokoje i piętra':'Rooms and floors','Pokaż obecność w pokojach':'Show room presence',
   'Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.':'Set the room order and hide rooms or whole floors you don’t need. Saved to your HA account.',
   'Ukryj żarówki z grup świateł':'Hide bulbs that belong to light groups',
   'Grupa zostaje, znikają jej pojedyncze żarówki.':'The group stays, its single bulbs are hidden.',
@@ -2798,7 +2799,7 @@ const PREF_CLEAN = {
     : ['bins_calendar','outdoor_temp','energy_tile','greeting_entity','weather_entity'].includes(id) ? (typeof v === 'string' && ENTITY_REF.test(v) ? v : undefined)
     : id === 'quick_icons' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,g])=>ENTITY_REF.test(k) && QUICK_ICONS.some(([x])=>x === g)) ? v : undefined)
     : id === 'cal_hide' ? (typeof v === 'string' && v.length <= 200 ? v : undefined)
-    : id === 'bins_in_events' ? (typeof v === 'boolean' ? v : undefined)
+    : ['bins_in_events','room_presence'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
     : id === 'heat_pump' ? (['on','off'].includes(v) ? v : undefined)
     : id.startsWith('heat_pump_') ? (HP_KEYS.includes(id.slice(10)) && typeof v === 'string' && (v === 'none' || ENTITY_REF.test(v) && !v.includes('#')) ? v : undefined)
     : id.startsWith('person_device:') ? (/^person_device:person\.[a-z0-9_]{1,255}$/.test(id) && personDeviceIdOk(v) ? v : undefined)
@@ -9518,6 +9519,14 @@ class AuraDomu extends HTMLElement {
     return {html:this.tabSections('rooms',blocks),hidden};
   }
 
+  roomPresenceSensors(room) {
+    if (room.id === '__unassigned') return [];
+    const registry = this._hass?.entities || {};
+    return room.rows.filter(row=>row.domain === 'binary_sensor' &&
+      ['occupancy','presence'].includes(row.attrs.device_class) && !row.hidden &&
+      (!registry[row.id] || this.autoRoomEntity(row,registry)));
+  }
+
   roomTile(room) {
     const {lights,on,text} = this.roomStatus(room);
     const note = this.displayText(room.cfg?.subtitle || '');
@@ -9529,13 +9538,18 @@ class AuraDomu extends HTMLElement {
     const style = ig ? ` style="--cx:${ig.x}px;--cy:${ig.y}px"` : '';
     const id = escapeHTML(room.id), name = escapeHTML(this.displayText(room.name));
     const target = this.roomTarget(room);
-    const inner = `<span class="label">${icon(glyph)}${name}</span><span><span class="value">${escapeHTML(text)}${target != null ? `<small class="room-target"><span class="sep"> · </span>${escapeHTML(T('cel'))} ${escapeHTML(format(target,'°'))}</small>` : ''}</span>${note ? `<span class="note">${escapeHTML(note)}</span>` : ''}</span>${drawing(roomTileArt(room.name,glyph),true)}`;
+    const occupied = this.uiPrefs().room_presence === true && this._hass?.connected !== false &&
+      this.roomPresenceSensors(room).some(row=>row.state === 'on');
+    const presenceLabel = occupied ? escapeHTML(T('Wykryto obecność')) : '';
+    const presenceChip = occupied ? `<span class="state-chip room-presence" role="img" aria-label="${presenceLabel}" title="${presenceLabel}">${icon('person')}</span>` : '';
+    const roomLabel = `${T('Otwórz')}: ${name}${presenceLabel ? ` · ${presenceLabel}` : ''}`;
+    const inner = `<span class="label">${icon(glyph)}${name}</span><span>${presenceChip}<span class="value">${escapeHTML(text)}${target != null ? `<small class="room-target"><span class="sep"> · </span>${escapeHTML(T('cel'))} ${escapeHTML(format(target,'°'))}</small>` : ''}</span>${note ? `<span class="note">${escapeHTML(note)}</span>` : ''}</span>${drawing(roomTileArt(room.name,glyph),true)}`;
     // przy żarówce (przytrzymanie = menu świateł) pasek nie powtarza przycisku świateł
     const stripKinds = lights.length ? kinds.filter(k=>k !== 'light') : kinds;
     const strip = stripKinds.length ? `<div class="ring-strip">${stripKinds.map(kind=>`<button data-act="ring" data-ring="${kind}" data-id="${id}" data-on="${this.ringOn(kind,room)}" aria-haspopup="dialog" aria-label="${T('Szybkie menu')} · ${T(RING[kind].label)}: ${name}">${icon(RING[kind].glyph)}</button>`).join('')}</div>` : '';
-    if (!lights.length && strip) return `<article class="${cls}"><button class="room-hit" data-room="${id}" aria-label="${T('Otwórz')}: ${name}"></button>${inner}${strip}</article>`;
+    if (!lights.length && strip) return `<article class="${cls}"><button class="room-hit" data-room="${id}" aria-label="${roomLabel}"></button>${inner}${strip}</article>`;
     if (!lights.length) return `<button class="${cls}" data-room="${id}">${inner}<span class="arrow">${icon('arrow')}</span></button>`;
-    return `<article class="${cls}"${style}><button class="room-hit" data-room="${id}" aria-label="${T('Otwórz')}: ${name}"></button>${inner}${strip}<button class="bulb" data-act="room" data-id="${id}" ${kinds.includes('light') ? 'data-ring="light" ' : ''}aria-pressed="${on > 0}" aria-label="${T(on ? 'Zgaś światła' : 'Zapal światła')}: ${name}" ${this.pending.has(`room:${room.id}`) ? 'disabled' : ''}>${icon('light')}</button></article>`;
+    return `<article class="${cls}"${style}><button class="room-hit" data-room="${id}" aria-label="${roomLabel}"></button>${inner}${strip}<button class="bulb" data-act="room" data-id="${id}" ${kinds.includes('light') ? 'data-ring="light" ' : ''}aria-pressed="${on > 0}" aria-label="${T(on ? 'Zgaś światła' : 'Zapal światła')}: ${name}" ${this.pending.has(`room:${room.id}`) ? 'disabled' : ''}>${icon('light')}</button></article>`;
   }
 
   roomTiles(rooms) {
@@ -16188,7 +16202,10 @@ class AuraDomu extends HTMLElement {
     }).join('');
     const groupsOn = this.roomPrefs('@options').group_members === true;
     const groupRow = `<div class="f1-row${groupsOn ? '' : ' done'}">${icon('light')}<div><b>${T('Ukryj żarówki z grup świateł')}</b><small>${T('Grupa zostaje, znikają jej pojedyncze żarówki.')}</small></div><button class="toggle" data-act="group-members" aria-pressed="${groupsOn}" aria-label="${escapeHTML(T('Ukryj żarówki z grup świateł'))}">${icon('power')}</button></div>`;
-    const roomTile = roomList.length ? `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Pokoje i piętra')}</span><div class="card-body"><p class="note-line">${T('Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.')}</p><div class="card-list">${roomRows}${groupRow}</div></div></article>` : '';
+    const presenceOn = this.uiPrefs().room_presence === true;
+    const presenceRow = presenceOn || rooms.some(room=>this.roomPresenceSensors(room).length)
+      ? `<div class="f1-row${presenceOn ? '' : ' done'}">${icon('person')}<div><b>${escapeHTML(T('Pokaż obecność w pokojach'))}</b></div><button class="toggle" data-act="room-presence" aria-pressed="${presenceOn}" aria-label="${escapeHTML(T('Pokaż obecność w pokojach'))}">${icon('power')}</button></div>` : '';
+    const roomTile = roomList.length ? `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Pokoje i piętra')}</span><div class="card-body"><p class="note-line">${T('Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.')}</p><div class="card-list">${roomRows}${groupRow}${presenceRow}</div></div></article>` : '';
     // gotowa konfiguracja: to, co karta teraz pokazuje, jako YAML do skopiowania (karta nie zapisuje pulpitu sama)
     const eff = this.effective(), m = this.getModel();
     const yaml = `type: custom:aura-domu\n${toYaml(eff)}`;
@@ -17645,6 +17662,10 @@ class AuraDomu extends HTMLElement {
     if (act === 'clim-settings') { this.navigate('settings'); setTimeout(()=>this.shadowRoot.querySelector('#house-temp')?.scrollIntoView({block:'start',behavior:'smooth'}),400); }
     if ((act === 'room-hide' || act === 'floor-hide') && button.dataset.val) this.toggleRoomPref(button.dataset.val);
     if (act === 'group-members') this.toggleRoomPref('@options','group_members');
+    if (act === 'room-presence') this.setPrefs(p=>{
+      if (p.ui.room_presence === true) delete p.ui.room_presence;
+      else p.ui.room_presence = true;
+    });
     if (act === 'cost-stat') this.setCostStat(button.dataset.key,button.dataset.val);
     if (act === 'price-day') { this.priceDay = Number(button.dataset.val) === 1 ? 1 : 0; this.queue(); }
     if (act === 'cost-reset') {
