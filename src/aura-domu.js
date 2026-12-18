@@ -855,6 +855,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 #settings .tile .note-line{max-width:none}
 .energy-hint{max-width:60ch;margin:0 0 12px;font-size:12.5px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.air-stations .air-hero .label>span{white-space:normal;overflow-wrap:anywhere;min-width:0}
 .cards.blind-cards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .blind .label > span{display:flex;flex-direction:column;min-width:0}.blind .label small{font-size:11px;color:var(--muted);font-weight:400}
 .cards .tile{min-height:180px;justify-content:flex-start}
@@ -883,7 +884,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .sec-scene .camera-mount{fill:var(--high)}
 .sec-scene .entry-lamp{fill:var(--wash);stroke:var(--symbol)}
 .sec-hero .sec-big{font-size:clamp(34px,4.6vw,56px);font-weight:300;letter-spacing:-.06em;line-height:1.05}
-.alarm-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}.alarm-panel{padding:16px 18px;border-radius:22px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised);min-width:0}.alarm-panel[data-bad=true]{box-shadow:var(--raised),inset 0 0 0 2px var(--bad)}.alarm-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.alarm-ico{flex:none;width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:var(--concave);box-shadow:var(--sunken-sm);color:var(--good)}.alarm-ico svg{width:22px;height:22px}.alarm-panel:not([data-state=disarmed]) .alarm-ico{color:var(--accent)}.alarm-panel[data-warn=true] .alarm-ico{color:var(--warn)}.alarm-panel[data-bad=true] .alarm-ico{color:var(--bad)}.alarm-text{display:grid;gap:2px;min-width:0}.alarm-text b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.alarm-text small{color:var(--muted);font-size:12px}.alarm-state{font-size:21px;font-weight:500}.alarm-panel[data-bad=true] .alarm-state{color:var(--bad)}.alarm-panel[data-warn=true] .alarm-state{color:var(--warn)}.alarm-modes{gap:8px}.alarm-modes .preset{padding:9px 14px 9px 11px}.alarm-modes .preset:disabled[aria-pressed=true]{opacity:1}.alarm-panel .note-line{display:flex;align-items:center;gap:6px;margin:12px 0 0}.alarm-panel .note-line svg{width:15px;height:15px}.pin-show{margin:14px 0 12px;min-height:46px;display:grid;place-items:center;border-radius:16px;background:var(--concave);box-shadow:var(--sunken-sm);font-size:24px;letter-spacing:.3em;color:var(--ink)}.pin-show[data-empty=true]{font-size:14px;letter-spacing:0;color:var(--muted)}.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:0 auto}.pin-key{display:grid;place-items:center;text-align:center;padding:0;min-height:58px;border-radius:18px;font-size:22px;font-weight:500;color:var(--ink);background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised)}.pin-key:active{box-shadow:var(--sunken-sm);background:var(--concave)}.tile-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tile-chips .state-chip{background:var(--concave);box-shadow:var(--sunken-sm)}.tile-chips .state-chip.hot{color:var(--hot);font-weight:600}.tile-chips svg{width:13px;height:13px}
+.alarm-panels,.air-stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}.alarm-panel{padding:16px 18px;border-radius:22px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised);min-width:0}.alarm-panel[data-bad=true]{box-shadow:var(--raised),inset 0 0 0 2px var(--bad)}.alarm-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.alarm-ico{flex:none;width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:var(--concave);box-shadow:var(--sunken-sm);color:var(--good)}.alarm-ico svg{width:22px;height:22px}.alarm-panel:not([data-state=disarmed]) .alarm-ico{color:var(--accent)}.alarm-panel[data-warn=true] .alarm-ico{color:var(--warn)}.alarm-panel[data-bad=true] .alarm-ico{color:var(--bad)}.alarm-text{display:grid;gap:2px;min-width:0}.alarm-text b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.alarm-text small{color:var(--muted);font-size:12px}.alarm-state{font-size:21px;font-weight:500}.alarm-panel[data-bad=true] .alarm-state{color:var(--bad)}.alarm-panel[data-warn=true] .alarm-state{color:var(--warn)}.alarm-modes{gap:8px}.alarm-modes .preset{padding:9px 14px 9px 11px}.alarm-modes .preset:disabled[aria-pressed=true]{opacity:1}.alarm-panel .note-line{display:flex;align-items:center;gap:6px;margin:12px 0 0}.alarm-panel .note-line svg{width:15px;height:15px}.pin-show{margin:14px 0 12px;min-height:46px;display:grid;place-items:center;border-radius:16px;background:var(--concave);box-shadow:var(--sunken-sm);font-size:24px;letter-spacing:.3em;color:var(--ink)}.pin-show[data-empty=true]{font-size:14px;letter-spacing:0;color:var(--muted)}.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:0 auto}.pin-key{display:grid;place-items:center;text-align:center;padding:0;min-height:58px;border-radius:18px;font-size:22px;font-weight:500;color:var(--ink);background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised)}.pin-key:active{box-shadow:var(--sunken-sm);background:var(--concave)}.tile-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tile-chips .state-chip{background:var(--concave);box-shadow:var(--sunken-sm)}.tile-chips .state-chip.hot{color:var(--hot);font-weight:600}.tile-chips svg{width:13px;height:13px}
 .entity .tile-chips{gap:5px;margin-top:5px}.entity .tile-chips .state-chip{font-size:11.5px;padding:3px 8px}.chip-row small{display:block;color:var(--muted);font-size:12px}.chip-opts{gap:6px;margin:4px 0 10px}.chip-opts .preset{padding:6px 10px;font-size:12px;min-height:32px}.pin-form{margin:14px 0 6px}.pin-ok{gap:7px}.pin-ok svg{width:16px;height:16px}.sec-hero[data-bad=true] .sec-big{color:var(--bad)}.sec-hero[data-warn=true] .sec-big{color:var(--warn)}
 .sec-hero .note-line{margin:2px 0 0;max-width:34ch}
 .sec-hero .state-chip{cursor:pointer;border:0;font:inherit;font-size:12px}
@@ -4607,10 +4608,11 @@ class AuraDomu extends HTMLElement {
     const html = inner ? `<div class="${cls}">${inner}</div>` : '';
     return {html,inner,visible,hidden};
   }
-  tabStackItems(tab,items,{editing = this.tabEdit === tab} = {}) {
+  tabStackItems(tab,items,{editing = this.tabEdit === tab,render = (visible,item)=>visible.map(item).join('')} = {}) {
     const {visible,hidden} = this.resolveTabGroup(tab,items);
     const keys = visible.map(x=>x.key);
-    const inner = (editing ? visible.map((it,i)=>this.wrapEditableTile(tab,it,i,visible.length,keys,{vertical:true})) : visible.map(it=>it.html)).join('');
+    const renderItem = (it,i) => editing ? this.wrapEditableTile(tab,it,i,visible.length,keys,{vertical:true}) : it.html;
+    const inner = render(visible,renderItem);
     const html = inner ? (editing ? `<div class="tile-edit-stack">${inner}</div>` : inner) : '';
     return {html,visible,hidden};
   }
@@ -15025,13 +15027,13 @@ class AuraDomu extends HTMLElement {
     const level = idx && this.airLevel(idx) != null ? this.airLevel(idx) : Math.max(-1,...levels.filter(l=>l != null));
     return {rows,levels,level:level >= 0 ? level : null};
   }
-  airBlock(which = 'main') {
-    const a = this.airSummary(which);
-    if (!a) return '';
+  airCard(a,comparison) {
     const pf = {gios:'GIOŚ',airly:'Airly',nam:'Nettigo Air Monitor',sensor_community:'Sensor.Community',luftdaten:'Sensor.Community',waqi:'WAQI',airvisual:'AirVisual',openweathermap:'OpenWeatherMap',syngeos:'Syngeos',looko2:'LookO2',accuweather:'AccuWeather',inpost_air:'InPost Air'};
     // źródło i nazwa stacji (urządzenie HA), np. „GIOŚ · Zdzieszowice”; nazwa zawierająca już źródło stoi sama
     const brand = a.rows.map(x=>pf[x.platform] || '').find(Boolean) || '', where = a.rows[0]?.station || '';
-    const src = where && brand && fold(where).includes(fold(brand)) ? where : [brand,where].filter(Boolean).join(' · ');
+    const stationHasBrand = where && brand && fold(where).includes(fold(brand));
+    const src = comparison ? (stationHasBrand ? '' : brand) : stationHasBrand ? where : [brand,where].filter(Boolean).join(' · ');
+    const title = escapeHTML(comparison && where || T('Na zewnątrz'));
     const lab = a.level != null ? T(AQ_LEVELS[a.level]) : '—', col = a.level != null ? AQ_COLORS[a.level] : 'var(--muted)';
     const idx = a.rows.find(x=>x.key === 'aqi');
     const sub = [idx && Number.isFinite(Number(idx.row.state)) ? `${/caqi/.test(idx.row.id) || idx.platform === 'airly' ? 'CAQI' : 'AQI'} ${format(idx.row.state)}` : '',src].filter(Boolean).join(' · ');
@@ -15041,7 +15043,7 @@ class AuraDomu extends HTMLElement {
       const label = x.name ? this.displayText(x.name) : AQ_KEYS.find(([k])=>k === x.key)?.[1] || x.key;
       return `<div class="air-row" style="--aq:${l != null ? AQ_COLORS[l] : 'var(--muted)'}"><b>${escapeHTML(label)}</b><span class="air-bar"><i style="width:${pct.toFixed(0)}%"></i></span><small>${escapeHTML(this.stateText(x.row))}</small></div>`;
     }).join('');
-    return this.block(which === 'second' ? 'Druga stacja powietrza' : 'Jakość powietrza','fan',`<div class="air"><article class="tile air-hero" style="--aq:${col}"><span class="label">${icon('fan')}${escapeHTML(T('Na zewnątrz'))}</span><span class="big-value"><i class="air-dot"></i>${escapeHTML(lab)}</span>${sub ? `<small>${escapeHTML(sub)}</small>` : ''}</article>${rows ? `<div class="air-rows">${rows}</div>` : ''}</div>`);
+    return `<div class="air${comparison ? ' solo' : ''}"><article class="tile air-hero" style="--aq:${col}"><span class="label">${icon('fan')}${comparison ? `<span>${title}</span>` : title}</span><span class="big-value"><i class="air-dot"></i>${escapeHTML(lab)}</span>${sub ? `<small>${escapeHTML(sub)}</small>` : ''}</article>${rows ? `<div class="air-rows">${rows}</div>` : ''}</div>`;
   }
 
   /* ---------- pyłki (zakładka Pogoda) ---------- */
@@ -15378,14 +15380,20 @@ class AuraDomu extends HTMLElement {
         !Object.hasOwn(this.forecast || {},type) && Date.now() - this.fcStarted < 15000;
       return `<p class="empty">${T(pending ? 'Czekam na prognozę z Home Assistant…' : 'Prognoza niedostępna w Home Assistant.')}</p>`;
     };
-    const air = this.airBlock(), air2 = this.airBlock('second'), pollen = this.pollenBlock();
+    const air = this.airSummary(), air2 = this.airSummary('second'), pollen = this.pollenBlock();
     const bg = this.tabStackItems('weather',[
-      air && {key:'wx:air',label:T('Jakość powietrza'),html:air},
-      air2 && {key:'wx:air2',label:T('Druga stacja powietrza'),html:air2},
+      air && {key:'wx:air',label:T('Jakość powietrza'),air},
+      air2 && {key:'wx:air2',label:T('Druga stacja powietrza'),air:air2},
       pollen && {key:'wx:pollen',label:T('Pyłki'),html:pollen},
       {key:'wx:hourly',label:T('Najbliższe godziny'),html:this.block('Najbliższe godziny','clock',hours || forecastEmpty('hourly',2))},
       {key:'wx:daily',label:T('Kolejne dni'),html:this.block('Kolejne dni','weather',days || forecastEmpty('daily',1))}
-    ].filter(Boolean),{editing});
+    ].filter(Boolean),{editing,render:(visible,renderItem)=>{
+      const stations = visible.filter(it=>it.air);
+      const comparison = stations.length > 1;
+      const cards = stations.map(it=>renderItem({...it,html:this.airCard(it.air,comparison)},visible.indexOf(it))).join('');
+      const group = this.block('Jakość powietrza','fan',comparison ? `<div class="air-stations">${cards}</div>` : cards);
+      return visible.map((it,i)=>it === stations[0] ? group : it.air ? '' : renderItem(it,i)).join('');
+    }});
     const head = editing ? this.tabEditTools('weather',[...sg.hidden,...bg.hidden]) : '';
     this.setHTML('#weather-body',`${hero}${head}${sg.html ? `<div class="block">${sg.html}</div>` : ''}${bg.html}<p class="note-line">${escapeHTML(a.attribution || '')}</p>`);
   }
@@ -16322,7 +16330,7 @@ class AuraDomu extends HTMLElement {
     const airStations = this.airRows('stations'), airName = x => [{gios:'GIOŚ',airly:'Airly',inpost_air:'InPost Air'}[x.platform] || '',x.name].filter(Boolean).join(' · ') || x.key;
     const airBtns = (key,first) => `<div class="modes">${[['',T(first)],...airStations.map(x=>[x.key,airName(x)])].map(([v,l])=>`<button class="preset" data-act="air-station" data-key="${key}" data-val="${escapeHTML(v)}" aria-pressed="${(U[key] || '') === v || (v === '' && !airStations.some(x=>x.key === U[key]))}">${escapeHTML(l)}</button>`).join('')}</div>`;
     const airStationLines = airStations.length > 1 ? `${line('Stacja jakości powietrza',T('Automatycznie: stacja z największą liczbą działających czujników.'),airBtns('air_station','Automatycznie'))}
-      ${line('Druga stacja powietrza',T('Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.'),airBtns('air_station2','Brak'))}` : '';
+      ${line('Druga stacja powietrza','',airBtns('air_station2','Brak'))}` : '';
     const weatherTile = `<article class="tile wide-tile"><span class="label">${icon('weather')}${T('Pogoda')}</span><div class="card-body">
       ${this.getModel().rows.some(r=>r.domain === 'weather') ? line('Źródło pogody',T('Prognoza dla zakładki Pogoda, Domu i Ogrzewania, np. inna stacja albo inny dostawca. Automatycznie: pierwsza dostępna pogoda z HA.'),pickBtn('weather_entity',single('weather_entity'))) : ''}
       ${line('Temperatura na zewnątrz','',pickBtn('outdoor_temp',single('outdoor_temp')))}
