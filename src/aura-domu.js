@@ -367,6 +367,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .dial .mid span{font-size:11.5px;color:var(--muted)}
 .round{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:18px;line-height:1;color:var(--ink);flex:none}
 .spark{width:100%;height:56px;overflow:visible}
+[data-home-energy-part]{display:contents}
 .price-chart{padding:20px 22px 18px;display:block}.pv-bar{width:100%;height:6px;border-radius:6px;margin:10px 0 2px;background:color-mix(in srgb,var(--muted) 18%,transparent);overflow:hidden}.pv-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--hot) 70%,transparent),var(--hot))}.price-chart>*{width:100%;box-sizing:border-box}
 .price-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .price-top .label{margin:0}
@@ -5896,8 +5897,8 @@ class AuraDomu extends HTMLElement {
     for (const [el,top] of scrollBoxes) if (Math.abs(el.scrollTop - top) > 1) el.scrollTop = top;
   }
 
-  setHTML(selector, value) {
-    if (this.signatures[selector] === value) return;
+  setHTML(selector, value, signature = value) {
+    if (this.signatures[selector] === signature) return;
     const container = this.$(selector);
     const focus = this.shadowRoot.activeElement;
     // nie przerywaj przeciągania suwaka jasności
@@ -5909,7 +5910,7 @@ class AuraDomu extends HTMLElement {
     const act = inside && !key && focus.dataset.act, val = act && focus.dataset.val;
     const scrollBoxes = this.captureScrollPositions();
     if (this.litTile && container.contains(this.litTile)) this.resetTileLight();
-    this.signatures[selector] = value;
+    this.signatures[selector] = signature;
     if (selector === '.overview' && this.homeCameraTiles?.size) this.updateCameraOverview(container,value);
     else container.innerHTML = value;
     let restored = null;
@@ -9116,12 +9117,16 @@ class AuraDomu extends HTMLElement {
     } catch {}
   }
 
-  spark() {
+  sparkPath() {
     const log = this.powerLog;
     if (log.length < 3) return '';
     const vs = log.map(p=>p.v), min = Math.min(...vs), span = Math.max(...vs) - min || 1;
     const t0 = log[0].t, tspan = log.at(-1).t - t0 || 1;
-    const d = log.map((p,i)=>`${i ? 'L' : 'M'}${((p.t - t0) / tspan * 100).toFixed(2)} ${(38 - (p.v - min) / span * 34).toFixed(2)}`).join('');
+    return log.map((p,i)=>`${i ? 'L' : 'M'}${((p.t - t0) / tspan * 100).toFixed(2)} ${(38 - (p.v - min) / span * 34).toFixed(2)}`).join('');
+  }
+
+  spark(d = this.sparkPath()) {
+    if (!d) return '';
     return `<svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--hot)" stop-opacity=".32"/><stop offset="1" stop-color="var(--hot)" stop-opacity="0"/></linearGradient></defs><path d="${d}L100 40L0 40Z" fill="url(#spark-fill)"/><path class="line" d="${d}"/></svg>`;
   }
 
@@ -9172,7 +9177,7 @@ class AuraDomu extends HTMLElement {
   }
 
   /* ---------- karty „Teraz” ---------- */
-  overview(rows,rooms) {
+  overview(rows,rooms,energyCardUpdate) {
     const lights = rows.filter(row => this.isLight(row));
     const lightsOn = lights.filter(row=>row.state === 'on');
     const climate = rows.filter(row=>row.domain === 'climate' && available(row) && !row.vehicle && this.prefs().entities[row.id]?.central_heat !== false);
@@ -9279,8 +9284,20 @@ class AuraDomu extends HTMLElement {
       const usage = this.usageEnergy();
       const cheap = this.config?.price_cheap ?? 15, dear = this.config?.price_expensive ?? 25;
       const priceLevel = pence != null && pence < cheap ? ['var(--good)',T('tanio')] : pence != null && pence < dear ? ['var(--warn)',T('średnio')] : ['var(--bad)',T('drogo')];
-      const energyBody = `<span class="value">${escapeHTML(power || '—')}</span>${this.spark()}${rate ? `<span class="price"${pence == null ? '' : ` style="color:${priceLevel[0]}"`}>${pence == null ? '' : '<i></i>'}${escapeHTML(rate.text)}${pence == null ? '' : ` · ${priceLevel[1]}`}</span>` : `<small>${escapeHTML(energy ? this.labelFor(energy) : flowHome != null ? T('Pobór domu') : T('Brak czujnika mocy'))}</small>`}${usage ? `<small class="usage">${escapeHTML([format(usage.kwh,'kWh'),usage.label].filter(Boolean).join(' · '))}</small>` : ''}${homeBat}${flowNote ? `<small>${escapeHTML(flowNote)}</small>` : ''}`;
-      return this.card('energy',available(energy) || flowHome != null,energyBody,'',true);
+      const active = available(energy) || flowHome != null;
+      const powerText = power || '—', path = this.sparkPath();
+      const parts = {
+        price:rate ? `<span class="price"${pence == null ? '' : ` style="color:${priceLevel[0]}"`}>${pence == null ? '' : '<i></i>'}${escapeHTML(rate.text)}${pence == null ? '' : ` · ${priceLevel[1]}`}</span>`
+          : `<small>${escapeHTML(energy ? this.labelFor(energy) : flowHome != null ? T('Pobór domu') : T('Brak czujnika mocy'))}</small>`,
+        usage:usage ? `<small class="usage">${escapeHTML([format(usage.kwh,'kWh'),usage.label].filter(Boolean).join(' · '))}</small>` : '',
+        battery:homeBat,
+        flow:flowNote ? `<small>${escapeHTML(flowNote)}</small>` : '',
+      };
+      const part = (key,html) => `<div data-home-energy-part="${key}">${html}</div>`;
+      const body = `<span class="value">${escapeHTML(powerText)}</span>${part('spark',this.spark(path))}${Object.entries(parts).map(([key,html])=>part(key,html)).join('')}`;
+      const html = this.card('energy',active,body,'',true);
+      if (energyCardUpdate) Object.assign(energyCardUpdate,{html,shell:this.card('energy',false,'','',true),active,powerText,path,parts});
+      return html;
     };
     // ruch i obecność same nie robią z karty „Ochrona” (bez okien, drzwi, zamków, kamer, alarmu i czujek dymu/zalania karta znika),
     // a niedostępny czujnik ruchu nie daje „Niepełne dane”
@@ -9349,6 +9366,47 @@ class AuraDomu extends HTMLElement {
       return visible.map((it,i)=>this.wrapEditableTile('home',it,i,visible.length,groupKeys)).join('');
     }
     return visible.map(it=>it.html).join('');
+  }
+
+  renderHomeOverview(rows,rooms) {
+    const energy = {};
+    const html = this.overview(rows,rooms,energy);
+    // Keep power readings out of the grid signature so an energy-only update leaves its neighbours in place.
+    const signature = energy.html ? html.replace(energy.html,()=>energy.shell) : html;
+    const replaceGrid = this.signatures['.overview'] !== signature;
+    this.setHTML('.overview',html,signature);
+    if (this.signatures['.overview'] !== signature) return; // A dragged or pressed control can defer the grid replacement.
+    if (!replaceGrid && energy.html && this.homeEnergy && this.updateHomeEnergy(this.homeEnergy,energy) === false) return;
+    this.homeEnergy = energy.html ? energy : null;
+  }
+
+  updateHomeEnergy(previous,next) {
+    const changedParts = Object.keys(next.parts).filter(key=>previous.parts[key] !== next.parts[key]);
+    const chartVisibilityChanged = Boolean(previous.path) !== Boolean(next.path);
+    const powerChanged = previous.powerText !== next.powerText;
+    if (!changedParts.length && !chartVisibilityChanged && !powerChanged && previous.path === next.path && previous.active === next.active) return;
+
+    const card = this.$('.overview [data-card="energy"]');
+    const canResize = changedParts.length || chartVisibilityChanged || previous.powerText.length !== next.powerText.length;
+    if (canResize && this.pressed && this.holdsPress(this.$('.overview'))) {
+      this.heldBack = true;
+      return false;
+    }
+    const scrollBoxes = canResize ? this.captureScrollPositions() : null;
+    if (previous.active !== next.active) card.classList.toggle('active',next.active);
+    if (powerChanged) card.querySelector('.value').textContent = next.powerText;
+    if (previous.path !== next.path) {
+      const chart = card.querySelector('[data-home-energy-part="spark"]');
+      if (chartVisibilityChanged) chart.innerHTML = this.spark(next.path);
+      else {
+        const [fill,line] = chart.querySelectorAll('path');
+        fill.setAttribute('d',`${next.path}L100 40L0 40Z`);
+        line.setAttribute('d',next.path);
+      }
+    }
+    for (const key of changedParts) card.querySelector(`[data-home-energy-part="${key}"]`).innerHTML = next.parts[key];
+    if (powerChanged || canResize) this.fitKey = '';
+    if (scrollBoxes) this.restoreScrollPositions(scrollBoxes);
   }
 
   displayText(text) {
@@ -10038,7 +10096,7 @@ class AuraDomu extends HTMLElement {
     const named = rooms.filter(room=>room.id !== '__unassigned');
     if (page === 'home') {
       const homeEditing = this.tabEdit === 'home';
-      this.setHTML('.overview',this.overview(rows,named));
+      this.renderHomeOverview(rows,named);
       this.observeHomeCameras();
       this.$('.overview').dataset.n = String(this.overviewNarrow || 4);
       const editBtn = this.$('#home [data-act=tab-edit][data-val=home]');
