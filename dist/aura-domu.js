@@ -12633,11 +12633,29 @@ class AuraDomu extends HTMLElement {
     // wycofane PV (#25): bez czujnika mocy, a jego licznik energii już nie istnieje w HA (zostaje tylko dla historii w panelu Energia)
     // (tylko gdy inne źródło PV ma czujnik mocy; samo PV bez czujnika dalej znaczy „brak pełnych danych”)
     const retired = x => !x.power && x.stat && !this._hass?.states?.[x.stat] && src.solar.some(y=>y.power);
-    const solarAll = src.solar.filter(x=>!retired(x)).map(x=>this.powerOf(x.power)), solar = total(solarAll);
+    const solarSources = src.solar.filter(x=>!retired(x));
+    const solarAll = solarSources.map(x=>this.powerOf(x.power)), solar = total(solarAll);
     const batteries = src.battery.map(b=>{ const soc = this.row(b.soc); return {power:this.powerOf(b.power),soc:available(soc) && Number.isFinite(Number(soc.state)) ? Number(soc.state) : null,capacity:b.capacity ?? (Number(this.row(b.capEntity)?.state) > 0 ? Number(this.row(b.capEntity).state) : null),name:soc ? this.labelFor(soc) : ''}; });
     const battery = total(batteries.map(b=>b.power));
     let home = src.home?.power ? this.powerOf(src.home.power) : undefined;
-    if (home === undefined && grid != null && !solarAll.some(v=>v == null) && !batteries.some(b=>b.power == null)) home = grid + (solar || 0) + (battery || 0);
+    if (home === undefined && grid != null && !batteries.some(b=>b.power == null)) {
+      if (!solarAll.some(v=>v == null)) home = grid + (solar || 0) + (battery || 0);
+      else {
+        // Wybrany falownik może wyłączać się w nocy. Zero służy tylko do bilansu domu, nie zastępuje odczytu PV.
+        const zeroAtNight = this.config?.energy_page?.solar_zero_at_night;
+        if (Array.isArray(zeroAtNight) && zeroAtNight.length && this._hass?.connected !== false && this.row('sun.sun')?.state === 'below_horizon') {
+          const knownAtNight = solarAll.every((value,i)=>{
+            if (value != null) return true;
+            const id = solarSources[i].power?.rate;
+            return zeroAtNight.includes(id) && this.row(id)?.state === 'unavailable';
+          });
+          if (knownAtNight) {
+            const estimate = grid + solarAll.reduce((sum,value)=>sum + (value ?? 0),0) + (battery || 0);
+            if (Number.isFinite(estimate) && estimate >= 0) home = estimate;
+          }
+        }
+      }
+    }
     // odwrotnie: znane zużycie domu (np. Huawei EMMA) bez czujnika mocy sieci — sieć tylko wtedy, gdy znamy też PV i magazyn
     let gridNow = grid;
     // tylko przy falowniku (PV albo magazyn): bez nich suma gniazdek nie jest poborem z sieci, więc sieć zostaje „—”
