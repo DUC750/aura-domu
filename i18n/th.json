@@ -1776,7 +1776,15 @@
     "Przytrzymaj kulę": "กดค้างที่ลูกบอล",
     "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "กดค้างที่ลูกบอลเพื่อเปิด Assist ของ Home Assistant พร้อมเปิดไมโครโฟน บนคอมพิวเตอร์: คลิกขวาที่ลูกบอล ตั้งค่าผู้ช่วยได้ใน HA: การตั้งค่า → ผู้ช่วยเสียง",
     "Asystent domyślny": "ผู้ช่วยเริ่มต้น",
-    "Przytrzymaj kulę, aby mówić do Asystenta": "กดค้างที่ลูกบอลเพื่อพูดกับ Assist"
+    "Przytrzymaj kulę, aby mówić do Asystenta": "กดค้างที่ลูกบอลเพื่อพูดกับ Assist",
+    "Jak odpowiada": "วิธีตอบ",
+    "Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.": "ลูกบอล: ลูกบอลฟังเอง เต้นเป็นจังหวะขณะที่คุณพูด และตอบด้วยเสียง โดยไม่มีหน้าต่าง หน้าต่าง Home Assistant: Assist จาก HA",
+    "Kula": "ลูกบอล",
+    "Okno Home Assistanta": "หน้าต่าง Home Assistant",
+    "Słucham…": "กำลังฟัง…",
+    "Myślę…": "กำลังคิด…",
+    "Asystent nie odpowiada.": "ผู้ช่วยไม่ตอบสนอง",
+    "Nic nie usłyszałam.": "ไม่ได้ยินอะไรเลย"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

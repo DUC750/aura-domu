@@ -1779,7 +1779,15 @@
     "Przytrzymaj kulę": "Удерживать шар",
     "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "Удержание шара открывает Assist Home Assistant с включённым микрофоном. На компьютере: правый клик по шару. Помощников настраивают в HA: Настройки → Голосовые помощники.",
     "Asystent domyślny": "Помощник по умолчанию",
-    "Przytrzymaj kulę, aby mówić do Asystenta": "Удерживайте шар, чтобы говорить с Assist"
+    "Przytrzymaj kulę, aby mówić do Asystenta": "Удерживайте шар, чтобы говорить с Assist",
+    "Jak odpowiada": "Как отвечает",
+    "Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.": "Шар: шар сам слушает, пульсирует, пока вы говорите, и отвечает вслух, без окна. Окно Home Assistant: Assist из HA.",
+    "Kula": "Шар",
+    "Okno Home Assistanta": "Окно Home Assistant",
+    "Słucham…": "Слушаю…",
+    "Myślę…": "Думаю…",
+    "Asystent nie odpowiada.": "Помощник не отвечает.",
+    "Nic nie usłyszałam.": "Я ничего не услышала."
   },
   "demo": {
     "Sufit": "Потолочный свет",

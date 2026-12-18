@@ -1776,7 +1776,15 @@
     "Przytrzymaj kulę": "Manter a esfera premida",
     "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "Manter a esfera premida abre o Assist do Home Assistant com o microfone ligado. Num computador: clique direito na esfera. Os assistentes configuram-se no HA: Definições → Assistentes de voz.",
     "Asystent domyślny": "Assistente predefinido",
-    "Przytrzymaj kulę, aby mówić do Asystenta": "Mantenha a esfera premida para falar com o Assist"
+    "Przytrzymaj kulę, aby mówić do Asystenta": "Mantenha a esfera premida para falar com o Assist",
+    "Jak odpowiada": "Como responde",
+    "Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.": "Esfera: a esfera ouve sozinha, pulsa enquanto fala e responde em voz alta, sem janela. Janela do Home Assistant: Assist do HA.",
+    "Kula": "Esfera",
+    "Okno Home Assistanta": "Janela do Home Assistant",
+    "Słucham…": "A ouvir…",
+    "Myślę…": "A pensar…",
+    "Asystent nie odpowiada.": "O assistente não responde.",
+    "Nic nie usłyszałam.": "Não ouvi nada."
   },
   "demo": {
     "Sufit": "Luz do teto",

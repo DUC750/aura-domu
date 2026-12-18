@@ -101,3 +101,116 @@ test('right-click / menu key on the orb opens Assist (computer and keyboard)', (
   const src = cardWith(makeHass({entities:[]}), {}).constructor.toString();
   assert.match(src, /if \(btn\.dataset\.ring === 'orb'\) this\.startAssist\(\); else this\.openRing\(/);
 });
+
+// ---- "Orb only": the orb itself listens and answers (assist_pipeline/run), no window ----
+import {loadCard} from './harness.mjs';
+const voiceCard = ({mic = 'ok', view} = {}) => {
+  const {AuraDomu, run} = loadCard();
+  run(`
+    globalThis.__sent = []; globalThis.__audio = [];
+    navigator.mediaDevices = {getUserMedia: async () => { if (${JSON.stringify(mic)} === 'denied') throw new Error('NotAllowed'); return {getTracks: () => [{stop(){ globalThis.__micStopped = true; }}]}; }};
+    globalThis.AudioContext = class { constructor(){ this.sampleRate = 48000; this.state = 'running'; this.destination = {}; }
+      resume(){} close(){ this.state = 'closed'; }
+      createMediaStreamSource(){ return {connect(){}}; }
+      createScriptProcessor(){ const p = {connect(){}, disconnect(){ p.off = true; }}; globalThis.__proc = p; return p; }
+      createAnalyser(){ return {fftSize:0, connect(){}, getByteTimeDomainData(b){ b.fill(160); }}; }
+      createMediaElementSource(){ return {connect(){}}; } };
+    globalThis.Audio = class { constructor(src){ this.src = src; this.l = {}; globalThis.__audio.push(this); } addEventListener(t, f){ this.l[t] = f; } play(){ this.playing = true; return Promise.resolve(); } pause(){ this.paused = true; } };
+    globalThis.requestAnimationFrame = () => 1; globalThis.cancelAnimationFrame = () => {};
+  `);
+  const hass = makeHass({language:'en', entities:[]});
+  const runs = []; let emit;
+  hass.connection = {socket:{send: d => run('globalThis.__sent').push(Array.from(d))}, subscribeMessage: async (cb, msg) => { runs.push(msg); emit = cb; return () => { runs.unsub = true; }; }};
+  hass.callWS = async () => ({pipelines:[{id:'01gpt', name:'Jarvis'}], preferred_pipeline:'01gpt'});
+  hass.hassUrl = p => 'https://ha.test' + p;
+  const c = new AuraDomu(); c.config = {}; c._hass = hass; c.applyLang(); c.queue = () => {};
+  c.uiPrefs = () => ({orb_assist:'preferred', ...(view ? {orb_assist_view:view} : {})});
+  const events = []; c.dispatchEvent = ev => { events.push(ev); return true; };
+  const style = {}, stage = {dataset:{}, style:{setProperty:(k, v) => { style[k] = v; }, removeProperty:k => { delete style[k]; }}};
+  const heard = {textContent:''}, reply = {textContent:''}, line = {hidden:true, classList:{toggle(){}}, querySelector: s => s === '.vl-heard' ? heard : reply};
+  c.$ = sel => sel === '.stage' ? stage : sel === '.voice-line' ? line : null;
+  return {c, run, runs, emit: ev => emit(ev), events, stage, style, heard, reply, line};
+};
+const tick = () => new Promise(r => setTimeout(r, 0));
+
+test('view "Home Assistant window": holding opens HA Assist as before', () => {
+  const {c, events} = voiceCard({view:'ha'});
+  c.startAssist();
+  assert.equal(assistEvents(events).length, 1);
+  assert.equal(c.voice, undefined);
+});
+
+test('Orb only: listens, streams the microphone to the assistant, shows what it heard and the answer, plays the reply, then fades', async () => {
+  const {c, run, runs, emit, events, stage, style, heard, reply, line} = voiceCard();
+  c.startAssist();
+  await tick(); await tick();
+  assert.equal(assistEvents(events).length, 0, 'no HA window');
+  assert.equal(stage.dataset.voice, 'listen');
+  assert.equal(line.hidden, false);
+  assert.equal(heard.textContent, 'Listening…');
+  assert.deepEqual(JSON.parse(JSON.stringify(runs[0])), {type:'assist_pipeline/run', start_stage:'stt', end_stage:'tts', input:{sample_rate:48000}}, 'default assistant: no pipeline id');
+  // microphone audio before run-start is queued, then sent with the handler id in front
+  const proc = run('globalThis.__proc');
+  proc.onaudioprocess({inputBuffer:{getChannelData:() => new Float32Array([0.5, -0.5, 0.25, 0])}});
+  assert.ok(Number(style['--voice']) > 0, 'the orb grows with the voice level');
+  assert.equal(run('globalThis.__sent').length, 0);
+  emit({type:'run-start', data:{runner_data:{stt_binary_handler_id:7}}});
+  const sent = run('globalThis.__sent');
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0][0], 7, 'handler id first');
+  assert.equal(sent[0].length, 1 + 4 * 2, '16-bit samples');
+  emit({type:'stt-vad-end', data:{}});
+  assert.deepEqual(run('globalThis.__sent').at(-1), [7], 'end of audio: an empty frame with only the handler id');
+  assert.equal(run('globalThis.__micStopped'), true, 'microphone released as soon as you stop talking');
+  assert.equal(stage.dataset.voice, 'think');
+  assert.equal(heard.textContent, 'Thinking…');
+  emit({type:'stt-end', data:{stt_output:{text:'Turn off the living room lights'}}});
+  assert.equal(heard.textContent, '„Turn off the living room lights”');
+  emit({type:'intent-progress', data:{chat_log_delta:{content:'Done, '}}});
+  emit({type:'intent-progress', data:{chat_log_delta:{content:'the lights are off.'}}});
+  assert.equal(reply.textContent, 'Done, the lights are off.', 'the answer appears while it is being written');
+  emit({type:'intent-end', data:{intent_output:{conversation_id:'conv1', response:{speech:{plain:{speech:'Done, the living room lights are off.'}}}}}});
+  emit({type:'tts-end', data:{tts_output:{url:'/api/tts_proxy/abc.mp3'}}});
+  const [audio] = run('globalThis.__audio');
+  assert.equal(audio.src, 'https://ha.test/api/tts_proxy/abc.mp3');
+  assert.equal(audio.playing, true);
+  assert.equal(stage.dataset.voice, 'speak');
+  emit({type:'run-end', data:{}});
+  assert.equal(stage.dataset.voice, 'speak', 'keeps speaking until the audio has finished');
+  audio.l.ended();
+  assert.equal(stage.dataset.voice, 'done');
+  assert.equal(reply.textContent, 'Done, the living room lights are off.');
+  assert.equal(runs.unsub, true, 'pipeline subscription closed');
+  // the next question continues the same conversation
+  c.voiceStop();
+  assert.equal(stage.dataset.voice, undefined);
+  assert.equal(line.hidden, true);
+  c.startAssist(); await tick(); await tick();
+  assert.equal(runs[1].conversation_id, 'conv1');
+});
+
+test('Orb only: tapping the orb stops at once; a chosen assistant is passed as pipeline', async () => {
+  const {c, run, runs, stage} = voiceCard();
+  c.uiPrefs = () => ({orb_assist:'01gpt'});
+  await c.assistPipelines(); await tick();
+  c.startAssist(); await tick(); await tick();
+  assert.equal(runs[0].pipeline, '01gpt');
+  const orbBtn = {dataset:{act:'orb'}, disabled:false, closest: () => null, classList:{contains:() => false}};
+  c.click({target:{closest: s => s === 'button' ? orbBtn : null}, preventDefault(){}, stopPropagation(){}});
+  assert.equal(c.voice, null, 'stopped');
+  assert.equal(stage.dataset.voice, undefined);
+  assert.equal(runs.unsub, true);
+  assert.equal(run('globalThis.__micStopped'), true);
+});
+
+test('Orb only: no microphone permission → HA Assist window instead; errors are shown briefly', async () => {
+  const denied = voiceCard({mic:'denied'});
+  denied.c.startAssist(); await tick(); await tick();
+  assert.equal(assistEvents(denied.events).length, 1, 'falls back to the HA window');
+  assert.equal(denied.c.voice, null);
+  const {c, emit, stage, reply} = voiceCard();
+  c.startAssist(); await tick(); await tick();
+  emit({type:'error', data:{code:'stt-no-text-recognized', message:'No text recognized'}});
+  assert.equal(stage.dataset.voice, 'done');
+  assert.equal(reply.textContent, 'I didn’t hear anything.');
+});

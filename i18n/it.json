@@ -1776,7 +1776,15 @@
     "Przytrzymaj kulę": "Tieni premuta la sfera",
     "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "Tenendo premuta la sfera si apre Assist di Home Assistant con il microfono attivo. Su un computer: clic destro sulla sfera. Gli assistenti si configurano in HA: Impostazioni → Assistenti vocali.",
     "Asystent domyślny": "Assistente predefinito",
-    "Przytrzymaj kulę, aby mówić do Asystenta": "Tieni premuta la sfera per parlare con Assist"
+    "Przytrzymaj kulę, aby mówić do Asystenta": "Tieni premuta la sfera per parlare con Assist",
+    "Jak odpowiada": "Come risponde",
+    "Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.": "Sfera: la sfera ascolta da sola, pulsa mentre parli e risponde a voce, senza finestra. Finestra di Home Assistant: Assist di HA.",
+    "Kula": "Sfera",
+    "Okno Home Assistanta": "Finestra di Home Assistant",
+    "Słucham…": "Ti ascolto…",
+    "Myślę…": "Ci penso…",
+    "Asystent nie odpowiada.": "L’assistente non risponde.",
+    "Nic nie usłyszałam.": "Non ho sentito nulla."
   },
   "demo": {
     "Sufit": "Plafoniera",

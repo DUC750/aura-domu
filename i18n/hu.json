@@ -1776,7 +1776,15 @@
     "Przytrzymaj kulę": "Gömb nyomva tartása",
     "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "A gömb nyomva tartása megnyitja a Home Assistant Assistot bekapcsolt mikrofonnal. Számítógépen: jobb kattintás a gömbön. Az asszisztenseket a HA-ban állíthatod be: Beállítások → Hangasszisztensek.",
     "Asystent domyślny": "Alapértelmezett asszisztens",
-    "Przytrzymaj kulę, aby mówić do Asystenta": "Tartsd nyomva a gömböt, hogy beszélj az Assisttal"
+    "Przytrzymaj kulę, aby mówić do Asystenta": "Tartsd nyomva a gömböt, hogy beszélj az Assisttal",
+    "Jak odpowiada": "Hogyan válaszol",
+    "Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.": "Gömb: a gömb maga figyel, lüktet, amíg beszélsz, és hangosan válaszol, ablak nélkül. Home Assistant-ablak: Assist a HA-ból.",
+    "Kula": "Gömb",
+    "Okno Home Assistanta": "Home Assistant-ablak",
+    "Słucham…": "Figyelek…",
+    "Myślę…": "Gondolkodom…",
+    "Asystent nie odpowiada.": "Az asszisztens nem válaszol.",
+    "Nic nie usłyszałam.": "Nem hallottam semmit."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

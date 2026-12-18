@@ -1776,7 +1776,15 @@
     "Przytrzymaj kulę": "Bol ingedrukt houden",
     "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "De bol ingedrukt houden opent Home Assistant Assist met de microfoon aan. Op een computer: rechtsklik op de bol. Assistenten stel je in HA in: Instellingen → Spraakassistenten.",
     "Asystent domyślny": "Standaardassistent",
-    "Przytrzymaj kulę, aby mówić do Asystenta": "Houd de bol ingedrukt om met Assist te praten"
+    "Przytrzymaj kulę, aby mówić do Asystenta": "Houd de bol ingedrukt om met Assist te praten",
+    "Jak odpowiada": "Hoe het antwoordt",
+    "Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.": "Bol: de bol luistert zelf, pulseert terwijl je praat en antwoordt hardop, zonder venster. Home Assistant-venster: Assist van HA.",
+    "Kula": "Bol",
+    "Okno Home Assistanta": "Home Assistant-venster",
+    "Słucham…": "Ik luister…",
+    "Myślę…": "Even denken…",
+    "Asystent nie odpowiada.": "De assistent reageert niet.",
+    "Nic nie usłyszałam.": "Ik heb niets gehoord."
   },
   "demo": {
     "Sufit": "Plafondlamp",

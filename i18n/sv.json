@@ -1741,7 +1741,15 @@
     "Przytrzymaj kulę": "Håll in klotet",
     "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "Håll in klotet för att öppna Home Assistant Assist med mikrofonen på. På en dator: högerklicka på klotet. Assistenter ställer du in i HA: Inställningar → Röstassistenter.",
     "Asystent domyślny": "Standardassistent",
-    "Przytrzymaj kulę, aby mówić do Asystenta": "Håll in klotet för att prata med Assist"
+    "Przytrzymaj kulę, aby mówić do Asystenta": "Håll in klotet för att prata med Assist",
+    "Jak odpowiada": "Hur den svarar",
+    "Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.": "Klot: klotet lyssnar själv, pulserar medan du pratar och svarar högt, utan fönster. Home Assistant-fönster: Assist från HA.",
+    "Kula": "Klot",
+    "Okno Home Assistanta": "Home Assistant-fönster",
+    "Słucham…": "Jag lyssnar…",
+    "Myślę…": "Jag tänker…",
+    "Asystent nie odpowiada.": "Assistenten svarar inte.",
+    "Nic nie usłyszałam.": "Jag hörde ingenting."
   },
   "countries": {
     "Australia": "Australien",

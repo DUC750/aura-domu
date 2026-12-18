@@ -1776,7 +1776,15 @@
     "Przytrzymaj kulę": "Κράτησε πατημένη τη σφαίρα",
     "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "Κρατώντας πατημένη τη σφαίρα ανοίγει το Assist του Home Assistant με ενεργό μικρόφωνο. Σε υπολογιστή: δεξί κλικ στη σφαίρα. Τους βοηθούς τους ρυθμίζεις στο HA: Ρυθμίσεις → Φωνητικοί βοηθοί.",
     "Asystent domyślny": "Προεπιλεγμένος βοηθός",
-    "Przytrzymaj kulę, aby mówić do Asystenta": "Κράτησε πατημένη τη σφαίρα για να μιλήσεις στο Assist"
+    "Przytrzymaj kulę, aby mówić do Asystenta": "Κράτησε πατημένη τη σφαίρα για να μιλήσεις στο Assist",
+    "Jak odpowiada": "Πώς απαντά",
+    "Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.": "Σφαίρα: η σφαίρα ακούει μόνη της, πάλλεται όσο μιλάς και απαντά φωναχτά, χωρίς παράθυρο. Παράθυρο Home Assistant: Assist του HA.",
+    "Kula": "Σφαίρα",
+    "Okno Home Assistanta": "Παράθυρο Home Assistant",
+    "Słucham…": "Ακούω…",
+    "Myślę…": "Σκέφτομαι…",
+    "Asystent nie odpowiada.": "Ο βοηθός δεν απαντά.",
+    "Nic nie usłyszałam.": "Δεν άκουσα τίποτα."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

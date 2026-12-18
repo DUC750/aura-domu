@@ -1776,7 +1776,15 @@
     "Przytrzymaj kulę": "Hold kuglen nede",
     "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "Når du holder kuglen nede, åbner Home Assistant Assist med mikrofonen tændt. På en computer: højreklik på kuglen. Assistenter sætter du op i HA: Indstillinger → Stemmeassistenter.",
     "Asystent domyślny": "Standardassistent",
-    "Przytrzymaj kulę, aby mówić do Asystenta": "Hold kuglen nede for at tale med Assist"
+    "Przytrzymaj kulę, aby mówić do Asystenta": "Hold kuglen nede for at tale med Assist",
+    "Jak odpowiada": "Hvordan den svarer",
+    "Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.": "Kugle: kuglen lytter selv, pulserer mens du taler, og svarer højt, uden vindue. Home Assistant-vindue: Assist fra HA.",
+    "Kula": "Kugle",
+    "Okno Home Assistanta": "Home Assistant-vindue",
+    "Słucham…": "Jeg lytter…",
+    "Myślę…": "Jeg tænker…",
+    "Asystent nie odpowiada.": "Assistenten svarer ikke.",
+    "Nic nie usłyszałam.": "Jeg hørte ingenting."
   },
   "demo": {
     "Sufit": "Loftlys",

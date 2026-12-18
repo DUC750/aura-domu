@@ -1780,7 +1780,15 @@
     "Przytrzymaj kulę": "Podržet kouli",
     "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "Podržením koule se otevře Assist z Home Assistantu se zapnutým mikrofonem. Na počítači: pravé tlačítko myši na kouli. Asistenty nastavíte v HA: Nastavení → Hlasoví asistenti.",
     "Asystent domyślny": "Výchozí asistent",
-    "Przytrzymaj kulę, aby mówić do Asystenta": "Podržte kouli a mluvte s Assistem"
+    "Przytrzymaj kulę, aby mówić do Asystenta": "Podržte kouli a mluvte s Assistem",
+    "Jak odpowiada": "Jak odpovídá",
+    "Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.": "Koule: koule sama poslouchá, pulzuje, když mluvíte, a odpovídá nahlas, bez okna. Okno Home Assistantu: Assist z HA.",
+    "Kula": "Koule",
+    "Okno Home Assistanta": "Okno Home Assistantu",
+    "Słucham…": "Poslouchám…",
+    "Myślę…": "Přemýšlím…",
+    "Asystent nie odpowiada.": "Asistent neodpovídá.",
+    "Nic nie usłyszałam.": "Nic jsem neslyšela."
   },
   "demo": {
     "Sufit": "Stropní světlo",

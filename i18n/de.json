@@ -1776,7 +1776,15 @@
     "Przytrzymaj kulę": "Kugel gedrückt halten",
     "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "Wenn du die Kugel gedrückt hältst, öffnet sich Home Assistant Assist mit eingeschaltetem Mikrofon. Am Computer: Rechtsklick auf die Kugel. Assistenten richtest du in HA ein: Einstellungen → Sprachassistenten.",
     "Asystent domyślny": "Standardassistent",
-    "Przytrzymaj kulę, aby mówić do Asystenta": "Kugel gedrückt halten, um mit Assist zu sprechen"
+    "Przytrzymaj kulę, aby mówić do Asystenta": "Kugel gedrückt halten, um mit Assist zu sprechen",
+    "Jak odpowiada": "Wie sie antwortet",
+    "Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.": "Kugel: Die Kugel hört selbst zu, pulsiert, während du sprichst, und antwortet laut, ohne Fenster. Home-Assistant-Fenster: Assist von HA.",
+    "Kula": "Kugel",
+    "Okno Home Assistanta": "Home-Assistant-Fenster",
+    "Słucham…": "Ich höre zu…",
+    "Myślę…": "Ich denke nach…",
+    "Asystent nie odpowiada.": "Der Assistent antwortet nicht.",
+    "Nic nie usłyszałam.": "Ich habe nichts gehört."
   },
   "demo": {
     "Sufit": "Deckenlicht",

@@ -263,6 +263,21 @@ button.state-chip{cursor:pointer;font:inherit;font-size:11px;min-height:28px}
 .stage[data-mood=alert] .orb{outline:1px solid var(--bad);outline-offset:12px}
 .stage[data-mood=night] .orb{filter:brightness(.82) saturate(.7)}
 .stage[data-awake=true] .orb{--orb-x:-83%;--orb-y:38%;--orb-size:.24;animation:glow 2s ease-in-out infinite;outline:1px solid var(--signal);outline-offset:12px}
+.stage[data-voice] .orb{--orb-x:0;--orb-y:-26%;--orb-size:.92;scale:calc(1 + var(--voice,0) * .14);transition:transform .9s cubic-bezier(.19,1,.22,1),filter .5s,background 1.2s,scale .09s linear,outline-offset .09s linear;outline:2px solid hsl(var(--orb-hue) 80% 62% / .55);outline-offset:calc(10px + var(--voice,0) * 22px)}
+.stage[data-voice=think] .orb{animation:float var(--orb-tempo) ease-in-out infinite,vthink 1.6s ease-in-out infinite;outline-style:dashed}
+.stage[data-voice=speak] .orb{outline-color:var(--signal)}
+.stage[data-voice=done] .orb{outline-color:transparent;scale:1}
+.stage[data-voice] :is(.orbit,.orbit-halo,.orb-contact){translate:0 -13%;transition:translate .9s cubic-bezier(.19,1,.22,1)}
+.stage[data-voice] .orb-caption{opacity:0}
+@keyframes vthink{50%{filter:brightness(1.12) saturate(1.25)}}
+.voice-line{position:absolute;left:47%;right:3%;bottom:52px;margin:0 auto;max-width:460px;display:grid;gap:3px;justify-items:center;text-align:center;padding:8px 16px 9px;border-radius:18px;background:#ffffffc7;box-shadow:0 8px 24px -14px #0004;backdrop-filter:blur(8px);pointer-events:none;z-index:4}
+.aura[data-theme=dark] .voice-line{background:#16191dcc;box-shadow:0 8px 24px -12px #000a}
+@media(max-width:730px){.voice-line{left:3%;right:3%;bottom:50px}}
+.voice-line[hidden]{display:none}
+.voice-line .vl-heard{font-size:13px;color:var(--muted);font-style:italic}
+.voice-line .vl-reply{font-size:15px;line-height:1.35;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.voice-line.err .vl-reply{color:var(--bad)}
+@media(prefers-reduced-motion:reduce){.stage[data-voice] .orb{scale:1;outline-offset:12px}.stage[data-voice=think] .orb{animation:none}}
 .orb-caption{position:absolute;bottom:55px;left:0;right:0;text-align:center;color:var(--muted);font-size:11px;letter-spacing:.06em;pointer-events:none;transition:opacity .3s}
 .stage[data-mood=alert] .orb-caption{color:var(--bad);font-weight:600}
 .stage[data-awake=true] .orb-caption{opacity:0}
@@ -2029,7 +2044,7 @@ const EN = {
   'brak połączenia':'offline','grzeje – kocioł pracuje':'heating – boiler on','grzeje – pompa ciepła pracuje':'heating – heat pump on','zawór {v}otwarty – czeka na pompę ciepła':'valve {v}open – waiting for the heat pump','temperatura osiągnięta':'temperature reached','zawór {v}otwarty – grzeje':'valve {v}open – heating','zawór {v}otwarty – czeka na kocioł':'valve {v}open – waiting for the boiler','zawór zamknięty':'valve closed',
   'Komfort':'Comfort','Przeciwmrozowy':'Frost','termostat główny':'main thermostat','Auto: {s} wraca do swojego harmonogramu. Pokoje bez zmian.':'Auto: {s} returns to its own schedule. Rooms unchanged.','Komfort: {s} {a}°, pozostałe pokoje {b}°.':'Comfort: {s} {a}°, other rooms {b}°.',
   'Eco: {s} oszczędnie, pozostałe pokoje {b}°.':'Eco: {s} economy, other rooms {b}°.','Boost: wszystkie pokoje +{b}° od obecnej zadanej, bez automatycznego powrotu.':'Boost: all rooms +{b}° above their current target, no automatic return.',
-  '{m} ustawiony':'{m} set','Termostat nie przyjął zmiany.':'The thermostat rejected the change.','Termostat':'Thermostat','Wyłączone':'Off','Asystent głosowy':'Voice assistant','Przytrzymaj kulę':'Hold the orb','Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.':'Holding the orb opens Home Assistant Assist with the microphone on. On a computer: right-click the orb. Assistants are set up in HA: Settings → Voice assistants.','Asystent domyślny':'Default assistant','Przytrzymaj kulę, aby mówić do Asystenta':'Hold the orb to talk to Assist','instalacja na żywo':'live system','Kocioł':'Boiler','Czuwa':'Standby','Żądanie ciepła':'Heat demand','TAK – grzeje':'YES – heating','Nie – czuwa':'No – standby',
+  '{m} ustawiony':'{m} set','Termostat nie przyjął zmiany.':'The thermostat rejected the change.','Termostat':'Thermostat','Wyłączone':'Off','Asystent głosowy':'Voice assistant','Przytrzymaj kulę':'Hold the orb','Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.':'Holding the orb opens Home Assistant Assist with the microphone on. On a computer: right-click the orb. Assistants are set up in HA: Settings → Voice assistants.','Asystent domyślny':'Default assistant','Jak odpowiada':'How it answers','Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.':'Orb: the orb itself listens, pulses while you talk and answers out loud, without a window. Home Assistant window: Assist from HA.','Kula':'Orb','Okno Home Assistanta':'Home Assistant window','Słucham…':'Listening…','Myślę…':'Thinking…','Asystent nie odpowiada.':'The assistant is not responding.','Nic nie usłyszałam.':'I didn’t hear anything.','Przytrzymaj kulę, aby mówić do Asystenta':'Hold the orb to talk to Assist','instalacja na żywo':'live system','Kocioł':'Boiler','Czuwa':'Standby','Żądanie ciepła':'Heat demand','TAK – grzeje':'YES – heating','Nie – czuwa':'No – standby',
   'Część centralnego ogrzewania':'Part of central heating',
   'Aktywne obiegi':'Active circuits','Pompa obiegowa':'Circulation pump','pracuje':'running','stop':'stopped','grzejnik':'radiator','Podłogówka':'Floor heating','włączona':'on','wył.':'off','Dodaj pokoje w „heating_page → rooms”.':'Add rooms under “heating_page → rooms”.',
   'Pompa ciepła':'Heat pump','Stan pracy':'Operating state','Modulacja':'Modulation','Temperatura zasilania':'Flow temperature','Temperatura powrotu':'Return temperature','Zadana temperatura zasilania':'Flow target','Ciepła woda':'Hot water','Ciepło dziś':'Heat today','Wydajność (COP)':'Efficiency (COP)','Odszranianie':'Defrost','Grzałka elektryczna':'Electric backup heater','Usterka':'Fault','aktywne':'active','nie':'no','COP dziś (wyliczony)':'COP today (calculated)','według pompy ciepła':'from the heat pump','Praca pompy ciepła dziś':'Heat pump runtime today','Nie pokazuj':'Do not show',
@@ -4376,7 +4391,7 @@ class AuraDomu extends HTMLElement {
     // spoczynek animacji: po chwili bez dotyku pętle animacji stają (tablet na ścianie nie liczy klatek całą dobę)
     this.onActivity ||= () => { if (!this.idle && Date.now() - (this.lastActivity || 0) < 1500) return; this.lastActivity = Date.now(); this.wake(); };
     this.onVisibility ||= () => {
-      if (document.hidden) { this.stopLiveCameras(true); this.stopHomeCameras(); this.setIdle(true); }
+      if (document.hidden) { this.stopLiveCameras(true); this.stopHomeCameras(); this.voiceStop(); this.setIdle(true); }
       else {
         this.wake();
         if (this.hassRenderTimer != null || ['security','home'].includes(this.ui.page) || this.editing?.type === 'devpop') this.queue();
@@ -4399,6 +4414,7 @@ class AuraDomu extends HTMLElement {
     this.cancelHassRender();
     if (this.padKeys) window.removeEventListener('keydown',this.padKeys);
     this.stopLiveCameras(true);
+    this.voiceStop();
     this.stopHomeCameras();
     this.navLabels?.disconnect();
     this.closePlayer();
@@ -5767,7 +5783,7 @@ class AuraDomu extends HTMLElement {
           <ellipse cx="180" cy="180" rx="158" ry="75" transform="rotate(-32 180 180)" opacity=".66"/><ellipse cx="180" cy="180" rx="157" ry="86" transform="rotate(33 180 180)" opacity=".32"/>
           <g class="ring-calibration"><circle cx="180" cy="180" r="165" stroke-dasharray="1 10" opacity=".78"/><path d="M180 13v16m0 302v17M13 180h16m302 0h17M62 62l13 13m210 210 13 13M298 62l-13 13M75 285l-13 13" opacity=".55"/></g>
           <path class="trace" pathLength="1" d="M180 61a119 119 0 1 1-119 119"/><circle cx="180" cy="61" r="3.5" class="point"/><circle cx="180" cy="319" r="2.1" class="point secondary"/><g id="room-signals"></g>
-        </svg><div class="orb-contact" aria-hidden="true"></div><div class="scene" aria-hidden="true">${signalScenes}</div><button class="orb" data-act="orb" aria-label="${T('Pokaż zdarzenie lub stan domu')}" aria-pressed="false"></button><span class="orb-caption"></span></div>
+        </svg><div class="orb-contact" aria-hidden="true"></div><div class="scene" aria-hidden="true">${signalScenes}</div><button class="orb" data-act="orb" aria-label="${T('Pokaż zdarzenie lub stan domu')}" aria-pressed="false"></button><span class="orb-caption"></span></div><p class="voice-line" aria-live="polite" hidden><span class="vl-heard"></span><span class="vl-reply"></span></p>
         <div class="stage-foot"><span id="stage-weather" class="weather"></span><button data-act="power" class="quiet" hidden>${T('Pobór prądu')}</button><button data-act="close-event" class="quiet" hidden>${T('Zamknij podgląd')}</button></div><button class="close-x" data-act="close-event" aria-label="${T('Zamknij podgląd zdarzenia')}">×</button><span class="signal-progress" aria-hidden="true" hidden></span></div>
         <div class="presets" id="presets" role="group" aria-label="${T('Sceny')}" hidden></div>
         <section class="section" id="notices" aria-labelledby="notices-heading" hidden><div class="section-head"><h2 id="notices-heading">${T('Komunikaty')}</h2><span class="notice-clear-slot"></span></div><div class="notice-list" aria-live="polite"></div></section>
@@ -11042,8 +11058,153 @@ class AuraDomu extends HTMLElement {
   startAssist() {
     const id = this.orbAssist();
     if (!id) return false;
-    this.dispatchEvent(new CustomEvent('hass-action',{bubbles:true,composed:true,detail:{config:{hold_action:{action:'assist',pipeline_id:id,start_listening:true}},action:'hold'}}));
+    if (this.uiPrefs().orb_assist_view === 'ha') this.assistDialog(id);
+    else void this.voiceStart(id);
     return true;
+  }
+  assistDialog(id) {
+    this.dispatchEvent(new CustomEvent('hass-action',{bubbles:true,composed:true,detail:{config:{hold_action:{action:'assist',pipeline_id:id,start_listening:true}},action:'hold'}}));
+  }
+  // „Tylko kula”: kula sama słucha i odpowiada głosem, bez okna. Ta sama droga co Assist w HA: assist_pipeline/run
+  // (mowa → asystent → mowa), dźwięk z mikrofonu idzie gniazdem HA jako ramki binarne z numerem obsługi na początku.
+  // Bez mikrofonu (brak zgody, brak HTTPS) otwiera się okno Assist z HA.
+  async voiceStart(id) {
+    if (this.voice) { this.voiceStop(); return; }
+    const conn = this._hass?.connection, md = globalThis.navigator?.mediaDevices, AC = globalThis.AudioContext || globalThis.webkitAudioContext;
+    if (!conn?.subscribeMessage || !md?.getUserMedia || !AC) { this.assistDialog(id); return; }
+    const v = this.voice = {phase:'listen',heard:'',reply:'',level:0,queue:[],handler:null};
+    this.voiceUi();
+    // kontekst dźwięku jeszcze w geście przytrzymania (Safari wpuszcza dźwięk tylko wtedy)
+    try { v.ctx = new AC(); } catch { v.ctx = null; }
+    try { v.stream = await md.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}); }
+    catch { if (this.voice === v) { this.voiceStop(); this.assistDialog(id); } return; }
+    if (this.voice !== v || !v.ctx) { v.stream.getTracks().forEach(t=>t.stop()); if (this.voice === v) { this.voiceStop(); this.assistDialog(id); } return; }
+    void v.ctx.resume?.();
+    const src = v.ctx.createMediaStreamSource(v.stream);
+    v.proc = v.ctx.createScriptProcessor(2048,1,1);
+    v.proc.onaudioprocess = e => {
+      const f = e.inputBuffer.getChannelData(0), pcm = new Int16Array(f.length);
+      let sum = 0;
+      for (let i = 0; i < f.length; i++) { const x = Math.max(-1,Math.min(1,f[i])); sum += x * x; pcm[i] = x < 0 ? x * 0x8000 : x * 0x7fff; }
+      if (v.phase !== 'listen') return;
+      this.voiceLevel(v,Math.sqrt(sum / f.length) * 7);
+      if (v.handler == null) v.queue.push(pcm); else this.voiceSend(v,pcm);
+    };
+    src.connect(v.proc);
+    v.proc.connect(v.ctx.destination);
+    const run = {type:'assist_pipeline/run',start_stage:'stt',end_stage:'tts',input:{sample_rate:v.ctx.sampleRate}};
+    if (id !== 'preferred') run.pipeline = id;
+    if (this.voiceConv) run.conversation_id = this.voiceConv;
+    try { v.unsub = await conn.subscribeMessage(ev=>this.voiceEvent(v,ev),run); }
+    catch { this.voiceEnd(v,T('Asystent nie odpowiada.')); return; }
+    if (this.voice !== v) { v.unsub?.(); return; }
+    // nikt nic nie mówi: po 12 s kula przestaje słuchać sama
+    v.timer = setTimeout(()=>{ if (v.phase === 'listen') this.voiceMicOff(v); },12000);
+  }
+  voiceSend(v,pcm) {
+    const sock = this._hass?.connection?.socket;
+    if (!sock || v.handler == null) return;
+    sock.binaryType = 'arraybuffer';
+    const data = new Uint8Array(1 + pcm.length * 2);
+    data[0] = v.handler;
+    data.set(new Uint8Array(pcm.buffer),1);
+    sock.send(data);
+  }
+  voiceMicOff(v) {
+    if (v.micOff) return;
+    v.micOff = true;
+    clearTimeout(v.timer);
+    // pusta ramka z samym numerem = koniec nagrania
+    if (v.handler != null) try { this._hass?.connection?.socket?.send(new Uint8Array([v.handler])); } catch {}
+    v.stream?.getTracks().forEach(t=>t.stop());
+    try { v.proc?.disconnect(); } catch {}
+    if (v.phase === 'listen') v.phase = 'think';
+    this.voiceLevel(v,0);
+  }
+  voiceEvent(v,ev) {
+    if (this.voice !== v || !ev) return;
+    const d = ev.data || {};
+    if (ev.type === 'run-start') { v.handler = d.runner_data?.stt_binary_handler_id ?? null; for (const pcm of v.queue.splice(0)) this.voiceSend(v,pcm); }
+    else if (ev.type === 'stt-vad-end') this.voiceMicOff(v);
+    else if (ev.type === 'stt-end') { this.voiceMicOff(v); v.heard = String(d.stt_output?.text || '').trim(); }
+    else if (ev.type === 'intent-progress' && typeof d.chat_log_delta?.content === 'string') v.reply += d.chat_log_delta.content;
+    else if (ev.type === 'intent-end') {
+      const out = d.intent_output || {};
+      v.reply = String(out.response?.speech?.plain?.speech || v.reply || '').trim();
+      if (typeof out.conversation_id === 'string') this.voiceConv = out.conversation_id;
+    }
+    else if (ev.type === 'tts-end') { this.voicePlay(v,d.tts_output?.url); return; }
+    else if (ev.type === 'run-end') { if (!v.audio) this.voiceEnd(v); return; }
+    else if (ev.type === 'error') { this.voiceEnd(v,d.code === 'stt-no-text-recognized' ? T('Nic nie usłyszałam.') : T('Asystent nie odpowiada.')); return; }
+    this.voiceUi();
+  }
+  voicePlay(v,url) {
+    if (this.voice !== v || !url) { this.voiceEnd(v); return; }
+    const audio = v.audio = new Audio(this._hass?.hassUrl ? this._hass.hassUrl(url) : url);
+    v.phase = 'speak';
+    this.voiceUi();
+    // kula pulsuje w rytm odpowiedzi
+    try {
+      if (v.ctx && v.ctx.state !== 'closed') {
+        const an = v.ctx.createAnalyser(), buf = new Uint8Array(512);
+        an.fftSize = 512;
+        v.ctx.createMediaElementSource(audio).connect(an);
+        an.connect(v.ctx.destination);
+        const tick = () => {
+          if (this.voice !== v || v.phase !== 'speak') return;
+          an.getByteTimeDomainData(buf);
+          let sum = 0;
+          for (const b of buf) sum += ((b - 128) / 128) ** 2;
+          this.voiceLevel(v,Math.sqrt(sum / buf.length) * 5);
+          v.raf = requestAnimationFrame(tick);
+        };
+        v.raf = requestAnimationFrame(tick);
+      }
+    } catch {}
+    audio.addEventListener('ended',()=>this.voiceEnd(v));
+    audio.addEventListener('error',()=>this.voiceEnd(v));
+    audio.play()?.catch?.(()=>this.voiceEnd(v));
+  }
+  voiceEnd(v,err) {
+    if (this.voice !== v) return;
+    this.voiceMicOff(v);
+    cancelAnimationFrame(v.raf);
+    if (err) { v.reply = err; v.error = true; }
+    v.phase = 'done';
+    this.voiceLevel(v,0);
+    try { v.unsub?.(); } catch {}
+    v.unsub = null;
+    this.voiceUi();
+    clearTimeout(v.hide);
+    v.hide = setTimeout(()=>{ if (this.voice === v) this.voiceStop(); },v.reply ? 9000 : 1500);
+  }
+  // stuknięcie w kulę w trakcie albo opuszczenie panelu: wszystko od razu stop
+  voiceStop() {
+    const v = this.voice;
+    if (!v) return;
+    this.voice = null;
+    this.voiceMicOff(v);
+    clearTimeout(v.hide);
+    cancelAnimationFrame(v.raf);
+    try { v.unsub?.(); } catch {}
+    try { v.audio?.pause(); } catch {}
+    try { v.ctx?.close(); } catch {}
+    this.voiceUi();
+  }
+  voiceLevel(v,x) {
+    v.level = v.level * .55 + Math.min(1,Math.max(0,x)) * .45;
+    this.$('.stage')?.style.setProperty('--voice',v.level.toFixed(3));
+  }
+  voiceUi() {
+    const stage = this.$('.stage'), line = this.$('.voice-line'), v = this.voice;
+    if (!stage || !line) return;
+    if (v) stage.dataset.voice = v.phase; else delete stage.dataset.voice;
+    line.hidden = !v;
+    if (!v) { stage.style.removeProperty('--voice'); return; }
+    const wait = {listen:T('Słucham…'),think:T('Myślę…')}[v.phase] || '';
+    setText(line.querySelector('.vl-heard'),v.heard ? `„${v.heard}”` : wait);
+    setText(line.querySelector('.vl-reply'),v.reply);
+    line.classList.toggle('err',Boolean(v.error));
   }
   syncOrbAssist() {
     const orb = this.$('.orb[data-act="orb"]'), on = Boolean(this.orbAssist());
@@ -16700,7 +16861,8 @@ class AuraDomu extends HTMLElement {
     const appearance = `${this.renderLanguageSettings()}${this.renderSharedDashboardSettings()}<div class="settings-top${calendarTile ? '' : ' solo'}">${screen}${calendarTile ? `<div class="settings-side">${calendarTile}</div>` : ''}</div>${menuTile}${saverTile}${tabs}`;
     const pipes = this.assistPipelines(), assistVal = this.orbAssist() || 'off';
     const assistTile = `<article class="tile wide-tile"><span class="label">${icon('spark')}${T('Asystent głosowy')}</span><div class="card-body">
-      ${line('Przytrzymaj kulę',T('Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.'),`<div class="modes">${[['off',T('Wyłączone')],['preferred',T('Asystent domyślny')],...pipes.map(p=>[p.id,p.name])].map(([v,l])=>`<button class="preset" data-act="orb-assist" data-val="${escapeHTML(v)}" aria-pressed="${assistVal === v}">${escapeHTML(l)}</button>`).join('')}</div>`)}</div></article>`;
+      ${line('Przytrzymaj kulę',T('Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.'),`<div class="modes">${[['off',T('Wyłączone')],['preferred',T('Asystent domyślny')],...pipes.map(p=>[p.id,p.name])].map(([v,l])=>`<button class="preset" data-act="orb-assist" data-val="${escapeHTML(v)}" aria-pressed="${assistVal === v}">${escapeHTML(l)}</button>`).join('')}</div>`)}
+      ${assistVal === 'off' ? '' : line('Jak odpowiada',T('Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.'),`<div class="modes">${[['orb',T('Kula')],['ha',T('Okno Home Assistanta')]].map(([v,l])=>`<button class="preset" data-act="orb-assist-view" data-val="${v}" aria-pressed="${(this.uiPrefs().orb_assist_view === 'ha' ? 'ha' : 'orb') === v}">${escapeHTML(l)}</button>`).join('')}</div>`)}</div></article>`;
     const homeSec = `${homeTile}${assistTile}${noticeTile}${homeData}${peopleTile}${calsTile}${binsTile}${weatherTile}${roomTile}${this.homeTypeTile()}`;
     const heatingSec = `${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}`;
     const addSecurityAction = this.tabAvailable('security') ? '' : this.securityActionAddButton();
@@ -18058,6 +18220,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'bin-today') this.setPrefs(q=>{ q.ui.bins_today_until = button.dataset.val; });
     if (act === 'air-station' && ['air_station','air_station2'].includes(button.dataset.key)) this.setPrefs(q=>{ if (button.dataset.val) q.ui[button.dataset.key] = button.dataset.val; else delete q.ui[button.dataset.key]; });
     if (act === 'cost-lag') this.setPrefs(q=>{ if (button.dataset.val === 'true') q.energy.cost_lag = true; else delete q.energy.cost_lag; });
+    if (act === 'orb-assist-view' && ['orb','ha'].includes(button.dataset.val)) { const v = button.dataset.val; this.setPrefs(q=>{ if (v === 'orb') delete q.ui.orb_assist_view; else q.ui.orb_assist_view = v; }); return; }
     if (act === 'orb-assist' && typeof button.dataset.val === 'string') { const v = button.dataset.val; this.setPrefs(q=>{ if (v === 'off') delete q.ui.orb_assist; else q.ui.orb_assist = v.slice(0,120); }); return; }
     if (act === 'ui-flag' && ['persons_address','persons_map','bins_tab','bins_in_events','pets_hidden','pollen_web','home_weather_details'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
     if ((act === 'ui-move' || act === 'ui-del') && button.dataset.key === 'home_rooms') {
@@ -18163,6 +18326,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'energy-del') { const key = button.dataset.key, eid = button.dataset.id; this.setPrefs(p=>{ const rest = strList(p.energy[key]).filter(x=>x !== eid); if (rest.length) p.energy[key] = rest; else delete p.energy[key]; }); }
     if (act === 'pv-forecast') { this.setPrefs(p=>{ if (p.energy.forecast === false) delete p.energy.forecast; else p.energy.forecast = false; }); }
     if (act === 'energy-flip') { const eid = button.dataset.id; this.setPrefs(p=>{ const now = strList(p.energy.invert), on = now.includes(eid); const next = on ? now.filter(x=>x !== eid) : [...now,eid].slice(-10); if (next.length) p.energy.invert = next; else delete p.energy.invert; }); }
+    if (act === 'orb' && this.voice) { this.voiceStop(); return; }
     if (act === 'orb' && this.bloomTap()) { if (this.ui.event) this.showEvent(null); return; }
     if (act === 'orb') this.ui.event ? this.showEvent(null) : this.showEvent(this.events[0] || {title:T('Stan domu'),text:this.snapshot.brief,kind:'status'});
     if (act === 'power' && this.snapshot.power) this.showEvent({text:T('Chwilowy pobór mocy domu'),kind:'energy',livePower:true});
