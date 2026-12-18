@@ -546,6 +546,10 @@
       "vacuum-card-338.test.mjs",
       "air-quality-236.test.mjs",
       "tester-notes.test.mjs"
+    ],
+    "0.19.76 PRs #344-#345 (#289 #316 #319 #323 and columns on other tabs)": [
+      "issues-0.19.76.test.mjs",
+      "orb-assist-289.test.mjs"
     ]
   },
   "translationKeys": [
@@ -754,6 +758,13 @@
     "Rozwiń wszystko",
     "Zwiń wszystko",
     "Wskaźnik na kafelku pokoju",
-    "Kosz pełny"
+    "Kosz pełny",
+    "Kolumny na pozostałych zakładkach",
+    "Rozmiar kart „Teraz”",
+    "Kompaktowy",
+    "Odświeżanie migawek kamer",
+    "Brak odczytu ze źródła gazu",
+    "Asystent głosowy",
+    "Przytrzymaj kulę"
   ]
 }

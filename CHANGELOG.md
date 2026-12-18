@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.19.76
+
+- PL: **Asystent głosowy pod kulą (#289):** w *Ustawienia → Dom → Asystent głosowy* można włączyć rozmowę z asystentem HA po przytrzymaniu kuli (albo prawym kliku na komputerze; domyślnie wyłączone). Kula może słuchać, pulsować i odpowiadać głosem (także wybranym głosem TTS) albo otworzyć okno Assist z Home Assistanta.
+- EN: **Voice assistant on the orb (#289):** in *Settings → Home → Voice assistant* you can enable talking to your HA voice assistant by holding the orb (or right-clicking on a computer; off by default). The orb can listen, pulse and answer aloud (including a chosen TTS voice) or open Home Assistant's Assist dialog.
+- PL: **Kolumny na pozostałych zakładkach i kompaktowe karty „Teraz” (#323):** w *Ustawienia → Wygląd → Ten ekran* dodano osobny wybór liczby kolumn (Automatycznie / 3 / 4 / 5) dla pozostałych zakładek na szerokim ekranie, a w *Ustawienia → Dom → Karty na Domu* opcjonalny rozmiar *Kompaktowy* dla kart „Teraz”.
+- EN: **Columns on other tabs and compact “Now” cards (#323):** *Settings → Appearance → This screen* adds a separate column count (Automatic / 3 / 4 / 5) for other tabs on wide screens, and *Settings → Home → Home screen cards* adds an optional *Compact* size for “Now” cards.
+- PL: **Kamery w pokojach i „Gaz dziś” (#319, #316):** czas odświeżania migawek kamer w pokojach można ustawić w *Ustawienia → Pokoje i piętra* (10 s / 30 s / 60 s) oraz w YAML (`camera_refresh`, `refresh` per kamera). Kafelek „Gaz dziś” pokazuje podpowiedź przy braku odczytu, obsługuje `energy_page.gas_today_m3`, a w README dodano tabelę wbudowanych pól urządzeń.
+- EN: **Room cameras and “Gas today” (#319, #316):** room camera snapshot refresh can be set in *Settings → Rooms and floors* (10 s / 30 s / 60 s) and in YAML (`camera_refresh`, per-camera `refresh`). “Gas today” shows a hint when no reading is available, supports `energy_page.gas_today_m3`, and the README lists built-in device fields.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.75
 
 - PL: **Kamera na żywo na Ochronie (#68, #318):** po włączeniu kamer na żywo zakładka Ochrona odtwarza jedną widoczną kamerę we wbudowanym odtwarzaczu Home Assistanta, pokazuje migawkę do czasu startu obrazu i wraca do niej przy błędzie lub opuszczeniu widoku. W README doprecyzowano też, kiedy zatrzymuje się strumień kamery na Domu na tabletach ściennych.
