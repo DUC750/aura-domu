@@ -13,11 +13,12 @@ const AURA_CSS = `
 .settings-shortcut svg{width:18px;height:18px}
 .settings-shortcut[aria-current=page]{background:var(--concave);box-shadow:var(--sunken-sm);color:var(--accent)}
 /* Suche in den Einstellungen: filtert Kacheln und Zeilen nach Stichwort */
-.settings-search{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0 0 16px;max-width:520px}
-.settings-search label{position:relative;display:block}
+.settings-search{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;max-width:520px}
+.settings-search label{position:relative;display:block;flex:1 1 200px;min-width:0}
+.settings-search [data-act="settings-fold-all"][hidden]{display:none}
 .settings-search svg{position:absolute;inset-inline-start:13px;top:50%;width:16px;height:16px;margin-top:-8px;color:var(--muted);pointer-events:none}
 .settings-search .set-search{padding-inline-start:38px}
-.settings-search .set-empty{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;max-width:none}
+.settings-search .set-empty{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;max-width:none}
 .settings-search .set-empty[hidden]{display:none}
 .settings-layout.searching :is(.settings-top,.settings-side,.settings-bottom){display:contents}
 .settings-layout .search-miss{display:none!important}
@@ -2069,6 +2070,7 @@ const EN = {
   'To nie jest samochód':'Not a car','To jest samochód':'This is a car','Strumień kamery':'Camera stream','Przywróć automat':'Reset to automatic','Szczegóły w Home Assistant':'Details in Home Assistant',
   'Rozpoznane: {k}':'Detected: {k}','„{n}” wygląda na lampę. Pokazać jako światło?':'“{n}” looks like a lamp. Show it as a light?','Pokazane jako światło. Zmienisz to w „Dostosuj”.':'Shown as a light. You can change this under “Customise”.','Przywrócono ustawienia automatyczne.':'Automatic settings restored.',
   'Urządzenia w Aura':'Devices in Aura','Wyszukaj urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. W pokoju to samo zrobisz przyciskiem „Dostosuj”.':'Search for a device to hide it or change its name, category or room. In a room, use the Customise button.',
+  'Rozwiń wszystko':'Expand all','Zwiń wszystko':'Collapse all',
   'Szukaj urządzenia…':'Search devices…','Szukaj w ustawieniach…':'Search settings…','Nie ma takiego ustawienia.':'No matching setting.','Szukaj wśród urządzeń':'Search devices instead','Zmienione':'Changed','Ukryte':'Hidden','Do sprawdzenia':'To check',
   'ukryte':'hidden','nazwa':'name','kategoria':'category','samochód':'car',
   'Nic tu jeszcze nie zmieniono.':'Nothing changed yet.','Brak ukrytych urządzeń.':'No hidden devices.','Nic do sprawdzenia.':'Nothing to check.','{n} więcej — zawęź wyszukiwanie':'{n} more — refine the search','Zapis':'Saved in','Twoje konto HA · wszystkie Twoje urządzenia':'Your HA account · all your devices','Tylko ta przeglądarka':'This browser only','Twoje zmiany':'Your changes','Domyślne dla domu':'Home defaults',
@@ -2296,7 +2298,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"cs","name":"Čeština","filename":"language-cs-9010fe7cd4c6c8cf.json","checksum":"9010fe7cd4c6c8cff91edaaa6ea2131730f5f732e04748c55db14e94bcc5b2d1"},{"code":"da","name":"Dansk","filename":"language-da-b2232fb44186bb24.json","checksum":"b2232fb44186bb24a5e32c18caa3ca3066af4cb3d261791ad1d68f91ee5063b6"},{"code":"de","name":"Deutsch","filename":"language-de-efaf9242c50b8b44.json","checksum":"efaf9242c50b8b44548e34bac89107169c10aea66f0a286835c465627b414cff"},{"code":"el","name":"Ελληνικά","filename":"language-el-4e25a0688de5ba39.json","checksum":"4e25a0688de5ba39a3599852a098d1959eb365be57cad99fce261469106de924"},{"code":"es","name":"Español","filename":"language-es-d9f289f35108aa28.json","checksum":"d9f289f35108aa282fb8548269c5cbe033e5513e62b0b84328290c17d39d62bc"},{"code":"fr","name":"Français","filename":"language-fr-cafd1c9eb792f99d.json","checksum":"cafd1c9eb792f99ddba9243c0630824b79994406e376d259b54829475cc82909"},{"code":"hu","name":"Magyar","filename":"language-hu-c4f6eea23d2bb909.json","checksum":"c4f6eea23d2bb909680d6b0c39ab1fb5ef1e21f035d867d8c5fa607f081d02e8"},{"code":"it","name":"Italiano","filename":"language-it-d32c76492d3d21bb.json","checksum":"d32c76492d3d21bb81ffba698549ec9ee5ad5df8fa0604343e48232d497b15fb"},{"code":"nl","name":"Nederlands","filename":"language-nl-5284991d100ee8fc.json","checksum":"5284991d100ee8fc570f343dff2d167326aa53b9600312a892ad436386661e26"},{"code":"pt","name":"Português","filename":"language-pt-eaba8a9d8b965e7c.json","checksum":"eaba8a9d8b965e7c9ca5b59c19b1706b19fe5e33bddeecdfd73d70724ac15bb8"},{"code":"ro","name":"Română","filename":"language-ro-fe890dd5c0730ea1.json","checksum":"fe890dd5c0730ea1651e35852c67bdf46e828a866ff5195af02956489922ca18"},{"code":"ru","name":"Русский","filename":"language-ru-9e4ebfc28eb2848d.json","checksum":"9e4ebfc28eb2848d26bf07b1b0bff819de1596fd672dc97a0526087de88b9e85"},{"code":"sk","name":"Slovenčina","filename":"language-sk-8f14a63c9ccd3a44.json","checksum":"8f14a63c9ccd3a4449a3eeb43141b79771273cf5933c3b738cc0fbe0c85acb3c"},{"code":"sv","name":"Svenska","filename":"language-sv-1438e34025200971.json","checksum":"1438e34025200971ba802c95426fb551a75f19aff29e83246fcc04409f479522"},{"code":"th","name":"ไทย","filename":"language-th-6ade71401139fe7b.json","checksum":"6ade71401139fe7b11b466e9c2bd4d298a773f49587f53ae35f51c7815580302"},{"code":"uk","name":"Українська","filename":"language-uk-461f9fb86b36c429.json","checksum":"461f9fb86b36c429b45adc4a9a6c726f1909626f5de695d8d368c41ef200f0bc"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"cs","name":"Čeština","filename":"language-cs-7857ca9a267b919d.json","checksum":"7857ca9a267b919d3d93b40a66cda9c604b5def56b0e632b0c016fa9c9c36945"},{"code":"da","name":"Dansk","filename":"language-da-1845ce640e847592.json","checksum":"1845ce640e8475926be92da57053e5679f3a9190fff75556645dab870c54c40e"},{"code":"de","name":"Deutsch","filename":"language-de-26a6236f80252ea0.json","checksum":"26a6236f80252ea023e8ece03a68badd446a8085c1a051f6464999847f86ee18"},{"code":"el","name":"Ελληνικά","filename":"language-el-330d9874de194c38.json","checksum":"330d9874de194c384201ad5d8b2b46c62bf607e5f4301678f7680f6a649618ce"},{"code":"es","name":"Español","filename":"language-es-c43bdbc4d0d48ede.json","checksum":"c43bdbc4d0d48ede144245dda1f92f8cdebf2dda098220dd17a2692435b550f0"},{"code":"fr","name":"Français","filename":"language-fr-0804ac14bd4e8ead.json","checksum":"0804ac14bd4e8ead3aff6f017b3fce2e68d200b007c96fe7fe878eef1ceb1108"},{"code":"hu","name":"Magyar","filename":"language-hu-0aec7bbe664b2252.json","checksum":"0aec7bbe664b2252f3c6ecbd6520f26bb9b00b06afcf9b3ff3f4a41b15d1a2a9"},{"code":"it","name":"Italiano","filename":"language-it-765ed8757cbf9f0e.json","checksum":"765ed8757cbf9f0ea050843b44e4fb432d81dcedc2d5ad8c88d36a4a70ab6142"},{"code":"nl","name":"Nederlands","filename":"language-nl-cd4e077df0d514e0.json","checksum":"cd4e077df0d514e0e6c3214776a170b46da718134700a7ffa61b982cd4a65a35"},{"code":"pt","name":"Português","filename":"language-pt-0895de8efd398051.json","checksum":"0895de8efd398051e9da92343d1f3da74af70bbd13679a06d849e4e2d4528b41"},{"code":"ro","name":"Română","filename":"language-ro-d66be77eb5d5cd59.json","checksum":"d66be77eb5d5cd599ab7e5a7a9e31798672ac8b0cb21292f53a28cc1c5b1fd27"},{"code":"ru","name":"Русский","filename":"language-ru-d422ea5206b265ef.json","checksum":"d422ea5206b265efa9cb81fb6c2fb6d3d740f5160589e79cdf1cb0e0d464822a"},{"code":"sk","name":"Slovenčina","filename":"language-sk-4b2c3965c8eaa9dc.json","checksum":"4b2c3965c8eaa9dc8460b56d28fe167e0b9d6c0b5b2646d688c2f0c3920672b5"},{"code":"sv","name":"Svenska","filename":"language-sv-9478df23f047d587.json","checksum":"9478df23f047d587c9a979858eecf5fb75c6082bc75c39db899acda26cc510d7"},{"code":"th","name":"ไทย","filename":"language-th-817587eb5f96f18b.json","checksum":"817587eb5f96f18b3a98245e6016edfdef93f6479fb2a61b0e7edcea05feb73f"},{"code":"uk","name":"Українська","filename":"language-uk-341f112ef06a37fc.json","checksum":"341f112ef06a37fcb255c6252214a7f5a58077bf3a20828b0358bdfaca24bbaf"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -5758,7 +5760,7 @@ class AuraDomu extends HTMLElement {
       <section id="f1" class="inner" hidden data-hero-size="${this.pageHeroSize('f1')}">${this.pageHeroHeading('f1','Formuła 1')}<div class="heat-top" id="f1-pills"></div><div id="f1-body"></div></section>
       <section id="football" class="inner" hidden data-hero-size="${this.pageHeroSize('football')}">${this.pageHeroHeading('football','Piłka nożna')}<div class="heat-top" id="football-pills"></div><div id="football-body"></div></section>
       ${OWN_TABS.map(k=>`<section id="${k}" class="inner own-tab" hidden data-hero-size="${this.pageHeroSize(k)}">${this.pageHeroHeading(k,'Własna zakładka')}<div id="${k}-hero"></div><div id="${k}-body"></div></section>`).join('')}
-      <section id="settings" class="inner" hidden data-hero-size="${this.pageHeroSize('settings')}">${this.pageHeroHeading('settings','Ustawienia')}${pageScene('settings')}<div class="settings-search" role="search"><label>${icon('search')}<input class="ed-input set-search" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="${escapeHTML(T('Szukaj w ustawieniach…'))}" aria-label="${escapeHTML(T('Szukaj w ustawieniach…'))}"></label><p class="note-line set-empty" aria-live="polite" hidden><span>${T('Nie ma takiego ustawienia.')}</span><button class="mini" data-act="set-search-devices">${icon('device')}${T('Szukaj wśród urządzeń')}</button></p></div><div id="settings-body"></div></section>
+      <section id="settings" class="inner" hidden data-hero-size="${this.pageHeroSize('settings')}">${this.pageHeroHeading('settings','Ustawienia')}${pageScene('settings')}<div class="settings-search" role="search"><label>${icon('search')}<input class="ed-input set-search" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="${escapeHTML(T('Szukaj w ustawieniach…'))}" aria-label="${escapeHTML(T('Szukaj w ustawieniach…'))}"></label><button type="button" class="mini" data-act="settings-fold-all" aria-controls="settings-body">${T('Rozwiń wszystko')}</button><p class="note-line set-empty" aria-live="polite" hidden><span>${T('Nie ma takiego ustawienia.')}</span><button class="mini" data-act="set-search-devices">${icon('device')}${T('Szukaj wśród urządzeń')}</button></p></div><div id="settings-body"></div></section>
       <div class="nav-scrim" hidden></div><div class="toast" role="status" hidden></div><dialog class="aura-dialog" aria-label="Aura"></dialog><dialog class="pick-dialog" aria-labelledby="pick-title"></dialog><dialog class="ring-dialog"></dialog><dialog class="demo-dialog"><h2></h2><p></p><form method="dialog"><button class="quiet">${T('Zamknij')}</button></form></dialog>
     </main><div class="saver" hidden></div>`;
     this.root = this.shadowRoot.querySelector('main');
@@ -5833,6 +5835,7 @@ class AuraDomu extends HTMLElement {
       if (!fold?.matches?.('details.settings-fold') || this.setQuery) return;
       const set = this.setOpen || (this.setOpen = new Set());
       if (fold.open) set.add(fold.dataset.fold); else set.delete(fold.dataset.fold);
+      this.updateSettingsFoldButton();
       if (fold.dataset.fold === 'diagnostics') this.renderSetupDiagnostics();
       if (fold.open && this.foldClick === fold.dataset.fold) this.playFoldEnter(fold);
       this.foldClick = null;
@@ -16496,6 +16499,25 @@ class AuraDomu extends HTMLElement {
   }
   // Suche in den Einstellungen: zeigt nur Kacheln (und in langen Kacheln nur Zeilen), deren Text alle Wörter enthält.
   // Sucht im angezeigten Text, also in jeder Sprache; Groß-/Kleinschreibung und Akzente zählen nicht.
+  updateSettingsFoldButton() {
+    const button = this.$('[data-act="settings-fold-all"]');
+    if (!button) return;
+    button.hidden = Boolean(this.setQuery?.trim());
+    const sections = this.shadowRoot.querySelectorAll('#settings-body details.settings-fold');
+    const expanded = sections.length > 0 && [...sections].every(section=>section.open);
+    const label = T(expanded ? 'Zwiń wszystko' : 'Rozwiń wszystko');
+    if (button.textContent !== label) button.textContent = label;
+  }
+
+  toggleAllSettingsSections() {
+    if (this.setQuery?.trim()) return;
+    const sections = [...this.shadowRoot.querySelectorAll('#settings-body details.settings-fold')];
+    const expand = sections.some(section=>!section.open);
+    this.setOpen = new Set(expand ? sections.map(section=>section.dataset.fold) : []);
+    for (const section of sections) section.open = expand;
+    this.updateSettingsFoldButton();
+  }
+
   applySettingsSearch() {
     const body = this.$('#settings-body'), layout = body?.querySelector?.('.settings-layout');
     if (!layout) return;
@@ -16529,6 +16551,7 @@ class AuraDomu extends HTMLElement {
     }
     const empty = this.$('.set-empty');
     if (empty) empty.hidden = !on || found > 0;
+    this.updateSettingsFoldButton();
     this.renderSetupDiagnostics();
   }
 
@@ -17539,6 +17562,7 @@ class AuraDomu extends HTMLElement {
       target?.focus({preventScroll:true});
       return;
     }
+    if (act === 'settings-fold-all') { this.toggleAllSettingsSections(); return; }
     if (act === 'set-search-devices') {
       const q = this.setQuery || '', box = this.$('.set-search');
       this.setQuery = ''; if (box) box.value = '';
