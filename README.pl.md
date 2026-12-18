@@ -519,6 +519,7 @@ To wersja beta — każda uwaga pomaga: [zgłoś błąd albo zaproponuj zmianę]
 Dziękuję osobom, które pomagają ulepszać Aurę domu:
 
 - **Sebastian Plesch** ([@phx2k5](https://github.com/phx2k5)): współtwórca Aury domu. Tworzy nowe funkcje i poprawki w pull requestach na GitHubie, uzupełnia tłumaczenia i zamienia pomysły oraz uwagi użytkowników w konkretne ulepszenia.
+- **[@deku-m](https://github.com/deku-m)**: za znajdowanie błędów, proponowanie ulepszeń oraz dostarczanie poprawek i nowych funkcji w pull requestach na GitHubie.
 - **Michael Dias**: za testowanie Aury, znajdowanie błędów, szczegółowe uwagi i świetne pomysły.
 - **Leszek Koźmiński**: za sugestie, podpowiedzi i pomysły, dzięki którym Aura jest lepsza.
 

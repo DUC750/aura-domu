@@ -519,6 +519,7 @@ This is a beta — every comment helps: [report a bug or suggest a change](../..
 A big thank you to the people who help make Aura domu better:
 
 - **Sebastian Plesch** ([@phx2k5](https://github.com/phx2k5)): co-developer of Aura domu. He builds new features and fixes through pull requests on GitHub, completes the translations, and turns ideas and feedback from users into real improvements.
+- **[@deku-m](https://github.com/deku-m)**: for finding bugs, proposing improvements, and contributing fixes and new features through pull requests on GitHub.
 - **Michael Dias**: for testing Aura domu, finding bugs, and sharing detailed feedback and great ideas.
 - **Leszek Koźmiński**: for suggestions, tips and ideas that made Aura domu better.
 
