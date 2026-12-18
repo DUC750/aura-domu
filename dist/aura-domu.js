@@ -426,6 +426,10 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .room-hit{position:absolute;inset:0;border-radius:inherit;z-index:0}
 .room .label{max-width:calc(100% - 54px)}
 .room .room-presence{display:flex;width:max-content;margin-bottom:4px;padding:3px 6px}
+.room .room-info{max-width:100%}
+.room .room-notice{display:flex;width:max-content;max-width:100%;box-sizing:border-box;margin-top:4px;padding:3px 6px}
+.room-notice svg{flex:none}
+.room-notice span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bulb{position:absolute;top:9px;right:9px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--muted);background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs);transition:color .25s,box-shadow .25s,background .25s}
 .bulb svg{width:19px;height:19px}
 .bulb:hover{color:var(--accent)}
@@ -2159,6 +2163,7 @@ const EN = {
   'Ukryj: {n}':'Hide: {n}',
   'Piętro':'Floor',
   'Pokoje i piętra':'Rooms and floors','Pokaż obecność w pokojach':'Show room presence','Tylko obecność':'Presence only',
+  'Wskaźnik na kafelku pokoju':'Room tile indicator',
   'Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.':'Set the room order and hide rooms or whole floors you don’t need. Saved to your HA account.',
   'Ukryj żarówki z grup świateł':'Hide bulbs that belong to light groups',
   'Grupa zostaje, znikają jej pojedyncze żarówki.':'The group stays, its single bulbs are hidden.',
@@ -2296,7 +2301,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"cs","name":"Čeština","filename":"language-cs-9010fe7cd4c6c8cf.json","checksum":"9010fe7cd4c6c8cff91edaaa6ea2131730f5f732e04748c55db14e94bcc5b2d1"},{"code":"da","name":"Dansk","filename":"language-da-b2232fb44186bb24.json","checksum":"b2232fb44186bb24a5e32c18caa3ca3066af4cb3d261791ad1d68f91ee5063b6"},{"code":"de","name":"Deutsch","filename":"language-de-efaf9242c50b8b44.json","checksum":"efaf9242c50b8b44548e34bac89107169c10aea66f0a286835c465627b414cff"},{"code":"el","name":"Ελληνικά","filename":"language-el-4e25a0688de5ba39.json","checksum":"4e25a0688de5ba39a3599852a098d1959eb365be57cad99fce261469106de924"},{"code":"es","name":"Español","filename":"language-es-d9f289f35108aa28.json","checksum":"d9f289f35108aa282fb8548269c5cbe033e5513e62b0b84328290c17d39d62bc"},{"code":"fr","name":"Français","filename":"language-fr-cafd1c9eb792f99d.json","checksum":"cafd1c9eb792f99ddba9243c0630824b79994406e376d259b54829475cc82909"},{"code":"hu","name":"Magyar","filename":"language-hu-c4f6eea23d2bb909.json","checksum":"c4f6eea23d2bb909680d6b0c39ab1fb5ef1e21f035d867d8c5fa607f081d02e8"},{"code":"it","name":"Italiano","filename":"language-it-d32c76492d3d21bb.json","checksum":"d32c76492d3d21bb81ffba698549ec9ee5ad5df8fa0604343e48232d497b15fb"},{"code":"nl","name":"Nederlands","filename":"language-nl-5284991d100ee8fc.json","checksum":"5284991d100ee8fc570f343dff2d167326aa53b9600312a892ad436386661e26"},{"code":"pt","name":"Português","filename":"language-pt-eaba8a9d8b965e7c.json","checksum":"eaba8a9d8b965e7c9ca5b59c19b1706b19fe5e33bddeecdfd73d70724ac15bb8"},{"code":"ro","name":"Română","filename":"language-ro-fe890dd5c0730ea1.json","checksum":"fe890dd5c0730ea1651e35852c67bdf46e828a866ff5195af02956489922ca18"},{"code":"ru","name":"Русский","filename":"language-ru-9e4ebfc28eb2848d.json","checksum":"9e4ebfc28eb2848d26bf07b1b0bff819de1596fd672dc97a0526087de88b9e85"},{"code":"sk","name":"Slovenčina","filename":"language-sk-8f14a63c9ccd3a44.json","checksum":"8f14a63c9ccd3a4449a3eeb43141b79771273cf5933c3b738cc0fbe0c85acb3c"},{"code":"sv","name":"Svenska","filename":"language-sv-1438e34025200971.json","checksum":"1438e34025200971ba802c95426fb551a75f19aff29e83246fcc04409f479522"},{"code":"th","name":"ไทย","filename":"language-th-6ade71401139fe7b.json","checksum":"6ade71401139fe7b11b466e9c2bd4d298a773f49587f53ae35f51c7815580302"},{"code":"uk","name":"Українська","filename":"language-uk-461f9fb86b36c429.json","checksum":"461f9fb86b36c429b45adc4a9a6c726f1909626f5de695d8d368c41ef200f0bc"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"cs","name":"Čeština","filename":"language-cs-58f0555611384095.json","checksum":"58f0555611384095c5480d7d8bf8c8e38b0faacda254165c139303b474ef6a75"},{"code":"da","name":"Dansk","filename":"language-da-e9a59e330c8bffd7.json","checksum":"e9a59e330c8bffd734bcc9dd1c2fbc333ac50aa5da6c7ae2f08b6fce364597d6"},{"code":"de","name":"Deutsch","filename":"language-de-2e3ea3d74e60634c.json","checksum":"2e3ea3d74e60634c06b1b575503013117c7b544cab746d96b33572bfb5f01f04"},{"code":"el","name":"Ελληνικά","filename":"language-el-bb9b22358fffdc05.json","checksum":"bb9b22358fffdc05e55df08e28dfccc5777e4b85f39b7a6776fd0f9e23ba3602"},{"code":"es","name":"Español","filename":"language-es-a5b833fee9b381dc.json","checksum":"a5b833fee9b381dcc694943ed48ce0a5d507340ddb7608844d6f6e9e66109188"},{"code":"fr","name":"Français","filename":"language-fr-8546d1184e967f3d.json","checksum":"8546d1184e967f3d64b6815dae77bbbc88e14356087a6fdc7f476a2060b759e9"},{"code":"hu","name":"Magyar","filename":"language-hu-3d77372202ca834d.json","checksum":"3d77372202ca834d7ed604472cf04f005a5ebbd18df8d3ffe885266aa08cf467"},{"code":"it","name":"Italiano","filename":"language-it-3b66de920ee6606d.json","checksum":"3b66de920ee6606ddaeb8409c3ce3268432ba0087e59e1fb29e6d7aa808f373e"},{"code":"nl","name":"Nederlands","filename":"language-nl-7ef97a9b18d54305.json","checksum":"7ef97a9b18d54305365b6b3fca115af05ae1c62782a225143208bb74757fc514"},{"code":"pt","name":"Português","filename":"language-pt-f82aa3015a438023.json","checksum":"f82aa3015a438023fb0252cc867f5e462dd405ead5b454817be124cbaec8cc28"},{"code":"ro","name":"Română","filename":"language-ro-18aec8456c25ffce.json","checksum":"18aec8456c25ffce6171d1cc391f0509dd57509ad51894312dc04f8b8513fee6"},{"code":"ru","name":"Русский","filename":"language-ru-6eb6a9cd8b8617e9.json","checksum":"6eb6a9cd8b8617e9dd69fb89f8ef0ca32f63a0db21aa6d0b671b3a14e74e9f05"},{"code":"sk","name":"Slovenčina","filename":"language-sk-6b80ef048d332383.json","checksum":"6b80ef048d33238313fa7ce1146e10ed0012627824373e1699cb8d0c873e6efe"},{"code":"sv","name":"Svenska","filename":"language-sv-2876986135d22c20.json","checksum":"2876986135d22c20d26639df791fd6cb94f0407c4a33134ffc8a955e811f7290"},{"code":"th","name":"ไทย","filename":"language-th-6e91f3303e735adf.json","checksum":"6e91f3303e735adf42c4de314e2e5ec366f33fed920a272143641a6a51bc0f08"},{"code":"uk","name":"Українська","filename":"language-uk-ab322383978c8ba1.json","checksum":"ab322383978c8ba1e51c9f05efb58c7199f25de74957b2dcd808c6713ec1b515"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -2552,6 +2557,7 @@ const PREF_FIELD = {
   hidden:v=>typeof v === 'boolean',vehicle:v=>typeof v === 'boolean',readonly:v=>typeof v === 'boolean',confirm:v=>typeof v === 'boolean',presets:v=>Array.isArray(v) && v.length <= 4 && v.every(n=>Number.isInteger(n) && n >= 0 && n <= 100),nosec:v=>typeof v === 'boolean',nolamp:v=>typeof v === 'boolean',batmute:v=>typeof v === 'boolean',power:v=>typeof v === 'string' && ENTITY_REF.test(v),icon:v=>typeof v === 'string' && DEVICE_ICONS.some(([g])=>g === v),name:v=>typeof v === 'string' && v.trim().length > 0 && v.length <= 60,
   media_audio:v=>typeof v === 'string' && /^media_player\.[a-z0-9_]+$/.test(v),kind:v=>['shade','awning','window','gate','door','damper','other','light','fan','socket','tv','soundbar','speaker','radio','receiver'].includes(v),room:v=>typeof v === 'string' && v.length > 0 && v.length <= 64,
   temperature:v=>typeof v === 'string' && ENTITY_REF.test(v),humidity:v=>typeof v === 'string' && ENTITY_REF.test(v),
+  room_notice:v=>typeof v === 'string' && /^binary_sensor\.[a-z0-9_]+$/.test(v),
   pos:v=>Number.isInteger(v) && v >= 0 && v < 1000,
   // #188: dodatkowe chipy na dodanym kafelku: najwyżej 3, {e: encja, zero: ukryj przy 0, warn: „+” i ciepły kolor powyżej 0}
   chips:v=>Array.isArray(v) && v.length <= 3 && v.every(c=>isObj(c) && typeof c.e === 'string' && ENTITY_REF.test(c.e) && !c.e.includes('#')
@@ -2787,7 +2793,7 @@ const personTrackerBatteryValue = (a,strict = false) => {
 };
 const PREF_CLEAN = {
   entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio']) : undefined,
-  rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','pos','hidden']) : undefined,
+  rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','room_notice','pos','hidden']) : undefined,
   cameras:(id,v)=>id.length <= 300 && typeof v === 'string' && /^camera\.[a-z0-9_]+$/.test(v) ? v : undefined,
   energy:(id,v)=>['grid_power','solar_power','battery_power','battery_soc','home_power','usage_energy','flow_devices','invert',...SPLIT_POWER_KEYS].includes(id) ? (refList(v) ? v : undefined)
     : id.startsWith('peak_') && Object.hasOwn(PEAK_KEYS,id.slice(5)) ? (peakRef(v,id.slice(5)) || undefined)
@@ -6497,6 +6503,16 @@ class AuraDomu extends HTMLElement {
       }
       return {title:T('Dodaj kafelek'),value:'',search:true,options:opts};
     }
+    if (kind === 'room_notice' && this.ui.page === 'room' && String(this.ui.area) === id && this.editMode) {
+      const {rooms,rows} = this.getModel();
+      if (!rooms.some(room=>String(room.id) === id)) return null;
+      const sensors = rows.filter(r=>r.domain === 'binary_sensor');
+      return {title:T('Wskaźnik na kafelku pokoju'),value:this.roomPrefs(id).room_notice || '',
+        back:'#room [data-kind=room_notice]',search:true,options:[['',T('Brak')],...this.pickerList(sensors,r=>r.id)],
+        apply:value=>this.setPrefs(p=>this.editLayoutEntry(p.rooms,id,room=>{
+          if (value) room.room_notice = value; else delete room.room_notice;
+        }))};
+    }
     const row = kind === 'room' ? this.row(id) : null;
     if (!row) return null;
     const own = this.layoutPrefs('entities')[id], m = this.getModel(), rooms = Array.isArray(this.config?.rooms) ? m.roomsCfg : [...m.roomsCfg,...(this.auto?.spare || []).filter(r=>!m.roomsCfg.some(x=>String(x.id) === String(r.id)))].sort((a,b)=>collator.compare(String(a.name),String(b.name)));
@@ -8021,11 +8037,15 @@ class AuraDomu extends HTMLElement {
   roomEditTools(room,hiddenVirtual = []) {
     const cfg = room.cfg || {}, E = this.prefs().entities, tabKey = `room:${room.id}`, tc = this.tabCustom(tabKey);
     const hasCustom = Boolean(tc.order.length || tc.add.length || tc.hide.length || Object.keys(this.uiPrefs().tab_tiles || {}).some(k=>roomGridScope(k)?.[2] === String(room.id)));
-    const sensor = (kind,label,glyph) => { const ref = String(cfg[kind] || ''), r = this.row(ref.split('#')[0]); return `<button class="mini" data-act="edit-room-sensor" data-kind="${kind}">${icon(glyph)}<span>${escapeHTML(T(label))}: ${escapeHTML(r ? this.labelFor(r) : '—')}${ref ? `<small>${escapeHTML(ref)}</small>` : ''}</span></button>`; };
+    const sensor = (kind,label,glyph) => {
+      const ref = String((kind === 'room_notice' ? this.roomPrefs(room.id).room_notice : cfg[kind]) || '');
+      const r = this.row(ref.split('#')[0]);
+      return `<button class="mini" data-act="edit-room-sensor" data-kind="${kind}" aria-haspopup="dialog">${icon(glyph)}<span>${escapeHTML(T(label))}: ${escapeHTML(r ? this.labelFor(r) : '—')}${ref ? `<small>${escapeHTML(ref)}</small>` : ''}</span></button>`;
+    };
     const listed = new Set(this.hiddenByRoom?.get(String(room.id)) || []);
     const hidden = this.getModel().rows.filter(r=>r.hidden && (listed.has(r.id) || String(E[r.id]?.room ?? r.room) === String(room.id)));
     return `<div class="edit-tools"><p class="edit-hint">${T('Stuknij urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. Zmiany działają tylko w Aura domu.')}</p>
-      <div class="device-actions">${sensor('temperature','Czujnik temperatury','thermo')}${sensor('humidity','Czujnik wilgotności','water')}<button class="mini" data-act="tab-add" data-val="${escapeHTML(tabKey)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${hasCustom ? `<button class="mini" data-act="tab-reset" data-val="${escapeHTML(tabKey)}">${icon('arrow')}${escapeHTML(T('Przywróć domyślne'))}</button>` : ''}</div>
+      <div class="device-actions">${sensor('temperature','Czujnik temperatury','thermo')}${sensor('humidity','Czujnik wilgotności','water')}${sensor('room_notice','Wskaźnik na kafelku pokoju','bell')}<button class="mini" data-act="tab-add" data-val="${escapeHTML(tabKey)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${hasCustom ? `<button class="mini" data-act="tab-reset" data-val="${escapeHTML(tabKey)}">${icon('arrow')}${escapeHTML(T('Przywróć domyślne'))}</button>` : ''}</div>
       ${this.canManageVirtual() ? `<div class="device-actions"><button class="mini" data-act="virtual-new" data-val="${escapeHTML(room.id)}" aria-haspopup="dialog">+ ${T('Dodaj wirtualne urządzenie')}</button></div>` : ''}
       ${hidden.length ? `<p class="note-line">${T('Ukryte w tym pokoju')}</p><div class="device-actions">${hidden.map(r=>`<button class="mini" data-act="edit" data-id="${escapeHTML(r.id)}">${icon('power')}${escapeHTML(this.labelFor(r))}</button>`).join('')}</div>` : ''}
       ${hiddenVirtual.length ? `<p class="note-line">${T('Ukryte kafelki')}</p><div class="device-actions">${hiddenVirtual.map(d=>`<button class="mini" data-act="tab-tile-show" data-tab="${escapeHTML(tabKey)}" data-val="${escapeHTML(d.key)}">+ ${escapeHTML(d.label)}</button>`).join('')}</div>` : ''}</div>`;
@@ -9699,8 +9719,12 @@ class AuraDomu extends HTMLElement {
       this.roomPresenceSensors(room).some(row=>row.state === 'on');
     const presenceLabel = occupied ? escapeHTML(T('Wykryto obecność')) : '';
     const presenceChip = occupied ? `<span class="state-chip room-presence" role="img" aria-label="${presenceLabel}" title="${presenceLabel}">${icon('person')}</span>` : '';
-    const roomLabel = `${T('Otwórz')}: ${name}${presenceLabel ? ` · ${presenceLabel}` : ''}`;
-    const inner = `<span class="label">${icon(glyph)}${name}</span><span>${presenceChip}<span class="value">${escapeHTML(text)}${target != null ? `<small class="room-target"><span class="sep"> · </span>${escapeHTML(T('cel'))} ${escapeHTML(format(target,'°'))}</small>` : ''}</span>${note ? `<span class="note">${escapeHTML(note)}</span>` : ''}</span>${drawing(roomTileArt(room.name,glyph),true)}`;
+    const sensor = this.row(this.roomPrefs(room.id).room_notice);
+    const noticeLabel = sensor?.domain === 'binary_sensor' && sensor.state === 'on' && this._hass?.connected !== false
+      ? escapeHTML(String(sensor.attrs.friendly_name || '').trim() || sensor.name) : '';
+    const noticeChip = noticeLabel ? `<span class="state-chip room-notice" title="${noticeLabel}">${icon('bell')}<span>${noticeLabel}</span></span>` : '';
+    const roomLabel = [`${T('Otwórz')}: ${name}`,presenceLabel,noticeLabel].filter(Boolean).join(' · ');
+    const inner = `<span class="label">${icon(glyph)}${name}</span><span class="room-info">${presenceChip}<span class="value">${escapeHTML(text)}${target != null ? `<small class="room-target"><span class="sep"> · </span>${escapeHTML(T('cel'))} ${escapeHTML(format(target,'°'))}</small>` : ''}</span>${noticeChip}${note ? `<span class="note">${escapeHTML(note)}</span>` : ''}</span>${drawing(roomTileArt(room.name,glyph),true)}`;
     // przy żarówce (przytrzymanie = menu świateł) pasek nie powtarza przycisku świateł
     const stripKinds = lights.length ? kinds.filter(k=>k !== 'light') : kinds;
     const strip = stripKinds.length ? `<div class="ring-strip">${stripKinds.map(kind=>`<button data-act="ring" data-ring="${kind}" data-id="${id}" data-on="${this.ringOn(kind,room)}" aria-haspopup="dialog" aria-label="${T('Szybkie menu')} · ${T(RING[kind].label)}: ${name}">${icon(RING[kind].glyph)}</button>`).join('')}</div>` : '';
@@ -17698,7 +17722,10 @@ class AuraDomu extends HTMLElement {
       const ownTab = OWN_TABS.includes(button.dataset.tab) ? button.dataset.tab : undefined;
       if (!ownTab || this.canEditOwnTabs()) this.openEditor({type:'entity',id:button.dataset.id,ownTab,tab:ownTab && this.sharedArea('customTabs') ? ownTab : undefined});
     }
-    if (act === 'edit-room-sensor') this.openEditor({type:'room',room:this.ui.area,kind:button.dataset.kind});
+    if (act === 'edit-room-sensor') {
+      if (button.dataset.kind === 'room_notice') this.openPicker('room_notice',String(this.ui.area));
+      else this.openEditor({type:'room',room:this.ui.area,kind:button.dataset.kind});
+    }
     if (act === 'dev-filter') { this.devFilter = button.dataset.mode; this.queue(); }
     if (act === 'ring') this.openRing(button.dataset.ring,id);
     if (act === 'media-quick') this.mediaQuick(id);
