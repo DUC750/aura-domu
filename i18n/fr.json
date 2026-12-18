@@ -1771,7 +1771,12 @@
     "Druga stacja powietrza": "Deuxième station de qualité de l’air",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automatique : la station avec le plus de capteurs en marche.",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Un bloc séparé dans l’onglet Météo, par ex. pour comparer avec un capteur proche.",
-    "Tylko obecność": "Présence uniquement"
+    "Tylko obecność": "Présence uniquement",
+    "Asystent głosowy": "Assistant vocal",
+    "Przytrzymaj kulę": "Maintenir l’orbe",
+    "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "Maintenir l’orbe appuyé ouvre Assist de Home Assistant avec le micro activé. Sur un ordinateur : clic droit sur l’orbe. Les assistants se configurent dans HA : Paramètres → Assistants vocaux.",
+    "Asystent domyślny": "Assistant par défaut",
+    "Przytrzymaj kulę, aby mówić do Asystenta": "Maintenez l’orbe pour parler à Assist"
   },
   "demo": {
     "Sufit": "Plafonnier",

@@ -1771,7 +1771,12 @@
     "Druga stacja powietrza": "Tweede luchtkwaliteitsstation",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automatisch: het station met de meeste werkende sensoren.",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Een apart blok op het tabblad Weer, bijv. om te vergelijken met een sensor in de buurt.",
-    "Tylko obecność": "Alleen aanwezigheid"
+    "Tylko obecność": "Alleen aanwezigheid",
+    "Asystent głosowy": "Spraakassistent",
+    "Przytrzymaj kulę": "Bol ingedrukt houden",
+    "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "De bol ingedrukt houden opent Home Assistant Assist met de microfoon aan. Op een computer: rechtsklik op de bol. Assistenten stel je in HA in: Instellingen → Spraakassistenten.",
+    "Asystent domyślny": "Standaardassistent",
+    "Przytrzymaj kulę, aby mówić do Asystenta": "Houd de bol ingedrukt om met Assist te praten"
   },
   "demo": {
     "Sufit": "Plafondlamp",

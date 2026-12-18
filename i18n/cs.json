@@ -1775,7 +1775,12 @@
     "Druga stacja powietrza": "Druhá stanice kvality ovzduší",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automaticky: stanice s nejvíce fungujícími senzory.",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Samostatný blok na kartě Počasí, např. pro srovnání s blízkým senzorem.",
-    "Tylko obecność": "Jen přítomnost"
+    "Tylko obecność": "Jen přítomnost",
+    "Asystent głosowy": "Hlasový asistent",
+    "Przytrzymaj kulę": "Podržet kouli",
+    "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "Podržením koule se otevře Assist z Home Assistantu se zapnutým mikrofonem. Na počítači: pravé tlačítko myši na kouli. Asistenty nastavíte v HA: Nastavení → Hlasoví asistenti.",
+    "Asystent domyślny": "Výchozí asistent",
+    "Przytrzymaj kulę, aby mówić do Asystenta": "Podržte kouli a mluvte s Assistem"
   },
   "demo": {
     "Sufit": "Stropní světlo",

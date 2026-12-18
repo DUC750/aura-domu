@@ -1771,7 +1771,12 @@
     "Druga stacja powietrza": "Második levegőminőség-mérő állomás",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automatikus: a legtöbb működő érzékelővel rendelkező állomás.",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Külön blokk az Időjárás lapon, pl. egy közeli érzékelővel való összevetéshez.",
-    "Tylko obecność": "Csak jelenlét"
+    "Tylko obecność": "Csak jelenlét",
+    "Asystent głosowy": "Hangasszisztens",
+    "Przytrzymaj kulę": "Gömb nyomva tartása",
+    "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "A gömb nyomva tartása megnyitja a Home Assistant Assistot bekapcsolt mikrofonnal. Számítógépen: jobb kattintás a gömbön. Az asszisztenseket a HA-ban állíthatod be: Beállítások → Hangasszisztensek.",
+    "Asystent domyślny": "Alapértelmezett asszisztens",
+    "Przytrzymaj kulę, aby mówić do Asystenta": "Tartsd nyomva a gömböt, hogy beszélj az Assisttal"
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

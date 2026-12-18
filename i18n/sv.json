@@ -1736,7 +1736,12 @@
     "Druga stacja powietrza": "Andra luftkvalitetsstation",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automatiskt: stationen med flest fungerande sensorer.",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Ett eget block på fliken Väder, t.ex. för att jämföra med en sensor i närheten.",
-    "Tylko obecność": "Endast närvaro"
+    "Tylko obecność": "Endast närvaro",
+    "Asystent głosowy": "Röstassistent",
+    "Przytrzymaj kulę": "Håll in klotet",
+    "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "Håll in klotet för att öppna Home Assistant Assist med mikrofonen på. På en dator: högerklicka på klotet. Assistenter ställer du in i HA: Inställningar → Röstassistenter.",
+    "Asystent domyślny": "Standardassistent",
+    "Przytrzymaj kulę, aby mówić do Asystenta": "Håll in klotet för att prata med Assist"
   },
   "countries": {
     "Australia": "Australien",

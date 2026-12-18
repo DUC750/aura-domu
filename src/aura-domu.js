@@ -2029,7 +2029,7 @@ const EN = {
   'brak połączenia':'offline','grzeje – kocioł pracuje':'heating – boiler on','grzeje – pompa ciepła pracuje':'heating – heat pump on','zawór {v}otwarty – czeka na pompę ciepła':'valve {v}open – waiting for the heat pump','temperatura osiągnięta':'temperature reached','zawór {v}otwarty – grzeje':'valve {v}open – heating','zawór {v}otwarty – czeka na kocioł':'valve {v}open – waiting for the boiler','zawór zamknięty':'valve closed',
   'Komfort':'Comfort','Przeciwmrozowy':'Frost','termostat główny':'main thermostat','Auto: {s} wraca do swojego harmonogramu. Pokoje bez zmian.':'Auto: {s} returns to its own schedule. Rooms unchanged.','Komfort: {s} {a}°, pozostałe pokoje {b}°.':'Comfort: {s} {a}°, other rooms {b}°.',
   'Eco: {s} oszczędnie, pozostałe pokoje {b}°.':'Eco: {s} economy, other rooms {b}°.','Boost: wszystkie pokoje +{b}° od obecnej zadanej, bez automatycznego powrotu.':'Boost: all rooms +{b}° above their current target, no automatic return.',
-  '{m} ustawiony':'{m} set','Termostat nie przyjął zmiany.':'The thermostat rejected the change.','Termostat':'Thermostat','Wyłączone':'Off','instalacja na żywo':'live system','Kocioł':'Boiler','Czuwa':'Standby','Żądanie ciepła':'Heat demand','TAK – grzeje':'YES – heating','Nie – czuwa':'No – standby',
+  '{m} ustawiony':'{m} set','Termostat nie przyjął zmiany.':'The thermostat rejected the change.','Termostat':'Thermostat','Wyłączone':'Off','Asystent głosowy':'Voice assistant','Przytrzymaj kulę':'Hold the orb','Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.':'Holding the orb opens Home Assistant Assist with the microphone on. On a computer: right-click the orb. Assistants are set up in HA: Settings → Voice assistants.','Asystent domyślny':'Default assistant','Przytrzymaj kulę, aby mówić do Asystenta':'Hold the orb to talk to Assist','instalacja na żywo':'live system','Kocioł':'Boiler','Czuwa':'Standby','Żądanie ciepła':'Heat demand','TAK – grzeje':'YES – heating','Nie – czuwa':'No – standby',
   'Część centralnego ogrzewania':'Part of central heating',
   'Aktywne obiegi':'Active circuits','Pompa obiegowa':'Circulation pump','pracuje':'running','stop':'stopped','grzejnik':'radiator','Podłogówka':'Floor heating','włączona':'on','wył.':'off','Dodaj pokoje w „heating_page → rooms”.':'Add rooms under “heating_page → rooms”.',
   'Pompa ciepła':'Heat pump','Stan pracy':'Operating state','Modulacja':'Modulation','Temperatura zasilania':'Flow temperature','Temperatura powrotu':'Return temperature','Zadana temperatura zasilania':'Flow target','Ciepła woda':'Hot water','Ciepło dziś':'Heat today','Wydajność (COP)':'Efficiency (COP)','Odszranianie':'Defrost','Grzałka elektryczna':'Electric backup heater','Usterka':'Fault','aktywne':'active','nie':'no','COP dziś (wyliczony)':'COP today (calculated)','według pompy ciepła':'from the heat pump','Praca pompy ciepła dziś':'Heat pump runtime today','Nie pokazuj':'Do not show',
@@ -5913,7 +5913,8 @@ class AuraDomu extends HTMLElement {
       if (!btn && !ev.target.closest?.('.ring-dialog')) return;
       ev.preventDefault();
       // prawy przycisk myszy; przy dotyku menu otwiera samo przytrzymanie
-      if (btn && !this.press && (!ev.pointerType || ev.pointerType === 'mouse')) this.openRing(btn.dataset.ring,btn.dataset.id,btn.dataset.act === 'room');
+      // klawisz menu / Shift+F10 też tu trafia (bez pointerType), więc Asystent działa także z klawiatury
+      if (btn && !this.press && (!ev.pointerType || ev.pointerType === 'mouse')) { if (btn.dataset.ring === 'orb') this.startAssist(); else this.openRing(btn.dataset.ring,btn.dataset.id,btn.dataset.act === 'room'); }
     });
     this.root.addEventListener('submit', ev => {
       if (!ev.target.matches('.energy-cost-form')) return;
@@ -7629,7 +7630,7 @@ class AuraDomu extends HTMLElement {
     btn.classList.add('holding');
     this.press = {btn,x:ev.clientX,y:ev.clientY,timer:setTimeout(()=>{
       this.cancelHold();
-      this.ringSkip = this.openRing(at.kind,at.id,at.bulb,true);
+      this.ringSkip = at.kind === 'orb' ? this.startAssist() : this.openRing(at.kind,at.id,at.bulb,true);
     },420)};
   }
   ringMove(ev) { if (this.press && ev.pointerId === this.ringPointer && Math.hypot(ev.clientX - this.press.x,ev.clientY - this.press.y) > 10) this.cancelHold(); }
@@ -10194,7 +10195,7 @@ class AuraDomu extends HTMLElement {
     // Navigation, Home and Settings share one visibility snapshot during a synchronous render.
     const previous = this.renderTabs;
     this.renderTabs = {};
-    try { this.renderDashboard(); }
+    try { this.renderDashboard(); this.syncOrbAssist(); }
     finally { this.renderTabs = previous; }
   }
 
@@ -11017,6 +11018,39 @@ class AuraDomu extends HTMLElement {
     return this.personMapAuto() || Boolean(this.popMapShown?.has(id));
   }
   // mapa w okienku osoby od razu (Ustawienia → Osoby albo `person_map: auto`); domyślnie po stuknięciu (prywatność)
+  // Przytrzymanie kuli = Asystent Home Assistanta (#289). Wartość z Ustawień: 'off' (domyślnie), 'preferred'
+  // (asystent domyślny w HA) albo id asystenta. Usunięty asystent wraca do domyślnego.
+  orbAssist() {
+    const v = this.uiPrefs().orb_assist;
+    if (typeof v !== 'string' || !v || v === 'off') return '';
+    const list = this.assistPipes?.list;
+    return v === 'preferred' || !list || list.some(p=>p.id === v) ? v : 'preferred';
+  }
+  // lista asystentów z HA (tylko do odczytu), raz na 5 min, tylko gdy Ustawienia jej potrzebują
+  assistPipelines() {
+    const c = this.assistPipes;
+    if (c && (c.busy || Date.now() - c.at < 3e5)) return c.list || [];
+    if (!this._hass?.callWS) return [];
+    this.assistPipes = {...c,busy:true};
+    this._hass.callWS({type:'assist_pipeline/pipeline/list'}).then(
+      r=>{ this.assistPipes = {at:Date.now(),list:(Array.isArray(r?.pipelines) ? r.pipelines : []).filter(p=>p && typeof p.id === 'string').map(p=>({id:p.id,name:String(p.name || p.id)})),preferred:r?.preferred_pipeline}; this.queue(); },
+      ()=>{ this.assistPipes = {at:Date.now(),list:[]}; this.queue(); });
+    return c?.list || [];
+  }
+  // otwiera Asystenta HA z włączonym mikrofonem tak samo jak akcja `assist` w pulpitach HA: zdarzenie `hass-action`
+  // obsługuje sam Home Assistant (w aplikacji na telefonie otwiera się jej asystent)
+  startAssist() {
+    const id = this.orbAssist();
+    if (!id) return false;
+    this.dispatchEvent(new CustomEvent('hass-action',{bubbles:true,composed:true,detail:{config:{hold_action:{action:'assist',pipeline_id:id,start_listening:true}},action:'hold'}}));
+    return true;
+  }
+  syncOrbAssist() {
+    const orb = this.$('.orb[data-act="orb"]'), on = Boolean(this.orbAssist());
+    if (!orb || (orb.dataset.ring === 'orb') === on) return;
+    if (on) orb.dataset.ring = 'orb'; else delete orb.dataset.ring;
+    orb.setAttribute('aria-label',on ? `${T('Pokaż zdarzenie lub stan domu')}. ${T('Przytrzymaj kulę, aby mówić do Asystenta')}` : T('Pokaż zdarzenie lub stan domu'));
+  }
   personMapAuto() {
     const u = this.uiPrefs().persons_map;
     return typeof u === 'boolean' ? u : this.config?.person_map === 'auto';
@@ -16664,7 +16698,10 @@ class AuraDomu extends HTMLElement {
     };
     const state = key => (states[key] || []).filter(Boolean).join(' · ');
     const appearance = `${this.renderLanguageSettings()}${this.renderSharedDashboardSettings()}<div class="settings-top${calendarTile ? '' : ' solo'}">${screen}${calendarTile ? `<div class="settings-side">${calendarTile}</div>` : ''}</div>${menuTile}${saverTile}${tabs}`;
-    const homeSec = `${homeTile}${noticeTile}${homeData}${peopleTile}${calsTile}${binsTile}${weatherTile}${roomTile}${this.homeTypeTile()}`;
+    const pipes = this.assistPipelines(), assistVal = this.orbAssist() || 'off';
+    const assistTile = `<article class="tile wide-tile"><span class="label">${icon('spark')}${T('Asystent głosowy')}</span><div class="card-body">
+      ${line('Przytrzymaj kulę',T('Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.'),`<div class="modes">${[['off',T('Wyłączone')],['preferred',T('Asystent domyślny')],...pipes.map(p=>[p.id,p.name])].map(([v,l])=>`<button class="preset" data-act="orb-assist" data-val="${escapeHTML(v)}" aria-pressed="${assistVal === v}">${escapeHTML(l)}</button>`).join('')}</div>`)}</div></article>`;
+    const homeSec = `${homeTile}${assistTile}${noticeTile}${homeData}${peopleTile}${calsTile}${binsTile}${weatherTile}${roomTile}${this.homeTypeTile()}`;
     const heatingSec = `${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}`;
     const addSecurityAction = this.tabAvailable('security') ? '' : this.securityActionAddButton();
     const devicesSec = `${devs}${addSecurityAction ? tile('shield','Ochrona',`<div class="device-actions">${addSecurityAction}</div>`) : ''}${this.sportTile()}`;
@@ -18021,6 +18058,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'bin-today') this.setPrefs(q=>{ q.ui.bins_today_until = button.dataset.val; });
     if (act === 'air-station' && ['air_station','air_station2'].includes(button.dataset.key)) this.setPrefs(q=>{ if (button.dataset.val) q.ui[button.dataset.key] = button.dataset.val; else delete q.ui[button.dataset.key]; });
     if (act === 'cost-lag') this.setPrefs(q=>{ if (button.dataset.val === 'true') q.energy.cost_lag = true; else delete q.energy.cost_lag; });
+    if (act === 'orb-assist' && typeof button.dataset.val === 'string') { const v = button.dataset.val; this.setPrefs(q=>{ if (v === 'off') delete q.ui.orb_assist; else q.ui.orb_assist = v.slice(0,120); }); return; }
     if (act === 'ui-flag' && ['persons_address','persons_map','bins_tab','bins_in_events','pets_hidden','pollen_web','home_weather_details'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
     if ((act === 'ui-move' || act === 'ui-del') && button.dataset.key === 'home_rooms') {
       const list = [...this.homeRoomPrefs()], i = list.indexOf(button.dataset.val), j = i + Number(button.dataset.dir || 0);

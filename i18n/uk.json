@@ -1775,7 +1775,12 @@
     "Druga stacja powietrza": "Друга станція якості повітря",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Автоматично: станція з найбільшою кількістю робочих датчиків.",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Окремий блок на вкладці Погода, напр. для порівняння з найближчим датчиком.",
-    "Tylko obecność": "Лише присутність"
+    "Tylko obecność": "Лише присутність",
+    "Asystent głosowy": "Голосовий помічник",
+    "Przytrzymaj kulę": "Утримувати кулю",
+    "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "Утримання кулі відкриває Assist Home Assistant з увімкненим мікрофоном. На комп’ютері: правий клік по кулі. Помічників налаштовують у HA: Налаштування → Голосові помічники.",
+    "Asystent domyślny": "Помічник за замовчуванням",
+    "Przytrzymaj kulę, aby mówić do Asystenta": "Утримуйте кулю, щоб говорити з Assist"
   },
   "demo": {
     "Sufit": "Стельове світло",

@@ -1771,7 +1771,12 @@
     "Druga stacja powietrza": "สถานีวัดคุณภาพอากาศที่สอง",
     "Automatycznie: stacja z największą liczbą działających czujników.": "อัตโนมัติ: สถานีที่มีเซนเซอร์ทำงานมากที่สุด",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "บล็อกแยกในแท็บสภาพอากาศ เช่น เพื่อเปรียบเทียบกับเซนเซอร์ใกล้เคียง",
-    "Tylko obecność": "เฉพาะการมีคนอยู่"
+    "Tylko obecność": "เฉพาะการมีคนอยู่",
+    "Asystent głosowy": "ผู้ช่วยเสียง",
+    "Przytrzymaj kulę": "กดค้างที่ลูกบอล",
+    "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "กดค้างที่ลูกบอลเพื่อเปิด Assist ของ Home Assistant พร้อมเปิดไมโครโฟน บนคอมพิวเตอร์: คลิกขวาที่ลูกบอล ตั้งค่าผู้ช่วยได้ใน HA: การตั้งค่า → ผู้ช่วยเสียง",
+    "Asystent domyślny": "ผู้ช่วยเริ่มต้น",
+    "Przytrzymaj kulę, aby mówić do Asystenta": "กดค้างที่ลูกบอลเพื่อพูดกับ Assist"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

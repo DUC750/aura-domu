@@ -1771,7 +1771,12 @@
     "Druga stacja powietrza": "Segunda estação de qualidade do ar",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automático: a estação com mais sensores a funcionar.",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Um bloco separado no separador Tempo, por ex. para comparar com um sensor próximo.",
-    "Tylko obecność": "Apenas presença"
+    "Tylko obecność": "Apenas presença",
+    "Asystent głosowy": "Assistente de voz",
+    "Przytrzymaj kulę": "Manter a esfera premida",
+    "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "Manter a esfera premida abre o Assist do Home Assistant com o microfone ligado. Num computador: clique direito na esfera. Os assistentes configuram-se no HA: Definições → Assistentes de voz.",
+    "Asystent domyślny": "Assistente predefinido",
+    "Przytrzymaj kulę, aby mówić do Asystenta": "Mantenha a esfera premida para falar com o Assist"
   },
   "demo": {
     "Sufit": "Luz do teto",

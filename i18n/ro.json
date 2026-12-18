@@ -1772,7 +1772,12 @@
     "Druga stacja powietrza": "A doua stație de calitate a aerului",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automat: stația cu cei mai mulți senzori funcționali.",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Un bloc separat în fila Vreme, de ex. pentru comparație cu un senzor din apropiere.",
-    "Tylko obecność": "Doar prezență"
+    "Tylko obecność": "Doar prezență",
+    "Asystent głosowy": "Asistent vocal",
+    "Przytrzymaj kulę": "Ține apăsată sfera",
+    "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "Ținând apăsată sfera se deschide Assist din Home Assistant cu microfonul pornit. Pe un calculator: clic dreapta pe sferă. Asistenții se configurează în HA: Setări → Asistenți vocali.",
+    "Asystent domyślny": "Asistent implicit",
+    "Przytrzymaj kulę, aby mówić do Asystenta": "Ține apăsată sfera pentru a vorbi cu Assist"
   },
   "demo": {
     "Sufit": "Plafonieră",

@@ -1771,7 +1771,12 @@
     "Druga stacja powietrza": "Anden luftkvalitetsstation",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automatisk: stationen med flest fungerende sensorer.",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "En separat blok på fanen Vejr, f.eks. til sammenligning med en sensor i nærheden.",
-    "Tylko obecność": "Kun tilstedeværelse"
+    "Tylko obecność": "Kun tilstedeværelse",
+    "Asystent głosowy": "Stemmeassistent",
+    "Przytrzymaj kulę": "Hold kuglen nede",
+    "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "Når du holder kuglen nede, åbner Home Assistant Assist med mikrofonen tændt. På en computer: højreklik på kuglen. Assistenter sætter du op i HA: Indstillinger → Stemmeassistenter.",
+    "Asystent domyślny": "Standardassistent",
+    "Przytrzymaj kulę, aby mówić do Asystenta": "Hold kuglen nede for at tale med Assist"
   },
   "demo": {
     "Sufit": "Loftlys",

@@ -1771,7 +1771,12 @@
     "Druga stacja powietrza": "Δεύτερος σταθμός ποιότητας αέρα",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Αυτόματα: ο σταθμός με τους περισσότερους αισθητήρες σε λειτουργία.",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Ξεχωριστό μπλοκ στην καρτέλα Καιρός, π.χ. για σύγκριση με κοντινό αισθητήρα.",
-    "Tylko obecność": "Μόνο παρουσία"
+    "Tylko obecność": "Μόνο παρουσία",
+    "Asystent głosowy": "Φωνητικός βοηθός",
+    "Przytrzymaj kulę": "Κράτησε πατημένη τη σφαίρα",
+    "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "Κρατώντας πατημένη τη σφαίρα ανοίγει το Assist του Home Assistant με ενεργό μικρόφωνο. Σε υπολογιστή: δεξί κλικ στη σφαίρα. Τους βοηθούς τους ρυθμίζεις στο HA: Ρυθμίσεις → Φωνητικοί βοηθοί.",
+    "Asystent domyślny": "Προεπιλεγμένος βοηθός",
+    "Przytrzymaj kulę, aby mówić do Asystenta": "Κράτησε πατημένη τη σφαίρα για να μιλήσεις στο Assist"
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

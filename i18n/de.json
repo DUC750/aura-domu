@@ -1771,7 +1771,12 @@
     "Druga stacja powietrza": "Zweite Luftqualitätsstation",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automatisch: die Station mit den meisten funktionierenden Sensoren.",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Ein eigener Block auf dem Tab Wetter, z. B. zum Vergleich mit einem Sensor in der Nähe.",
-    "Tylko obecność": "Nur Anwesenheit"
+    "Tylko obecność": "Nur Anwesenheit",
+    "Asystent głosowy": "Sprachassistent",
+    "Przytrzymaj kulę": "Kugel gedrückt halten",
+    "Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.": "Wenn du die Kugel gedrückt hältst, öffnet sich Home Assistant Assist mit eingeschaltetem Mikrofon. Am Computer: Rechtsklick auf die Kugel. Assistenten richtest du in HA ein: Einstellungen → Sprachassistenten.",
+    "Asystent domyślny": "Standardassistent",
+    "Przytrzymaj kulę, aby mówić do Asystenta": "Kugel gedrückt halten, um mit Assist zu sprechen"
   },
   "demo": {
     "Sufit": "Deckenlicht",

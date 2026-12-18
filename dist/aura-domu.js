@@ -2029,7 +2029,7 @@ const EN = {
   'brak połączenia':'offline','grzeje – kocioł pracuje':'heating – boiler on','grzeje – pompa ciepła pracuje':'heating – heat pump on','zawór {v}otwarty – czeka na pompę ciepła':'valve {v}open – waiting for the heat pump','temperatura osiągnięta':'temperature reached','zawór {v}otwarty – grzeje':'valve {v}open – heating','zawór {v}otwarty – czeka na kocioł':'valve {v}open – waiting for the boiler','zawór zamknięty':'valve closed',
   'Komfort':'Comfort','Przeciwmrozowy':'Frost','termostat główny':'main thermostat','Auto: {s} wraca do swojego harmonogramu. Pokoje bez zmian.':'Auto: {s} returns to its own schedule. Rooms unchanged.','Komfort: {s} {a}°, pozostałe pokoje {b}°.':'Comfort: {s} {a}°, other rooms {b}°.',
   'Eco: {s} oszczędnie, pozostałe pokoje {b}°.':'Eco: {s} economy, other rooms {b}°.','Boost: wszystkie pokoje +{b}° od obecnej zadanej, bez automatycznego powrotu.':'Boost: all rooms +{b}° above their current target, no automatic return.',
-  '{m} ustawiony':'{m} set','Termostat nie przyjął zmiany.':'The thermostat rejected the change.','Termostat':'Thermostat','Wyłączone':'Off','instalacja na żywo':'live system','Kocioł':'Boiler','Czuwa':'Standby','Żądanie ciepła':'Heat demand','TAK – grzeje':'YES – heating','Nie – czuwa':'No – standby',
+  '{m} ustawiony':'{m} set','Termostat nie przyjął zmiany.':'The thermostat rejected the change.','Termostat':'Thermostat','Wyłączone':'Off','Asystent głosowy':'Voice assistant','Przytrzymaj kulę':'Hold the orb','Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.':'Holding the orb opens Home Assistant Assist with the microphone on. On a computer: right-click the orb. Assistants are set up in HA: Settings → Voice assistants.','Asystent domyślny':'Default assistant','Przytrzymaj kulę, aby mówić do Asystenta':'Hold the orb to talk to Assist','instalacja na żywo':'live system','Kocioł':'Boiler','Czuwa':'Standby','Żądanie ciepła':'Heat demand','TAK – grzeje':'YES – heating','Nie – czuwa':'No – standby',
   'Część centralnego ogrzewania':'Part of central heating',
   'Aktywne obiegi':'Active circuits','Pompa obiegowa':'Circulation pump','pracuje':'running','stop':'stopped','grzejnik':'radiator','Podłogówka':'Floor heating','włączona':'on','wył.':'off','Dodaj pokoje w „heating_page → rooms”.':'Add rooms under “heating_page → rooms”.',
   'Pompa ciepła':'Heat pump','Stan pracy':'Operating state','Modulacja':'Modulation','Temperatura zasilania':'Flow temperature','Temperatura powrotu':'Return temperature','Zadana temperatura zasilania':'Flow target','Ciepła woda':'Hot water','Ciepło dziś':'Heat today','Wydajność (COP)':'Efficiency (COP)','Odszranianie':'Defrost','Grzałka elektryczna':'Electric backup heater','Usterka':'Fault','aktywne':'active','nie':'no','COP dziś (wyliczony)':'COP today (calculated)','według pompy ciepła':'from the heat pump','Praca pompy ciepła dziś':'Heat pump runtime today','Nie pokazuj':'Do not show',
@@ -2304,7 +2304,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"cs","name":"Čeština","filename":"language-cs-8c899a434a093bd5.json","checksum":"8c899a434a093bd5c37836ce9acfac93bb53b004b547d5d3dc4a26a395c5b6a7"},{"code":"da","name":"Dansk","filename":"language-da-6e24af963482d7c5.json","checksum":"6e24af963482d7c514b17f38d13636b42cdc463d7b219153f5b17ae8e9ac5343"},{"code":"de","name":"Deutsch","filename":"language-de-4a07b7bbc61ad603.json","checksum":"4a07b7bbc61ad6037a26d7ccc1a7d97b725a93ee43cc2645808552633e46d5ea"},{"code":"el","name":"Ελληνικά","filename":"language-el-76c5244f79071e1a.json","checksum":"76c5244f79071e1a9e0fa6983eb88e2e8d1714bc5224141144150f8b2c7a75c6"},{"code":"es","name":"Español","filename":"language-es-6a1e38bccf77997b.json","checksum":"6a1e38bccf77997bd91c5d00da5ff52428446b93a81603a6b4a44df60a6be1e0"},{"code":"fr","name":"Français","filename":"language-fr-97626334df153bc8.json","checksum":"97626334df153bc8ee9f5a497587e693cf45999a8a2aa392746aabdf27b98caf"},{"code":"hu","name":"Magyar","filename":"language-hu-99dadc263d50e608.json","checksum":"99dadc263d50e6083a686eb26b58dcaca9ae52492b2d7e7cfd6287a8f36012af"},{"code":"it","name":"Italiano","filename":"language-it-6d01c709dc63e4f3.json","checksum":"6d01c709dc63e4f34b7030b1da19f7aa31ab181c7498968850dae1b1373715f7"},{"code":"nl","name":"Nederlands","filename":"language-nl-e956309fc815ccde.json","checksum":"e956309fc815ccde61db754bb19d19833c7491dc5ddd6394756214aeff685280"},{"code":"pt","name":"Português","filename":"language-pt-1960683d123f3c4a.json","checksum":"1960683d123f3c4a88e7ad5499598832e782f12f0fa0d0e171f2a583f4837b91"},{"code":"ro","name":"Română","filename":"language-ro-0a515994c54bf6d5.json","checksum":"0a515994c54bf6d5567ce7d5293c3c3aeeb07501da42e8600ffc0b076f5ed938"},{"code":"ru","name":"Русский","filename":"language-ru-af56b500fb8d83f6.json","checksum":"af56b500fb8d83f69f3b3ca86acd70aef06f99ad597bef3fc7f17f0c3b5ad9fe"},{"code":"sk","name":"Slovenčina","filename":"language-sk-e24e300c9356b95d.json","checksum":"e24e300c9356b95d773d48a22c353d8cbf58362c5159a589407c57ccb5b29c0f"},{"code":"sv","name":"Svenska","filename":"language-sv-9651adc1d1b231ce.json","checksum":"9651adc1d1b231ce93d90db33cd3ed61d9a74515e080749db0bed83f5c49f042"},{"code":"th","name":"ไทย","filename":"language-th-4ee7ad538f98918e.json","checksum":"4ee7ad538f98918e30d2c458caa988298eb36233a81b032abbae89e6a0afc4e7"},{"code":"uk","name":"Українська","filename":"language-uk-8db77e64b6ecc7eb.json","checksum":"8db77e64b6ecc7eb9cbf7f385807272541351bfa6871a72aec3e8b3040b1db40"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"cs","name":"Čeština","filename":"language-cs-bebd17f1663beda3.json","checksum":"bebd17f1663beda3d29de6f7c73714fe8ab6a73142ee18ed828dcac35a72385f"},{"code":"da","name":"Dansk","filename":"language-da-b0adeb3b65981e2e.json","checksum":"b0adeb3b65981e2e5beeb2ba3c8bbbd92686b92b49cfb23833ede06aa37ee2bd"},{"code":"de","name":"Deutsch","filename":"language-de-84dce1c97381823c.json","checksum":"84dce1c97381823c23ff2d40e0b392035c843055a912fc12c1a8ffcdd6c81b4d"},{"code":"el","name":"Ελληνικά","filename":"language-el-0fb5a55c22356520.json","checksum":"0fb5a55c22356520ad6616254007bdf14027d0a040cca4b410e89dd05ead5928"},{"code":"es","name":"Español","filename":"language-es-08c7fbe6dbbac11b.json","checksum":"08c7fbe6dbbac11b25e6ca90888070fe7ff4cdcc85b24d6604b3a2462371f629"},{"code":"fr","name":"Français","filename":"language-fr-d493df9908cb6f37.json","checksum":"d493df9908cb6f374289a9c8a569d2239803a124f6edbbee27347f0310cdae96"},{"code":"hu","name":"Magyar","filename":"language-hu-f3c17ee7a95d6456.json","checksum":"f3c17ee7a95d6456905321082e178591cc342109359de08d17250b5c85a3e800"},{"code":"it","name":"Italiano","filename":"language-it-e65125d6d6d1f005.json","checksum":"e65125d6d6d1f005d62e13a4b1e2101908123131077da6cb25b682174160531c"},{"code":"nl","name":"Nederlands","filename":"language-nl-14cb69fe577ac546.json","checksum":"14cb69fe577ac546c6e43c7376d9d2067f7c30992444ab9def612e4265c60c84"},{"code":"pt","name":"Português","filename":"language-pt-9980240dacd2ec28.json","checksum":"9980240dacd2ec287ecea561f527c20bdbd0812ad765c85b8ea3e27f0b5b4ca8"},{"code":"ro","name":"Română","filename":"language-ro-efd75b6da0a612da.json","checksum":"efd75b6da0a612da114fc084977036e01f1804844a8c121ecf14d00f3fb27bc3"},{"code":"ru","name":"Русский","filename":"language-ru-c7090d41e33604b5.json","checksum":"c7090d41e33604b57eb389b45bd9fcabeb8030734b86947752773808ad4f56a7"},{"code":"sk","name":"Slovenčina","filename":"language-sk-c72587b36ea02edb.json","checksum":"c72587b36ea02edb8f1d2d93e51f85216ebb3bb80121954a719ba8b9f0354658"},{"code":"sv","name":"Svenska","filename":"language-sv-5af6b946ecc83d07.json","checksum":"5af6b946ecc83d0731e5edc491dfbb746facac4ed1e97aab67abf2f3a4b227b0"},{"code":"th","name":"ไทย","filename":"language-th-054c57a51888671b.json","checksum":"054c57a51888671b3debb7f280e3bca80c81584aab801be5b9e87ac2c2c503c0"},{"code":"uk","name":"Українська","filename":"language-uk-639a74f65709b00e.json","checksum":"639a74f65709b00e3bbde822b0089e24d86a26ab90d191cf8a6932512778f185"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -5914,7 +5914,8 @@ class AuraDomu extends HTMLElement {
       if (!btn && !ev.target.closest?.('.ring-dialog')) return;
       ev.preventDefault();
       // prawy przycisk myszy; przy dotyku menu otwiera samo przytrzymanie
-      if (btn && !this.press && (!ev.pointerType || ev.pointerType === 'mouse')) this.openRing(btn.dataset.ring,btn.dataset.id,btn.dataset.act === 'room');
+      // klawisz menu / Shift+F10 też tu trafia (bez pointerType), więc Asystent działa także z klawiatury
+      if (btn && !this.press && (!ev.pointerType || ev.pointerType === 'mouse')) { if (btn.dataset.ring === 'orb') this.startAssist(); else this.openRing(btn.dataset.ring,btn.dataset.id,btn.dataset.act === 'room'); }
     });
     this.root.addEventListener('submit', ev => {
       if (!ev.target.matches('.energy-cost-form')) return;
@@ -7630,7 +7631,7 @@ class AuraDomu extends HTMLElement {
     btn.classList.add('holding');
     this.press = {btn,x:ev.clientX,y:ev.clientY,timer:setTimeout(()=>{
       this.cancelHold();
-      this.ringSkip = this.openRing(at.kind,at.id,at.bulb,true);
+      this.ringSkip = at.kind === 'orb' ? this.startAssist() : this.openRing(at.kind,at.id,at.bulb,true);
     },420)};
   }
   ringMove(ev) { if (this.press && ev.pointerId === this.ringPointer && Math.hypot(ev.clientX - this.press.x,ev.clientY - this.press.y) > 10) this.cancelHold(); }
@@ -10195,7 +10196,7 @@ class AuraDomu extends HTMLElement {
     // Navigation, Home and Settings share one visibility snapshot during a synchronous render.
     const previous = this.renderTabs;
     this.renderTabs = {};
-    try { this.renderDashboard(); }
+    try { this.renderDashboard(); this.syncOrbAssist(); }
     finally { this.renderTabs = previous; }
   }
 
@@ -11018,6 +11019,39 @@ class AuraDomu extends HTMLElement {
     return this.personMapAuto() || Boolean(this.popMapShown?.has(id));
   }
   // mapa w okienku osoby od razu (Ustawienia → Osoby albo `person_map: auto`); domyślnie po stuknięciu (prywatność)
+  // Przytrzymanie kuli = Asystent Home Assistanta (#289). Wartość z Ustawień: 'off' (domyślnie), 'preferred'
+  // (asystent domyślny w HA) albo id asystenta. Usunięty asystent wraca do domyślnego.
+  orbAssist() {
+    const v = this.uiPrefs().orb_assist;
+    if (typeof v !== 'string' || !v || v === 'off') return '';
+    const list = this.assistPipes?.list;
+    return v === 'preferred' || !list || list.some(p=>p.id === v) ? v : 'preferred';
+  }
+  // lista asystentów z HA (tylko do odczytu), raz na 5 min, tylko gdy Ustawienia jej potrzebują
+  assistPipelines() {
+    const c = this.assistPipes;
+    if (c && (c.busy || Date.now() - c.at < 3e5)) return c.list || [];
+    if (!this._hass?.callWS) return [];
+    this.assistPipes = {...c,busy:true};
+    this._hass.callWS({type:'assist_pipeline/pipeline/list'}).then(
+      r=>{ this.assistPipes = {at:Date.now(),list:(Array.isArray(r?.pipelines) ? r.pipelines : []).filter(p=>p && typeof p.id === 'string').map(p=>({id:p.id,name:String(p.name || p.id)})),preferred:r?.preferred_pipeline}; this.queue(); },
+      ()=>{ this.assistPipes = {at:Date.now(),list:[]}; this.queue(); });
+    return c?.list || [];
+  }
+  // otwiera Asystenta HA z włączonym mikrofonem tak samo jak akcja `assist` w pulpitach HA: zdarzenie `hass-action`
+  // obsługuje sam Home Assistant (w aplikacji na telefonie otwiera się jej asystent)
+  startAssist() {
+    const id = this.orbAssist();
+    if (!id) return false;
+    this.dispatchEvent(new CustomEvent('hass-action',{bubbles:true,composed:true,detail:{config:{hold_action:{action:'assist',pipeline_id:id,start_listening:true}},action:'hold'}}));
+    return true;
+  }
+  syncOrbAssist() {
+    const orb = this.$('.orb[data-act="orb"]'), on = Boolean(this.orbAssist());
+    if (!orb || (orb.dataset.ring === 'orb') === on) return;
+    if (on) orb.dataset.ring = 'orb'; else delete orb.dataset.ring;
+    orb.setAttribute('aria-label',on ? `${T('Pokaż zdarzenie lub stan domu')}. ${T('Przytrzymaj kulę, aby mówić do Asystenta')}` : T('Pokaż zdarzenie lub stan domu'));
+  }
   personMapAuto() {
     const u = this.uiPrefs().persons_map;
     return typeof u === 'boolean' ? u : this.config?.person_map === 'auto';
@@ -16665,7 +16699,10 @@ class AuraDomu extends HTMLElement {
     };
     const state = key => (states[key] || []).filter(Boolean).join(' · ');
     const appearance = `${this.renderLanguageSettings()}${this.renderSharedDashboardSettings()}<div class="settings-top${calendarTile ? '' : ' solo'}">${screen}${calendarTile ? `<div class="settings-side">${calendarTile}</div>` : ''}</div>${menuTile}${saverTile}${tabs}`;
-    const homeSec = `${homeTile}${noticeTile}${homeData}${peopleTile}${calsTile}${binsTile}${weatherTile}${roomTile}${this.homeTypeTile()}`;
+    const pipes = this.assistPipelines(), assistVal = this.orbAssist() || 'off';
+    const assistTile = `<article class="tile wide-tile"><span class="label">${icon('spark')}${T('Asystent głosowy')}</span><div class="card-body">
+      ${line('Przytrzymaj kulę',T('Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.'),`<div class="modes">${[['off',T('Wyłączone')],['preferred',T('Asystent domyślny')],...pipes.map(p=>[p.id,p.name])].map(([v,l])=>`<button class="preset" data-act="orb-assist" data-val="${escapeHTML(v)}" aria-pressed="${assistVal === v}">${escapeHTML(l)}</button>`).join('')}</div>`)}</div></article>`;
+    const homeSec = `${homeTile}${assistTile}${noticeTile}${homeData}${peopleTile}${calsTile}${binsTile}${weatherTile}${roomTile}${this.homeTypeTile()}`;
     const heatingSec = `${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}`;
     const addSecurityAction = this.tabAvailable('security') ? '' : this.securityActionAddButton();
     const devicesSec = `${devs}${addSecurityAction ? tile('shield','Ochrona',`<div class="device-actions">${addSecurityAction}</div>`) : ''}${this.sportTile()}`;
@@ -18022,6 +18059,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'bin-today') this.setPrefs(q=>{ q.ui.bins_today_until = button.dataset.val; });
     if (act === 'air-station' && ['air_station','air_station2'].includes(button.dataset.key)) this.setPrefs(q=>{ if (button.dataset.val) q.ui[button.dataset.key] = button.dataset.val; else delete q.ui[button.dataset.key]; });
     if (act === 'cost-lag') this.setPrefs(q=>{ if (button.dataset.val === 'true') q.energy.cost_lag = true; else delete q.energy.cost_lag; });
+    if (act === 'orb-assist' && typeof button.dataset.val === 'string') { const v = button.dataset.val; this.setPrefs(q=>{ if (v === 'off') delete q.ui.orb_assist; else q.ui.orb_assist = v.slice(0,120); }); return; }
     if (act === 'ui-flag' && ['persons_address','persons_map','bins_tab','bins_in_events','pets_hidden','pollen_web','home_weather_details'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
     if ((act === 'ui-move' || act === 'ui-del') && button.dataset.key === 'home_rooms') {
       const list = [...this.homeRoomPrefs()], i = list.indexOf(button.dataset.val), j = i + Number(button.dataset.dir || 0);
