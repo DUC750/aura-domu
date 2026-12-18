@@ -2145,7 +2145,6 @@ const EN = {
   'Magazyn: plus to rozładowanie. Sieć: plus to pobór. Gdy czujnik liczy odwrotnie, stuknij ⇅.':'Battery: plus means discharging. Grid: plus means power from the grid. If a sensor counts the other way, tap ⇅.',
   'Kolejność pokoi':'Room order',
   'Ustaw kolejność pokoi na każdym piętrze. Zapis: Twoje konto HA.':'Set the order of rooms on each floor. Saved to your HA account.',
-  'Otwórz drzwi':'Open door',
   'Obrazek na górze':'Picture at the top','Własny obrazek w ciemnym motywie':'Own picture in the dark theme','Wtopiony w tło':'Blended in','Bez zmian':'As it is',
   'Tekst nagłówka':'Header text','Własny tekst':'Custom text','Bez tekstu':'No text','Wpisz tekst nagłówka':'Enter header text',
   'Duży':'Large',
@@ -10710,7 +10709,7 @@ class AuraDomu extends HTMLElement {
     const lockBtn = (cmd,label,off,cls = '') => `<button class="mini${cls}" data-act="lock" data-cmd="${cmd}" data-id="${id}" ${off || this.pending.has(`${row.id}:${cmd}`) ? 'disabled' : ''}>${icon('lock')}${escapeHTML(T(label))}</button>`;
     return !available(row) || busy ? ''
       : lockBtn('unlock',armed ? 'Stuknij ponownie' : 'Odblokuj',['unlocked','open'].includes(st),armed ? ' arm' : '') + lockBtn('lock','Zablokuj',st === 'locked')
-        + (canOpen ? lockBtn('open',armedOpen ? 'Stuknij ponownie' : 'Otwórz drzwi',st === 'open',armedOpen ? ' arm' : '') : '');
+        + (canOpen ? lockBtn('open',armedOpen ? 'Stuknij ponownie' : 'Otwórz',st === 'open',armedOpen ? ' arm' : '') : '');
   }
   // Okienko Aura zamiast okna „więcej informacji” HA: zamki, bramy i rolety, kamery, osoby, a także światła, przełączniki,
   // czujniki, sceny i skrypty. Termostaty, odtwarzacze, odkurzacze, alarm i reszta mają w HA więcej, niż pokazałoby okienko,
@@ -10762,7 +10761,7 @@ class AuraDomu extends HTMLElement {
     const st = row.state, a = row.attrs, on = available(row);
     let m, d = null, unsure = false;
     if (kind === 'lock') {
-      // kłódka: 1 = otwarta (odblokowane); drzwi: 1 = otwarte („Otwórz drzwi” w zamkach z OPEN, np. Nuki)
+      // kłódka: 1 = otwarta (odblokowane); drzwi: 1 = otwarte („Otwórz” w zamkach z OPEN, np. Nuki)
       m = this.popMotion(`${row.id}#bolt`,['unlocked','open','unlocking','opening'].includes(st) ? 1 : 0,st === 'unlocking' ? 'opening' : st === 'locking' ? 'closing' : '',1.6);
       d = this.popMotion(`${row.id}#door`,['open','opening'].includes(st) ? 1 : 0,st === 'opening' ? 'opening' : '',2.4);
     } else {

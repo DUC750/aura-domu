@@ -187,12 +187,12 @@ test('Ustawienia: wybór czujników mocy i stanu magazynu, bez już wybranych', 
   assert.equal(c.pickOptions('energy', 'nope'), null);
 });
 
-test('zamek z funkcją otwarcia (Aqara): „Otwórz drzwi” działa dopiero po drugim stuknięciu', async () => {
+test('zamek z funkcją otwarcia (Aqara): „Otwórz” działa dopiero po drugim stuknięciu', async () => {
   const calls = [];
   const c = cardWith(makeHass({entities:[{id:'lock.front', state:'locked', attrs:{supported_features:1}}, {id:'lock.plain', state:'locked', attrs:{supported_features:0}}]}), {});
   c.call = async (...a) => { calls.push(a.slice(1, 4)); };
   c.queue = () => {}; c.stopSectionEnter = () => {};
-  assert.match(c.lockTile({entity:'lock.front'}), /data-cmd="open"[^>]*>.*Otwórz drzwi/s);
+  assert.match(c.lockTile({entity:'lock.front'}), /data-cmd="open"[^>]*>(?:(?!<\/button>).)*Otwórz</s);
   assert.doesNotMatch(c.lockTile({entity:'lock.plain'}), /data-cmd="open"/);
   await c.lockCmd('lock.front', 'open');
   assert.equal(calls.length, 0);
