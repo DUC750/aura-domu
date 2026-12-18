@@ -1371,6 +1371,7 @@
     "Ukryj: {n}": "Hide: {n}",
     "Piętro": "Floor",
     "Pokoje i piętra": "Rooms and floors",
+    "Pokaż obecność w pokojach": "Show room presence",
     "Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.": "Set the room order and hide rooms or whole floors you don’t need. Saved to your HA account.",
     "Ukryj żarówki z grup świateł": "Hide bulbs that belong to light groups",
     "Grupa zostaje, znikają jej pojedyncze żarówki.": "The group stays, its single bulbs are hidden.",

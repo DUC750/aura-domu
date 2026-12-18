@@ -1271,6 +1271,7 @@
     "Ukryj: {n}": "Skjul: {n}",
     "Piętro": "Etage",
     "Pokoje i piętra": "Rum og etager",
+    "Pokaż obecność w pokojach": "Vis tilstedeværelse i rum",
     "Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.": "Angiv rækkefølgen af rum, og skjul rum eller hele etager, du ikke bruger. Gemmes på din HA-konto.",
     "Ukryj żarówki z grup świateł": "Skjul pærer, der tilhører lysgrupper",
     "Grupa zostaje, znikają jej pojedyncze żarówki.": "Gruppen bevares, de enkelte pærer skjules.",
