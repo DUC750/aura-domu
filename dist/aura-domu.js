@@ -15493,6 +15493,24 @@ class AuraDomu extends HTMLElement {
   heatOn() { const r = this.row(this.heatBoilerId()); return Boolean(r) && this.heatOnState(r.domain,r.state,r.attrs,this.heatOnMin()); }
   /* Water flows through the circuit while the pump runs; an on/off burner alone would make circuits blink. Without a pump: as before, the burner. */
   heatFlowOn() { const p = this.heatCfg(), pump = this.row(p?.pump); return pump && available(pump) ? this.heatOnState(pump.domain,pump.state,pump.attrs) : this.heatOn(); }
+  heatCircuitPumps() {
+    return this.memo('heatCircuitPumps',()=>{
+      const pumps = new Map();
+      for (const pump of listOf(this.heatCfg()?.pumps)) {
+        if (ENTITY_REF.test(pump.entity) && !pump.entity.includes('#')) pumps.set(pump.entity,pump);
+      }
+      return pumps.size === 2 ? pumps : new Map();
+    });
+  }
+  heatCircuitPumpOn(pump) {
+    return available(pump) ? this.heatOnState(pump.domain,pump.state,pump.attrs) : null;
+  }
+  heatCircuitPumpRows(row) {
+    return [...this.heatCircuitPumps().values()].map(({entity,name})=>{
+      const pump = this.row(entity), on = this.heatCircuitPumpOn(pump);
+      return row(this.displayText(name || (pump ? this.labelFor(pump) : entity)),T(on == null ? 'Brak odczytu' : on ? 'pracuje' : 'stop'));
+    }).join('');
+  }
   heatUnknown() { const r = this.row(this.heatBoilerId()); return !available(r); }
   // otwarcie zaworu w % (0–100) albo null: `valve` pokoju z konfiguracji, atrybut termostatu, encja zaworu tego samego
   // urządzenia (np. Shelly BLU TRV: number.…_valve_position), a dla grupy termostatów (climate_group_helper) najbardziej
@@ -15516,7 +15534,9 @@ class AuraDomu extends HTMLElement {
   }
   heatRoomState(r) {
     const p = this.heatCfg(), row = this.row(r.climate), a = row?.attrs || {}, rooms = this.heatSystem() === 'rooms', main = !rooms && r.climate === p.source;
-    const valve = this.heatValve(r,row);
+    const valve = this.heatValve(r,row), mapped = this.heatCircuitPumps().has(r.pump);
+    const pumpOn = mapped ? this.heatCircuitPumpOn(this.row(r.pump)) : null;
+    const pumpNote = pumpOn == null ? 'Brak odczytu' : 'nie grzeje';
     // bez kotła każdy pokój grzeje sam: zawór otwarty albo termostat podaje „heating”
     if (rooms) {
       const cur = a.current_temperature, set = a.temperature, num = v => v != null && v !== '' && Number.isFinite(Number(v));
@@ -15524,14 +15544,14 @@ class AuraDomu extends HTMLElement {
       // grzejnik w pokoju o ponad 1° cieplejszym od zadanej nie grzeje, nawet gdy głowica zgłasza otwarcie (np. nastawa zaworu)
       const warm = num(cur) && num(set) && Number(cur) >= Number(set) + 1;
       const wants = Boolean(row) && available(row) && row.state !== 'off' && !warm && (a.hvac_action === 'heating' || valve > 0), v = valve != null ? `${valve}% ` : '';
-      const note = !available(row) ? T('brak połączenia') : row.state === 'off' ? T('wyłączone') : wants ? (valve != null ? T('zawór {v}otwarty – grzeje',{v}) : T('grzeje'))
+      const note = !available(row) ? T('brak połączenia') : row.state === 'off' ? T('wyłączone') : wants ? (mapped && !pumpOn ? T(pumpNote) : valve != null ? T('zawór {v}otwarty – grzeje',{v}) : T('grzeje'))
         : reached ? T('temperatura osiągnięta') : valve != null ? T('zawór zamknięty') : T('nie grzeje');
-      return {row,main,wants,flow:wants,note,valve};
+      return {row,main,wants,flow:wants && (!mapped || pumpOn === true),note,valve};
     }
     const wants = Boolean(row) && row.state !== 'off' && (main ? a.hvac_action === 'heating' : a.hvac_action === 'heating' || valve > 0);
-    const boiler = this.heatOn(), flow = this.heatFlowOn() && (main || wants), v = valve != null ? `${valve}% ` : '';
+    const boiler = this.heatOn(), flow = (mapped ? pumpOn === true && available(row) && row.state !== 'off' : this.heatFlowOn()) && (main || wants), v = valve != null ? `${valve}% ` : '';
     const hp = this.heatPumpOn();
-    const note = !available(row) ? T('brak połączenia') : row.state === 'off' ? T('wyłączone') : main ? T(boiler ? hp ? 'grzeje – pompa ciepła pracuje' : 'grzeje – kocioł pracuje' : 'temperatura osiągnięta')
+    const note = !available(row) ? T('brak połączenia') : row.state === 'off' ? T('wyłączone') : mapped && (main || wants) ? T(flow ? 'grzeje' : pumpNote) : main ? T(boiler ? hp ? 'grzeje – pompa ciepła pracuje' : 'grzeje – kocioł pracuje' : 'temperatura osiągnięta')
       : flow ? T('zawór {v}otwarty – grzeje',{v}) : wants ? T(hp ? 'zawór {v}otwarty – czeka na pompę ciepła' : 'zawór {v}otwarty – czeka na kocioł',{v}) : T('zawór zamknięty');
     return {row,main,wants,flow,note,valve};
   }
@@ -15845,7 +15865,7 @@ class AuraDomu extends HTMLElement {
     const srcTemps = src && !hasCur && sa.temperature != null ? `${T('cel')} ${format(sa.temperature,'°')}` : `${src ? format(sa.current_temperature,'°') : '—'} → ${src && sa.temperature != null ? format(sa.temperature,'°') : '—'}`;
     const boiler = `<article class="tile boiler${on ? ' heating active' : ''}"><span class="label">${icon(this.heatPumpOn() ? 'bolt' : 'fire')}${escapeHTML(this.displayText(p.boiler_name || T(src0)))}</span><div class="card-body">
       ${this.heatPumpOn() ? heatPumpArt : boilerArt}<span class="big-value">${T(unk ? 'Brak odczytu' : on ? 'Grzeje' : 'Czuwa')}</span>${this.heatOwnState() ? '' : `<small>${escapeHTML(T('stan wg: {s}',{s:srcN}))}</small>`}
-      <div class="device-rows">${row(srcN,srcTemps)}${row(T('Żądanie ciepła'),unk ? '—' : T(on ? 'TAK – grzeje' : 'Nie – czuwa'))}${rooms.length ? `${row(T('Aktywne obiegi'),`${open} / ${rooms.length}`)}${row(T('Pokoje proszą o ciepło'),`${states.filter(x=>x.wants).length} / ${rooms.length}`)}` : ''}${(()=>{ const pump = this.row(p.pump), pumpName = p.pump_name ? this.displayText(p.pump_name) : T('Pompa obiegowa'); return pump ? row(pumpName,available(pump) ? T(this.heatOnState(pump.domain,pump.state,pump.attrs) ? 'pracuje' : 'stop') : '—') : row(T('Pompa obiegowa'),unk ? '—' : T(on ? 'pracuje' : 'stop')); })()}</div>${this.heatBoilerButton()}</div></article>`;
+      <div class="device-rows">${row(srcN,srcTemps)}${row(T('Żądanie ciepła'),unk ? '—' : T(on ? 'TAK – grzeje' : 'Nie – czuwa'))}${rooms.length ? `${row(T('Aktywne obiegi'),`${open} / ${rooms.length}`)}${row(T('Pokoje proszą o ciepło'),`${states.filter(x=>x.wants).length} / ${rooms.length}`)}` : ''}${this.heatCircuitPumpRows(row) || (()=>{ const pump = this.row(p.pump), pumpName = p.pump_name ? this.displayText(p.pump_name) : T('Pompa obiegowa'); return pump ? row(pumpName,available(pump) ? T(this.heatOnState(pump.domain,pump.state,pump.attrs) ? 'pracuje' : 'stop') : '—') : row(T('Pompa obiegowa'),unk ? '—' : T(on ? 'pracuje' : 'stop')); })()}</div>${this.heatBoilerButton()}</div></article>`;
     const editing = this.tabEdit === 'heating';
     const rg = this.tabGridItems('heating',this.heatRoomItems(rooms,states,unit,(r,x)=>this.displayText(r.sub ?? (x.main ? p.source_name || T('termostat główny') : T('grzejnik'))),true),'heat-rooms',{editing});
     // pompa ciepła bez termostatów pokojowych: jej kafelek stoi obok karty zamiast podpowiedzi o pokojach
@@ -16136,11 +16156,11 @@ class AuraDomu extends HTMLElement {
     const avg = list => list.length ? Math.round(list.reduce((a,b)=>a + b,0) / list.length * 10) / 10 : null;
     const avgNow = avg(cur.map(o=>o.t)), avgSet = avg(live.map(x=>num(x.row.attrs.temperature)).filter(t=>t != null));
     const cold = cur.length ? cur.reduce((a,b)=>b.t < a.t ? b : a) : null;
-    const want = states.filter(x=>x.wants).length, off = states.filter(x=>available(x.row) && x.row.state === 'off').length;
+    const want = states.filter(x=>x.flow).length, off = states.filter(x=>available(x.row) && x.row.state === 'off').length;
     const mk = this.heatCurrent(), modeName = mk ? T(this.heatModes().find(([k])=>k === mk)?.[1] || '') : '—';
     const chip = (g,t) => `<span class="state-chip">${icon(g)}${escapeHTML(t)}</span>`;
     // które pokoje grzeją (nazwy, nie liczba „x / n”); na chipie najwyżej 3 nazwy i „+n”
-    const names = rooms.filter((r,i)=>states[i].wants).map(r=>this.displayText(r.name));
+    const names = rooms.filter((r,i)=>states[i].flow).map(r=>this.displayText(r.name));
     const who = names.length ? names.join(', ') : T('żaden'), short = names.length > 3 ? `${names.slice(0,3).join(', ')} +${names.length - 3}` : names.join(', ');
     this.renderPageScene('heating','Ogrzewanie',T(want ? 'Grzeje' : 'Nie grzeje'),
       avgNow != null ? `${T('średnia')} ${format(avgNow,unit)} · ${plN(cur.length,'pokój','pokoje','pokoi')}` : '',[
@@ -16149,7 +16169,7 @@ class AuraDomu extends HTMLElement {
     const row = (k,v) => `<div><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`;
     const summary = `<article class="tile boiler heat-summary${want ? ' active' : ''}"><span class="label">${icon('thermo')}${T('Przegląd')}</span><div class="card-body">
       <span class="big-value">${avgNow != null ? escapeHTML(format(avgNow,unit)) : '—'}</span><small>${T('średnia temperatura pokoi')}</small>
-      <div class="device-rows">${row(T('Pokoje grzeją'),who)}${row(T('Średnia zadana'),avgSet != null ? format(avgSet,unit) : '—')}${cold ? row(T('Najchłodniej'),`${this.displayText(cold.r.name)} · ${format(cold.t,unit)}`) : ''}${off ? row(T('Wyłączone'),`${off} / ${rooms.length}`) : ''}</div></div></article>`;
+      <div class="device-rows">${row(T('Pokoje grzeją'),who)}${row(T('Średnia zadana'),avgSet != null ? format(avgSet,unit) : '—')}${cold ? row(T('Najchłodniej'),`${this.displayText(cold.r.name)} · ${format(cold.t,unit)}`) : ''}${off ? row(T('Wyłączone'),`${off} / ${rooms.length}`) : ''}${this.heatCircuitPumpRows(row)}</div></div></article>`;
     const editing = this.tabEdit === 'heating';
     const rg = this.tabGridItems('heating',this.heatRoomItems(rooms,states,unit,r=>this.displayText(r.sub ?? T('grzejnik')),false),'heat-rooms',{editing});
     const hpSide = !rooms.length && this.heatPumpOn(), hpCard = this.heatPumpCard(hpSide);
