@@ -105,7 +105,7 @@ test('right-click / menu key on the orb opens Assist (computer and keyboard)', (
 
 // ---- "Orb only": the orb itself listens and answers (assist_pipeline/run), no window ----
 import {loadCard} from './harness.mjs';
-const voiceCard = ({mic = 'ok', view} = {}) => {
+const voiceCard = ({mic = 'ok', view, voice} = {}) => {
   const {AuraDomu, run} = loadCard();
   run(`
     globalThis.__sent = []; globalThis.__audio = [];
@@ -122,16 +122,21 @@ const voiceCard = ({mic = 'ok', view} = {}) => {
   const hass = makeHass({language:'en', entities:[]});
   const runs = []; let emit;
   hass.connection = {socket:{send: d => run('globalThis.__sent').push(Array.from(d))}, subscribeMessage: async (cb, msg) => { runs.push(msg); emit = cb; return () => { runs.unsub = true; }; }};
-  hass.callWS = async () => ({pipelines:[{id:'01gpt', name:'Jarvis'}], preferred_pipeline:'01gpt'});
+  const ws = []; hass.callWS = async m => { ws.push(m);
+    if (m.type === 'tts/engine/list') return {providers:[{engine_id:'tts.piper', name:'Piper', supported_languages:['en-GB','en-US']}, {engine_id:'tts.old', deprecated:true, supported_languages:['en']}, {engine_id:'tts.cloud', name:'Cloud', supported_languages:['en-US']}]};
+    if (m.type === 'tts/engine/voices') return {voices: m.engine_id === 'tts.piper' ? [{voice_id:'en_GB-alan-medium', name:'Alan'}, {voice_id:'en_US-amy-low', name:'Amy'}] : null};
+    return {pipelines:[{id:'01gpt', name:'Jarvis', language:'en', tts_engine:'tts.piper', tts_language:'en-GB', tts_voice:'en_US-amy-low'}], preferred_pipeline:'01gpt'}; };
+  const api = []; hass.callApi = async (method, path, body) => { api.push({method, path, body}); return {url:'https://ha.test/api/tts_proxy/own.mp3', path:'/api/tts_proxy/own.mp3'}; };
   hass.hassUrl = p => 'https://ha.test' + p;
   const c = new AuraDomu(); c.config = {}; c._hass = hass; c.applyLang(); c.queue = () => {};
-  c.uiPrefs = () => ({orb_assist:'preferred', ...(view ? {orb_assist_view:view} : {})});
+  let ui = {orb_assist:'preferred', ...(view ? {orb_assist_view:view} : {}), ...(voice ? {orb_assist_voice:voice} : {})};
+  c.uiPrefs = () => ui; c.setPrefs = f => { const q = {ui:JSON.parse(JSON.stringify(ui))}; f(q); ui = q.ui; };
   const events = []; c.dispatchEvent = ev => { events.push(ev); return true; };
   const style = {}, stage = {dataset:{}, style:{setProperty:(k, v) => { style[k] = v; }, removeProperty:k => { delete style[k]; }}};
   const phase = {textContent:''}, heard = {textContent:'', hidden:true}, reply = {textContent:''};
   const line = {hidden:true, dataset:{}, style:{setProperty(){}, removeProperty(){}}, classList:{toggle(){}}, querySelector: s => ({'.vp-heard':heard, '.vp-reply':reply, '.vp-phase':phase})[s]};
   c.$ = sel => sel === '.stage' ? stage : sel === '.voice-pop' ? line : null;
-  return {c, run, runs, emit: ev => emit(ev), events, stage, style, heard, reply, line, phase};
+  return {c, run, runs, emit: ev => emit(ev), events, stage, style, heard, reply, line, phase, ws, api, ui: () => ui};
 };
 const tick = () => new Promise(r => setTimeout(r, 0));
 
@@ -234,4 +239,67 @@ test('Orb only: the text shows in an Aura-style popup card (icon, title, × clos
   assert.equal(heard.hidden, false);
   c.voice = undefined; c.voiceUi();
   assert.equal(line.hidden, true);
+});
+
+test('Voice: the picker lists the assistant voice, every installed voice for the assistant language, and a custom voice', async () => {
+  const {c, ws, ui} = voiceCard();
+  c.assistPipelines(); await tick(); await tick();
+  c.assistVoices(); for (let i = 0; i < 6; i++) await tick();
+  assert.deepEqual(JSON.parse(JSON.stringify(ws.filter(m => m.type.startsWith('tts/')))), [
+    {type:'tts/engine/list', language:'en'},
+    {type:'tts/engine/voices', engine_id:'tts.piper', language:'en-GB'},
+    {type:'tts/engine/voices', engine_id:'tts.cloud', language:'en-US'}], 'deprecated engines skipped; best language per engine');
+  const p = c.pickOptions('voice');
+  assert.deepEqual(JSON.parse(JSON.stringify(p.options)), [['', 'Assistant voice (Amy)'], ['tts.piper|en_GB-alan-medium', 'Alan · Piper'], ['tts.piper|en_US-amy-low', 'Amy · Piper'], ['tts.cloud|', 'Cloud · default voice'], ['custom', 'Custom voice…']]);
+  assert.equal(p.value, '');
+  p.apply('tts.piper|en_GB-alan-medium');
+  assert.deepEqual(JSON.parse(JSON.stringify(ui().orb_assist_voice)), {e:'tts.piper', l:'en-GB', v:'en_GB-alan-medium'});
+  assert.equal(c.pickOptions('voice').value, 'tts.piper|en_GB-alan-medium');
+  c.pickOptions('voice').apply('custom');
+  assert.deepEqual(JSON.parse(JSON.stringify(ui().orb_assist_voice)), {e:'tts.piper', l:'en-GB', v:'en_GB-alan-medium', custom:true});
+  assert.match(c.voiceSettings(), /class="ed-input voice-id" value="en_GB-alan-medium"/);
+  assert.match(c.voiceSettings(), /data-act="orb-voice-engine" data-val="tts.cloud" aria-pressed="false"/);
+  c.pickOptions('voice').apply('');
+  assert.equal(ui().orb_assist_voice, undefined, 'back to the assistant voice');
+  assert.doesNotMatch(c.voiceSettings(), /voice-id/);
+});
+
+test('Voice: with an own voice the assistant stops at the text answer and Aura speaks it with that voice', async () => {
+  const {c, run, runs, emit, stage, api, reply} = voiceCard({voice:{e:'tts.piper', l:'en-GB', v:'en_GB-alan-medium'}});
+  c.startAssist(); await tick(); await tick();
+  assert.equal(runs[0].end_stage, 'intent');
+  emit({type:'run-start', data:{runner_data:{stt_binary_handler_id:3}}});
+  emit({type:'stt-end', data:{stt_output:{text:'Hi'}}});
+  emit({type:'intent-end', data:{intent_output:{response:{speech:{plain:{speech:'Hello there.'}}}}}});
+  emit({type:'run-end', data:{}});
+  assert.notEqual(stage.dataset.voice, 'done', 'run-end does not end it while the voice is being made');
+  await tick(); await tick();
+  assert.deepEqual(JSON.parse(JSON.stringify(api)), [{method:'POST', path:'tts_get_url', body:{engine_id:'tts.piper', message:'Hello there.', language:'en-GB', options:{voice:'en_GB-alan-medium'}}}]);
+  const [audio] = run('globalThis.__audio');
+  assert.equal(audio.src, 'https://ha.test/api/tts_proxy/own.mp3');
+  assert.equal(stage.dataset.voice, 'speak');
+  audio.l.ended();
+  assert.equal(stage.dataset.voice, 'done');
+  assert.equal(reply.textContent, 'Hello there.');
+});
+
+test('Voice: without an own voice nothing changes (assistant voice, end_stage tts); a failed own voice still shows the answer', async () => {
+  const a = voiceCard();
+  a.c.startAssist(); await tick(); await tick();
+  assert.equal(a.runs[0].end_stage, 'tts');
+  const b = voiceCard({voice:{e:'tts.gone', v:''}});
+  b.c._hass.callApi = async () => { throw new Error('400'); };
+  b.c.startAssist(); await tick(); await tick();
+  b.emit({type:'intent-end', data:{intent_output:{response:{speech:{plain:{speech:'Okay.'}}}}}});
+  await tick(); await tick();
+  assert.equal(b.stage.dataset.voice, 'done');
+  assert.equal(b.reply.textContent, 'Okay.');
+});
+
+test('Voice: the chosen voice survives the preference cleaner (saved to the HA account like other settings)', () => {
+  const card = cardWith(makeHass({entities:[]}), {});
+  card.setPrefs(q => { q.ui.orb_assist_voice = {e:'tts.piper', l:'en-GB', v:'en_GB-alan-medium', custom:true}; });
+  assert.deepEqual(JSON.parse(JSON.stringify(card.uiPrefs().orb_assist_voice)), {e:'tts.piper', l:'en-GB', v:'en_GB-alan-medium', custom:true});
+  card.setPrefs(q => { q.ui.orb_assist_voice = {e:'bad engine"><x', v:'a'}; });
+  assert.equal(card.uiPrefs().orb_assist_voice, undefined, 'junk is dropped');
 });

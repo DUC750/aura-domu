@@ -271,6 +271,8 @@ button.state-chip{cursor:pointer;font:inherit;font-size:11px;min-height:28px}
 @keyframes vthink{50%{filter:brightness(1.12) saturate(1.25)}}
 .voice-pop{position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:19;box-sizing:border-box;width:min(470px,calc(100vw / var(--aura-zoom,1) - 30px));padding:20px;border:1px solid var(--edge);border-radius:22px;background:var(--convex);box-shadow:var(--raised);color:var(--ink);animation:voice-pop-in .35s cubic-bezier(.19,1,.22,1) both}
 .voice-pop[hidden]{display:none}
+.voice-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.voice-row .pick{width:auto;min-width:min(100%,260px)}
 @keyframes voice-pop-in{from{opacity:0;translate:-50% 18px}}
 .voice-pop .pop-x{position:absolute;top:14px;right:14px;width:38px;height:38px;z-index:2}
 .voice-pop .pop-x svg{width:16px;height:16px}
@@ -2053,7 +2055,7 @@ const EN = {
   'brak połączenia':'offline','grzeje – kocioł pracuje':'heating – boiler on','grzeje – pompa ciepła pracuje':'heating – heat pump on','zawór {v}otwarty – czeka na pompę ciepła':'valve {v}open – waiting for the heat pump','temperatura osiągnięta':'temperature reached','zawór {v}otwarty – grzeje':'valve {v}open – heating','zawór {v}otwarty – czeka na kocioł':'valve {v}open – waiting for the boiler','zawór zamknięty':'valve closed',
   'Komfort':'Comfort','Przeciwmrozowy':'Frost','termostat główny':'main thermostat','Auto: {s} wraca do swojego harmonogramu. Pokoje bez zmian.':'Auto: {s} returns to its own schedule. Rooms unchanged.','Komfort: {s} {a}°, pozostałe pokoje {b}°.':'Comfort: {s} {a}°, other rooms {b}°.',
   'Eco: {s} oszczędnie, pozostałe pokoje {b}°.':'Eco: {s} economy, other rooms {b}°.','Boost: wszystkie pokoje +{b}° od obecnej zadanej, bez automatycznego powrotu.':'Boost: all rooms +{b}° above their current target, no automatic return.',
-  '{m} ustawiony':'{m} set','Termostat nie przyjął zmiany.':'The thermostat rejected the change.','Termostat':'Thermostat','Wyłączone':'Off','Asystent głosowy':'Voice assistant','Przytrzymaj kulę':'Hold the orb','Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.':'Holding the orb opens Home Assistant Assist with the microphone on. On a computer: right-click the orb. Assistants are set up in HA: Settings → Voice assistants.','Asystent domyślny':'Default assistant','Jak odpowiada':'How it answers','Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.':'Orb: the orb itself listens, pulses while you talk and answers out loud, without a window. Home Assistant window: Assist from HA.','Kula':'Orb','Okno Home Assistanta':'Home Assistant window','Słucham…':'Listening…','Myślę…':'Thinking…','Mówi…':'Speaking…','Asystent nie odpowiada.':'The assistant is not responding.','Nic nie usłyszałam.':'I didn’t hear anything.','Przytrzymaj kulę, aby mówić do Asystenta':'Hold the orb to talk to Assist','instalacja na żywo':'live system','Kocioł':'Boiler','Czuwa':'Standby','Żądanie ciepła':'Heat demand','TAK – grzeje':'YES – heating','Nie – czuwa':'No – standby',
+  '{m} ustawiony':'{m} set','Termostat nie przyjął zmiany.':'The thermostat rejected the change.','Termostat':'Thermostat','Wyłączone':'Off','Asystent głosowy':'Voice assistant','Przytrzymaj kulę':'Hold the orb','Przytrzymaj kulę, żeby porozmawiać z asystentem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.':'Hold the orb to talk to an assistant. On a computer: right-click the orb. Assistants are set up in HA: Settings → Voice assistants.','Asystent domyślny':'Default assistant','Jak odpowiada':'How it answers','Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.':'Orb: the orb itself listens, pulses while you talk and answers out loud, without a window. Home Assistant window: Assist from HA.','Kula':'Orb','Okno Home Assistanta':'Home Assistant window','Słucham…':'Listening…','Myślę…':'Thinking…','Mówi…':'Speaking…','Głos':'Voice','Głos, którym kula odpowiada. Głos asystenta to ten z ustawień asystenta w HA. Możesz wybrać inny z zainstalowanych silników mowy albo wpisać własny.':'The voice the orb answers with. Assistant voice is the one set for the assistant in HA. You can pick another one from the installed speech engines or enter your own.','Głos asystenta':'Assistant voice','głos domyślny':'default voice','Własny głos…':'Custom voice…','Własny głos':'Custom voice','Silnik mowy i identyfikator głosu z jego dokumentacji, np. nazwa modelu Piper albo ID głosu z konta usługi.':'Speech engine and the voice ID from its documentation, for example a Piper model name or a voice ID from your account with the service.','Identyfikator głosu, np. en_GB-alan-medium':'Voice ID, e.g. en_GB-alan-medium','Identyfikator głosu':'Voice ID','Odsłuchaj':'Listen','Cześć! Tak brzmi mój głos.':'Hi! This is how my voice sounds.','Nie udało się odtworzyć głosu.':'Couldn’t play the voice.','Asystent nie odpowiada.':'The assistant is not responding.','Nic nie usłyszałam.':'I didn’t hear anything.','Przytrzymaj kulę, aby mówić do Asystenta':'Hold the orb to talk to Assist','instalacja na żywo':'live system','Kocioł':'Boiler','Czuwa':'Standby','Żądanie ciepła':'Heat demand','TAK – grzeje':'YES – heating','Nie – czuwa':'No – standby',
   'Część centralnego ogrzewania':'Part of central heating',
   'Aktywne obiegi':'Active circuits','Pompa obiegowa':'Circulation pump','pracuje':'running','stop':'stopped','grzejnik':'radiator','Podłogówka':'Floor heating','włączona':'on','wył.':'off','Dodaj pokoje w „heating_page → rooms”.':'Add rooms under “heating_page → rooms”.',
   'Pompa ciepła':'Heat pump','Stan pracy':'Operating state','Modulacja':'Modulation','Temperatura zasilania':'Flow temperature','Temperatura powrotu':'Return temperature','Zadana temperatura zasilania':'Flow target','Ciepła woda':'Hot water','Ciepło dziś':'Heat today','Wydajność (COP)':'Efficiency (COP)','Odszranianie':'Defrost','Grzałka elektryczna':'Electric backup heater','Usterka':'Fault','aktywne':'active','nie':'no','COP dziś (wyliczony)':'COP today (calculated)','według pompy ciepła':'from the heat pump','Praca pompy ciepła dziś':'Heat pump runtime today','Nie pokazuj':'Do not show',
@@ -2328,7 +2330,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"cs","name":"Čeština","filename":"language-cs-767673bf71779a82.json","checksum":"767673bf71779a8241fc05ef3123498c0089b6f6d2014f40a6989b36adacc377"},{"code":"da","name":"Dansk","filename":"language-da-774529a38bc94762.json","checksum":"774529a38bc94762ef3df95b8ad3168140bfc34d7b1c54f29173959b78026aa8"},{"code":"de","name":"Deutsch","filename":"language-de-ea7191b8a3aa4d6f.json","checksum":"ea7191b8a3aa4d6fbe9fc491a1f2b248e24805a6073b2768a34c58f0311a4884"},{"code":"el","name":"Ελληνικά","filename":"language-el-19e3049a738925d1.json","checksum":"19e3049a738925d1232a983570c780e43a1548d79c53157f9779ba7f59a66003"},{"code":"es","name":"Español","filename":"language-es-b16dadd855456a4c.json","checksum":"b16dadd855456a4c5f3d26f5e5533cdf182432373f2868f0f10d9e2c003b553f"},{"code":"fr","name":"Français","filename":"language-fr-de890f111a16be27.json","checksum":"de890f111a16be27258a87304693c9bc524bb9071730991bf5d2ec9ca064447e"},{"code":"hu","name":"Magyar","filename":"language-hu-95b05eb8bdabe525.json","checksum":"95b05eb8bdabe525ea0b0a32f2d2336690eb10e9d05146b8961e12c3751a0f00"},{"code":"it","name":"Italiano","filename":"language-it-171f700992819800.json","checksum":"171f700992819800f6baa5f9bc28905d81b571909200670e0b4196ae4f0de7f4"},{"code":"nl","name":"Nederlands","filename":"language-nl-0992e4703097c53a.json","checksum":"0992e4703097c53a3759ee9b8e0795b60b880e6efb99ce794f1fd248c9b3983b"},{"code":"pt","name":"Português","filename":"language-pt-bdb812888393aba8.json","checksum":"bdb812888393aba834620a304236472ff9f89d906f5dc72e098a2542d9596eae"},{"code":"ro","name":"Română","filename":"language-ro-6d6b41ebcd4a472e.json","checksum":"6d6b41ebcd4a472eb2b5fc9507d894f1b80f2263c2ce0733fb79b07413734263"},{"code":"ru","name":"Русский","filename":"language-ru-58068ac618f5ea59.json","checksum":"58068ac618f5ea594382f08f2e892a8b14ec49b7f26c3ee3fb6d132dbc503bad"},{"code":"sk","name":"Slovenčina","filename":"language-sk-7b500b80e81ddae9.json","checksum":"7b500b80e81ddae99bb1855c02007c886b67ed6de5223cbfe949d22e07d5275a"},{"code":"sv","name":"Svenska","filename":"language-sv-1ff3a729b039761e.json","checksum":"1ff3a729b039761e6a5d9d288ceb6521b9992cde197378fdf258977947843c05"},{"code":"th","name":"ไทย","filename":"language-th-2b266bb4a4d681ff.json","checksum":"2b266bb4a4d681ffe0fd1d414a58c16991f5195f650497a562c56ef556395571"},{"code":"uk","name":"Українська","filename":"language-uk-0ef66de6fe92e84d.json","checksum":"0ef66de6fe92e84dbb7ee1fc9de5e95e5a874c6fb6be8ea5550cb3cadc299929"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"cs","name":"Čeština","filename":"language-cs-ae4f1aaa24ae6e13.json","checksum":"ae4f1aaa24ae6e1395e806266fbef919b11f5c09d460da0fb30f1c40af389fb5"},{"code":"da","name":"Dansk","filename":"language-da-0f91c153d47efbe3.json","checksum":"0f91c153d47efbe3b7cc2245aeb2abf05469cf79ccf6b42b24d4472ff78292d9"},{"code":"de","name":"Deutsch","filename":"language-de-0b603004c14fc752.json","checksum":"0b603004c14fc752ef62373b224616d401de6c2a5ba88373f7e9e28a9faa425e"},{"code":"el","name":"Ελληνικά","filename":"language-el-b64d14cf6c9f5092.json","checksum":"b64d14cf6c9f509211b2dd10d75796329ec973486bbcb674de22df0091c1033e"},{"code":"es","name":"Español","filename":"language-es-0fc61ca50fc394d7.json","checksum":"0fc61ca50fc394d746e0332c0b8232a956daf5c715d00bb7647a516e783e2518"},{"code":"fr","name":"Français","filename":"language-fr-cfbaecafe8af87a3.json","checksum":"cfbaecafe8af87a356943607d0ad74f6a8e0cbddd9e0d3f221f5705463e4b969"},{"code":"hu","name":"Magyar","filename":"language-hu-6bc83474c465642e.json","checksum":"6bc83474c465642eab083db815b0ebdf839d3ca6635fb1c17f90b477c7cea97a"},{"code":"it","name":"Italiano","filename":"language-it-4568449245c6d7f8.json","checksum":"4568449245c6d7f8700674c963c6137b4bc1c5f04411b50a7db7c601996b5dce"},{"code":"nl","name":"Nederlands","filename":"language-nl-7ea3079fe3e19cce.json","checksum":"7ea3079fe3e19ccea404a151606631864a54a3acd65a481b6f54bf6c4c8fd98f"},{"code":"pt","name":"Português","filename":"language-pt-524e7b3c067d6ccd.json","checksum":"524e7b3c067d6ccd14b15c495c966974e3d5f76dde27e24218096416ea8312ea"},{"code":"ro","name":"Română","filename":"language-ro-22c69fbc7a99c9ab.json","checksum":"22c69fbc7a99c9ab9743b8524fc0aeb7337bfc3e5ba6973b0fc34e4dcc903984"},{"code":"ru","name":"Русский","filename":"language-ru-5c14e1a72b28994c.json","checksum":"5c14e1a72b28994cec62e4179770883288158dba30d393bcb7061619a821fd19"},{"code":"sk","name":"Slovenčina","filename":"language-sk-7e8182626a5b92cb.json","checksum":"7e8182626a5b92cb5073bd4559d5ec54e3f5193cb05a04058a937aad01cdc2c8"},{"code":"sv","name":"Svenska","filename":"language-sv-60b5dc19af345600.json","checksum":"60b5dc19af345600e5040eaaf2e05c0a8287acc16b5742fc5a1d888df1741b94"},{"code":"th","name":"ไทย","filename":"language-th-c6d56368dfec8479.json","checksum":"c6d56368dfec847993c67ce639ad5c74f2f9b9200b15b8bb862738ec296d8742"},{"code":"uk","name":"Українська","filename":"language-uk-7d69490aebfcf1af.json","checksum":"7d69490aebfcf1af584a266a238ab7e09e5198c400d1cd73ac0de242c95872e9"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -2848,6 +2850,7 @@ const PREF_CLEAN = {
     : id === 'bin_kinds' ? cleanBinKinds(v)
     : id === 'bin_hidden' ? (Array.isArray(v) && v.length ? [...new Set(v.filter(x=>typeof x === 'string' && x.trim() && x.length <= 512))].slice(0,120) : undefined)
     : id.startsWith('sections_') && SECTION_TABS.includes(id.slice(9)) ? (Array.isArray(v) && v.length && v.length <= MAX_SECTION_KEYS && v.every(k=>typeof k === 'string' && k.length && k.length <= 160 && !/[\u0000-\u001f]/.test(k)) ? [...new Set(v)] : undefined)
+    : id === 'orb_assist_voice' ? (isObj(v) && typeof v.e === 'string' && /^[\w.-]{1,120}$/.test(v.e) && (v.l == null || typeof v.l === 'string' && v.l.length <= 20) && (v.v == null || typeof v.v === 'string' && v.v.length <= 200) ? {e:v.e,l:v.l || '',v:v.v || '',...(v.custom === true ? {custom:true} : {})} : undefined)
     : id === 'tab_tiles' ? cleanTabTiles(v)
     : id === 'own_tabs' ? cleanOwnTabs(v)
     : id === 'tab_names' ? (isObj(v) && Object.entries(v).every(([k,n])=>Object.hasOwn(tabNames,k) && typeof n === 'string' && n.trim() && n.length <= 24) ? v : undefined)
@@ -5949,6 +5952,7 @@ class AuraDomu extends HTMLElement {
     });
     this.root.addEventListener('change', ev => {
       if (ev.target.matches('.hp-time') && /^\d\d:\d\d/.test(ev.target.value)) { const o = this.hpTarget(ev.target.dataset.room || ''); if (o) o[ev.target.dataset.k] = ev.target.value.slice(0,5); return; }
+      if (ev.target.matches('.voice-id')) { const o = this.voiceChoice(); if (o) this.setVoiceChoice({...o,v:ev.target.value.trim(),custom:true}); return; }
       if (ev.target.matches('.ed-name')) { const v = ev.target.value.trim(); this.editTilePresentation(ev.target.dataset.id,o=>{ if (v) o.name = v; else delete o.name; },true); return; }
       if (ev.target.matches('.prefs-file-in')) { void this.readPrefsFile(ev.target); return; }
       if (ev.target.matches('.shared-backup-file')) { void this.readSharedDashboardFile(ev.target); return; }
@@ -6537,6 +6541,24 @@ class AuraDomu extends HTMLElement {
       const opts = this.pickerList(rows,r=>available(r) ? def.soc ? `${format(r.state)}%` : def.kwh ? this.meterText(r) : fmtW(this.watts(r.id)) : T('Brak odczytu'));
       if (multi) return {title:T(def.label),multi,selected,options:opts};
       return {title:T(def.label),value:'',options:[['',T(opts.length ? 'Wybierz czujnik' : 'Brak pasujących czujników')],...opts]};
+    }
+    if (kind === 'voice') {
+      const o = this.voiceChoice(), own = this.assistPipe()?.tts, engines = this.assistVoices();
+      const ownName = own && (engines.find(e=>e.id === own.e)?.voices.find(x=>x.id === own.v)?.name || own.v);
+      const opts = [['',`${T('Głos asystenta')}${ownName ? ` (${ownName})` : ''}`]];
+      for (const e of engines) {
+        if (e.voices.length) for (const x of e.voices) opts.push([`${e.id}|${x.id}`,`${x.name} · ${e.name}`]);
+        else opts.push([`${e.id}|`,`${e.name} · ${T('głos domyślny')}`]);
+      }
+      opts.push(['custom',T('Własny głos…')]);
+      const value = !o ? '' : o.custom ? 'custom' : `${o.e}|${o.v}`;
+      if (value && !opts.some(([v])=>v === value)) opts.splice(1,0,[value,`${o.v || T('głos domyślny')} · ${o.e}`]);
+      return {title:T('Głos'),value,search:opts.length > 12,back:'.voice-pick',options:opts,apply:val=>{
+        if (!val) { this.setVoiceChoice(null); return; }
+        if (val === 'custom') { const e = engines.find(x=>x.id === o?.e) || engines.find(x=>x.id === own?.e) || engines[0]; this.setVoiceChoice({e:o?.e || e?.id || own?.e || 'tts.piper',l:o?.l || e?.lang || '',v:o?.v || '',custom:true}); return; }
+        const cut = val.indexOf('|'), e = engines.find(x=>x.id === val.slice(0,cut));
+        this.setVoiceChoice({e:val.slice(0,cut),l:e?.lang || o?.l || '',v:val.slice(cut + 1)});
+      }};
     }
     if (kind === 'security_action') return {title:T('Dodaj akcję'),value:'',search:true,
       options:this.pickerList(this.securityActionCandidates(),r=>this.displayText(r.roomName))};
@@ -11059,9 +11081,84 @@ class AuraDomu extends HTMLElement {
     if (!this._hass?.callWS) return [];
     this.assistPipes = {...c,busy:true};
     this._hass.callWS({type:'assist_pipeline/pipeline/list'}).then(
-      r=>{ this.assistPipes = {at:Date.now(),list:(Array.isArray(r?.pipelines) ? r.pipelines : []).filter(p=>p && typeof p.id === 'string').map(p=>({id:p.id,name:String(p.name || p.id)})),preferred:r?.preferred_pipeline}; this.queue(); },
+      r=>{ this.assistPipes = {at:Date.now(),list:(Array.isArray(r?.pipelines) ? r.pipelines : []).filter(p=>p && typeof p.id === 'string').map(p=>({id:p.id,name:String(p.name || p.id),language:typeof p.language === 'string' ? p.language : '',tts:typeof p.tts_engine === 'string' ? {e:p.tts_engine,l:String(p.tts_language || p.language || ''),v:typeof p.tts_voice === 'string' ? p.tts_voice : ''} : null})),preferred:r?.preferred_pipeline}; this.queue(); },
       ()=>{ this.assistPipes = {at:Date.now(),list:[]}; this.queue(); });
     return c?.list || [];
+  }
+  // asystent, którego używa kula (z listy HA), żeby znać jego język i głos
+  assistPipe() {
+    const id = this.orbAssist(), c = this.assistPipes, list = c?.list || this.assistPipelines();
+    return list.find(p=>p.id === (id === 'preferred' ? c?.preferred : id)) || null;
+  }
+  // głosy do wyboru: silniki mowy z HA (tts/engine/list) dla języka asystenta i ich głosy (tts/engine/voices)
+  assistVoices() {
+    const lang = this.assistPipe()?.language || this._hass?.language || 'en', c = this.ttsVoices, same = c?.lang === lang;
+    if (same && (c.busy || Date.now() - c.at < 6e5)) return c.list || [];
+    if (!this._hass?.callWS) return [];
+    this.ttsVoices = {lang,list:same ? c.list : [],busy:true};
+    const base = x => String(x).toLowerCase().split(/[-_]/)[0];
+    const pickLang = langs => langs.find(l=>l === lang) || langs.find(l=>String(l).toLowerCase().replace('_','-') === lang.toLowerCase()) || langs.find(l=>base(l) === base(lang)) || langs[0];
+    (async () => {
+      let list = [];
+      try {
+        const r = await this._hass.callWS({type:'tts/engine/list',language:lang});
+        const engines = (Array.isArray(r?.providers) ? r.providers : []).filter(e=>e && typeof e.engine_id === 'string' && !e.deprecated && Array.isArray(e.supported_languages) && e.supported_languages.length).slice(0,8);
+        list = await Promise.all(engines.map(async e => {
+          const l = String(pickLang(e.supported_languages));
+          let voices = [];
+          try {
+            const r2 = await this._hass.callWS({type:'tts/engine/voices',engine_id:e.engine_id,language:l});
+            voices = (Array.isArray(r2?.voices) ? r2.voices : []).filter(x=>x && typeof x.voice_id === 'string').slice(0,300).map(x=>({id:x.voice_id,name:String(x.name || x.voice_id)}));
+          } catch {}
+          return {id:e.engine_id,name:String(e.name || this._hass.states?.[e.engine_id]?.attributes?.friendly_name || e.engine_id),lang:l,voices};
+        }));
+      } catch {}
+      this.ttsVoices = {lang,at:Date.now(),list};
+      this.queue();
+    })();
+    return same ? c.list || [] : [];
+  }
+  // Ustawienia → Asystent głosowy → Głos: lista głosów z HA albo własny (silnik + identyfikator głosu)
+  voiceSettings() {
+    const o = this.voiceChoice(), engines = this.assistVoices();
+    const line = (title,note,body) => `<div class="ui-pref"><p>${escapeHTML(T(title))}</p>${note ? `<p class="note-line">${escapeHTML(note)}</p>` : ''}${body}</div>`;
+    const test = `<button class="mini" data-act="orb-voice-test">${icon('sound')}${escapeHTML(T('Odsłuchaj'))}</button>`;
+    let out = line('Głos',T('Głos, którym kula odpowiada. Głos asystenta to ten z ustawień asystenta w HA. Możesz wybrać inny z zainstalowanych silników mowy albo wpisać własny.'),
+      `<div class="voice-row">${this.pickButton('voice','voice-pick')}${test}</div>`);
+    if (o?.custom) {
+      const known = engines.some(e=>e.id === o.e) ? engines : [{id:o.e,name:o.e,voices:[]},...engines];
+      out += line('Własny głos',T('Silnik mowy i identyfikator głosu z jego dokumentacji, np. nazwa modelu Piper albo ID głosu z konta usługi.'),
+        `<div class="modes">${known.map(e=>`<button class="preset" data-act="orb-voice-engine" data-val="${escapeHTML(e.id)}" aria-pressed="${e.id === o.e}">${escapeHTML(e.name)}</button>`).join('')}</div>
+        <input class="ed-input voice-id" value="${escapeHTML(o.v)}" maxlength="200" autocomplete="off" spellcheck="false" placeholder="${escapeHTML(T('Identyfikator głosu, np. en_GB-alan-medium'))}" aria-label="${escapeHTML(T('Identyfikator głosu'))}">`);
+    }
+    return out;
+  }
+  // wybrany głos kuli: {e: silnik, l: język, v: głos}; brak = głos z ustawień asystenta w HA
+  voiceChoice() {
+    const o = this.uiPrefs().orb_assist_voice;
+    return isObj(o) && typeof o.e === 'string' && o.e ? {e:o.e,l:typeof o.l === 'string' ? o.l : '',v:typeof o.v === 'string' ? o.v : '',custom:o.custom === true} : null;
+  }
+  setVoiceChoice(o) {
+    this.setPrefs(q=>{ if (o) q.ui.orb_assist_voice = {e:String(o.e).slice(0,120),l:String(o.l || '').slice(0,20),v:String(o.v || '').slice(0,200),...(o.custom ? {custom:true} : {})}; else delete q.ui.orb_assist_voice; });
+  }
+  // tekst → mowa wybranym głosem (POST /api/tts_get_url, jak odtwarzanie TTS w HA); zwraca adres pliku
+  async voiceTts(message,o) {
+    if (!o?.e || !this._hass?.callApi) return '';
+    const lang = o.l || this.assistPipe()?.language || this._hass.language;
+    const r = await this._hass.callApi('POST','tts_get_url',{engine_id:o.e,message:String(message).slice(0,2000),...(lang ? {language:lang} : {}),...(o.v ? {options:{voice:o.v}} : {})});
+    return typeof r?.path === 'string' ? r.path : typeof r?.url === 'string' ? r.url : '';
+  }
+  // „Odsłuchaj” w ustawieniach: krótkie zdanie wybranym głosem
+  async voiceSample() {
+    const o = this.voiceChoice() || this.assistPipe()?.tts;
+    if (!o) { this.toast(T('Nie udało się odtworzyć głosu.')); return; }
+    try { this.sampleAudio?.pause(); } catch {}
+    try {
+      const url = await this.voiceTts(T('Cześć! Tak brzmi mój głos.'),o);
+      if (!url) throw new Error('no url');
+      const a = this.sampleAudio = new Audio(this._hass?.hassUrl ? this._hass.hassUrl(url) : url);
+      await a.play();
+    } catch { this.toast(T('Nie udało się odtworzyć głosu.')); }
   }
   // otwiera Asystenta HA z włączonym mikrofonem tak samo jak akcja `assist` w pulpitach HA: zdarzenie `hass-action`
   // obsługuje sam Home Assistant (w aplikacji na telefonie otwiera się jej asystent)
@@ -11104,6 +11201,9 @@ class AuraDomu extends HTMLElement {
     v.proc.connect(v.ctx.destination);
     const run = {type:'assist_pipeline/run',start_stage:'stt',end_stage:'tts',input:{sample_rate:v.ctx.sampleRate}};
     if (id !== 'preferred') run.pipeline = id;
+    // własny głos: asystent kończy na odpowiedzi tekstem, mowę robi Aura wybranym głosem
+    v.own = this.voiceChoice();
+    if (v.own) run.end_stage = 'intent';
     if (this.voiceConv) run.conversation_id = this.voiceConv;
     try { v.unsub = await conn.subscribeMessage(ev=>this.voiceEvent(v,ev),run); }
     catch { this.voiceEnd(v,T('Asystent nie odpowiada.')); return; }
@@ -11142,11 +11242,22 @@ class AuraDomu extends HTMLElement {
       const out = d.intent_output || {};
       v.reply = String(out.response?.speech?.plain?.speech || v.reply || '').trim();
       if (typeof out.conversation_id === 'string') this.voiceConv = out.conversation_id;
+      if (v.own) { void this.voiceSay(v); return; }
     }
     else if (ev.type === 'tts-end') { this.voicePlay(v,d.tts_output?.url); return; }
-    else if (ev.type === 'run-end') { if (!v.audio) this.voiceEnd(v); return; }
+    else if (ev.type === 'run-end') { if (!v.audio && !v.saying) this.voiceEnd(v); return; }
     else if (ev.type === 'error') { this.voiceEnd(v,d.code === 'stt-no-text-recognized' ? T('Nic nie usłyszałam.') : T('Asystent nie odpowiada.')); return; }
     this.voiceUi();
+  }
+  async voiceSay(v) {
+    if (!v.reply) { this.voiceEnd(v); return; }
+    v.saying = true;
+    this.voiceUi();
+    let url = '';
+    try { url = await this.voiceTts(v.reply,v.own); } catch {}
+    v.saying = false;
+    if (this.voice !== v) return;
+    this.voicePlay(v,url);
   }
   voicePlay(v,url) {
     if (this.voice !== v || !url) { this.voiceEnd(v); return; }
@@ -16874,8 +16985,9 @@ class AuraDomu extends HTMLElement {
     const appearance = `${this.renderLanguageSettings()}${this.renderSharedDashboardSettings()}<div class="settings-top${calendarTile ? '' : ' solo'}">${screen}${calendarTile ? `<div class="settings-side">${calendarTile}</div>` : ''}</div>${menuTile}${saverTile}${tabs}`;
     const pipes = this.assistPipelines(), assistVal = this.orbAssist() || 'off';
     const assistTile = `<article class="tile wide-tile"><span class="label">${icon('spark')}${T('Asystent głosowy')}</span><div class="card-body">
-      ${line('Przytrzymaj kulę',T('Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.'),`<div class="modes">${[['off',T('Wyłączone')],['preferred',T('Asystent domyślny')],...pipes.map(p=>[p.id,p.name])].map(([v,l])=>`<button class="preset" data-act="orb-assist" data-val="${escapeHTML(v)}" aria-pressed="${assistVal === v}">${escapeHTML(l)}</button>`).join('')}</div>`)}
-      ${assistVal === 'off' ? '' : line('Jak odpowiada',T('Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.'),`<div class="modes">${[['orb',T('Kula')],['ha',T('Okno Home Assistanta')]].map(([v,l])=>`<button class="preset" data-act="orb-assist-view" data-val="${v}" aria-pressed="${(this.uiPrefs().orb_assist_view === 'ha' ? 'ha' : 'orb') === v}">${escapeHTML(l)}</button>`).join('')}</div>`)}</div></article>`;
+      ${line('Przytrzymaj kulę',T('Przytrzymaj kulę, żeby porozmawiać z asystentem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.'),`<div class="modes">${[['off',T('Wyłączone')],['preferred',T('Asystent domyślny')],...pipes.map(p=>[p.id,p.name])].map(([v,l])=>`<button class="preset" data-act="orb-assist" data-val="${escapeHTML(v)}" aria-pressed="${assistVal === v}">${escapeHTML(l)}</button>`).join('')}</div>`)}
+      ${assistVal === 'off' ? '' : line('Jak odpowiada',T('Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.'),`<div class="modes">${[['orb',T('Kula')],['ha',T('Okno Home Assistanta')]].map(([v,l])=>`<button class="preset" data-act="orb-assist-view" data-val="${v}" aria-pressed="${(this.uiPrefs().orb_assist_view === 'ha' ? 'ha' : 'orb') === v}">${escapeHTML(l)}</button>`).join('')}</div>`)}
+      ${assistVal === 'off' || this.uiPrefs().orb_assist_view === 'ha' ? '' : this.voiceSettings()}</div></article>`;
     const homeSec = `${homeTile}${assistTile}${noticeTile}${homeData}${peopleTile}${calsTile}${binsTile}${weatherTile}${roomTile}${this.homeTypeTile()}`;
     const heatingSec = `${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}`;
     const addSecurityAction = this.tabAvailable('security') ? '' : this.securityActionAddButton();
@@ -18341,6 +18453,8 @@ class AuraDomu extends HTMLElement {
     if (act === 'energy-flip') { const eid = button.dataset.id; this.setPrefs(p=>{ const now = strList(p.energy.invert), on = now.includes(eid); const next = on ? now.filter(x=>x !== eid) : [...now,eid].slice(-10); if (next.length) p.energy.invert = next; else delete p.energy.invert; }); }
     if (act === 'orb' && this.voice) { this.voiceStop(); return; }
     if (act === 'voice-stop') { this.voiceStop(); return; }
+    if (act === 'orb-voice-test') { void this.voiceSample(); return; }
+    if (act === 'orb-voice-engine') { const o = this.voiceChoice(), e = this.assistVoices().find(x=>x.id === button.dataset.val); if (o) this.setVoiceChoice({...o,e:button.dataset.val,l:e?.lang || o.l,custom:true}); return; }
     if (act === 'orb' && this.bloomTap()) { if (this.ui.event) this.showEvent(null); return; }
     if (act === 'orb') this.ui.event ? this.showEvent(null) : this.showEvent(this.events[0] || {title:T('Stan domu'),text:this.snapshot.brief,kind:'status'});
     if (act === 'power' && this.snapshot.power) this.showEvent({text:T('Chwilowy pobór mocy domu'),kind:'energy',livePower:true});
