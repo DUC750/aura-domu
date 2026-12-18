@@ -1771,7 +1771,14 @@
     "Druga stacja powietrza": "สถานีวัดคุณภาพอากาศที่สอง",
     "Automatycznie: stacja z największą liczbą działających czujników.": "อัตโนมัติ: สถานีที่มีเซนเซอร์ทำงานมากที่สุด",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "บล็อกแยกในแท็บสภาพอากาศ เช่น เพื่อเปรียบเทียบกับเซนเซอร์ใกล้เคียง",
-    "Tylko obecność": "เฉพาะการมีคนอยู่"
+    "Tylko obecność": "เฉพาะการมีคนอยู่",
+    "Kolumny na pozostałych zakładkach": "จำนวนคอลัมน์ในแท็บอื่น",
+    "Dotyczy Pokoi, widoku pokoju i siatek kafelków na szerokim ekranie.": "ใช้กับหน้าห้อง มุมมองห้อง และตารางไทล์บนหน้าจอกว้าง",
+    "Rozmiar kart „Teraz”": "ขนาดการ์ด “ตอนนี้”",
+    "Kompaktowy": "กะทัดรัด",
+    "Odświeżanie migawek kamer": "การรีเฟรชภาพนิ่งของกล้อง",
+    "Brak odczytu ze źródła gazu": "ไม่มีค่าที่อ่านได้จากแหล่งแก๊ส",
+    "Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).": "ไทล์ “แก๊สวันนี้” จะแสดงเมื่อเพิ่มแก๊สในแดชบอร์ดพลังงานของ HA หรือใน energy_page (gas_today_kwh / gas_today_m3)"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

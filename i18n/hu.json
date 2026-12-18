@@ -1771,7 +1771,14 @@
     "Druga stacja powietrza": "Második levegőminőség-mérő állomás",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automatikus: a legtöbb működő érzékelővel rendelkező állomás.",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Külön blokk az Időjárás lapon, pl. egy közeli érzékelővel való összevetéshez.",
-    "Tylko obecność": "Csak jelenlét"
+    "Tylko obecność": "Csak jelenlét",
+    "Kolumny na pozostałych zakładkach": "Oszlopok a többi lapon",
+    "Dotyczy Pokoi, widoku pokoju i siatek kafelków na szerokim ekranie.": "A Szobákra, a szobanézetre és a csemperácsokra vonatkozik széles képernyőn.",
+    "Rozmiar kart „Teraz”": "A „Most” kártyák mérete",
+    "Kompaktowy": "Kompakt",
+    "Odświeżanie migawek kamer": "Kameraképek frissítése",
+    "Brak odczytu ze źródła gazu": "Nincs adat a gázforrásból",
+    "Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).": "A „Gáz ma” csempe akkor jelenik meg, ha a gáz hozzá van adva a HA Energia irányítópultján vagy az energy_page alatt (gas_today_kwh / gas_today_m3)."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

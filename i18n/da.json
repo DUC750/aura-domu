@@ -1771,7 +1771,14 @@
     "Druga stacja powietrza": "Anden luftkvalitetsstation",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automatisk: stationen med flest fungerende sensorer.",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "En separat blok på fanen Vejr, f.eks. til sammenligning med en sensor i nærheden.",
-    "Tylko obecność": "Kun tilstedeværelse"
+    "Tylko obecność": "Kun tilstedeværelse",
+    "Kolumny na pozostałych zakładkach": "Kolonner på andre faner",
+    "Dotyczy Pokoi, widoku pokoju i siatek kafelków na szerokim ekranie.": "Gælder for Rum, rumvisning og flisegitre på brede skærme.",
+    "Rozmiar kart „Teraz”": "Størrelse på “Nu”-kort",
+    "Kompaktowy": "Kompakt",
+    "Odświeżanie migawek kamer": "Opdatering af kamerabilleder",
+    "Brak odczytu ze źródła gazu": "Ingen aflæsning fra gaskilde",
+    "Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).": "Flisen “Gas i dag” vises, når gas er tilføjet i HA's energidashboard eller i energy_page (gas_today_kwh / gas_today_m3)."
   },
   "demo": {
     "Sufit": "Loftlys",

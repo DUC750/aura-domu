@@ -1771,7 +1771,14 @@
     "Druga stacja powietrza": "Zweite Luftqualitätsstation",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automatisch: die Station mit den meisten funktionierenden Sensoren.",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Ein eigener Block auf dem Tab Wetter, z. B. zum Vergleich mit einem Sensor in der Nähe.",
-    "Tylko obecność": "Nur Anwesenheit"
+    "Tylko obecność": "Nur Anwesenheit",
+    "Kolumny na pozostałych zakładkach": "Spalten auf anderen Tabs",
+    "Dotyczy Pokoi, widoku pokoju i siatek kafelków na szerokim ekranie.": "Gilt für Räume, Raumansicht und Kachelraster auf breiten Bildschirmen.",
+    "Rozmiar kart „Teraz”": "Größe der „Jetzt“-Karten",
+    "Kompaktowy": "Kompakt",
+    "Odświeżanie migawek kamer": "Aktualisierung von Kameraschnappschüssen",
+    "Brak odczytu ze źródła gazu": "Kein Messwert von der Gasquelle",
+    "Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).": "Die Kachel „Gas heute“ erscheint, wenn Gas im HA-Energie-Dashboard oder in energy_page (gas_today_kwh / gas_today_m3) hinzugefügt wurde."
   },
   "demo": {
     "Sufit": "Deckenlicht",

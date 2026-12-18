@@ -1771,7 +1771,14 @@
     "Druga stacja powietrza": "Tweede luchtkwaliteitsstation",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automatisch: het station met de meeste werkende sensoren.",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Een apart blok op het tabblad Weer, bijv. om te vergelijken met een sensor in de buurt.",
-    "Tylko obecność": "Alleen aanwezigheid"
+    "Tylko obecność": "Alleen aanwezigheid",
+    "Kolumny na pozostałych zakładkach": "Kolommen op andere tabbladen",
+    "Dotyczy Pokoi, widoku pokoju i siatek kafelków na szerokim ekranie.": "Geldt voor Kamers, kamerweergave en tegelrasters op brede schermen.",
+    "Rozmiar kart „Teraz”": "Grootte van “Nu”-kaarten",
+    "Kompaktowy": "Compact",
+    "Odświeżanie migawek kamer": "Vernieuwen van camerasnapshots",
+    "Brak odczytu ze źródła gazu": "Geen meting van gasbron",
+    "Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).": "De tegel “Gas vandaag” verschijnt wanneer gas is toegevoegd in het Energie-dashboard van HA of in energy_page (gas_today_kwh / gas_today_m3)."
   },
   "demo": {
     "Sufit": "Plafondlamp",

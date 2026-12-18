@@ -1771,7 +1771,14 @@
     "Druga stacja powietrza": "Deuxième station de qualité de l’air",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automatique : la station avec le plus de capteurs en marche.",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Un bloc séparé dans l’onglet Météo, par ex. pour comparer avec un capteur proche.",
-    "Tylko obecność": "Présence uniquement"
+    "Tylko obecność": "Présence uniquement",
+    "Kolumny na pozostałych zakładkach": "Colonnes sur les autres onglets",
+    "Dotyczy Pokoi, widoku pokoju i siatek kafelków na szerokim ekranie.": "S’applique à Pièces, à la vue d’une pièce et aux grilles de tuiles sur grand écran.",
+    "Rozmiar kart „Teraz”": "Taille des cartes « Maintenant »",
+    "Kompaktowy": "Compact",
+    "Odświeżanie migawek kamer": "Actualisation des aperçus caméra",
+    "Brak odczytu ze źródła gazu": "Aucune mesure de la source de gaz",
+    "Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).": "La tuile « Gaz aujourd’hui » s’affiche lorsque le gaz est ajouté dans le tableau de bord Énergie de HA ou dans energy_page (gas_today_kwh / gas_today_m3)."
   },
   "demo": {
     "Sufit": "Plafonnier",

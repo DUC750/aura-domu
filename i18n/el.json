@@ -1771,7 +1771,14 @@
     "Druga stacja powietrza": "Δεύτερος σταθμός ποιότητας αέρα",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Αυτόματα: ο σταθμός με τους περισσότερους αισθητήρες σε λειτουργία.",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Ξεχωριστό μπλοκ στην καρτέλα Καιρός, π.χ. για σύγκριση με κοντινό αισθητήρα.",
-    "Tylko obecność": "Μόνο παρουσία"
+    "Tylko obecność": "Μόνο παρουσία",
+    "Kolumny na pozostałych zakładkach": "Στήλες στις υπόλοιπες καρτέλες",
+    "Dotyczy Pokoi, widoku pokoju i siatek kafelków na szerokim ekranie.": "Ισχύει για τα Δωμάτια, την προβολή δωματίου και τα πλέγματα πλακιδίων σε ευρεία οθόνη.",
+    "Rozmiar kart „Teraz”": "Μέγεθος καρτών «Τώρα»",
+    "Kompaktowy": "Συμπαγές",
+    "Odświeżanie migawek kamer": "Ανανέωση στιγμιοτύπων καμερών",
+    "Brak odczytu ze źródła gazu": "Χωρίς ένδειξη από την πηγή αερίου",
+    "Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).": "Το πλακίδιο «Αέριο σήμερα» εμφανίζεται όταν προστεθεί αέριο στον πίνακα Ενέργειας HA ή στο energy_page (gas_today_kwh / gas_today_m3)."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

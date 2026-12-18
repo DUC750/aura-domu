@@ -1771,7 +1771,14 @@
     "Druga stacja powietrza": "Segunda estación de calidad del aire",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automático: la estación con más sensores funcionando.",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Un bloque aparte en la pestaña Tiempo, p. ej. para comparar con un sensor cercano.",
-    "Tylko obecność": "Solo presencia"
+    "Tylko obecność": "Solo presencia",
+    "Kolumny na pozostałych zakładkach": "Columnas en las demás pestañas",
+    "Dotyczy Pokoi, widoku pokoju i siatek kafelków na szerokim ekranie.": "Se aplica a Habitaciones, vista de habitación y cuadrículas de mosaicos en pantallas anchas.",
+    "Rozmiar kart „Teraz”": "Tamaño de las tarjetas «Ahora»",
+    "Kompaktowy": "Compacto",
+    "Odświeżanie migawek kamer": "Actualización de instantáneas de cámaras",
+    "Brak odczytu ze źródła gazu": "Sin lectura de la fuente de gas",
+    "Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).": "El mosaico «Gas hoy» aparece cuando se añade gas en el panel Energía de HA o en energy_page (gas_today_kwh / gas_today_m3)."
   },
   "demo": {
     "Sufit": "Luz del techo",

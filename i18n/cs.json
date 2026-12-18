@@ -1775,7 +1775,14 @@
     "Druga stacja powietrza": "Druhá stanice kvality ovzduší",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automaticky: stanice s nejvíce fungujícími senzory.",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Samostatný blok na kartě Počasí, např. pro srovnání s blízkým senzorem.",
-    "Tylko obecność": "Jen přítomnost"
+    "Tylko obecność": "Jen přítomnost",
+    "Kolumny na pozostałych zakładkach": "Sloupce na ostatních kartách",
+    "Dotyczy Pokoi, widoku pokoju i siatek kafelków na szerokim ekranie.": "Platí pro Místnosti, zobrazení místnosti a mřížky dlaždic na široké obrazovce.",
+    "Rozmiar kart „Teraz”": "Velikost karet „Nyní“",
+    "Kompaktowy": "Kompaktní",
+    "Odświeżanie migawek kamer": "Obnovování snímků kamer",
+    "Brak odczytu ze źródła gazu": "Žádné čtení ze zdroje plynu",
+    "Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).": "Dlaždice „Plyn dnes“ se zobrazí, když je plyn přidán v panelu Energie HA nebo v energy_page (gas_today_kwh / gas_today_m3)."
   },
   "demo": {
     "Sufit": "Stropní světlo",

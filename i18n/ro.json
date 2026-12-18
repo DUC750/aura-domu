@@ -1772,7 +1772,14 @@
     "Druga stacja powietrza": "A doua stație de calitate a aerului",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automat: stația cu cei mai mulți senzori funcționali.",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Un bloc separat în fila Vreme, de ex. pentru comparație cu un senzor din apropiere.",
-    "Tylko obecność": "Doar prezență"
+    "Tylko obecność": "Doar prezență",
+    "Kolumny na pozostałych zakładkach": "Coloane în celelalte file",
+    "Dotyczy Pokoi, widoku pokoju i siatek kafelków na szerokim ekranie.": "Se aplică pentru Camere, vederea camerei și grilele de dale pe ecrane late.",
+    "Rozmiar kart „Teraz”": "Dimensiunea cardurilor „Acum”",
+    "Kompaktowy": "Compact",
+    "Odświeżanie migawek kamer": "Reîmprospătarea capturilor camerelor",
+    "Brak odczytu ze źródła gazu": "Fără citire de la sursa de gaz",
+    "Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).": "Dala „Gaz azi” apare când gazul este adăugat în panoul Energie HA sau în energy_page (gas_today_kwh / gas_today_m3)."
   },
   "demo": {
     "Sufit": "Plafonieră",

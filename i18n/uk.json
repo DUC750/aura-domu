@@ -1775,7 +1775,14 @@
     "Druga stacja powietrza": "Друга станція якості повітря",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Автоматично: станція з найбільшою кількістю робочих датчиків.",
     "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Окремий блок на вкладці Погода, напр. для порівняння з найближчим датчиком.",
-    "Tylko obecność": "Лише присутність"
+    "Tylko obecność": "Лише присутність",
+    "Kolumny na pozostałych zakładkach": "Стовпці на інших вкладках",
+    "Dotyczy Pokoi, widoku pokoju i siatek kafelków na szerokim ekranie.": "Стосується Кімнати, перегляду кімнати та сіток плиток на широкому екрані.",
+    "Rozmiar kart „Teraz”": "Розмір карток «Зараз»",
+    "Kompaktowy": "Компактний",
+    "Odświeżanie migawek kamer": "Оновлення знімків камер",
+    "Brak odczytu ze źródła gazu": "Немає показників від джерела газу",
+    "Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).": "Плитка «Газ сьогодні» з’являється, коли газ додано на панелі Енергія HA або в energy_page (gas_today_kwh / gas_today_m3)."
   },
   "demo": {
     "Sufit": "Стельове світло",
