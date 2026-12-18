@@ -30,6 +30,7 @@ export function loadCard({specialTileCreation, fetchLanguage, storage: store = n
     location: {pathname:'/aura-domu/dom', hash:''},
     document: {querySelector:()=>null, head:{append(){}}, createElement:()=>({dataset:{}}), addEventListener(){}, removeEventListener(){}, hidden:false},
     addEventListener(){}, removeEventListener(){},
+    Event, CustomEvent: globalThis.CustomEvent ?? class CustomEvent extends Event { constructor(type, init = {}) { super(type, init); this.detail = init.detail; } },
   };
   sandbox.window = sandbox;
   vm.createContext(sandbox);
