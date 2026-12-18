@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.19.78
+
+- PL: **Górny pasek zakładek (PR #347):** częściowo widoczne zakładki przy krawędziach przewijanego paska nie są już ukrywane pustą luką, tylko zostają klikalne i łagodnie wygasają na krawędzi.
+- EN: **Top navigation bar (PR #347):** partly visible tabs at the edges of a scrolled bar are no longer hidden with an empty gap, staying clickable with a soft edge fade instead.
+- PL: **Czujnik stanu kuli (#190):** w *Ustawienia → Dom i domownicy → Czujnik stanu kuli* można wybrać czujnik z Home Assistanta (np. ze stanami `OK`, `WARNING`, `ERROR`), który steruje kolorem kuli, podpisem pod kulą i opisem po jej stuknięciu.
+- EN: **Orb status sensor (#190):** in *Settings → Home and household → Orb status sensor* you can pick a Home Assistant sensor (for example with `OK`, `WARNING`, `ERROR` states) to control the orb colour, caption and details when tapped.
+- PL: **Dzisiejszy ruch z kamer (#189):** na zakładce *Ochrona* dodano sekcję *Dzisiejszy ruch z kamer* pokazującą listę dzisiejszych wykryć z miniaturami kamer i godziną (z obsługą trybiku *Dostosuj*).
+- EN: **Today’s camera motion (#189):** the *Security* tab adds a *Today’s camera motion* section listing today’s detections with camera thumbnails and timestamps (supporting the *Customise* gear).
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.77
 
 - PL: **Skróty w menu do innych pulpitów HA (#190):** w *Ustawienia → Zakładki w menu → Skróty do innych pulpitów HA* można dodać do 8 własnych przycisków (nazwa, ścieżka zaczynająca się od `/`, ikona lub obrazek), które otwierają inne pulpity i strony Home Assistanta bezpośrednio z menu Aury.

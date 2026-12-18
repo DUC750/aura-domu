@@ -14,97 +14,97 @@
   {
     "code": "cs",
     "name": "Čeština",
-    "filename": "language-cs-db9c5cdbe503ab62.json",
-    "checksum": "db9c5cdbe503ab621ddcde21588ff2f01f4fb95f27ef7050c2edebf212590e99"
+    "filename": "language-cs-f71a2139b0ce6682.json",
+    "checksum": "f71a2139b0ce668222508e06b68d9beb312136c7605d5c94ea5eba5954fdba62"
   },
   {
     "code": "da",
     "name": "Dansk",
-    "filename": "language-da-26ced97f1e0c27c6.json",
-    "checksum": "26ced97f1e0c27c66c69ec2e19d35abf3106db924f172036622c65dad6219021"
+    "filename": "language-da-2ac5a80a898e8c2b.json",
+    "checksum": "2ac5a80a898e8c2b81261c9ecad630472e880f5f87805dc21ed00a44b4a11040"
   },
   {
     "code": "de",
     "name": "Deutsch",
-    "filename": "language-de-837b8942f0e2e810.json",
-    "checksum": "837b8942f0e2e810323afaaea8a43289bd2a4f3aee6507a0ca5fb22e71fb9001"
+    "filename": "language-de-ec1efced66c5e952.json",
+    "checksum": "ec1efced66c5e9527812f2f35b5ded61494c059ddfd72ed5f5c85152d311f5ed"
   },
   {
     "code": "el",
     "name": "Ελληνικά",
-    "filename": "language-el-2d72a61e3b38f21a.json",
-    "checksum": "2d72a61e3b38f21adf7e954812ab858b6bb7b70132959c9808a1eb9a127ace9c"
+    "filename": "language-el-09d026d88d8547cf.json",
+    "checksum": "09d026d88d8547cfd7a4c61b83c6a05e4760ab70fe9a1b25a590fc6ff6d76e5e"
   },
   {
     "code": "es",
     "name": "Español",
-    "filename": "language-es-36c3ca483d74f57c.json",
-    "checksum": "36c3ca483d74f57c9fb36e821ed4f34d0c004837b3e01b3796a2592aa1969f69"
+    "filename": "language-es-24d242b606423a13.json",
+    "checksum": "24d242b606423a13f267fc5807fb495d0cb614a5e32fc010fd6b0e7fbea18a5e"
   },
   {
     "code": "fr",
     "name": "Français",
-    "filename": "language-fr-2602ff3cad36e65d.json",
-    "checksum": "2602ff3cad36e65d8b19e9242a694c93043ba0996c62a9c524ec7640e2c15dfc"
+    "filename": "language-fr-72010d62cd73b17e.json",
+    "checksum": "72010d62cd73b17e32d4e5835f6ded347fc3901c3ed1c1df9a8f95549f6cb9d5"
   },
   {
     "code": "hu",
     "name": "Magyar",
-    "filename": "language-hu-0491d0a75231c7a1.json",
-    "checksum": "0491d0a75231c7a1981a9c6ba461f91f362be16bf95f63cf93cd30a2dabbc82a"
+    "filename": "language-hu-456efd515ecd2413.json",
+    "checksum": "456efd515ecd24139643b0f7d88048c83dec30093d6999e1c34071430437c4e2"
   },
   {
     "code": "it",
     "name": "Italiano",
-    "filename": "language-it-6305a84fb133acc6.json",
-    "checksum": "6305a84fb133acc6e928a0eaa79c4880945000e3aeb501e9402c0ac9fdb0f0e8"
+    "filename": "language-it-c86a6699866edb6e.json",
+    "checksum": "c86a6699866edb6e331d45b22c3871ef2a66337a5512a388bfecbcfebf02561f"
   },
   {
     "code": "nl",
     "name": "Nederlands",
-    "filename": "language-nl-c8f2e13a05905ae9.json",
-    "checksum": "c8f2e13a05905ae9ca21cc13340603ffbc5255782808de6fb6f19c4144f86b19"
+    "filename": "language-nl-36ea7ff08da6c68a.json",
+    "checksum": "36ea7ff08da6c68acca314511ac8d53dd47ce7a89055a19c29bb55fb66e991d8"
   },
   {
     "code": "pt",
     "name": "Português",
-    "filename": "language-pt-5e31fa1ac1694748.json",
-    "checksum": "5e31fa1ac16947489796f3a92b0c96d4a113c1ec369a8a61eaea6f7b8626f601"
+    "filename": "language-pt-074e2b297c484ce1.json",
+    "checksum": "074e2b297c484ce12385e7969c73cd0dcf3a178c01675669e4e864d927bea035"
   },
   {
     "code": "ro",
     "name": "Română",
-    "filename": "language-ro-b1d97dd3cf292337.json",
-    "checksum": "b1d97dd3cf292337eed31f8ca8c573d618130836b0db43752155da8d495f9261"
+    "filename": "language-ro-0a12703b172371b6.json",
+    "checksum": "0a12703b172371b63d592f596f7e2b6aec5796938410ea38f9380073a077bc32"
   },
   {
     "code": "ru",
     "name": "Русский",
-    "filename": "language-ru-a69f9e1ed13e2ce7.json",
-    "checksum": "a69f9e1ed13e2ce72b3c53c43da5c93fd094a0c9300146950050d948bd4e2535"
+    "filename": "language-ru-b419113e932d8ca5.json",
+    "checksum": "b419113e932d8ca50add5fd2924377ea02ed2808f341b053f83bddaec6c4332f"
   },
   {
     "code": "sk",
     "name": "Slovenčina",
-    "filename": "language-sk-7c2ca2d1766e07b8.json",
-    "checksum": "7c2ca2d1766e07b80b25d93b7928b35053b625667d9a4b460cc8bc7f6a2af01a"
+    "filename": "language-sk-6f168009fd3317ba.json",
+    "checksum": "6f168009fd3317ba89a664bd88b7c97631fb4827f1820221ee3aefa696af2105"
   },
   {
     "code": "sv",
     "name": "Svenska",
-    "filename": "language-sv-ce3792b173786631.json",
-    "checksum": "ce3792b173786631407d0126883625c8ef698f6185beadb726e67ea6c3ba10fd"
+    "filename": "language-sv-e19d1c82318faab1.json",
+    "checksum": "e19d1c82318faab1d6d012f52d05d14ac1684cdbc2e3f7f48503ab84520d8d6d"
   },
   {
     "code": "th",
     "name": "ไทย",
-    "filename": "language-th-7cb95d56d480397a.json",
-    "checksum": "7cb95d56d480397a248723e9004dd7b6aa7bcc0ee68516ce1ba0590e0996a877"
+    "filename": "language-th-beef6d135a3c24a2.json",
+    "checksum": "beef6d135a3c24a2ffea18ccc9940848abb9126c02050e48abac6e3fb12db421"
   },
   {
     "code": "uk",
     "name": "Українська",
-    "filename": "language-uk-5cc802b7df01a10a.json",
-    "checksum": "5cc802b7df01a10a771ce5d808cad87bc7ef51d4f06afa1b2f4a093740f171b3"
+    "filename": "language-uk-aedf731134274ec5.json",
+    "checksum": "aedf731134274ec56f72ee8eba667d8ef7b62f5dd64fde64cf40f150e06c5512"
   }
 ]

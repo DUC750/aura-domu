@@ -553,6 +553,9 @@
     ],
     "0.19.77 (#190 part 2 menu shortcuts and #189 point 3 Yesterday Home card)": [
       "menu-links-yesterday-190-189.test.mjs"
+    ],
+    "0.19.78 PR #347 (#190 part 1 orb status sensor and #189 point 2 today camera motion)": [
+      "orb-status-camera-motion-190-189.test.mjs"
     ]
   },
   "translationKeys": [
@@ -771,6 +774,8 @@
     "Przytrzymaj kulę",
     "Skróty do innych pulpitów HA",
     "Dodaj skrót",
-    "Wczoraj"
+    "Wczoraj",
+    "Czujnik stanu kuli",
+    "Dzisiejszy ruch z kamer"
   ]
 }
