@@ -4325,7 +4325,7 @@ class AuraDomu extends HTMLElement {
     this.onResize ||= () => {
       const nav = this.$('.nav');
       if (nav.clientWidth !== this.navWidth) this.revealTab();
-      clearTimeout(this.topTimer); this.topTimer = setTimeout(()=>{ this.observeTop(); this.fitHome(true); this.placeRing(); this.fitArt(); },250);
+      clearTimeout(this.topTimer); this.topTimer = setTimeout(()=>{ this.observeTop(); this.fitHome(true); this.placeRing(); this.fitArt(true); },250);
     };
     window.addEventListener('resize',this.onResize);
     this.onPointerEnd ||= ev => { this.dragging = false; this.pressEnd(ev); };
@@ -4366,7 +4366,11 @@ class AuraDomu extends HTMLElement {
     this.navLabels?.disconnect();
     this.closePlayer();
     cancelAnimationFrame(this.artFrame); this.artFrame = null;
-    this.artWatch?.disconnect(); this.artWatch = null; this.artFit = null; this.artObserved = null;
+    this.artWatch?.disconnect(); this.artWatch = null;
+    this.artMutations?.disconnect(); this.artMutations = null;
+    document.fonts?.removeEventListener?.('loadingdone',this.artFonts);
+    this.artFonts = null;
+    this.artFit = this.artTiles = this.artDirty = null;
     this.stopPrefs();
     this.stopSharedDashboardPrefs();
     window.removeEventListener('location-changed',this.onSharedDashboardLocation);
@@ -5235,26 +5239,95 @@ class AuraDomu extends HTMLElement {
   }
   // Rysunek (tile-art) w rogu kafelka nie może leżeć pod przyciskami, chipami ani tekstem.
   // Gdy brakuje miejsca (wąski kafelek, długie teksty, kilka chipów), rysunek maleje, a w ostateczności znika.
-  fitArt() {
-    if (!this.root || !this.isConnected || !this.shadowRoot?.querySelectorAll) return;
-    this.artFit ||= new WeakMap();
-    const arts = [...this.shadowRoot.querySelectorAll('.tile > .tile-art')];
-    if (globalThis.ResizeObserver) {
-      this.artWatch ||= new ResizeObserver(()=>{ cancelAnimationFrame(this.artFrame); this.artFrame = requestAnimationFrame(()=>this.fitArt()); });
-      this.artObserved ||= new Set();
-      const live = new Set(arts.map(a=>a.parentElement).filter(Boolean));
-      for (const old of this.artObserved) if (!live.has(old)) { this.artWatch.unobserve(old); this.artObserved.delete(old); }
-      for (const tile of live) if (!this.artObserved.has(tile)) { this.artWatch.observe(tile); this.artObserved.add(tile); }
+  queueArtFit() {
+    if (this.artFrame != null) return;
+    this.artFrame = requestAnimationFrame(()=>{ this.artFrame = null; this.fitArt(); });
+  }
+
+  invalidateArtChanges(records) {
+    for (const record of records) {
+      const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+      if (record.type === 'attributes' && target?.getAttribute(record.attributeName) === record.oldValue) continue;
+      if (record.type === 'childList' && [...record.addedNodes,...record.removedNodes].some(node=>node.nodeType === 1)) this.artTreeChanged = true;
+      const art = this.artTiles.get(target?.closest('.tile'));
+      if (art && !art.contains(target)) {
+        this.artFit.delete(art);
+        this.artDirty.add(art);
+      }
     }
-    if (!arts.length) return;
+  }
+
+  fitArt(force = false) {
+    if (!this.root || !this.isConnected || !this.shadowRoot?.querySelectorAll) return;
+    if (!this.artTiles) {
+      this.artTiles = new Map();
+      this.artFit = new WeakMap();
+      this.artDirty = new Set();
+      this.artTreeChanged = true;
+      if (globalThis.ResizeObserver) this.artWatch = new ResizeObserver((entries,observer)=>{
+        if (observer !== this.artWatch) return;
+        for (const {target} of entries) {
+          const art = this.artTiles.get(target);
+          if (art) this.artDirty.add(art);
+        }
+        if (this.artDirty.size) this.queueArtFit();
+      });
+      if (globalThis.MutationObserver) {
+        this.artMutations = new MutationObserver((records,observer)=>{
+          if (observer !== this.artMutations) return;
+          this.invalidateArtChanges(records);
+          if (this.artTreeChanged || this.artDirty.size) this.queueArtFit();
+        });
+        this.artMutations.observe(this.shadowRoot,{subtree:true,childList:true,characterData:true,attributes:true,attributeOldValue:true,attributeFilter:['class','hidden','open']});
+      }
+      if (document.fonts) {
+        const refresh = this.artFonts = () => { if (this.artFonts === refresh) this.fitArt(true); };
+        document.fonts.ready?.then(refresh);
+        document.fonts.addEventListener?.('loadingdone',refresh);
+      }
+    }
+    if (this.artMutations) this.invalidateArtChanges(this.artMutations.takeRecords());
+    const {nav,theme,header,homeCols} = this.root.dataset || {};
+    const layout = [this.ui.page,this.ui.area,this.lang,this.zoomNow,nav,theme,header,homeCols].join('|');
+    force ||= layout !== this.artLayout;
+    this.artLayout = layout;
+    if (this.artTreeChanged || !this.artMutations) {
+      const live = new Map([...this.shadowRoot.querySelectorAll('.tile > .tile-art')].map(art=>[art.parentElement,art]));
+      for (const [tile,art] of this.artTiles) if (!live.has(tile)) {
+        this.artWatch?.unobserve(tile);
+        this.artDirty.delete(art);
+      }
+      for (const [tile,art] of live) if (this.artTiles.get(tile) !== art) {
+        if (!this.artTiles.has(tile)) this.artWatch?.observe(tile);
+        this.artDirty.delete(this.artTiles.get(tile));
+        this.artDirty.add(art);
+      }
+      this.artTiles = live;
+      this.artTreeChanged = false;
+    }
+    if (force) this.artFit = new WeakMap();
+    if (force || !this.artWatch || !this.artMutations) for (const art of this.artTiles.values()) this.artDirty.add(art);
+    if (!this.artDirty.size) return;
+
+    const pending = [];
+    for (const art of this.artDirty) {
+      const tile = art.parentElement;
+      if (this.artTiles.get(tile) !== art || !tile.offsetParent) continue;
+      const key = `${tile.clientWidth}x${tile.clientHeight}|${tile.className}|${tile.textContent}`;
+      if (this.artFit.get(art) !== key) pending.push({art,tile,key});
+    }
+    this.artDirty.clear();
+    if (!pending.length) return;
+
+    // Group geometry reads and fitting writes across the dirty tiles to avoid a layout per tile and scale.
+    for (const {art} of pending) {
+      art.removeAttribute('data-fit');
+      art.style.removeProperty('--art-k');
+    }
     const box = rects => rects.reduce((a,c)=>c.width || c.height ? {l:Math.min(a.l,c.left),t:Math.min(a.t,c.top),r:Math.max(a.r,c.right),b:Math.max(a.b,c.bottom)} : a,{l:1e9,t:1e9,r:-1e9,b:-1e9});
     const range = document.createRange?.();
-    for (const art of arts) {
-      const tile = art.parentElement;
-      if (!tile?.offsetParent) continue;
-      const key = `${tile.clientWidth}x${tile.clientHeight}|${tile.className}|${tile.textContent}`;
-      if (this.artFit.get(art) === key) continue;
-      art.removeAttribute('data-fit'); art.style.removeProperty('--art-k');
+    for (const entry of pending) {
+      const {art,tile,key} = entry;
       // treść kafelka: przyciski i chipy całym polem, tekst tylko tam, gdzie naprawdę stoją litery
       const parts = [];
       const ctl = 'button,.mini,.tag,.state-chip,input,select,a[href]';
@@ -5268,18 +5341,23 @@ class AuraDomu extends HTMLElement {
           for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { range.selectNodeContents(n); parts.push(...range.getClientRects()); }
         }
       }
-      const drawn = () => box([...art.querySelectorAll('path:not(.architect),line,rect,circle,ellipse,polyline,polygon')].map(c=>c.getBoundingClientRect()));
-      const hits = () => { const d = drawn(), m = 3; return parts.some(r=>r.width && r.height && r.left < d.r + m && r.right > d.l - m && r.top < d.b + m && r.bottom > d.t - m); };
-      let fit = false;
-      for (const k of [1,.85,.7,.55]) {
-        if (k < 1) art.style.setProperty('--art-k',String(k));
-        if (!hits()) { fit = true; break; }
-      }
-      if (!fit) { art.style.removeProperty('--art-k'); art.setAttribute('data-fit','off'); }
+      entry.parts = parts;
+      entry.shapes = [...art.querySelectorAll('path:not(.architect),line,rect,circle,ellipse,polyline,polygon')];
       this.artFit.set(art,key);
     }
-    // po wczytaniu czcionki teksty mają inną szerokość: liczymy jeszcze raz
-    if (!this.artFonts && document.fonts) { this.artFonts = true; const again = ()=>{ this.artFit = null; this.fitArt(); }; document.fonts.ready?.then(again); document.fonts.addEventListener?.('loadingdone',again); }
+    let overlaps = pending;
+    for (const scale of [1,.85,.7,.55]) {
+      if (scale < 1) for (const {art} of overlaps) art.style.setProperty('--art-k',String(scale));
+      overlaps = overlaps.filter(({parts,shapes})=>{
+        const d = box(shapes.map(shape=>shape.getBoundingClientRect())), m = 3;
+        return parts.some(r=>r.width && r.height && r.left < d.r + m && r.right > d.l - m && r.top < d.b + m && r.bottom > d.t - m);
+      });
+      if (!overlaps.length) break;
+    }
+    for (const {art} of overlaps) {
+      art.style.removeProperty('--art-k');
+      art.setAttribute('data-fit','off');
+    }
   }
   // Wysokość górnej części Domu. Liczona z wysokości pozostałych elementów (nie z niej samej), więc układ nie skacze.
   // Najpierw próbujemy zmieścić wszystkie karty „Teraz”, potem chociaż pierwszy rząd. `force` = zmierz mimo braku zmian.
@@ -5398,7 +5476,7 @@ class AuraDomu extends HTMLElement {
       this.kioskMain = document.querySelector('home-assistant')?.shadowRoot?.querySelector('home-assistant-main') || null;
       this.kioskMain?.addEventListener('hass-toggle-menu',this.onKioskMenu,true);
     }
-    if (this.root && this.isConnected) { this.observeTop(); this.fitHome(true); this.fitArt(); }
+    if (this.root && this.isConnected) { this.observeTop(); this.fitHome(true); this.fitArt(true); }
   }
   // wygaszacz: wybór tego urządzenia, potem `screensaver` (sekundy) z YAML; domyślnie wyłączony
   saverPref() { try { const v = localStorage.getItem('aura-domu:saver'); return v === 'off' || SAVER_TIMES.includes(Number(v)) ? v : null; } catch { return null; } }
