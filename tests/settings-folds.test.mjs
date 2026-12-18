@@ -162,3 +162,27 @@ test('zamknięcie sekcji: kafelki chowają się w kółko (od dołu), potem sekc
   assert.equal(c.enterSection, null);
   assert.equal(queued, 1);
 });
+
+test('bulk fold toggle updates the saved sections and leaves an active search alone', () => {
+  const {c} = setup({language:'en'});
+  const folds = ['appearance','home','energy'].map(fold=>({dataset:{fold},open:false}));
+  const button = {};
+  c.shadowRoot.querySelectorAll = () => folds;
+  c.$ = selector => selector === '[data-act="settings-fold-all"]' ? button : null;
+
+  c.toggleAllSettingsSections();
+  assert.ok(folds.every(fold=>fold.open));
+  assert.deepEqual([...c.setOpen],['appearance','home','energy']);
+  assert.equal(button.textContent,'Collapse all');
+  c.setQuery = 'energy';
+  c.updateSettingsFoldButton();
+  assert.equal(button.hidden,true);
+  c.toggleAllSettingsSections();
+  assert.equal(c.setOpen.size,3);
+  c.setQuery = '';
+  c.toggleAllSettingsSections();
+  assert.ok(folds.every(fold=>!fold.open));
+  assert.equal(c.setOpen.size,0);
+  assert.equal(button.hidden,false);
+  assert.equal(button.textContent,'Expand all');
+});

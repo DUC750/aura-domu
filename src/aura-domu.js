@@ -13,11 +13,12 @@ const AURA_CSS = `
 .settings-shortcut svg{width:18px;height:18px}
 .settings-shortcut[aria-current=page]{background:var(--concave);box-shadow:var(--sunken-sm);color:var(--accent)}
 /* Suche in den Einstellungen: filtert Kacheln und Zeilen nach Stichwort */
-.settings-search{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0 0 16px;max-width:520px}
-.settings-search label{position:relative;display:block}
+.settings-search{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;max-width:520px}
+.settings-search label{position:relative;display:block;flex:1 1 200px;min-width:0}
+.settings-search [data-act="settings-fold-all"][hidden]{display:none}
 .settings-search svg{position:absolute;inset-inline-start:13px;top:50%;width:16px;height:16px;margin-top:-8px;color:var(--muted);pointer-events:none}
 .settings-search .set-search{padding-inline-start:38px}
-.settings-search .set-empty{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;max-width:none}
+.settings-search .set-empty{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;max-width:none}
 .settings-search .set-empty[hidden]{display:none}
 .settings-layout.searching :is(.settings-top,.settings-side,.settings-bottom){display:contents}
 .settings-layout .search-miss{display:none!important}
@@ -2069,6 +2070,7 @@ const EN = {
   'To nie jest samochód':'Not a car','To jest samochód':'This is a car','Strumień kamery':'Camera stream','Przywróć automat':'Reset to automatic','Szczegóły w Home Assistant':'Details in Home Assistant',
   'Rozpoznane: {k}':'Detected: {k}','„{n}” wygląda na lampę. Pokazać jako światło?':'“{n}” looks like a lamp. Show it as a light?','Pokazane jako światło. Zmienisz to w „Dostosuj”.':'Shown as a light. You can change this under “Customise”.','Przywrócono ustawienia automatyczne.':'Automatic settings restored.',
   'Urządzenia w Aura':'Devices in Aura','Wyszukaj urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. W pokoju to samo zrobisz przyciskiem „Dostosuj”.':'Search for a device to hide it or change its name, category or room. In a room, use the Customise button.',
+  'Rozwiń wszystko':'Expand all','Zwiń wszystko':'Collapse all',
   'Szukaj urządzenia…':'Search devices…','Szukaj w ustawieniach…':'Search settings…','Nie ma takiego ustawienia.':'No matching setting.','Szukaj wśród urządzeń':'Search devices instead','Zmienione':'Changed','Ukryte':'Hidden','Do sprawdzenia':'To check',
   'ukryte':'hidden','nazwa':'name','kategoria':'category','samochód':'car',
   'Nic tu jeszcze nie zmieniono.':'Nothing changed yet.','Brak ukrytych urządzeń.':'No hidden devices.','Nic do sprawdzenia.':'Nothing to check.','{n} więcej — zawęź wyszukiwanie':'{n} more — refine the search','Zapis':'Saved in','Twoje konto HA · wszystkie Twoje urządzenia':'Your HA account · all your devices','Tylko ta przeglądarka':'This browser only','Twoje zmiany':'Your changes','Domyślne dla domu':'Home defaults',
@@ -5757,7 +5759,7 @@ class AuraDomu extends HTMLElement {
       <section id="f1" class="inner" hidden data-hero-size="${this.pageHeroSize('f1')}">${this.pageHeroHeading('f1','Formuła 1')}<div class="heat-top" id="f1-pills"></div><div id="f1-body"></div></section>
       <section id="football" class="inner" hidden data-hero-size="${this.pageHeroSize('football')}">${this.pageHeroHeading('football','Piłka nożna')}<div class="heat-top" id="football-pills"></div><div id="football-body"></div></section>
       ${OWN_TABS.map(k=>`<section id="${k}" class="inner own-tab" hidden data-hero-size="${this.pageHeroSize(k)}">${this.pageHeroHeading(k,'Własna zakładka')}<div id="${k}-hero"></div><div id="${k}-body"></div></section>`).join('')}
-      <section id="settings" class="inner" hidden data-hero-size="${this.pageHeroSize('settings')}">${this.pageHeroHeading('settings','Ustawienia')}${pageScene('settings')}<div class="settings-search" role="search"><label>${icon('search')}<input class="ed-input set-search" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="${escapeHTML(T('Szukaj w ustawieniach…'))}" aria-label="${escapeHTML(T('Szukaj w ustawieniach…'))}"></label><p class="note-line set-empty" aria-live="polite" hidden><span>${T('Nie ma takiego ustawienia.')}</span><button class="mini" data-act="set-search-devices">${icon('device')}${T('Szukaj wśród urządzeń')}</button></p></div><div id="settings-body"></div></section>
+      <section id="settings" class="inner" hidden data-hero-size="${this.pageHeroSize('settings')}">${this.pageHeroHeading('settings','Ustawienia')}${pageScene('settings')}<div class="settings-search" role="search"><label>${icon('search')}<input class="ed-input set-search" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="${escapeHTML(T('Szukaj w ustawieniach…'))}" aria-label="${escapeHTML(T('Szukaj w ustawieniach…'))}"></label><button type="button" class="mini" data-act="settings-fold-all" aria-controls="settings-body">${T('Rozwiń wszystko')}</button><p class="note-line set-empty" aria-live="polite" hidden><span>${T('Nie ma takiego ustawienia.')}</span><button class="mini" data-act="set-search-devices">${icon('device')}${T('Szukaj wśród urządzeń')}</button></p></div><div id="settings-body"></div></section>
       <div class="nav-scrim" hidden></div><div class="toast" role="status" hidden></div><dialog class="aura-dialog" aria-label="Aura"></dialog><dialog class="pick-dialog" aria-labelledby="pick-title"></dialog><dialog class="ring-dialog"></dialog><dialog class="demo-dialog"><h2></h2><p></p><form method="dialog"><button class="quiet">${T('Zamknij')}</button></form></dialog>
     </main><div class="saver" hidden></div>`;
     this.root = this.shadowRoot.querySelector('main');
@@ -5832,6 +5834,7 @@ class AuraDomu extends HTMLElement {
       if (!fold?.matches?.('details.settings-fold') || this.setQuery) return;
       const set = this.setOpen || (this.setOpen = new Set());
       if (fold.open) set.add(fold.dataset.fold); else set.delete(fold.dataset.fold);
+      this.updateSettingsFoldButton();
       if (fold.dataset.fold === 'diagnostics') this.renderSetupDiagnostics();
       if (fold.open && this.foldClick === fold.dataset.fold) this.playFoldEnter(fold);
       this.foldClick = null;
@@ -16495,6 +16498,25 @@ class AuraDomu extends HTMLElement {
   }
   // Suche in den Einstellungen: zeigt nur Kacheln (und in langen Kacheln nur Zeilen), deren Text alle Wörter enthält.
   // Sucht im angezeigten Text, also in jeder Sprache; Groß-/Kleinschreibung und Akzente zählen nicht.
+  updateSettingsFoldButton() {
+    const button = this.$('[data-act="settings-fold-all"]');
+    if (!button) return;
+    button.hidden = Boolean(this.setQuery?.trim());
+    const sections = this.shadowRoot.querySelectorAll('#settings-body details.settings-fold');
+    const expanded = sections.length > 0 && [...sections].every(section=>section.open);
+    const label = T(expanded ? 'Zwiń wszystko' : 'Rozwiń wszystko');
+    if (button.textContent !== label) button.textContent = label;
+  }
+
+  toggleAllSettingsSections() {
+    if (this.setQuery?.trim()) return;
+    const sections = [...this.shadowRoot.querySelectorAll('#settings-body details.settings-fold')];
+    const expand = sections.some(section=>!section.open);
+    this.setOpen = new Set(expand ? sections.map(section=>section.dataset.fold) : []);
+    for (const section of sections) section.open = expand;
+    this.updateSettingsFoldButton();
+  }
+
   applySettingsSearch() {
     const body = this.$('#settings-body'), layout = body?.querySelector?.('.settings-layout');
     if (!layout) return;
@@ -16528,6 +16550,7 @@ class AuraDomu extends HTMLElement {
     }
     const empty = this.$('.set-empty');
     if (empty) empty.hidden = !on || found > 0;
+    this.updateSettingsFoldButton();
     this.renderSetupDiagnostics();
   }
 
@@ -17538,6 +17561,7 @@ class AuraDomu extends HTMLElement {
       target?.focus({preventScroll:true});
       return;
     }
+    if (act === 'settings-fold-all') { this.toggleAllSettingsSections(); return; }
     if (act === 'set-search-devices') {
       const q = this.setQuery || '', box = this.$('.set-search');
       this.setQuery = ''; if (box) box.value = '';
