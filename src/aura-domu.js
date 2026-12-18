@@ -263,20 +263,28 @@ button.state-chip{cursor:pointer;font:inherit;font-size:11px;min-height:28px}
 .stage[data-mood=alert] .orb{outline:1px solid var(--bad);outline-offset:12px}
 .stage[data-mood=night] .orb{filter:brightness(.82) saturate(.7)}
 .stage[data-awake=true] .orb{--orb-x:-83%;--orb-y:38%;--orb-size:.24;animation:glow 2s ease-in-out infinite;outline:1px solid var(--signal);outline-offset:12px}
-.stage[data-voice] .orb{--orb-x:0;--orb-y:-26%;--orb-size:.92;scale:calc(1 + var(--voice,0) * .14);transition:transform .9s cubic-bezier(.19,1,.22,1),filter .5s,background 1.2s,scale .09s linear,outline-offset .09s linear;outline:2px solid hsl(var(--orb-hue) 80% 62% / .55);outline-offset:calc(10px + var(--voice,0) * 22px)}
+.stage[data-voice] .orb{--orb-x:0;--orb-y:0;--orb-size:1;scale:calc(1 + var(--voice,0) * .14);transition:transform .9s cubic-bezier(.19,1,.22,1),filter .5s,background 1.2s,scale .09s linear,outline-offset .09s linear;outline:2px solid hsl(var(--orb-hue) 80% 62% / .55);outline-offset:calc(10px + var(--voice,0) * 22px)}
 .stage[data-voice=think] .orb{animation:float var(--orb-tempo) ease-in-out infinite,vthink 1.6s ease-in-out infinite;outline-style:dashed}
 .stage[data-voice=speak] .orb{outline-color:var(--signal)}
 .stage[data-voice=done] .orb{outline-color:transparent;scale:1}
-.stage[data-voice] :is(.orbit,.orbit-halo,.orb-contact){translate:0 -13%;transition:translate .9s cubic-bezier(.19,1,.22,1)}
 .stage[data-voice] .orb-caption{opacity:0}
 @keyframes vthink{50%{filter:brightness(1.12) saturate(1.25)}}
-.voice-line{position:absolute;left:47%;right:3%;bottom:52px;margin:0 auto;max-width:460px;display:grid;gap:3px;justify-items:center;text-align:center;padding:8px 16px 9px;border-radius:18px;background:#ffffffc7;box-shadow:0 8px 24px -14px #0004;backdrop-filter:blur(8px);pointer-events:none;z-index:4}
-.aura[data-theme=dark] .voice-line{background:#16191dcc;box-shadow:0 8px 24px -12px #000a}
-@media(max-width:730px){.voice-line{left:3%;right:3%;bottom:50px}}
-.voice-line[hidden]{display:none}
-.voice-line .vl-heard{font-size:13px;color:var(--muted);font-style:italic}
-.voice-line .vl-reply{font-size:15px;line-height:1.35;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.voice-line.err .vl-reply{color:var(--bad)}
+.voice-pop{position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:19;box-sizing:border-box;width:min(470px,calc(100vw / var(--aura-zoom,1) - 30px));padding:20px;border:1px solid var(--edge);border-radius:22px;background:var(--convex);box-shadow:var(--raised);color:var(--ink);animation:voice-pop-in .35s cubic-bezier(.19,1,.22,1) both}
+.voice-pop[hidden]{display:none}
+@keyframes voice-pop-in{from{opacity:0;translate:-50% 18px}}
+.voice-pop .pop-x{position:absolute;top:14px;right:14px;width:38px;height:38px;z-index:2}
+.voice-pop .pop-x svg{width:16px;height:16px}
+.voice-pop .pop-head{display:flex;align-items:center;gap:14px;padding-right:44px}
+.voice-pop h2{margin:0;font-size:19px;font-weight:500}
+.voice-pop .vp-phase{margin:2px 0 0;color:var(--muted);font-size:12px}
+.voice-pop .vp-ico{--tc:hsl(var(--orb-hue,20) 70% 55%);transition:box-shadow .12s;box-shadow:var(--raised-sm),0 0 0 calc(var(--voice,0) * 10px) hsl(var(--orb-hue,20) 80% 62% / .28)}
+.voice-pop[data-phase=think] .vp-ico{animation:pop-busy 1.4s ease-in-out infinite}
+.voice-pop[data-phase=speak] .vp-ico{--tc:var(--signal);box-shadow:var(--raised-sm),0 0 0 calc(var(--voice,0) * 10px) color-mix(in srgb,var(--signal) 30%,transparent)}
+.voice-pop .vp-heard{margin:16px 0 0;color:var(--muted);font-size:14px;font-style:italic;overflow-wrap:anywhere}
+.voice-pop .vp-reply{margin:6px 0 2px;font-size:22px;line-height:1.3;overflow-wrap:anywhere;max-height:8em;overflow:auto}
+.voice-pop .vp-reply:empty{display:none}
+.voice-pop.err .vp-reply{--tc:var(--bad)}
+@media(prefers-reduced-motion:reduce){.voice-pop,.voice-pop .vp-ico{animation:none}}
 @media(prefers-reduced-motion:reduce){.stage[data-voice] .orb{scale:1;outline-offset:12px}.stage[data-voice=think] .orb{animation:none}}
 .orb-caption{position:absolute;bottom:55px;left:0;right:0;text-align:center;color:var(--muted);font-size:11px;letter-spacing:.06em;pointer-events:none;transition:opacity .3s}
 .stage[data-mood=alert] .orb-caption{color:var(--bad);font-weight:600}
@@ -1738,6 +1746,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 `;
 
 const glyphs = {
+  mic:'M12 3.5a2.8 2.8 0 0 0-2.8 2.8v5.4a2.8 2.8 0 0 0 5.6 0V6.3A2.8 2.8 0 0 0 12 3.5zM6 11.2a6 6 0 0 0 12 0M12 17.2v3.3M9 20.5h6',
   // piłka o kształcie owalu (futbol amerykański i australijski)
   oval:'M4 20C4 11 11 4 20 4C20 13 13 20 4 20z M8.5 15.5l7-7 M10 12l2 2 M11.8 10.2l2 2 M8.2 13.8l2 2',
   sound:'M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12',silent:'M3 9h4l5-4v14l-5-4H3z M16 10l5 5m0-5-5 5',shuffle:'M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-4m4-5q2-3 4-3h3m-3-3 3 3-3 3',repeat:'M3 11V9q0-3 3-3h14m-3-3 3 3-3 3m4 4v2q0 3-3 3H4m3-3-3 3 3 3',
@@ -2044,7 +2053,7 @@ const EN = {
   'brak połączenia':'offline','grzeje – kocioł pracuje':'heating – boiler on','grzeje – pompa ciepła pracuje':'heating – heat pump on','zawór {v}otwarty – czeka na pompę ciepła':'valve {v}open – waiting for the heat pump','temperatura osiągnięta':'temperature reached','zawór {v}otwarty – grzeje':'valve {v}open – heating','zawór {v}otwarty – czeka na kocioł':'valve {v}open – waiting for the boiler','zawór zamknięty':'valve closed',
   'Komfort':'Comfort','Przeciwmrozowy':'Frost','termostat główny':'main thermostat','Auto: {s} wraca do swojego harmonogramu. Pokoje bez zmian.':'Auto: {s} returns to its own schedule. Rooms unchanged.','Komfort: {s} {a}°, pozostałe pokoje {b}°.':'Comfort: {s} {a}°, other rooms {b}°.',
   'Eco: {s} oszczędnie, pozostałe pokoje {b}°.':'Eco: {s} economy, other rooms {b}°.','Boost: wszystkie pokoje +{b}° od obecnej zadanej, bez automatycznego powrotu.':'Boost: all rooms +{b}° above their current target, no automatic return.',
-  '{m} ustawiony':'{m} set','Termostat nie przyjął zmiany.':'The thermostat rejected the change.','Termostat':'Thermostat','Wyłączone':'Off','Asystent głosowy':'Voice assistant','Przytrzymaj kulę':'Hold the orb','Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.':'Holding the orb opens Home Assistant Assist with the microphone on. On a computer: right-click the orb. Assistants are set up in HA: Settings → Voice assistants.','Asystent domyślny':'Default assistant','Jak odpowiada':'How it answers','Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.':'Orb: the orb itself listens, pulses while you talk and answers out loud, without a window. Home Assistant window: Assist from HA.','Kula':'Orb','Okno Home Assistanta':'Home Assistant window','Słucham…':'Listening…','Myślę…':'Thinking…','Asystent nie odpowiada.':'The assistant is not responding.','Nic nie usłyszałam.':'I didn’t hear anything.','Przytrzymaj kulę, aby mówić do Asystenta':'Hold the orb to talk to Assist','instalacja na żywo':'live system','Kocioł':'Boiler','Czuwa':'Standby','Żądanie ciepła':'Heat demand','TAK – grzeje':'YES – heating','Nie – czuwa':'No – standby',
+  '{m} ustawiony':'{m} set','Termostat nie przyjął zmiany.':'The thermostat rejected the change.','Termostat':'Thermostat','Wyłączone':'Off','Asystent głosowy':'Voice assistant','Przytrzymaj kulę':'Hold the orb','Przytrzymanie kuli otwiera Asystenta Home Assistanta z włączonym mikrofonem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.':'Holding the orb opens Home Assistant Assist with the microphone on. On a computer: right-click the orb. Assistants are set up in HA: Settings → Voice assistants.','Asystent domyślny':'Default assistant','Jak odpowiada':'How it answers','Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.':'Orb: the orb itself listens, pulses while you talk and answers out loud, without a window. Home Assistant window: Assist from HA.','Kula':'Orb','Okno Home Assistanta':'Home Assistant window','Słucham…':'Listening…','Myślę…':'Thinking…','Mówi…':'Speaking…','Asystent nie odpowiada.':'The assistant is not responding.','Nic nie usłyszałam.':'I didn’t hear anything.','Przytrzymaj kulę, aby mówić do Asystenta':'Hold the orb to talk to Assist','instalacja na żywo':'live system','Kocioł':'Boiler','Czuwa':'Standby','Żądanie ciepła':'Heat demand','TAK – grzeje':'YES – heating','Nie – czuwa':'No – standby',
   'Część centralnego ogrzewania':'Part of central heating',
   'Aktywne obiegi':'Active circuits','Pompa obiegowa':'Circulation pump','pracuje':'running','stop':'stopped','grzejnik':'radiator','Podłogówka':'Floor heating','włączona':'on','wył.':'off','Dodaj pokoje w „heating_page → rooms”.':'Add rooms under “heating_page → rooms”.',
   'Pompa ciepła':'Heat pump','Stan pracy':'Operating state','Modulacja':'Modulation','Temperatura zasilania':'Flow temperature','Temperatura powrotu':'Return temperature','Zadana temperatura zasilania':'Flow target','Ciepła woda':'Hot water','Ciepło dziś':'Heat today','Wydajność (COP)':'Efficiency (COP)','Odszranianie':'Defrost','Grzałka elektryczna':'Electric backup heater','Usterka':'Fault','aktywne':'active','nie':'no','COP dziś (wyliczony)':'COP today (calculated)','według pompy ciepła':'from the heat pump','Praca pompy ciepła dziś':'Heat pump runtime today','Nie pokazuj':'Do not show',
@@ -5783,7 +5792,7 @@ class AuraDomu extends HTMLElement {
           <ellipse cx="180" cy="180" rx="158" ry="75" transform="rotate(-32 180 180)" opacity=".66"/><ellipse cx="180" cy="180" rx="157" ry="86" transform="rotate(33 180 180)" opacity=".32"/>
           <g class="ring-calibration"><circle cx="180" cy="180" r="165" stroke-dasharray="1 10" opacity=".78"/><path d="M180 13v16m0 302v17M13 180h16m302 0h17M62 62l13 13m210 210 13 13M298 62l-13 13M75 285l-13 13" opacity=".55"/></g>
           <path class="trace" pathLength="1" d="M180 61a119 119 0 1 1-119 119"/><circle cx="180" cy="61" r="3.5" class="point"/><circle cx="180" cy="319" r="2.1" class="point secondary"/><g id="room-signals"></g>
-        </svg><div class="orb-contact" aria-hidden="true"></div><div class="scene" aria-hidden="true">${signalScenes}</div><button class="orb" data-act="orb" aria-label="${T('Pokaż zdarzenie lub stan domu')}" aria-pressed="false"></button><span class="orb-caption"></span></div><p class="voice-line" aria-live="polite" hidden><span class="vl-heard"></span><span class="vl-reply"></span></p>
+        </svg><div class="orb-contact" aria-hidden="true"></div><div class="scene" aria-hidden="true">${signalScenes}</div><button class="orb" data-act="orb" aria-label="${T('Pokaż zdarzenie lub stan domu')}" aria-pressed="false"></button><span class="orb-caption"></span></div>
         <div class="stage-foot"><span id="stage-weather" class="weather"></span><button data-act="power" class="quiet" hidden>${T('Pobór prądu')}</button><button data-act="close-event" class="quiet" hidden>${T('Zamknij podgląd')}</button></div><button class="close-x" data-act="close-event" aria-label="${T('Zamknij podgląd zdarzenia')}">×</button><span class="signal-progress" aria-hidden="true" hidden></span></div>
         <div class="presets" id="presets" role="group" aria-label="${T('Sceny')}" hidden></div>
         <section class="section" id="notices" aria-labelledby="notices-heading" hidden><div class="section-head"><h2 id="notices-heading">${T('Komunikaty')}</h2><span class="notice-clear-slot"></span></div><div class="notice-list" aria-live="polite"></div></section>
@@ -5807,7 +5816,7 @@ class AuraDomu extends HTMLElement {
       <section id="football" class="inner" hidden data-hero-size="${this.pageHeroSize('football')}">${this.pageHeroHeading('football','Piłka nożna')}<div class="heat-top" id="football-pills"></div><div id="football-body"></div></section>
       ${OWN_TABS.map(k=>`<section id="${k}" class="inner own-tab" hidden data-hero-size="${this.pageHeroSize(k)}">${this.pageHeroHeading(k,'Własna zakładka')}<div id="${k}-hero"></div><div id="${k}-body"></div></section>`).join('')}
       <section id="settings" class="inner" hidden data-hero-size="${this.pageHeroSize('settings')}">${this.pageHeroHeading('settings','Ustawienia')}${pageScene('settings')}<div class="settings-search" role="search"><label>${icon('search')}<input class="ed-input set-search" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="${escapeHTML(T('Szukaj w ustawieniach…'))}" aria-label="${escapeHTML(T('Szukaj w ustawieniach…'))}"></label><button type="button" class="mini" data-act="settings-fold-all" aria-controls="settings-body">${T('Rozwiń wszystko')}</button><p class="note-line set-empty" aria-live="polite" hidden><span>${T('Nie ma takiego ustawienia.')}</span><button class="mini" data-act="set-search-devices">${icon('device')}${T('Szukaj wśród urządzeń')}</button></p></div><div id="settings-body"></div></section>
-      <div class="nav-scrim" hidden></div><div class="toast" role="status" hidden></div><dialog class="aura-dialog" aria-label="Aura"></dialog><dialog class="pick-dialog" aria-labelledby="pick-title"></dialog><dialog class="ring-dialog"></dialog><dialog class="demo-dialog"><h2></h2><p></p><form method="dialog"><button class="quiet">${T('Zamknij')}</button></form></dialog>
+      <div class="nav-scrim" hidden></div><section class="voice-pop" aria-label="${T('Asystent głosowy')}" hidden><button class="round pop-x" data-act="voice-stop" aria-label="${escapeHTML(T('Zamknij'))}" title="${escapeHTML(T('Zamknij'))}">${icon('cross')}</button><div class="pop-head"><span class="pop-ico vp-ico">${icon('mic')}</span><div><h2>${T('Asystent głosowy')}</h2><p class="ed-sub vp-phase"></p></div></div><p class="vp-heard" hidden></p><div class="pop-state vp-reply" aria-live="polite"></div></section><div class="toast" role="status" hidden></div><dialog class="aura-dialog" aria-label="Aura"></dialog><dialog class="pick-dialog" aria-labelledby="pick-title"></dialog><dialog class="ring-dialog"></dialog><dialog class="demo-dialog"><h2></h2><p></p><form method="dialog"><button class="quiet">${T('Zamknij')}</button></form></dialog>
     </main><div class="saver" hidden></div>`;
     this.root = this.shadowRoot.querySelector('main');
     this.root.addEventListener('error', ev => {
@@ -11193,18 +11202,21 @@ class AuraDomu extends HTMLElement {
   }
   voiceLevel(v,x) {
     v.level = v.level * .55 + Math.min(1,Math.max(0,x)) * .45;
-    this.$('.stage')?.style.setProperty('--voice',v.level.toFixed(3));
+    for (const el of [this.$('.stage'),this.$('.voice-pop')]) el?.style.setProperty('--voice',v.level.toFixed(3));
   }
   voiceUi() {
-    const stage = this.$('.stage'), line = this.$('.voice-line'), v = this.voice;
-    if (!stage || !line) return;
-    if (v) stage.dataset.voice = v.phase; else delete stage.dataset.voice;
-    line.hidden = !v;
-    if (!v) { stage.style.removeProperty('--voice'); return; }
-    const wait = {listen:T('Słucham…'),think:T('Myślę…')}[v.phase] || '';
-    setText(line.querySelector('.vl-heard'),v.heard ? `„${v.heard}”` : wait);
-    setText(line.querySelector('.vl-reply'),v.reply);
-    line.classList.toggle('err',Boolean(v.error));
+    const stage = this.$('.stage'), pop = this.$('.voice-pop'), v = this.voice;
+    if (stage) { if (v) stage.dataset.voice = v.phase; else { delete stage.dataset.voice; stage.style.removeProperty('--voice'); } }
+    if (!pop) return;
+    pop.hidden = !v;
+    if (!v) { pop.style.removeProperty('--voice'); return; }
+    pop.dataset.phase = v.phase;
+    setText(pop.querySelector('.vp-phase'),{listen:T('Słucham…'),think:T('Myślę…'),speak:T('Mówi…')}[v.phase] || '');
+    const heard = pop.querySelector('.vp-heard');
+    heard.hidden = !v.heard;
+    setText(heard,v.heard ? `„${v.heard}”` : '');
+    setText(pop.querySelector('.vp-reply'),v.reply);
+    pop.classList.toggle('err',Boolean(v.error));
   }
   syncOrbAssist() {
     const orb = this.$('.orb[data-act="orb"]'), on = Boolean(this.orbAssist());
@@ -18327,6 +18339,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'pv-forecast') { this.setPrefs(p=>{ if (p.energy.forecast === false) delete p.energy.forecast; else p.energy.forecast = false; }); }
     if (act === 'energy-flip') { const eid = button.dataset.id; this.setPrefs(p=>{ const now = strList(p.energy.invert), on = now.includes(eid); const next = on ? now.filter(x=>x !== eid) : [...now,eid].slice(-10); if (next.length) p.energy.invert = next; else delete p.energy.invert; }); }
     if (act === 'orb' && this.voice) { this.voiceStop(); return; }
+    if (act === 'voice-stop') { this.voiceStop(); return; }
     if (act === 'orb' && this.bloomTap()) { if (this.ui.event) this.showEvent(null); return; }
     if (act === 'orb') this.ui.event ? this.showEvent(null) : this.showEvent(this.events[0] || {title:T('Stan domu'),text:this.snapshot.brief,kind:'status'});
     if (act === 'power' && this.snapshot.power) this.showEvent({text:T('Chwilowy pobór mocy domu'),kind:'energy',livePower:true});

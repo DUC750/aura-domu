@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {cardWith} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
@@ -127,9 +128,10 @@ const voiceCard = ({mic = 'ok', view} = {}) => {
   c.uiPrefs = () => ({orb_assist:'preferred', ...(view ? {orb_assist_view:view} : {})});
   const events = []; c.dispatchEvent = ev => { events.push(ev); return true; };
   const style = {}, stage = {dataset:{}, style:{setProperty:(k, v) => { style[k] = v; }, removeProperty:k => { delete style[k]; }}};
-  const heard = {textContent:''}, reply = {textContent:''}, line = {hidden:true, classList:{toggle(){}}, querySelector: s => s === '.vl-heard' ? heard : reply};
-  c.$ = sel => sel === '.stage' ? stage : sel === '.voice-line' ? line : null;
-  return {c, run, runs, emit: ev => emit(ev), events, stage, style, heard, reply, line};
+  const phase = {textContent:''}, heard = {textContent:'', hidden:true}, reply = {textContent:''};
+  const line = {hidden:true, dataset:{}, style:{setProperty(){}, removeProperty(){}}, classList:{toggle(){}}, querySelector: s => ({'.vp-heard':heard, '.vp-reply':reply, '.vp-phase':phase})[s]};
+  c.$ = sel => sel === '.stage' ? stage : sel === '.voice-pop' ? line : null;
+  return {c, run, runs, emit: ev => emit(ev), events, stage, style, heard, reply, line, phase};
 };
 const tick = () => new Promise(r => setTimeout(r, 0));
 
@@ -141,13 +143,13 @@ test('view "Home Assistant window": holding opens HA Assist as before', () => {
 });
 
 test('Orb only: listens, streams the microphone to the assistant, shows what it heard and the answer, plays the reply, then fades', async () => {
-  const {c, run, runs, emit, events, stage, style, heard, reply, line} = voiceCard();
+  const {c, run, runs, emit, events, stage, style, heard, reply, line, phase} = voiceCard();
   c.startAssist();
   await tick(); await tick();
   assert.equal(assistEvents(events).length, 0, 'no HA window');
   assert.equal(stage.dataset.voice, 'listen');
   assert.equal(line.hidden, false);
-  assert.equal(heard.textContent, 'Listening…');
+  assert.equal(phase.textContent, 'Listening…');
   assert.deepEqual(JSON.parse(JSON.stringify(runs[0])), {type:'assist_pipeline/run', start_stage:'stt', end_stage:'tts', input:{sample_rate:48000}}, 'default assistant: no pipeline id');
   // microphone audio before run-start is queued, then sent with the handler id in front
   const proc = run('globalThis.__proc');
@@ -163,7 +165,7 @@ test('Orb only: listens, streams the microphone to the assistant, shows what it 
   assert.deepEqual(run('globalThis.__sent').at(-1), [7], 'end of audio: an empty frame with only the handler id');
   assert.equal(run('globalThis.__micStopped'), true, 'microphone released as soon as you stop talking');
   assert.equal(stage.dataset.voice, 'think');
-  assert.equal(heard.textContent, 'Thinking…');
+  assert.equal(phase.textContent, 'Thinking…');
   emit({type:'stt-end', data:{stt_output:{text:'Turn off the living room lights'}}});
   assert.equal(heard.textContent, '„Turn off the living room lights”');
   emit({type:'intent-progress', data:{chat_log_delta:{content:'Done, '}}});
@@ -213,4 +215,23 @@ test('Orb only: no microphone permission → HA Assist window instead; errors ar
   emit({type:'error', data:{code:'stt-no-text-recognized', message:'No text recognized'}});
   assert.equal(stage.dataset.voice, 'done');
   assert.equal(reply.textContent, 'I didn’t hear anything.');
+});
+
+test('Orb only: the text shows in an Aura-style popup card (icon, title, × close), not over the orb', () => {
+  const src = readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  assert.match(src, /<section class="voice-pop"[^`]*class="round pop-x" data-act="voice-stop"[^`]*class="pop-head"><span class="pop-ico vp-ico">/);
+  assert.doesNotMatch(src, /class="voice-line"/);
+  const {c, phase, heard, line} = voiceCard();
+  c.voice = {phase:'listen', heard:'', reply:'', level:0};
+  c.voiceUi();
+  assert.equal(line.hidden, false);
+  assert.equal(line.dataset.phase, 'listen');
+  assert.equal(phase.textContent, 'Listening…');
+  assert.equal(heard.hidden, true);
+  c.voice = {phase:'speak', heard:'Lights off', reply:'Done', level:0};
+  c.voiceUi();
+  assert.equal(phase.textContent, 'Speaking…');
+  assert.equal(heard.hidden, false);
+  c.voice = undefined; c.voiceUi();
+  assert.equal(line.hidden, true);
 });
