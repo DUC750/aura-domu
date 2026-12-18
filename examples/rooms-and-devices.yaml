@@ -53,6 +53,7 @@ rooms:
         name: Robot sprzątający
         entity: vacuum.robot
         # battery: sensor.robot_bateria                # gdy bateria jest osobną encją
+        # bin_full: binary_sensor.robot_bin_full       # ostrzeżenie o pełnym pojemniku, gdy czujnik ma stan on
 
   - id: warsztat
     name: Warsztat
