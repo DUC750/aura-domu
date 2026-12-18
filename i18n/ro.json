@@ -1817,7 +1817,11 @@
     "Ścieżka w Home Assistant": "Cale în Home Assistant",
     "Wpisz nazwę skrótu.": "Introdu un nume pentru comanda rapidă.",
     "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "Introdu o cale Home Assistant care începe cu /, de ex. /lovelace/0.",
-    "COP": "COP"
+    "COP": "COP",
+    "Czujnik stanu kuli": "Senzor de stare al sferei",
+    "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Senzor propriu (de ex. sensor.home_status cu starea OK, WARNING, ERROR) care controlează culoarea, textul și detaliile sferei.",
+    "Dzisiejszy ruch z kamer": "Mișcare de azi de la camere",
+    "Dziś bez wykrytego ruchu.": "Nicio mișcare detectată azi."
   },
   "demo": {
     "Sufit": "Plafonieră",

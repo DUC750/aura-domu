@@ -980,3 +980,30 @@ test('Dom „Dostosuj”: kafelek Wczoraj można pokazać, przesunąć i ukryć 
   assert.doesNotMatch(c.overview(m.rows, m.rooms), /data-card="yesterday"/);
   assert.ok(c.homeHidden.some(x => x.key === 'yesterday'));
 });
+
+test('#189 pkt 2: Ochrona „Dostosuj” obejmuje sekcję Dzisiejszy ruch z kamer (motion_today)', () => {
+  const h = makeHass({
+    areas:[{id:'ogrod', name:'Ogród'}],
+    entities:[
+      {id:'camera.ogrod', name:'Kamera ogród', area:'ogrod', state:'idle'},
+      {id:'binary_sensor.ogrod_ruch', name:'Ogród ruch', area:'ogrod', state:'off', attrs:{device_class:'motion'}},
+    ],
+  });
+  const c = cardWith(h, {rooms:[{id:'ogrod', name:'Ogród', cameras:['camera.ogrod']}]});
+  c.queue = () => {};
+  const out = {};
+  c.setHTML = (k, v) => { out[k] = v; };
+  c.ui.page = 'security';
+  c.secEdit = true;
+  c.renderSecurity();
+  const secHtml = out['#security-body'] + out['#security-rest'];
+  assert.match(secHtml, /data-act="sec-toggle" data-val="motion_today"/);
+  assert.match(secHtml, /data-act="sec-up" data-val="motion_today"/);
+  const secBtn = (act, val) => ({dataset:{act, val}, closest: sel => sel === 'button' ? {dataset:{act, val}} : null});
+  c.click({target:secBtn('sec-toggle', 'motion_today'), preventDefault(){}, stopPropagation(){}});
+  c.renderSecurity();
+  assert.doesNotMatch(out['#security-body'] + out['#security-rest'], /data-sec="motion_today"/);
+  c.click({target:secBtn('sec-toggle', 'motion_today'), preventDefault(){}, stopPropagation(){}});
+  c.renderSecurity();
+  assert.match(out['#security-body'] + out['#security-rest'], /data-sec="motion_today"/);
+});

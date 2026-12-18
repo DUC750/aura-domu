@@ -1819,7 +1819,11 @@
     "Ścieżka w Home Assistant": "Путь в Home Assistant",
     "Wpisz nazwę skrótu.": "Введите название ярлыка.",
     "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "Введите путь в Home Assistant, начинающийся с /, например /lovelace/0.",
-    "COP": "COP"
+    "COP": "COP",
+    "Czujnik stanu kuli": "Датчик состояния сферы",
+    "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Свой датчик (например, sensor.home_status со статусом OK, WARNING, ERROR), управляющий цветом, подписью и деталями сферы.",
+    "Dzisiejszy ruch z kamer": "Движение с камер за сегодня",
+    "Dziś bez wykrytego ruchu.": "Сегодня движение не обнаружено."
   },
   "demo": {
     "Sufit": "Потолочный свет",

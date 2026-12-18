@@ -1816,7 +1816,11 @@
     "Ścieżka w Home Assistant": "Ruta en Home Assistant",
     "Wpisz nazwę skrótu.": "Introduce un nombre para el acceso directo.",
     "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "Introduce una ruta de Home Assistant que empiece por /, p. ej. /lovelace/0.",
-    "COP": "COP"
+    "COP": "COP",
+    "Czujnik stanu kuli": "Sensor de estado del orbe",
+    "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Sensor propio (p. ej. sensor.home_status con estado OK, WARNING, ERROR) que controla el color, el texto y los detalles al pulsar el orbe.",
+    "Dzisiejszy ruch z kamer": "Movimiento de hoy en cámaras",
+    "Dziś bez wykrytego ruchu.": "No se detectó movimiento hoy."
   },
   "demo": {
     "Sufit": "Luz del techo",

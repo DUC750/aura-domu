@@ -1820,7 +1820,11 @@
     "Ścieżka w Home Assistant": "Cesta v Home Assistantu",
     "Wpisz nazwę skrótu.": "Zadejte název zkratky.",
     "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "Zadejte cestu v Home Assistantu začínající /, např. /lovelace/0.",
-    "COP": "COP"
+    "COP": "COP",
+    "Czujnik stanu kuli": "Senzor stavu koule",
+    "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Vlastní senzor (např. sensor.home_status se stavem OK, WARNING, ERROR), který řídí barvu a popisek koule i popis po klepnutí.",
+    "Dzisiejszy ruch z kamer": "Dnešní pohyb z kamer",
+    "Dziś bez wykrytego ruchu.": "Dnes nebyl zaznamenán žádný pohyb."
   },
   "demo": {
     "Sufit": "Stropní světlo",

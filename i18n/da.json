@@ -1816,7 +1816,11 @@
     "Ścieżka w Home Assistant": "Sti i Home Assistant",
     "Wpisz nazwę skrótu.": "Indtast et genvejsnavn.",
     "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "Indtast en Home Assistant-sti, der starter med /, f.eks. /lovelace/0.",
-    "COP": "COP"
+    "COP": "COP",
+    "Czujnik stanu kuli": "Kuglens statussensor",
+    "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Brugerdefineret sensor (f.eks. sensor.home_status med status OK, WARNING, ERROR), der styrer kuglens farve, tekst og detaljer ved tryk.",
+    "Dzisiejszy ruch z kamer": "Dagens bevægelse fra kameraer",
+    "Dziś bez wykrytego ruchu.": "Ingen bevægelse registreret i dag."
   },
   "demo": {
     "Sufit": "Loftlys",

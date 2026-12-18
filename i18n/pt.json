@@ -1816,7 +1816,11 @@
     "Ścieżka w Home Assistant": "Caminho no Home Assistant",
     "Wpisz nazwę skrótu.": "Introduza um nome para o atalho.",
     "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "Introduza um caminho do Home Assistant começado por /, ex. /lovelace/0.",
-    "COP": "COP"
+    "COP": "COP",
+    "Czujnik stanu kuli": "Sensor de estado da esfera",
+    "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Sensor personalizado (ex. sensor.home_status com estado OK, WARNING, ERROR) que controla a cor, a legenda e os detalhes ao tocar na esfera.",
+    "Dzisiejszy ruch z kamer": "Movimento de hoje nas câmaras",
+    "Dziś bez wykrytego ruchu.": "Sem movimento detetado hoje."
   },
   "demo": {
     "Sufit": "Luz do teto",

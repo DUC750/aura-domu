@@ -1816,7 +1816,11 @@
     "Ścieżka w Home Assistant": "Pad in Home Assistant",
     "Wpisz nazwę skrótu.": "Vul een naam voor de snelkoppeling in.",
     "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "Vul een Home Assistant-pad in dat begint met /, bijv. /lovelace/0.",
-    "COP": "COP"
+    "COP": "COP",
+    "Czujnik stanu kuli": "Statussensor voor de bol",
+    "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Eigen sensor (bijv. sensor.home_status met status OK, WARNING, ERROR) die de kleur, tekst en details van de bol regelt.",
+    "Dzisiejszy ruch z kamer": "Beweging van vandaag (camera’s)",
+    "Dziś bez wykrytego ruchu.": "Vandaag geen beweging gedetecteerd."
   },
   "demo": {
     "Sufit": "Plafondlamp",

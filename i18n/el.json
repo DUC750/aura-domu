@@ -1816,7 +1816,11 @@
     "Ścieżka w Home Assistant": "Διαδρομή στο Home Assistant",
     "Wpisz nazwę skrótu.": "Εισαγάγετε όνομα συντόμευσης.",
     "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "Εισαγάγετε διαδρομή Home Assistant που ξεκινά με /, π.χ. /lovelace/0.",
-    "COP": "COP"
+    "COP": "COP",
+    "Czujnik stanu kuli": "Αισθητήρας κατάστασης σφαίρας",
+    "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Προσαρμοσμένος αισθητήρας (π.χ. sensor.home_status με κατάσταση OK, WARNING, ERROR) που ελέγχει το χρώμα, τη λεζάντα και τις λεπτομέρειες της σφαίρας.",
+    "Dzisiejszy ruch z kamer": "Σημερινή κίνηση καμερών",
+    "Dziś bez wykrytego ruchu.": "Δεν εντοπίστηκε κίνηση σήμερα."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

@@ -1816,7 +1816,11 @@
     "Ścieżka w Home Assistant": "Chemin dans Home Assistant",
     "Wpisz nazwę skrótu.": "Saisissez un nom de raccourci.",
     "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "Saisissez un chemin Home Assistant commençant par /, par ex. /lovelace/0.",
-    "COP": "COP"
+    "COP": "COP",
+    "Czujnik stanu kuli": "Capteur d’état de l’orbe",
+    "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Capteur personnalisé (par ex. sensor.home_status avec l’état OK, WARNING, ERROR) qui contrôle la couleur, la légende et les détails de l’orbe.",
+    "Dzisiejszy ruch z kamer": "Mouvements du jour des caméras",
+    "Dziś bez wykrytego ruchu.": "Aucun mouvement détecté aujourd’hui."
   },
   "demo": {
     "Sufit": "Plafonnier",

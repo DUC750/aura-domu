@@ -1816,7 +1816,11 @@
     "Ścieżka w Home Assistant": "Home Assistant-útvonal",
     "Wpisz nazwę skrótu.": "Adj meg egy parancsikon nevet.",
     "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "Adj meg egy / jellel kezdődő Home Assistant-útvonalat, pl. /lovelace/0.",
-    "COP": "COP"
+    "COP": "COP",
+    "Czujnik stanu kuli": "Gömb állapotérzékelő",
+    "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Egyéni érzékelő (pl. sensor.home_status OK, WARNING, ERROR állapottal), amely a gömb színét, feliratát és a koppintás utáni részleteket vezérli.",
+    "Dzisiejszy ruch z kamer": "Mai kameramozgás",
+    "Dziś bez wykrytego ruchu.": "Ma nem észlelt mozgást."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

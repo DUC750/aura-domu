@@ -1816,7 +1816,11 @@
     "Ścieżka w Home Assistant": "Pfad in Home Assistant",
     "Wpisz nazwę skrótu.": "Gib einen Namen für die Verknüpfung ein.",
     "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "Gib einen Home-Assistant-Pfad beginnend mit / ein, z. B. /lovelace/0.",
-    "COP": "COP"
+    "COP": "COP",
+    "Czujnik stanu kuli": "Kugel-Statussensor",
+    "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Eigener Sensor (z. B. sensor.home_status mit Status OK, WARNING, ERROR), der Farbe, Beschriftung und Details beim Tippen auf die Kugel steuert.",
+    "Dzisiejszy ruch z kamer": "Heutige Kamerabewegung",
+    "Dziś bez wykrytego ruchu.": "Heute keine Bewegung erkannt."
   },
   "demo": {
     "Sufit": "Deckenlicht",

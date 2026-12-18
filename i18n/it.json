@@ -1816,7 +1816,11 @@
     "Ścieżka w Home Assistant": "Percorso in Home Assistant",
     "Wpisz nazwę skrótu.": "Inserisci un nome per la scorciatoia.",
     "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "Inserisci un percorso Home Assistant che inizi con /, es. /lovelace/0.",
-    "COP": "COP"
+    "COP": "COP",
+    "Czujnik stanu kuli": "Sensore stato della sfera",
+    "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Sensore personalizzato (es. sensor.home_status con stato OK, WARNING, ERROR) che controlla colore, didascalia e dettagli al tocco della sfera.",
+    "Dzisiejszy ruch z kamer": "Movimento di oggi dalle telecamere",
+    "Dziś bez wykrytego ruchu.": "Nessun movimento rilevato oggi."
   },
   "demo": {
     "Sufit": "Plafoniera",
