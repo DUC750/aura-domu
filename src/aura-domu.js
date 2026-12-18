@@ -427,6 +427,10 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .room-hit{position:absolute;inset:0;border-radius:inherit;z-index:0}
 .room .label{max-width:calc(100% - 54px)}
 .room .room-presence{display:flex;width:max-content;margin-bottom:4px;padding:3px 6px}
+.room .room-info{max-width:100%}
+.room .room-notice{display:flex;width:max-content;max-width:100%;box-sizing:border-box;margin-top:4px;padding:3px 6px}
+.room-notice svg{flex:none}
+.room-notice span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bulb{position:absolute;top:9px;right:9px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--muted);background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs);transition:color .25s,box-shadow .25s,background .25s}
 .bulb svg{width:19px;height:19px}
 .bulb:hover{color:var(--accent)}
@@ -2161,6 +2165,7 @@ const EN = {
   'Ukryj: {n}':'Hide: {n}',
   'Piętro':'Floor',
   'Pokoje i piętra':'Rooms and floors','Pokaż obecność w pokojach':'Show room presence','Tylko obecność':'Presence only',
+  'Wskaźnik na kafelku pokoju':'Room tile indicator',
   'Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.':'Set the room order and hide rooms or whole floors you don’t need. Saved to your HA account.',
   'Ukryj żarówki z grup świateł':'Hide bulbs that belong to light groups',
   'Grupa zostaje, znikają jej pojedyncze żarówki.':'The group stays, its single bulbs are hidden.',
@@ -2553,6 +2558,7 @@ const PREF_FIELD = {
   hidden:v=>typeof v === 'boolean',vehicle:v=>typeof v === 'boolean',readonly:v=>typeof v === 'boolean',confirm:v=>typeof v === 'boolean',presets:v=>Array.isArray(v) && v.length <= 4 && v.every(n=>Number.isInteger(n) && n >= 0 && n <= 100),nosec:v=>typeof v === 'boolean',nolamp:v=>typeof v === 'boolean',batmute:v=>typeof v === 'boolean',power:v=>typeof v === 'string' && ENTITY_REF.test(v),icon:v=>typeof v === 'string' && DEVICE_ICONS.some(([g])=>g === v),name:v=>typeof v === 'string' && v.trim().length > 0 && v.length <= 60,
   media_audio:v=>typeof v === 'string' && /^media_player\.[a-z0-9_]+$/.test(v),kind:v=>['shade','awning','window','gate','door','damper','other','light','fan','socket','tv','soundbar','speaker','radio','receiver'].includes(v),room:v=>typeof v === 'string' && v.length > 0 && v.length <= 64,
   temperature:v=>typeof v === 'string' && ENTITY_REF.test(v),humidity:v=>typeof v === 'string' && ENTITY_REF.test(v),
+  room_notice:v=>typeof v === 'string' && /^binary_sensor\.[a-z0-9_]+$/.test(v),
   pos:v=>Number.isInteger(v) && v >= 0 && v < 1000,
   // #188: dodatkowe chipy na dodanym kafelku: najwyżej 3, {e: encja, zero: ukryj przy 0, warn: „+” i ciepły kolor powyżej 0}
   chips:v=>Array.isArray(v) && v.length <= 3 && v.every(c=>isObj(c) && typeof c.e === 'string' && ENTITY_REF.test(c.e) && !c.e.includes('#')
@@ -2788,7 +2794,7 @@ const personTrackerBatteryValue = (a,strict = false) => {
 };
 const PREF_CLEAN = {
   entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio']) : undefined,
-  rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','pos','hidden']) : undefined,
+  rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','room_notice','pos','hidden']) : undefined,
   cameras:(id,v)=>id.length <= 300 && typeof v === 'string' && /^camera\.[a-z0-9_]+$/.test(v) ? v : undefined,
   energy:(id,v)=>['grid_power','solar_power','battery_power','battery_soc','home_power','usage_energy','flow_devices','invert',...SPLIT_POWER_KEYS].includes(id) ? (refList(v) ? v : undefined)
     : id.startsWith('peak_') && Object.hasOwn(PEAK_KEYS,id.slice(5)) ? (peakRef(v,id.slice(5)) || undefined)
@@ -6516,6 +6522,16 @@ class AuraDomu extends HTMLElement {
       }
       return {title:T('Dodaj kafelek'),value:'',search:true,options:opts};
     }
+    if (kind === 'room_notice' && this.ui.page === 'room' && String(this.ui.area) === id && this.editMode) {
+      const {rooms,rows} = this.getModel();
+      if (!rooms.some(room=>String(room.id) === id)) return null;
+      const sensors = rows.filter(r=>r.domain === 'binary_sensor');
+      return {title:T('Wskaźnik na kafelku pokoju'),value:this.roomPrefs(id).room_notice || '',
+        back:'#room [data-kind=room_notice]',search:true,options:[['',T('Brak')],...this.pickerList(sensors,r=>r.id)],
+        apply:value=>this.setPrefs(p=>this.editLayoutEntry(p.rooms,id,room=>{
+          if (value) room.room_notice = value; else delete room.room_notice;
+        }))};
+    }
     const row = kind === 'room' ? this.row(id) : null;
     if (!row) return null;
     const own = this.layoutPrefs('entities')[id], m = this.getModel(), rooms = Array.isArray(this.config?.rooms) ? m.roomsCfg : [...m.roomsCfg,...(this.auto?.spare || []).filter(r=>!m.roomsCfg.some(x=>String(x.id) === String(r.id)))].sort((a,b)=>collator.compare(String(a.name),String(b.name)));
@@ -8040,11 +8056,15 @@ class AuraDomu extends HTMLElement {
   roomEditTools(room,hiddenVirtual = []) {
     const cfg = room.cfg || {}, E = this.prefs().entities, tabKey = `room:${room.id}`, tc = this.tabCustom(tabKey);
     const hasCustom = Boolean(tc.order.length || tc.add.length || tc.hide.length || Object.keys(this.uiPrefs().tab_tiles || {}).some(k=>roomGridScope(k)?.[2] === String(room.id)));
-    const sensor = (kind,label,glyph) => { const ref = String(cfg[kind] || ''), r = this.row(ref.split('#')[0]); return `<button class="mini" data-act="edit-room-sensor" data-kind="${kind}">${icon(glyph)}<span>${escapeHTML(T(label))}: ${escapeHTML(r ? this.labelFor(r) : '—')}${ref ? `<small>${escapeHTML(ref)}</small>` : ''}</span></button>`; };
+    const sensor = (kind,label,glyph) => {
+      const ref = String((kind === 'room_notice' ? this.roomPrefs(room.id).room_notice : cfg[kind]) || '');
+      const r = this.row(ref.split('#')[0]);
+      return `<button class="mini" data-act="edit-room-sensor" data-kind="${kind}" aria-haspopup="dialog">${icon(glyph)}<span>${escapeHTML(T(label))}: ${escapeHTML(r ? this.labelFor(r) : '—')}${ref ? `<small>${escapeHTML(ref)}</small>` : ''}</span></button>`;
+    };
     const listed = new Set(this.hiddenByRoom?.get(String(room.id)) || []);
     const hidden = this.getModel().rows.filter(r=>r.hidden && (listed.has(r.id) || String(E[r.id]?.room ?? r.room) === String(room.id)));
     return `<div class="edit-tools"><p class="edit-hint">${T('Stuknij urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. Zmiany działają tylko w Aura domu.')}</p>
-      <div class="device-actions">${sensor('temperature','Czujnik temperatury','thermo')}${sensor('humidity','Czujnik wilgotności','water')}<button class="mini" data-act="tab-add" data-val="${escapeHTML(tabKey)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${hasCustom ? `<button class="mini" data-act="tab-reset" data-val="${escapeHTML(tabKey)}">${icon('arrow')}${escapeHTML(T('Przywróć domyślne'))}</button>` : ''}</div>
+      <div class="device-actions">${sensor('temperature','Czujnik temperatury','thermo')}${sensor('humidity','Czujnik wilgotności','water')}${sensor('room_notice','Wskaźnik na kafelku pokoju','bell')}<button class="mini" data-act="tab-add" data-val="${escapeHTML(tabKey)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${hasCustom ? `<button class="mini" data-act="tab-reset" data-val="${escapeHTML(tabKey)}">${icon('arrow')}${escapeHTML(T('Przywróć domyślne'))}</button>` : ''}</div>
       ${this.canManageVirtual() ? `<div class="device-actions"><button class="mini" data-act="virtual-new" data-val="${escapeHTML(room.id)}" aria-haspopup="dialog">+ ${T('Dodaj wirtualne urządzenie')}</button></div>` : ''}
       ${hidden.length ? `<p class="note-line">${T('Ukryte w tym pokoju')}</p><div class="device-actions">${hidden.map(r=>`<button class="mini" data-act="edit" data-id="${escapeHTML(r.id)}">${icon('power')}${escapeHTML(this.labelFor(r))}</button>`).join('')}</div>` : ''}
       ${hiddenVirtual.length ? `<p class="note-line">${T('Ukryte kafelki')}</p><div class="device-actions">${hiddenVirtual.map(d=>`<button class="mini" data-act="tab-tile-show" data-tab="${escapeHTML(tabKey)}" data-val="${escapeHTML(d.key)}">+ ${escapeHTML(d.label)}</button>`).join('')}</div>` : ''}</div>`;
@@ -9726,8 +9746,12 @@ class AuraDomu extends HTMLElement {
       this.roomPresenceSensors(room).some(row=>row.state === 'on');
     const presenceLabel = occupied ? escapeHTML(T('Wykryto obecność')) : '';
     const presenceChip = occupied ? `<span class="state-chip room-presence" role="img" aria-label="${presenceLabel}" title="${presenceLabel}">${icon('person')}</span>` : '';
-    const roomLabel = `${T('Otwórz')}: ${name}${presenceLabel ? ` · ${presenceLabel}` : ''}`;
-    const inner = `<span class="label">${icon(glyph)}${name}</span><span>${presenceChip}<span class="value">${escapeHTML(text)}${target != null ? `<small class="room-target"><span class="sep"> · </span>${escapeHTML(T('cel'))} ${escapeHTML(format(target,'°'))}</small>` : ''}</span>${note ? `<span class="note">${escapeHTML(note)}</span>` : ''}</span>${drawing(roomTileArt(room.name,glyph),true)}`;
+    const sensor = this.row(this.roomPrefs(room.id).room_notice);
+    const noticeLabel = sensor?.domain === 'binary_sensor' && sensor.state === 'on' && this._hass?.connected !== false
+      ? escapeHTML(String(sensor.attrs.friendly_name || '').trim() || sensor.name) : '';
+    const noticeChip = noticeLabel ? `<span class="state-chip room-notice" title="${noticeLabel}">${icon('bell')}<span>${noticeLabel}</span></span>` : '';
+    const roomLabel = [`${T('Otwórz')}: ${name}`,presenceLabel,noticeLabel].filter(Boolean).join(' · ');
+    const inner = `<span class="label">${icon(glyph)}${name}</span><span class="room-info">${presenceChip}<span class="value">${escapeHTML(text)}${target != null ? `<small class="room-target"><span class="sep"> · </span>${escapeHTML(T('cel'))} ${escapeHTML(format(target,'°'))}</small>` : ''}</span>${noticeChip}${note ? `<span class="note">${escapeHTML(note)}</span>` : ''}</span>${drawing(roomTileArt(room.name,glyph),true)}`;
     // przy żarówce (przytrzymanie = menu świateł) pasek nie powtarza przycisku świateł
     const stripKinds = lights.length ? kinds.filter(k=>k !== 'light') : kinds;
     const strip = stripKinds.length ? `<div class="ring-strip">${stripKinds.map(kind=>`<button data-act="ring" data-ring="${kind}" data-id="${id}" data-on="${this.ringOn(kind,room)}" aria-haspopup="dialog" aria-label="${T('Szybkie menu')} · ${T(RING[kind].label)}: ${name}">${icon(RING[kind].glyph)}</button>`).join('')}</div>` : '';
@@ -17802,7 +17826,10 @@ class AuraDomu extends HTMLElement {
       const ownTab = OWN_TABS.includes(button.dataset.tab) ? button.dataset.tab : undefined;
       if (!ownTab || this.canEditOwnTabs()) this.openEditor({type:'entity',id:button.dataset.id,ownTab,tab:ownTab && this.sharedArea('customTabs') ? ownTab : undefined});
     }
-    if (act === 'edit-room-sensor') this.openEditor({type:'room',room:this.ui.area,kind:button.dataset.kind});
+    if (act === 'edit-room-sensor') {
+      if (button.dataset.kind === 'room_notice') this.openPicker('room_notice',String(this.ui.area));
+      else this.openEditor({type:'room',room:this.ui.area,kind:button.dataset.kind});
+    }
     if (act === 'dev-filter') { this.devFilter = button.dataset.mode; this.queue(); }
     if (act === 'ring') this.openRing(button.dataset.ring,id);
     if (act === 'media-quick') this.mediaQuick(id);
