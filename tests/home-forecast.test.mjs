@@ -201,8 +201,21 @@ test('Dom: render() na zakładce Dom uruchamia subskrypcję dziennej prognozy po
   };
   dummy.querySelector = () => dummy;
   c.root = dummy;
-  c.shadowRoot = {querySelector: () => dummy, querySelectorAll: () => []};
+  const weatherButton = {...dummy,dataset:{}};
+  c.shadowRoot = {querySelector: selector=>selector === '.nav [data-go=weather]' ? weatherButton : dummy, querySelectorAll: () => []};
+  const effectiveTabPrefs = c.effectiveTabPrefs.bind(c);
+  let preferenceReads = 0;
+  c.effectiveTabPrefs = () => { preferenceReads++; return effectiveTabPrefs(); };
   c.render();
+  assert.equal(preferenceReads,1);
+  assert.equal(weatherButton.hidden,false);
+
+  c.toggleTab('weather');
+  assert.equal(c.tabVisible('weather'),false,'lookups outside a render see the new preference');
+  preferenceReads = 0;
+  c.render();
+  assert.equal(preferenceReads,1);
+  assert.equal(weatherButton.hidden,true,'the next render re-reads navigation preferences');
   const wxSubs = subs.filter(m => m.type === 'weather/subscribe_forecast');
   assert.equal(wxSubs.length, 1);
   assert.equal(wxSubs[0].entity_id, 'weather.dom');

@@ -9919,10 +9919,14 @@ class AuraDomu extends HTMLElement {
     this.queue();
   }
   hiddenTabs() {
+    const tabs = this.renderTabs;
+    if (tabs?.hidden) return tabs.hidden;
     const base = Array.isArray(this.config?.hidden_tabs) ? this.config.hidden_tabs : [], prefs = this.effectiveTabPrefs();
     // bez klimatyzacji Klimat powtarzałby Ogrzewanie: ukryty automatycznie (Ogrzewanie przejmuje wilgotność i pokoje
     // bez termostatu); własny wybór w Ustawieniach albo `hidden_tabs` ma pierwszeństwo
-    return Object.keys(tabNames).filter(key=>typeof prefs[key] === 'boolean' ? prefs[key] : base.includes(key) || key === 'climate' && this.climateMerged(prefs,base));
+    const hidden = Object.keys(tabNames).filter(key=>typeof prefs[key] === 'boolean' ? prefs[key] : base.includes(key) || key === 'climate' && this.climateMerged(prefs,base));
+    if (tabs) tabs.hidden = hidden;
+    return hidden;
   }
   climateMerged(prefs = this.effectiveTabPrefs(),base = Array.isArray(this.config?.hidden_tabs) ? this.config.hidden_tabs : []) {
     if (!this.tabAvailable('heating') || (typeof prefs.heating === 'boolean' ? prefs.heating : base.includes('heating'))) return false;
@@ -9944,7 +9948,13 @@ class AuraDomu extends HTMLElement {
     try { localStorage.setItem('aura-domu:tabs',JSON.stringify(prefs)); } catch {}
     this.queue();
   }
-  tabVisible(key) { return this.tabAvailable(key) && !this.hiddenTabs().includes(key); }
+  tabVisible(key) {
+    if (!this.tabAvailable(key)) return false;
+    const tabs = this.renderTabs;
+    if (!tabs) return !this.hiddenTabs().includes(key);
+    tabs.hiddenSet ??= new Set(this.hiddenTabs());
+    return !tabs.hiddenSet.has(key);
+  }
   // bins inside the Calendar tab instead of their own tab (fewer tabs); own tab when there is no Calendar tab,
   // or when chosen in Settings / YAML `bins.own_tab: true`. Hiding the Bins tab still hides bins everywhere, as before.
   binsInCalendar() {
@@ -9953,6 +9963,14 @@ class AuraDomu extends HTMLElement {
   }
 
   render() {
+    // Navigation, Home and Settings share one visibility snapshot during a synchronous render.
+    const previous = this.renderTabs;
+    this.renderTabs = {};
+    try { this.renderDashboard(); }
+    finally { this.renderTabs = previous; }
+  }
+
+  renderDashboard() {
     this.cancelHassRender();
     setLang(this.lang || 'pl');
     this.nameMap = null;
