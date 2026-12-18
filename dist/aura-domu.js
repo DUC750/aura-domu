@@ -9385,7 +9385,10 @@ class AuraDomu extends HTMLElement {
       const priceLevel = pence != null && pence < cheap ? ['var(--good)',T('tanio')] : pence != null && pence < dear ? ['var(--warn)',T('średnio')] : ['var(--bad)',T('drogo')];
       const active = available(energy) || flowHome != null;
       const powerText = power || '—', path = this.sparkPath();
+      const gridPower = energy && this.powerOf(flow?.gridRates.get(energy.id));
+      const direction = Number.isFinite(gridPower) && gridPower !== 0 ? T(gridPower > 0 ? 'pobór z sieci' : 'oddawanie do sieci') : '';
       const parts = {
+        direction:direction ? `<small>${escapeHTML(direction)}</small>` : '',
         price:rate ? `<span class="price"${pence == null ? '' : ` style="color:${priceLevel[0]}"`}>${pence == null ? '' : '<i></i>'}${escapeHTML(rate.text)}${pence == null ? '' : ` · ${priceLevel[1]}`}</span>`
           : `<small>${escapeHTML(energy ? this.labelFor(energy) : flowHome != null ? T('Pobór domu') : T('Brak czujnika mocy'))}</small>`,
         usage:usage ? `<small class="usage">${escapeHTML([format(usage.kwh,'kWh'),usage.label].filter(Boolean).join(' · '))}</small>` : '',
@@ -9393,7 +9396,8 @@ class AuraDomu extends HTMLElement {
         flow:flowNote ? `<small>${escapeHTML(flowNote)}</small>` : '',
       };
       const part = (key,html) => `<div data-home-energy-part="${key}">${html}</div>`;
-      const body = `<span class="value">${escapeHTML(powerText)}</span>${part('spark',this.spark(path))}${Object.entries(parts).map(([key,html])=>part(key,html)).join('')}`;
+      const {direction:directionPart,...details} = parts;
+      const body = `<span class="value">${escapeHTML(powerText)}</span>${part('direction',directionPart)}${part('spark',this.spark(path))}${Object.entries(details).map(([key,html])=>part(key,html)).join('')}`;
       const html = this.card('energy',active,body,'',true);
       if (energyCardUpdate) Object.assign(energyCardUpdate,{html,shell:this.card('energy',false,'','',true),active,powerText,path,parts});
       return html;
@@ -12658,7 +12662,7 @@ class AuraDomu extends HTMLElement {
       ev = mixed || withPower.some(e=>e.power == null) ? null : withPower.reduce((a,e)=>a + e.power,0);
     }
     const devices = this.flowDevices().map(d=>({...d,power:this.watts(d.id)}));
-    return {grid:gridNow,solar,battery,batteries,home:home ?? null,soc:soc ?? null,evs,ev,devices,src};
+    return {grid:gridNow,gridRates,solar,battery,batteries,home:home ?? null,soc:soc ?? null,evs,ev,devices,src};
   }
   // energia dziś: zmiana statystyk HA od północy (recorder/statistic_during_period), odświeżana co 5 min
   async loadEnergyDay() {
