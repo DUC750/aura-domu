@@ -61,3 +61,53 @@ test('without a pump (or pump unavailable) circuits follow the burner as before'
     }
   }
 });
+
+const pumps = [
+  {entity:'binary_sensor.pump_hc1', name:'Radiators'},
+  {entity:'binary_sensor.pump_hc2', name:'Underfloor'}
+];
+const circuits = [
+  {name:'Living', climate:'climate.a', pump:pumps[0].entity},
+  {name:'Kitchen', climate:'climate.b', pump:pumps[1].entity},
+  {name:'Office', climate:'climate.c'}
+];
+const demand = circuits.map(room => trv(room.climate, {hvac_action:'heating'}));
+
+test('mapped rooms follow their own pump while unmapped rooms use the legacy pump', () => {
+  for (const [first, second] of [['on','off'], ['off','on']]) {
+    const {c, body} = render([
+      ...demand, bin('binary_sensor.burner', 'on'), bin('binary_sensor.pump', 'off'),
+      bin(pumps[0].entity, first), bin(pumps[1].entity, second)
+    ], {boiler:'binary_sensor.burner', pump:'binary_sensor.pump', pumps, rooms:circuits});
+    assert.deepEqual(c.heatRooms().map(r => c.heatRoomState(r).flow), [first === 'on', second === 'on', false]);
+    assert.match(body, /Aktywne obiegi<\/span><b>1 \/ 3/);
+    assert.match(body, /Radiators<\/span><b>(pracuje|stop)<\/b>/);
+    assert.match(body, /Underfloor<\/span><b>(pracuje|stop)<\/b>/);
+  }
+});
+
+test('missing and unavailable mapped pumps do not report flow despite thermostat demand', () => {
+  const {c, body} = render([...demand, bin('binary_sensor.burner', 'on'), bin(pumps[1].entity, 'unavailable')],
+    {boiler:'binary_sensor.burner', pumps, rooms:circuits});
+  const states = c.heatRooms().map(r => c.heatRoomState(r));
+  assert.deepEqual(states.map(x => x.wants), [true, true, true]);
+  assert.deepEqual(states.map(x => x.flow), [false, false, true]);
+  assert.match(body, /Radiators<\/span><b>Brak odczytu<\/b>/);
+  assert.match(body, /Underfloor<\/span><b>Brak odczytu<\/b>/);
+});
+
+test('incomplete pump lists keep single-pump behavior', () => {
+  for (const incomplete of [[pumps[0]], [pumps[0], pumps[0]]]) {
+    const {c, body} = render([...demand, bin(pumps[0].entity, 'off'), bin('binary_sensor.pump', 'on')],
+      {pump:'binary_sensor.pump', pumps:incomplete, rooms:circuits});
+    assert.deepEqual(c.heatRooms().map(r => c.heatRoomState(r).flow), [true, true, true]);
+    assert.doesNotMatch(body, /Radiators<\/span>/);
+  }
+});
+
+test('rooms-only heating summary lists active rooms by mapped pump and thermostat demand', () => {
+  const {c, body} = render([...demand, bin(pumps[0].entity, 'off'), bin(pumps[1].entity, 'on')],
+    {system:'rooms', pumps, rooms:circuits});
+  assert.deepEqual(c.heatRooms().map(r => c.heatRoomState(r).flow), [false, true, true]);
+  assert.match(body, /Pokoje grzeją<\/span><b>Kitchen, Office<\/b>/);
+});
