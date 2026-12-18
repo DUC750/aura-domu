@@ -482,7 +482,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .filters{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0}
 .search{flex:1 0 220px;max-width:100%}
 .result-count{color:var(--muted);font-size:12px;margin:0 0 12px}
-.entity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px}.tile.cam{padding:0;aspect-ratio:16/9;min-height:0;justify-content:flex-end;cursor:pointer;font:inherit}.overview .tile.cam{width:100%;min-height:0}.cam iframe{border:0;pointer-events:none}.cam img,.cam iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.cam-off{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;color:var(--muted);font-size:13px}.cam-off svg{width:26px;height:26px;opacity:.6}.cam-label{position:relative;z-index:1;width:100%;display:flex;align-items:center;gap:8px;padding:28px 16px 13px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,#000a)}.cam-label svg{width:16px;height:16px;flex:none}.cam-label small{margin-left:auto;font-weight:500;font-size:12px;color:#fff;opacity:.9}.cam[data-alert=true] .cam-label small{color:#ffb39b;opacity:1}.cam:not(:has(img,iframe)) .cam-label,.cam:not(:has(img,iframe)) .cam-label small{color:var(--ink);background:none}
+.entity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px}.tile.cam{padding:0;aspect-ratio:16/9;min-height:0;justify-content:flex-end;cursor:pointer;font:inherit}.overview .tile.cam{width:100%;min-height:0}.cam iframe{border:0;pointer-events:none}.cam img,.cam iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.cam-off{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;color:var(--muted);font-size:13px}.cam-off svg{width:26px;height:26px;opacity:.6}.security-camera-player{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:0}.security-camera-player[data-playing]{opacity:1}.security-camera-player hui-picture-entity-card{display:block;width:100%;--ha-card-border-width:0px;--ha-card-border-radius:0px}.cam-label{position:relative;z-index:1;width:100%;display:flex;align-items:center;gap:8px;padding:28px 16px 13px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,#000a)}.cam-label svg{width:16px;height:16px;flex:none}.cam-label small{margin-left:auto;font-weight:500;font-size:12px;color:#fff;opacity:.9}.cam[data-alert=true] .cam-label small{color:#ffb39b;opacity:1}.cam:not(:has(img,iframe,[data-playing])) .cam-label,.cam:not(:has(img,iframe,[data-playing])) .cam-label small{color:var(--ink);background:none}
 .entity{min-height:72px;border-radius:18px;display:flex;align-items:center;min-width:0;overflow:hidden;transition:background .3s,box-shadow .3s}
 .lamp-ask{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 12px;padding:10px 14px;border-radius:16px;background:var(--low);box-shadow:inset 2px 2px 5px var(--inset),inset -2px -2px 5px var(--glint)}.lamp-ask>svg{width:20px;height:20px;color:var(--accent);flex:none}.lamp-ask p{margin:0;flex:1 1 200px;min-width:0;font-size:13px;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}.lamp-ask-btns{display:flex;gap:8px;margin-left:auto}
 .entity[data-on=true]{background:linear-gradient(90deg,var(--wash),transparent 60%),var(--convex)}
@@ -4119,6 +4119,7 @@ class AuraDomu extends HTMLElement {
     this._hass = hass;
     const sessionChanged = old?.user?.id !== hass.user?.id || old?.connection !== hass.connection;
     if (sessionChanged || hass.connected === false) {
+      this.stopSecurityCameras();
       if (this.player?.library) this.closePlayer();
       this.setupQuery = '';
       const input = this.$('.setup-search');
@@ -10638,14 +10639,99 @@ class AuraDomu extends HTMLElement {
   }
   // podgląd odświeżany co 30 s (token z entity_picture HA zmienia się sam); stuknięcie = okno HA z obrazem na żywo
   stopLiveCameras(popup = false) {
-    // popup = true (panel ukryty, wygaszacz, odłączenie): podgląd w okienku też; wraca przy następnym rysowaniu okienka.
-    // Zwykłe rysowanie poza Ochroną zatrzymuje tylko siatkę kamer, inaczej każda zmiana w HA otwierałaby strumień od nowa
+    this.stopSecurityCameras();
     const pop = popup ? this.$('.aura-dialog [data-part="visual"]') : null;
     if (pop?.querySelector?.('.pop-cam iframe')) { pop.querySelectorAll('.pop-cam iframe').forEach(frame=>frame.remove()); delete this.signatures['.aura-dialog [data-part="visual"]']; }
-    if (!this.signatures['#security-cams']?.includes('camera_proxy_stream')) return;
-    this.$('#security-cams')?.querySelectorAll('iframe').forEach(frame=>frame.remove());
-    delete this.signatures['#security-cams'];
   }
+  stopSecurityCameras() {
+    this.securityCameraObserver?.disconnect();
+    this.securityCameraObserver = null;
+    this.securityCameraTiles = null;
+    this.securityCamera?.close();
+    this.securityCamera = null;
+  }
+
+  observeSecurityCameras(enabled) {
+    if (!enabled || !this.isConnected || this.saverOn || document.hidden || this._hass?.connected === false ||
+        typeof IntersectionObserver !== 'function') { this.stopSecurityCameras(); return; }
+    const group = this.$('#security-cams');
+    const previous = this.securityCameraTiles || new Map();
+    const tiles = new Map([...group.querySelectorAll('[data-security-camera]')].map(tile=>[tile,previous.get(tile) || false]));
+    if (!tiles.size) { this.stopSecurityCameras(); return; }
+    if (!this.securityCameraObserver) {
+      this.securityCameraObserver = new IntersectionObserver((entries,observer)=>{
+        if (observer !== this.securityCameraObserver) return;
+        for (const {target,isIntersecting,intersectionRatio} of entries) {
+          if (this.securityCameraTiles.has(target)) this.securityCameraTiles.set(target,isIntersecting && intersectionRatio >= .01);
+        }
+        this.updateSecurityCamera();
+      },{threshold:.01});
+    }
+    this.securityCameraTiles = tiles;
+    for (const tile of previous.keys()) if (!tiles.has(tile)) this.securityCameraObserver.unobserve(tile);
+    for (const tile of tiles.keys()) if (!previous.has(tile)) this.securityCameraObserver.observe(tile);
+    this.updateSecurityCamera();
+  }
+
+  updateSecurityCamera() {
+    if (this.ui.page !== 'security' || this.saverOn || document.hidden || this._hass?.connected === false) {
+      this.stopSecurityCameras(); return;
+    }
+    const current = this.securityCamera;
+    if (current?.tile.isConnected && this.securityCameraTiles.get(current.tile)) {
+      if (current.card) current.card.hass = this._hass;
+      return;
+    }
+    current?.close();
+    this.securityCamera = null;
+    const tile = [...this.securityCameraTiles].find(([el,visible])=>visible && el.isConnected)?.[0];
+    if (tile) void this.startSecurityCamera(tile);
+  }
+
+  async startSecurityCamera(tile) {
+    const host = document.createElement('span');
+    host.className = 'security-camera-player';
+    host.inert = true;
+    host.setAttribute('aria-hidden','true');
+    const session = {tile,card:null,close:()=>{
+      clearTimeout(timer);
+      host.remove();
+      session.card = null;
+    }};
+    this.securityCamera = session;
+    const timer = setTimeout(session.close,15000);
+    host.addEventListener('load',()=>{
+      clearTimeout(timer);
+      host.dataset.playing = '';
+    });
+    host.addEventListener('error',session.close);
+    host.addEventListener('ll-rebuild',session.close);
+    host.addEventListener('camera-stream-status-changed',ev=>{
+      if (ev.detail?.unavailable || ev.detail?.disconnected) session.close();
+    });
+    tile.append(host);
+    try {
+      const tag = 'hui-picture-entity-card';
+      const config = {
+        type:'picture-entity',entity:tile.dataset.id,camera_view:'live',aspect_ratio:'16:9',
+        show_name:false,show_state:false,tap_action:{action:'none'},hold_action:{action:'none'},double_tap_action:{action:'none'}
+      };
+      // The helper triggers Lovelace's lazy import when no other picture card has been opened.
+      if (!customElements.get(tag)) {
+        const helpers = await window.loadCardHelpers?.();
+        if (!host.isConnected || !helpers?.createCardElement) { session.close(); return; }
+        helpers.createCardElement(config);
+        await customElements.whenDefined(tag);
+      }
+      if (!host.isConnected) return;
+      const card = document.createElement(tag);
+      card.setConfig(config);
+      card.hass = this._hass;
+      session.card = card;
+      host.append(card);
+    } catch { session.close(); }
+  }
+
   cameraFrameHTML(src) {
     // Removing the iframe document closes MJPEG requests that can outlive an image element.
     const stream = src.replace('/api/camera_proxy/','/api/camera_proxy_stream/');
@@ -10714,14 +10800,13 @@ class AuraDomu extends HTMLElement {
     const src = available(row) ? safePic(row.attrs.entity_picture) : '';
     let preview = '';
     const visibleOnly = live === 'visible', observed = visibleOnly && this.homeCameraSource(row);
-    if (live === true && src.includes('/api/camera_proxy/')) {
-      if (!this.saverOn && !document.hidden) preview = this.cameraFrameHTML(src);
-    } else if (src && (!visibleOnly || !src.startsWith('/api/camera_proxy/'))) {
-      const pic = `${src}${src.includes('?') ? '&' : '?'}t=${Math.floor(Date.now() / 30000)}`;
+    const securityLive = live === 'security' && row.id.startsWith('camera.') && available(row) && row.state !== 'off';
+    if (src && (!visibleOnly || !src.startsWith('/api/camera_proxy/'))) {
+      const pic = securityLive ? src : `${src}${src.includes('?') ? '&' : '?'}t=${Math.floor(Date.now() / 30000)}`;
       preview = `<img src="${escapeHTML(pic)}" alt="" loading="lazy" onerror="this.remove()">`;
     }
     const off = !available(row) || row.state === 'off';
-    return `<button class="tile cam" data-act="details" data-id="${escapeHTML(row.id)}" data-alert="${alert}"${observed ? ' data-home-camera' : ''}>${src && !off && (!visibleOnly || observed || preview) ? preview : `<span class="cam-off">${icon('shield')}${escapeHTML(T(off ? 'Kamera wyłączona' : 'Brak podglądu'))}</span>`}<span class="cam-label">${icon('shield')}${name}<small>${escapeHTML(note || (row.state === 'idle' ? '' : this.stateText(row)))}</small>${item.chips || ''}</span></button>`;
+    return `<button class="tile cam" data-act="details" data-id="${escapeHTML(row.id)}" data-alert="${alert}"${observed ? ' data-home-camera' : ''}${securityLive ? ' data-security-camera' : ''}>${src && !off && (!visibleOnly || observed || preview) ? preview : `<span class="cam-off">${icon('shield')}${escapeHTML(T(off ? 'Kamera wyłączona' : 'Brak podglądu'))}</span>`}<span class="cam-label">${icon('shield')}${name}<small>${escapeHTML(note || (row.state === 'idle' ? '' : this.stateText(row)))}</small>${item.chips || ''}</span></button>`;
   }
   // roleta / brama: ▲ ■ ▼ według możliwości encji (OPEN 1, CLOSE 2, STOP 8)
   coverTile(item) {
@@ -13565,7 +13650,7 @@ class AuraDomu extends HTMLElement {
       const main = this.row(cam.entity), row = main || this.row(cam.motion) || this.row(cam.person) || enabled;
       if (!row) return null;
       const label = cam.name ? this.displayText(cam.name) : this.labelFor(row);
-      const html = main ? this.cameraTile({entity:cam.entity,name:cam.name},note,states.length > 0,live)
+      const html = main ? this.cameraTile({entity:cam.entity,name:cam.name},note,states.length > 0,live && !editing ? 'security' : false)
         : this.entityTile(row,{name:cam.name,glyph:'shield',toggle:false,state:states.length ? `${T('Wykryto')}: ${states.join(', ')}` : T(enabled?.state === 'off' ? 'Kamera wyłączona' : 'Spokój')});
       return {key:`cam:${id}`,label,html};
     }).filter(Boolean);
@@ -13595,6 +13680,7 @@ class AuraDomu extends HTMLElement {
     this.setHTML('#security-body',body + before.map(k=>parts[k] || '').join(''));
     this.setHTML('#security-cams',at < 0 ? '' : parts.cameras || '');
     this.setHTML('#security-rest',after.map(k=>parts[k] || '').join(''));
+    this.observeSecurityCameras(live && !editing);
   }
 
   /* ---------- zakładka F1 (integracja F1 Sensor, jak w Home Pulse; tylko odczyt) ---------- */
@@ -17968,7 +18054,11 @@ class AuraDomu extends HTMLElement {
     if (act === 'tt-pick') void this.ttSubmit({[button.dataset.name]:button.dataset.val});
     if (act === 'tt-opt') { const form = this.$('.tt-form'), inp = [...(form?.querySelectorAll('input[type=hidden]') || [])].find(el=>el.name === button.dataset.name); if (inp) inp.value = button.dataset.val; for (const el of form?.querySelectorAll('[data-act=tt-opt]') || []) if (el.dataset.name === button.dataset.name) el.setAttribute('aria-pressed',String(el === button)); }
     if (act === 'tt-next') { const form = this.$('.tt-form'), data = {}; for (const el of form?.querySelectorAll('[name]') || []) data[el.name] = el.value; void this.ttSubmit(data); }
-    if (act === 'cam-live') { try { localStorage.setItem('aura-domu:camlive',button.dataset.mode); } catch {} this.queue(); }
+    if (act === 'cam-live') {
+      try { localStorage.setItem('aura-domu:camlive',button.dataset.mode); } catch {}
+      if (button.dataset.mode === 'off') this.stopSecurityCameras();
+      this.queue();
+    }
     if (act === 'room-up' || act === 'room-down') this.moveRoom(act,button.dataset.val);
     if (act === 'heat-pump' && ['on','off'].includes(button.dataset.mode)) { const on = button.dataset.mode === 'on', yaml = Boolean(this.heatPumpYaml()); this.setPrefs(p=>{ if (on === yaml) delete p.ui.heat_pump; else p.ui.heat_pump = button.dataset.mode; }); }
     if (act === 'heat-tile' && HEAT_TILES.includes(button.dataset.val)) {
