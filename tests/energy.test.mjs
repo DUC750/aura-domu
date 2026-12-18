@@ -87,6 +87,57 @@ test('brak odczytu fotowoltaiki: dom „—” (null), nie fałszywe zero', () =
   assert.equal(n.home, null);
 });
 
+const nighttimeFlow = (pvState, {sun = 'below_horizon', grid = 410, extra = [], energy = {}} = {}) => card([
+  pw('sensor.grid', grid),
+  ...(pvState === null ? [] : [pw('sensor.pv', pvState)]),
+  ...(sun === null ? [] : [{id:'sun.sun', state:sun}]),
+  ...extra,
+], null, {energy_page:{grid_power:'sensor.grid', solar_power:'sensor.pv', solar_zero_at_night:['sensor.pv'], ...energy}});
+
+test('#328: nocny postój falownika nie usuwa pomiaru domu; odczyt PV nadal nieznany', () => {
+  const c = nighttimeFlow(950, {sun:'above_horizon'});
+  const set = (id,state) => { c._hass.states[id].state = state; c.invalidate(); };
+  assert.equal(c.energyNow().home, 1360);
+  set('sun.sun','below_horizon');
+  set('sensor.pv','unavailable');
+  assert.deepEqual([c.energyNow().home,c.energyNow().solar],[410,null]);
+  assert.equal(c.energyDiagram(c.energyNow()).labels.solar, '—');
+  const tiles = c.energyFlowItems((_glyph,label,value)=>`${label}: ${value}`);
+  assert.equal(tiles.find(it=>it.key === 'flow:home')?.html, 'Dom: 410 W');
+  assert.equal(c.energyToday().home, null);
+  set('sensor.grid','530');
+  assert.equal(c.energyNow().home, 530);
+  set('sensor.pv','25');
+  assert.deepEqual([c.energyNow().home,c.energyNow().solar],[555,25]);
+});
+
+test('#328: nie zgaduj zera bez potwierdzonej nocy, wybranego źródła i pełnego bilansu', () => {
+  for (const sun of ['above_horizon','unknown','unavailable',null]) {
+    assert.equal(nighttimeFlow('unavailable',{sun}).energyNow().home, null);
+  }
+  for (const state of ['unknown','invalid',null]) {
+    assert.equal(nighttimeFlow(state).energyNow().home, null);
+  }
+  for (const grid of ['unavailable',-200]) {
+    assert.equal(nighttimeFlow('unavailable',{grid}).energyNow().home, null);
+  }
+  assert.equal(nighttimeFlow('unavailable', {energy:{solar_zero_at_night:['sensor.other']}}).energyNow().home, null);
+  const disconnected = nighttimeFlow('unavailable');
+  disconnected._hass.connected = false;
+  assert.equal(disconnected.energyNow().home, null);
+});
+
+test('#328: nocny wyjątek w bilansie zostawia pomiary innych źródeł i bezpośredni odczyt domu', () => {
+  const energy = {solar_power:['sensor.pv','sensor.other'],battery_power:'sensor.battery'};
+  const extra = [pw('sensor.other',70),pw('sensor.battery',-80),pw('sensor.home',380)];
+  assert.equal(nighttimeFlow('unavailable',{energy,extra}).energyNow().home, 400);
+  for (const id of ['sensor.other','sensor.battery']) {
+    const readings = extra.map(r=>r.id === id ? {...r,state:'unavailable'} : r);
+    assert.equal(nighttimeFlow('unavailable',{energy,extra:readings}).energyNow().home, null);
+  }
+  assert.equal(nighttimeFlow('unavailable',{energy:{...energy,home_power:'sensor.home'},extra}).energyNow().home, 380);
+});
+
 test('fotowoltaika bez czujnika mocy: domu nie liczymy (nie wiadomo, ile daje PV)', () => {
   const c = card([pw('sensor.grid', 300)], [
     {type:'grid', stat_energy_from:'s.gi', stat_rate:'sensor.grid', cost_adjustment_day:0},
