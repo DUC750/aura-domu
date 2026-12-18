@@ -101,3 +101,13 @@ test('kafelek Klimat bez termostatu: do 4 pomieszczeń z temperaturą pod liczb�
   assert.match(card, /<div class="tags"><span class="tag">Living 21°<\/span><span class="tag">Bedroom 19°<\/span><span class="tag">Balcony 4°<\/span><span class="tag">Cellar 9°<\/span><\/div>/);
   assert.doesNotMatch(card, /Office/);
 });
+
+test('Home temperature help uses the visible climate names and escapes custom labels', () => {
+  const {c} = home([...sensors,thermo],{rooms,language:'en'});
+  const description = () => c.houseTempTile().match(/<p class="note-line">([^<]*)<\/p>/)[1];
+  assert.ok(description().includes('“'+c.tabLabel('climate')+'”'));
+  c.setPrefs(p=>{ p.ui.tab_names = {climate:'Comfort <Home>',heating:'Heat & water'}; });
+  assert.equal((description().match(/Comfort &lt;Home&gt;/g) || []).length,2);
+  c.tabVisible = key => key === 'heating';
+  assert.match(description(),/“Heat &amp; water” tile.*“Comfort &lt;Home&gt;” tab/);
+});

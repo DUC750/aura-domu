@@ -1127,7 +1127,7 @@
     "Logo z integracji": "Logos aus der Integration",
     "Wybór zapamiętuje to urządzenie.": "Dieses Gerät merkt sich deine Auswahl.",
     "Temperatura domu": "Temperatur zu Hause",
-    "Co pokazuje kafelek Klimat na Domu, pigułka pod powitaniem i nagłówek zakładki Klimat.": "Was die Kachel „Klima“ auf „Zuhause“, die Anzeige unter der Begrüßung und der Kopf des Tabs „Klima“ zeigen.",
+    "Co pokazuje kafelek „{card}” na Domu, pigułka pod powitaniem i nagłówek zakładki „{tab}”.": "Was die Kachel „{card}“ auf „Zuhause“, die Anzeige unter der Begrüßung und der Kopf des Tabs „{tab}“ zeigen.",
     "Jedno pomieszczenie": "Ein Raum",
     "Średnia wszystkich": "Durchschnitt aller Räume",
     "Średnia wybranych": "Durchschnitt ausgewählter Räume",

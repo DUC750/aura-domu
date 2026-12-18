@@ -2222,7 +2222,7 @@ const EN = {
   'Logo z integracji':'Logos from the integration',
   'Wybór zapamiętuje to urządzenie.':'This device remembers your choice.',
   'Temperatura domu':'House temperature',
-  'Co pokazuje kafelek Klimat na Domu, pigułka pod powitaniem i nagłówek zakładki Klimat.':'What the Climate tile on Home, the pill under the greeting and the Climate tab header show.',
+  'Co pokazuje kafelek „{card}” na Domu, pigułka pod powitaniem i nagłówek zakładki „{tab}”.':'What the “{card}” tile on Home, the pill under the greeting and the “{tab}” tab header show.',
   'Jedno pomieszczenie':'One room',
   'Średnia wszystkich':'Average of all rooms',
   'Średnia wybranych':'Average of selected rooms',
@@ -9034,7 +9034,7 @@ class AuraDomu extends HTMLElement {
       return `<div class="f1-row${on ? '' : ' done'}">${icon(roomIcon(x.name))}<div><b>${escapeHTML(x.name)}</b><small>${escapeHTML(temp(x))}</small></div><button class="toggle" data-act="clim-avg" data-val="${escapeHTML(x.id)}" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Pomiń w średniej: {n}' : 'Licz w średniej: {n}',{n:x.name}))}">${icon('power')}</button></div>`; }).join('')}</div>`;
     const now = h.value != null ? `${format(h.value,h.unit)} · ${h.mode === 'thermostat' ? this.labelFor(h.thermo) : this.houseTempNote(h)}` : T('Brak odczytów temperatury');
     return `<article class="tile wide-tile" id="house-temp"><span class="label">${icon('thermo')}${T('Temperatura domu')}</span><div class="card-body">
-      <p class="note-line">${T('Co pokazuje kafelek Klimat na Domu, pigułka pod powitaniem i nagłówek zakładki Klimat.')}</p>
+      <p class="note-line">${escapeHTML(T('Co pokazuje kafelek „{card}” na Domu, pigułka pod powitaniem i nagłówek zakładki „{tab}”.',{card:this.cardLabel('climate'),tab:this.tabLabel('climate')}))}</p>
       <div class="modes">${mode('thermostat','Termostat','thermo')}${mode('room','Jedno pomieszczenie','rooms')}${mode('all','Średnia wszystkich','spark')}${mode('selected','Średnia wybranych','tune')}</div>
       ${p.mode === 'thermostat' && !thermo ? `<p class="note-line">${T('Nie ma termostatu, więc Aura pokazuje średnią temperaturę pomieszczeń.')}</p>` : ''}
       ${p.mode === 'room' && !h.rooms.some(x=>x.id === p.room) ? `<p class="note-line">${T('Wybierz pomieszczenie.')}</p>` : ''}${list}

@@ -1322,7 +1322,7 @@
     "Logo z integracji": "Logoer fra integrationen",
     "Wybór zapamiętuje to urządzenie.": "Denne enhed husker dit valg.",
     "Temperatura domu": "Husets temperatur",
-    "Co pokazuje kafelek Klimat na Domu, pigułka pod powitaniem i nagłówek zakładki Klimat.": "Det, der vises i klimafeltet på Hjem, under velkomsten og i overskriften på fanen Klima.",
+    "Co pokazuje kafelek „{card}” na Domu, pigułka pod powitaniem i nagłówek zakładki „{tab}”.": "Det, der vises i feltet »{card}« på Hjem, under velkomsten og i overskriften på fanen »{tab}«.",
     "Jedno pomieszczenie": "Ét rum",
     "Średnia wszystkich": "Gennemsnit af alle rum",
     "Średnia wybranych": "Gennemsnit af valgte rum",

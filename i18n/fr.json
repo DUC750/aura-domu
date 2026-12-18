@@ -1322,7 +1322,7 @@
     "Logo z integracji": "Logos de l’intégration",
     "Wybór zapamiętuje to urządzenie.": "Cet appareil mémorise votre choix.",
     "Temperatura domu": "Température de la maison",
-    "Co pokazuje kafelek Klimat na Domu, pigułka pod powitaniem i nagłówek zakładki Klimat.": "Ce qu’affichent la tuile Climat de l’accueil, la pastille sous le message d’accueil et l’en-tête de l’onglet Climat.",
+    "Co pokazuje kafelek „{card}” na Domu, pigułka pod powitaniem i nagłówek zakładki „{tab}”.": "Ce qu’affichent la tuile « {card} » de l’accueil, la pastille sous le message d’accueil et l’en-tête de l’onglet « {tab} ».",
     "Jedno pomieszczenie": "Une pièce",
     "Średnia wszystkich": "Moyenne de toutes les pièces",
     "Średnia wybranych": "Moyenne des pièces choisies",

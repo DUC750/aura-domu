@@ -1376,7 +1376,7 @@
     "Logo z integracji": "Logotipos de la integración",
     "Wybór zapamiętuje to urządzenie.": "Este dispositivo recuerda tu elección.",
     "Temperatura domu": "Temperatura de la casa",
-    "Co pokazuje kafelek Klimat na Domu, pigułka pod powitaniem i nagłówek zakładki Klimat.": "Lo que muestran la tarjeta Clima en Inicio, la píldora bajo el saludo y la cabecera de la pestaña Clima.",
+    "Co pokazuje kafelek „{card}” na Domu, pigułka pod powitaniem i nagłówek zakładki „{tab}”.": "Lo que muestran la tarjeta «{card}» en Inicio, la píldora bajo el saludo y la cabecera de la pestaña «{tab}».",
     "Jedno pomieszczenie": "Una habitación",
     "Średnia wszystkich": "Media de todas las habitaciones",
     "Średnia wybranych": "Media de habitaciones seleccionadas",

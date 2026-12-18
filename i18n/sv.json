@@ -1287,7 +1287,7 @@
     "Logo z integracji": "Logotyper från integrationen",
     "Wybór zapamiętuje to urządzenie.": "Den här enheten kommer ihåg ditt val.",
     "Temperatura domu": "Temperatur i hemmet",
-    "Co pokazuje kafelek Klimat na Domu, pigułka pod powitaniem i nagłówek zakładki Klimat.": "Vad klimatkortet på Hem, etiketten under hälsningen och rubriken på fliken Klimat visar.",
+    "Co pokazuje kafelek „{card}” na Domu, pigułka pod powitaniem i nagłówek zakładki „{tab}”.": "Vad kortet ”{card}” på Hem, etiketten under hälsningen och rubriken på fliken ”{tab}” visar.",
     "Jedno pomieszczenie": "Ett rum",
     "Średnia wszystkich": "Genomsnitt för alla",
     "Średnia wybranych": "Genomsnitt för valda",
