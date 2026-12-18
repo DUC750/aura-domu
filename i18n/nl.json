@@ -1804,7 +1804,19 @@
     "Identyfikator głosu": "Stem-ID",
     "Odsłuchaj": "Beluisteren",
     "Cześć! Tak brzmi mój głos.": "Hoi! Zo klinkt mijn stem.",
-    "Nie udało się odtworzyć głosu.": "Kon de stem niet afspelen."
+    "Nie udało się odtworzyć głosu.": "Kon de stem niet afspelen.",
+    "Skróty do innych pulpitów HA": "Snelkoppelingen naar andere HA-dashboards",
+    "Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.": "Knoppen in het Aura-menu die andere Home Assistant-pagina’s openen (bijv. /lovelace/0 of /music-assistant). Opgeslagen in je HA-account.",
+    "Dodaj skrót": "Snelkoppeling toevoegen",
+    "Nowy skrót w menu": "Nieuwe menusnelkoppeling",
+    "Skrót w menu": "Menusnelkoppeling",
+    "Przycisk otwierający inny pulpit lub stronę Home Assistant": "Knop die een ander Home Assistant-dashboard of -pagina opent",
+    "Np. Music Assistant": "Bijv. Music Assistant",
+    "Nazwa skrótu": "Naam snelkoppeling",
+    "Ścieżka w Home Assistant": "Pad in Home Assistant",
+    "Wpisz nazwę skrótu.": "Vul een naam voor de snelkoppeling in.",
+    "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "Vul een Home Assistant-pad in dat begint met /, bijv. /lovelace/0.",
+    "COP": "COP"
   },
   "demo": {
     "Sufit": "Plafondlamp",

@@ -1804,7 +1804,19 @@
     "Identyfikator głosu": "ID voce",
     "Odsłuchaj": "Ascolta",
     "Cześć! Tak brzmi mój głos.": "Ciao! Ecco come suona la mia voce.",
-    "Nie udało się odtworzyć głosu.": "Impossibile riprodurre la voce."
+    "Nie udało się odtworzyć głosu.": "Impossibile riprodurre la voce.",
+    "Skróty do innych pulpitów HA": "Scorciatoie ad altre dashboard HA",
+    "Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.": "Pulsanti nel menu di Aura che aprono altre pagine di Home Assistant (es. /lovelace/0 o /music-assistant). Salvato nel tuo account HA.",
+    "Dodaj skrót": "Aggiungi scorciatoia",
+    "Nowy skrót w menu": "Nuova scorciatoia nel menu",
+    "Skrót w menu": "Scorciatoia nel menu",
+    "Przycisk otwierający inny pulpit lub stronę Home Assistant": "Pulsante che apre un’altra dashboard o pagina di Home Assistant",
+    "Np. Music Assistant": "Es. Music Assistant",
+    "Nazwa skrótu": "Nome scorciatoia",
+    "Ścieżka w Home Assistant": "Percorso in Home Assistant",
+    "Wpisz nazwę skrótu.": "Inserisci un nome per la scorciatoia.",
+    "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "Inserisci un percorso Home Assistant che inizi con /, es. /lovelace/0.",
+    "COP": "COP"
   },
   "demo": {
     "Sufit": "Plafoniera",

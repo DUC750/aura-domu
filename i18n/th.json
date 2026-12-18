@@ -1804,7 +1804,19 @@
     "Identyfikator głosu": "รหัสเสียง",
     "Odsłuchaj": "ฟังเสียง",
     "Cześć! Tak brzmi mój głos.": "สวัสดี! นี่คือเสียงของฉัน",
-    "Nie udało się odtworzyć głosu.": "เล่นเสียงไม่ได้"
+    "Nie udało się odtworzyć głosu.": "เล่นเสียงไม่ได้",
+    "Skróty do innych pulpitów HA": "ทางลัดไปยังแดชบอร์ด HA อื่น",
+    "Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.": "ปุ่มในเมนูของ Aura ที่เปิดหน้าอื่นของ Home Assistant (เช่น /lovelace/0 หรือ /music-assistant) บันทึกในบัญชี HA ของคุณ",
+    "Dodaj skrót": "เพิ่มทางลัด",
+    "Nowy skrót w menu": "ทางลัดเมนูใหม่",
+    "Skrót w menu": "ทางลัดเมนู",
+    "Przycisk otwierający inny pulpit lub stronę Home Assistant": "ปุ่มที่เปิดแดชบอร์ดหรือหน้าอื่นของ Home Assistant",
+    "Np. Music Assistant": "เช่น Music Assistant",
+    "Nazwa skrótu": "ชื่อทางลัด",
+    "Ścieżka w Home Assistant": "เส้นทางใน Home Assistant",
+    "Wpisz nazwę skrótu.": "กรอกชื่อทางลัด",
+    "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "กรอกเส้นทาง Home Assistant ที่ขึ้นต้นด้วย / เช่น /lovelace/0",
+    "COP": "COP"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

@@ -952,3 +952,31 @@ test('#211: Dom „Dostosuj”: karta „Kalendarz: miesiąc” na pełną szero
   assert.doesNotMatch(c.overview(m.rows, m.rooms), /cal-month-card/);
   assert.equal(monthLoads, 0);
 });
+
+test('Dom „Dostosuj”: kafelek Wczoraj można pokazać, przesunąć i ukryć (#189 pkt 3)', () => {
+  const c = card({
+    energy_page:{
+      cost_yesterday:'sensor.koszt_wczoraj',
+      grid_yesterday:'sensor.siec_wczoraj',
+    },
+  });
+  c._hass.states['sensor.koszt_wczoraj'] = {entity_id:'sensor.koszt_wczoraj', state:'18.4', attributes:{unit_of_measurement:'PLN'}};
+  c._hass.states['sensor.siec_wczoraj'] = {entity_id:'sensor.siec_wczoraj', state:'38.2', attributes:{unit_of_measurement:'kWh'}};
+  const m = c.getModel();
+  c.tabEdit = 'home';
+  assert.doesNotMatch(c.overview(m.rows, m.rooms), /data-card="yesterday"/);
+  assert.ok(c.homeHidden.some(x => x.key === 'yesterday'));
+  c.editTabTile('home', 'show', 'yesterday');
+  const html = c.overview(m.rows, m.rooms);
+  assert.match(html, /data-card="yesterday"/);
+  assert.match(html, /data-act="tab-tile-hide" data-tab="home" data-val="yesterday"/);
+  const keys = [...html.matchAll(/data-act="tab-tile-up"[^>]*data-val="([^"]+)"/g)].map(x => x[1]);
+  const i = keys.indexOf('yesterday');
+  assert.ok(i > 0);
+  c.editTabTile('home', 'up', 'yesterday', keys);
+  const moved = [...c.overview(m.rows, m.rooms).matchAll(/data-act="tab-tile-up"[^>]*data-val="([^"]+)"/g)].map(x => x[1]);
+  assert.equal(moved.indexOf('yesterday'), i - 1);
+  c.editTabTile('home', 'hide', 'yesterday');
+  assert.doesNotMatch(c.overview(m.rows, m.rooms), /data-card="yesterday"/);
+  assert.ok(c.homeHidden.some(x => x.key === 'yesterday'));
+});

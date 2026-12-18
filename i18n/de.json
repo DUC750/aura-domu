@@ -1804,7 +1804,19 @@
     "Identyfikator głosu": "Stimm-ID",
     "Odsłuchaj": "Anhören",
     "Cześć! Tak brzmi mój głos.": "Hallo! So klingt meine Stimme.",
-    "Nie udało się odtworzyć głosu.": "Die Stimme konnte nicht abgespielt werden."
+    "Nie udało się odtworzyć głosu.": "Die Stimme konnte nicht abgespielt werden.",
+    "Skróty do innych pulpitów HA": "Verknüpfungen zu anderen HA-Dashboards",
+    "Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.": "Schaltflächen im Aura-Menü, die andere Home-Assistant-Seiten öffnen (z. B. /lovelace/0 oder /music-assistant). In deinem HA-Konto gespeichert.",
+    "Dodaj skrót": "Verknüpfung hinzufügen",
+    "Nowy skrót w menu": "Neue Menü-Verknüpfung",
+    "Skrót w menu": "Menü-Verknüpfung",
+    "Przycisk otwierający inny pulpit lub stronę Home Assistant": "Schaltfläche zum Öffnen eines anderen Home-Assistant-Dashboards oder einer Seite",
+    "Np. Music Assistant": "Z. B. Music Assistant",
+    "Nazwa skrótu": "Name der Verknüpfung",
+    "Ścieżka w Home Assistant": "Pfad in Home Assistant",
+    "Wpisz nazwę skrótu.": "Gib einen Namen für die Verknüpfung ein.",
+    "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "Gib einen Home-Assistant-Pfad beginnend mit / ein, z. B. /lovelace/0.",
+    "COP": "COP"
   },
   "demo": {
     "Sufit": "Deckenlicht",

@@ -1804,7 +1804,19 @@
     "Identyfikator głosu": "ID da voz",
     "Odsłuchaj": "Ouvir",
     "Cześć! Tak brzmi mój głos.": "Olá! É assim que soa a minha voz.",
-    "Nie udało się odtworzyć głosu.": "Não foi possível reproduzir a voz."
+    "Nie udało się odtworzyć głosu.": "Não foi possível reproduzir a voz.",
+    "Skróty do innych pulpitów HA": "Atalhos para outros painéis do HA",
+    "Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.": "Botões no menu do Aura que abrem outras páginas do Home Assistant (ex. /lovelace/0 ou /music-assistant). Guardado na sua conta HA.",
+    "Dodaj skrót": "Adicionar atalho",
+    "Nowy skrót w menu": "Novo atalho no menu",
+    "Skrót w menu": "Atalho no menu",
+    "Przycisk otwierający inny pulpit lub stronę Home Assistant": "Botão que abre outro painel ou página do Home Assistant",
+    "Np. Music Assistant": "Ex. Music Assistant",
+    "Nazwa skrótu": "Nome do atalho",
+    "Ścieżka w Home Assistant": "Caminho no Home Assistant",
+    "Wpisz nazwę skrótu.": "Introduza um nome para o atalho.",
+    "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "Introduza um caminho do Home Assistant começado por /, ex. /lovelace/0.",
+    "COP": "COP"
   },
   "demo": {
     "Sufit": "Luz do teto",

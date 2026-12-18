@@ -1805,7 +1805,19 @@
     "Identyfikator głosu": "ID voce",
     "Odsłuchaj": "Ascultă",
     "Cześć! Tak brzmi mój głos.": "Salut! Așa sună vocea mea.",
-    "Nie udało się odtworzyć głosu.": "Vocea nu a putut fi redată."
+    "Nie udało się odtworzyć głosu.": "Vocea nu a putut fi redată.",
+    "Skróty do innych pulpitów HA": "Comenzi rapide către alte panouri HA",
+    "Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.": "Butoane în meniul Aura care deschid alte pagini Home Assistant (de ex. /lovelace/0 sau /music-assistant). Salvat în contul tău HA.",
+    "Dodaj skrót": "Adaugă comandă rapidă",
+    "Nowy skrót w menu": "Comandă rapidă nouă în meniu",
+    "Skrót w menu": "Comandă rapidă în meniu",
+    "Przycisk otwierający inny pulpit lub stronę Home Assistant": "Buton care deschide un alt panou sau o pagină Home Assistant",
+    "Np. Music Assistant": "De ex. Music Assistant",
+    "Nazwa skrótu": "Nume comandă rapidă",
+    "Ścieżka w Home Assistant": "Cale în Home Assistant",
+    "Wpisz nazwę skrótu.": "Introdu un nume pentru comanda rapidă.",
+    "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "Introdu o cale Home Assistant care începe cu /, de ex. /lovelace/0.",
+    "COP": "COP"
   },
   "demo": {
     "Sufit": "Plafonieră",

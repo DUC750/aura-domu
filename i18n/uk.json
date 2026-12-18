@@ -1808,7 +1808,19 @@
     "Identyfikator głosu": "ID голосу",
     "Odsłuchaj": "Прослухати",
     "Cześć! Tak brzmi mój głos.": "Привіт! Ось так звучить мій голос.",
-    "Nie udało się odtworzyć głosu.": "Не вдалося відтворити голос."
+    "Nie udało się odtworzyć głosu.": "Не вдалося відтворити голос.",
+    "Skróty do innych pulpitów HA": "Ярлики до інших панелей HA",
+    "Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.": "Кнопки в меню Aura, які відкривають інші сторінки Home Assistant (напр. /lovelace/0 або /music-assistant). Зберігається у вашому обліковому записі HA.",
+    "Dodaj skrót": "Додати ярлик",
+    "Nowy skrót w menu": "Новий ярлик у меню",
+    "Skrót w menu": "Ярлик у меню",
+    "Przycisk otwierający inny pulpit lub stronę Home Assistant": "Кнопка для відкриття іншої панелі або сторінки Home Assistant",
+    "Np. Music Assistant": "Напр. Music Assistant",
+    "Nazwa skrótu": "Назва ярлика",
+    "Ścieżka w Home Assistant": "Шлях у Home Assistant",
+    "Wpisz nazwę skrótu.": "Введіть назву ярлика.",
+    "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "Введіть шлях Home Assistant, що починається з /, напр. /lovelace/0.",
+    "COP": "COP"
   },
   "demo": {
     "Sufit": "Стельове світло",

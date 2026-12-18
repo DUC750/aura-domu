@@ -1804,7 +1804,19 @@
     "Identyfikator głosu": "ID φωνής",
     "Odsłuchaj": "Ακρόαση",
     "Cześć! Tak brzmi mój głos.": "Γεια! Έτσι ακούγεται η φωνή μου.",
-    "Nie udało się odtworzyć głosu.": "Δεν ήταν δυνατή η αναπαραγωγή της φωνής."
+    "Nie udało się odtworzyć głosu.": "Δεν ήταν δυνατή η αναπαραγωγή της φωνής.",
+    "Skróty do innych pulpitów HA": "Συντομεύσεις για άλλους πίνακες HA",
+    "Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.": "Κουμπιά στο μενού του Aura που ανοίγουν άλλες σελίδες του Home Assistant (π.χ. /lovelace/0 ή /music-assistant). Αποθηκεύεται στον λογαριασμό HA.",
+    "Dodaj skrót": "Προσθήκη συντόμευσης",
+    "Nowy skrót w menu": "Νέα συντόμευση μενού",
+    "Skrót w menu": "Συντόμευση μενού",
+    "Przycisk otwierający inny pulpit lub stronę Home Assistant": "Κουμπί που ανοίγει άλλον πίνακα ή σελίδα του Home Assistant",
+    "Np. Music Assistant": "Π.χ. Music Assistant",
+    "Nazwa skrótu": "Όνομα συντόμευσης",
+    "Ścieżka w Home Assistant": "Διαδρομή στο Home Assistant",
+    "Wpisz nazwę skrótu.": "Εισαγάγετε όνομα συντόμευσης.",
+    "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "Εισαγάγετε διαδρομή Home Assistant που ξεκινά με /, π.χ. /lovelace/0.",
+    "COP": "COP"
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

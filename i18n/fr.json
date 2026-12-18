@@ -1804,7 +1804,19 @@
     "Identyfikator głosu": "ID de voix",
     "Odsłuchaj": "Écouter",
     "Cześć! Tak brzmi mój głos.": "Bonjour ! Voici à quoi ressemble ma voix.",
-    "Nie udało się odtworzyć głosu.": "Impossible de lire la voix."
+    "Nie udało się odtworzyć głosu.": "Impossible de lire la voix.",
+    "Skróty do innych pulpitów HA": "Raccourcis vers d’autres tableaux de bord HA",
+    "Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.": "Boutons dans le menu d’Aura qui ouvrent d’autres pages Home Assistant (par ex. /lovelace/0 ou /music-assistant). Enregistré dans votre compte HA.",
+    "Dodaj skrót": "Ajouter un raccourci",
+    "Nowy skrót w menu": "Nouveau raccourci de menu",
+    "Skrót w menu": "Raccourci de menu",
+    "Przycisk otwierający inny pulpit lub stronę Home Assistant": "Bouton qui ouvre un autre tableau de bord ou une page Home Assistant",
+    "Np. Music Assistant": "Par ex. Music Assistant",
+    "Nazwa skrótu": "Nom du raccourci",
+    "Ścieżka w Home Assistant": "Chemin dans Home Assistant",
+    "Wpisz nazwę skrótu.": "Saisissez un nom de raccourci.",
+    "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "Saisissez un chemin Home Assistant commençant par /, par ex. /lovelace/0.",
+    "COP": "COP"
   },
   "demo": {
     "Sufit": "Plafonnier",

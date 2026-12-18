@@ -1808,7 +1808,19 @@
     "Identyfikator głosu": "ID hlasu",
     "Odsłuchaj": "Vypočuť",
     "Cześć! Tak brzmi mój głos.": "Ahoj! Takto znie môj hlas.",
-    "Nie udało się odtworzyć głosu.": "Hlas sa nepodarilo prehrať."
+    "Nie udało się odtworzyć głosu.": "Hlas sa nepodarilo prehrať.",
+    "Skróty do innych pulpitów HA": "Skratky na iné panely HA",
+    "Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.": "Tlačidlá v ponuke Aury, ktoré otvárajú iné stránky Home Assistanta (napr. /lovelace/0 alebo /music-assistant). Uložené na vašom účte HA.",
+    "Dodaj skrót": "Pridať skratku",
+    "Nowy skrót w menu": "Nová skratka v ponuke",
+    "Skrót w menu": "Skratka v ponuke",
+    "Przycisk otwierający inny pulpit lub stronę Home Assistant": "Tlačidlo otvárajúce iný panel alebo stránku Home Assistanta",
+    "Np. Music Assistant": "Napr. Music Assistant",
+    "Nazwa skrótu": "Názov skratky",
+    "Ścieżka w Home Assistant": "Cesta v Home Assistante",
+    "Wpisz nazwę skrótu.": "Zadajte názov skratky.",
+    "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "Zadajte cestu v Home Assistante začínajúcu /, napr. /lovelace/0.",
+    "COP": "COP"
   },
   "demo": {
     "Sufit": "Stropné svetlo",

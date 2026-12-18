@@ -1804,7 +1804,19 @@
     "Identyfikator głosu": "Stemme-ID",
     "Odsłuchaj": "Lyt",
     "Cześć! Tak brzmi mój głos.": "Hej! Sådan lyder min stemme.",
-    "Nie udało się odtworzyć głosu.": "Stemmen kunne ikke afspilles."
+    "Nie udało się odtworzyć głosu.": "Stemmen kunne ikke afspilles.",
+    "Skróty do innych pulpitów HA": "Genveje til andre HA-dashboards",
+    "Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.": "Knapper i Auras menu, der åbner andre Home Assistant-sider (f.eks. /lovelace/0 eller /music-assistant). Gemmes på din HA-konto.",
+    "Dodaj skrót": "Tilføj genvej",
+    "Nowy skrót w menu": "Ny menugenvej",
+    "Skrót w menu": "Menugenvej",
+    "Przycisk otwierający inny pulpit lub stronę Home Assistant": "Knap, der åbner et andet dashboard eller en side i Home Assistant",
+    "Np. Music Assistant": "F.eks. Music Assistant",
+    "Nazwa skrótu": "Genvejsnavn",
+    "Ścieżka w Home Assistant": "Sti i Home Assistant",
+    "Wpisz nazwę skrótu.": "Indtast et genvejsnavn.",
+    "Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.": "Indtast en Home Assistant-sti, der starter med /, f.eks. /lovelace/0.",
+    "COP": "COP"
   },
   "demo": {
     "Sufit": "Loftlys",
