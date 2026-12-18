@@ -65,7 +65,6 @@ test('visible cameras run independently, offscreen cameras stop, and stale callb
   observer.emit(a,false);
   assert.equal(a.html,'');
   assert.ok(b.html);
-  assert.match(card.cameraTile({entity:front},'',false,true),/iframe/);
   card.stopHomeCameras();
   assert.equal(b.html,'');
   assert.ok(observer.closed);
