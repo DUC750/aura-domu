@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.19.75
+
+- PL: **Kamera na żywo na Ochronie (#68, #318):** po włączeniu kamer na żywo zakładka Ochrona odtwarza jedną widoczną kamerę we wbudowanym odtwarzaczu Home Assistanta, pokazuje migawkę do czasu startu obrazu i wraca do niej przy błędzie lub opuszczeniu widoku. W README doprecyzowano też, kiedy zatrzymuje się strumień kamery na Domu na tabletach ściennych.
+- EN: **Live camera on Security (#68, #318):** with live cameras turned on, the Security tab plays one visible camera with Home Assistant's native player, keeps the snapshot visible until video starts, and falls back to it if playback fails or leaves the screen. The README also clarifies when Home camera streams stop on wall tablets.
+- PL: **Wskaźnik czujnika na kafelku pokoju (#70):** w dostosowaniu pokoju można przypisać dowolny `binary_sensor` z Home Assistanta; kafelek pokoju na Domu i w Pokojach pokazuje jego nazwę, gdy czujnik jest w stanie `on`.
+- EN: **Binary sensor indicator on room tiles (#70):** in room customisation you can assign any Home Assistant `binary_sensor`; the room tile on Home and Rooms shows its name while the sensor is `on`.
+- PL: **Ogrzewanie: pompy ciepła z samych czujników i dwa obiegi (#324, #39):** zakładkę Ogrzewanie można włączyć dla pomp ciepła bez termostatu (z samymi czujnikami), a w YAML `heating_page.pumps` można skonfigurować dwie pompy obiegowe z przypisaniem pokoi.
+- EN: **Heating: sensor-only heat pumps and two circuits (#324, #39):** the Heating tab can now be enabled for sensor-only heat pumps without a thermostat, and YAML `heating_page.pumps` supports two circulation pumps with mapped rooms.
+- PL: **Energia i Pogoda (#320, #328, #329):** kafelek Energii na Domu podpisuje kierunek mocy sieci (pobór lub oddawanie), opcja YAML `energy_page.solar_zero_at_night` utrzymuje wyliczanie mocy domu po nocnym wyłączeniu falownika PV, a zakładka Pogoda grupuje dwie stacje jakości powietrza obok siebie pod jednym nagłówkiem.
+- EN: **Energy and Weather (#320, #328, #329):** the Home Energy card labels grid power direction (import or export), YAML `energy_page.solar_zero_at_night` keeps household power visible when a solar inverter shuts down at night, and the Weather tab groups two air-quality stations side by side under one heading.
+- PL: **Urządzenia w pokojach i zamki (#317, #338):** karta odkurzacza tłumaczy dodatkowe statusy i obsługuje czujnik pełnego pojemnika `bin_full` w YAML, dodatkowe wiersze urządzeń korzystają z tłumaczeń stanów HA i własnych etykiet `label`, a przycisk otwarcia zamka skrócono do *Otwórz*.
+- EN: **Room devices and locks (#317, #338):** the vacuum card translates secondary statuses and supports an optional `bin_full` sensor in YAML, extra device rows use Home Assistant's state translations and optional `label` entries, and the lock open action is shortened to *Open*.
+- PL: **Ustawienia (#313, #315, #326, #295):** obok pola wyszukiwania dodano przycisk *Rozwiń wszystko / Zwiń wszystko*, opis *Temperatury domu* używa bieżącej nazwy zakładki Klimat, wyśrodkowano obrys ikony trybiku, a Ustawienia pomijają przerysowania od niepowiązanych odczytów liczbowych.
+- EN: **Settings (#313, #315, #326, #295):** added an *Expand all / Collapse all* button next to the search field, *Home temperature* uses the current Climate tab name, the gear icon outline is centred, and Settings skips redraws from unrelated numeric sensor updates.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.74
 
 - PL: **Czytelne nazwy czujników na Ochronie (#305):** gdy w jednym pokoju są dwa takie same czujniki (np. dwa czujniki zalania, ruchu, dymu albo dwa okna), zakładka Ochrona i widok pokoju dopisują nazwę urządzenia i zawijają dłuższy podpis na telefonie zamiast powtarzać ten sam ogólny napis.

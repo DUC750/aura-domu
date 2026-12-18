@@ -531,6 +531,21 @@
       "home-energy-dom.test.mjs",
       "energy-peak-42.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.75 PRs #322-#343 (#39 #68 #70 #295 #313 #315 #317 #318 #320 #324 #326 #328 #329 #338)": [
+      "settings-folds.test.mjs",
+      "hass-render-batching-295.test.mjs",
+      "house-temp.test.mjs",
+      "heat-pump.test.mjs",
+      "heating-no-gas-pump.test.mjs",
+      "energy.test.mjs",
+      "home-energy-dom.test.mjs",
+      "room-notice-70.test.mjs",
+      "device-rows-317.test.mjs",
+      "security-camera-68.test.mjs",
+      "vacuum-card-338.test.mjs",
+      "air-quality-236.test.mjs",
+      "tester-notes.test.mjs"
     ]
   },
   "translationKeys": [
@@ -735,6 +750,10 @@
     "Stacja jakości powietrza",
     "Druga stacja powietrza",
     "Pokaż obecność w pokojach",
-    "Tylko obecność"
+    "Tylko obecność",
+    "Rozwiń wszystko",
+    "Zwiń wszystko",
+    "Wskaźnik na kafelku pokoju",
+    "Kosz pełny"
   ]
 }
