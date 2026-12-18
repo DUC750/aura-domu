@@ -66,7 +66,7 @@ const AURA_CSS = `
 @media(max-width:600px){
   .aura[data-nav=top][data-stuck] .top>.top-right{display:flex;order:3;margin-inline-start:6px}
   .aura[data-nav=top][data-stuck] .top-right>:not(.settings-shortcut){display:none}
-  .aura[data-nav=top][data-stuck] .nav{flex:1;min-width:0;margin-top:0}
+  .aura[data-nav=top][data-stuck] .nav,.aura[data-nav=top][data-stuck] .nav-rail{flex:1;min-width:0;margin-top:0}
   .aura[data-nav=top][data-stuck] .settings-shortcut{width:38px;height:38px}
 }
 
@@ -138,7 +138,7 @@ button svg{flex:none}
 .aura[data-nav=top] .top{position:sticky;top:var(--aura-top,var(--header-height,0px));z-index:25;transition:min-height .25s,padding .25s,background .25s,box-shadow .25s}
 .aura[data-nav=top][data-stuck] .top{min-height:54px;margin-left:-14px;margin-right:-14px;padding:6px 14px;border-radius:0 0 24px 24px;background:color-mix(in srgb,var(--base) 86%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 24px -18px rgba(0,0,0,.45),0 1px 0 var(--edge)}
 .aura[data-nav=top][data-stuck] .nav button{min-height:34px;padding:6px 15px}
-@media(max-width:600px){.aura[data-nav=top][data-stuck] .top > :not(.nav){display:none}.aura[data-nav=top][data-stuck] .top{min-height:0;padding:6px 10px}}
+@media(max-width:600px){.aura[data-nav=top][data-stuck] .top > :not(.nav):not(.nav-rail){display:none}.aura[data-nav=top][data-stuck] .top{min-height:0;padding:6px 10px}}
 .brand{display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:600;letter-spacing:-.025em;font-size:18px}
 .brand-mark{width:27px;height:27px;color:var(--ink)}
 .nav{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--low);box-shadow:var(--sunken-sm)}.nav-ico{display:none}.nav-more{display:none}.aura:not([data-nav=bottom]) .nav .nav-more{display:none}.aura[data-nav=bottom]{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}.aura[data-nav=bottom] .nav{position:fixed;z-index:30;left:max(10px,calc(50% - 290px));right:max(10px,calc(50% - 290px));bottom:calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px;border-radius:26px;background:color-mix(in srgb,var(--base) 90%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:var(--raised),0 0 0 1px var(--edge);overflow:visible;-webkit-mask-image:none;mask-image:none;transition:border-radius .25s}.aura[data-nav=bottom] .nav button{display:grid;justify-items:center;align-content:center;gap:3px;min-width:0;min-height:54px;padding:7px 2px 6px;border-radius:19px;font-size:10px;line-height:1.1;white-space:nowrap}.aura[data-nav=bottom] .nav-txt{max-width:100%;overflow:hidden;text-overflow:ellipsis}.aura[data-nav=bottom] .nav-ico{display:block;line-height:0}.aura[data-nav=bottom] .nav-ico svg{width:21px;height:21px}.aura[data-nav=bottom] .nav [data-slot=more]{display:none}.aura[data-nav=bottom] .nav-more{display:grid}.aura[data-nav=bottom] .nav.open{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:4px;border-radius:28px;padding:10px 6px 6px;max-height:calc((100vh - var(--header-height,0px)) / var(--aura-zoom,1) - 28px - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}.aura[data-nav=bottom] .nav.open [data-slot=more]:not([hidden]){display:grid}.aura[data-nav=bottom] .nav [aria-current=page]{background:var(--concave);box-shadow:var(--sunken-sm);border-color:transparent;color:var(--accent)}.aura[data-nav=bottom] .top{flex-wrap:nowrap;min-height:58px}.nav-scrim{position:fixed;inset:0;z-index:29;background:color-mix(in srgb,#10141a 22%,transparent);-webkit-tap-highlight-color:transparent;animation:rise .2s ease both}.nav-scrim[hidden]{display:none}
@@ -953,10 +953,15 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 /* ---------- górny pasek: przy wielu zakładkach przewija się, przycisk motywu zawsze widoczny ---------- */
 .top{min-width:0}
 .brand,.top-right{flex:none}
-.nav{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}
+.nav{--nav-fade-l:10px;--nav-fade-r:10px;flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--nav-fade-l),#000 calc(100% - var(--nav-fade-r)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--nav-fade-l),#000 calc(100% - var(--nav-fade-r)),transparent 100%)}
+/* gdy z boku są schowane zakładki, krawędź paska łagodnie wygasa: skrajne zakładki zostają widoczne i klikalne */
+.top[data-scroll-left] .nav{--nav-fade-l:56px}.top[data-scroll-right] .nav{--nav-fade-r:56px}
+/* tło i wgłębienie paska rysuje .nav-rail, której maska nie dotyczy: wygasają tylko zakładki, a nie krawędzie wgłębienia */
+.nav-rail{display:flex;flex:0 1 auto;min-width:0;border-radius:999px;background:var(--low);box-shadow:var(--sunken-sm)}
+.aura:not([data-nav=bottom]) .nav-rail>.nav{flex:1 1 auto;margin:0;background:none;box-shadow:none}
+.aura[data-nav=bottom] .nav-rail{display:contents}
 .nav::-webkit-scrollbar{display:none}
 .nav button{flex:none;white-space:nowrap}
-.aura[data-nav=top] .nav button[data-clipped]:not(:focus-visible){opacity:0;pointer-events:none}
 /* komputer: strzałki przy przewijanym pasku (myszka nie ma poziomego przewijania); telefon przewija palcem jak dotąd */
 .nav-arrow{display:none;flex:none;width:30px;height:30px;border-radius:50%;color:var(--muted);background:var(--convex);box-shadow:var(--raised-xs);font-size:15px;line-height:1;align-self:center}
 .nav-arrow:hover{color:var(--ink)}
@@ -1425,7 +1430,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .cover-pos::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,var(--hot) 0 5px,transparent 6px),var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs)}
 .blind-ctl.has-slider{flex-wrap:wrap;justify-content:space-around;row-gap:12px}.blind-ctl.has-slider .cover-pos{flex:1 1 100%;width:100%}
 .blind-presets{display:flex;flex-wrap:wrap;gap:6px;width:100%}.blind-presets .mini{flex:1 1 0;justify-content:center;min-width:0;padding-inline:6px}.blind-presets .mini.on{color:var(--accent)}
-.cover-pos:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:14px}@media(max-width:950px){.overview[data-n]{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.ac-tile{grid-column:1 / -1}}@media(min-width:760px){.aura[data-nav=side]{display:grid;grid-template-columns:78px minmax(0,1fr);column-gap:26px;padding-left:14px;padding-right:26px;padding-top:14px}.aura[data-nav=side]>*{grid-column:2;min-width:0;width:100%;max-width:1192px;justify-self:center}.aura[data-nav=side]>.top{grid-column:1;grid-row:1 / span 40;position:sticky;top:calc(var(--header-height,0px) / var(--aura-zoom,1) + 14px);align-self:start;justify-self:stretch;max-width:none;box-sizing:border-box;height:calc((100vh - var(--header-height,0px)) / var(--aura-zoom,1) - 28px);min-height:0;margin:0;padding:14px 0 10px;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:10px;border-radius:30px;background:var(--low);box-shadow:var(--sunken-sm)}.aura[data-nav=side] .brand{justify-content:center;flex:none}.aura[data-nav=side] #brand{display:none}.aura[data-nav=side] .nav{flex:1 1 auto;width:100%;flex-direction:column;align-items:center;gap:2px;padding:4px 0;background:none;box-shadow:none;border-radius:0;overflow-x:hidden;overflow-y:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}.aura[data-nav=side] .nav button{display:grid;justify-items:center;gap:3px;width:62px;min-height:0;padding:7px 2px 6px;border-radius:18px;font-size:10px;line-height:1.1;white-space:normal;text-align:center}.aura[data-nav=side] .nav-ico{display:block;line-height:0}.aura[data-nav=side] .nav-ico svg{width:20px;height:20px}.aura[data-nav=side] .nav [aria-current=page]{background:var(--concave);box-shadow:var(--sunken-sm);border-color:transparent;color:var(--accent)}.aura[data-nav=side] .top-right{flex-direction:column;gap:8px;flex:none}.aura[data-nav=side] .connection{display:inline-flex;font-size:0;gap:0}}@media(min-width:760px) and (max-height:860px){.aura[data-nav=side] .nav{gap:0}.aura[data-nav=side] .nav button{padding:5px 2px 4px;gap:2px;font-size:9.5px}.aura[data-nav=side] .nav-ico svg{width:19px;height:19px}.aura[data-nav=side]>.top{gap:6px;padding:10px 0 8px}}
+.cover-pos:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:14px}@media(max-width:950px){.overview[data-n]{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.ac-tile{grid-column:1 / -1}}@media(min-width:760px){.aura[data-nav=side] .nav-rail{display:contents}.aura[data-nav=side]{display:grid;grid-template-columns:78px minmax(0,1fr);column-gap:26px;padding-left:14px;padding-right:26px;padding-top:14px}.aura[data-nav=side]>*{grid-column:2;min-width:0;width:100%;max-width:1192px;justify-self:center}.aura[data-nav=side]>.top{grid-column:1;grid-row:1 / span 40;position:sticky;top:calc(var(--header-height,0px) / var(--aura-zoom,1) + 14px);align-self:start;justify-self:stretch;max-width:none;box-sizing:border-box;height:calc((100vh - var(--header-height,0px)) / var(--aura-zoom,1) - 28px);min-height:0;margin:0;padding:14px 0 10px;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:10px;border-radius:30px;background:var(--low);box-shadow:var(--sunken-sm)}.aura[data-nav=side] .brand{justify-content:center;flex:none}.aura[data-nav=side] #brand{display:none}.aura[data-nav=side] .nav{flex:1 1 auto;width:100%;flex-direction:column;align-items:center;gap:2px;padding:4px 0;background:none;box-shadow:none;border-radius:0;overflow-x:hidden;overflow-y:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}.aura[data-nav=side] .nav button{display:grid;justify-items:center;gap:3px;width:62px;min-height:0;padding:7px 2px 6px;border-radius:18px;font-size:10px;line-height:1.1;white-space:normal;text-align:center}.aura[data-nav=side] .nav-ico{display:block;line-height:0}.aura[data-nav=side] .nav-ico svg{width:20px;height:20px}.aura[data-nav=side] .nav [aria-current=page]{background:var(--concave);box-shadow:var(--sunken-sm);border-color:transparent;color:var(--accent)}.aura[data-nav=side] .top-right{flex-direction:column;gap:8px;flex:none}.aura[data-nav=side] .connection{display:inline-flex;font-size:0;gap:0}}@media(min-width:760px) and (max-height:860px){.aura[data-nav=side] .nav{gap:0}.aura[data-nav=side] .nav button{padding:5px 2px 4px;gap:2px;font-size:9.5px}.aura[data-nav=side] .nav-ico svg{width:19px;height:19px}.aura[data-nav=side]>.top{gap:6px;padding:10px 0 8px}}
 @media(max-width:950px){.heat-grid,.heat-foot,.heat-foot.no-gas,.heat-foot.rooms-foot,.heat-foot.rooms-foot.no-gas,.heat-foot.custom{grid-template-columns:1fr}}
 @media(max-width:600px){.heat-rooms{grid-template-columns:1fr}}
 
@@ -1477,7 +1482,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 @media(max-width:480px){.cards{grid-template-columns:1fr}.cards.blind-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.blind-cards .blind{padding:12px}.blind-cards .blind-art{max-width:118px}.blind-cards .blind-well{height:60px;margin:-4px 7px 0;border-radius:0 0 10px 10px}.blind-cards .blind-casing{height:9px}.blind-cards .blind-sill{height:5px}.blind-cards .value{font-size:17px}.blind-cards .blind-ctl{flex-wrap:wrap;justify-content:space-between;gap:6px}.blind-cards .cover-pos{flex:1 1 100%}.blind-cards .blind-ctl .round{width:36px;height:36px}.nav{overflow-x:auto;scrollbar-width:none}.nav button{flex:none!important}}
 @media(max-width:730px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}.activity{grid-template-columns:1fr}.stage{min-height:300px}.orb-zone{min-height:298px}.stage-copy{padding-left:24px}.stage-foot{left:24px}.clock{font-size:clamp(54px,12vw,78px)}}
 @media(max-width:480px){
-  .aura{padding-inline:13px}.top{flex-wrap:wrap;gap:0;padding:10px 0 6px;min-height:0;margin-bottom:12px}.top-right{order:1}.nav{order:2;width:100%;margin-top:8px}.nav button{flex:1;padding-inline:8px}
+  .aura{padding-inline:13px}.top{flex-wrap:wrap;gap:0;padding:10px 0 6px;min-height:0;margin-bottom:12px}.top-right{order:1}.nav,.nav-rail{order:2;width:100%;margin-top:8px}.nav button{flex:1;padding-inline:8px}
   .stage{border-radius:22px;grid-template-columns:1fr 112px;min-height:0}.orb-zone{min-height:132px;margin-right:4px}.stage-copy{padding:14px 0 14px 15px}.clock{font-size:44px;margin:2px 0 1px}.stage-foot{display:none!important}.orbit{opacity:.45}.date{font-size:9px;gap:5px;letter-spacing:.07em}.date::before{width:10px}
   .stage-copy:not(.is-event) .headline{font-size:20px}.headline{font-size:clamp(22px,6vw,30px)}#summary{gap:5px;margin-top:9px}.state-chip{padding:3px 7px;font-size:10px}.state-chip svg{width:11px;height:11px}
   .stage-foot{left:14px;right:11px;min-height:36px;font-size:10px}.stage-foot button{min-height:27px;font-size:10px;padding:4px 9px}.weather svg{width:12px;height:12px}
@@ -4408,7 +4413,7 @@ class AuraDomu extends HTMLElement {
       link.dataset.auraFont = '';
       document.head.append(link);
     }
-    if (!this.root) this.mount(); else { this.observeTop(); this.observeNavLabels(); }
+    if (!this.root) this.mount(); else this.observeTop();
     this.startPrefs();
     this.startSharedDashboardPrefs();
     window.addEventListener('location-changed',this.onSharedDashboardLocation);
@@ -4457,7 +4462,6 @@ class AuraDomu extends HTMLElement {
     this.voiceStop();
     this.stopHomeCameras();
     clearTimeout(this.camSnapTimer); this.camSnapTimer = null;
-    this.navLabels?.disconnect();
     this.closePlayer();
     cancelAnimationFrame(this.artFrame); this.artFrame = null;
     this.artWatch?.disconnect(); this.artWatch = null;
@@ -5846,7 +5850,7 @@ class AuraDomu extends HTMLElement {
           <path stroke="var(--accent)" d="M9 26C1 33 0 38 6 38S29 31 40 21 47 7 31 13"/>
         </g>
       </svg><span id="brand">Aura domu</span></button>
-        <button class="nav-arrow left" data-act="nav-scroll" data-dir="-1" aria-label="${T('Przewiń zakładki w lewo')}">‹</button><nav class="nav" aria-label="${T('Widoki dashboardu')}"><button data-go="home" title="${T('Dom')}"><span class="nav-ico">${icon('home')}</span><span class="nav-txt">${T('Dom')}</span></button><button data-go="rooms" title="${T('Pokoje')}"><span class="nav-ico">${icon('rooms')}</span><span class="nav-txt">${T('Pokoje')}</span></button><button data-go="climate" title="${T('Klimat')}"><span class="nav-ico">${icon('thermo')}</span><span class="nav-txt">${T('Klimat')}</span></button><button data-go="heating" hidden title="${T('Ogrzewanie')}"><span class="nav-ico">${icon('fire')}</span><span class="nav-txt">${T('Ogrzewanie')}</span></button><button data-go="covers" hidden title="${T('Rolety')}"><span class="nav-ico">${icon('blinds')}</span><span class="nav-txt">${T('Rolety')}</span></button><button data-go="media" hidden title="${T('Multimedia')}"><span class="nav-ico">${icon('film')}</span><span class="nav-txt">${T('Multimedia')}</span></button><button data-go="weather" hidden title="${T('Pogoda')}"><span class="nav-ico">${icon('weather')}</span><span class="nav-txt">${T('Pogoda')}</span></button><button data-go="calendar" hidden title="${T('Kalendarz')}"><span class="nav-ico">${icon('calendar')}</span><span class="nav-txt">${T('Kalendarz')}</span></button><button data-go="energy" title="${T('Energia')}"><span class="nav-ico">${icon('bolt')}</span><span class="nav-txt">${T('Energia')}</span></button><button data-go="security" title="${T('Ochrona')}"><span class="nav-ico">${icon('shield')}</span><span class="nav-txt">${T('Ochrona')}</span></button><button data-go="persons" hidden title="${T('Osoby')}"><span class="nav-ico">${icon('person')}</span><span class="nav-txt">${T('Osoby')}</span></button><button data-go="bins" hidden title="${T('Kosze')}"><span class="nav-ico">${icon('bin')}</span><span class="nav-txt">${T('Kosze')}</span></button><button data-go="f1" hidden title="F1"><span class="nav-ico">${icon('flag')}</span><span class="nav-txt">F1</span></button><button data-go="football" hidden title="${T('Piłka nożna')}"><span class="nav-ico">${icon('ball')}</span><span class="nav-txt">${T('Piłka')}</span></button>${OWN_TABS.map(k=>`<button data-go="${k}" hidden title="${T('Własna zakładka')}"><span class="nav-ico">${icon('spark')}</span><span class="nav-txt">${T('Własna zakładka')}</span></button>`).join('')}<button data-go="settings" title="${T('Ustawienia')}"><span class="nav-ico">${icon('settings')}</span><span class="nav-txt">${T('Ustawienia')}</span></button><button class="nav-more" data-act="nav-more" title="${T('Więcej')}"><span class="nav-ico">${icon('more')}</span><span class="nav-txt">${T('Więcej')}</span></button></nav><button class="nav-arrow right" data-act="nav-scroll" data-dir="1" aria-label="${T('Przewiń zakładki w prawo')}">›</button>
+        <button class="nav-arrow left" data-act="nav-scroll" data-dir="-1" aria-label="${T('Przewiń zakładki w lewo')}">‹</button><div class="nav-rail"><nav class="nav" aria-label="${T('Widoki dashboardu')}"><button data-go="home" title="${T('Dom')}"><span class="nav-ico">${icon('home')}</span><span class="nav-txt">${T('Dom')}</span></button><button data-go="rooms" title="${T('Pokoje')}"><span class="nav-ico">${icon('rooms')}</span><span class="nav-txt">${T('Pokoje')}</span></button><button data-go="climate" title="${T('Klimat')}"><span class="nav-ico">${icon('thermo')}</span><span class="nav-txt">${T('Klimat')}</span></button><button data-go="heating" hidden title="${T('Ogrzewanie')}"><span class="nav-ico">${icon('fire')}</span><span class="nav-txt">${T('Ogrzewanie')}</span></button><button data-go="covers" hidden title="${T('Rolety')}"><span class="nav-ico">${icon('blinds')}</span><span class="nav-txt">${T('Rolety')}</span></button><button data-go="media" hidden title="${T('Multimedia')}"><span class="nav-ico">${icon('film')}</span><span class="nav-txt">${T('Multimedia')}</span></button><button data-go="weather" hidden title="${T('Pogoda')}"><span class="nav-ico">${icon('weather')}</span><span class="nav-txt">${T('Pogoda')}</span></button><button data-go="calendar" hidden title="${T('Kalendarz')}"><span class="nav-ico">${icon('calendar')}</span><span class="nav-txt">${T('Kalendarz')}</span></button><button data-go="energy" title="${T('Energia')}"><span class="nav-ico">${icon('bolt')}</span><span class="nav-txt">${T('Energia')}</span></button><button data-go="security" title="${T('Ochrona')}"><span class="nav-ico">${icon('shield')}</span><span class="nav-txt">${T('Ochrona')}</span></button><button data-go="persons" hidden title="${T('Osoby')}"><span class="nav-ico">${icon('person')}</span><span class="nav-txt">${T('Osoby')}</span></button><button data-go="bins" hidden title="${T('Kosze')}"><span class="nav-ico">${icon('bin')}</span><span class="nav-txt">${T('Kosze')}</span></button><button data-go="f1" hidden title="F1"><span class="nav-ico">${icon('flag')}</span><span class="nav-txt">F1</span></button><button data-go="football" hidden title="${T('Piłka nożna')}"><span class="nav-ico">${icon('ball')}</span><span class="nav-txt">${T('Piłka')}</span></button>${OWN_TABS.map(k=>`<button data-go="${k}" hidden title="${T('Własna zakładka')}"><span class="nav-ico">${icon('spark')}</span><span class="nav-txt">${T('Własna zakładka')}</span></button>`).join('')}<button data-go="settings" title="${T('Ustawienia')}"><span class="nav-ico">${icon('settings')}</span><span class="nav-txt">${T('Ustawienia')}</span></button><button class="nav-more" data-act="nav-more" title="${T('Więcej')}"><span class="nav-ico">${icon('more')}</span><span class="nav-txt">${T('Więcej')}</span></button></nav></div><button class="nav-arrow right" data-act="nav-scroll" data-dir="1" aria-label="${T('Przewiń zakładki w prawo')}">›</button>
         <div class="top-right"><span class="connection" id="connection"></span><button class="mini settings-shortcut" data-go="settings" aria-label="${escapeHTML(T('Ustawienia'))}" title="${escapeHTML(T('Ustawienia'))}">${icon('settings')}</button><button class="theme" data-act="theme"></button></div>
       </header>
       <section id="home"><div class="stage" aria-label="${T('Status domu')}"><div class="stage-copy"><span class="date"></span><time class="clock" aria-label="${T('Aktualny czas')}"></time><h1 class="headline">${T('Dom')}</h1><p id="summary" aria-live="polite"></p></div>
@@ -5909,11 +5913,12 @@ class AuraDomu extends HTMLElement {
       ev.preventDefault();
       navEl.scrollLeft += ev.deltaY;
     },{passive:false});
-    this.observeNavLabels();
+    // klawiatura: zakładka schowana pod wygaszoną krawędzią przewija się na środek
     this.$('.nav').addEventListener('focusin', ev=>{
-      if (this.root.dataset.nav === 'top' && ev.target.matches('button[data-clipped]')) {
-        ev.target.scrollIntoView({block:'nearest',inline:'center'});
-      }
+      const nav = ev.currentTarget;
+      if (this.root.dataset.nav !== 'top' || !ev.target.matches('button') || nav.scrollWidth <= nav.clientWidth) return;
+      const t = nav.getBoundingClientRect(), b = ev.target.getBoundingClientRect();
+      if (b.left < t.left + 56 || b.right > t.right - 56) ev.target.scrollIntoView({block:'nearest',inline:'center'});
     });
     this.root.addEventListener('scroll', ev => { if (ev.target?.classList?.contains('nav')) this.navEdges(); }, {capture:true,passive:true});
     this.root.addEventListener('focusout', ev => {
@@ -10425,7 +10430,6 @@ class AuraDomu extends HTMLElement {
     const icons = this.navIcons();
     if (('navIcons' in this.root.dataset) !== icons) {
       this.root.toggleAttribute('data-nav-icons',icons);
-      this.observeNavLabels();
       this.revealedTab = null;
     }
     this.applyScreen();
@@ -10595,20 +10599,6 @@ class AuraDomu extends HTMLElement {
     top.toggleAttribute('data-scroll-right',row && max > 2 && nav.scrollLeft < max - 2);
     // pojawienie się strzałki zwęża pasek: aktywna zakładka mogła wyjść poza krawędź, więc jeszcze raz ją pokazujemy
   }
-  // Nie pokazuj fragmentów napisów w 10-pikselowej masce paska. Przyciski
-  // zachowują miejsce i kolejność fokusu, także po zmianie języka lub skali.
-  observeNavLabels() {
-    this.navLabels?.disconnect();
-    const nav = this.$('.nav');
-    if (!nav || typeof IntersectionObserver !== 'function') return;
-    this.navLabels = new IntersectionObserver(entries=>{
-      for (const {target,rootBounds,boundingClientRect,intersectionRatio} of entries) {
-        const fits = rootBounds && boundingClientRect.width <= rootBounds.width;
-        target.parentElement.toggleAttribute('data-clipped',Boolean(fits && intersectionRatio < 1));
-      }
-    },{root:nav,rootMargin:'0px -10px',threshold:1});
-    nav.querySelectorAll(this.navIcons() ? '[data-go] .nav-ico' : '[data-go] .nav-txt').forEach(label=>this.navLabels.observe(label));
-  }
   // aktywna zakładka zawsze widoczna w przewijanym pasku (także po obróceniu ekranu)
   revealTab(again = false) {
     requestAnimationFrame(()=>this.navEdges());
@@ -10627,8 +10617,8 @@ class AuraDomu extends HTMLElement {
     }
     if (!cur || nav.scrollWidth <= nav.clientWidth) return;
     const track = nav.getBoundingClientRect(), button = cur.getBoundingClientRect();
-    // margines na zanikającą krawędź paska: zakładka ma być cała widoczna, nie ucięta
-    if (button.left < track.left + 14 || button.right > track.right - 14) {
+    // margines na wygaszoną krawędź paska (56 px): aktywna zakładka ma być w pełni widoczna, nie przygaszona
+    if (button.left < track.left + 60 || button.right > track.right - 60) {
       nav.scrollLeft += (button.left + button.right - track.left - track.right) / 2;
     }
   }
