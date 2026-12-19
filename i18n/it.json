@@ -1823,7 +1823,11 @@
     "Dziś bez wykrytego ruchu.": "Nessun movimento rilevato oggi.",
     "Falownik wyłącza się w nocy": "L’inverter si spegne di notte",
     "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "Dopo il tramonto, considera un sensore FV non disponibile come 0 W per calcolare il consumo di casa.",
-    "wszystkie wył.": "tutte spente"
+    "wszystkie wył.": "tutte spente",
+    "Pobór z sieci": "Prelievo da rete",
+    "Skrót do pulpitu HA": "Scorciatoia dashboard HA",
+    "Ukryj nagłówek": "Nascondi intestazione",
+    "Pokaż nagłówek": "Mostra intestazione"
   },
   "demo": {
     "Sufit": "Plafoniera",

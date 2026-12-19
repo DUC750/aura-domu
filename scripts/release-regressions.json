@@ -560,6 +560,9 @@
     "0.19.79 (#282 clear orb home status and #328 night inverter toggle in Settings)": [
       "energy.test.mjs",
       "orb-status-282.test.mjs"
+    ],
+    "0.19.80 (Sport countdown, #352 Yesterday card, #350 dashboard link tile, #351 section headings)": [
+      "release-0.19.80.test.mjs"
     ]
   },
   "translationKeys": [

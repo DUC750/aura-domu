@@ -1823,7 +1823,11 @@
     "Dziś bez wykrytego ruchu.": "Ingen bevægelse registreret i dag.",
     "Falownik wyłącza się w nocy": "Inverter slukker om natten",
     "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "Efter solnedgang regnes en utilgængelig PV-sensor som 0 W til beregning af husets forbrug.",
-    "wszystkie wył.": "alle slukket"
+    "wszystkie wył.": "alle slukket",
+    "Pobór z sieci": "Køb fra net",
+    "Skrót do pulpitu HA": "HA-dashboardgenvej",
+    "Ukryj nagłówek": "Skjul overskrift",
+    "Pokaż nagłówek": "Vis overskrift"
   },
   "demo": {
     "Sufit": "Loftlys",

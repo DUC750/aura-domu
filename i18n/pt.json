@@ -1823,7 +1823,11 @@
     "Dziś bez wykrytego ruchu.": "Sem movimento detetado hoje.",
     "Falownik wyłącza się w nocy": "O inversor desliga-se à noite",
     "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "Após o pôr do sol, contar um sensor FV indisponível como 0 W para calcular o consumo da casa.",
-    "wszystkie wył.": "todas desligadas"
+    "wszystkie wył.": "todas desligadas",
+    "Pobór z sieci": "Consumo da rede",
+    "Skrót do pulpitu HA": "Atalho do painel HA",
+    "Ukryj nagłówek": "Ocultar cabeçalho",
+    "Pokaż nagłówek": "Mostrar cabeçalho"
   },
   "demo": {
     "Sufit": "Luz do teto",

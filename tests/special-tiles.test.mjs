@@ -370,7 +370,7 @@ test('media, parcel and departure tiles can share one tab and one backup',()=>{
   c.invalidate();
   c.gotPrefs('user',prefs({special:instances,order:ids.map(id=>'tile:'+id)}));
   const types = [...run('specialTileTypes')().map(def=>def.type)];
-  assert.deepEqual(types.sort(),['departures','media','parcels']);
+  assert.deepEqual(types.sort(),['departures','link','media','parcels']);
   c.renderOwnTab('own1');
   for (const selector of ['media-card','parcel-tile','transport-card']) {
     assert.match(c.body,new RegExp(selector));

@@ -1823,7 +1823,11 @@
     "Dziś bez wykrytego ruchu.": "Vandaag geen beweging gedetecteerd.",
     "Falownik wyłącza się w nocy": "Omvormer schakelt ’s nachts uit",
     "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "Tel na zonsondergang een onbeschikbare PV-sensor als 0 W om het huisverbruik te berekenen.",
-    "wszystkie wył.": "alles uit"
+    "wszystkie wył.": "alles uit",
+    "Pobór z sieci": "Netafname",
+    "Skrót do pulpitu HA": "HA-dashboardsnelkoppeling",
+    "Ukryj nagłówek": "Kop verbergen",
+    "Pokaż nagłówek": "Kop tonen"
   },
   "demo": {
     "Sufit": "Plafondlamp",

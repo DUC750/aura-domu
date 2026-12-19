@@ -13,7 +13,7 @@ const shots = [
   ['climate', 'light', 'klimat', [1300, 1000]], ['heating', 'light', 'ogrzewanie', [1300, 1050]], ['heating-flat', 'light', 'ogrzewanie', [1300, 1500], '', 'heating=rooms'],
   ['weather', 'light', 'pogoda', [1300, 1000]], ['weather-dark', 'dark', 'pogoda', [1300, 1000]],
   ['energy', 'light', 'energia', [1300, 760]], ['security', 'dark', 'ochrona', [1300, 1000]],
-  ['bins', 'light', 'kosze', [1300, 900], '', 'bins=tab'], ['f1', 'light', 'f1', [1300, 1000]], ['football', 'light', 'pilka', [1300, 1000]], ['persons', 'light', 'osoby', [1300, 1000]],
+  ['bins', 'light', 'kosze', [1300, 900], '', 'bins=tab'], ['f1', 'light', 'f1', [1300, 1000]], ['football', 'light', 'pilka', [1300, 1000]], ['persons', 'light', 'osoby', [1300, 1300]],
   ['settings', 'light', 'ustawienia', [1300, 1000]], ['mobile', 'light', '', [500, 920], 'phone.html'], ['mobile-room', 'dark', 'pokoje/kuchnia', [500, 920], 'phone.html'],
 ];
 // Website copies: light and dark in every language the site offers, in site-shots/<lang>/.

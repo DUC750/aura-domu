@@ -1823,7 +1823,11 @@
     "Dziś bez wykrytego ruchu.": "Δεν εντοπίστηκε κίνηση σήμερα.",
     "Falownik wyłącza się w nocy": "Ο μετατροπέας απενεργοποιείται τη νύχτα",
     "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "Μετά τη δύση του ηλίου, ο μη διαθέσιμος αισθητήρας Φ/Β υπολογίζεται ως 0 W για την κατανάλωση σπιτιού.",
-    "wszystkie wył.": "όλα κλειστά"
+    "wszystkie wył.": "όλα κλειστά",
+    "Pobór z sieci": "Αγορά από δίκτυο",
+    "Skrót do pulpitu HA": "Συντόμευση πίνακα HA",
+    "Ukryj nagłówek": "Απόκρυψη κεφαλίδας",
+    "Pokaż nagłówek": "Εμφάνιση κεφαλίδας"
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

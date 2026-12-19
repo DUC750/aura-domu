@@ -1823,7 +1823,11 @@
     "Dziś bez wykrytego ruchu.": "Heute keine Bewegung erkannt.",
     "Falownik wyłącza się w nocy": "Wechselrichter schaltet nachts ab",
     "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "Nach Sonnenuntergang einen nicht verfügbaren PV-Sensor als 0 W zählen, um den Hausverbrauch zu berechnen.",
-    "wszystkie wył.": "alle aus"
+    "wszystkie wył.": "alle aus",
+    "Pobór z sieci": "Netzbezug",
+    "Skrót do pulpitu HA": "HA-Dashboard-Verknüpfung",
+    "Ukryj nagłówek": "Überschrift ausblenden",
+    "Pokaż nagłówek": "Überschrift anzeigen"
   },
   "demo": {
     "Sufit": "Deckenlicht",

@@ -1824,7 +1824,11 @@
     "Dziś bez wykrytego ruchu.": "Nicio mișcare detectată azi.",
     "Falownik wyłącza się w nocy": "Invertorul se oprește noaptea",
     "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "După apus, consideră un senzor PV indisponibil ca 0 W pentru a calcula consumul casei.",
-    "wszystkie wył.": "toate oprite"
+    "wszystkie wył.": "toate oprite",
+    "Pobór z sieci": "Consum din rețea",
+    "Skrót do pulpitu HA": "Scurtătură panou HA",
+    "Ukryj nagłówek": "Ascunde antetul",
+    "Pokaż nagłówek": "Afișează antetul"
   },
   "demo": {
     "Sufit": "Plafonieră",

@@ -1823,7 +1823,11 @@
     "Dziś bez wykrytego ruchu.": "Aucun mouvement détecté aujourd’hui.",
     "Falownik wyłącza się w nocy": "L’onduleur s’éteint la nuit",
     "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "Après le coucher du soleil, compter un capteur PV indisponible comme 0 W pour calculer la consommation de la maison.",
-    "wszystkie wył.": "toutes éteintes"
+    "wszystkie wył.": "toutes éteintes",
+    "Pobór z sieci": "Soutirage réseau",
+    "Skrót do pulpitu HA": "Raccourci tableau HA",
+    "Ukryj nagłówek": "Masquer l’en-tête",
+    "Pokaż nagłówek": "Afficher l’en-tête"
   },
   "demo": {
     "Sufit": "Plafonnier",

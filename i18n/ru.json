@@ -1826,7 +1826,11 @@
     "Dziś bez wykrytego ruchu.": "Сегодня движение не обнаружено.",
     "Falownik wyłącza się w nocy": "Инвертор отключается ночью",
     "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "После заката считать недоступный датчик ФЭП как 0 Вт для расчёта потребления дома.",
-    "wszystkie wył.": "все выкл."
+    "wszystkie wył.": "все выкл.",
+    "Pobór z sieci": "Забор из сети",
+    "Skrót do pulpitu HA": "Ярлык панели HA",
+    "Ukryj nagłówek": "Скрыть заголовок",
+    "Pokaż nagłówek": "Показать заголовок"
   },
   "demo": {
     "Sufit": "Потолочный свет",

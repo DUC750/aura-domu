@@ -1823,7 +1823,11 @@
     "Dziś bez wykrytego ruchu.": "ยังไม่พบการเคลื่อนไหวในวันนี้",
     "Falownik wyłącza się w nocy": "อินเวอร์เตอร์ปิดทำงานตอนกลางคืน",
     "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "หลังพระอาทิตย์ตก ให้นับเซ็นเซอร์โซลาร์ที่ไม่พร้อมใช้งานเป็น 0 W เพื่อคำนวณการใช้ไฟของบ้าน",
-    "wszystkie wył.": "ปิดทั้งหมด"
+    "wszystkie wył.": "ปิดทั้งหมด",
+    "Pobór z sieci": "รับไฟจากกริด",
+    "Skrót do pulpitu HA": "ทางลัดแดชบอร์ด HA",
+    "Ukryj nagłówek": "ซ่อนหัวข้อ",
+    "Pokaż nagłówek": "แสดงหัวข้อ"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

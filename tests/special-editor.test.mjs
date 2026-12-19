@@ -40,7 +40,7 @@ test('only available types appear and the entity picker remains unchanged',()=>{
   const c = setup(null,false);
   assert.ok(c.pickOptions('tab_add','own1').options.some(([k])=>k==='special:departures'));
   c.row('sensor.temp').hidden = true;
-  assert.ok(c.pickOptions('tab_add','own1').options.every(([k])=>!k.startsWith('special:')));
+  assert.ok(c.pickOptions('tab_add','own1').options.every(([k])=>!['special:departures','special:media','special:parcels'].includes(k)));
   pick(c,'tab_add','own1','special:sample');
   assert.ok(!c.editing);
   pick(c,'tab_add','own1','light.lamp');
@@ -49,7 +49,7 @@ test('only available types appear and the entity picker remains unchanged',()=>{
 
 test('add and cancel never persist drafts, reject invalid fields and use existing picker filters',()=>{
   const c = setup(), before = c.backupText();
-  assert.ok(!c.pickOptions('tab_add','media').options.some(([k])=>k.startsWith('special:')));
+  assert.ok(!c.pickOptions('tab_add','media').options.some(([k])=>['special:departures','special:media','special:parcels'].includes(k)));
   pick(c,'tab_add','own1','special:sample');
   assert.match(c.html,/Sample &lt;tile&gt;/);
   c.editorAction('ed-special-save');

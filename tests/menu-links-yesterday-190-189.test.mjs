@@ -73,7 +73,7 @@ test('Kafelek Wczoraj na Domu: dane z energyCostData i czujnika COP, brak bez da
   const data = c.yesterdayHomeData();
   assert.ok(data && data.length === 3);
   assert.equal(data[0][0], 'Prąd');
-  assert.equal(data[1][0], 'Pobór z sieci');
+  assert.equal(data[1][0], 'Pobór domu');
   assert.equal(data[2][0], 'COP');
 
   const html = c.overview(c.getModel().rows, c.getModel().rooms);

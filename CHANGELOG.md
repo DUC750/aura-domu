@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.19.80
+
+- PL: **Sport — stabilne logo przy odliczaniu:** odliczanie do kolejnego meczu aktualizuje już tylko same cyfry w miejscu, dzięki czemu herby drużyn nie mrugają ani nie skaczą co sekundę.
+- EN: **Sport — steady team logos during countdown:** the next-match countdown now updates only the digits in place, so team crests no longer flicker or jump every second.
+- PL: **Kafelek „Wczoraj” (#352):** dodano brakujące tłumaczenie etykiety *Pobór z sieci* we wszystkich językach oraz rozdzielono pobór z sieci od całkowitego poboru domu (przy PV i magazynie oba wiersze pokazują właściwe wartości).
+- EN: **“Yesterday” card (#352):** added the missing translation for *Grid import* across all languages and separated grid import from total home use (with solar and battery both rows show their own readings).
+- PL: **Kafelek-link do innego pulpitu HA (#350):** w trybie *Dostosuj* (`+ Dodaj kafelek`) na zakładce *Ogrzewanie* oraz pozostałych wbudowanych zakładkach można dodać kafelek-skrót z nazwą, ikoną i ścieżką zaczynającą się od `/`.
+- EN: **HA dashboard link tile (#350):** in *Customise* (`+ Add tile`) on the *Heating* tab and other built-in tabs you can add a shortcut tile with a name, icon and path starting with `/`.
+- PL: **Nagłówki sekcji w trybie Dostosuj (#351):** w trybie edycji każdy nagłówek sekcji (np. *Dodatkowe kafelki*, *Urządzenia*, *Światła*) można przemianować albo ukryć sam nagłówek bez ukrywania kafelków.
+- EN: **Section headings in Customise (#351):** in edit mode any section heading (for example *Extra tiles*, *Devices*, *Lights*) can be renamed or hidden on its own without hiding its tiles.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.79
 
 - PL: **Przejrzysty „Stan domu” po stuknięciu kuli (#282):** gdy nie ma aktywnego zdarzenia ani własnego czujnika statusu kuli, stuknięcie kuli pokazuje czytelną listę wierszy z ikoną, kolorem ważności i bezpośrednim przejściem do baterii, świateł, klimatu lub ochrony (zamiast jednej długiej linii tekstu).

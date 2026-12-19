@@ -1788,7 +1788,11 @@
     "Dziś bez wykrytego ruchu.": "Ingen rörelse upptäckt idag.",
     "Falownik wyłącza się w nocy": "Växelriktaren stängs av på natten",
     "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "Efter solnedgång räknas en otillgänglig solcellssensor som 0 W för att beräkna husets förbrukning.",
-    "wszystkie wył.": "alla av"
+    "wszystkie wył.": "alla av",
+    "Pobór z sieci": "Nätuttag",
+    "Skrót do pulpitu HA": "Genväg till HA-panel",
+    "Ukryj nagłówek": "Dölj rubrik",
+    "Pokaż nagłówek": "Visa rubrik"
   },
   "countries": {
     "Australia": "Australien",

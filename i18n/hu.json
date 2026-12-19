@@ -1823,7 +1823,11 @@
     "Dziś bez wykrytego ruchu.": "Ma nem észlelt mozgást.",
     "Falownik wyłącza się w nocy": "Az inverter éjjel kikapcsol",
     "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "Napnyugta után az elérhetetlen PV-érzékelőt 0 W-nak veszi a ház fogyasztásának kiszámításához.",
-    "wszystkie wył.": "mind ki"
+    "wszystkie wył.": "mind ki",
+    "Pobór z sieci": "Hálózati vételezés",
+    "Skrót do pulpitu HA": "HA-vezérlőpult parancsikon",
+    "Ukryj nagłówek": "Fejléc elrejtése",
+    "Pokaż nagłówek": "Fejléc megjelenítése"
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

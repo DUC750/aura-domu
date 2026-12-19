@@ -1827,7 +1827,11 @@
     "Dziś bez wykrytego ruchu.": "Dnes nebol zaznamenaný žiadny pohyb.",
     "Falownik wyłącza się w nocy": "Menič sa v noci vypína",
     "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "Po západe slnka počítať nedostupný senzor FVE ako 0 W na výpočet spotřeby domu.",
-    "wszystkie wył.": "všetky vyp."
+    "wszystkie wył.": "všetky vyp.",
+    "Pobór z sieci": "Odber zo siete",
+    "Skrót do pulpitu HA": "Skratka panela HA",
+    "Ukryj nagłówek": "Skryť hlavičku",
+    "Pokaż nagłówek": "Zobraziť hlavičku"
   },
   "demo": {
     "Sufit": "Stropné svetlo",
