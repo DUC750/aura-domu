@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.81
+
+- PL: **Kafelek-link do innego pulpitu HA (#355):** poprawiono stuknięcie oraz obsługę klawiatury (`Enter` i `Spacja`) na kafelku *Skrót do pulpitu HA*, dzięki czemu otwiera wskazaną stronę w Home Assistantcie także po kliknięciu z zakładki.
+- EN: **HA dashboard link tile (#355):** fixed tapping and keyboard activation (`Enter` and `Space`) on the *HA dashboard shortcut* tile so it opens the target Home Assistant page from any tab.
+- PL: Dziękuję wszystkim za zgłoszenia i testy!
+- EN: Thank you all for your reports and testing!
+
 ## 0.19.80
 
 - PL: **Sport — stabilne logo przy odliczaniu:** odliczanie do kolejnego meczu aktualizuje już tylko same cyfry w miejscu, dzięki czemu herby drużyn nie mrugają ani nie skaczą co sekundę.

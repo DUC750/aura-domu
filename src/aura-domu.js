@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.80
+// Aura domu — karta Home Assistanta · v0.19.81
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.80 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.81 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -5974,6 +5974,7 @@ class AuraDomu extends HTMLElement {
       image.replaceWith(placeholder);
     }, true);
     this.root.addEventListener('click', ev => this.click(ev));
+    this.root.addEventListener('keydown', ev => this.keydown(ev));
     // wygaszacz: dotyk tylko go zamyka i nie trafia w kafelek pod spodem
     const saver = this.$('.saver');
     for (const type of ['pointerdown','pointermove','pointerup','touchstart','touchend','mousedown','mouseup','wheel']) saver.addEventListener(type,ev=>ev.stopPropagation(),{passive:true});
@@ -18519,6 +18520,15 @@ class AuraDomu extends HTMLElement {
     this.root.scrollIntoView({block:'start',behavior:'instant'});
   }
 
+  keydown(ev) {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    const tile = ev.target?.closest?.('.tile-link[data-act="menu-link"]');
+    if (!tile || ev.target.closest?.('button')) return;
+    ev.preventDefault?.();
+    if (ev.repeat) return;
+    this.click({target:tile, preventDefault(){}, stopPropagation(){}});
+  }
+
   click(ev) {
     // kliknięcie po puszczeniu przytrzymanego przycisku nie przełącza świateł
     if (this.ringSkip) { this.ringSkip = false; ev.preventDefault(); return; }
@@ -18549,7 +18559,7 @@ class AuraDomu extends HTMLElement {
       if (key && tabKeyOk(key)) { this.tabEdit = open ? key : null; this.queue(); }
       return;
     }
-    const button = ev.target.closest('button') || this.hitDuringEnter(ev);
+    const button = ev.target.closest('button') || ev.target.closest('.tile-link[data-act="menu-link"]') || this.hitDuringEnter(ev);
     if (button?.dataset.confirm && button.dataset.id) {
       const key = `confirm:${button.dataset.id}`;
       if (this.lockArm !== key) { this.lockArm = key; clearTimeout(this.lockArmTimer); this.lockArmTimer = setTimeout(()=>{ this.lockArm = null; this.queue(); },5000); this.queue(); return; }
@@ -19065,7 +19075,7 @@ class AuraDomu extends HTMLElement {
     const section = ev.target.closest?.('.enter') || (ev.target.querySelector?.('.enter') ? ev.target : null);
     if (!section) return null;
     const {clientX:x,clientY:y} = ev;
-    const hits = [...section.querySelectorAll('button:not([disabled])')].filter(b=>{ const r = b.getBoundingClientRect(); return r.width && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; });
+    const hits = [...section.querySelectorAll('button:not([disabled]),.tile-link[data-act="menu-link"]')].filter(b=>{ const r = b.getBoundingClientRect(); return r.width && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; });
     return hits.sort((a,b)=>{ const A = a.getBoundingClientRect(), B = b.getBoundingClientRect(); return A.width * A.height - B.width * B.height; })[0] || null;
   }
 
@@ -19282,7 +19292,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.80 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.81 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

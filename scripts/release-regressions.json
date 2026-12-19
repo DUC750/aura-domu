@@ -563,6 +563,9 @@
     ],
     "0.19.80 (Sport countdown, #352 Yesterday card, #350 dashboard link tile, #351 section headings)": [
       "release-0.19.80.test.mjs"
+    ],
+    "0.19.81 (#355 dashboard link tile click and keyboard activation)": [
+      "link-tile-355.test.mjs"
     ]
   },
   "translationKeys": [
