@@ -1835,7 +1835,14 @@
     "Spada": "Csökken",
     "Stabilnie": "Stabil",
     "Rośnie": "Nő",
-    "Mocno rośnie": "Gyorsan nő"
+    "Mocno rośnie": "Gyorsan nő",
+    "Początek okresu rozliczeniowego": "Elszámolási időszak kezdete",
+    "Koniec okresu rozliczeniowego": "Elszámolási időszak vége",
+    "Sprawdź daty okresu rozliczeniowego.": "Ellenőrizd az elszámolási időszak dátumait.",
+    "Okres rozliczeniowy: {d}": "Elszámolási időszak: {d}",
+    "Zużycie domu w okresie": "Otthoni fogyasztás az időszakban",
+    "Koszt prądu w okresie": "Áramköltség az időszakban",
+    "Średni dzienny koszt w okresie": "Átlagos napi költség az időszakban"
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

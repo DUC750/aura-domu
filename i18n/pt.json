@@ -1835,7 +1835,14 @@
     "Spada": "A descer",
     "Stabilnie": "Estável",
     "Rośnie": "A subir",
-    "Mocno rośnie": "A subir rápido"
+    "Mocno rośnie": "A subir rápido",
+    "Początek okresu rozliczeniowego": "Início do período de faturação",
+    "Koniec okresu rozliczeniowego": "Fim do período de faturação",
+    "Sprawdź daty okresu rozliczeniowego.": "Verifique as datas do período de faturação.",
+    "Okres rozliczeniowy: {d}": "Período de faturação: {d}",
+    "Zużycie domu w okresie": "Consumo da casa no período",
+    "Koszt prądu w okresie": "Custo de eletricidade no período",
+    "Średni dzienny koszt w okresie": "Custo diário médio no período"
   },
   "demo": {
     "Sufit": "Luz do teto",

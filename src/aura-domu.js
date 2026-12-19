@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.83
+// Aura domu — karta Home Assistanta · v0.19.84
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.83 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.84 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -1906,6 +1906,7 @@ const signalScenes = `
 let LANG = 'pl';
 const EN = {
   'Języki':'Languages',
+  'Początek okresu rozliczeniowego':'Billing period start','Koniec okresu rozliczeniowego':'Billing period end','Sprawdź daty okresu rozliczeniowego.':'Check the billing period dates.','Okres rozliczeniowy: {d}':'Billing period: {d}','Zużycie domu w okresie':'Home consumption in period','Koszt prądu w okresie':'Electricity cost in period','Średni dzienny koszt w okresie':'Average daily cost in period',
   'Bardzo tanio':'Very cheap','Bardzo drogo':'Very expensive','Trend':'Trend','Mocno spada':'Falling fast','Spada':'Falling','Stabilnie':'Stable','Rośnie':'Rising','Mocno rośnie':'Rising fast',
   'Zainstaluj':'Install',
   'Zainstalowany':'Installed',
@@ -5933,7 +5934,7 @@ class AuraDomu extends HTMLElement {
 
   mount() {
     this.closePlayer();
-    this.shadowRoot.innerHTML = `<style>${AURA_CSS}</style><main class="aura">
+    this.shadowRoot.innerHTML = `<style>${AURA_CSS}</style><main class="aura" data-theme="${this.resolveTheme()}">
       <div class="top-sentinel" aria-hidden="true"></div><header class="top"><button class="brand" data-go="home" aria-label="${T('Dom')}"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
         <circle cx="24" cy="27" r="6.5" fill="var(--hot)"/>
         <g fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -12965,7 +12966,9 @@ class AuraDomu extends HTMLElement {
       auto:{grid:!costStat(raw.grid) && raw.grid !== '' && Boolean(auto.grid),home:!costStat(raw.home) && raw.home !== '' && Boolean(auto.home),cost:!costStat(raw.cost) && raw.cost !== '' && Boolean(auto.cost)},
       devices:isObj(raw.devices) ? raw.devices : {},
       // początek naliczania po resecie (ms); przyszła albo zła wartość jest pomijana
-      since:Number.isFinite(Number(local?.since)) && Number(local.since) > 0 && Number(local.since) <= Date.now() ? Number(local.since) : null};
+      since:Number.isFinite(Number(local?.since)) && Number(local.since) > 0 && Number(local.since) <= Date.now() ? Number(local.since) : null,
+      bill_start:/^\d{4}-\d{2}-\d{2}$/.test(local?.bill_start || '') ? local.bill_start : '',
+      bill_end:/^\d{4}-\d{2}-\d{2}$/.test(local?.bill_end || '') ? local.bill_end : ''};
   }
   // reset: zapisujemy tylko chwilę startu, a koszty i zużycie od tej chwili liczy HA ze swoich statystyk
   setCostSince(value) {
@@ -12991,7 +12994,7 @@ class AuraDomu extends HTMLElement {
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem('aura-domu:energy-costs') || 'null'); } catch {}
     const keep = k => isObj(saved) && typeof saved[k] === 'string' ? (saved[k] === '' ? 'none' : saved[k]) : '';
-    const input = Object.fromEntries(['price','currency','grid','home','cost'].map(key=>[key,data.has(key) ? String(data.get(key) ?? '').trim() : keep(key)]));
+    const input = Object.fromEntries(['price','currency','grid','home','cost','bill_start','bill_end'].map(key=>[key,data.has(key) ? String(data.get(key) ?? '').trim() : keep(key)]));
     const fields = ['grid','home','cost'];
     const price = costNumber(input.price);
     // bez waluty w formularzu: waluta z Home Assistant (jedno pole mniej do wypełnienia)
@@ -13001,8 +13004,14 @@ class AuraDomu extends HTMLElement {
       this.toast(T('Sprawdź stawkę, walutę i identyfikatory statystyk.'));
       return;
     }
+    const dateOk = d => !d || /^\d{4}-\d{2}-\d{2}$/.test(d);
+    if (!dateOk(input.bill_start) || !dateOk(input.bill_end) || (input.bill_start && input.bill_end && input.bill_end < input.bill_start)) {
+      this.toast(T('Sprawdź daty okresu rozliczeniowego.'));
+      return;
+    }
     try {
-      localStorage.setItem('aura-domu:energy-costs',JSON.stringify({price,currency,...Object.fromEntries(fields.map(key=>[key,input[key] === 'none' ? '' : input[key] || null])),...(isObj(saved) && saved.since ? {since:saved.since} : {})}));
+      localStorage.setItem('aura-domu:energy-costs',JSON.stringify({price,currency,...Object.fromEntries(fields.map(key=>[key,input[key] === 'none' ? '' : input[key] || null])),...(input.bill_start ? {bill_start:input.bill_start} : {}),...(input.bill_end ? {bill_end:input.bill_end} : {}),...(isObj(saved) && saved.since ? {since:saved.since} : {})}));
+      this.energyCostData = null;
     } catch {
       this.toast(T('Nie udało się zapisać ustawień kosztów.'));
       return;
@@ -13055,8 +13064,8 @@ class AuraDomu extends HTMLElement {
     const unique = xs => [...new Set(xs.filter(Boolean))];
     const energy = unique([...plan.consumption.map(x=>x[0]),...(plan.gridImport || []),...plan.sources.filter(x=>x.price != null && x.currency).map(x=>x.energy)]);
     const costs = unique([...plan.sources.map(x=>x.id),...plan.devices.map(x=>x.id)]);
-    const since = plan.cfg?.since || null;
-    const day = this.dayKey(Date.now()), key = JSON.stringify([day,energy,costs,since]);
+    const since = plan.cfg?.since || null, billStart = plan.cfg?.bill_start || '', billEnd = plan.cfg?.bill_end || '';
+    const day = this.dayKey(Date.now()), key = JSON.stringify([day,energy,costs,since,billStart,billEnd]);
     const connection = hass.connection;
     const recent = this.energyCostData;
     if (recent?.key === key && recent.connection === connection && Date.now() - recent.at < 300000 ||
@@ -13088,6 +13097,14 @@ class AuraDomu extends HTMLElement {
             const yEnd = new Date(yStart); yEnd.setDate(yEnd.getDate() + 1);
             if (since && since >= yEnd.getTime()) return;
             span = {fixed_period:{start_time:new Date(since && since > yStart.getTime() ? since : yStart.getTime()).toISOString(),end_time:yEnd.toISOString()}};
+          } else if (period === 'month' && (billStart || billEnd)) {
+            const start = billStart ? new Date(`${billStart}T00:00:00`) : new Date();
+            if (!billStart) { start.setHours(0,0,0,0); start.setDate(1); }
+            const startMs = since && since > start.getTime() ? since : start.getTime();
+            const end = billEnd ? new Date(`${billEnd}T00:00:00`) : null;
+            if (end) end.setDate(end.getDate() + 1);
+            if (end && startMs >= end.getTime()) return;
+            span = {fixed_period:{start_time:new Date(startMs).toISOString(),...(end ? {end_time:end.toISOString()} : {})}};
           } else {
             // po resecie w tym dniu albo miesiącu: zmiana statystyki od chwili resetu, a nie od początku okresu
             const start = new Date(); start.setHours(0,0,0,0); if (period === 'month') start.setDate(1);
@@ -13132,10 +13149,15 @@ class AuraDomu extends HTMLElement {
     const currency = costCurrency(legacy?.attrs?.unit_of_measurement);
     const today = total('day') || (value != null && currency ? {value,currency,estimate:false} : null);
     const month = total('month');
-    const since = plan.cfg?.since, monthStart = new Date(); monthStart.setHours(0,0,0,0); monthStart.setDate(1);
-    const days = since && since > monthStart.getTime() ? this.dayDiff(this.dayKey(since)) * -1 + 1 : Number(day.slice(-2));
+    const since = plan.cfg?.since, billStart = plan.cfg?.bill_start || '', billEnd = plan.cfg?.bill_end || '';
+    const monthStart = new Date(); monthStart.setHours(0,0,0,0); monthStart.setDate(1);
+    const pStart = billStart ? new Date(`${billStart}T00:00:00`).getTime() : monthStart.getTime();
+    const startMs = since && since > pStart ? since : pStart;
+    const endDay = billEnd && billEnd < day ? billEnd : day;
+    const endMs = new Date(`${endDay}T00:00:00`).getTime();
+    const days = Math.max(1,Math.round((endMs - startMs) / 864e5) + 1);
     // koszt od operatora (np. Tauron eLicznik) spóźnia się 1–2 dni: „do wczoraj” nie liczy dzisiejszego dnia
-    const lag = this.prefs().energy.cost_lag === true ? 1 : 0, span = Math.max(1,days - lag);
+    const lag = this.prefs().energy.cost_lag === true && (!billEnd || billEnd >= day) ? 1 : 0, span = Math.max(1,days - lag);
     const mean = month ? {...month,value:month.value / span} : null;
     const kwh = period => {
       const readings = plan.consumption.map(([id,sign])=>{
@@ -13189,6 +13211,8 @@ class AuraDomu extends HTMLElement {
       ${pickStat('grid','Statystyka poboru z sieci',cand.energy)}
       ${pickStat('home','Statystyka zużycia domu',cand.energy)}
       ${pickStat('cost','Statystyka narastającego kosztu',cand.money)}
+      ${input('bill_start','Początek okresu rozliczeniowego','date')}
+      ${input('bill_end','Koniec okresu rozliczeniowego','date')}
       <button class="preset" type="submit">${T('Zapisz')}</button></form>
       <small>${T('Stała cena daje szacunek. Do taryf dynamicznych użyj statystyki kosztu z HA.')}</small>
       <div class="cost-reset"><p class="note-line">${escapeHTML(plan.cfg.since ? T('Liczone od: {d}',{d:`${this.f1Day(plan.cfg.since)} ${this.time(plan.cfg.since)}`}) : T('Liczone od początku dnia i miesiąca.'))}</p>
@@ -13209,9 +13233,12 @@ class AuraDomu extends HTMLElement {
     const item = (title,value)=>`<div><span>${T(title)}</span><b>${escapeHTML(value)}</b></div>`;
     const devices = result.devices.length ? `<h3>${T('Koszty urządzeń')}</h3><div class="device-rows">${result.devices.map(d=>
       `<div><span>${escapeHTML(d.name)}</span><b>${escapeHTML(`${T('Dziś')}: ${label(d.today)} · ${T('Miesiąc')}: ${label(d.month)}`)}</b></div>`).join('')}</div>` : '';
-    const sinceNote = plan.cfg.since ? `<p class="note-line cost-since">${escapeHTML(T('Liczone od: {d}',{d:`${this.f1Day(plan.cfg.since)} ${this.time(plan.cfg.since)}`}))}</p>` : '';
-    const rows = item('Całkowite zużycie domu dziś',energy(result.totalToday)) + item('Całkowite zużycie domu w miesiącu',energy(result.totalMonth))
-      + item('Koszt prądu dziś',label(result.today)) + item('Koszt prądu w miesiącu',label(result.month)) + item('Średni dzienny koszt w miesiącu',label(result.mean))
+    const customPeriod = Boolean(plan.cfg.bill_start || plan.cfg.bill_end);
+    const periodText = plan.cfg.bill_start && plan.cfg.bill_end ? `${plan.cfg.bill_start} – ${plan.cfg.bill_end}` : plan.cfg.bill_start ? `${plan.cfg.bill_start} – …` : `… – ${plan.cfg.bill_end}`;
+    const sinceNote = (plan.cfg.since ? `<p class="note-line cost-since">${escapeHTML(T('Liczone od: {d}',{d:`${this.f1Day(plan.cfg.since)} ${this.time(plan.cfg.since)}`}))}</p>` : '')
+      + (customPeriod ? `<p class="note-line cost-since">${escapeHTML(T('Okres rozliczeniowy: {d}',{d:periodText}))}</p>` : '');
+    const rows = item('Całkowite zużycie domu dziś',energy(result.totalToday)) + item(customPeriod ? 'Zużycie domu w okresie' : 'Całkowite zużycie domu w miesiącu',energy(result.totalMonth))
+      + item('Koszt prądu dziś',label(result.today)) + item(customPeriod ? 'Koszt prądu w okresie' : 'Koszt prądu w miesiącu',label(result.month)) + item(customPeriod ? 'Średni dzienny koszt w okresie' : 'Średni dzienny koszt w miesiącu',label(result.mean))
       + (result.forecast ? item('Prognoza rachunku',label(result.forecast)) : '');
     this.setHTML('#energy-cost-results',this.block('Koszty energii','bolt',
       `<article class="tile wide-tile"><div class="card-body">${sinceNote}<div class="device-rows">${rows}</div>${devices}
@@ -16272,7 +16299,21 @@ class AuraDomu extends HTMLElement {
   }
   // motyw: ręczny (jasny/ciemny) albo automatyczny wg wschodu i zachodu słońca (encja sun.sun z lokalizacji HA; bez niej 7–19)
   resolveTheme() {
-    return this.themeMode === 'auto' ? (this.isNight() ? 'dark' : 'light') : this.themeMode;
+    if (this.themeMode !== 'auto') {
+      try { localStorage.setItem('aura-domu:theme-resolved',this.themeMode); } catch {}
+      return this.themeMode;
+    }
+    const sun = this.row('sun.sun');
+    if (sun && available(sun)) {
+      const next = sun.state === 'below_horizon' ? 'dark' : 'light';
+      try { localStorage.setItem('aura-domu:theme-resolved',next); } catch {}
+      return next;
+    }
+    try {
+      const cached = localStorage.getItem('aura-domu:theme-resolved');
+      if (cached === 'dark' || cached === 'light') return cached;
+    } catch {}
+    return this.isNight() ? 'dark' : 'light';
   }
   subscribeForecast(w) {
     const conn = this._hass?.connection;
@@ -19324,7 +19365,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.83 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.84 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

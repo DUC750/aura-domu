@@ -1836,7 +1836,14 @@
     "Spada": "În scădere",
     "Stabilnie": "Stabil",
     "Rośnie": "În creștere",
-    "Mocno rośnie": "Crește rapid"
+    "Mocno rośnie": "Crește rapid",
+    "Początek okresu rozliczeniowego": "Începutul perioadei de facturare",
+    "Koniec okresu rozliczeniowego": "Sfârșitul perioadei de facturare",
+    "Sprawdź daty okresu rozliczeniowego.": "Verifică datele perioadei de facturare.",
+    "Okres rozliczeniowy: {d}": "Perioadă de facturare: {d}",
+    "Zużycie domu w okresie": "Consum casă în perioadă",
+    "Koszt prądu w okresie": "Cost energie în perioadă",
+    "Średni dzienny koszt w okresie": "Cost zilnic mediu în perioadă"
   },
   "demo": {
     "Sufit": "Plafonieră",

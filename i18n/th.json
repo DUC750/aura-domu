@@ -1835,7 +1835,14 @@
     "Spada": "ลดลง",
     "Stabilnie": "คงที่",
     "Rośnie": "เพิ่มขึ้น",
-    "Mocno rośnie": "เพิ่มขึ้นเร็ว"
+    "Mocno rośnie": "เพิ่มขึ้นเร็ว",
+    "Początek okresu rozliczeniowego": "วันเริ่มต้นรอบบิล",
+    "Koniec okresu rozliczeniowego": "วันสิ้นสุดรอบบิล",
+    "Sprawdź daty okresu rozliczeniowego.": "โปรดตรวจสอบวันที่ของรอบบิล",
+    "Okres rozliczeniowy: {d}": "รอบบิล: {d}",
+    "Zużycie domu w okresie": "การใช้ไฟในบ้านช่วงรอบบิล",
+    "Koszt prądu w okresie": "ค่าไฟฟ้าในช่วงรอบบิล",
+    "Średni dzienny koszt w okresie": "ค่าใช้จ่ายเฉลี่ยต่อวันในช่วงรอบบิล"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

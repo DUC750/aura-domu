@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.84
+
+- PL: **Brak białego błyśnięcia przy odświeżaniu:** motyw (`dark` / `light`) jest nakładany od razu przy pierwszym rysowaniu karty i zapamiętywany lokalnie dla trybu automatycznego, więc odświeżenie w ciemnym motywie nie mruga już na biało.
+- EN: **No white flash on reload:** the theme (`dark` / `light`) is applied immediately on initial mount and cached locally for Auto mode, preventing a brief white flash when refreshing the dashboard in dark mode.
+- PL: **Okres rozliczeniowy w kosztach energii (#359):** w *Ustawieniach kosztów energii* można wskazać datę początku i końca okresu rozliczeniowego — zużycie, koszt i średni koszt dzienny liczą się wtedy dla wybranego zakresu zamiast miesiąca kalendarzowego.
+- EN: **Custom billing period in Energy costs (#359):** *Energy cost settings* now lets you pick a billing period start and end date so total consumption, cost and average daily cost are calculated for that range instead of the calendar month.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.83
 
 - PL: **Taryfy dynamiczne i „Tibber Price & Planning” (#357):** wykres cen prądu i statystyki dnia obsługują teraz `outlook_hours` (`price_mean` / `price_median`), a kafelek *Cena prądu* na *Energii* obsługuje `el_price`, kolorową plakietkę poziomu ceny (`el_level`), kierunek trendu (`el_trend`) oraz prognozę na najbliższe godziny (`el_outlook`).

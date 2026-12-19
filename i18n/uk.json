@@ -1839,7 +1839,14 @@
     "Spada": "Падає",
     "Stabilnie": "Стабільно",
     "Rośnie": "Зростає",
-    "Mocno rośnie": "Швидко зростає"
+    "Mocno rośnie": "Швидко зростає",
+    "Początek okresu rozliczeniowego": "Початок розрахункового періоду",
+    "Koniec okresu rozliczeniowego": "Кінець розрахункового періоду",
+    "Sprawdź daty okresu rozliczeniowego.": "Перевірте дати розрахункового періоду.",
+    "Okres rozliczeniowy: {d}": "Розрахунковий період: {d}",
+    "Zużycie domu w okresie": "Споживання дому за період",
+    "Koszt prądu w okresie": "Вартість енергії за період",
+    "Średni dzienny koszt w okresie": "Середня денна вартість за період"
   },
   "demo": {
     "Sufit": "Стельове світло",

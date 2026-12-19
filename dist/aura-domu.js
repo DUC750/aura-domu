@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.83
+// Aura domu — karta Home Assistanta · v0.19.84
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.83 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.84 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -1906,6 +1906,7 @@ const signalScenes = `
 let LANG = 'pl';
 const EN = {
   'Języki':'Languages',
+  'Początek okresu rozliczeniowego':'Billing period start','Koniec okresu rozliczeniowego':'Billing period end','Sprawdź daty okresu rozliczeniowego.':'Check the billing period dates.','Okres rozliczeniowy: {d}':'Billing period: {d}','Zużycie domu w okresie':'Home consumption in period','Koszt prądu w okresie':'Electricity cost in period','Średni dzienny koszt w okresie':'Average daily cost in period',
   'Bardzo tanio':'Very cheap','Bardzo drogo':'Very expensive','Trend':'Trend','Mocno spada':'Falling fast','Spada':'Falling','Stabilnie':'Stable','Rośnie':'Rising','Mocno rośnie':'Rising fast',
   'Zainstaluj':'Install',
   'Zainstalowany':'Installed',
@@ -2381,7 +2382,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"cs","name":"Čeština","filename":"language-cs-f93b6a5a9b488a17.json","checksum":"f93b6a5a9b488a17cb8f588d6d14e38cb002c0bb3cc48e9cdbe96de7dd33c449"},{"code":"da","name":"Dansk","filename":"language-da-e5091e99c172bfe1.json","checksum":"e5091e99c172bfe1bed8481842f2d44b4846c0b17dd56c18674ea86c1d73dddb"},{"code":"de","name":"Deutsch","filename":"language-de-9700d2daedba0cfa.json","checksum":"9700d2daedba0cfa42aa26c92bbcb9cb617d4c4fcc80cce239d7d38abc3d5f93"},{"code":"el","name":"Ελληνικά","filename":"language-el-d5d0ca63c98c8c43.json","checksum":"d5d0ca63c98c8c43e5fc8602724a967c5d0d91259e0ccf8607e7f37a7603ef3a"},{"code":"es","name":"Español","filename":"language-es-0ecf19654d42662e.json","checksum":"0ecf19654d42662ef898c9bcd5550d9e530ce6897a76ad2cb7790aaa44afa004"},{"code":"fr","name":"Français","filename":"language-fr-78195e58ce136db0.json","checksum":"78195e58ce136db0c5cda024f0c33840a45769316d79cc5ef1f4cf035953224c"},{"code":"hu","name":"Magyar","filename":"language-hu-f25ce2987173774c.json","checksum":"f25ce2987173774c68ce4633f7a3647b415ddbc4538986079f620feca307b941"},{"code":"it","name":"Italiano","filename":"language-it-cf01389f901a1c90.json","checksum":"cf01389f901a1c90b0dfe17f231b5ccd792c34cc18043ae88c07711fc2c152be"},{"code":"nl","name":"Nederlands","filename":"language-nl-caa0898ebbabcaa1.json","checksum":"caa0898ebbabcaa109e75f99e2524ea0a789c60e9ba416895a9f319d5db2fecf"},{"code":"pt","name":"Português","filename":"language-pt-4ae432543f832324.json","checksum":"4ae432543f83232417950fede15293b7cc8ce41d6c0c0e559da66aa7c3150f08"},{"code":"ro","name":"Română","filename":"language-ro-15e7f643808ea9f9.json","checksum":"15e7f643808ea9f91a6ed5900d6b966d57a08c8a4001036513e08e076e2354fd"},{"code":"ru","name":"Русский","filename":"language-ru-f976b4ca37ff9c06.json","checksum":"f976b4ca37ff9c0616faac34faf5d7a6d098749c6e592c507fadaf40f3a6d1a4"},{"code":"sk","name":"Slovenčina","filename":"language-sk-c8fa13a3457dc7e2.json","checksum":"c8fa13a3457dc7e2f04af424d26036420744902e28d8664947cd4b13e8306402"},{"code":"sv","name":"Svenska","filename":"language-sv-ef6f511bab2af291.json","checksum":"ef6f511bab2af291f4590e7319e9a0ba3e57a3c42283a3ddc4c6571b075b58b2"},{"code":"th","name":"ไทย","filename":"language-th-8b9eebd1d8fb21d4.json","checksum":"8b9eebd1d8fb21d46a5221ace15f5b077be87345598e385a2c2eb089ef670395"},{"code":"uk","name":"Українська","filename":"language-uk-b58316a49fbf4f33.json","checksum":"b58316a49fbf4f33f8e16ac445ad24a2561df52cdcdb82c4136c888ff3e6791d"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"cs","name":"Čeština","filename":"language-cs-64e07cd907887589.json","checksum":"64e07cd90788758939b97a1fa25767271edfd8e914fe1389353ebb4b2df7446d"},{"code":"da","name":"Dansk","filename":"language-da-bad70757fb50ea16.json","checksum":"bad70757fb50ea1624d26d9e4bec41499b6234f24a6ec56e6c2ba99298e71690"},{"code":"de","name":"Deutsch","filename":"language-de-4f4da5815389a1e3.json","checksum":"4f4da5815389a1e33afa35b6dd194e9b1844e84f31f3b90d2e1efe20f8ea0d1e"},{"code":"el","name":"Ελληνικά","filename":"language-el-17700c3bb8b02051.json","checksum":"17700c3bb8b02051e4791a4acfc2d97c06c9ed8221153d2866c303ae92ade223"},{"code":"es","name":"Español","filename":"language-es-403f4295f457dd21.json","checksum":"403f4295f457dd2192411c10988925b067488f9fbc023bb0b4b021f9f146309e"},{"code":"fr","name":"Français","filename":"language-fr-0cec09d1ea9103cc.json","checksum":"0cec09d1ea9103cc36723ab70ba0405007a95ac01c0cbfb8cf71d35595179da0"},{"code":"hu","name":"Magyar","filename":"language-hu-0b05f64c84e11863.json","checksum":"0b05f64c84e11863a5412f56c9deb3334644989d87e521fb4e400a1fb6ec0e2f"},{"code":"it","name":"Italiano","filename":"language-it-46f40fa8b08973ba.json","checksum":"46f40fa8b08973bab080b38dd7832dd2890f005a91855d632f42f0af678719f2"},{"code":"nl","name":"Nederlands","filename":"language-nl-4f43b45be7f8c18f.json","checksum":"4f43b45be7f8c18f8f8b04f84ae2b32e2ff5c9028f0c3c1f524a076d6c02a721"},{"code":"pt","name":"Português","filename":"language-pt-9bfd337b3a14cb34.json","checksum":"9bfd337b3a14cb34137cf8c05842bba0fe7d63b44d0f587bff884e555011fd0c"},{"code":"ro","name":"Română","filename":"language-ro-c6f702cc3fcfe9b6.json","checksum":"c6f702cc3fcfe9b670f49af469860c31e58cc376694c427d20d34970166f3342"},{"code":"ru","name":"Русский","filename":"language-ru-64dc4fb44b014ac5.json","checksum":"64dc4fb44b014ac5095f17b79ab34eee7e90f30c8fc3a5611dd6c4815832b02a"},{"code":"sk","name":"Slovenčina","filename":"language-sk-7e9bd30f1ae17776.json","checksum":"7e9bd30f1ae17776336151e5644626883b00df909a0e4863ecfb7209c05fc897"},{"code":"sv","name":"Svenska","filename":"language-sv-92f3bb68234a04ff.json","checksum":"92f3bb68234a04ff20f098f6a01a858e0f3f2fe16fba1a0cfe4f9a1c37e46cc9"},{"code":"th","name":"ไทย","filename":"language-th-59bbadb55fa32a4d.json","checksum":"59bbadb55fa32a4dbced361953f215b9bd5ef724c4a575e27f4c783e09acee07"},{"code":"uk","name":"Українська","filename":"language-uk-3f0491c7b5fef3f0.json","checksum":"3f0491c7b5fef3f0b2ce14c798006c212c23ba54c8f97491b62c5f97ae052dfb"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -5934,7 +5935,7 @@ class AuraDomu extends HTMLElement {
 
   mount() {
     this.closePlayer();
-    this.shadowRoot.innerHTML = `<style>${AURA_CSS}</style><main class="aura">
+    this.shadowRoot.innerHTML = `<style>${AURA_CSS}</style><main class="aura" data-theme="${this.resolveTheme()}">
       <div class="top-sentinel" aria-hidden="true"></div><header class="top"><button class="brand" data-go="home" aria-label="${T('Dom')}"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
         <circle cx="24" cy="27" r="6.5" fill="var(--hot)"/>
         <g fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -12966,7 +12967,9 @@ class AuraDomu extends HTMLElement {
       auto:{grid:!costStat(raw.grid) && raw.grid !== '' && Boolean(auto.grid),home:!costStat(raw.home) && raw.home !== '' && Boolean(auto.home),cost:!costStat(raw.cost) && raw.cost !== '' && Boolean(auto.cost)},
       devices:isObj(raw.devices) ? raw.devices : {},
       // początek naliczania po resecie (ms); przyszła albo zła wartość jest pomijana
-      since:Number.isFinite(Number(local?.since)) && Number(local.since) > 0 && Number(local.since) <= Date.now() ? Number(local.since) : null};
+      since:Number.isFinite(Number(local?.since)) && Number(local.since) > 0 && Number(local.since) <= Date.now() ? Number(local.since) : null,
+      bill_start:/^\d{4}-\d{2}-\d{2}$/.test(local?.bill_start || '') ? local.bill_start : '',
+      bill_end:/^\d{4}-\d{2}-\d{2}$/.test(local?.bill_end || '') ? local.bill_end : ''};
   }
   // reset: zapisujemy tylko chwilę startu, a koszty i zużycie od tej chwili liczy HA ze swoich statystyk
   setCostSince(value) {
@@ -12992,7 +12995,7 @@ class AuraDomu extends HTMLElement {
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem('aura-domu:energy-costs') || 'null'); } catch {}
     const keep = k => isObj(saved) && typeof saved[k] === 'string' ? (saved[k] === '' ? 'none' : saved[k]) : '';
-    const input = Object.fromEntries(['price','currency','grid','home','cost'].map(key=>[key,data.has(key) ? String(data.get(key) ?? '').trim() : keep(key)]));
+    const input = Object.fromEntries(['price','currency','grid','home','cost','bill_start','bill_end'].map(key=>[key,data.has(key) ? String(data.get(key) ?? '').trim() : keep(key)]));
     const fields = ['grid','home','cost'];
     const price = costNumber(input.price);
     // bez waluty w formularzu: waluta z Home Assistant (jedno pole mniej do wypełnienia)
@@ -13002,8 +13005,14 @@ class AuraDomu extends HTMLElement {
       this.toast(T('Sprawdź stawkę, walutę i identyfikatory statystyk.'));
       return;
     }
+    const dateOk = d => !d || /^\d{4}-\d{2}-\d{2}$/.test(d);
+    if (!dateOk(input.bill_start) || !dateOk(input.bill_end) || (input.bill_start && input.bill_end && input.bill_end < input.bill_start)) {
+      this.toast(T('Sprawdź daty okresu rozliczeniowego.'));
+      return;
+    }
     try {
-      localStorage.setItem('aura-domu:energy-costs',JSON.stringify({price,currency,...Object.fromEntries(fields.map(key=>[key,input[key] === 'none' ? '' : input[key] || null])),...(isObj(saved) && saved.since ? {since:saved.since} : {})}));
+      localStorage.setItem('aura-domu:energy-costs',JSON.stringify({price,currency,...Object.fromEntries(fields.map(key=>[key,input[key] === 'none' ? '' : input[key] || null])),...(input.bill_start ? {bill_start:input.bill_start} : {}),...(input.bill_end ? {bill_end:input.bill_end} : {}),...(isObj(saved) && saved.since ? {since:saved.since} : {})}));
+      this.energyCostData = null;
     } catch {
       this.toast(T('Nie udało się zapisać ustawień kosztów.'));
       return;
@@ -13056,8 +13065,8 @@ class AuraDomu extends HTMLElement {
     const unique = xs => [...new Set(xs.filter(Boolean))];
     const energy = unique([...plan.consumption.map(x=>x[0]),...(plan.gridImport || []),...plan.sources.filter(x=>x.price != null && x.currency).map(x=>x.energy)]);
     const costs = unique([...plan.sources.map(x=>x.id),...plan.devices.map(x=>x.id)]);
-    const since = plan.cfg?.since || null;
-    const day = this.dayKey(Date.now()), key = JSON.stringify([day,energy,costs,since]);
+    const since = plan.cfg?.since || null, billStart = plan.cfg?.bill_start || '', billEnd = plan.cfg?.bill_end || '';
+    const day = this.dayKey(Date.now()), key = JSON.stringify([day,energy,costs,since,billStart,billEnd]);
     const connection = hass.connection;
     const recent = this.energyCostData;
     if (recent?.key === key && recent.connection === connection && Date.now() - recent.at < 300000 ||
@@ -13089,6 +13098,14 @@ class AuraDomu extends HTMLElement {
             const yEnd = new Date(yStart); yEnd.setDate(yEnd.getDate() + 1);
             if (since && since >= yEnd.getTime()) return;
             span = {fixed_period:{start_time:new Date(since && since > yStart.getTime() ? since : yStart.getTime()).toISOString(),end_time:yEnd.toISOString()}};
+          } else if (period === 'month' && (billStart || billEnd)) {
+            const start = billStart ? new Date(`${billStart}T00:00:00`) : new Date();
+            if (!billStart) { start.setHours(0,0,0,0); start.setDate(1); }
+            const startMs = since && since > start.getTime() ? since : start.getTime();
+            const end = billEnd ? new Date(`${billEnd}T00:00:00`) : null;
+            if (end) end.setDate(end.getDate() + 1);
+            if (end && startMs >= end.getTime()) return;
+            span = {fixed_period:{start_time:new Date(startMs).toISOString(),...(end ? {end_time:end.toISOString()} : {})}};
           } else {
             // po resecie w tym dniu albo miesiącu: zmiana statystyki od chwili resetu, a nie od początku okresu
             const start = new Date(); start.setHours(0,0,0,0); if (period === 'month') start.setDate(1);
@@ -13133,10 +13150,15 @@ class AuraDomu extends HTMLElement {
     const currency = costCurrency(legacy?.attrs?.unit_of_measurement);
     const today = total('day') || (value != null && currency ? {value,currency,estimate:false} : null);
     const month = total('month');
-    const since = plan.cfg?.since, monthStart = new Date(); monthStart.setHours(0,0,0,0); monthStart.setDate(1);
-    const days = since && since > monthStart.getTime() ? this.dayDiff(this.dayKey(since)) * -1 + 1 : Number(day.slice(-2));
+    const since = plan.cfg?.since, billStart = plan.cfg?.bill_start || '', billEnd = plan.cfg?.bill_end || '';
+    const monthStart = new Date(); monthStart.setHours(0,0,0,0); monthStart.setDate(1);
+    const pStart = billStart ? new Date(`${billStart}T00:00:00`).getTime() : monthStart.getTime();
+    const startMs = since && since > pStart ? since : pStart;
+    const endDay = billEnd && billEnd < day ? billEnd : day;
+    const endMs = new Date(`${endDay}T00:00:00`).getTime();
+    const days = Math.max(1,Math.round((endMs - startMs) / 864e5) + 1);
     // koszt od operatora (np. Tauron eLicznik) spóźnia się 1–2 dni: „do wczoraj” nie liczy dzisiejszego dnia
-    const lag = this.prefs().energy.cost_lag === true ? 1 : 0, span = Math.max(1,days - lag);
+    const lag = this.prefs().energy.cost_lag === true && (!billEnd || billEnd >= day) ? 1 : 0, span = Math.max(1,days - lag);
     const mean = month ? {...month,value:month.value / span} : null;
     const kwh = period => {
       const readings = plan.consumption.map(([id,sign])=>{
@@ -13190,6 +13212,8 @@ class AuraDomu extends HTMLElement {
       ${pickStat('grid','Statystyka poboru z sieci',cand.energy)}
       ${pickStat('home','Statystyka zużycia domu',cand.energy)}
       ${pickStat('cost','Statystyka narastającego kosztu',cand.money)}
+      ${input('bill_start','Początek okresu rozliczeniowego','date')}
+      ${input('bill_end','Koniec okresu rozliczeniowego','date')}
       <button class="preset" type="submit">${T('Zapisz')}</button></form>
       <small>${T('Stała cena daje szacunek. Do taryf dynamicznych użyj statystyki kosztu z HA.')}</small>
       <div class="cost-reset"><p class="note-line">${escapeHTML(plan.cfg.since ? T('Liczone od: {d}',{d:`${this.f1Day(plan.cfg.since)} ${this.time(plan.cfg.since)}`}) : T('Liczone od początku dnia i miesiąca.'))}</p>
@@ -13210,9 +13234,12 @@ class AuraDomu extends HTMLElement {
     const item = (title,value)=>`<div><span>${T(title)}</span><b>${escapeHTML(value)}</b></div>`;
     const devices = result.devices.length ? `<h3>${T('Koszty urządzeń')}</h3><div class="device-rows">${result.devices.map(d=>
       `<div><span>${escapeHTML(d.name)}</span><b>${escapeHTML(`${T('Dziś')}: ${label(d.today)} · ${T('Miesiąc')}: ${label(d.month)}`)}</b></div>`).join('')}</div>` : '';
-    const sinceNote = plan.cfg.since ? `<p class="note-line cost-since">${escapeHTML(T('Liczone od: {d}',{d:`${this.f1Day(plan.cfg.since)} ${this.time(plan.cfg.since)}`}))}</p>` : '';
-    const rows = item('Całkowite zużycie domu dziś',energy(result.totalToday)) + item('Całkowite zużycie domu w miesiącu',energy(result.totalMonth))
-      + item('Koszt prądu dziś',label(result.today)) + item('Koszt prądu w miesiącu',label(result.month)) + item('Średni dzienny koszt w miesiącu',label(result.mean))
+    const customPeriod = Boolean(plan.cfg.bill_start || plan.cfg.bill_end);
+    const periodText = plan.cfg.bill_start && plan.cfg.bill_end ? `${plan.cfg.bill_start} – ${plan.cfg.bill_end}` : plan.cfg.bill_start ? `${plan.cfg.bill_start} – …` : `… – ${plan.cfg.bill_end}`;
+    const sinceNote = (plan.cfg.since ? `<p class="note-line cost-since">${escapeHTML(T('Liczone od: {d}',{d:`${this.f1Day(plan.cfg.since)} ${this.time(plan.cfg.since)}`}))}</p>` : '')
+      + (customPeriod ? `<p class="note-line cost-since">${escapeHTML(T('Okres rozliczeniowy: {d}',{d:periodText}))}</p>` : '');
+    const rows = item('Całkowite zużycie domu dziś',energy(result.totalToday)) + item(customPeriod ? 'Zużycie domu w okresie' : 'Całkowite zużycie domu w miesiącu',energy(result.totalMonth))
+      + item('Koszt prądu dziś',label(result.today)) + item(customPeriod ? 'Koszt prądu w okresie' : 'Koszt prądu w miesiącu',label(result.month)) + item(customPeriod ? 'Średni dzienny koszt w okresie' : 'Średni dzienny koszt w miesiącu',label(result.mean))
       + (result.forecast ? item('Prognoza rachunku',label(result.forecast)) : '');
     this.setHTML('#energy-cost-results',this.block('Koszty energii','bolt',
       `<article class="tile wide-tile"><div class="card-body">${sinceNote}<div class="device-rows">${rows}</div>${devices}
@@ -16273,7 +16300,21 @@ class AuraDomu extends HTMLElement {
   }
   // motyw: ręczny (jasny/ciemny) albo automatyczny wg wschodu i zachodu słońca (encja sun.sun z lokalizacji HA; bez niej 7–19)
   resolveTheme() {
-    return this.themeMode === 'auto' ? (this.isNight() ? 'dark' : 'light') : this.themeMode;
+    if (this.themeMode !== 'auto') {
+      try { localStorage.setItem('aura-domu:theme-resolved',this.themeMode); } catch {}
+      return this.themeMode;
+    }
+    const sun = this.row('sun.sun');
+    if (sun && available(sun)) {
+      const next = sun.state === 'below_horizon' ? 'dark' : 'light';
+      try { localStorage.setItem('aura-domu:theme-resolved',next); } catch {}
+      return next;
+    }
+    try {
+      const cached = localStorage.getItem('aura-domu:theme-resolved');
+      if (cached === 'dark' || cached === 'light') return cached;
+    } catch {}
+    return this.isNight() ? 'dark' : 'light';
   }
   subscribeForecast(w) {
     const conn = this._hass?.connection;
@@ -19325,7 +19366,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.83 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.84 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

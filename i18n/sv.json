@@ -1800,7 +1800,14 @@
     "Spada": "Faller",
     "Stabilnie": "Stabil",
     "Rośnie": "Stiger",
-    "Mocno rośnie": "Stiger snabbt"
+    "Mocno rośnie": "Stiger snabbt",
+    "Początek okresu rozliczeniowego": "Start på faktureringsperiod",
+    "Koniec okresu rozliczeniowego": "Slut på faktureringsperiod",
+    "Sprawdź daty okresu rozliczeniowego.": "Kontrollera datumen för faktureringsperioden.",
+    "Okres rozliczeniowy: {d}": "Faktureringsperiod: {d}",
+    "Zużycie domu w okresie": "Husets förbrukning i perioden",
+    "Koszt prądu w okresie": "Elkostnad i perioden",
+    "Średni dzienny koszt w okresie": "Genomsnittlig dagskostnad i perioden"
   },
   "countries": {
     "Australia": "Australien",

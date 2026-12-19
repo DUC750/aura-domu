@@ -1835,7 +1835,14 @@
     "Spada": "En baisse",
     "Stabilnie": "Stable",
     "Rośnie": "En hausse",
-    "Mocno rośnie": "Hausse rapide"
+    "Mocno rośnie": "Hausse rapide",
+    "Początek okresu rozliczeniowego": "Début de la période de facturation",
+    "Koniec okresu rozliczeniowego": "Fin de la période de facturation",
+    "Sprawdź daty okresu rozliczeniowego.": "Vérifiez les dates de la période de facturation.",
+    "Okres rozliczeniowy: {d}": "Période de facturation : {d}",
+    "Zużycie domu w okresie": "Consommation du foyer sur la période",
+    "Koszt prądu w okresie": "Coût de l’électricité sur la période",
+    "Średni dzienny koszt w okresie": "Coût journalier moyen sur la période"
   },
   "demo": {
     "Sufit": "Plafonnier",

@@ -1839,7 +1839,14 @@
     "Spada": "Klesá",
     "Stabilnie": "Stabilní",
     "Rośnie": "Roste",
-    "Mocno rośnie": "Rychle roste"
+    "Mocno rośnie": "Rychle roste",
+    "Początek okresu rozliczeniowego": "Začátek zúčtovacího období",
+    "Koniec okresu rozliczeniowego": "Konec zúčtovacího období",
+    "Sprawdź daty okresu rozliczeniowego.": "Zkontrolujte data zúčtovacího období.",
+    "Okres rozliczeniowy: {d}": "Zúčtovací období: {d}",
+    "Zużycie domu w okresie": "Spotřeba domu za období",
+    "Koszt prądu w okresie": "Cena elektřiny za období",
+    "Średni dzienny koszt w okresie": "Průměrná denní cena za období"
   },
   "demo": {
     "Sufit": "Stropní světlo",

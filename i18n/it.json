@@ -1835,7 +1835,14 @@
     "Spada": "In calo",
     "Stabilnie": "Stabile",
     "Rośnie": "In aumento",
-    "Mocno rośnie": "Sale rapidamente"
+    "Mocno rośnie": "Sale rapidamente",
+    "Początek okresu rozliczeniowego": "Inizio periodo di fatturazione",
+    "Koniec okresu rozliczeniowego": "Fine periodo di fatturazione",
+    "Sprawdź daty okresu rozliczeniowego.": "Controlla le date del periodo di fatturazione.",
+    "Okres rozliczeniowy: {d}": "Periodo di fatturazione: {d}",
+    "Zużycie domu w okresie": "Consumo casa nel periodo",
+    "Koszt prądu w okresie": "Costo elettrico nel periodo",
+    "Średni dzienny koszt w okresie": "Costo medio giornaliero nel periodo"
   },
   "demo": {
     "Sufit": "Plafoniera",

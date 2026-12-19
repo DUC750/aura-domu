@@ -4,9 +4,9 @@ import assert from 'node:assert/strict';
 import {cardWith} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
-const withSun = (state, mode = 'auto') => {
+const withSun = (state, mode = 'auto', storage) => {
   const entities = state == null ? [] : [{id:'sun.sun', name:'Sun', state}];
-  const c = cardWith(makeHass({entities}), {});
+  const c = cardWith(makeHass({entities}), {}, storage ? {storage} : undefined);
   c.themeMode = mode;
   return c;
 };
@@ -52,4 +52,16 @@ test('Ustawienia pokazują przycisk Automatyczny (bez „Jak w systemie”) i op
   assert.match(html, /data-act="theme-mode" data-mode="auto" aria-pressed="true"[^>]*>.*Automatyczny/);
   assert.match(html, /Automatyczny motyw: jasny od wschodu słońca, ciemny po zachodzie\./);
   assert.doesNotMatch(html, /Jak w systemie/);
+});
+
+test('odświeżenie w trybie auto pamięta ostatni motyw przed wczytaniem sun.sun (bez białego błyśnięcia)', () => {
+  const storage = new Map();
+  const c1 = withSun('below_horizon', 'auto', storage);
+  assert.equal(c1.resolveTheme(), 'dark');
+  assert.equal(storage.get('aura-domu:theme-resolved'), 'dark');
+
+  // Nowa instancja przed przyjściem sun.sun (nawet o godzinie dziennej 12:00) startuje od razu w dark
+  const c2 = withSun(null, 'auto', storage);
+  c2.hour = () => 12;
+  assert.equal(c2.resolveTheme(), 'dark');
 });

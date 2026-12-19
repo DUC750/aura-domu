@@ -1835,7 +1835,14 @@
     "Spada": "Πέφτει",
     "Stabilnie": "Σταθερή",
     "Rośnie": "Ανεβαίνει",
-    "Mocno rośnie": "Ανεβαίνει γρήγορα"
+    "Mocno rośnie": "Ανεβαίνει γρήγορα",
+    "Początek okresu rozliczeniowego": "Έναρξη περιόδου χρέωσης",
+    "Koniec okresu rozliczeniowego": "Λήξη περιόδου χρέωσης",
+    "Sprawdź daty okresu rozliczeniowego.": "Ελέγξτε τις ημερομηνίες της περιόδου χρέωσης.",
+    "Okres rozliczeniowy: {d}": "Περίοδος χρέωσης: {d}",
+    "Zużycie domu w okresie": "Κατανάλωση σπιτιού στην περίοδο",
+    "Koszt prądu w okresie": "Κόστος ρεύματος στην περίοδο",
+    "Średni dzienny koszt w okresie": "Μέσο ημερήσιο κόστος στην περίοδο"
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

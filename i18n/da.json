@@ -1835,7 +1835,14 @@
     "Spada": "Falder",
     "Stabilnie": "Stabil",
     "Rośnie": "Stiger",
-    "Mocno rośnie": "Stiger hurtigt"
+    "Mocno rośnie": "Stiger hurtigt",
+    "Początek okresu rozliczeniowego": "Start på afregningsperiode",
+    "Koniec okresu rozliczeniowego": "Slut på afregningsperiode",
+    "Sprawdź daty okresu rozliczeniowego.": "Kontrollér datoerne for afregningsperioden.",
+    "Okres rozliczeniowy: {d}": "Afregningsperiode: {d}",
+    "Zużycie domu w okresie": "Husets forbrug i perioden",
+    "Koszt prądu w okresie": "Eludgift i perioden",
+    "Średni dzienny koszt w okresie": "Gennemsnitlig daglig udgift i perioden"
   },
   "demo": {
     "Sufit": "Loftlys",
