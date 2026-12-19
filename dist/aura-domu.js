@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.82
+// Aura domu — karta Home Assistanta · v0.19.83
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.82 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.83 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -422,6 +422,11 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .price-col{position:relative;flex:1;height:100%}
 .price-bar{position:absolute;left:14%;right:14%;border-radius:7px;min-height:3px}
 .price-bar.cheap{background:#8aab9b}.price-bar.normal{background:#d1ad8a}.price-bar.dear{background:#c98a84}
+.price-level{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;width:fit-content}
+.price-level::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.price-level.cheap{color:#8aab9b;background:color-mix(in srgb,#8aab9b 16%,transparent)}
+.price-level.normal{color:#d1ad8a;background:color-mix(in srgb,#d1ad8a 16%,transparent)}
+.price-level.dear{color:#c98a84;background:color-mix(in srgb,#c98a84 16%,transparent)}
 .price-col:hover .price-bar{filter:brightness(1.06)}
 .price-base{position:absolute;left:0;right:0;border-top:1.5px solid var(--edge,rgba(128,128,128,.35))}
 .price-now-line{position:absolute;top:-8px;bottom:0;border-left:2px dashed var(--ink);opacity:.75}
@@ -1901,6 +1906,7 @@ const signalScenes = `
 let LANG = 'pl';
 const EN = {
   'Języki':'Languages',
+  'Bardzo tanio':'Very cheap','Bardzo drogo':'Very expensive','Trend':'Trend','Mocno spada':'Falling fast','Spada':'Falling','Stabilnie':'Stable','Rośnie':'Rising','Mocno rośnie':'Rising fast',
   'Zainstaluj':'Install',
   'Zainstalowany':'Installed',
   'Niezainstalowany':'Not installed',
@@ -2375,7 +2381,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"cs","name":"Čeština","filename":"language-cs-4df03a842255b735.json","checksum":"4df03a842255b735ae23ce27e16ba9f86ae2c5d6a86562f832bbd098bcde958e"},{"code":"da","name":"Dansk","filename":"language-da-7ce383dcc4bb6a88.json","checksum":"7ce383dcc4bb6a8800b61a7edee15ccb9214b93e216b1ccadda182c12e061579"},{"code":"de","name":"Deutsch","filename":"language-de-6b74efe978eeb533.json","checksum":"6b74efe978eeb533f4b5a7fbdee08bfb518331467b01315f9649e1076241c9f5"},{"code":"el","name":"Ελληνικά","filename":"language-el-1b08a700a4015a89.json","checksum":"1b08a700a4015a8918288c3502a7101eaf831a411c0bf51dd7e2fa5446c7b655"},{"code":"es","name":"Español","filename":"language-es-a74948ec08891206.json","checksum":"a74948ec0889120656df203442b1322fdba63dabf1f1da4561eeccbd4d3d50d2"},{"code":"fr","name":"Français","filename":"language-fr-4d281cad94f71f54.json","checksum":"4d281cad94f71f54d9737bd420acde31477f2b796244f4668459c703b0719e67"},{"code":"hu","name":"Magyar","filename":"language-hu-0330b669862e7c94.json","checksum":"0330b669862e7c9448a079cee486171d56f4147fbb7581533257cbc22df86f75"},{"code":"it","name":"Italiano","filename":"language-it-d149a81ea5b6d7f5.json","checksum":"d149a81ea5b6d7f506dc58376af4161c2e0cfbb708ef697b2c087088cca41a7e"},{"code":"nl","name":"Nederlands","filename":"language-nl-7bae35216e5df527.json","checksum":"7bae35216e5df527acef68793f898beee2b89d5eb6abcce154b69552f90b219b"},{"code":"pt","name":"Português","filename":"language-pt-a5a2fce9716449e2.json","checksum":"a5a2fce9716449e2f3ba9b57ccd9ff5cfe3b6e9f10c67e671e8020d30295c6c5"},{"code":"ro","name":"Română","filename":"language-ro-3707f1633ab27802.json","checksum":"3707f1633ab2780292a93ea6b902b92b9ce0909bff5ebfa1884f2f963e277e85"},{"code":"ru","name":"Русский","filename":"language-ru-70b490b627083af7.json","checksum":"70b490b627083af7739a40c112b162a54f092bb04dbf887ebdb617ffc155636a"},{"code":"sk","name":"Slovenčina","filename":"language-sk-5980a6360ef48623.json","checksum":"5980a6360ef48623df2e9f3c8f00e45588f3235c90ca82e4e5b8f4e1916a0d20"},{"code":"sv","name":"Svenska","filename":"language-sv-3b311963aa412693.json","checksum":"3b311963aa4126934e18cac964bb1cd1c9c0606904d65ea25fbd3225efca876f"},{"code":"th","name":"ไทย","filename":"language-th-ef6347ba595c9ad5.json","checksum":"ef6347ba595c9ad5ce535ece2bc448d45a12f2189488f88da0e41f0176f6389f"},{"code":"uk","name":"Українська","filename":"language-uk-a6d1e6166250c9ca.json","checksum":"a6d1e6166250c9ca88ec5cafaa9afa851fb112fd368ee15a693dd42f83c33ae0"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"cs","name":"Čeština","filename":"language-cs-f93b6a5a9b488a17.json","checksum":"f93b6a5a9b488a17cb8f588d6d14e38cb002c0bb3cc48e9cdbe96de7dd33c449"},{"code":"da","name":"Dansk","filename":"language-da-e5091e99c172bfe1.json","checksum":"e5091e99c172bfe1bed8481842f2d44b4846c0b17dd56c18674ea86c1d73dddb"},{"code":"de","name":"Deutsch","filename":"language-de-9700d2daedba0cfa.json","checksum":"9700d2daedba0cfa42aa26c92bbcb9cb617d4c4fcc80cce239d7d38abc3d5f93"},{"code":"el","name":"Ελληνικά","filename":"language-el-d5d0ca63c98c8c43.json","checksum":"d5d0ca63c98c8c43e5fc8602724a967c5d0d91259e0ccf8607e7f37a7603ef3a"},{"code":"es","name":"Español","filename":"language-es-0ecf19654d42662e.json","checksum":"0ecf19654d42662ef898c9bcd5550d9e530ce6897a76ad2cb7790aaa44afa004"},{"code":"fr","name":"Français","filename":"language-fr-78195e58ce136db0.json","checksum":"78195e58ce136db0c5cda024f0c33840a45769316d79cc5ef1f4cf035953224c"},{"code":"hu","name":"Magyar","filename":"language-hu-f25ce2987173774c.json","checksum":"f25ce2987173774c68ce4633f7a3647b415ddbc4538986079f620feca307b941"},{"code":"it","name":"Italiano","filename":"language-it-cf01389f901a1c90.json","checksum":"cf01389f901a1c90b0dfe17f231b5ccd792c34cc18043ae88c07711fc2c152be"},{"code":"nl","name":"Nederlands","filename":"language-nl-caa0898ebbabcaa1.json","checksum":"caa0898ebbabcaa109e75f99e2524ea0a789c60e9ba416895a9f319d5db2fecf"},{"code":"pt","name":"Português","filename":"language-pt-4ae432543f832324.json","checksum":"4ae432543f83232417950fede15293b7cc8ce41d6c0c0e559da66aa7c3150f08"},{"code":"ro","name":"Română","filename":"language-ro-15e7f643808ea9f9.json","checksum":"15e7f643808ea9f91a6ed5900d6b966d57a08c8a4001036513e08e076e2354fd"},{"code":"ru","name":"Русский","filename":"language-ru-f976b4ca37ff9c06.json","checksum":"f976b4ca37ff9c0616faac34faf5d7a6d098749c6e592c507fadaf40f3a6d1a4"},{"code":"sk","name":"Slovenčina","filename":"language-sk-c8fa13a3457dc7e2.json","checksum":"c8fa13a3457dc7e2f04af424d26036420744902e28d8664947cd4b13e8306402"},{"code":"sv","name":"Svenska","filename":"language-sv-ef6f511bab2af291.json","checksum":"ef6f511bab2af291f4590e7319e9a0ba3e57a3c42283a3ddc4c6571b075b58b2"},{"code":"th","name":"ไทย","filename":"language-th-8b9eebd1d8fb21d4.json","checksum":"8b9eebd1d8fb21d46a5221ace15f5b077be87345598e385a2c2eb089ef670395"},{"code":"uk","name":"Українська","filename":"language-uk-b58316a49fbf4f33.json","checksum":"b58316a49fbf4f33f8e16ac445ad24a2561df52cdcdb82c4136c888ff3e6791d"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -13502,13 +13508,20 @@ class AuraDomu extends HTMLElement {
         const zeroAtNight = this.config?.energy_page?.solar_zero_at_night;
         const prefZero = this.prefs().energy?.solar_zero_at_night === true;
         if ((prefZero || Array.isArray(zeroAtNight) && zeroAtNight.length) && this._hass?.connected !== false && this.row('sun.sun')?.state === 'below_horizon') {
+          let solarNightSum = 0;
           const knownAtNight = solarAll.every((value,i)=>{
-            if (value != null) return true;
-            const id = solarSources[i].power?.rate, row = this.row(id);
-            return prefZero ? Boolean(row) && !available(row) : zeroAtNight.includes(id) && row?.state === 'unavailable';
+            if (value != null) { solarNightSum += value; return true; }
+            const p = solarSources[i].power;
+            if (Array.isArray(p?.sum)) {
+              if (!prefZero || !p.sum.length || !p.sum.every(id=>Boolean(this.row(id)))) return false;
+              solarNightSum += p.sum.reduce((s,id)=>s + (this.watts(id) ?? 0),0);
+              return true;
+            }
+            const id = p?.rate, row = this.row(id);
+            return prefZero ? Boolean(row) && this.watts(id) == null : zeroAtNight.includes(id) && row?.state === 'unavailable';
           });
           if (knownAtNight) {
-            const estimate = grid + solarAll.reduce((sum,value)=>sum + (value ?? 0),0) + (battery || 0);
+            const estimate = grid + solarNightSum + (battery || 0);
             if (Number.isFinite(estimate) && estimate >= 0) home = estimate;
           }
         }
@@ -13884,7 +13897,7 @@ class AuraDomu extends HTMLElement {
   priceSlots(row) {
     if (!row || !isObj(row.attrs)) return [];
     const a = row.attrs, list = key => Array.isArray(a[key]) ? a[key] : [];
-    const START = ['start','start_time','startsAt','time','hour','from','datetime'], END = ['end','end_time','endsAt','till','to'], VAL = ['value','price','value_inc_vat','per_kwh','total','price_inc_vat'];
+    const START = ['start','start_time','startsAt','time','hour','from','datetime'], END = ['end','end_time','endsAt','till','to'], VAL = ['value','price','value_inc_vat','per_kwh','total','price_inc_vat','price_mean','price_median'];
     const pick = (o,keys) => keys.map(k=>o[k]).find(v=>v != null);
     const parse = items => items.filter(isObj).map(o=>{
       const t = Date.parse(pick(o,START)), e = Date.parse(pick(o,END) ?? ''), v = Number(pick(o,VAL));
@@ -13896,6 +13909,7 @@ class AuraDomu extends HTMLElement {
     // Ostrom (#183): prices jako słownik {czas ISO: cena}
     if (!slots.length && isObj(a.prices)) slots = parse(Object.entries(a.prices).map(([time,price])=>({time,price: typeof price === 'number' ? price : null})));
     if (!slots.length) slots = parse(list('forecasts'));
+    if (!slots.length) slots = parse(list('outlook_hours'));
     if (!slots.length && list('rates').length) {
       slots = parse(list('rates'));
       // Octopus: wybrane zdarzenie bieżącego dnia; jutro z bliźniaczego …_next_day_rates (i odwrotnie)
@@ -14010,8 +14024,17 @@ class AuraDomu extends HTMLElement {
     const r = key => this.row(e[key]);
     const energy = this.powerRow(rows);
     const tariffs = [...new Set(this.energyGridCosts().map(flow=>flow.entity_energy_price).filter(Boolean))];
-    const price = r('el_rate') || this.row(this.config?.price_entity) || (tariffs.length === 1 ? this.row(tariffs[0]) : null);
+    const price = r('el_rate') || r('el_price') || this.row(this.config?.price_entity) || (tariffs.length === 1 ? this.row(tariffs[0]) : null);
     const rate = this.energyRate(price), next = this.energyRate(r('el_next')), stats = price ? this.priceDayStats(price) : null;
+    const levelRow = r('el_level'), trendRow = r('el_trend'), outlookRow = r('el_outlook');
+    const PRICE_LEVELS = {very_cheap:['Bardzo tanio','cheap'],cheap:['tanio','cheap'],normal:['normalnie','normal'],expensive:['drogo','dear'],very_expensive:['Bardzo drogo','dear']};
+    const PRICE_TRENDS = {strongly_falling:'↘ ' + T('Mocno spada'),falling:'↘ ' + T('Spada'),stable:'→ ' + T('Stabilnie'),rising:'↗ ' + T('Rośnie'),strongly_rising:'↗ ' + T('Mocno rośnie')};
+    const levelMeta = available(levelRow) ? PRICE_LEVELS[String(levelRow.state ?? '').trim().toLowerCase()] : null;
+    const levelBadge = available(levelRow) ? `<span class="price-level ${levelMeta ? levelMeta[1] : 'normal'}">${escapeHTML(levelMeta ? cap(T(levelMeta[0])) : this.stateText(levelRow))}</span>` : '';
+    const trendText = available(trendRow) ? (PRICE_TRENDS[String(trendRow.state ?? '').trim().toLowerCase()] || this.stateText(trendRow)) : null;
+    const outlookAvgKey = available(outlookRow) ? Object.keys(outlookRow.attrs || {}).find(k=>/^next_\d+h_avg$/.test(k) && Number.isFinite(Number(outlookRow.attrs[k]))) : null;
+    const outlookTrend = available(outlookRow) ? (PRICE_TRENDS[String(outlookRow.state ?? '').trim().toLowerCase()] || this.stateText(outlookRow)) : null;
+    const outlookText = outlookRow && available(outlookRow) ? (outlookAvgKey && price ? `${this.priceFormat(price)(Number(outlookRow.attrs[outlookAvgKey]))}${outlookTrend ? ` · ${outlookTrend}` : ''}` : outlookTrend) : null;
     const withTime = (v,t) => v == null ? null : t ? `${v} · ${this.when(t)}` : v;
     const tile = (glyph,label,value,lines,active = false,extra = '',artwork = '') => `<article class="tile${active ? ' active' : ''}"><span class="label">${icon(glyph)}${escapeHTML(T(label))}</span><div class="card-body"><span class="big-value">${escapeHTML(value)}</span>${extra}${lines.filter(Boolean).length ? `<div class="device-rows">${lines.filter(Boolean).map(([k,v])=>`<div><span>${escapeHTML(T(k))}</span><b>${escapeHTML(v)}</b></div>`).join('')}</div>` : ''}</div>${artwork}</article>`;
     const val = key => r(key) ? this.stateText(r(key)) : null;
@@ -14026,8 +14049,9 @@ class AuraDomu extends HTMLElement {
       energy && this.energyNow()?.home == null && {key:'eng:power',label:T('Moc teraz'),html:tile('bolt','Moc teraz',available(energy) ? this.stateText(energy) : '—',[],available(energy),this.spark())},
       r('el_today') && {key:'eng:el_today',label:T('Prąd dziś'),html:tile('power','Prąd dziś',val('el_today'),[r('el_cost') && ['Koszt',money(r('el_cost'))],r('el_yday_cost') && ['Wczoraj',money(r('el_yday_cost'))],r('el_standing') && ['Opłata stała',money(r('el_standing'))]])},
       price && {key:'eng:price',label:T('Cena prądu'),html:tile('spark','Cena prądu',rate?.text ?? '—',[next && ['Następna',next.text],
+        trendText && ['Trend',trendText],outlookText && ['Najbliższe godziny',outlookText],
         stats?.min && ['Najniższa cena',withTime(stats.min,stats.minAt)],stats?.max && ['Najwyższa cena',withTime(stats.max,stats.maxAt)],stats?.avg && ['Średnia cena',stats.avg],
-        r('cheap_heating') && ['Tanie grzanie',this.stateText(r('cheap_heating'))]],false,stats ? `<small class="note-line price-tile-now">${escapeHTML(T('Teraz'))}</small>` : '')},
+        r('cheap_heating') && ['Tanie grzanie',this.stateText(r('cheap_heating'))]],false,`${levelBadge}${stats ? `<small class="note-line price-tile-now">${escapeHTML(T('Teraz'))}</small>` : ''}`)},
       (()=>{ const peak = this.peakTile(); return peak && {key:'eng:peak',label:T('Szczyt mocy'),html:peak}; })(),
       (()=>{ const pv = this.pvForecastTile(); return pv && {key:'eng:pv_forecast',label:T('Prognoza PV'),html:pv}; })(),
       (r('gas_today_kwh') || r('gas_today_m3')) && (()=>{ const k = r('gas_today_kwh') ? 'gas_today_kwh' : 'gas_today_m3', row = r(k), v = val(k); return {key:'eng:gas_kwh',label:T('Gaz dziś'),html:tile('fire','Gaz dziś',v,[r('gas_today_kwh') && r('gas_today_m3') && ['Objętość',val('gas_today_m3')],r('gas_cost') && ['Koszt',money(r('gas_cost'))],r('gas_rate') && ['Stawka',this.energyRate(r('gas_rate'))?.text ?? '—']],false,!available(row) || v === '—' ? `<small class="note-line">${escapeHTML(T('Brak odczytu ze źródła gazu'))}</small>` : '',drawing('gas'))}; })(),
@@ -19301,7 +19325,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.82 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.83 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

@@ -1831,7 +1831,15 @@
     "Pobór z sieci": "Споживання з мережі",
     "Skrót do pulpitu HA": "Ярлик панелі HA",
     "Ukryj nagłówek": "Приховати заголовок",
-    "Pokaż nagłówek": "Показати заголовок"
+    "Pokaż nagłówek": "Показати заголовок",
+    "Bardzo tanio": "Дуже дешево",
+    "Bardzo drogo": "Дуже дорого",
+    "Trend": "Тренд",
+    "Mocno spada": "Швидко падає",
+    "Spada": "Падає",
+    "Stabilnie": "Стабільно",
+    "Rośnie": "Зростає",
+    "Mocno rośnie": "Швидко зростає"
   },
   "demo": {
     "Sufit": "Стельове світло",

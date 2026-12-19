@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.82
+// Aura domu — karta Home Assistanta · v0.19.83
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.82 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.83 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -422,6 +422,11 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .price-col{position:relative;flex:1;height:100%}
 .price-bar{position:absolute;left:14%;right:14%;border-radius:7px;min-height:3px}
 .price-bar.cheap{background:#8aab9b}.price-bar.normal{background:#d1ad8a}.price-bar.dear{background:#c98a84}
+.price-level{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;width:fit-content}
+.price-level::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.price-level.cheap{color:#8aab9b;background:color-mix(in srgb,#8aab9b 16%,transparent)}
+.price-level.normal{color:#d1ad8a;background:color-mix(in srgb,#d1ad8a 16%,transparent)}
+.price-level.dear{color:#c98a84;background:color-mix(in srgb,#c98a84 16%,transparent)}
 .price-col:hover .price-bar{filter:brightness(1.06)}
 .price-base{position:absolute;left:0;right:0;border-top:1.5px solid var(--edge,rgba(128,128,128,.35))}
 .price-now-line{position:absolute;top:-8px;bottom:0;border-left:2px dashed var(--ink);opacity:.75}
@@ -1901,6 +1906,7 @@ const signalScenes = `
 let LANG = 'pl';
 const EN = {
   'Języki':'Languages',
+  'Bardzo tanio':'Very cheap','Bardzo drogo':'Very expensive','Trend':'Trend','Mocno spada':'Falling fast','Spada':'Falling','Stabilnie':'Stable','Rośnie':'Rising','Mocno rośnie':'Rising fast',
   'Zainstaluj':'Install',
   'Zainstalowany':'Installed',
   'Niezainstalowany':'Not installed',
@@ -13501,13 +13507,20 @@ class AuraDomu extends HTMLElement {
         const zeroAtNight = this.config?.energy_page?.solar_zero_at_night;
         const prefZero = this.prefs().energy?.solar_zero_at_night === true;
         if ((prefZero || Array.isArray(zeroAtNight) && zeroAtNight.length) && this._hass?.connected !== false && this.row('sun.sun')?.state === 'below_horizon') {
+          let solarNightSum = 0;
           const knownAtNight = solarAll.every((value,i)=>{
-            if (value != null) return true;
-            const id = solarSources[i].power?.rate, row = this.row(id);
-            return prefZero ? Boolean(row) && !available(row) : zeroAtNight.includes(id) && row?.state === 'unavailable';
+            if (value != null) { solarNightSum += value; return true; }
+            const p = solarSources[i].power;
+            if (Array.isArray(p?.sum)) {
+              if (!prefZero || !p.sum.length || !p.sum.every(id=>Boolean(this.row(id)))) return false;
+              solarNightSum += p.sum.reduce((s,id)=>s + (this.watts(id) ?? 0),0);
+              return true;
+            }
+            const id = p?.rate, row = this.row(id);
+            return prefZero ? Boolean(row) && this.watts(id) == null : zeroAtNight.includes(id) && row?.state === 'unavailable';
           });
           if (knownAtNight) {
-            const estimate = grid + solarAll.reduce((sum,value)=>sum + (value ?? 0),0) + (battery || 0);
+            const estimate = grid + solarNightSum + (battery || 0);
             if (Number.isFinite(estimate) && estimate >= 0) home = estimate;
           }
         }
@@ -13883,7 +13896,7 @@ class AuraDomu extends HTMLElement {
   priceSlots(row) {
     if (!row || !isObj(row.attrs)) return [];
     const a = row.attrs, list = key => Array.isArray(a[key]) ? a[key] : [];
-    const START = ['start','start_time','startsAt','time','hour','from','datetime'], END = ['end','end_time','endsAt','till','to'], VAL = ['value','price','value_inc_vat','per_kwh','total','price_inc_vat'];
+    const START = ['start','start_time','startsAt','time','hour','from','datetime'], END = ['end','end_time','endsAt','till','to'], VAL = ['value','price','value_inc_vat','per_kwh','total','price_inc_vat','price_mean','price_median'];
     const pick = (o,keys) => keys.map(k=>o[k]).find(v=>v != null);
     const parse = items => items.filter(isObj).map(o=>{
       const t = Date.parse(pick(o,START)), e = Date.parse(pick(o,END) ?? ''), v = Number(pick(o,VAL));
@@ -13895,6 +13908,7 @@ class AuraDomu extends HTMLElement {
     // Ostrom (#183): prices jako słownik {czas ISO: cena}
     if (!slots.length && isObj(a.prices)) slots = parse(Object.entries(a.prices).map(([time,price])=>({time,price: typeof price === 'number' ? price : null})));
     if (!slots.length) slots = parse(list('forecasts'));
+    if (!slots.length) slots = parse(list('outlook_hours'));
     if (!slots.length && list('rates').length) {
       slots = parse(list('rates'));
       // Octopus: wybrane zdarzenie bieżącego dnia; jutro z bliźniaczego …_next_day_rates (i odwrotnie)
@@ -14009,8 +14023,17 @@ class AuraDomu extends HTMLElement {
     const r = key => this.row(e[key]);
     const energy = this.powerRow(rows);
     const tariffs = [...new Set(this.energyGridCosts().map(flow=>flow.entity_energy_price).filter(Boolean))];
-    const price = r('el_rate') || this.row(this.config?.price_entity) || (tariffs.length === 1 ? this.row(tariffs[0]) : null);
+    const price = r('el_rate') || r('el_price') || this.row(this.config?.price_entity) || (tariffs.length === 1 ? this.row(tariffs[0]) : null);
     const rate = this.energyRate(price), next = this.energyRate(r('el_next')), stats = price ? this.priceDayStats(price) : null;
+    const levelRow = r('el_level'), trendRow = r('el_trend'), outlookRow = r('el_outlook');
+    const PRICE_LEVELS = {very_cheap:['Bardzo tanio','cheap'],cheap:['tanio','cheap'],normal:['normalnie','normal'],expensive:['drogo','dear'],very_expensive:['Bardzo drogo','dear']};
+    const PRICE_TRENDS = {strongly_falling:'↘ ' + T('Mocno spada'),falling:'↘ ' + T('Spada'),stable:'→ ' + T('Stabilnie'),rising:'↗ ' + T('Rośnie'),strongly_rising:'↗ ' + T('Mocno rośnie')};
+    const levelMeta = available(levelRow) ? PRICE_LEVELS[String(levelRow.state ?? '').trim().toLowerCase()] : null;
+    const levelBadge = available(levelRow) ? `<span class="price-level ${levelMeta ? levelMeta[1] : 'normal'}">${escapeHTML(levelMeta ? cap(T(levelMeta[0])) : this.stateText(levelRow))}</span>` : '';
+    const trendText = available(trendRow) ? (PRICE_TRENDS[String(trendRow.state ?? '').trim().toLowerCase()] || this.stateText(trendRow)) : null;
+    const outlookAvgKey = available(outlookRow) ? Object.keys(outlookRow.attrs || {}).find(k=>/^next_\d+h_avg$/.test(k) && Number.isFinite(Number(outlookRow.attrs[k]))) : null;
+    const outlookTrend = available(outlookRow) ? (PRICE_TRENDS[String(outlookRow.state ?? '').trim().toLowerCase()] || this.stateText(outlookRow)) : null;
+    const outlookText = outlookRow && available(outlookRow) ? (outlookAvgKey && price ? `${this.priceFormat(price)(Number(outlookRow.attrs[outlookAvgKey]))}${outlookTrend ? ` · ${outlookTrend}` : ''}` : outlookTrend) : null;
     const withTime = (v,t) => v == null ? null : t ? `${v} · ${this.when(t)}` : v;
     const tile = (glyph,label,value,lines,active = false,extra = '',artwork = '') => `<article class="tile${active ? ' active' : ''}"><span class="label">${icon(glyph)}${escapeHTML(T(label))}</span><div class="card-body"><span class="big-value">${escapeHTML(value)}</span>${extra}${lines.filter(Boolean).length ? `<div class="device-rows">${lines.filter(Boolean).map(([k,v])=>`<div><span>${escapeHTML(T(k))}</span><b>${escapeHTML(v)}</b></div>`).join('')}</div>` : ''}</div>${artwork}</article>`;
     const val = key => r(key) ? this.stateText(r(key)) : null;
@@ -14025,8 +14048,9 @@ class AuraDomu extends HTMLElement {
       energy && this.energyNow()?.home == null && {key:'eng:power',label:T('Moc teraz'),html:tile('bolt','Moc teraz',available(energy) ? this.stateText(energy) : '—',[],available(energy),this.spark())},
       r('el_today') && {key:'eng:el_today',label:T('Prąd dziś'),html:tile('power','Prąd dziś',val('el_today'),[r('el_cost') && ['Koszt',money(r('el_cost'))],r('el_yday_cost') && ['Wczoraj',money(r('el_yday_cost'))],r('el_standing') && ['Opłata stała',money(r('el_standing'))]])},
       price && {key:'eng:price',label:T('Cena prądu'),html:tile('spark','Cena prądu',rate?.text ?? '—',[next && ['Następna',next.text],
+        trendText && ['Trend',trendText],outlookText && ['Najbliższe godziny',outlookText],
         stats?.min && ['Najniższa cena',withTime(stats.min,stats.minAt)],stats?.max && ['Najwyższa cena',withTime(stats.max,stats.maxAt)],stats?.avg && ['Średnia cena',stats.avg],
-        r('cheap_heating') && ['Tanie grzanie',this.stateText(r('cheap_heating'))]],false,stats ? `<small class="note-line price-tile-now">${escapeHTML(T('Teraz'))}</small>` : '')},
+        r('cheap_heating') && ['Tanie grzanie',this.stateText(r('cheap_heating'))]],false,`${levelBadge}${stats ? `<small class="note-line price-tile-now">${escapeHTML(T('Teraz'))}</small>` : ''}`)},
       (()=>{ const peak = this.peakTile(); return peak && {key:'eng:peak',label:T('Szczyt mocy'),html:peak}; })(),
       (()=>{ const pv = this.pvForecastTile(); return pv && {key:'eng:pv_forecast',label:T('Prognoza PV'),html:pv}; })(),
       (r('gas_today_kwh') || r('gas_today_m3')) && (()=>{ const k = r('gas_today_kwh') ? 'gas_today_kwh' : 'gas_today_m3', row = r(k), v = val(k); return {key:'eng:gas_kwh',label:T('Gaz dziś'),html:tile('fire','Gaz dziś',v,[r('gas_today_kwh') && r('gas_today_m3') && ['Objętość',val('gas_today_m3')],r('gas_cost') && ['Koszt',money(r('gas_cost'))],r('gas_rate') && ['Stawka',this.energyRate(r('gas_rate'))?.text ?? '—']],false,!available(row) || v === '—' ? `<small class="note-line">${escapeHTML(T('Brak odczytu ze źródła gazu'))}</small>` : '',drawing('gas'))}; })(),
@@ -19300,7 +19324,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.82 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.83 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

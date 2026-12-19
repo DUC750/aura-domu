@@ -815,7 +815,7 @@
     "Brak odczytu kalendarza z Home Assistant.": "Det gick inte att läsa kalendern från Home Assistant.",
     "Czekam na prognozę z Home Assistant…": "Väntar på prognosen från Home Assistant…",
     "Prognoza niedostępna w Home Assistant.": "Prognos saknas i Home Assistant.",
-    "Najbliższe godziny": "Närmaste timmarna",
+    "Najbliższe godziny": "Kommande timmar",
     "Kolejne dni": "Kommande dagar",
     "Brak encji pogody w Home Assistant.": "Väderentitet saknas i Home Assistant.",
     "brak połączenia": "ingen anslutning",
@@ -1792,7 +1792,15 @@
     "Pobór z sieci": "Nätuttag",
     "Skrót do pulpitu HA": "Genväg till HA-panel",
     "Ukryj nagłówek": "Dölj rubrik",
-    "Pokaż nagłówek": "Visa rubrik"
+    "Pokaż nagłówek": "Visa rubrik",
+    "Bardzo tanio": "Mycket billigt",
+    "Bardzo drogo": "Mycket dyrt",
+    "Trend": "Trend",
+    "Mocno spada": "Faller snabbt",
+    "Spada": "Faller",
+    "Stabilnie": "Stabil",
+    "Rośnie": "Stiger",
+    "Mocno rośnie": "Stiger snabbt"
   },
   "countries": {
     "Australia": "Australien",

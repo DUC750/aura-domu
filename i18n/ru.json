@@ -1830,7 +1830,15 @@
     "Pobór z sieci": "Забор из сети",
     "Skrót do pulpitu HA": "Ярлык панели HA",
     "Ukryj nagłówek": "Скрыть заголовок",
-    "Pokaż nagłówek": "Показать заголовок"
+    "Pokaż nagłówek": "Показать заголовок",
+    "Bardzo tanio": "Очень дёшево",
+    "Bardzo drogo": "Очень дорого",
+    "Trend": "Тренд",
+    "Mocno spada": "Быстро падает",
+    "Spada": "Падает",
+    "Stabilnie": "Стабильно",
+    "Rośnie": "Растёт",
+    "Mocno rośnie": "Быстро растёт"
   },
   "demo": {
     "Sufit": "Потолочный свет",

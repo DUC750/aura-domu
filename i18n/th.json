@@ -1827,7 +1827,15 @@
     "Pobór z sieci": "รับไฟจากกริด",
     "Skrót do pulpitu HA": "ทางลัดแดชบอร์ด HA",
     "Ukryj nagłówek": "ซ่อนหัวข้อ",
-    "Pokaż nagłówek": "แสดงหัวข้อ"
+    "Pokaż nagłówek": "แสดงหัวข้อ",
+    "Bardzo tanio": "ถูกมาก",
+    "Bardzo drogo": "แพงมาก",
+    "Trend": "แนวโน้ม",
+    "Mocno spada": "ลดลงเร็ว",
+    "Spada": "ลดลง",
+    "Stabilnie": "คงที่",
+    "Rośnie": "เพิ่มขึ้น",
+    "Mocno rośnie": "เพิ่มขึ้นเร็ว"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

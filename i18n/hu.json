@@ -1827,7 +1827,15 @@
     "Pobór z sieci": "Hálózati vételezés",
     "Skrót do pulpitu HA": "HA-vezérlőpult parancsikon",
     "Ukryj nagłówek": "Fejléc elrejtése",
-    "Pokaż nagłówek": "Fejléc megjelenítése"
+    "Pokaż nagłówek": "Fejléc megjelenítése",
+    "Bardzo tanio": "Nagyon olcsó",
+    "Bardzo drogo": "Nagyon drága",
+    "Trend": "Trend",
+    "Mocno spada": "Gyorsan csökken",
+    "Spada": "Csökken",
+    "Stabilnie": "Stabil",
+    "Rośnie": "Nő",
+    "Mocno rośnie": "Gyorsan nő"
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

@@ -1827,7 +1827,15 @@
     "Pobór z sieci": "Netzbezug",
     "Skrót do pulpitu HA": "HA-Dashboard-Verknüpfung",
     "Ukryj nagłówek": "Überschrift ausblenden",
-    "Pokaż nagłówek": "Überschrift anzeigen"
+    "Pokaż nagłówek": "Überschrift anzeigen",
+    "Bardzo tanio": "Sehr günstig",
+    "Bardzo drogo": "Sehr teuer",
+    "Trend": "Trend",
+    "Mocno spada": "Stark fallend",
+    "Spada": "Fallend",
+    "Stabilnie": "Stabil",
+    "Rośnie": "Steigend",
+    "Mocno rośnie": "Stark steigend"
   },
   "demo": {
     "Sufit": "Deckenlicht",

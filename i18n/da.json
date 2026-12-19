@@ -850,7 +850,7 @@
     "Brak odczytu kalendarza z Home Assistant.": "Kunne ikke læse kalenderen fra Home Assistant.",
     "Czekam na prognozę z Home Assistant…": "Afventer vejrudsigten fra Home Assistant…",
     "Prognoza niedostępna w Home Assistant.": "Vejrudsigten er ikke tilgængelig i Home Assistant.",
-    "Najbliższe godziny": "Kommende timer",
+    "Najbliższe godziny": "Næste timer",
     "Kolejne dni": "Kommende dage",
     "Brak encji pogody w Home Assistant.": "Ingen vejrentitet i Home Assistant.",
     "brak połączenia": "offline",
@@ -1827,7 +1827,15 @@
     "Pobór z sieci": "Køb fra net",
     "Skrót do pulpitu HA": "HA-dashboardgenvej",
     "Ukryj nagłówek": "Skjul overskrift",
-    "Pokaż nagłówek": "Vis overskrift"
+    "Pokaż nagłówek": "Vis overskrift",
+    "Bardzo tanio": "Meget billig",
+    "Bardzo drogo": "Meget dyr",
+    "Trend": "Tendens",
+    "Mocno spada": "Falder hurtigt",
+    "Spada": "Falder",
+    "Stabilnie": "Stabil",
+    "Rośnie": "Stiger",
+    "Mocno rośnie": "Stiger hurtigt"
   },
   "demo": {
     "Sufit": "Loftlys",

@@ -1827,7 +1827,15 @@
     "Pobór z sieci": "Consumo da rede",
     "Skrót do pulpitu HA": "Atalho do painel HA",
     "Ukryj nagłówek": "Ocultar cabeçalho",
-    "Pokaż nagłówek": "Mostrar cabeçalho"
+    "Pokaż nagłówek": "Mostrar cabeçalho",
+    "Bardzo tanio": "Muito barato",
+    "Bardzo drogo": "Muito caro",
+    "Trend": "Tendência",
+    "Mocno spada": "A descer rápido",
+    "Spada": "A descer",
+    "Stabilnie": "Estável",
+    "Rośnie": "A subir",
+    "Mocno rośnie": "A subir rápido"
   },
   "demo": {
     "Sufit": "Luz do teto",

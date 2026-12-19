@@ -854,7 +854,7 @@
     "Brak odczytu kalendarza z Home Assistant.": "Nepodarilo sa načítať kalendár z Home Assistanta.",
     "Czekam na prognozę z Home Assistant…": "Čakám na predpoveď z Home Assistanta…",
     "Prognoza niedostępna w Home Assistant.": "Predpoveď nie je v Home Assistante dostupná.",
-    "Najbliższe godziny": "Najbližšie hodiny",
+    "Najbliższe godziny": "Ďalšie hodiny",
     "Kolejne dni": "Ďalšie dni",
     "Brak encji pogody w Home Assistant.": "V Home Assistante nie je žiadna entita počasia.",
     "brak połączenia": "offline",
@@ -1831,7 +1831,15 @@
     "Pobór z sieci": "Odber zo siete",
     "Skrót do pulpitu HA": "Skratka panela HA",
     "Ukryj nagłówek": "Skryť hlavičku",
-    "Pokaż nagłówek": "Zobraziť hlavičku"
+    "Pokaż nagłówek": "Zobraziť hlavičku",
+    "Bardzo tanio": "Veľmi lacno",
+    "Bardzo drogo": "Veľmi draho",
+    "Trend": "Trend",
+    "Mocno spada": "Rýchlo klesá",
+    "Spada": "Klesá",
+    "Stabilnie": "Stabilný",
+    "Rośnie": "Rastie",
+    "Mocno rośnie": "Rýchlo rastie"
   },
   "demo": {
     "Sufit": "Stropné svetlo",

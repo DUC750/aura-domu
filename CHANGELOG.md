@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.83
+
+- PL: **Taryfy dynamiczne i „Tibber Price & Planning” (#357):** wykres cen prądu i statystyki dnia obsługują teraz `outlook_hours` (`price_mean` / `price_median`), a kafelek *Cena prądu* na *Energii* obsługuje `el_price`, kolorową plakietkę poziomu ceny (`el_level`), kierunek trendu (`el_trend`) oraz prognozę na najbliższe godziny (`el_outlook`).
+- EN: **Dynamic electricity prices & “Tibber Price & Planning” (#357):** the electricity price chart and day stats now read `outlook_hours` (`price_mean` / `price_median`), and the *Electricity price* tile on *Energy* supports `el_price`, a colour-coded price level badge (`el_level`), trend arrows (`el_trend`) and next-hours outlook (`el_outlook`).
+- PL: **Falownik wyłączający się w nocy (#328):** przy włączonym przełączniku w Ustawieniach po zachodzie słońca za `0 W` do bilansu domu liczy się każdy brak odczytu liczbowego z czujnika PV (także `'null'`, `'offline'` czy zsumowane czujniki `power.sum`).
+- EN: **Inverter shutting down at night (#328):** when enabled in Settings, any non-numeric PV power state after sunset (including `'null'`, `'offline'` and summed PV power sensors) now counts as `0 W` for household consumption.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.82
 
 - PL: **Nowe piktogramy pokoi:** dodano rysunki dla garderoby (*Ankleide / Dressing room*), spiżarni (*Speisekammer / Pantry*), warsztatu (*Werkstatt / Workshop*) i sauny (*Sauna / Spa*) oraz rozszerzono rozpoznawanie nazw we wszystkich obsługiwanych językach także dla biura (*Büro / Office*), piwnicy (*Keller / Basement*) i poddasza (*Dachgeschoss / Attic*).

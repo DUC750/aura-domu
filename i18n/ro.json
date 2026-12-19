@@ -851,7 +851,7 @@
     "Brak odczytu kalendarza z Home Assistant.": "Calendarul nu a putut fi citit din Home Assistant.",
     "Czekam na prognozę z Home Assistant…": "Se așteaptă prognoza de la Home Assistant…",
     "Prognoza niedostępna w Home Assistant.": "Prognoza nu este disponibilă în Home Assistant.",
-    "Najbliższe godziny": "Orele următoare",
+    "Najbliższe godziny": "Următoarele ore",
     "Kolejne dni": "Zilele următoare",
     "Brak encji pogody w Home Assistant.": "Nicio entitate meteo în Home Assistant.",
     "brak połączenia": "fără conexiune",
@@ -1828,7 +1828,15 @@
     "Pobór z sieci": "Consum din rețea",
     "Skrót do pulpitu HA": "Scurtătură panou HA",
     "Ukryj nagłówek": "Ascunde antetul",
-    "Pokaż nagłówek": "Afișează antetul"
+    "Pokaż nagłówek": "Afișează antetul",
+    "Bardzo tanio": "Foarte ieftin",
+    "Bardzo drogo": "Foarte scump",
+    "Trend": "Tendință",
+    "Mocno spada": "Scade rapid",
+    "Spada": "În scădere",
+    "Stabilnie": "Stabil",
+    "Rośnie": "În creștere",
+    "Mocno rośnie": "Crește rapid"
   },
   "demo": {
     "Sufit": "Plafonieră",

@@ -569,6 +569,10 @@
     ],
     "0.19.82 (room pictograms: dressing, pantry, workshop, sauna and multi-language matching)": [
       "room-pictograms-0.19.82.test.mjs"
+    ],
+    "0.19.83 (#357 dynamic price level/trend/outlook and #328 night inverter null/sum handling)": [
+      "tibber-prices-357.test.mjs",
+      "energy.test.mjs"
     ]
   },
   "translationKeys": [

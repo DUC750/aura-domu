@@ -1827,7 +1827,15 @@
     "Pobór z sieci": "Αγορά από δίκτυο",
     "Skrót do pulpitu HA": "Συντόμευση πίνακα HA",
     "Ukryj nagłówek": "Απόκρυψη κεφαλίδας",
-    "Pokaż nagłówek": "Εμφάνιση κεφαλίδας"
+    "Pokaż nagłówek": "Εμφάνιση κεφαλίδας",
+    "Bardzo tanio": "Πολύ φθηνά",
+    "Bardzo drogo": "Πολύ ακριβά",
+    "Trend": "Τάση",
+    "Mocno spada": "Πέφτει γρήγορα",
+    "Spada": "Πέφτει",
+    "Stabilnie": "Σταθερή",
+    "Rośnie": "Ανεβαίνει",
+    "Mocno rośnie": "Ανεβαίνει γρήγορα"
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

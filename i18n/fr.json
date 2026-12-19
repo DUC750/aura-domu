@@ -1827,7 +1827,15 @@
     "Pobór z sieci": "Soutirage réseau",
     "Skrót do pulpitu HA": "Raccourci tableau HA",
     "Ukryj nagłówek": "Masquer l’en-tête",
-    "Pokaż nagłówek": "Afficher l’en-tête"
+    "Pokaż nagłówek": "Afficher l’en-tête",
+    "Bardzo tanio": "Très bon marché",
+    "Bardzo drogo": "Très cher",
+    "Trend": "Tendance",
+    "Mocno spada": "Baisse rapide",
+    "Spada": "En baisse",
+    "Stabilnie": "Stable",
+    "Rośnie": "En hausse",
+    "Mocno rośnie": "Hausse rapide"
   },
   "demo": {
     "Sufit": "Plafonnier",

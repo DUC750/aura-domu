@@ -1827,7 +1827,15 @@
     "Pobór z sieci": "Netafname",
     "Skrót do pulpitu HA": "HA-dashboardsnelkoppeling",
     "Ukryj nagłówek": "Kop verbergen",
-    "Pokaż nagłówek": "Kop tonen"
+    "Pokaż nagłówek": "Kop tonen",
+    "Bardzo tanio": "Zeer goedkoop",
+    "Bardzo drogo": "Zeer duur",
+    "Trend": "Trend",
+    "Mocno spada": "Daalt snel",
+    "Spada": "Dalend",
+    "Stabilnie": "Stabiel",
+    "Rośnie": "Stijgend",
+    "Mocno rośnie": "Stijgt snel"
   },
   "demo": {
     "Sufit": "Plafondlamp",

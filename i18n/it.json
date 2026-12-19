@@ -1827,7 +1827,15 @@
     "Pobór z sieci": "Prelievo da rete",
     "Skrót do pulpitu HA": "Scorciatoia dashboard HA",
     "Ukryj nagłówek": "Nascondi intestazione",
-    "Pokaż nagłówek": "Mostra intestazione"
+    "Pokaż nagłówek": "Mostra intestazione",
+    "Bardzo tanio": "Molto economico",
+    "Bardzo drogo": "Molto caro",
+    "Trend": "Tendenza",
+    "Mocno spada": "Cala rapidamente",
+    "Spada": "In calo",
+    "Stabilnie": "Stabile",
+    "Rośnie": "In aumento",
+    "Mocno rośnie": "Sale rapidamente"
   },
   "demo": {
     "Sufit": "Plafoniera",

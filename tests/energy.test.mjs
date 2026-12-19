@@ -138,13 +138,32 @@ test('#328: nocny wyjątek w bilansie zostawia pomiary innych źródeł i bezpo�
   assert.equal(nighttimeFlow('unavailable',{energy:{...energy,home_power:'sensor.home'},extra}).energyNow().home, 380);
 });
 
-test('#328: przełącznik w Ustawieniach (bez YAML) działa w nocy dla unavailable i unknown', () => {
-  for (const state of ['unavailable','unknown']) {
+test('#328: przełącznik w Ustawieniach (bez YAML) działa w nocy dla unavailable, unknown, null, offline i sumy PV', () => {
+  for (const state of ['unavailable','unknown','null','offline']) {
     const c = nighttimeFlow(state, {energy:{solar_zero_at_night:undefined}});
     assert.equal(c.energyNow().home, null);
     c.setPrefs(p=>{ p.energy.solar_zero_at_night = true; });
     assert.equal(c.energyNow().home, 410);
   }
+  const sumCard = card([
+    pw('sensor.grid', 410),
+    pw('sensor.pv1', 'unavailable'),
+    pw('sensor.pv2', 50),
+    {id:'sun.sun', name:'Słońce', state:'below_horizon', attrs:{}},
+  ], [
+    {type:'grid', stat_energy_from:'s.gi', stat_rate:'sensor.grid', cost_adjustment_day:0},
+    {type:'solar', stat_energy_from:'s.pv1', power_config:{stat_rate:'sensor.pv1'}},
+    {type:'solar', stat_energy_from:'s.pv2', power_config:{stat_rate:'sensor.pv2'}},
+  ]);
+  sumCard.energySources = () => ({
+    grid:[{power:{rate:'sensor.grid'}}],
+    solar:[{power:{sum:['sensor.pv1','sensor.pv2']}}],
+    battery:[],
+  });
+  assert.equal(sumCard.energyNow().home, null);
+  sumCard.setPrefs(p=>{ p.energy.solar_zero_at_night = true; });
+  assert.equal(sumCard.energyNow().home, 460);
+
   const day = nighttimeFlow('unavailable', {sun:'above_horizon', energy:{solar_zero_at_night:undefined}});
   day.setPrefs(p=>{ p.energy.solar_zero_at_night = true; });
   assert.equal(day.energyNow().home, null);
