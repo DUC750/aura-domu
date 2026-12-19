@@ -566,6 +566,9 @@
     ],
     "0.19.81 (#355 dashboard link tile click and keyboard activation)": [
       "link-tile-355.test.mjs"
+    ],
+    "0.19.82 (room pictograms: dressing, pantry, workshop, sauna and multi-language matching)": [
+      "room-pictograms-0.19.82.test.mjs"
     ]
   },
   "translationKeys": [

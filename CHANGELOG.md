@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.82
+
+- PL: **Nowe piktogramy pokoi:** dodano rysunki dla garderoby (*Ankleide / Dressing room*), spiżarni (*Speisekammer / Pantry*), warsztatu (*Werkstatt / Workshop*) i sauny (*Sauna / Spa*) oraz rozszerzono rozpoznawanie nazw we wszystkich obsługiwanych językach także dla biura (*Büro / Office*), piwnicy (*Keller / Basement*) i poddasza (*Dachgeschoss / Attic*).
+- EN: **New room pictograms:** added room artwork for dressing room (*Ankleide / Wardrobe*), pantry (*Speisekammer*), workshop (*Werkstatt*) and sauna (*Spa*), and expanded multi-language name matching across all supported languages for office (*Büro*), basement (*Keller*) and attic (*Dachgeschoss*).
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.81
 
 - PL: **Kafelek-link do innego pulpitu HA (#355):** poprawiono stuknięcie oraz obsługę klawiatury (`Enter` i `Spacja`) na kafelku *Skrót do pulpitu HA*, dzięki czemu otwiera wskazaną stronę w Home Assistantcie także po kliknięciu z zakładki.

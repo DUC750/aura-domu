@@ -37,9 +37,9 @@ test('#176: roomIcon and roomTileArt agree across German, Polish, English and ot
     ['Stellplatz', 'home', 'garage'],
     ['Carport', 'home', 'garage'],
     ['Arbeitszimmer', 'rooms', 'office'],
-    ['Büro', 'rooms', 'rooms'],
-    ['Keller', 'rooms', 'rooms'],
-    ['Ankleide', 'rooms', 'rooms'],
+    ['Büro', 'rooms', 'office'],
+    ['Keller', 'rooms', 'stairs'],
+    ['Ankleide', 'rooms', 'dressing'],
     ['Abstellraum', 'rooms', 'rooms'],
     ['Tabby', 'rooms', 'rooms'],
 

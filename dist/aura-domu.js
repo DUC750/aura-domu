@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.81
+// Aura domu — karta Home Assistanta · v0.19.82
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.81 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.82 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -1886,6 +1886,10 @@ const roomArt = {
   wash:['M14 79h124 M27 72V19h42v53z M81 72V19h42v53z M27 31h42m12 0h42 M32 25h9m45 0h9 M63 51a15 15 0 1 1-30 0 15 15 0 0 1 30 0m54 0a15 15 0 1 1-30 0 15 15 0 0 1 30 0 M34 53q6-5 13 0t14 0m28 0q6-5 13 0t14 0','M41 50a7 7 0 1 0 14 0 7 7 0 1 0-14 0z'],
   door:['M10 79h130 M44 76V18h60v58 M55 76V24l40 6v46 M84 50h5 M31 17l42-13 43 13 M27 74h15m64 0h17 M16 64l12-12m92 0 12 12','M58 31l30 5v11l-30-2z'],
   tree:['M15 76h124 M31 74V41m-13 0 13-23 13 23z M60 74V30m-17 1 17-27 17 27z M107 74V46m-18 0 18-22 18 22z M37 61l16-7m68 8 10-4 M19 66l12 5','M69 60a6 6 0 1 0 12 0 6 6 0 1 0-12 0z'],
+  dressing:['M12 78h124 M30 78V15h88v63 M79 15v63 M35 25h40 M45 25v4m-7 5 7-4 7 4v26H38z M65 25v4m-7 5 7-4 7 4v29H58z M30 67h49 M79 31h39 M79 46h39 M79 61h39 M87 31v-7h22v7 M86 46v-8h24v8 M94 69h9','M38 34l7-4 7 4v26H38z M58 34l7-4 7 4v29H58z'],
+  pantry:['M12 78h124 M32 78V14h84v64 M32 32h84 M32 50h84 M32 66h84 M43 32V21h12v11 M45 21v-3h8v3 M63 32V19h10v13 M65 19v-3h6v3 M85 32V23h14v9 M42 50V39h13v11 M64 50V36l3-5h4l3 5v14 M86 50V40h12v10 M46 66V55h14v11 M72 66V54h16v12 M96 66V57h10v9','M43 21h12v11H43z M64 39h10v11H64z'],
+  workshop:['M12 78h124 M26 48h96 M32 48v30m84-30v30 M32 57h84 M38 14h72v26H38z M48 20v14m-4-14h8 M62 20v12m-4 0h8 M76 20l6 12m0-12l-6 12 M94 20v14m-4-8h8 M38 48v-5h14v5 M76 48v-4h18v4','M40 16h68v22H40z'],
+  sauna:['M12 78h124 M22 78V20h104v58 M22 52h66 M22 65h66 M44 52v26 M66 65v13 M94 78V48h24v30 M98 48q4-6 8 0t8 0t8 0 M101 38q-4-5 0-10t0-10 M111 38q-4-5 0-10t0-10','M96 52h20v22H96z'],
 };
 const signalScenes = `
   <svg class="scene-bell" viewBox="0 0 340 220"><g fill="none" stroke="currentColor"><circle class="bell-wave" cx="170" cy="108" r="92" stroke-width=".7" opacity=".33"/><circle class="bell-wave" cx="170" cy="108" r="74" stroke-width=".9" opacity=".56"/><circle cx="170" cy="108" r="58" stroke-width=".6" opacity=".65"/><path class="beam" pathLength="1" d="M138 128h64l-10-14V99a22 22 0 0 0-44 0v15z M160 139q10 13 20 0 M170 70v7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 108h18m204 0h18M170 11v11m0 172v13" opacity=".5"/></g><circle cx="246" cy="55" r="3.3" fill="currentColor"/></svg>
@@ -3146,14 +3150,18 @@ const roomTileArtStyles = [
   [ROOM_WC_RE,'wc'],
   [ROOM_DINING_RE,'dining'],
   [ROOM_FRONT_RE,'front'],
-  [/biur|gabinet|office|study|arbeitszimmer|kantoor|ufficio|bureau/,'office'],
+  [/biur|gabinet|office|study|arbeitszimmer|\bburo\b|kantoor|werkkamer|studeerkamer|ufficio|bureau|despacho|escritorio|kancelar|kontor|arbetsrum|dolgozoszoba|iroda|γραφειο|кабинет|офис|офіс|ห้องทำงาน/,'office'],
+  [/garderob|dressing|wardrobe|walk[ _-]?in|closet|ankleide|kleedkamer|inloopkast|vestidor|vestiaire|cabina armadio|guardaroba|satna|satnik|omkl[aæ]dning|kladkammare|gardrob|γκαρνταρομπα|гардероб|ห้องแต่งตัว/,'dressing'],
+  [/spizarn|spizark|pantry|larder|speisekammer|vorratskammer|voorraadkast|provisiekast|garde[ -]?manger|despensa|dispensa|spajz|\bspiz\b|spisekammer|skafferi|kamra|κελαρι|кладов|комора|ห้องเก็บของ/,'pantry'],
+  [/warsztat|majsterk|pracowni|workshop|hobby[ _-]?room|werkstatt|bastelraum|bastelzimmer|werkplaats|kluskamer|atelier|taller|officina|laboratorio|dilna|dielna|v[aæ]rksted|verkstad|muhely|εργαστηρι|мастерск|майстерн|ห้องช่าง/,'workshop'],
+  [/saun|wellness|\bspa\b|steam[ _-]?room|dampfbad|laznia parowa|σαουνα|сауна|ห้องซาวน่า/,'sauna'],
   [ROOM_KIDS_RE,'kids'],
   [ROOM_BALCONY_RE,'balcony'],
   [/kotlown|boiler|heizungsraum|techniczn|maszynown/,'boiler'],
-  [/strych|poddasz|attic|loft|dachboden|zolder/,'attic'],
+  [/strych|poddasz|attic|loft|dachboden|dachgeschoss|zolder|vliering|grenier|combles|atico|desvan|buhardilla|soffitta|mansarda|sotao|podkrovi|loftet|padlas|σοφιτα|чердак|мансард|горищ|ห้องใต้หลังคา/,'attic'],
   [/silown|gym|fitness/,'gym'],
   [ROOM_ENTRY_RE,'entry'],
-  [/piwnic|basement|cellar/,'stairs'],
+  [/piwnic|basement|cellar|keller|souterrain|kelder|sous[ -]?sol|\bcave\b|sotano|bodega|cantina|seminterrato|subsol|pivnice|\bsklep\b|k[aæ]lder|kallare|pince|alagsor|υπογειο|подвал|підвал|ห้องใต้ดิน/,'stairs'],
   [ROOM_YARD_RE,'yard'],
 ];
 const roomIconStyles = [
@@ -19293,7 +19301,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.81 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.82 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];
