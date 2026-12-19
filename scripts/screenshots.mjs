@@ -10,10 +10,10 @@ fs.mkdirSync(out, {recursive: true});
 const shots = [
   ['home', 'light', '', [1300, 1000]], ['home-dark', 'dark', '', [1300, 1000]],
   ['rooms', 'light', 'pokoje', [1300, 760]], ['room', 'light', 'pokoje/salon', [1300, 1000]],
-  ['climate', 'light', 'klimat', [1300, 1000]], ['heating', 'light', 'ogrzewanie', [1300, 1050]], ['heating-flat', 'light', 'ogrzewanie', [1300, 1500], '', 'heating=rooms&lang=pl'],
+  ['climate', 'light', 'klimat', [1300, 1000]], ['heating', 'light', 'ogrzewanie', [1300, 1050]], ['heating-flat', 'light', 'ogrzewanie', [1300, 1500], '', 'heating=rooms'],
   ['weather', 'light', 'pogoda', [1300, 1000]], ['weather-dark', 'dark', 'pogoda', [1300, 1000]],
   ['energy', 'light', 'energia', [1300, 760]], ['security', 'dark', 'ochrona', [1300, 1000]],
-  ['bins', 'light', 'kosze', [1300, 900], '', 'bins=tab'], ['f1', 'light', 'f1', [1300, 1000]],
+  ['bins', 'light', 'kosze', [1300, 900], '', 'bins=tab'], ['f1', 'light', 'f1', [1300, 1000]], ['football', 'light', 'pilka', [1300, 1000]], ['persons', 'light', 'osoby', [1300, 1000]],
   ['settings', 'light', 'ustawienia', [1300, 1000]], ['mobile', 'light', '', [500, 920], 'phone.html'], ['mobile-room', 'dark', 'pokoje/kuchnia', [500, 920], 'phone.html'],
 ];
 // Website copies: light and dark in every language the site offers, in site-shots/<lang>/.
@@ -41,6 +41,6 @@ for (const [name, theme, hash, [w, h], page = '', extra = ''] of shots) {
   const url = `http://127.0.0.1:8788/demo/${page}?theme=${theme}&at=${at}${extra ? `&${extra}` : ''}${hash ? `#${hash}` : ''}`;
   execFileSync(chrome, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-prefers-reduced-motion', `--user-data-dir=${path.join(out, '.profile-' + name.replace(/[./]+/g, '-'))}`,
     `--window-size=${w},${h}`, '--virtual-time-budget=7000', '--force-device-scale-factor=1', `--screenshot=${file}`, url], {stdio: 'ignore'});
-  fs.rmSync(path.join(out, '.profile-' + name.replace(/[./]+/g, '-')), {recursive: true, force: true});
+  try { fs.rmSync(path.join(out, '.profile-' + name.replace(/[./]+/g, '-')), {recursive: true, force: true, maxRetries: 5, retryDelay: 200}); } catch {}
   console.log(name, fs.statSync(file).size);
 }
