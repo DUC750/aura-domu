@@ -1820,7 +1820,10 @@
     "Czujnik stanu kuli": "Kugel-Statussensor",
     "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Eigener Sensor (z. B. sensor.home_status mit Status OK, WARNING, ERROR), der Farbe, Beschriftung und Details beim Tippen auf die Kugel steuert.",
     "Dzisiejszy ruch z kamer": "Heutige Kamerabewegung",
-    "Dziś bez wykrytego ruchu.": "Heute keine Bewegung erkannt."
+    "Dziś bez wykrytego ruchu.": "Heute keine Bewegung erkannt.",
+    "Falownik wyłącza się w nocy": "Wechselrichter schaltet nachts ab",
+    "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "Nach Sonnenuntergang einen nicht verfügbaren PV-Sensor als 0 W zählen, um den Hausverbrauch zu berechnen.",
+    "wszystkie wył.": "alle aus"
   },
   "demo": {
     "Sufit": "Deckenlicht",

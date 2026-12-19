@@ -1820,7 +1820,10 @@
     "Czujnik stanu kuli": "Capteur d’état de l’orbe",
     "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Capteur personnalisé (par ex. sensor.home_status avec l’état OK, WARNING, ERROR) qui contrôle la couleur, la légende et les détails de l’orbe.",
     "Dzisiejszy ruch z kamer": "Mouvements du jour des caméras",
-    "Dziś bez wykrytego ruchu.": "Aucun mouvement détecté aujourd’hui."
+    "Dziś bez wykrytego ruchu.": "Aucun mouvement détecté aujourd’hui.",
+    "Falownik wyłącza się w nocy": "L’onduleur s’éteint la nuit",
+    "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "Après le coucher du soleil, compter un capteur PV indisponible comme 0 W pour calculer la consommation de la maison.",
+    "wszystkie wył.": "toutes éteintes"
   },
   "demo": {
     "Sufit": "Plafonnier",

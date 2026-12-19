@@ -1821,7 +1821,10 @@
     "Czujnik stanu kuli": "Senzor de stare al sferei",
     "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Senzor propriu (de ex. sensor.home_status cu starea OK, WARNING, ERROR) care controlează culoarea, textul și detaliile sferei.",
     "Dzisiejszy ruch z kamer": "Mișcare de azi de la camere",
-    "Dziś bez wykrytego ruchu.": "Nicio mișcare detectată azi."
+    "Dziś bez wykrytego ruchu.": "Nicio mișcare detectată azi.",
+    "Falownik wyłącza się w nocy": "Invertorul se oprește noaptea",
+    "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "După apus, consideră un senzor PV indisponibil ca 0 W pentru a calcula consumul casei.",
+    "wszystkie wył.": "toate oprite"
   },
   "demo": {
     "Sufit": "Plafonieră",

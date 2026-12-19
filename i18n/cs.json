@@ -1824,7 +1824,10 @@
     "Czujnik stanu kuli": "Senzor stavu koule",
     "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Vlastní senzor (např. sensor.home_status se stavem OK, WARNING, ERROR), který řídí barvu a popisek koule i popis po klepnutí.",
     "Dzisiejszy ruch z kamer": "Dnešní pohyb z kamer",
-    "Dziś bez wykrytego ruchu.": "Dnes nebyl zaznamenán žádný pohyb."
+    "Dziś bez wykrytego ruchu.": "Dnes nebyl zaznamenán žádný pohyb.",
+    "Falownik wyłącza się w nocy": "Střídač se v noci vypíná",
+    "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "Po západu slunce počítat nedostupný senzor FVE jako 0 W pro výpočet spotřeby domu.",
+    "wszystkie wył.": "vše vyp."
   },
   "demo": {
     "Sufit": "Stropní světlo",

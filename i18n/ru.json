@@ -1823,7 +1823,10 @@
     "Czujnik stanu kuli": "Датчик состояния сферы",
     "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Свой датчик (например, sensor.home_status со статусом OK, WARNING, ERROR), управляющий цветом, подписью и деталями сферы.",
     "Dzisiejszy ruch z kamer": "Движение с камер за сегодня",
-    "Dziś bez wykrytego ruchu.": "Сегодня движение не обнаружено."
+    "Dziś bez wykrytego ruchu.": "Сегодня движение не обнаружено.",
+    "Falownik wyłącza się w nocy": "Инвертор отключается ночью",
+    "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "После заката считать недоступный датчик ФЭП как 0 Вт для расчёта потребления дома.",
+    "wszystkie wył.": "все выкл."
   },
   "demo": {
     "Sufit": "Потолочный свет",

@@ -1820,7 +1820,10 @@
     "Czujnik stanu kuli": "Gömb állapotérzékelő",
     "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Egyéni érzékelő (pl. sensor.home_status OK, WARNING, ERROR állapottal), amely a gömb színét, feliratát és a koppintás utáni részleteket vezérli.",
     "Dzisiejszy ruch z kamer": "Mai kameramozgás",
-    "Dziś bez wykrytego ruchu.": "Ma nem észlelt mozgást."
+    "Dziś bez wykrytego ruchu.": "Ma nem észlelt mozgást.",
+    "Falownik wyłącza się w nocy": "Az inverter éjjel kikapcsol",
+    "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "Napnyugta után az elérhetetlen PV-érzékelőt 0 W-nak veszi a ház fogyasztásának kiszámításához.",
+    "wszystkie wył.": "mind ki"
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

@@ -1785,7 +1785,10 @@
     "Czujnik stanu kuli": "Statussensor för klotet",
     "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Egen sensor (t.ex. sensor.home_status med status OK, WARNING, ERROR) som styr klotets färg, text och detaljer vid tryck.",
     "Dzisiejszy ruch z kamer": "Dagens rörelse från kameror",
-    "Dziś bez wykrytego ruchu.": "Ingen rörelse upptäckt idag."
+    "Dziś bez wykrytego ruchu.": "Ingen rörelse upptäckt idag.",
+    "Falownik wyłącza się w nocy": "Växelriktaren stängs av på natten",
+    "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "Efter solnedgång räknas en otillgänglig solcellssensor som 0 W för att beräkna husets förbrukning.",
+    "wszystkie wył.": "alla av"
   },
   "countries": {
     "Australia": "Australien",

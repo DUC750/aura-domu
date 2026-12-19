@@ -556,6 +556,10 @@
     ],
     "0.19.78 PR #347 (#190 part 1 orb status sensor and #189 point 2 today camera motion)": [
       "orb-status-camera-motion-190-189.test.mjs"
+    ],
+    "0.19.79 (#282 clear orb home status and #328 night inverter toggle in Settings)": [
+      "energy.test.mjs",
+      "orb-status-282.test.mjs"
     ]
   },
   "translationKeys": [
@@ -776,6 +780,9 @@
     "Dodaj skrót",
     "Wczoraj",
     "Czujnik stanu kuli",
-    "Dzisiejszy ruch z kamer"
+    "Dzisiejszy ruch z kamer",
+    "Falownik wyłącza się w nocy",
+    "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.",
+    "wszystkie wył."
   ]
 }

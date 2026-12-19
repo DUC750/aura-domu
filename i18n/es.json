@@ -1820,7 +1820,10 @@
     "Czujnik stanu kuli": "Sensor de estado del orbe",
     "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Sensor propio (p. ej. sensor.home_status con estado OK, WARNING, ERROR) que controla el color, el texto y los detalles al pulsar el orbe.",
     "Dzisiejszy ruch z kamer": "Movimiento de hoy en cámaras",
-    "Dziś bez wykrytego ruchu.": "No se detectó movimiento hoy."
+    "Dziś bez wykrytego ruchu.": "No se detectó movimiento hoy.",
+    "Falownik wyłącza się w nocy": "El inversor se apaga por la noche",
+    "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "Tras la puesta de sol, contar un sensor FV no disponible como 0 W para calcular el consumo del hogar.",
+    "wszystkie wył.": "todas apagadas"
   },
   "demo": {
     "Sufit": "Luz del techo",

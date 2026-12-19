@@ -1820,7 +1820,10 @@
     "Czujnik stanu kuli": "Sensore stato della sfera",
     "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Sensore personalizzato (es. sensor.home_status con stato OK, WARNING, ERROR) che controlla colore, didascalia e dettagli al tocco della sfera.",
     "Dzisiejszy ruch z kamer": "Movimento di oggi dalle telecamere",
-    "Dziś bez wykrytego ruchu.": "Nessun movimento rilevato oggi."
+    "Dziś bez wykrytego ruchu.": "Nessun movimento rilevato oggi.",
+    "Falownik wyłącza się w nocy": "L’inverter si spegne di notte",
+    "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "Dopo il tramonto, considera un sensore FV non disponibile come 0 W per calcolare il consumo di casa.",
+    "wszystkie wył.": "tutte spente"
   },
   "demo": {
     "Sufit": "Plafoniera",

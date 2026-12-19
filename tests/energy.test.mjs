@@ -138,6 +138,18 @@ test('#328: nocny wyjątek w bilansie zostawia pomiary innych źródeł i bezpo�
   assert.equal(nighttimeFlow('unavailable',{energy:{...energy,home_power:'sensor.home'},extra}).energyNow().home, 380);
 });
 
+test('#328: przełącznik w Ustawieniach (bez YAML) działa w nocy dla unavailable i unknown', () => {
+  for (const state of ['unavailable','unknown']) {
+    const c = nighttimeFlow(state, {energy:{solar_zero_at_night:undefined}});
+    assert.equal(c.energyNow().home, null);
+    c.setPrefs(p=>{ p.energy.solar_zero_at_night = true; });
+    assert.equal(c.energyNow().home, 410);
+  }
+  const day = nighttimeFlow('unavailable', {sun:'above_horizon', energy:{solar_zero_at_night:undefined}});
+  day.setPrefs(p=>{ p.energy.solar_zero_at_night = true; });
+  assert.equal(day.energyNow().home, null);
+});
+
 test('fotowoltaika bez czujnika mocy: domu nie liczymy (nie wiadomo, ile daje PV)', () => {
   const c = card([pw('sensor.grid', 300)], [
     {type:'grid', stat_energy_from:'s.gi', stat_rate:'sensor.grid', cost_adjustment_day:0},

@@ -1820,7 +1820,10 @@
     "Czujnik stanu kuli": "Αισθητήρας κατάστασης σφαίρας",
     "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Προσαρμοσμένος αισθητήρας (π.χ. sensor.home_status με κατάσταση OK, WARNING, ERROR) που ελέγχει το χρώμα, τη λεζάντα και τις λεπτομέρειες της σφαίρας.",
     "Dzisiejszy ruch z kamer": "Σημερινή κίνηση καμερών",
-    "Dziś bez wykrytego ruchu.": "Δεν εντοπίστηκε κίνηση σήμερα."
+    "Dziś bez wykrytego ruchu.": "Δεν εντοπίστηκε κίνηση σήμερα.",
+    "Falownik wyłącza się w nocy": "Ο μετατροπέας απενεργοποιείται τη νύχτα",
+    "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "Μετά τη δύση του ηλίου, ο μη διαθέσιμος αισθητήρας Φ/Β υπολογίζεται ως 0 W για την κατανάλωση σπιτιού.",
+    "wszystkie wył.": "όλα κλειστά"
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

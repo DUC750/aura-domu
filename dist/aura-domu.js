@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.78
+// Aura domu — karta Home Assistanta · v0.19.79
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.78 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.79 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -178,6 +178,19 @@ button svg{flex:none}
 .stage-copy:not(.is-event) .headline{font-size:clamp(23px,3vw,33px);letter-spacing:-.04em}
 .stage-copy.is-event .headline{margin-top:12px}
 #summary{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px;width:100%;color:var(--muted);min-height:1.45em}
+.orb-status-list{display:flex;flex-direction:column;gap:7px;width:100%;max-width:460px}
+.orb-status-row{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:15px;border:1px solid var(--line);background:var(--surface,rgba(128,128,128,.08));color:var(--ink);text-align:left;font:inherit;transition:background .15s,border-color .15s}
+button.orb-status-row{cursor:pointer}
+.orb-status-row.is-warn{background:rgba(217,107,56,.11);border-color:rgba(217,107,56,.28)}
+.orb-status-row.is-alert{background:rgba(198,61,53,.13);border-color:rgba(198,61,53,.32)}
+.orb-status-row .os-ico{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--card);flex:none;color:var(--muted)}
+.orb-status-row.is-warn .os-ico,.orb-status-row.is-warn .os-val{color:var(--hot)}
+.orb-status-row.is-alert .os-ico,.orb-status-row.is-alert .os-val{color:var(--bad)}
+.orb-status-row .os-body{min-width:0;flex:1}
+.orb-status-row .os-top{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:650}
+.orb-status-row .os-val{font-weight:600;color:var(--muted);white-space:nowrap}
+.orb-status-row .os-sub{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orb-status-row svg{width:15px;height:15px}
 .state-chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 9px;font-size:11px;color:var(--ink)}
 .state-chip svg{width:13px;height:13px;color:var(--signal)}
 button.state-chip{cursor:pointer;font:inherit;font-size:11px;min-height:28px}
@@ -1963,6 +1976,7 @@ const EN = {
   'Średni dzienny koszt w miesiącu':'Average daily cost this month',
   'Mapa w okienku osoby':'Map in the person popup','Mapa z OpenStreetMap po stuknięciu w osobę. Domyślnie dopiero po „Pokaż mapę”, bo pulpit mogą widzieć goście.':'OpenStreetMap map when you tap a person. By default only after “Show map”, because guests may see the dashboard.','Po „Pokaż mapę”':'After “Show map”','Od razu':'Right away',
   'Średni koszt dzienny liczony':'Count the average daily cost','Dane od operatora (np. eLicznik) spóźniają się 1–2 dni? Wybierz „Do wczoraj”.':'Does your grid operator’s data (e.g. eLicznik) arrive 1–2 days late? Choose “Up to yesterday”.','Do dziś':'Up to today','Do wczoraj':'Up to yesterday',
+  'Falownik wyłącza się w nocy':'Inverter shuts down at night','Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.':'After sunset, count an unavailable PV sensor as 0 W to calculate household consumption.',
   'Stacja jakości powietrza':'Air quality station','Druga stacja powietrza':'Second air quality station','Automatycznie: stacja z największą liczbą działających czujników.':'Automatic: the station with the most working sensors.','Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.':'A separate block on the Weather tab, e.g. to compare with a nearby sensor.',
   'Koszt prądu w miesiącu':'Electricity cost this month',
   'Koszt prądu dziś':'Electricity cost today',
@@ -2047,7 +2061,7 @@ const EN = {
   'Nie znalazłem w Home Assistant encji wpisanych w „energy_page”.':'None of the entities in “energy_page” were found in Home Assistant.','Dodaj sekcję „energy_page” w konfiguracji karty.':'Add an “energy_page” section to the card configuration.',
   // ochrona
   'Brak skonfigurowanych czujników ochrony':'No security sensors configured','Nieznane odczyty: {n}':'Unknown readings: {n}','Niedostępne odczyty: {n}':'Unavailable readings: {n}',
-  'Wszystko w porządku':'All good','brak odczytu':'no reading','Niepełne dane':'Incomplete data','Alarm!':'Alarm!','{n} bez odczytu':'{n} without a reading','słaba bateria':'low battery','słabe baterie':'low batteries','słabych baterii':'low batteries','Czujniki działają, nie ma alarmów':'Sensors are working, no alarms','Tryb ochrony':'Security mode','Okna':'Windows','Przyciski pozycji na kafelku (najwyżej 4)':'Position buttons on the tile (up to 4)','Domyślne':'Default','Domowy komfort':'Home comfort','Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.':'The sensors without a reading are hidden. Show them in “Customise”.','Wentylatory':'Fans','Stuknij ponownie, aby przełączyć':'Tap again to switch','Pytaj przed przełączeniem':'Confirm before switching','Czujniki drzwi':'Doors','Drzwi i okna':'Doors and windows','Wycieki i czad':'Leaks and CO','Ruch i obecność':'Motion and presence',
+  'Wszystko w porządku':'All good','wszystkie wył.':'all off','brak odczytu':'no reading','Niepełne dane':'Incomplete data','Alarm!':'Alarm!','{n} bez odczytu':'{n} without a reading','słaba bateria':'low battery','słabe baterie':'low batteries','słabych baterii':'low batteries','Czujniki działają, nie ma alarmów':'Sensors are working, no alarms','Tryb ochrony':'Security mode','Okna':'Windows','Przyciski pozycji na kafelku (najwyżej 4)':'Position buttons on the tile (up to 4)','Domyślne':'Default','Domowy komfort':'Home comfort','Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.':'The sensors without a reading are hidden. Show them in “Customise”.','Wentylatory':'Fans','Stuknij ponownie, aby przełączyć':'Tap again to switch','Pytaj przed przełączeniem':'Confirm before switching','Czujniki drzwi':'Doors','Drzwi i okna':'Doors and windows','Wycieki i czad':'Leaks and CO','Ruch i obecność':'Motion and presence',
   'Dzwonek':'Doorbell','Osoba':'Person','Ruch':'Motion','Kamera wyłączona':'Camera off','Spokój':'Quiet','Kamery':'Cameras','Grzej/chłodź':'Heat/cool','Grzej':'Heat','Chłodź':'Cool','Osusz':'Dry','Wentylator':'Fan','Niski':'Low','Średni':'Medium','Wysoki':'High','Średnio-niski':'Medium-low','Średnio-wysoki':'Medium-high','Cichy':'Quiet','Turbo':'Turbo','Mocny':'Strong','Domyślnie':'Default','Pełny ruch':'Full swing','Oba kierunki':'Both','Góra–dół':'Up–down','Lewo–prawo':'Left–right','Stały: góra':'Fixed: top','Stały: wyżej':'Fixed: upper','Stały: środek':'Fixed: middle','Stały: niżej':'Fixed: lower','Stały: dół':'Fixed: bottom','Ruch: góra':'Swing: top','Ruch: wyżej':'Swing: upper','Ruch: środek':'Swing: middle','Ruch: niżej':'Swing: lower','Ruch: dół':'Swing: bottom','Lewo':'Left','Lewo-środek':'Left-centre','Środek':'Centre','Prawo-środek':'Right-centre','Prawo':'Right','Normalny':'Normal','Ręcznie':'Manual','Boost':'Boost','Sen':'Sleep','Aktywność':'Activity','Siła nawiewu':'Fan speed','Kierunek góra–dół':'Vertical swing','Kierunek lewo–prawo':'Horizontal swing','Tryb pracy':'Preset','Poprzedni':'Previous','Następny':'Next','Klimatyzacja nie przyjęła polecenia.':'The air conditioner rejected the command.','Brama nie przyjęła polecenia.':'The gate rejected the command.','Pozycja':'Position','roleta':'blind','rolety':'blinds','rolet':'blinds','Brak rolet w konfiguracji pokoi.':'No blinds in the room configuration.','{x} z {n}':'{x} of {n}','Rolety i bramy':'Blinds and gates','Rolety':'Blinds','zamknięte':'closed','otwarta':'open','otwarte':'open','otwartych':'open','Otwórz wszystkie':'Open all','Zamknij wszystkie':'Close all','Roleta nie przyjęła polecenia.':'The blind rejected the command.','Rolety nie przyjęły polecenia.':'The blinds rejected the command.','Zamki i bramy':'Locks and gates','Stuknij ponownie':'Tap again','Zamek nie przyjął polecenia.':'The lock rejected the command.','Odryglowane':'Unlocked','Domownicy':'Household','W domu {n}/{m}':'At home {n}/{m}','Pozostałe':'Other','Otwiera się':'Opening','Zamyka się':'Closing','Zamykanie':'Locking','Otwieranie':'Unlocking','Zacięty':'Jammed','{n} wł.':'{n} on','Brak podglądu':'No preview','Nagrywa':'Recording','Baterie czujników':'Sensor batteries','Dodaj sekcję „security_page” w konfiguracji karty.':'Add a “security_page” section to the card configuration.',
   // F1
   'stan toru':'track status','za {x}':'in {x}','dzień':'day','dni':'days','za {n} godz.':'in {n} h','za {n} min':'in {n} min','Sesja':'Session','Na żywo':'Live','{s} trwa':'{s} is on','Runda':'Round','z':'of','Tydzień wyścigowy':'Race week',
@@ -2357,7 +2371,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"cs","name":"Čeština","filename":"language-cs-f71a2139b0ce6682.json","checksum":"f71a2139b0ce668222508e06b68d9beb312136c7605d5c94ea5eba5954fdba62"},{"code":"da","name":"Dansk","filename":"language-da-2ac5a80a898e8c2b.json","checksum":"2ac5a80a898e8c2b81261c9ecad630472e880f5f87805dc21ed00a44b4a11040"},{"code":"de","name":"Deutsch","filename":"language-de-ec1efced66c5e952.json","checksum":"ec1efced66c5e9527812f2f35b5ded61494c059ddfd72ed5f5c85152d311f5ed"},{"code":"el","name":"Ελληνικά","filename":"language-el-09d026d88d8547cf.json","checksum":"09d026d88d8547cfd7a4c61b83c6a05e4760ab70fe9a1b25a590fc6ff6d76e5e"},{"code":"es","name":"Español","filename":"language-es-24d242b606423a13.json","checksum":"24d242b606423a13f267fc5807fb495d0cb614a5e32fc010fd6b0e7fbea18a5e"},{"code":"fr","name":"Français","filename":"language-fr-72010d62cd73b17e.json","checksum":"72010d62cd73b17e32d4e5835f6ded347fc3901c3ed1c1df9a8f95549f6cb9d5"},{"code":"hu","name":"Magyar","filename":"language-hu-456efd515ecd2413.json","checksum":"456efd515ecd24139643b0f7d88048c83dec30093d6999e1c34071430437c4e2"},{"code":"it","name":"Italiano","filename":"language-it-c86a6699866edb6e.json","checksum":"c86a6699866edb6e331d45b22c3871ef2a66337a5512a388bfecbcfebf02561f"},{"code":"nl","name":"Nederlands","filename":"language-nl-36ea7ff08da6c68a.json","checksum":"36ea7ff08da6c68acca314511ac8d53dd47ce7a89055a19c29bb55fb66e991d8"},{"code":"pt","name":"Português","filename":"language-pt-074e2b297c484ce1.json","checksum":"074e2b297c484ce12385e7969c73cd0dcf3a178c01675669e4e864d927bea035"},{"code":"ro","name":"Română","filename":"language-ro-0a12703b172371b6.json","checksum":"0a12703b172371b63d592f596f7e2b6aec5796938410ea38f9380073a077bc32"},{"code":"ru","name":"Русский","filename":"language-ru-b419113e932d8ca5.json","checksum":"b419113e932d8ca50add5fd2924377ea02ed2808f341b053f83bddaec6c4332f"},{"code":"sk","name":"Slovenčina","filename":"language-sk-6f168009fd3317ba.json","checksum":"6f168009fd3317ba89a664bd88b7c97631fb4827f1820221ee3aefa696af2105"},{"code":"sv","name":"Svenska","filename":"language-sv-e19d1c82318faab1.json","checksum":"e19d1c82318faab1d6d012f52d05d14ac1684cdbc2e3f7f48503ab84520d8d6d"},{"code":"th","name":"ไทย","filename":"language-th-beef6d135a3c24a2.json","checksum":"beef6d135a3c24a2ffea18ccc9940848abb9126c02050e48abac6e3fb12db421"},{"code":"uk","name":"Українська","filename":"language-uk-aedf731134274ec5.json","checksum":"aedf731134274ec56f72ee8eba667d8ef7b62f5dd64fde64cf40f150e06c5512"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"cs","name":"Čeština","filename":"language-cs-1524c356cc34d88c.json","checksum":"1524c356cc34d88c969ff401a8c0dd6db85f49bc6b11383a569a82d5a90b09b3"},{"code":"da","name":"Dansk","filename":"language-da-2e2794b380674f85.json","checksum":"2e2794b380674f85d1047f4c37665494f1fb7ea34ea7d381fb7a00fc7c45bccc"},{"code":"de","name":"Deutsch","filename":"language-de-3d5bd3d014fae250.json","checksum":"3d5bd3d014fae250bae3237832727f381efd5cf74267e0e43215b545409cec94"},{"code":"el","name":"Ελληνικά","filename":"language-el-abf5323ffa644352.json","checksum":"abf5323ffa6443527a58708569ea3f921ed365f500cf2ab9a21d18420e4ee3fa"},{"code":"es","name":"Español","filename":"language-es-01c39782f4504992.json","checksum":"01c39782f4504992bb76b93694264bbba7b3ee4ee47e5a85ebabc757a83c587e"},{"code":"fr","name":"Français","filename":"language-fr-5fc4df26622ed072.json","checksum":"5fc4df26622ed072979330b5156f3a2614181a20de4aae8281c22f2da4dd8ce0"},{"code":"hu","name":"Magyar","filename":"language-hu-0e79d7cfc0b6d89c.json","checksum":"0e79d7cfc0b6d89ce2fe1938d9c29380cd66a1469cdba2f673790eca6e8d4f3e"},{"code":"it","name":"Italiano","filename":"language-it-2ed68ce3e860f209.json","checksum":"2ed68ce3e860f209363d3eabdf83b7b26da03cbcbe5088fc263aee797d294990"},{"code":"nl","name":"Nederlands","filename":"language-nl-a5f7ddf0ff6d6a78.json","checksum":"a5f7ddf0ff6d6a7888d7cd0235104c8feba41edf327a0114f4a035ca5330ab2e"},{"code":"pt","name":"Português","filename":"language-pt-b16d984cd6374e9c.json","checksum":"b16d984cd6374e9c65112dba8908c350e51a00f2dd20625781cb81b8b5a671aa"},{"code":"ro","name":"Română","filename":"language-ro-3370d9d28821d222.json","checksum":"3370d9d28821d2224f770a76fbd504c3159d76c92fd229226492e1cd0147b7a3"},{"code":"ru","name":"Русский","filename":"language-ru-c4840254704a6bd8.json","checksum":"c4840254704a6bd8860a2b9305c132f09767f665e54608b9d7a5b31c9acf91f4"},{"code":"sk","name":"Slovenčina","filename":"language-sk-1178e0ab28162504.json","checksum":"1178e0ab28162504916325e33a86505bdbe0b8e302587377f92818cb72b8466f"},{"code":"sv","name":"Svenska","filename":"language-sv-a53213e93df85295.json","checksum":"a53213e93df8529587d4479e510c1205d4970af5752f8bfb076f783f92345336"},{"code":"th","name":"ไทย","filename":"language-th-5304ae7c3ade1765.json","checksum":"5304ae7c3ade1765e9d8c949d663ffb796889417a6e08ff4d12fe68ff2f3da8b"},{"code":"uk","name":"Українська","filename":"language-uk-a2f1f83d18a0b793.json","checksum":"a2f1f83d18a0b793a9ca0d226560beed6a2f9d71024a00c9fb799fafcd64006d"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -9559,9 +9573,28 @@ class AuraDomu extends HTMLElement {
     if (deaf.length) chips.push(['sensor',T('{n} bez odczytu',{n:deaf.length})]);
     const brief = [lights.some(available) && `${T('Światła')} · ${lightsOn.length} ${T('wł.')}`,mainHeats ? T('Ogrzewanie pracuje') : roomsCall && T('Pokoje proszą o ciepło'),urgent.length && T('Wykryto alarm'),
       weak.length && `${cap(plN(weak.length,'słaba bateria','słabe baterie','słabych baterii'))}: ${few(weak,this.batteryNames(weak))}`,deaf.length && `${T('Brak odczytu')}: ${few(deaf)}`].filter(Boolean).join(' / ');
+    const statusRows = [];
+    if (urgent.length) statusRows.push({tone:'alert',icon:'shield',title:T('Alarm'),val:T('Wykryto alarm'),sub:few(urgent),act:'status-nav',to:'security'});
+    if (weak.length) {
+      const batNames = this.batteryNames(weak);
+      const batLabel = r => (batNames.get(r.id) || this.labelFor(r)).replace(/\s+(?:battery\s+level|battery|poziom\s+baterii|bateria)$/i,'').trim();
+      const batSub = weak.slice(0,3).map(r=>`${batLabel(r)} (${this.batteryText(r)})`).join(', ') + (weak.length > 3 ? ` ${T('i {n} więcej',{n:weak.length - 3})}` : '');
+      statusRows.push({tone:'warn',icon:'battery',title:T('Baterie'),val:cap(plN(weak.length,'słaba bateria','słabe baterie','słabych baterii')),sub:batSub,act:'battery-list'});
+    }
+    if (deaf.length) statusRows.push({tone:'warn',icon:'sensor',title:T('Brak odczytu'),val:String(deaf.length),sub:few(deaf),act:'status-nav',to:'security'});
+    if (lights.some(available)) {
+      const lightRooms = [...new Set(lightsOn.map(r=>r.roomName).filter(n=>n && n !== T('Bez pokoju')))];
+      const lightSub = lightRooms.slice(0,3).map(n=>this.displayText(n)).join(', ') + (lightRooms.length > 3 ? ` ${T('i {n} więcej',{n:lightRooms.length - 3})}` : '');
+      statusRows.push({tone:'ok',icon:'light',title:T('Światła'),val:lightsOn.length ? `${lightsOn.length} ${T('wł.')}` : T('wszystkie wył.'),sub:lightsOn.length ? lightSub : '',act:'status-nav',to:'lights'});
+    }
+    if (mainHeats || roomsCall) {
+      const hSub = houseT.value != null ? format(houseT.value,unit) : temperature != null ? format(temperature,unit) : '';
+      statusRows.push({tone:'ok',icon:'thermo',title:T('Ogrzewanie'),val:mainHeats ? T('grzeje') : T('pokoje proszą o ciepło'),sub:hSub,act:'status-nav',to:'climate'});
+    }
+    if (!statusRows.length) statusRows.push({tone:'ok',icon:'shield',title:T('Wszystko w porządku'),val:'OK',sub:T('Stan urządzeń i pomieszczeń')});
     const orbStatus = this.orbStatus();
     this.snapshot = {
-      brief:brief || T('Stan urządzeń i pomieszczeń'), weather:this.homeWeatherOverview(weather), power, chips, mood:orbStatus?.mood || mood,
+      brief:brief || T('Stan urządzeń i pomieszczeń'), statusRows, weather:this.homeWeatherOverview(weather), power, chips, mood:orbStatus?.mood || mood,
       hue:orbStatus?.hue ?? (mood === 'alert' ? 6 : Math.round(210 + Math.min(1,Math.max(0,(avg - 16) / 6)) * 175) % 360),
       tempo:mood === 'alert' || orbStatus?.mood === 'alert' ? 1.6 : watts == null ? 6.5 : Math.round(Math.max(2.2,Math.min(6.5,6.5 - watts / 700)) * 4) / 4,
       caption:orbStatus?.caption || T({alert:'Uwaga',night:'Dom odpoczywa',active:'Dom pracuje',calm:'Spokojnie'}[mood]),
@@ -10722,9 +10755,15 @@ class AuraDomu extends HTMLElement {
     this.$('[data-act=power]').hidden = awake || !s.power;
     setText(this.$('.headline'),evt?.livePower ? s.power || T('Brak odczytu') : evt?.title || this.greeting());
     const status = evt?.text || (this._hass?.connected === false ? T('Brak połączenia z Home Assistantem') : '');
+    const statusHTML = evt?.kind === 'status' && Array.isArray(evt?.statusRows) ? `<div class="orb-status-list">${evt.statusRows.map(r=>{
+      const tag = r.act ? 'button type="button"' : 'div';
+      const end = r.act ? 'button' : 'div';
+      const attrs = r.act ? ` data-act="${escapeHTML(r.act)}"${r.to ? ` data-to="${escapeHTML(r.to)}"` : ''}` : '';
+      return `<${tag} class="orb-status-row${r.tone === 'alert' ? ' is-alert' : r.tone === 'warn' ? ' is-warn' : ''}"${attrs}><span class="os-ico">${icon(r.icon)}</span><span class="os-body"><span class="os-top"><span>${escapeHTML(r.title)}</span><span class="os-val">${escapeHTML(r.val)}</span></span>${r.sub ? `<span class="os-sub">${escapeHTML(r.sub)}</span>` : ''}</span></${end}>`;
+    }).join('')}</div>` : '';
     const chips = s.chips.map(([glyph,text,act])=>act ? `<button class="state-chip" type="button" data-act="${act}" aria-haspopup="dialog">${icon(glyph)}${escapeHTML(text)}</button>` : `<span class="state-chip">${icon(glyph)}${escapeHTML(text)}</span>`).join('');
     const media = status ? '' : this.mediaChips();
-    this.setHTML('#summary',status ? escapeHTML(status) : chips + media || escapeHTML(s.brief));
+    this.setHTML('#summary',statusHTML || (status ? escapeHTML(status) : chips + media || escapeHTML(s.brief)));
     this.setHTML('#stage-weather',s.weather ? `${icon('weather')}${escapeHTML(s.weather)}` : '');
     const notes = this.homeNotices || [];
     const snHtml = this.stageNoticesHTML(notes,awake);
@@ -13314,11 +13353,12 @@ class AuraDomu extends HTMLElement {
       else {
         // Wybrany falownik może wyłączać się w nocy. Zero służy tylko do bilansu domu, nie zastępuje odczytu PV.
         const zeroAtNight = this.config?.energy_page?.solar_zero_at_night;
-        if (Array.isArray(zeroAtNight) && zeroAtNight.length && this._hass?.connected !== false && this.row('sun.sun')?.state === 'below_horizon') {
+        const prefZero = this.prefs().energy?.solar_zero_at_night === true;
+        if ((prefZero || Array.isArray(zeroAtNight) && zeroAtNight.length) && this._hass?.connected !== false && this.row('sun.sun')?.state === 'below_horizon') {
           const knownAtNight = solarAll.every((value,i)=>{
             if (value != null) return true;
-            const id = solarSources[i].power?.rate;
-            return zeroAtNight.includes(id) && this.row(id)?.state === 'unavailable';
+            const id = solarSources[i].power?.rate, row = this.row(id);
+            return prefZero ? Boolean(row) && !available(row) : zeroAtNight.includes(id) && row?.state === 'unavailable';
           });
           if (knownAtNight) {
             const estimate = grid + solarAll.reduce((sum,value)=>sum + (value ?? 0),0) + (battery || 0);
@@ -17239,7 +17279,8 @@ class AuraDomu extends HTMLElement {
       return `<div class="energy-key">${icon(def.glyph)}<div><b>${escapeHTML(T(def.label))}</b>${items || `<small>—</small>`}${note}</div>${def.multi || own.length < def.max ? `<button class="mini" data-act="energy-add" data-key="${key}" aria-haspopup="dialog">${def.multi && own.length ? T('Edytuj') : `+ ${T('Dodaj')}`}</button>` : ''}</div>`;
     }).join('');
     const rateOptions = this.rateOptionsHTML();
-    const energyTile = `<article class="tile wide-tile"><span class="label">${icon('bolt')}${T('Czujniki energii')}</span><div class="card-body"><p class="note-line">${T('Wybierz czujniki mocy, gdy panel Energia w HA ich nie ma. Możesz dodać kilka instalacji PV i magazynów. Zapis: Twoje konto HA.')}</p>${energyRows.includes('data-act="energy-flip"') ? `<p class="note-line">${T('Magazyn: plus to rozładowanie. Sieć: plus to pobór. Gdy czujnik liczy odwrotnie, stuknij ⇅.')}</p>` : ''}<div class="card-list">${energyRows}</div>${splitUsed ? '' : `<div class="device-actions"><button class="mini" data-act="energy-split" aria-pressed="${splitOpen}">${icon('pylon')}${T('Osobne czujniki: pobór i oddawanie')}</button></div>`}${splitOpen ? `<p class="note-line">${T('Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.')}</p>` : ''}</div></article>`;
+    const solarNightOn = this.prefs().energy?.solar_zero_at_night === true;
+    const energyTile = `<article class="tile wide-tile"><span class="label">${icon('bolt')}${T('Czujniki energii')}</span><div class="card-body"><p class="note-line">${T('Wybierz czujniki mocy, gdy panel Energia w HA ich nie ma. Możesz dodać kilka instalacji PV i magazynów. Zapis: Twoje konto HA.')}</p>${energyRows.includes('data-act="energy-flip"') ? `<p class="note-line">${T('Magazyn: plus to rozładowanie. Sieć: plus to pobór. Gdy czujnik liczy odwrotnie, stuknij ⇅.')}</p>` : ''}<div class="card-list">${energyRows}</div>${splitUsed ? '' : `<div class="device-actions"><button class="mini" data-act="energy-split" aria-pressed="${splitOpen}">${icon('pylon')}${T('Osobne czujniki: pobór i oddawanie')}</button></div>`}${splitOpen ? `<p class="note-line">${T('Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.')}</p>` : ''}<div class="ui-pref"><p>${escapeHTML(T('Falownik wyłącza się w nocy'))}<small>${escapeHTML(T('Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.'))}</small></p><div class="modes">${[[false,'Wył.'],[true,'Wł.']].map(([v,l])=>`<button class="preset" data-act="solar-night" data-val="${v}" aria-pressed="${solarNightOn === v}">${escapeHTML(T(l))}</button>`).join('')}</div></div></div></article>`;
     // cena prądu i szczyt mocy: osobne kafelki zamiast końcówki „Czujników energii”
     const priceTile = `<article class="tile wide-tile"><span class="label">${icon('bolt')}${T('Cena prądu')}</span><div class="card-body">${rateOptions}<p>${T('Wykres cen prądu')}</p><p class="note-line">${T('Ceny na dziś i jutro z Nord Pool, Octopus Energy, Energi Data Service, ENTSO-e, Amber i podobnych integracji. Wykres pojawia się na zakładce Energia.')}</p>${this.pickButton('price','price-pick')}</div></article>`;
     const peakTile = `<article class="tile wide-tile"><span class="label">${icon('pylon')}${T('Szczyt mocy')}</span><div class="card-body">${this.peakSettingsHTML()}</div></article>`;
@@ -18713,6 +18754,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'bin-today') this.setPrefs(q=>{ q.ui.bins_today_until = button.dataset.val; });
     if (act === 'air-station' && ['air_station','air_station2'].includes(button.dataset.key)) this.setPrefs(q=>{ if (button.dataset.val) q.ui[button.dataset.key] = button.dataset.val; else delete q.ui[button.dataset.key]; });
     if (act === 'cost-lag') this.setPrefs(q=>{ if (button.dataset.val === 'true') q.energy.cost_lag = true; else delete q.energy.cost_lag; });
+    if (act === 'solar-night') this.setPrefs(q=>{ if (button.dataset.val === 'true') q.energy.solar_zero_at_night = true; else delete q.energy.solar_zero_at_night; });
     if (act === 'orb-assist-view' && ['orb','ha'].includes(button.dataset.val)) { const v = button.dataset.val; this.setPrefs(q=>{ if (v === 'orb') delete q.ui.orb_assist_view; else q.ui.orb_assist_view = v; }); return; }
     if (act === 'orb-assist' && typeof button.dataset.val === 'string') { const v = button.dataset.val; this.setPrefs(q=>{ if (v === 'off') delete q.ui.orb_assist; else q.ui.orb_assist = v.slice(0,120); }); return; }
     if (act === 'ui-flag' && ['persons_address','persons_map','bins_tab','bins_in_events','pets_hidden','pollen_web','home_weather_details'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
@@ -18754,7 +18796,8 @@ class AuraDomu extends HTMLElement {
     if (act === 'fb-table') { this.fbTableAll = !this.fbTableAll; this.queue(); }
     if (act === 'sec-hero') { try { localStorage.setItem('aura-domu:sechero',button.dataset.mode); } catch {} this.queue(); }
     if (act === 'bat-all') { this.batAll = !this.batAll; this.queue(); }
-    if (act === 'battery-list') this.openEditor({type:'batteries'});
+    if (act === 'battery-list') { if (this.ui.event) this.showEvent(null); this.openEditor({type:'batteries'}); }
+    if (act === 'status-nav' && button.dataset.to) { this.showEvent(null); this.navigate(button.dataset.to); }
     if (act === 'tt-add') void this.ttStart();
     if (act === 'todo-list' && this.todoLists().includes(button.dataset.val)) { this.todoList = button.dataset.val; void this.loadTodo(this.todoList); delete this.signatures['.aura-dialog']; this.renderEditor(); }
     if (act === 'todo-tick' && button.dataset.val) void this.todoDo('update_item',{item:button.dataset.val,status:button.dataset.done === 'true' ? 'needs_action' : 'completed'});
@@ -18824,7 +18867,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'orb-voice-test') { void this.voiceSample(); return; }
     if (act === 'orb-voice-engine') { const o = this.voiceChoice(), e = this.assistVoices().find(x=>x.id === button.dataset.val); if (o) this.setVoiceChoice({...o,e:button.dataset.val,l:e?.lang || o.l,custom:true}); return; }
     if (act === 'orb' && this.bloomTap()) { if (this.ui.event) this.showEvent(null); return; }
-    if (act === 'orb') this.ui.event ? this.showEvent(null) : this.showEvent(this.events[0] || this.snapshot.orbStatus || {title:T('Stan domu'),text:this.snapshot.brief,kind:'status'});
+    if (act === 'orb') this.ui.event ? this.showEvent(null) : this.showEvent(this.events[0] || this.snapshot.orbStatus || {title:T('Stan domu'),text:this.snapshot.brief,kind:'status',statusRows:this.snapshot.statusRows});
     if (act === 'power' && this.snapshot.power) this.showEvent({text:T('Chwilowy pobór mocy domu'),kind:'energy',livePower:true});
     if (act === 'close-event') this.showEvent(null);
     // „Więcej” prowadzi prosto do okna HA (prędkość wentylatora, tryby itd.); stuknięcie w nazwę kafelka otwiera okienko Aura
@@ -19093,7 +19136,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.78 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.79 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

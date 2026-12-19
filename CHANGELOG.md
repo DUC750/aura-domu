@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.79
+
+- PL: **Przejrzysty „Stan domu” po stuknięciu kuli (#282):** gdy nie ma aktywnego zdarzenia ani własnego czujnika statusu kuli, stuknięcie kuli pokazuje czytelną listę wierszy z ikoną, kolorem ważności i bezpośrednim przejściem do baterii, świateł, klimatu lub ochrony (zamiast jednej długiej linii tekstu).
+- EN: **Clear “Home status” on orb tap (#282):** when there is no active event or custom orb status sensor, tapping the orb shows a clear row list with icons, alert/warning tones and direct navigation to batteries, lights, climate or security (instead of one long text line).
+- PL: **Falownik wyłączający się w nocy (#328):** w *Ustawienia → Energia → Czujniki energii* dodano przełącznik *Falownik wyłącza się w nocy*, dzięki któremu niedostępny lub nieznany czujnik PV po zachodzie słońca liczy się jako 0 W do bilansu domu bez potrzeby wpisywania YAML-a.
+- EN: **Inverter shutting down at night (#328):** *Settings → Energy → Energy sensors* adds an *Inverter shuts down at night* toggle so an unavailable or unknown PV sensor after sunset counts as 0 W for household consumption without YAML configuration.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.78
 
 - PL: **Górny pasek zakładek (PR #347):** częściowo widoczne zakładki przy krawędziach przewijanego paska nie są już ukrywane pustą luką, tylko zostają klikalne i łagodnie wygasają na krawędzi.

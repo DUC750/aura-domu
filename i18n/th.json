@@ -1820,7 +1820,10 @@
     "Czujnik stanu kuli": "เซ็นเซอร์สถานะลูกแก้ว",
     "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "เซ็นเซอร์กำหนดเอง (เช่น sensor.home_status ที่มีสถานะ OK, WARNING, ERROR) เพื่อควบคุมสี ข้อความ และรายละเอียดเมื่อแตะลูกแก้ว",
     "Dzisiejszy ruch z kamer": "การเคลื่อนไหวจากกล้องวันนี้",
-    "Dziś bez wykrytego ruchu.": "ยังไม่พบการเคลื่อนไหวในวันนี้"
+    "Dziś bez wykrytego ruchu.": "ยังไม่พบการเคลื่อนไหวในวันนี้",
+    "Falownik wyłącza się w nocy": "อินเวอร์เตอร์ปิดทำงานตอนกลางคืน",
+    "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "หลังพระอาทิตย์ตก ให้นับเซ็นเซอร์โซลาร์ที่ไม่พร้อมใช้งานเป็น 0 W เพื่อคำนวณการใช้ไฟของบ้าน",
+    "wszystkie wył.": "ปิดทั้งหมด"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

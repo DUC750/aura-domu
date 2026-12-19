@@ -1820,7 +1820,10 @@
     "Czujnik stanu kuli": "Kuglens statussensor",
     "Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.": "Brugerdefineret sensor (f.eks. sensor.home_status med status OK, WARNING, ERROR), der styrer kuglens farve, tekst og detaljer ved tryk.",
     "Dzisiejszy ruch z kamer": "Dagens bevægelse fra kameraer",
-    "Dziś bez wykrytego ruchu.": "Ingen bevægelse registreret i dag."
+    "Dziś bez wykrytego ruchu.": "Ingen bevægelse registreret i dag.",
+    "Falownik wyłącza się w nocy": "Inverter slukker om natten",
+    "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.": "Efter solnedgang regnes en utilgængelig PV-sensor som 0 W til beregning af husets forbrug.",
+    "wszystkie wył.": "alle slukket"
   },
   "demo": {
     "Sufit": "Loftlys",
