@@ -9254,8 +9254,12 @@ class AuraDomu extends HTMLElement {
     const levels = available(row) && !this.readOnly(row.id) ? this.lightLevels(row) : [];
     if (!levels.length) return '';
     const id = escapeHTML(row.id), cur = row.state === 'on' && row.attrs.brightness != null ? Number(row.attrs.brightness) / 2.55 : null;
+    // podświetlony jest najwyżej jeden przycisk: ten z jasnością pokazaną na kafelku (zaokrągloną), a bez takiego najbliższy
+    // w granicach 1,5 % (HA trzyma jasność w skali 0–255, więc 1 % to ok. 1,2 % i łapałby się też do 2 %)
+    const near = cur == null ? [] : levels.filter(n=>Math.abs(cur - n) < 1.5).sort((a,b)=>Math.abs(cur - a) - Math.abs(cur - b));
+    const lit = cur == null ? null : levels.includes(Math.round(cur)) ? Math.round(cur) : near[0] ?? null;
     return `<div class="light-levels" role="group" aria-label="${escapeHTML(T('Szybkie poziomy jasności'))}">${levels.map(n=>{
-      const armed = this.lockArm === `confirm:${row.id}:level:${n}`, on = cur != null && Math.abs(cur - n) < 1.5;
+      const armed = this.lockArm === `confirm:${row.id}:level:${n}`, on = n === lit;
       return `<button class="mini${on ? ' on' : ''}${armed ? ' arm' : ''}" data-act="light-level" data-id="${id}" data-val="${n}" aria-pressed="${on}" aria-label="${escapeHTML(armed ? T('Stuknij ponownie') : `${T('Jasność')} ${n}%`)}" ${this.pending.has(row.id) ? 'disabled' : ''}>${armed ? escapeHTML(T('Stuknij ponownie')) : `${n}%`}</button>`;
     }).join('')}</div>`;
   }

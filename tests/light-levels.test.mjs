@@ -47,6 +47,19 @@ test('own levels from Customise: any number, sorted, the current one marked', ()
   assert.match(tile, /aria-label="Brightness 3%"/);
 });
 
+test('only one level is marked when neighbouring levels are close (1 % is brightness 3 of 255)', () => {
+  const {c} = setup({}, {'light.bed':{levels:[1, 2, 4, 10]}});
+  const marked = b => {
+    const row = {...c.row('light.bed'), state:'on', attrs:{...c.row('light.bed').attrs, brightness:b}};
+    return [...c.lightLevelsHTML(row).matchAll(/class="mini on" data-act="light-level" data-id="light.bed" data-val="(\d+)"/g)].map(m => Number(m[1]));
+  };
+  eq(marked(3), [1]);
+  eq(marked(5), [2]);
+  eq(marked(10), [4]);
+  eq(marked(26), [10]);
+  eq(marked(128), []);
+});
+
 test('YAML brightness_presets: a list for every dimmable light, a map per light, own setting wins', () => {
   const list = setup({brightness_presets:[5, 30, 30, 0, 140, 'x']}).c;
   eq(list.lightLevels(list.row('light.bed')), [5, 30]);
