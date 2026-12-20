@@ -604,6 +604,10 @@
       "light-levels.test.mjs",
       "ev-charge-stats-371.test.mjs",
       "ev-card-0197.test.mjs"
+    ],
+    "0.19.91 (Tasks tile on Home #374)": [
+      "task-lists.test.mjs",
+      "tablet.test.mjs"
     ]
   },
   "translationKeys": [

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.91
+
+- PL: **Kafelek Zadania na Domu (#374):** nowy, opcjonalny kafelek dla wybranych list zadań z HA (np. *Obowiązki*). Pokazuje się dopiero po wybraniu list w *Ustawienia → Karty na ekranie głównym → Zadania* albo w YAML `task_lists`, więc istniejące pulpity się nie zmieniają. Liczy otwarte zadania, wyróżnia zadania po terminie i na dziś, a okienko (jak przy Zakupach) sortuje zadania według terminu z opisem *Dziś*, *Jutro* albo datą. Karta Zakupy bez zmian; przy automatycznym doborze pomija listy wybrane do Zadań.
+- EN: **Tasks tile on Home (#374):** a new optional tile for chosen HA to-do lists (for example *Chores*). It appears only after choosing lists in *Settings → Home screen cards → Tasks* or with YAML `task_lists`, so existing dashboards do not change. It counts open tasks, highlights overdue and due today, and its window (like Shopping) sorts tasks by due date with *Today*, *Tomorrow* or the date. The Shopping card is unchanged; when it picks lists by itself it leaves out the lists chosen for Tasks.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.90
 
 - PL: **Szybkie poziomy jasności świateł (#373):** w trybie *Dostosuj* po stuknięciu ściemnianego światła można dodać własne poziomy jasności (1–100%, najwyżej 12). Przyciski pojawiają się na kafelku światła i w jego okienku; przy zgaszonym świetle stuknięcie zapala je od razu z tą jasnością. Domyślne poziomy dla wszystkich lub wybranych świateł można też ustawić w YAML `brightness_presets`. Zasady *Tylko podgląd* i *Pytaj przed przełączeniem* działają jak dotąd.
