@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.86
+// Aura domu — karta Home Assistanta · v0.19.87
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.86 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.87 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -2075,7 +2075,7 @@ const EN = {
   // ochrona
   'Brak skonfigurowanych czujników ochrony':'No security sensors configured','Nieznane odczyty: {n}':'Unknown readings: {n}','Niedostępne odczyty: {n}':'Unavailable readings: {n}',
   'Wszystko w porządku':'All good','wszystkie wył.':'all off','brak odczytu':'no reading','Niepełne dane':'Incomplete data','Alarm!':'Alarm!','{n} bez odczytu':'{n} without a reading','słaba bateria':'low battery','słabe baterie':'low batteries','słabych baterii':'low batteries','Czujniki działają, nie ma alarmów':'Sensors are working, no alarms','Tryb ochrony':'Security mode','Okna':'Windows','Przyciski pozycji na kafelku (najwyżej 4)':'Position buttons on the tile (up to 4)','Domyślne':'Default','Domowy komfort':'Home comfort','Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.':'The sensors without a reading are hidden. Show them in “Customise”.','Wentylatory':'Fans','Stuknij ponownie, aby przełączyć':'Tap again to switch','Pytaj przed przełączeniem':'Confirm before switching','Czujniki drzwi':'Doors','Drzwi i okna':'Doors and windows','Wycieki i czad':'Leaks and CO','Ruch i obecność':'Motion and presence',
-  'Dzwonek':'Doorbell','Osoba':'Person','Ruch':'Motion','Kamera wyłączona':'Camera off','Spokój':'Quiet','Kamery':'Cameras','Grzej/chłodź':'Heat/cool','Grzej':'Heat','Chłodź':'Cool','Osusz':'Dry','Wentylator':'Fan','Niski':'Low','Średni':'Medium','Wysoki':'High','Średnio-niski':'Medium-low','Średnio-wysoki':'Medium-high','Cichy':'Quiet','Turbo':'Turbo','Mocny':'Strong','Domyślnie':'Default','Pełny ruch':'Full swing','Oba kierunki':'Both','Góra–dół':'Up–down','Lewo–prawo':'Left–right','Stały: góra':'Fixed: top','Stały: wyżej':'Fixed: upper','Stały: środek':'Fixed: middle','Stały: niżej':'Fixed: lower','Stały: dół':'Fixed: bottom','Ruch: góra':'Swing: top','Ruch: wyżej':'Swing: upper','Ruch: środek':'Swing: middle','Ruch: niżej':'Swing: lower','Ruch: dół':'Swing: bottom','Lewo':'Left','Lewo-środek':'Left-centre','Środek':'Centre','Prawo-środek':'Right-centre','Prawo':'Right','Normalny':'Normal','Ręcznie':'Manual','Boost':'Boost','Sen':'Sleep','Aktywność':'Activity','Siła nawiewu':'Fan speed','Kierunek góra–dół':'Vertical swing','Kierunek lewo–prawo':'Horizontal swing','Tryb pracy':'Preset','Poprzedni':'Previous','Następny':'Next','Klimatyzacja nie przyjęła polecenia.':'The air conditioner rejected the command.','Brama nie przyjęła polecenia.':'The gate rejected the command.','Pozycja':'Position','roleta':'blind','rolety':'blinds','rolet':'blinds','Brak rolet w konfiguracji pokoi.':'No blinds in the room configuration.','{x} z {n}':'{x} of {n}','Rolety i bramy':'Blinds and gates','Rolety':'Blinds','zamknięte':'closed','otwarta':'open','otwarte':'open','otwartych':'open','Otwórz wszystkie':'Open all','Zamknij wszystkie':'Close all','Roleta nie przyjęła polecenia.':'The blind rejected the command.','Rolety nie przyjęły polecenia.':'The blinds rejected the command.','Zamki i bramy':'Locks and gates','Stuknij ponownie':'Tap again','Zamek nie przyjął polecenia.':'The lock rejected the command.','Odryglowane':'Unlocked','Domownicy':'Household','W domu {n}/{m}':'At home {n}/{m}','Pozostałe':'Other','Otwiera się':'Opening','Zamyka się':'Closing','Zamykanie':'Locking','Otwieranie':'Unlocking','Zacięty':'Jammed','{n} wł.':'{n} on','Brak podglądu':'No preview','Nagrywa':'Recording','Baterie czujników':'Sensor batteries','Dodaj sekcję „security_page” w konfiguracji karty.':'Add a “security_page” section to the card configuration.',
+  'Dzwonek':'Doorbell','Osoba':'Person','Ruch':'Motion','Kamera wyłączona':'Camera off','Spokój':'Quiet','Kamery':'Cameras','Grzej/chłodź':'Heat/cool','Grzej':'Heat','Chłodź':'Cool','Osusz':'Dry','Wentylator':'Fan','Niski':'Low','Średni':'Medium','Wysoki':'High','Średnio-niski':'Medium-low','Średnio-wysoki':'Medium-high','Cichy':'Quiet','Turbo':'Turbo','Mocny':'Strong','Domyślnie':'Default','Pełny ruch':'Full swing','Oba kierunki':'Both','Góra–dół':'Up–down','Lewo–prawo':'Left–right','Stały: góra':'Fixed: top','Stały: wyżej':'Fixed: upper','Stały: środek':'Fixed: middle','Stały: niżej':'Fixed: lower','Stały: dół':'Fixed: bottom','Ruch: góra':'Swing: top','Ruch: wyżej':'Swing: upper','Ruch: środek':'Swing: middle','Ruch: niżej':'Swing: lower','Ruch: dół':'Swing: bottom','Lewo':'Left','Lewo-środek':'Left-centre','Środek':'Centre','Prawo-środek':'Right-centre','Prawo':'Right','Normalny':'Normal','Ręcznie':'Manual','Boost':'Boost','Sen':'Sleep','Aktywność':'Activity','Siła nawiewu':'Fan speed','Kierunek góra–dół':'Vertical swing','Kierunek lewo–prawo':'Horizontal swing','Tryb pracy':'Preset','Poprzedni':'Previous','Następny':'Next','Klimatyzacja nie przyjęła polecenia.':'The air conditioner rejected the command.','Brama nie przyjęła polecenia.':'The gate rejected the command.','Pozycja':'Position','roleta':'blind','rolety':'blinds','rolet':'blinds','Brak rolet w konfiguracji pokoi.':'No blinds in the room configuration.','{x} z {n}':'{x} of {n}','Rolety i bramy':'Blinds and gates','Rolety':'Blinds','zamknięte':'closed','otwarta':'open','otwarte':'open','otwartych':'open','Otwórz wszystkie':'Open all','Zamknij wszystkie':'Close all','Roleta nie przyjęła polecenia.':'The blind rejected the command.','Rolety nie przyjęły polecenia.':'The blinds rejected the command.','Zamki i bramy':'Locks and gates','Stuknij ponownie':'Tap again','Zamek nie przyjął polecenia.':'The lock rejected the command.','Odryglowane':'Unlocked','Domownicy':'Household','W domu {n}/{m}':'At home {n}/{m}','Pozostałe':'Other','Otwiera się':'Opening','Zamyka się':'Closing','Zamykanie':'Locking','Otwieranie':'Unlocking','Zacięty':'Jammed','{n} światło wł.':'{n} on','{n} wł.':'{n} on','Brak podglądu':'No preview','Nagrywa':'Recording','Baterie czujników':'Sensor batteries','Dodaj sekcję „security_page” w konfiguracji karty.':'Add a “security_page” section to the card configuration.',
   // F1
   'stan toru':'track status','za {x}':'in {x}','dzień':'day','dni':'days','za {n} godz.':'in {n} h','za {n} min':'in {n} min','Sesja':'Session','Na żywo':'Live','{s} trwa':'{s} is on','Runda':'Round','z':'of','Tydzień wyścigowy':'Race week',
   'Pierwszy trening już blisko':'First practice is close','Pierwszy trening za {x}':'First practice in {x}','Lider {n} +{p} pkt':'Leader {n} +{p} pts','Brak danych':'No data','czekam na stan toru':'waiting for track status','lider':'leader',
@@ -3352,6 +3352,9 @@ const plN = (n,a,b,c) => {
   const de = I18N[LANG]?.plural === 'ro' && n >= 20 && (n % 100 === 0 || n % 100 >= 20) && ownText(I18N[LANG].strings,c);
   return `${n} ${de ? 'de ' : ''}${countLabel(n,a,b,c)}`;
 };
+const lightsOnLabel = n => (pluralRules ||= new Intl.PluralRules(loc())).select(n) === 'one'
+  ? (LANG === 'pl' ? `${n} wł.` : T('{n} światło wł.',{n}))
+  : T('{n} wł.',{n});
 const durationHM = (min, showHours = min >= 60) => {
   const hours = showHours ? T('{n} godz.',{n:Math.floor(min / 60)}) + ' ' : '';
   return hours + T('{n} min',{n:min % 60});
@@ -9646,7 +9649,7 @@ class AuraDomu extends HTMLElement {
     const mood = urgent.length ? 'alert' : (h >= 23 || h < 6) && !lightsOn.length ? 'night' : mainHeats || (watts ?? 0) > 1500 ? 'active' : 'calm';
     const chips = [];
     if (urgent.length) chips.push(['shield',`${T('Wykryto alarm')}: ${urgent.slice(0,3).map(r=>this.labelFor(r)).join(', ')}${urgent.length > 3 ? ` ${T('i {n} więcej',{n:urgent.length - 3})}` : ''}`]);
-    if (lights.some(available)) chips.push(['light',`${lightsOn.length} ${T('wł.')}`]);
+    if (lights.some(available)) chips.push(['light',lightsOnLabel(lightsOn.length)]);
     const roomsCall = !mainHeats && climate.some(row=>row !== climateRow && (row.attrs.hvac_action === 'heating' || Number(row.attrs.valve_open_percent) > 0));
     if (houseT.mode === 'thermostat') { if (temperature != null) chips.push(['thermo',`${format(temperature,unit)}${mainHeats ? ` · ${T('grzeje')}` : roomsCall ? ` · ${T('pokoje proszą o ciepło')}` : ''}`]); }
     else if (houseT.value != null) chips.push(['thermo',`${format(houseT.value,unit)} · ${houseT.mode === 'room' ? houseT.room.name : T('średnia')}${mainHeats ? ` · ${T('grzeje')}` : roomsCall ? ` · ${T('pokoje proszą o ciepło')}` : ''}`]);
@@ -9674,7 +9677,7 @@ class AuraDomu extends HTMLElement {
     if (weak.length) chips.push(['bolt',plN(weak.length,'słaba bateria','słabe baterie','słabych baterii'),'battery-list']);
     else if (allBat.length) chips.push(['battery',`${T('Baterie')} · ${this.batteryText(allBat[0])}`,'battery-list']);
     if (deaf.length) chips.push(['sensor',T('{n} bez odczytu',{n:deaf.length})]);
-    const brief = [lights.some(available) && `${T('Światła')} · ${lightsOn.length} ${T('wł.')}`,mainHeats ? T('Ogrzewanie pracuje') : roomsCall && T('Pokoje proszą o ciepło'),urgent.length && T('Wykryto alarm'),
+    const brief = [lights.some(available) && `${T('Światła')} · ${lightsOnLabel(lightsOn.length)}`,mainHeats ? T('Ogrzewanie pracuje') : roomsCall && T('Pokoje proszą o ciepło'),urgent.length && T('Wykryto alarm'),
       weak.length && `${cap(plN(weak.length,'słaba bateria','słabe baterie','słabych baterii'))}: ${few(weak,this.batteryNames(weak))}`,deaf.length && `${T('Brak odczytu')}: ${few(deaf)}`].filter(Boolean).join(' / ');
     const statusRows = [];
     if (urgent.length) statusRows.push({tone:'alert',icon:'shield',title:T('Alarm'),val:T('Wykryto alarm'),sub:few(urgent),act:'status-nav',to:'security'});
@@ -9688,7 +9691,7 @@ class AuraDomu extends HTMLElement {
     if (lights.some(available)) {
       const lightRooms = [...new Set(lightsOn.map(r=>r.roomName).filter(n=>n && n !== T('Bez pokoju')))];
       const lightSub = lightRooms.slice(0,3).map(n=>this.displayText(n)).join(', ') + (lightRooms.length > 3 ? ` ${T('i {n} więcej',{n:lightRooms.length - 3})}` : '');
-      statusRows.push({tone:'ok',icon:'light',title:T('Światła'),val:lightsOn.length ? `${lightsOn.length} ${T('wł.')}` : T('wszystkie wył.'),sub:lightsOn.length ? lightSub : '',act:'status-nav',to:'lights'});
+      statusRows.push({tone:'ok',icon:'light',title:T('Światła'),val:lightsOn.length ? lightsOnLabel(lightsOn.length) : T('wszystkie wył.'),sub:lightsOn.length ? lightSub : '',act:'status-nav',to:'lights'});
     }
     if (mainHeats || roomsCall) {
       const hSub = houseT.value != null ? format(houseT.value,unit) : temperature != null ? format(temperature,unit) : '';
@@ -9706,7 +9709,7 @@ class AuraDomu extends HTMLElement {
 
     const lightsCard = () => {
       const roomsOn = [...new Set(lightsOn.map(row=>row.roomName).filter(name=>name !== T('Bez pokoju')))];
-      const lightsBody = `<span class="value">${lights.some(available) ? `${lightsOn.length} ${T('wł.')}` : '—'}</span><small>${T('{n} w pokojach',{n:plN(lights.length,'światło','światła','świateł')})}</small>
+      const lightsBody = `<span class="value">${lights.some(available) ? lightsOnLabel(lightsOn.length) : '—'}</span><small>${T('{n} w pokojach',{n:plN(lights.length,'światło','światła','świateł')})}</small>
         ${roomsOn.length ? `<div class="tags">${roomsOn.slice(0,4).map(name=>`<span class="tag">${escapeHTML(this.displayText(name))}</span>`).join('')}</div>` : ''}
         ${lightsOn.length ? `<button class="mini" data-act="all-off" ${this.pending.has('all-off') ? 'disabled' : ''}>${icon('power')}${T('Zgaś wszystkie')}</button>` : ''}`;
       return this.card('lights',lightsOn.length > 0,lightsBody,drawing('light'),true);
@@ -10077,7 +10080,7 @@ class AuraDomu extends HTMLElement {
     const blocks = groups.map(({key,label,rooms:list})=>{
       const lights = list.flatMap(r=>this.roomLights(r)), on = lights.filter(r=>r.state === 'on').length;
       const temps = list.map(r=>this.roomTemp(r)).filter(Number.isFinite);
-      const sum = [lights.length && (on ? T('{n} wł.',{n:on}) : T('Zgaszone')),temps.length && (Math.min(...temps) === Math.max(...temps) ? format(temps[0],this.tempUnit()) : `${format(Math.min(...temps))}–${format(Math.max(...temps),this.tempUnit())}`)].filter(Boolean).join(' · ');
+      const sum = [lights.length && (on ? lightsOnLabel(on) : T('Zgaszone')),temps.length && (Math.min(...temps) === Math.max(...temps) ? format(temps[0],this.tempUnit()) : `${format(Math.min(...temps))}–${format(Math.max(...temps),this.tempUnit())}`)].filter(Boolean).join(' · ');
       const g = this.tabGridItems('rooms',list.map(item),'rooms',{editing});
       hidden.push(...g.hidden);
       return {key,label,html:this.block(label,'home',g.html,sum ? `<span class="floor-sum">${escapeHTML(sum)}</span>` : '')};
@@ -19375,7 +19378,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.86 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.87 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

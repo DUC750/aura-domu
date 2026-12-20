@@ -249,6 +249,17 @@ test('liczebniki po zmianie języka, również gdy polskie formy są identyczne'
     counts.forEach((n,i) => assert.equal(run("plN(" + n + ",'światło','światła','świateł')"), n + ' ' + forms.split(' ')[expected[i]],lang + ': ' + n));
   }
   assert.equal(run("plN(2,'rzecz','rzeczy','rzeczy')"),'2 пункта');
+  run("setLang('bg')");
+  counts.forEach((n,i) => assert.equal(run("plN(" + n + ",'światło','światła','świateł')"), n + ' ' + 'лампа лампи'.split(' ')['1011111111111'[i]],'bg: ' + n));
+  assert.equal(run("plN(1,'czujnik','czujniki','czujników')"),'1 сензор');
+  assert.equal(run("plN(2,'czujnik','czujniki','czujników')"),'2 сензора');
+  assert.equal(run("lightsOnLabel(0)"),'0 включени');
+  assert.equal(run("lightsOnLabel(1)"),'1 включена');
+  assert.equal(run("lightsOnLabel(2)"),'2 включени');
+  assert.equal(run("setLang('pl'); lightsOnLabel(1)"),'1 wł.');
+  assert.equal(run("setLang('pl'); lightsOnLabel(2)"),'2 wł.');
+  assert.equal(run("setLang('en'); lightsOnLabel(1)"),'1 on');
+  assert.equal(run("setLang('en'); lightsOnLabel(2)"),'2 on');
   assert.equal(run("setLang('cs'); plN(2,'dzień','dni','dni')"),'2 dny');
   assert.equal(run("setLang('uk'); plN(3,'dzień','dni','dni')"),'3 дні');
   assert.equal(run("setLang('uk'); plN(5,'dzień','dni','dni')"),'5 днів');

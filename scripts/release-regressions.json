@@ -589,6 +589,10 @@
       "weather-wind-compass.test.mjs",
       "menu-links-yesterday-190-189.test.mjs",
       "language-assets.test.mjs"
+    ],
+    "0.19.87 (#364 Bulgarian singular/plural forms for lights on)": [
+      "i18n.test.mjs",
+      "language-assets.test.mjs"
     ]
   },
   "translationKeys": [

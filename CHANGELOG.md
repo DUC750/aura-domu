@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.87
+
+- PL: **Liczba pojedyncza i mnoga dla włączonych świateł (#364):** rozdzielono formę dla `1` i dla reszty liczb na kafelku *Światła*, w pigułce u góry Domu, w *Stanie domu* i na kafelkach pięter (np. po bułgarsku `1 включена` / `2 включени`, 1796 tekstów w 17 językach).
+- EN: **Singular and plural forms for lights on (#364):** separated the `1` form from `0 / 2+` on the Home *Lights* tile, top status chip, *Home status* list, and floor summaries (e.g. Bulgarian `1 включена` / `2 включени`, 1796 strings across 17 languages).
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.86
 
 - PL: **Tłumaczenie węgierskie (#360):** poprawiono i odświeżono tłumaczenie karty na język węgierski (`Magyar`).
