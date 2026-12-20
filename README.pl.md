@@ -98,6 +98,9 @@ Rysowana, animowana scena: słońce, księżyc z gwiazdami, chmury, deszcz, śni
 |---|---|
 | ![](docs/screenshots/weather.webp) | ![](docs/screenshots/weather-dark.webp) |
 
+### Zadania
+Karta **Zadania** na ekranie Dom dla list zadań z Home Assistanta (Lokalna lista zadań, Google Tasks, Todoist, CalDAV…). Pokazuje tylko wybrane listy: otwórz **Ustawienia → Karty na Domu** i stuknij **Wybierz listy** przy *Zadaniach* (albo **Ustawienia → Dom i domownicy → Listy zadań**). Bez wybranej listy karta się nie pokazuje. Karta liczy otwarte zadania i podaje, ile jest po terminie i na dziś. Stuknięcie otwiera listę: dopisywanie, odhaczanie i czyszczenie zrobionych. Zadania z terminem są na górze, posortowane po dacie, z dopiskiem *Dziś*, *Jutro* albo datą, a te po terminie na czerwono. Listy zakupów mają nadal własną kartę **Zakupy**.
+
 ### Kalendarz
 Najbliższe wydarzenia z kalendarzy Home Assistanta (Google, CalDAV, lokalny…) na 14 dni, pogrupowane po dniach: wydarzenia całodniowe i kilkudniowe, godzina i miejsce, kolor każdego kalendarza i znacznik *teraz*. Najbliższe dzisiejsze wydarzenie widać też na ekranie Dom. Listę najbliższych wydarzeń na Domu włączysz w **Ustawienia → Karty na Domu → Kalendarz** (albo dodając `calendar` do listy `overview` w YAML); karta bierze te same kalendarze co zakładka (**Ustawienia → Dom i domownicy → Wybierz kalendarze**). Karta sama bierze wszystkie encje `calendar.*` (oprócz harmonogramu koszy) — albo wybierz je w `calendar`.
 
@@ -350,6 +353,7 @@ Więcej przykładów:
 | `security_page.alarm` | Jedna encja `alarm_control_panel` albo lista, np. sekcje Jablotron (`[alarm_control_panel.dom, {entity: alarm_control_panel.garaz, name: Garaż}]`). Przy kilku zakładka Ochrona pokazuje chip dla każdej sekcji, duży napis wspólny stan („Uzbrojone 2/3”, gdy się różnią), a alarm w którejkolwiek sekcji włącza alarm. Bez YAML Aura znajduje wszystkie centrale. |
 | `exclude_lights` | Encje, które nigdy nie mają być światłem ani być sterowane razem ze światłami, np. `[switch.czajnik_led]`. Ma pierwszeństwo przed `light_switches` i `lights` w pokoju. |
 | `overview` | Które kafelki „Teraz” pokazać na ekranie Dom i w jakiej kolejności, np. `[lights, climate, covers, security]`; domyślnie `[lights, climate, energy, security, covers]` (kafelki bez danych same się chowają). |
+| `task_lists` | Listy zadań dla karty **Zadania** na Domu, np. `[todo.obowiazki, todo.rodzina]`. Bez tego (i bez wyboru w **Ustawieniach**) karty nie ma. Wybór w Ustawieniach ma pierwszeństwo na tym koncie HA. Jeśli ustawiasz własną listę `overview`, dopisz do niej `tasks`. |
 | `home_header` | Domyślna górna część Domu: `auto` (domyślnie, dopasowuje się do niskich, szerokich ekranów), `full`, `compact` albo `hidden`. Wybór w **Ustawienia → Ten ekran** ma pierwszeństwo na danym urządzeniu. |
 | `scale` | Domyślna wielkość całej karty w procentach: `80`, `90`, `100` (domyślnie), `110` albo `120`. Wybór w **Ustawienia → Ten ekran** ma pierwszeństwo na danym urządzeniu. |
 | `room_menu` | Ustaw `true`, aby pokazać szybkie menu na kafelkach pokoi (domyślnie wyłączone). Stuknięcie małej ikony albo przytrzymanie żarówki otwiera okrągłe menu świateł, temperatury lub rolet. Nigdy nie ma w nim bram, drzwi, zamków ani nierozpoznanych napędów. Wybór w **Ustawienia → Ten ekran** ma pierwszeństwo na danym urządzeniu. |
