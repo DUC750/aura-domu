@@ -798,13 +798,14 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .ev-cards{margin-bottom:22px}.ev-card>:is(.ev-hero,.ev-rows){align-self:stretch;width:100%}.ev-card .label small{color:var(--muted);font-weight:400;margin-left:2px}
 .ev-hero{position:relative;margin-top:12px;border-radius:26px;background:var(--concave);box-shadow:inset 8px 10px 23px var(--inset),inset -8px -9px 22px var(--lift);display:grid;grid-template-columns:minmax(220px,.85fr) 1.15fr;align-items:end;overflow:hidden}
 .ev-copy{padding:22px 0 22px 24px;display:flex;flex-direction:column;gap:8px;align-self:center;min-width:0}
-.ev-copy .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ev-copy .kicker,.ev-charge .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .ev-big{display:flex;align-items:baseline;gap:12px}.ev-big b{font-size:clamp(42px,6vw,60px);font-weight:300;letter-spacing:-.06em;line-height:1}.ev-big span{color:var(--muted);font-size:16px}
 .ev-soc{position:relative;height:6px;border-radius:6px;background:color-mix(in srgb,var(--muted) 16%,transparent);margin:4px 0;max-width:300px}
 .ev-soc i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--hot);transition:width .6s}.ev-soc i.low{background:var(--bad)}
 .ev-limit{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:2px;background:var(--ink);opacity:.45}
 .ev-status{align-self:flex-start}.ev-status i{width:7px;height:7px;border-radius:50%;background:var(--symbol)}
 .ev-status[data-s=charging] i{background:var(--hot);box-shadow:0 0 7px var(--hot);animation:ev-pulse 1.6s ease-in-out infinite}.ev-status[data-s=driving] i{background:var(--good)}
+.ev-charge{align-self:stretch;width:100%;margin-top:14px}.ev-charge .kicker{display:block;margin:0 2px 2px}.ev-charge .ev-rows{margin-top:6px}
 .ev-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px;margin-top:12px}
 .ev-rows div{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-top:1px solid color-mix(in srgb,var(--muted) 14%,transparent);font-size:13px}
 .ev-rows span{color:var(--muted)}.ev-rows b{font-weight:550;text-align:right}.ev-rows b.warn{color:var(--warn)}.ev-rows b.bad{color:var(--bad)}
@@ -2147,7 +2148,7 @@ const EN = {
   'Przepływ energii':'Energy flow','Wystaw {d} wieczorem.':'Put them out on {d} evening.','Przywróć domyślne':'Restore defaults','Gdy ekran wygląda źle, a Ustawień nie widać: dopisz #reset na końcu adresu pulpitu.':'If the screen looks wrong and Settings can’t be reached, add #reset to the end of the dashboard address.',
   'Stuknij ponownie, aby przywrócić domyślne ustawienia tego ekranu.':'Tap again to restore the default settings of this screen.','Przywrócono domyślne ustawienia tego ekranu.':'This screen’s settings are back to defaults.','ładuje':'charging','Kopia nie zawiera poprawnych ustawień.':'The backup has no valid settings.','Kopia jest pusta. Stuknij „Wczytaj” ponownie, aby usunąć {n}.':'The backup is empty. Tap “Restore” again to remove {n}.',
   'Wczytano {n}, pominięto błędne: {m}.':'Restored {n}, skipped invalid: {m}.','Cofnij wczytanie':'Undo restore','Przywrócono ustawienia sprzed wczytania kopii.':'Settings from before the restore are back.',
-  'ustawienie':'setting','ustawienia':'settings','ustawień':'settings','Kopia ustawień jest za duża.':'The settings backup is too large.','podłączony':'plugged in','podłączony, nie ładuje':'plugged in, not charging','nie ładuje':'not charging','Ładowarka':'Charger','Zasięg':'Range','auto':'car','Sieć':'Grid','Fotowoltaika':'Solar','Magazyn energii':'Home battery','Magazyn {n}':'Battery {n}',
+  'ustawienie':'setting','ustawienia':'settings','ustawień':'settings','Kopia ustawień jest za duża.':'The settings backup is too large.','podłączony':'plugged in','podłączony, nie ładuje':'plugged in, not charging','nie ładuje':'not charging','Ładowarka':'Charger','Statystyki ładowania':'Charging statistics','Energia ładowania':'Charging energy','Koszt ładowania':'Charging cost','Liczba ładowań':'Charging sessions','Średni koszt':'Average cost','Z fotowoltaiki':'From solar','Z sieci':'From the grid','Udział PV':'Solar share','Zasięg':'Range','auto':'car','Sieć':'Grid','Fotowoltaika':'Solar','Magazyn energii':'Home battery','Magazyn {n}':'Battery {n}',
   'pobór z sieci':'importing','Pobór z sieci':'Grid import','oddawanie do sieci':'exporting','Pobrano dziś':'Imported today','Oddano dziś':'Exported today','Instalacje':'Arrays','Moc':'Power',
   'rozładowanie':'discharging','ładowanie':'charging','Naładowano dziś':'Charged today','Oddano z magazynu dziś':'Discharged today','PV':'Solar','magazyn':'battery','Pobór domu':'Home use',
   'Dostosuj':'Customise','Zakończ':'Done','Stuknij urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. Zmiany działają tylko w Aura domu.':'Tap a device to hide it or change its name, category or room. Changes only apply in Aura domu.',
@@ -2388,7 +2389,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-7daeb93333af7879.json","checksum":"7daeb93333af7879aea4d9dacb19992e0ad8e4337879f94b30317d6af05e1646"},{"code":"cs","name":"Čeština","filename":"language-cs-c24cc6326dec6b5e.json","checksum":"c24cc6326dec6b5ee3a540009131314754627d33fa927fe06c18ebaa7b7a9d12"},{"code":"da","name":"Dansk","filename":"language-da-d4dcd619a9d030d6.json","checksum":"d4dcd619a9d030d6f9f8205210a86449f2b77f0a2a6383669e642a0fd354febf"},{"code":"de","name":"Deutsch","filename":"language-de-ce407adb94ffce02.json","checksum":"ce407adb94ffce028eb9a84adc0de824ca36a4a7e31c405696e95f247e71b516"},{"code":"el","name":"Ελληνικά","filename":"language-el-c21bd8c8208dd8b8.json","checksum":"c21bd8c8208dd8b8f3ecb921a6dedb345bd8c63bc67c4fbfc5b9d949258e7e6f"},{"code":"es","name":"Español","filename":"language-es-fc361bcd305dd07d.json","checksum":"fc361bcd305dd07d6502df94256989acede00013a16a8ba0c383789e0382e14c"},{"code":"fr","name":"Français","filename":"language-fr-8a9db6ad1503ed15.json","checksum":"8a9db6ad1503ed15a30285fe9dc502a258e8637e2adeda986a8a863a9fd08e38"},{"code":"hu","name":"Magyar","filename":"language-hu-629eec54fda8c238.json","checksum":"629eec54fda8c2385e9d1538cadee588dee207734234b293e3d4e7a035f7fd84"},{"code":"it","name":"Italiano","filename":"language-it-0b2fcf8007706e03.json","checksum":"0b2fcf8007706e036c2669a2331f7589737283b1180713c8e9835269dfafe435"},{"code":"nl","name":"Nederlands","filename":"language-nl-b9a0be64328c3202.json","checksum":"b9a0be64328c3202da54fad729921df8e369424251df9ecb63d63d377f1e5551"},{"code":"pt","name":"Português","filename":"language-pt-2175953f4d086d07.json","checksum":"2175953f4d086d073e71dd75ac3bc50c4ecaa8b24870d6de419a71be56a256f9"},{"code":"ro","name":"Română","filename":"language-ro-a16a3465019cd3c7.json","checksum":"a16a3465019cd3c7796bf0276baf6220fbc0f24aef20e218fce8a45e821d1a48"},{"code":"ru","name":"Русский","filename":"language-ru-74c62fdafb6cb930.json","checksum":"74c62fdafb6cb930c7665f03cdbac4132cb25f6b08f4a9f0df19c916675c2e8c"},{"code":"sk","name":"Slovenčina","filename":"language-sk-b1e1c702df30efbb.json","checksum":"b1e1c702df30efbbc9ecd332ef2ff9b6ff8eee029c58dc63289a6ca6c8fd1bf1"},{"code":"sv","name":"Svenska","filename":"language-sv-1b614232e4051810.json","checksum":"1b614232e4051810656fbea5dab1dfae447876a9943c45350f66933146f3bd4c"},{"code":"th","name":"ไทย","filename":"language-th-6f64c559a4ec4a52.json","checksum":"6f64c559a4ec4a524fa5f139dbbd49f0f5d24f636933996c47cc7bd9741cf62e"},{"code":"uk","name":"Українська","filename":"language-uk-05d6ef730181ea9d.json","checksum":"05d6ef730181ea9d436c45b62b73dca2cce1f01904759b767ddae9b894853c62"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-5793032350b119bd.json","checksum":"5793032350b119bd9057be1d9b1d44406331b93982b00a92f403f08fa0216334"},{"code":"cs","name":"Čeština","filename":"language-cs-db7c1e13e2958afc.json","checksum":"db7c1e13e2958afcc379b14775484bc662e5ab9edc3459c0b34c9126f6c718f0"},{"code":"da","name":"Dansk","filename":"language-da-d0bbba8d4e6537c2.json","checksum":"d0bbba8d4e6537c24b3d15c792ab980b35509070dc9bab9064796f0210f7da3c"},{"code":"de","name":"Deutsch","filename":"language-de-f16386c254f874c5.json","checksum":"f16386c254f874c56687be8bf24f07babeb975eef53b63f22d8095c7009619c8"},{"code":"el","name":"Ελληνικά","filename":"language-el-ce942bec84091a5b.json","checksum":"ce942bec84091a5b00eda89031d31a2b2513bd136020ce4a8ecee05f5ea9d554"},{"code":"es","name":"Español","filename":"language-es-0be83030a1bb6907.json","checksum":"0be83030a1bb69071ec8996450e89253e804fc0cd4f32dc984c15e82ebaac797"},{"code":"fr","name":"Français","filename":"language-fr-a9d03a2fe1f62091.json","checksum":"a9d03a2fe1f6209178bcc8be29081e6264e1b014d139eb1da1f96f39e8584582"},{"code":"hu","name":"Magyar","filename":"language-hu-b0fbaea80923436f.json","checksum":"b0fbaea80923436f8a95344f9ed15d67db031a6fabe80e45ac3115897fffb741"},{"code":"it","name":"Italiano","filename":"language-it-2013083badc2f312.json","checksum":"2013083badc2f312439a648c6f73dfa5fba5459275dbe713baba9c72b152e5bc"},{"code":"nl","name":"Nederlands","filename":"language-nl-8aec40736c05fd05.json","checksum":"8aec40736c05fd053887c933124860575490539dab3cd9324ad86496ca569e43"},{"code":"pt","name":"Português","filename":"language-pt-2d270040b90e17e5.json","checksum":"2d270040b90e17e51066b4c4646f238e67cc3ab46d24622602d23d3bb21aeb39"},{"code":"ro","name":"Română","filename":"language-ro-33cf5ff1ecb3124b.json","checksum":"33cf5ff1ecb3124ba1950c035e4d6ad3465bf9ecdedc5e4fce084d66ad0ebcf8"},{"code":"ru","name":"Русский","filename":"language-ru-2a8c0c8295c7a152.json","checksum":"2a8c0c8295c7a152073bebcdd18fa91e12fa29da265a7f5d17f001a04e793d03"},{"code":"sk","name":"Slovenčina","filename":"language-sk-af471a96c7aeeb78.json","checksum":"af471a96c7aeeb781a6fdf08f5bc8a3461be6b02bedfcd6cebd07eeb4ce2526d"},{"code":"sv","name":"Svenska","filename":"language-sv-c0ee443656ba4ff2.json","checksum":"c0ee443656ba4ff249068abc552ac9e7a20d1bfcc44cb7fb132bd2e02284dda8"},{"code":"th","name":"ไทย","filename":"language-th-6e1dbf83ccc10de6.json","checksum":"6e1dbf83ccc10de6e72f250fc737683372c975e6bdea4df0cc21e47911e2f8ba"},{"code":"uk","name":"Українська","filename":"language-uk-29479cd3e99c2af9.json","checksum":"29479cd3e99c2af9a966ba0dbce9705fd90a95512584fc5330f2abd0a1d2cdf4"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3047,7 +3048,9 @@ const SYSTEM_PLATFORMS = /^(systemmonitor|synology_dsm|unifi|unifiprotect|glance
 const NOT_ROOM = /battery|bateri|cpu|mcu|gpu|(^|[\s_.])soc([\s_.]|$)|process|nozzle|dysz|bed temp|chamber|komor|fridge|lodow|freezer|zamraz|oven|piekarn|water|(^|[\s_.])wod[ay]|boiler|bojler|kociol|outdoor|outside|zewn|exterior|external|floor|podlog|radiator|grzejnik|pipe|(^|[\s_.])rur|(^|[\s_.])flow|return|powrot|zasilani|inlet|outlet|_in_|_out_|setpoint|target|zadan|forecast|prognoz|(^|[\s_.])ema([\s_.]|$)|slope|offset|calibrat|kalibr|correction|korekt|internal|device temp|(^|[\s_.])chip|board|(^|[\s_.])nas([\s_.]|$)|router|(^|[\s_.])ups([\s_.]|$)|inverter|falownik|charger|ladowar|wall_connector|wall connector|(^|[\s_.])handle|pcba?([\s_.]|$)|printer|drukar|(^|[\s_.])ams([\s_.]|$)|(^|[\s_.])plug|socket|gniazd|relay|przekaz|(^|[\s_.])fan([\s_.]|$)|wentyl|(^|[\s_.])tv([\s_.]|$)|telewiz|konsol|console|amplitun|amplifier|receiver/;
 // rodzaje coverów: tylko „shade” (roleta, zasłona, żaluzja, okiennica) trafia do zakładki Rolety i „otwórz wszystkie”
 // pola pełnej karty auta (#30) poza podstawowymi soc/power/range/charging
-const EV_EXTRA = ['charge_limit','time_to_full','energy_added','plugged_in','state','shift_state','speed','location','locked','sentry','inside_temp','outside_temp','climate_on','odometer','software','update','charger_status'];
+// #371: statystyki ładowania auta (albo samej ładowarki) z gotowych czujników HA; Aura niczego nie dolicza poza średnim kosztem za kWh
+const EV_CHARGE = ['charge_energy','charge_cost','charge_sessions','charge_solar','charge_grid'];
+const EV_EXTRA = ['charge_limit','time_to_full','energy_added','plugged_in','state','shift_state','speed','location','locked','sentry','inside_temp','outside_temp','climate_on','odometer','software','update','charger_status',...EV_CHARGE];
 // sporty Team Trackera: nazwy w Aurze i kolejność w kreatorze (piłka nożna pierwsza)
 const TT_SPORTS = {'soccer-intl':'Piłka nożna – Europa i świat','soccer-us':'Piłka nożna – USA (MLS)',football:'Futbol amerykański (NFL, NCAA)','australian-football':'Futbol australijski',basketball:'Koszykówka (NBA i inne)',hockey:'Hokej (NHL i inne)',baseball:'Baseball (MLB)',volleyball:'Siatkówka',tennis:'Tenis',golf:'Golf',mma:'MMA',racing:'Wyścigi',cricket:'Krykiet',XXX:'Własne źródło (zaawansowane)'};
 const TT_ORDER = ['soccer-intl','soccer-us','football','basketball','hockey','baseball','volleyball','tennis','australian-football','golf','mma','racing','cricket','XXX'];
@@ -13496,6 +13499,7 @@ class AuraDomu extends HTMLElement {
         if (isObj(x.tyres)) ev.tyres = Object.fromEntries(['fl','fr','rl','rr'].map(k=>[k,one(x.tyres[k])]).filter(([,v])=>v));
         if (Array.isArray(x.tyre_warnings)) ev.tyre_warnings = strList(x.tyre_warnings);
         for (const k of ['subtitle','image','tyre_unit']) if (typeof x[k] === 'string' && x[k]) ev[k] = x[k];
+        if (typeof x.charge_period === 'string' && x.charge_period.trim()) ev.charge_period = x.charge_period.trim().slice(0,40);
         // pełna karta: `card: true` albo dowolne pole poza podstawowymi; `card: false` zostawia mały kafelek
         ev.card = x.card === false ? false : x.card === true || EV_EXTRA.some(k=>ev[k]) || Boolean(ev.openings?.length || (ev.tyres && Object.keys(ev.tyres).length));
         return ev;
@@ -13871,7 +13875,40 @@ class AuraDomu extends HTMLElement {
   }
   energyFlowTiles(tile) { return this.energyFlowItems(tile).map(x=>x.html).join(''); }
   /* ---------- pełna karta auta na zakładce Energia (#30): bateria, stan, szczegóły i rysunek z animacją ---------- */
-  evCards() { return this.evList().filter(ev=>ev.card && ev.soc).map(ev=>this.evCard(ev)).join(''); }
+  evCards() { return this.evList().filter(ev=>ev.card && (ev.soc || this.evChargeStats(ev))).map(ev=>ev.soc ? this.evCard(ev) : this.evChargeCard(ev)).join(''); }
+  // #371: statystyki ładowania z czujników wpisanych przy aucie. Pole bez czujnika jest ukryte, czujnik bez odczytu = „Brak odczytu”
+  // (nigdy 0). Średni koszt za kWh tylko z kosztu i energii tego samego okresu i przy energii > 0.
+  evChargeStats(ev) {
+    if (!EV_CHARGE.some(k=>ev[k])) return null;
+    const rows = [], row = id => this.row(id), miss = T('Brak odczytu');
+    const kwh = id => { const r = row(id); return r && available(r) ? this.meterKwh(r) : null; };
+    const energy = kwh(ev.charge_energy), solar = kwh(ev.charge_solar), grid = kwh(ev.charge_grid);
+    const fmtKwh = v => format(Math.round(v * 10) / 10,'kWh');
+    const costRow = row(ev.charge_cost), costNum = costRow && available(costRow) ? Number(costRow.state) : NaN, cost = Number.isFinite(costNum) ? costNum : null;
+    const cur = String(costRow?.attrs.unit_of_measurement || '').replace(/[<>&"'`]/g,'').trim();
+    const money = v => `${nf(loc(),{minimumFractionDigits:2,maximumFractionDigits:2}).format(v)}${cur ? ` ${cur}` : ''}`;
+    if (ev.charge_energy) rows.push(['Energia ładowania',energy == null ? miss : fmtKwh(energy)]);
+    if (ev.charge_cost) rows.push(['Koszt ładowania',cost == null ? miss : money(cost)]);
+    if (ev.charge_sessions) { const r = row(ev.charge_sessions), v = r && available(r) ? Number(r.state) : NaN; rows.push(['Liczba ładowań',Number.isFinite(v) ? format(Math.round(v)) : miss]); }
+    const pe = this.meterPeriod(row(ev.charge_energy)), pc = this.meterPeriod(costRow);
+    const samePeriod = !(pe.key && pc.key && pe.key !== pc.key);
+    if (ev.charge_energy && ev.charge_cost && samePeriod && energy != null && energy > 0 && cost != null) rows.push(['Średni koszt',`${money(cost / energy)}/kWh`]);
+    if (ev.charge_solar) rows.push(['Z fotowoltaiki',solar == null ? miss : fmtKwh(solar)]);
+    if (ev.charge_grid) rows.push(['Z sieci',grid == null ? miss : fmtKwh(grid)]);
+    if (solar != null && grid != null && solar + grid > 0) rows.push(['Udział PV',`${format(Math.round(solar / (solar + grid) * 100))}%`]);
+    const period = ev.charge_period ? (METER_PERIOD[ev.charge_period] ? T(METER_PERIOD[ev.charge_period]) : ev.charge_period) : pe.label || pc.label;
+    return {rows,period};
+  }
+  evChargeBlock(ev) {
+    const stats = this.evChargeStats(ev);
+    if (!stats?.rows.length) return '';
+    return `<div class="ev-charge"><span class="kicker">${escapeHTML([T('Statystyki ładowania'),stats.period].filter(Boolean).join(' · '))}</span>
+      <div class="ev-rows">${stats.rows.map(([a,b])=>`<div><span>${escapeHTML(T(a))}</span><b>${escapeHTML(b)}</b></div>`).join('')}</div></div>`;
+  }
+  // wpis bez baterii auta (np. wspólna ładowarka): te same statystyki, podpisane jako ładowarka, a nie auto
+  evChargeCard(ev) {
+    return `<article class="tile wide-tile ev-card ev-charger"><span class="label">${icon('bolt')}${escapeHTML(this.displayText(ev.name || T('Ładowarka')))}${ev.subtitle ? `<small>${escapeHTML(ev.subtitle)}</small>` : ''}</span>${this.evChargeBlock(ev)}</article>`;
+  }
   // odczyt tylko wtedy, gdy encja ma wartość; uśpione auto ma wiele encji „unavailable”, a wtedy wiersz znika
   evVal(id) { const r = this.row(id); return r && available(r) && String(r.state).trim() !== '' ? r : null; }
   evNum(id) { const r = this.evVal(id), v = Number(r?.state); return r && Number.isFinite(v) ? v : null; }
@@ -13945,7 +13982,7 @@ class AuraDomu extends HTMLElement {
         <div class="ev-soc"><i class="${pct <= 20 && !info.charging ? 'low' : ''}" style="width:${pct}%"></i>${lim != null && lim > 0 && lim <= 100 ? `<span class="ev-limit" style="left:${lim}%"></span>` : ''}</div>
         <span class="state-chip ev-status" data-s="${info.mode}"><i></i>${escapeHTML(info.status)}</span></div>
         ${this.evScene(ev,info)}</div>
-      ${rows.length ? `<div class="ev-rows">${rows.map(([a,b,c])=>`<div><span>${escapeHTML(T(a))}</span><b${c ? ` class="${c}"` : ''}>${escapeHTML(b)}</b></div>`).join('')}</div>` : ''}</article>`;
+      ${rows.length ? `<div class="ev-rows">${rows.map(([a,b,c])=>`<div><span>${escapeHTML(T(a))}</span><b${c ? ` class="${c}"` : ''}>${escapeHTML(b)}</b></div>`).join('')}</div>` : ''}${this.evChargeBlock(ev)}</article>`;
   }
   evTiles(tile,evs) {
     return (evs || []).filter(e=>!e.card).map(e=>{
@@ -14169,7 +14206,8 @@ class AuraDomu extends HTMLElement {
     const hint = flowItems.length && src && src.grid.length && !src.grid.some(g=>g.power) && !src.home?.power ? `<p class="note-line energy-hint">${T('Dodaj czujnik mocy sieci w panelu Energia w Home Assistant, aby zobaczyć bieżące zużycie domu.')}</p>` : '';
     const selectedPower = '';
     const prices = this.priceChart();
-    const evItems = this.evList().filter(ev=>ev.card && ev.soc).map(ev=>({key:`ev:${ev.soc}`,label:this.displayText(ev.name || T('Samochód')),html:this.evCard(ev)}));
+    const evItems = this.evList().filter(ev=>ev.card && (ev.soc || this.evChargeStats(ev))).map(ev=>ev.soc ? {key:`ev:${ev.soc}`,label:this.displayText(ev.name || T('Samochód')),html:this.evCard(ev)}
+      : {key:`ev:charger:${EV_CHARGE.map(k=>ev[k]).find(Boolean)}`,label:this.displayText(ev.name || T('Ładowarka')),html:this.evChargeCard(ev)});
     const evg = this.tabGridItems('energy',evItems,'cards ev-cards',{editing});
     const flg = this.tabGridItems('energy',flowItems,'cards',{editing});
     const cg = this.tabGridItems('energy',cardItems,'cards',{includeAdd:true,editing});
