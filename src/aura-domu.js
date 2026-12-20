@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.84
+// Aura domu — karta Home Assistanta · v0.19.85
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.84 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.85 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -5997,7 +5997,7 @@ class AuraDomu extends HTMLElement {
     this.saverKey = null;
     if (this.saverOn) { this.saverOn = false; clearInterval(this.saverClock); this.armSaver(); }
     // Enter w polu kreatora drużyn: jak „Dalej”, bez wysyłania formularza (to przeładowałoby stronę)
-    this.root.addEventListener('submit', ev => { if (ev.target.matches?.('.special-form') && this.editing?.type === 'special') { ev.preventDefault(); this.editorAction('ed-special-save'); return; } if (ev.target.closest?.('.pin-form')) { ev.preventDefault(); void this.alarmSend(); return; } if (ev.target.closest?.('.todo-form')) { ev.preventDefault(); const inp = this.$('.todo-new'), v = String(inp?.value || '').trim().slice(0,200); if (v) { inp.value = ''; void this.todoDo('add_item',{item:v}); } return; } if (ev.target.closest?.('.tab-name-form')) { ev.preventDefault(); (this.$('[data-act=ed-tabname]') || this.$('[data-act=ed-owntab-save]') || this.$('[data-act=ed-menulink-save]') || this.$('[data-act=ed-ownsep-save]'))?.click(); return; } if (!ev.target.closest?.('.tt-form')) return; ev.preventDefault(); this.$('[data-act=tt-next]')?.click(); });
+    this.root.addEventListener('submit', ev => { if (ev.target.matches?.('.special-form') && this.editing?.type === 'special') { ev.preventDefault(); this.editorAction('ed-special-save'); return; } if (ev.target.closest?.('.pin-form')) { ev.preventDefault(); void this.alarmSend(); return; } if (ev.target.closest?.('.todo-form')) { ev.preventDefault(); const inp = this.$('.todo-new'), v = String(inp?.value || '').trim().slice(0,200); if (v) { inp.value = ''; void this.todoDo('add_item',{item:v}); } return; } if (ev.target.closest?.('.tab-name-form')) { ev.preventDefault(); (this.$('[data-act=ed-tabname]') || this.$('[data-act=ed-owntab-save]') || this.$('[data-act=ed-menulink-save]') || this.$('[data-act=ed-ownsep-save]') || this.$('[data-act=ed-sectitle-save]'))?.click(); return; } if (!ev.target.closest?.('.tt-form')) return; ev.preventDefault(); this.$('[data-act=tt-next]')?.click(); });
     // górny pasek na komputerze: kółko myszy przewija zakładki w poziomie, strzałki pokazują się, gdy coś jest schowane
     // nasłuch na całej karcie (pasek bywa budowany od nowa po zmianie zakładek)
     this.root.addEventListener('wheel', ev => {
@@ -12964,6 +12964,7 @@ class AuraDomu extends HTMLElement {
       currency:costCurrency(raw.currency || this._hass?.config?.currency),
       grid:costStat(raw.grid) || (raw.grid === '' ? null : auto.grid || null), home:costStat(raw.home) || (raw.home === '' ? null : auto.home || null), cost:costStat(raw.cost) || (raw.cost === '' ? null : auto.cost || null),
       auto:{grid:!costStat(raw.grid) && raw.grid !== '' && Boolean(auto.grid),home:!costStat(raw.home) && raw.home !== '' && Boolean(auto.home),cost:!costStat(raw.cost) && raw.cost !== '' && Boolean(auto.cost)},
+      off:{grid:raw.grid === '',home:raw.home === '',cost:raw.cost === ''},
       devices:isObj(raw.devices) ? raw.devices : {},
       // początek naliczania po resecie (ms); przyszła albo zła wartość jest pomijana
       since:Number.isFinite(Number(local?.since)) && Number(local.since) > 0 && Number(local.since) <= Date.now() ? Number(local.since) : null,
@@ -12976,7 +12977,7 @@ class AuraDomu extends HTMLElement {
     try { cur = JSON.parse(localStorage.getItem('aura-domu:energy-costs') || 'null'); } catch {}
     const next = {...(isObj(cur) ? cur : {})};
     if (value) next.since = value; else delete next.since;
-    try { localStorage.setItem('aura-domu:energy-costs',JSON.stringify(next)); } catch { this.toast(T('Nie udało się zapisać ustawień kosztów.')); return; }
+    try { localStorage.setItem('aura-domu:energy-costs',JSON.stringify(next)); this.energyCostData = null; } catch { this.toast(T('Nie udało się zapisać ustawień kosztów.')); return; }
     this.energyCostData = null;
     this.toast(T(value ? 'Koszty liczone od teraz.' : 'Przywrócono pełne okresy kosztów.'));
     this.queue();
@@ -12987,7 +12988,7 @@ class AuraDomu extends HTMLElement {
     let cur = null;
     try { cur = JSON.parse(localStorage.getItem('aura-domu:energy-costs') || 'null'); } catch {}
     const next = {...(isObj(cur) ? cur : {}),[key]:val === 'none' ? '' : val || null};
-    try { localStorage.setItem('aura-domu:energy-costs',JSON.stringify(next)); } catch { this.toast(T('Nie udało się zapisać ustawień kosztów.')); return; }
+    try { localStorage.setItem('aura-domu:energy-costs',JSON.stringify(next)); this.energyCostData = null; } catch { this.toast(T('Nie udało się zapisać ustawień kosztów.')); return; }
     this.queue();
   }
   saveEnergyCostConfig(data) {
@@ -13194,7 +13195,7 @@ class AuraDomu extends HTMLElement {
     // statystyki z listy (bez wpisywania identyfikatorów): Automatycznie / Brak / wykryte liczniki
     const cand = this.costCandidates(), haGrid = this.energyGridCosts().length > 0;
     const pickStat = (key,label,list) => {
-      const own = plan.cfg.auto?.[key] ? '' : plan.cfg[key] ?? 'none', autoName = plan.cfg.auto?.[key] ? (this.row(plan.cfg[key])?.name || plan.cfg[key]) : '';
+      const own = plan.cfg.off?.[key] ? 'none' : plan.cfg.auto?.[key] || plan.cfg[key] == null ? '' : plan.cfg[key], autoName = plan.cfg.auto?.[key] ? (this.row(plan.cfg[key])?.name || plan.cfg[key]) : '';
       const ids = [...new Set([...(own && own !== 'none' ? [own] : []),...list.map(r=>r.id)])].slice(0,6);
       const opt = (val,text) => `<button class="preset" type="button" data-act="cost-stat" data-key="${key}" data-val="${escapeHTML(val)}" aria-pressed="${own === val}">${escapeHTML(text)}</button>`;
       return `<div class="cost-stat"><span>${T(label)}</span><div class="modes">${opt('',haGrid && key !== 'cost' ? T('Z panelu Energia HA') : autoName ? `${T('Automatycznie')}: ${autoName}` : T('Automatycznie'))}${opt('none',T('Brak'))}${ids.map(id=>opt(id,this.row(id)?.name || id)).join('')}</div></div>`;
@@ -18614,9 +18615,9 @@ class AuraDomu extends HTMLElement {
       const hit = (btn?.dataset?.id ? btn : null) || ev.target.closest?.('[data-id]');
       const body = this.$('#room-body');
       virtualEdit = btn?.dataset.act === 'virtual-edit';
-      const tool = virtualEdit || ['edit','edit-room-sensor','tab-add','tab-reset','tab-tile-show','virtual-new','own-sep-add'].includes((btn || hit)?.dataset.act) || btn?.closest?.('.tile-edit-bar');
-      if (!tool && hit && body.contains(hit)) { ev.preventDefault(); ev.stopPropagation(); this.openEditor({type:'entity',id:hit.dataset.id}); return; }
-      if (!tool && btn && body.contains(btn)) { ev.preventDefault(); ev.stopPropagation(); return; }
+      const tool = virtualEdit || ['edit','edit-room-sensor','tab-add','tab-reset','tab-tile-show','virtual-new','own-sep-add','own-sep-up','own-sep-down','own-sep-remove','own-sep-rename','sec-title-edit','sec-title-toggle'].includes((btn || hit)?.dataset.act) || btn?.closest?.('.tile-edit-bar');
+      if (!tool && hit && body?.contains(hit)) { ev.preventDefault(); ev.stopPropagation(); this.openEditor({type:'entity',id:hit.dataset.id}); return; }
+      if (!tool && btn && body?.contains(btn)) { ev.preventDefault(); ev.stopPropagation(); return; }
     }
     const customEditing = Boolean(this.tabEdit && this.ui.page === this.tabEdit || this.secEdit && this.ui.page === 'security' || this.editMode && this.ui.page === 'room');
     if (customEditing) {
@@ -19365,7 +19366,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.84 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.85 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

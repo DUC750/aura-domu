@@ -577,6 +577,13 @@
     "0.19.84 (no white flash on reload and #359 selectable billing period dates)": [
       "auto-theme.test.mjs",
       "energy-costs-period-359.test.mjs"
+    ],
+    "0.19.85 (#358 Bulgarian translation, #351 room section heading edit/Enter, Energy cost HA dashboard button)": [
+      "release-0.19.80.test.mjs",
+      "energy-costs-period-359.test.mjs",
+      "language-assets.test.mjs",
+      "demo-localization.test.mjs",
+      "picker.test.mjs"
     ]
   },
   "translationKeys": [

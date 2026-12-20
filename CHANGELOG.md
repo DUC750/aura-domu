@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.19.85
+
+- PL: **Język bułgarski (#358):** dodano pełne tłumaczenie karty i wersji demo na język bułgarski (`Български`, 1795 tekstów).
+- EN: **Bulgarian translation (#358):** added full Bulgarian (`Български`) support for the card and demo (1795 strings).
+- PL: **Ustawienia kosztów energii:** poprawiono podświetlenie przycisku *Z panelu Energia HA* przy włączonym panelu Energia w Home Assistant (zamiast *Brak*) oraz odświeżanie statystyk po jego wyborze.
+- EN: **Energy cost settings:** fixed *From the HA Energy dashboard* staying highlighted when the HA Energy dashboard is active (instead of showing *None* as selected) and refreshing stats on selection.
+- PL: **Nagłówki sekcji w pokojach (#351):** poprawiono działanie przycisków *Zmień nazwę*, *Ukryj nagłówek* / *Pokaż nagłówek* i własnych podnagłówków w trybie edycji pokoju (m.in. dla sekcji *Urządzenia* i *Dodatkowe kafelki*) oraz zapis klawiszem `Enter`.
+- EN: **Room section headings (#351):** fixed *Rename*, *Hide header* / *Show header* and custom sub-headers in room edit mode (including *Devices* and *Extra tiles*) as well as saving with `Enter`.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.84
 
 - PL: **Brak białego błyśnięcia przy odświeżaniu:** motyw (`dark` / `light`) jest nakładany od razu przy pierwszym rysowaniu karty i zapamiętywany lokalnie dla trybu automatycznego, więc odświeżenie w ciemnym motywie nie mruga już na biało.

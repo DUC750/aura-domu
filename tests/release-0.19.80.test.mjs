@@ -110,3 +110,33 @@ test('#351: zmiana nazwy i ukrywanie nagłówka sekcji w block() działa w pokoj
   const editHtml = c.block('Dodatkowe kafelki', 'spark', '<div>ok</div>');
   assert.match(editHtml, /data-act="sec-title-toggle"/);
 });
+
+test('#351: kliknięcie sec-title-edit i sec-title-toggle w trybie edycji pokoju nie jest blokowane', () => {
+  const c = cardWith(makeHass({entities:[]}));
+  c.ui.page = 'room';
+  c.ui.area = 'salon';
+  c.editMode = true;
+  let opened = null;
+  c.openEditor = ed => { opened = ed; };
+  const btnEdit = {dataset:{act:'sec-title-edit', tab:'room:salon', val:'Urządzenia'}, closest:()=>null};
+  const btnToggle = {dataset:{act:'sec-title-toggle', tab:'room:salon', val:'Dodatkowe kafelki'}, closest:()=>null};
+  const roomBody = {contains: el => el === btnEdit || el === btnToggle};
+  c.$ = sel => sel === '#room-body' ? roomBody : null;
+
+  c.click({preventDefault(){}, stopPropagation(){}, target:{closest: sel => sel === 'button' ? btnEdit : null}});
+  assert.deepEqual({...opened}, {type:'sectitle', tab:'room:salon', key:'Urządzenia'});
+
+  c.click({preventDefault(){}, stopPropagation(){}, target:{closest: sel => sel === 'button' ? btnToggle : null}});
+  assert.equal(c.tabCustom('room:salon').titles?.['Dodatkowe kafelki'], false);
+
+  // Ponowne kliknięcie „Pokaż nagłówek” (sec-title-toggle) przywraca nagłówek
+  c.click({preventDefault(){}, stopPropagation(){}, target:{closest: sel => sel === 'button' ? btnToggle : null}});
+  assert.equal(c.tabCustom('room:salon').titles?.['Dodatkowe kafelki'], undefined);
+
+  // Zapis nowej nazwy przez edytor (ed-sectitle-save)
+  c.editing = {type:'sectitle', tab:'room:salon', key:'Urządzenia'};
+  c.toast = () => {};
+  c.$ = sel => sel === '.sec-title-name' ? {value:'Moje sprzęty'} : sel === '.aura-dialog' ? {close(){}} : null;
+  c.editorAction('ed-sectitle-save');
+  assert.equal(c.tabCustom('room:salon').titles?.['Urządzenia'], 'Moje sprzęty');
+});

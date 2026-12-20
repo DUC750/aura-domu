@@ -61,3 +61,46 @@ test('#359: wybór dat początku i końca okresu rozliczeniowego w kosztach ener
   assert.match(resultsHtml, /Billing period: 2026-12-10 – 2026-12-14/);
   assert.match(resultsHtml, /Electricity cost in period/);
 });
+
+test('koszty energii: przycisk „Z panelu Energia HA” pozostaje aktywny przy włączonym panelu Energia HA', () => {
+  const hass = makeHass({
+    language: 'en',
+    entities: [
+      {id:'sensor.grid_kwh', name:'Grid kWh', state:'100', attrs:{unit_of_measurement:'kWh', state_class:'total_increasing', device_class:'energy'}},
+      {id:'sensor.home_kwh', name:'Home kWh', state:'200', attrs:{unit_of_measurement:'kWh', state_class:'total_increasing', device_class:'energy'}},
+    ],
+  });
+  const c = cardWith(hass, {energy_page:{}});
+  c.queue = c.toast = () => {};
+  c.$ = () => null;
+  c.energyPrefs = {
+    energy_sources: [{type:'grid', flow_from:[{stat_energy_from:'sensor.grid_kwh', number_energy_price:0.3}], flow_to:[]}],
+  };
+  let settingsHtml = '';
+  c.setHTML = (sel, html) => { if (sel === '#energy-cost-settings') settingsHtml = html; };
+
+  // Domyślnie: aktywny jest „From the HA Energy dashboard”, a nie „None”
+  c.renderEnergyCosts(c.config.energy_page);
+  assert.match(settingsHtml, /data-act="cost-stat" data-key="grid" data-val="" aria-pressed="true"/);
+  assert.match(settingsHtml, /data-act="cost-stat" data-key="grid" data-val="none" aria-pressed="false"/);
+  assert.match(settingsHtml, /data-act="cost-stat" data-key="home" data-val="" aria-pressed="true"/);
+
+  // Po wybraniu „None” aktywny jest „None”
+  c.setCostStat('grid', 'none');
+  c.renderEnergyCosts(c.config.energy_page);
+  assert.match(settingsHtml, /data-act="cost-stat" data-key="grid" data-val="none" aria-pressed="true"/);
+  assert.match(settingsHtml, /data-act="cost-stat" data-key="grid" data-val="" aria-pressed="false"/);
+
+  // Po kliknięciu z powrotem „From the HA Energy dashboard” znów jest aktywny
+  c.click({preventDefault(){}, stopPropagation(){}, target:{closest: sel => sel === 'button' ? {dataset:{act:'cost-stat', key:'grid', val:''}, closest:()=>null} : null}});
+  c.renderEnergyCosts(c.config.energy_page);
+  assert.match(settingsHtml, /data-act="cost-stat" data-key="grid" data-val="" aria-pressed="true"/);
+  assert.match(settingsHtml, /data-act="cost-stat" data-key="grid" data-val="none" aria-pressed="false"/);
+
+  // Zapis formularza zachowuje wybór „From the HA Energy dashboard” (null) i „None” ('')
+  c.setCostStat('home', 'none');
+  c.saveEnergyCostConfig({has: k => k === 'price', get: k => k === 'price' ? '0.35' : ''});
+  c.renderEnergyCosts(c.config.energy_page);
+  assert.match(settingsHtml, /data-act="cost-stat" data-key="grid" data-val="" aria-pressed="true"/);
+  assert.match(settingsHtml, /data-act="cost-stat" data-key="home" data-val="none" aria-pressed="true"/);
+});

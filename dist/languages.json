@@ -12,6 +12,12 @@
     "checksum": null
   },
   {
+    "code": "bg",
+    "name": "Български",
+    "filename": "language-bg-86328a3030f277b9.json",
+    "checksum": "86328a3030f277b9cfeade9a2c349ddc8ec53b9383aea82188c9b382c628d201"
+  },
+  {
     "code": "cs",
     "name": "Čeština",
     "filename": "language-cs-64e07cd907887589.json",
