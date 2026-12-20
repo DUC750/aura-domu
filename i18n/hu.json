@@ -1843,7 +1843,13 @@
     "Okres rozliczeniowy: {d}": "Elszámolási időszak: {d}",
     "Zużycie domu w okresie": "Az otthon fogyasztása az időszakban",
     "Koszt prądu w okresie": "Áramköltség az időszakban",
-    "Średni dzienny koszt w okresie": "Átlagos napi költség az időszakban"
+    "Średni dzienny koszt w okresie": "Átlagos napi költség az időszakban",
+    "Szybkie poziomy jasności": "Gyors fényerőszintek",
+    "Przyciski na kafelku i w oknie światła. Stuknij poziom, aby go usunąć.": "Gombok a csempén és a lámpa ablakában. Koppints egy szintre a törléséhez.",
+    "Dodaj poziom": "Szint hozzáadása",
+    "Jasność od 1 do 100%": "Fényerő 1 és 100% között",
+    "Podaj jasność od 1 do 100%.": "Adj meg 1 és 100% közötti fényerőt.",
+    "Najwyżej {n} poziomów.": "Legfeljebb {n} szint."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

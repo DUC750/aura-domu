@@ -881,7 +881,9 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .entity-extra{display:flex;align-items:center;gap:6px;margin-right:12px;flex:none}
 .entity-extra .round{width:34px;height:34px;font-size:13px}
 .entity-extra .round svg{width:14px;height:14px}
-.entity.has-dim{flex-wrap:wrap}
+.entity.has-dim,.entity.has-levels{flex-wrap:wrap}
+.light-levels{display:flex;flex-wrap:wrap;gap:6px;flex:1 0 calc(100% - 28px);min-width:0;box-sizing:border-box;margin:0 14px 12px}.dim+.light-levels{margin-top:-4px}.light-levels .mini{flex:1 1 0;justify-content:center;min-width:0;padding-inline:6px}.light-levels .mini.on{color:var(--accent)}.light-levels .mini.arm{outline:2px dashed var(--accent);outline-offset:2px}
+.pop-controls .light-levels{flex:none;width:100%;margin:0}.level-form{display:flex;gap:8px;margin-top:8px}.level-form .ed-input{flex:1 1 auto;min-width:0;max-width:160px}
 .dim{flex:1 0 calc(100% - 28px);min-width:0;box-sizing:border-box;margin:0 14px 12px;accent-color:var(--hot);height:22px}
 .entity[data-warn=true]{background:linear-gradient(90deg,color-mix(in srgb,var(--bad) 16%,transparent),transparent 60%),var(--convex)}
 .entity[data-warn=true] .entity-state{color:var(--bad);font-weight:500}
@@ -2174,7 +2176,7 @@ const EN = {
   'Przeglądarka nie pozwala na schowek. Zaznacz YAML poniżej i skopiuj ręcznie.':'The browser blocks the clipboard. Select the YAML below and copy it manually.',
   // komunikaty i zdarzenia
   'Urządzenie nie przyjęło polecenia.':'The device rejected the command.','Odtwarzacz nie przyjął polecenia.':'The player rejected the command.','Nie udało się zmienić trybu.':'Could not change the mode.','Home Assistant nie przyjął polecenia.':'Home Assistant rejected the command.',
-  'Nie udało się zmienić jasności.':'Could not change the brightness.','Nie udało się zapalić świateł':'Could not turn on the lights','Nie udało się zgasić świateł':'Could not turn off the lights','Nie udało się zgasić świateł.':'Could not turn off the lights.','Zgaszono {n}':'Turned off {n}',
+  'Nie udało się zmienić jasności.':'Could not change the brightness.','Szybkie poziomy jasności':'Quick brightness levels','Przyciski na kafelku i w oknie światła. Stuknij poziom, aby go usunąć.':'Buttons on the tile and in the light window. Tap a level to remove it.','Dodaj poziom':'Add level','Jasność od 1 do 100%':'Brightness from 1 to 100%','Podaj jasność od 1 do 100%.':'Enter a brightness from 1 to 100%.','Najwyżej {n} poziomów.':'At most {n} levels.','Nie udało się zapalić świateł':'Could not turn on the lights','Nie udało się zgasić świateł':'Could not turn off the lights','Nie udało się zgasić świateł.':'Could not turn off the lights.','Zgaszono {n}':'Turned off {n}',
   'Termostat nie przyjął temperatury.':'The thermostat rejected the temperature.','Nie udało się włączyć sceny.':'Could not activate the scene.','Suszenie zakończone':'Drying finished','Pranie zakończone':'Washing finished','Dzwonek do drzwi':'Doorbell',
   'Czujnik wykrył zdarzenie alarmowe':'A sensor detected an alarm event','Zarejestrowano naciśnięcie dzwonka':'The doorbell was pressed','Program dobiegł końca':'The program has finished',
   'Szybkie menu w pokojach':'Quick menu in rooms','Szybkie menu':'Quick menu','Włączone':'On','Dodaje ikony na kafelkach pokoi. Stuknij ikonę albo przytrzymaj żarówkę, aby otworzyć menu.':'Adds icons to room tiles. Tap an icon or hold the bulb to open the menu.','Słabo':'Dim','Średnio':'Medium','Jasno':'Bright','Do połowy':'Halfway','Cieplej':'Warmer','Chłodniej':'Cooler',
@@ -2636,8 +2638,12 @@ const sameMembers = (a,b) => {
 // wartości (zgodność z przyszłymi wersjami), identyfikatory encji w formacie HA, limity długości i liczby pozycji
 const ENTITY_REF = /^[a-z0-9_]+\.[a-z0-9_]+(#[a-z0-9_]+)?$/;
 const prim = v => typeof v === 'boolean' || typeof v === 'number' && Number.isFinite(v) || typeof v === 'string' && v.length <= 200;
+// szybkie poziomy jasności światła: liczby całkowite 1–100 %, bez powtórzeń, rosnąco, najwyżej LIGHT_LEVEL_MAX
+const LIGHT_LEVEL_MAX = 12;
+const lightLevelList = v => Array.isArray(v) ? [...new Set(v.map(Number).filter(n=>Number.isInteger(n) && n >= 1 && n <= 100))].sort((a,b)=>a - b).slice(0,LIGHT_LEVEL_MAX) : null;
 const PREF_FIELD = {
   central_heat:v=>typeof v === 'boolean',
+  levels:v=>Array.isArray(v) && v.length <= LIGHT_LEVEL_MAX && v.every(n=>Number.isInteger(n) && n >= 1 && n <= 100) && new Set(v).size === v.length,
   hidden:v=>typeof v === 'boolean',vehicle:v=>typeof v === 'boolean',readonly:v=>typeof v === 'boolean',confirm:v=>typeof v === 'boolean',presets:v=>Array.isArray(v) && v.length <= 4 && v.every(n=>Number.isInteger(n) && n >= 0 && n <= 100),nosec:v=>typeof v === 'boolean',nolamp:v=>typeof v === 'boolean',batmute:v=>typeof v === 'boolean',power:v=>typeof v === 'string' && ENTITY_REF.test(v),icon:v=>typeof v === 'string' && DEVICE_ICONS.some(([g])=>g === v),name:v=>typeof v === 'string' && v.trim().length > 0 && v.length <= 60,
   media_audio:v=>typeof v === 'string' && /^media_player\.[a-z0-9_]+$/.test(v),kind:v=>['shade','awning','window','gate','door','damper','other','light','fan','socket','tv','soundbar','speaker','radio','receiver'].includes(v),room:v=>typeof v === 'string' && v.length > 0 && v.length <= 64,
   temperature:v=>typeof v === 'string' && ENTITY_REF.test(v),humidity:v=>typeof v === 'string' && ENTITY_REF.test(v),
@@ -2918,7 +2924,7 @@ const personTrackerBatteryValue = (a,strict = false) => {
   return Number.isFinite(v) && raw !== '' ? Math.round(v) : null;
 };
 const PREF_CLEAN = {
-  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio']) : undefined,
+  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','levels','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio']) : undefined,
   rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','room_notice','pos','hidden']) : undefined,
   cameras:(id,v)=>id.length <= 300 && typeof v === 'string' && /^camera\.[a-z0-9_]+$/.test(v) ? v : undefined,
   energy:(id,v)=>['grid_power','solar_power','battery_power','battery_soc','home_power','usage_energy','flow_devices','invert',...SPLIT_POWER_KEYS].includes(id) ? (refList(v) ? v : undefined)
@@ -6007,7 +6013,7 @@ class AuraDomu extends HTMLElement {
     this.saverKey = null;
     if (this.saverOn) { this.saverOn = false; clearInterval(this.saverClock); this.armSaver(); }
     // Enter w polu kreatora drużyn: jak „Dalej”, bez wysyłania formularza (to przeładowałoby stronę)
-    this.root.addEventListener('submit', ev => { if (ev.target.matches?.('.special-form') && this.editing?.type === 'special') { ev.preventDefault(); this.editorAction('ed-special-save'); return; } if (ev.target.closest?.('.pin-form')) { ev.preventDefault(); void this.alarmSend(); return; } if (ev.target.closest?.('.todo-form')) { ev.preventDefault(); const inp = this.$('.todo-new'), v = String(inp?.value || '').trim().slice(0,200); if (v) { inp.value = ''; void this.todoDo('add_item',{item:v}); } return; } if (ev.target.closest?.('.tab-name-form')) { ev.preventDefault(); (this.$('[data-act=ed-tabname]') || this.$('[data-act=ed-owntab-save]') || this.$('[data-act=ed-menulink-save]') || this.$('[data-act=ed-ownsep-save]') || this.$('[data-act=ed-sectitle-save]'))?.click(); return; } if (!ev.target.closest?.('.tt-form')) return; ev.preventDefault(); this.$('[data-act=tt-next]')?.click(); });
+    this.root.addEventListener('submit', ev => { if (ev.target.matches?.('.special-form') && this.editing?.type === 'special') { ev.preventDefault(); this.editorAction('ed-special-save'); return; } if (ev.target.closest?.('.pin-form')) { ev.preventDefault(); void this.alarmSend(); return; } if (ev.target.closest?.('.level-form')) { ev.preventDefault(); this.editorAction('ed-level-add',''); return; } if (ev.target.closest?.('.todo-form')) { ev.preventDefault(); const inp = this.$('.todo-new'), v = String(inp?.value || '').trim().slice(0,200); if (v) { inp.value = ''; void this.todoDo('add_item',{item:v}); } return; } if (ev.target.closest?.('.tab-name-form')) { ev.preventDefault(); (this.$('[data-act=ed-tabname]') || this.$('[data-act=ed-owntab-save]') || this.$('[data-act=ed-menulink-save]') || this.$('[data-act=ed-ownsep-save]') || this.$('[data-act=ed-sectitle-save]'))?.click(); return; } if (!ev.target.closest?.('.tt-form')) return; ev.preventDefault(); this.$('[data-act=tt-next]')?.click(); });
     // górny pasek na komputerze: kółko myszy przewija zakładki w poziomie, strzałki pokazują się, gdy coś jest schowane
     // nasłuch na całej karcie (pasek bywa budowany od nowa po zmianie zakładek)
     this.root.addEventListener('wheel', ev => {
@@ -8101,6 +8107,15 @@ class AuraDomu extends HTMLElement {
     }
     if (act === 'ed-kind') this.editEntity(id,o=>{ if (val) o.kind = val; else delete o.kind; });
     if (act === 'ed-ro') this.editEntity(id,o=>{ if (o.readonly) delete o.readonly; else o.readonly = true; });
+    if (act === 'ed-level-del') this.editEntity(id,o=>{ const cur = Array.isArray(o.levels) ? o.levels : this.lightLevels(this.row(id)); o.levels = cur.filter(n=>n !== Number(val)); });
+    if (act === 'ed-level-reset') this.editEntity(id,o=>{ delete o.levels; });
+    if (act === 'ed-level-add') {
+      const field = this.$('.ed-level-new'), n = Number(String(field?.value ?? '').replace(',','.').replace('%','').trim()), cur = this.lightLevels(this.row(id));
+      if (!Number.isInteger(n) || n < 1 || n > 100) { this.toast(T('Podaj jasność od 1 do 100%.')); field?.focus?.(); return; }
+      if (!cur.includes(n) && cur.length >= LIGHT_LEVEL_MAX) { this.toast(T('Najwyżej {n} poziomów.',{n:LIGHT_LEVEL_MAX})); return; }
+      this.editEntity(id,o=>{ o.levels = lightLevelList([...cur,n]); });
+      requestAnimationFrame(()=>this.$('.ed-level-new')?.focus?.({preventScroll:true}));
+    }
     if (act === 'ed-preset') this.editEntity(id,o=>{ const n = Number(button.dataset.val), cur = Array.isArray(o.presets) ? o.presets : [...COVER_PRESETS]; if (button.dataset.val === 'reset') { delete o.presets; return; } const next = cur.includes(n) ? cur.filter(x=>x !== n) : cur.length >= 4 ? cur : [...cur,n]; o.presets = next.sort((a,b)=>a - b); });
     if (['ed-chip-zero','ed-chip-warn','ed-chip-del','ed-chip-up'].includes(act)) this.editTilePresentation(id,o=>{
       const list = Array.isArray(o.chips) ? o.chips.map(c=>({...c})) : [], i = Number(val);
@@ -8323,6 +8338,7 @@ class AuraDomu extends HTMLElement {
       ${row.domain === 'switch' && this.socketPowerOptions(row.id).length > 1 ? `<p class="note-line">${T('Czujnik mocy')}</p>${this.pickButton('sockpow','sockpow-pick',row.id)}` : ''}
       ${rooms.length ? `<p class="note-line">${T('Pokój')}</p>${needs === 'room' ? hint('Wybierz pokój. Bez niego to urządzenie nie pojawi się na pulpicie.') : ''}${this.pickButton('room',`ed-room${needs === 'room' ? ' need' : ''}`,row.id)}` : ''}
       ${cover && this.coverKindOf(row) === 'shade' && (Number(row.attrs.supported_features) & 4) > 0 ? `<p class="note-line">${T('Przyciski pozycji na kafelku (najwyżej 4)')}</p><div class="modes">${COVER_PRESET_OPTIONS.map(n=>btn('ed-preset',`${n}%`,String(n),this.coverPresets(row.id).includes(n))).join('')}${Array.isArray(own.presets) ? btn('ed-preset',T('Domyślne'),'reset',false) : ''}</div>` : ''}
+      ${row.domain === 'light' && this.canDim(row) && !own.readonly ? this.lightLevelEditor(row,own) : ''}
       ${group ? `<p class="note-line">${T('Strumień kamery')}</p><div class="modes">${btn('ed-stream',T('Automatycznie'),'',!stream)}${group.options.map(o=>btn('ed-stream',this.row(o)?.name || o,o,stream === o)).join('')}</div>` : ''}
       ${foot(`${this.canControl(row) && toggleDomains.has(row.domain) && !own.readonly ? `<button class="mini" data-act="ed-confirm" aria-pressed="${own.confirm === true}">${icon('check')}${T('Pytaj przed przełączeniem')}</button>` : ''}${this.canControl(row) ? `<button class="mini" data-act="ed-ro" aria-pressed="${own.readonly === true}">${icon('eye')}${T(own.readonly ? 'Pozwól sterować' : 'Tylko podgląd')}</button>` : ''}${this.securityKind(row) ? `<button class="mini" data-act="ed-nosec" aria-pressed="${own.nosec === true}">${icon('shield')}${T(own.nosec ? 'Licz w ocenie Ochrony' : 'Nie licz w ocenie Ochrony')}</button>` : ''}<button class="mini" data-act="ed-hide">${icon('power')}${T(own.hidden || own.hidden !== false && this.wrappedHidden?.has(row.id) ? 'Pokaż w Aura domu' : 'Ukryj w Aura domu')}</button>${row.vehicle || own.vehicle === false ? `<button class="mini" data-act="ed-vehicle">${icon('spark')}${T(row.vehicle ? 'To nie jest samochód' : 'To jest samochód')}</button>` : ''}${changed ? `<button class="mini" data-act="ed-reset">${icon('arrow')}${T('Przywróć automat')}</button>` : ''}<button class="mini" data-act="ed-ha">${icon('settings')}${T('Szczegóły w Home Assistant')}</button>`)}`);
   }
@@ -9216,6 +9232,32 @@ class AuraDomu extends HTMLElement {
     this.lockArmTimer = setTimeout(()=>{ if (this.lockArm === key) { this.lockArm = null; this.queue(); } },5000);
     this.toast(T('Stuknij ponownie, aby przełączyć'));
     return false;
+  }
+  // szybkie poziomy jasności: ustawienie urządzenia w Customise (konto HA) ma pierwszeństwo przed YAML `brightness_presets`
+  // (lista dla wszystkich ściemnianych świateł albo {light.x: [...]}). Pusta lista chowa przyciski. Tylko światła ze ściemnianiem.
+  lightLevels(row) {
+    if (!row || row.domain !== 'light' || !this.canDim(row)) return [];
+    const own = this.prefs().entities[row.id];
+    if (isObj(own) && Array.isArray(own.levels)) return lightLevelList(own.levels);
+    const cfg = this.config?.brightness_presets;
+    return lightLevelList(Array.isArray(cfg) ? cfg : isObj(cfg) ? cfg[row.id] : null) || [];
+  }
+  // Customise: dowolne poziomy (1–100 %); stuknięcie poziomu usuwa go, „Domyślne” wraca do YAML albo do braku przycisków
+  lightLevelEditor(row,own) {
+    const levels = this.lightLevels(row), full = levels.length >= LIGHT_LEVEL_MAX;
+    const chips = levels.map(n=>`<button class="preset" data-act="ed-level-del" data-val="${n}" aria-pressed="true" aria-label="${escapeHTML(T('Usuń: {n}',{n:`${n}%`}))}">${n}%${icon('cross')}</button>`).join('');
+    return `<p class="note-line">${T('Szybkie poziomy jasności')}</p><p class="ed-sub">${escapeHTML(T('Przyciski na kafelku i w oknie światła. Stuknij poziom, aby go usunąć.'))}</p>
+      ${chips || Array.isArray(own.levels) ? `<div class="modes">${chips}${Array.isArray(own.levels) ? `<button class="preset" data-act="ed-level-reset" data-val="">${escapeHTML(T('Domyślne'))}</button>` : ''}</div>` : ''}
+      ${full ? '' : `<form class="level-form"><input class="ed-input ed-level-new" type="number" inputmode="numeric" min="1" max="100" step="1" placeholder="%" aria-label="${escapeHTML(T('Jasność od 1 do 100%'))}" enterkeyhint="done"><button class="mini" type="submit" data-act="ed-level-add" data-val="">${icon('plus')}${escapeHTML(T('Dodaj poziom'))}</button></form>`}`;
+  }
+  lightLevelsHTML(row) {
+    const levels = available(row) && !this.readOnly(row.id) ? this.lightLevels(row) : [];
+    if (!levels.length) return '';
+    const id = escapeHTML(row.id), cur = row.state === 'on' && row.attrs.brightness != null ? Number(row.attrs.brightness) / 2.55 : null;
+    return `<div class="light-levels" role="group" aria-label="${escapeHTML(T('Szybkie poziomy jasności'))}">${levels.map(n=>{
+      const armed = this.lockArm === `confirm:${row.id}:level:${n}`, on = cur != null && Math.abs(cur - n) < 1.5;
+      return `<button class="mini${on ? ' on' : ''}${armed ? ' arm' : ''}" data-act="light-level" data-id="${id}" data-val="${n}" aria-pressed="${on}" aria-label="${escapeHTML(armed ? T('Stuknij ponownie') : `${T('Jasność')} ${n}%`)}" ${this.pending.has(row.id) ? 'disabled' : ''}>${armed ? escapeHTML(T('Stuknij ponownie')) : `${n}%`}</button>`;
+    }).join('')}</div>`;
   }
   coverPresets(id) { const o = this.prefs().entities[id]; return isObj(o) && Array.isArray(o.presets) ? [...o.presets].sort((a,b)=>a - b) : COVER_PRESETS; }
   readOnly(id) { const o = this.prefs().entities[id]; return isObj(o) && o.readonly === true; }
@@ -11030,11 +11072,11 @@ class AuraDomu extends HTMLElement {
     const dimmable = !ro && row.domain === 'light' && row.state === 'on' && row.attrs.brightness != null && !(row.attrs.supported_color_modes || []).every(mode=>mode === 'onoff');
     const warn = item.warn ?? (!available(row) || (row.domain === 'binary_sensor' && row.state === 'on' && (criticalClasses.has(row.attrs.device_class) || row.attrs.device_class === 'problem')));
     const glyph = this.prefs().entities[row.id]?.icon || item.glyph || (item.type && sensorGlyph[item.type]) || classGlyph(row) || glyphFor[row.domain];
-    const off = !available(row);
-    return `<article class="entity${dimmable ? ' has-dim' : ''}${item.tileClass ? ' ' + item.tileClass : ''}" data-on="${isOn}" data-warn="${Boolean(warn) && !off}" data-off="${off}"><button class="entity-main" data-act="details" data-id="${item.open ? escapeHTML(item.open) : id}" title="${id}">
+    const off = !available(row), levels = row.domain === 'light' && !ro ? this.lightLevelsHTML(row) : '';
+    return `<article class="entity${dimmable ? ' has-dim' : ''}${levels ? ' has-levels' : ''}${item.tileClass ? ' ' + item.tileClass : ''}" data-on="${isOn}" data-warn="${Boolean(warn) && !off}" data-off="${off}"><button class="entity-main" data-act="details" data-id="${item.open ? escapeHTML(item.open) : id}" title="${id}">
       <span class="entity-icon">${icon(glyph)}</span><span class="entity-text"><span class="entity-name">${label}</span><span class="entity-state">${escapeHTML(item.state || this.stateText(row))}</span>${item.chips || ''}</span></button>
       ${extra}${canToggle ? `<button class="toggle" data-act="toggle" data-id="${id}" aria-label="${T('Zasilanie')} · ${label}" aria-pressed="${row.state === 'on'}" ${this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}</button>` : ''}
-      ${dimmable ? `<input class="dim" type="range" min="1" max="100" value="${Math.round(row.attrs.brightness / 2.55)}" data-id="${id}" aria-label="${T('Jasność')} · ${label}">` : ''}</article>`;
+      ${dimmable ? `<input class="dim" type="range" min="1" max="100" value="${Math.round(row.attrs.brightness / 2.55)}" data-id="${id}" aria-label="${T('Jasność')} · ${label}">` : ''}${levels}</article>`;
   }
 
   // gniazdko: włącz / wyłącz i pobór mocy z czujnika tego samego urządzenia w HA (albo `power` z konfiguracji)
@@ -11858,6 +11900,8 @@ class AuraDomu extends HTMLElement {
     if (toggle && on) visual = `<div class="pop-power-wrap"><button class="pop-power" data-act="toggle" data-id="${id}" aria-pressed="${isOn}" aria-label="${escapeHTML(T('Zasilanie'))} · ${escapeHTML(name)}" ${this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}</button></div>`;
     else if (d === 'sensor' && on && Number.isFinite(Number(row.state))) visual = this.popSpark(row);
     if (dimmable) controls = `<label class="pop-dim"><span>${escapeHTML(T('Jasność'))}</span><input class="dim" type="range" min="1" max="100" value="${bri}" data-id="${id}" aria-label="${escapeHTML(T('Jasność'))} · ${escapeHTML(name)}"></label>`;
+    // szybkie poziomy także przy zgaszonym świetle: stuknięcie zapala je od razu z tą jasnością
+    if (d === 'light' && on) controls += this.lightLevelsHTML(row);
     if (run && on) controls = `<div class="pop-lock-btns"><button class="mini" data-act="scene" data-id="${id}" ${this.pending.has(row.id) ? 'disabled' : ''}>${icon('play')}${escapeHTML(T(d === 'scene' ? 'Włącz' : 'Uruchom'))}</button></div>`;
     const bat = this.deviceBatteryRow(row.id);
     return {
@@ -19132,6 +19176,13 @@ class AuraDomu extends HTMLElement {
     if (act === 'hvac') void this.call(`${id}:set_hvac_mode`,'climate','set_hvac_mode',{entity_id:id,hvac_mode:button.dataset.val},'Termostat nie przyjął zmiany.');
     if (act === 'preset') void this.call(`${id}:set_preset_mode`,'climate','set_preset_mode',{entity_id:id,preset_mode:button.dataset.val},'Termostat nie przyjął zmiany.');
     if (act === 'ac') { const data = {entity_id:id}; if (button.dataset.field) data[button.dataset.field] = button.dataset.val; void this.call(`${id}:${button.dataset.cmd}`,'climate',button.dataset.cmd,data,'Klimatyzacja nie przyjęła polecenia.'); }
+    if (act === 'light-level') {
+      // zgaszone światło z „Pytaj przed przełączeniem” zapala się dopiero po drugim stuknięciu, jak przy przycisku zasilania
+      const n = Number(button.dataset.val), row = this.row(id);
+      if (!row || row.domain !== 'light' || this.readOnly(id) || !this.lightLevels(row).includes(n)) return;
+      if (row.state !== 'on' && this.needsConfirm(id) && !this.confirmTap(id,`confirm:${id}:level:${n}`)) { this.queue(); return; }
+      void this.dim(id,n);
+    }
     if (act === 'cover-preset') {
       // brama, drzwi i nieznane urządzenie: pozycja, która otwiera, dopiero po drugim stuknięciu (jak ▲)
       const n = Number(button.dataset.val), row = this.row(id), cur = Number(row?.attrs.current_position);

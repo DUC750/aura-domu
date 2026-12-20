@@ -1843,7 +1843,13 @@
     "Okres rozliczeniowy: {d}": "Afregningsperiode: {d}",
     "Zużycie domu w okresie": "Husets forbrug i perioden",
     "Koszt prądu w okresie": "Eludgift i perioden",
-    "Średni dzienny koszt w okresie": "Gennemsnitlig daglig udgift i perioden"
+    "Średni dzienny koszt w okresie": "Gennemsnitlig daglig udgift i perioden",
+    "Szybkie poziomy jasności": "Hurtige lysstyrkeniveauer",
+    "Przyciski na kafelku i w oknie światła. Stuknij poziom, aby go usunąć.": "Knapper på flisen og i lysvinduet. Tryk på et niveau for at fjerne det.",
+    "Dodaj poziom": "Tilføj niveau",
+    "Jasność od 1 do 100%": "Lysstyrke fra 1 til 100 %",
+    "Podaj jasność od 1 do 100%.": "Angiv en lysstyrke fra 1 til 100 %.",
+    "Najwyżej {n} poziomów.": "Højst {n} niveauer."
   },
   "demo": {
     "Sufit": "Loftlys",

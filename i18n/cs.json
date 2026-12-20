@@ -1847,7 +1847,13 @@
     "Okres rozliczeniowy: {d}": "Zúčtovací období: {d}",
     "Zużycie domu w okresie": "Spotřeba domu za období",
     "Koszt prądu w okresie": "Cena elektřiny za období",
-    "Średni dzienny koszt w okresie": "Průměrná denní cena za období"
+    "Średni dzienny koszt w okresie": "Průměrná denní cena za období",
+    "Szybkie poziomy jasności": "Rychlé úrovně jasu",
+    "Przyciski na kafelku i w oknie światła. Stuknij poziom, aby go usunąć.": "Tlačítka na dlaždici a v okně světla. Klepnutím na úroveň ji odeberete.",
+    "Dodaj poziom": "Přidat úroveň",
+    "Jasność od 1 do 100%": "Jas od 1 do 100 %",
+    "Podaj jasność od 1 do 100%.": "Zadejte jas od 1 do 100 %.",
+    "Najwyżej {n} poziomów.": "Nejvýše {n} úrovní."
   },
   "demo": {
     "Sufit": "Stropní světlo",

@@ -1843,7 +1843,13 @@
     "Okres rozliczeniowy: {d}": "Abrechnungszeitraum: {d}",
     "Zużycie domu w okresie": "Hausverbrauch im Zeitraum",
     "Koszt prądu w okresie": "Stromkosten im Zeitraum",
-    "Średni dzienny koszt w okresie": "Durchschnittliche Tageskosten im Zeitraum"
+    "Średni dzienny koszt w okresie": "Durchschnittliche Tageskosten im Zeitraum",
+    "Szybkie poziomy jasności": "Schnelle Helligkeitsstufen",
+    "Przyciski na kafelku i w oknie światła. Stuknij poziom, aby go usunąć.": "Tasten auf der Kachel und im Lichtfenster. Tippe auf eine Stufe, um sie zu entfernen.",
+    "Dodaj poziom": "Stufe hinzufügen",
+    "Jasność od 1 do 100%": "Helligkeit von 1 bis 100 %",
+    "Podaj jasność od 1 do 100%.": "Gib eine Helligkeit von 1 bis 100 % ein.",
+    "Najwyżej {n} poziomów.": "Höchstens {n} Stufen."
   },
   "demo": {
     "Sufit": "Deckenlicht",

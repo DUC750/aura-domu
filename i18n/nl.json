@@ -1843,7 +1843,13 @@
     "Okres rozliczeniowy: {d}": "Factuurperiode: {d}",
     "Zużycie domu w okresie": "Woningverbruik in periode",
     "Koszt prądu w okresie": "Stroomkosten in periode",
-    "Średni dzienny koszt w okresie": "Gemiddelde dagkosten in periode"
+    "Średni dzienny koszt w okresie": "Gemiddelde dagkosten in periode",
+    "Szybkie poziomy jasności": "Snelle helderheidsniveaus",
+    "Przyciski na kafelku i w oknie światła. Stuknij poziom, aby go usunąć.": "Knoppen op de tegel en in het lichtvenster. Tik op een niveau om het te verwijderen.",
+    "Dodaj poziom": "Niveau toevoegen",
+    "Jasność od 1 do 100%": "Helderheid van 1 tot 100%",
+    "Podaj jasność od 1 do 100%.": "Voer een helderheid van 1 tot 100% in.",
+    "Najwyżej {n} poziomów.": "Maximaal {n} niveaus."
   },
   "demo": {
     "Sufit": "Plafondlamp",
