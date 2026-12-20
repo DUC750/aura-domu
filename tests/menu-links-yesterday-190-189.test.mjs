@@ -87,3 +87,23 @@ test('Kafelek Wczoraj na Domu: dane z energyCostData i czujnika COP, brak bez da
   c.openGroup('yesterday');
   assert.equal(dest, 'energy');
 });
+
+test('Skróty w menu Aury: puste ui.menu_links nie blokuje YAML oraz mount() zeruje stan paska (#363)', () => {
+  const c = cardWith(
+    makeHass({entities:[{id:'light.salon', name:'Lampa', state:'on'}]}),
+    {menu_links:[{name:'Smart #1', path:'/aura-test/smart-1', icon:'spark'}]},
+  );
+  c.queue = () => {};
+  c.setPrefs(q=>{ q.ui.menu_links = []; });
+  assert.deepEqual(plain(c.menuLinks()), [{name:'Smart #1', path:'/aura-test/smart-1', icon:'spark'}]);
+
+  const noopEl = {addEventListener(){}};
+  c.shadowRoot = {innerHTML:'', querySelector:() => noopEl};
+  c.navLinksSig = JSON.stringify(c.menuLinks());
+  c.navOrder = 'home,rooms';
+  c.revealedTab = {};
+  c.mount();
+  assert.equal(c.navLinksSig, null);
+  assert.equal(c.navOrder, null);
+  assert.equal(c.revealedTab, null);
+});
