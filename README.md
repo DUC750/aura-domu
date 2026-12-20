@@ -99,6 +99,9 @@ An animated drawn scene — sun, moon and stars, clouds, rain, snow, hail, fog, 
 |---|---|
 | ![](docs/screenshots/weather.webp) | ![](docs/screenshots/weather-dark.webp) |
 
+### Tasks
+A **Tasks** card on Home for your Home Assistant to-do lists (Local To-do, Google Tasks, Todoist, CalDAV…). It shows only the lists you choose: open **Settings → Home screen cards** and tap **Choose lists** next to *Tasks* (or **Settings → Home and household → Task lists**). Without a chosen list the card stays hidden. The card counts open tasks and names the ones that are overdue or due today. Tap it to add, tick off and clear tasks. Tasks with a due date come first, sorted by date, with *Today*, *Tomorrow* or the date next to them, and overdue ones in red. Shopping lists keep their own **Shopping** card.
+
 ### Calendar
 Upcoming events from your Home Assistant calendars (Google, CalDAV, local…) for the next 14 days, grouped by day: all-day and multi-day events, time and place, a colour per calendar and a *now* marker. Today's next event also appears on the Home screen. For a list of the next events on Home, turn on **Calendar** under **Settings → Home screen cards** (or add `calendar` to the YAML `overview` list); it uses the same calendars as the tab (**Settings → Home and household → Choose calendars**). Every `calendar.*` entity is used automatically (except the bin schedule) — or pick them with `calendar`.
 
@@ -343,6 +346,7 @@ rooms:
 | `security_page.alarm` | One `alarm_control_panel` or a list, for example the sections of a Jablotron (`[alarm_control_panel.house, {entity: alarm_control_panel.garage, name: Garage}]`). With several, the Security tab shows one chip per section, the big text shows the shared state ("Armed 2/3" when they differ) and a triggered section raises the alarm. Without YAML all alarm panels are found. |
 | `exclude_lights` | Entities that must never be treated as lights or controlled together with them, e.g. `[switch.kettle_led]`. Takes priority over `light_switches` and room `lights`. |
 | `overview` | Which *Now* cards the Home screen shows and in what order, e.g. `[lights, climate, covers, security]`; default `[lights, climate, energy, security, covers]` (cards without data hide themselves). |
+| `task_lists` | To-do lists for the **Tasks** card on Home, e.g. `[todo.chores, todo.family]`. Without it (and without a choice in **Settings**) the card is hidden. A choice in Settings wins on that HA account. Add `tasks` to `overview` if you set your own card list. |
 | `home_header` | Default for the top of Home: `auto` (default, fits low, wide screens), `full`, `compact` or `hidden`. A choice made in **Settings → This screen** wins on that device. |
 | `scale` | Default size of the whole card in percent: `80`, `90`, `100` (default), `110` or `120`. A choice made in **Settings → This screen** wins on that device. |
 | `room_menu` | Set to `true` to show the quick menu on room tiles (off by default). Tap a small icon, or hold the bulb, to open a round menu for lights, temperature or blinds. Gates, doors, locks and unrecognised covers are never in this menu. A choice made in **Settings → This screen** wins on that device. |
