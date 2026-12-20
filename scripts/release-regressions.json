@@ -596,6 +596,9 @@
     ],
     "0.19.88 (Orb status Lights row navigation fix)": [
       "orb-status-282.test.mjs"
+    ],
+    "0.19.89 (Settings menu tabs mobile row fit)": [
+      "tab-toggles-mobile.test.mjs"
     ]
   },
   "translationKeys": [

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.89
+
+- PL: **Zakładki w menu na telefonach:** poprawiono układ wierszy w *Ustawienia → Zakładki w menu* (i sąsiednich listach w Ustawieniach) na wąskich ekranach, dzięki czemu przełącznik włączania/wyłączania po prawej stronie mieści się w kafelku i nie jest ucinany poza ekranem.
+- EN: **Settings menu tabs on phones:** fixed row sizing and spacing in *Settings → Tabs in menu* (and matching Settings lists) on narrow screens so the right-hand on/off toggle fits inside the tile instead of clipping off-screen.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.88
 
 - PL: **Nawigacja ze stanu kuli (czarny ekran po stuknięciu w Światła):** stuknięcie wiersza *Światła* w podglądzie stanu domu po naciśnięciu kuli przenosi teraz do zakładki *Pokoje* (`rooms`) zamiast nieistniejącej zakładki `lights`, a `navigate()` chroni przed przejściem na nieznaną stronę.

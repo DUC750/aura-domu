@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.88
+// Aura domu — karta Home Assistanta · v0.19.89
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.88 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.89 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -897,7 +897,8 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 #settings .tile :is(.mini,.preset,.modes,.device-actions,input,select)+:is(.modes,.device-actions){margin-top:10px}
 #settings .tile :is(input,select)+:is(.mini,.preset){margin-top:10px}
 #settings .tile .card-list+*{margin-top:12px}
-#settings .tile .card-list .f1-row{min-width:0}
+#settings .tile :is(.card-list,.tab-toggles) .f1-row{min-width:0;box-sizing:border-box}
+#settings .tile :is(.card-list,.tab-toggles) .f1-row :is(b,small){overflow-wrap:anywhere}
 #settings .tile .pick{width:auto;max-width:100%;min-height:34px;padding:0 11px 0 13px;border-radius:13px;font-size:12px;font-weight:500;gap:8px}
 #settings .tile .pick svg{width:14px;height:14px}
 #settings .tile .mini:not(:has(svg,span,small)){display:inline-block;max-width:100%;line-height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
@@ -1223,7 +1224,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .tab-toggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:100%}
 .tab-toggles .toggle{margin-right:0;width:38px;height:38px}
 .tab-toggles .f1-row.done{opacity:.6}
-@media(max-width:700px){.tab-toggles{grid-template-columns:1fr}}
+@media(max-width:700px){.tab-toggles{grid-template-columns:minmax(0,1fr)}}
 .f1-grid .tile{justify-content:flex-start;min-height:0}
 .f1-grid .card-body{justify-content:flex-start;gap:7px}
 .f1-row{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;border-radius:15px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs);position:relative}
@@ -1515,7 +1516,8 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
   .overview,.rooms{gap:12px}.tile{border-radius:19px;padding:12px 12px 14px}.overview .tile{min-height:178px}.label{font-size:12px}.label svg{width:24px;height:24px;padding:4px}.arrow{top:9px;right:9px;width:24px;height:24px}.arrow svg{width:11px;height:11px}
   .dial{width:84px;height:72px;margin:0}.dial .mid{inset:21px 0 auto}.dial .mid b{font-size:19px}.dial .mid span{font-size:9px}.round{width:30px;height:30px;font-size:15px}.climate-row{gap:0}
   .section-head h2{font-size:24px}.room{min-height:104px}.bulb{top:6px;right:6px;width:42px;height:42px}.bulb::after{content:'';position:absolute;inset:-1px;border-radius:50%}.stage[data-awake=true] .close-x{display:grid}.room .label{max-width:calc(100% - 46px)}.room .tile-art{width:76px;height:54px}.entity-grid{grid-template-columns:1fr}.room-banner{padding:14px 110px 14px 16px}.room-banner .tile-art{width:125px;height:100px;right:0}
-  .notice{gap:8px;padding:9px 10px 9px 12px;max-width:100%;box-sizing:border-box}.notice-ico{width:30px;height:30px;border-radius:10px}.notice-txt b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.notice .mini{min-height:30px;padding:0 10px;font-size:12px}}
+  .notice{gap:8px;padding:9px 10px 9px 12px;max-width:100%;box-sizing:border-box}.notice-ico{width:30px;height:30px;border-radius:10px}.notice-txt b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.notice .mini{min-height:30px;padding:0 10px;font-size:12px}
+  #settings .tile :is(.tab-toggles,.card-list) .f1-row{gap:6px;padding:9px 10px}#settings .tile :is(.tab-toggles,.card-list) .f1-row :is(.round,.toggle){width:32px;height:32px;font-size:12px}}
 /* ---------- Dom na niskich, szerokich ekranach (tablet na ścianie) ---------- */
 .aura[data-header=hidden] .stage:not([data-awake=true]):not([data-mood=alert]){display:none}
 @media(min-width:481px){
@@ -19380,7 +19382,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.88 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.89 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];
