@@ -1062,7 +1062,9 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .wx-stats .card-body{justify-content:flex-start}
 .wx-stats .device-rows b{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
 .sun-tile .sun-when{font-size:13px;color:var(--muted);margin-top:-5px}
-.compass{width:52px;height:52px;position:absolute;right:16px;top:44px;color:var(--symbol)}
+.label.with-extra{max-width:100%;width:100%;box-sizing:border-box}
+.label .compass{flex:none;width:40px;height:40px;margin:-6px 0 -6px auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--symbol)}
+@media(max-width:730px){.label .compass{width:34px;height:34px;margin:-5px 0 -5px auto}}
 .compass .needle{fill:var(--hot);stroke:none;transform-origin:26px 26px;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
 .hours{overflow-x:auto;padding:2px 3px 14px;scrollbar-width:thin}
 .hours-track{position:relative}
@@ -16406,7 +16408,8 @@ class AuraDomu extends HTMLElement {
       <div class="chips">${today ? chip('thermo',`${deg(today.temperature)} / ${deg(today.templow)}`) : ''}${a.humidity != null ? chip('water',`${format(a.humidity)}%`) : ''}${a.wind_speed != null ? chip('wind',`${format(a.wind_speed,windUnit)}`) : ''}</div></div>
       ${weatherScene(cond,night,convertTemp(Number(a.temperature),unit,'°C'))}</div>`;
     const row = (k,v) => `<div><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`;
-    const tile = (g,title,value,rows,extra = '') => `<article class="tile"><span class="label">${icon(g)}${escapeHTML(T(title))}</span>${extra}<div class="card-body"><span class="big-value">${escapeHTML(value)}</span>${rows ? `<div class="device-rows">${rows}</div>` : ''}</div></article>`;
+    // `extra` (the wind compass) sits at the end of the label row, so it can't run into the big value on a narrow phone tile
+    const tile = (g,title,value,rows,extra = '') => `<article class="tile"><span class="label${extra ? ' with-extra' : ''}">${icon(g)}${escapeHTML(T(title))}${extra}</span><div class="card-body"><span class="big-value">${escapeHTML(value)}</span>${rows ? `<div class="device-rows">${rows}</div>` : ''}</div></article>`;
     const sun = this.row('sun.sun'), editing = this.tabEdit === 'weather';
     const compass = Number.isFinite(Number(a.wind_bearing)) ? `<svg class="compass" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="none" stroke="currentColor" stroke-width="1"/><path d="M26 6v4M26 42v4M6 26h4M42 26h4" stroke="currentColor" stroke-width="1"/><path class="needle" style="transform:rotate(${(Number(a.wind_bearing) + 180).toFixed(0)}deg)" d="M26 10l5 16h-10z"/></svg>` : '';
     const sg = this.tabGridItems('weather',[
