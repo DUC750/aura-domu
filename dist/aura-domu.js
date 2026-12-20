@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.85
+// Aura domu — karta Home Assistanta · v0.19.86
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.85 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.86 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -2384,7 +2384,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-86328a3030f277b9.json","checksum":"86328a3030f277b9cfeade9a2c349ddc8ec53b9383aea82188c9b382c628d201"},{"code":"cs","name":"Čeština","filename":"language-cs-64e07cd907887589.json","checksum":"64e07cd90788758939b97a1fa25767271edfd8e914fe1389353ebb4b2df7446d"},{"code":"da","name":"Dansk","filename":"language-da-bad70757fb50ea16.json","checksum":"bad70757fb50ea1624d26d9e4bec41499b6234f24a6ec56e6c2ba99298e71690"},{"code":"de","name":"Deutsch","filename":"language-de-4f4da5815389a1e3.json","checksum":"4f4da5815389a1e33afa35b6dd194e9b1844e84f31f3b90d2e1efe20f8ea0d1e"},{"code":"el","name":"Ελληνικά","filename":"language-el-17700c3bb8b02051.json","checksum":"17700c3bb8b02051e4791a4acfc2d97c06c9ed8221153d2866c303ae92ade223"},{"code":"es","name":"Español","filename":"language-es-403f4295f457dd21.json","checksum":"403f4295f457dd2192411c10988925b067488f9fbc023bb0b4b021f9f146309e"},{"code":"fr","name":"Français","filename":"language-fr-0cec09d1ea9103cc.json","checksum":"0cec09d1ea9103cc36723ab70ba0405007a95ac01c0cbfb8cf71d35595179da0"},{"code":"hu","name":"Magyar","filename":"language-hu-0b05f64c84e11863.json","checksum":"0b05f64c84e11863a5412f56c9deb3334644989d87e521fb4e400a1fb6ec0e2f"},{"code":"it","name":"Italiano","filename":"language-it-46f40fa8b08973ba.json","checksum":"46f40fa8b08973bab080b38dd7832dd2890f005a91855d632f42f0af678719f2"},{"code":"nl","name":"Nederlands","filename":"language-nl-4f43b45be7f8c18f.json","checksum":"4f43b45be7f8c18f8f8b04f84ae2b32e2ff5c9028f0c3c1f524a076d6c02a721"},{"code":"pt","name":"Português","filename":"language-pt-9bfd337b3a14cb34.json","checksum":"9bfd337b3a14cb34137cf8c05842bba0fe7d63b44d0f587bff884e555011fd0c"},{"code":"ro","name":"Română","filename":"language-ro-c6f702cc3fcfe9b6.json","checksum":"c6f702cc3fcfe9b670f49af469860c31e58cc376694c427d20d34970166f3342"},{"code":"ru","name":"Русский","filename":"language-ru-64dc4fb44b014ac5.json","checksum":"64dc4fb44b014ac5095f17b79ab34eee7e90f30c8fc3a5611dd6c4815832b02a"},{"code":"sk","name":"Slovenčina","filename":"language-sk-7e9bd30f1ae17776.json","checksum":"7e9bd30f1ae17776336151e5644626883b00df909a0e4863ecfb7209c05fc897"},{"code":"sv","name":"Svenska","filename":"language-sv-92f3bb68234a04ff.json","checksum":"92f3bb68234a04ff20f098f6a01a858e0f3f2fe16fba1a0cfe4f9a1c37e46cc9"},{"code":"th","name":"ไทย","filename":"language-th-59bbadb55fa32a4d.json","checksum":"59bbadb55fa32a4dbced361953f215b9bd5ef724c4a575e27f4c783e09acee07"},{"code":"uk","name":"Українська","filename":"language-uk-3f0491c7b5fef3f0.json","checksum":"3f0491c7b5fef3f0b2ce14c798006c212c23ba54c8f97491b62c5f97ae052dfb"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-86328a3030f277b9.json","checksum":"86328a3030f277b9cfeade9a2c349ddc8ec53b9383aea82188c9b382c628d201"},{"code":"cs","name":"Čeština","filename":"language-cs-64e07cd907887589.json","checksum":"64e07cd90788758939b97a1fa25767271edfd8e914fe1389353ebb4b2df7446d"},{"code":"da","name":"Dansk","filename":"language-da-bad70757fb50ea16.json","checksum":"bad70757fb50ea1624d26d9e4bec41499b6234f24a6ec56e6c2ba99298e71690"},{"code":"de","name":"Deutsch","filename":"language-de-4f4da5815389a1e3.json","checksum":"4f4da5815389a1e33afa35b6dd194e9b1844e84f31f3b90d2e1efe20f8ea0d1e"},{"code":"el","name":"Ελληνικά","filename":"language-el-17700c3bb8b02051.json","checksum":"17700c3bb8b02051e4791a4acfc2d97c06c9ed8221153d2866c303ae92ade223"},{"code":"es","name":"Español","filename":"language-es-403f4295f457dd21.json","checksum":"403f4295f457dd2192411c10988925b067488f9fbc023bb0b4b021f9f146309e"},{"code":"fr","name":"Français","filename":"language-fr-0cec09d1ea9103cc.json","checksum":"0cec09d1ea9103cc36723ab70ba0405007a95ac01c0cbfb8cf71d35595179da0"},{"code":"hu","name":"Magyar","filename":"language-hu-7ae9f7eb532d9d5f.json","checksum":"7ae9f7eb532d9d5fadf215cf6d0bd2e85cd9f3acef3b8a65136860b6d7fe0a60"},{"code":"it","name":"Italiano","filename":"language-it-46f40fa8b08973ba.json","checksum":"46f40fa8b08973bab080b38dd7832dd2890f005a91855d632f42f0af678719f2"},{"code":"nl","name":"Nederlands","filename":"language-nl-4f43b45be7f8c18f.json","checksum":"4f43b45be7f8c18f8f8b04f84ae2b32e2ff5c9028f0c3c1f524a076d6c02a721"},{"code":"pt","name":"Português","filename":"language-pt-9bfd337b3a14cb34.json","checksum":"9bfd337b3a14cb34137cf8c05842bba0fe7d63b44d0f587bff884e555011fd0c"},{"code":"ro","name":"Română","filename":"language-ro-c6f702cc3fcfe9b6.json","checksum":"c6f702cc3fcfe9b670f49af469860c31e58cc376694c427d20d34970166f3342"},{"code":"ru","name":"Русский","filename":"language-ru-64dc4fb44b014ac5.json","checksum":"64dc4fb44b014ac5095f17b79ab34eee7e90f30c8fc3a5611dd6c4815832b02a"},{"code":"sk","name":"Slovenčina","filename":"language-sk-7e9bd30f1ae17776.json","checksum":"7e9bd30f1ae17776336151e5644626883b00df909a0e4863ecfb7209c05fc897"},{"code":"sv","name":"Svenska","filename":"language-sv-92f3bb68234a04ff.json","checksum":"92f3bb68234a04ff20f098f6a01a858e0f3f2fe16fba1a0cfe4f9a1c37e46cc9"},{"code":"th","name":"ไทย","filename":"language-th-59bbadb55fa32a4d.json","checksum":"59bbadb55fa32a4dbced361953f215b9bd5ef724c4a575e27f4c783e09acee07"},{"code":"uk","name":"Українська","filename":"language-uk-3f0491c7b5fef3f0.json","checksum":"3f0491c7b5fef3f0b2ce14c798006c212c23ba54c8f97491b62c5f97ae052dfb"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -5937,6 +5937,9 @@ class AuraDomu extends HTMLElement {
 
   mount() {
     this.closePlayer();
+    this.navLinksSig = null;
+    this.navOrder = null;
+    this.revealedTab = null;
     this.shadowRoot.innerHTML = `<style>${AURA_CSS}</style><main class="aura" data-theme="${this.resolveTheme()}">
       <div class="top-sentinel" aria-hidden="true"></div><header class="top"><button class="brand" data-go="home" aria-label="${T('Dom')}"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
         <circle cx="24" cy="27" r="6.5" fill="var(--hot)"/>
@@ -10940,7 +10943,10 @@ class AuraDomu extends HTMLElement {
   }
 
   // własna nazwa zakładki z Ustawień (konto HA), np. „Ciepło” zamiast „Klimat”; bez niej nazwa z tłumaczenia
-  menuLinks() { return cleanMenuLinks(this.uiPrefs().menu_links) || cleanMenuLinks(this.config?.menu_links) || []; }
+  menuLinks() {
+    const ui = cleanMenuLinks(this.uiPrefs().menu_links);
+    return ui?.length ? ui : cleanMenuLinks(this.config?.menu_links) || [];
+  }
   tabLabel(key) {
     if (OWN_TABS.includes(key)) return this.ownTabs()[key]?.name || T('Własna zakładka');
     const own = this.tabNamePrefs()[key];
@@ -19370,7 +19376,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.85 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.86 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

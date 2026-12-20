@@ -584,6 +584,11 @@
       "language-assets.test.mjs",
       "demo-localization.test.mjs",
       "picker.test.mjs"
+    ],
+    "0.19.86 (#360 Hungarian translation, #362 Weather wind compass on phones, #363 Menu dashboard shortcuts)": [
+      "weather-wind-compass.test.mjs",
+      "menu-links-yesterday-190-189.test.mjs",
+      "language-assets.test.mjs"
     ]
   },
   "translationKeys": [

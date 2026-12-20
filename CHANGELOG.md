@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.19.86
+
+- PL: **Tłumaczenie węgierskie (#360):** poprawiono i odświeżono tłumaczenie karty na język węgierski (`Magyar`).
+- EN: **Hungarian translation (#360):** reviewed and improved the Hungarian (`Magyar`) translation.
+- PL: **Kompas wiatru na telefonach (#362):** przeniesiono kompas wiatru na zakładce *Pogoda* do wiersza nagłówka, dzięki czemu na wąskich ekranach telefonów nie nachodzi już na prędkość wiatru.
+- EN: **Wind compass on phones (#362):** moved the wind compass on the *Weather* tab into the label row so it no longer overlaps the wind speed on narrow phone screens.
+- PL: **Skróty do innych pulpitów HA w menu (#363):** skróty w menu nie znikają już po przeładowaniu strony przy ładowaniu języka z pliku, a pusta lista w ustawieniach konta nie blokuje skrótów z YAML `menu_links`.
+- EN: **Menu shortcuts to HA dashboards (#363):** shortcuts in the menu no longer disappear after a page reload when loading an external language file, and an empty account list no longer blocks YAML `menu_links`.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.85
 
 - PL: **Język bułgarski (#358):** dodano pełne tłumaczenie karty i wersji demo na język bułgarski (`Български`, 1795 tekstów).
