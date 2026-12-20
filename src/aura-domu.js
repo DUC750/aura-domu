@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.87
+// Aura domu — karta Home Assistanta · v0.19.88
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.87 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.88 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -9691,7 +9691,7 @@ class AuraDomu extends HTMLElement {
     if (lights.some(available)) {
       const lightRooms = [...new Set(lightsOn.map(r=>r.roomName).filter(n=>n && n !== T('Bez pokoju')))];
       const lightSub = lightRooms.slice(0,3).map(n=>this.displayText(n)).join(', ') + (lightRooms.length > 3 ? ` ${T('i {n} więcej',{n:lightRooms.length - 3})}` : '');
-      statusRows.push({tone:'ok',icon:'light',title:T('Światła'),val:lightsOn.length ? lightsOnLabel(lightsOn.length) : T('wszystkie wył.'),sub:lightsOn.length ? lightSub : '',act:'status-nav',to:'lights'});
+      statusRows.push({tone:'ok',icon:'light',title:T('Światła'),val:lightsOn.length ? lightsOnLabel(lightsOn.length) : T('wszystkie wył.'),sub:lightsOn.length ? lightSub : '',act:'status-nav',to:'rooms'});
     }
     if (mainHeats || roomsCall) {
       const hSub = houseT.value != null ? format(houseT.value,unit) : temperature != null ? format(temperature,unit) : '';
@@ -18582,6 +18582,7 @@ class AuraDomu extends HTMLElement {
   }
 
   navigate(page,area = '') {
+    if (page !== 'room' && !Object.prototype.hasOwnProperty.call(pages,page)) page = 'home';
     this.resetTileLight();
     if (this.lockArm) { this.lockArm = null; clearTimeout(this.lockArmTimer); }
     if (page !== this.ui.page || area !== this.ui.area) {
@@ -19378,7 +19379,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.87 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.88 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

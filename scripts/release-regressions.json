@@ -593,6 +593,9 @@
     "0.19.87 (#364 Bulgarian singular/plural forms for lights on)": [
       "i18n.test.mjs",
       "language-assets.test.mjs"
+    ],
+    "0.19.88 (Orb status Lights row navigation fix)": [
+      "orb-status-282.test.mjs"
     ]
   },
   "translationKeys": [

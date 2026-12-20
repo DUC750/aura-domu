@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.88
+
+- PL: **Nawigacja ze stanu kuli (czarny ekran po stuknięciu w Światła):** stuknięcie wiersza *Światła* w podglądzie stanu domu po naciśnięciu kuli przenosi teraz do zakładki *Pokoje* (`rooms`) zamiast nieistniejącej zakładki `lights`, a `navigate()` chroni przed przejściem na nieznaną stronę.
+- EN: **Orb home status navigation (black screen when tapping Lights):** tapping the *Lights* row in the orb's *Home status* list now opens the *Rooms* tab (`rooms`) instead of a non-existent `lights` page, and `navigate()` guards against unknown page targets.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.87
 
 - PL: **Liczba pojedyncza i mnoga dla włączonych świateł (#364):** rozdzielono formę dla `1` i dla reszty liczb na kafelku *Światła*, w pigułce u góry Domu, w *Stanie domu* i na kafelkach pięter (np. po bułgarsku `1 включена` / `2 включени`, 1796 tekstów w 17 językach).

@@ -53,13 +53,19 @@ test('#282: stuknięcie kuli buduje listę wierszy stanu domu z priorytetem uwag
   assert.equal(c.ui.event, null);
   assert.equal(opened?.type, 'batteries');
 
-  // kliknięcie w wiersz świateł zamyka podgląd i przechodzi do zakładki lights
+  // kliknięcie w wiersz świateł zamyka podgląd i przechodzi do zakładki rooms (Pokoje)
   let navTo = null;
+  const origNav = c.navigate.bind(c);
   c.navigate = p => { navTo = p; };
   clickAct(c, {act:'orb'});
   clickAct(c, {act:rows[2].act, to:rows[2].to});
   assert.equal(c.ui.event, null);
-  assert.equal(navTo, 'lights');
+  assert.equal(navTo, 'rooms');
+  c.navigate = origNav;
+  c.render = () => {};
+  c.scrollToCard = () => {};
+  c.navigate('lights');
+  assert.equal(c.ui.page, 'home');
 });
 
 test('#282: gdy brak tematów do pokazania, pojawia się spokojny wiersz Wszystko w porządku', () => {
