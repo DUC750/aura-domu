@@ -599,6 +599,11 @@
     ],
     "0.19.89 (Settings menu tabs mobile row fit)": [
       "tab-toggles-mobile.test.mjs"
+    ],
+    "0.19.90 (Quick light brightness levels #373, per-car charging statistics #371)": [
+      "light-levels.test.mjs",
+      "ev-charge-stats-371.test.mjs",
+      "ev-card-0197.test.mjs"
     ]
   },
   "translationKeys": [
