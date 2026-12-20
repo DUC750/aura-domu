@@ -1844,7 +1844,13 @@
     "Okres rozliczeniowy: {d}": "Perioadă de facturare: {d}",
     "Zużycie domu w okresie": "Consum casă în perioadă",
     "Koszt prądu w okresie": "Cost energie în perioadă",
-    "Średni dzienny koszt w okresie": "Cost zilnic mediu în perioadă"
+    "Średni dzienny koszt w okresie": "Cost zilnic mediu în perioadă",
+    "Szybkie poziomy jasności": "Niveluri rapide de luminozitate",
+    "Przyciski na kafelku i w oknie światła. Stuknij poziom, aby go usunąć.": "Butoane pe card și în fereastra luminii. Atinge un nivel pentru a-l elimina.",
+    "Dodaj poziom": "Adaugă nivel",
+    "Jasność od 1 do 100%": "Luminozitate de la 1 la 100%",
+    "Podaj jasność od 1 do 100%.": "Introdu o luminozitate de la 1 la 100%.",
+    "Najwyżej {n} poziomów.": "Cel mult {n} niveluri."
   },
   "demo": {
     "Sufit": "Plafonieră",

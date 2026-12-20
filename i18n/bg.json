@@ -1843,7 +1843,13 @@
     "Odczuwalna": "Усеща се като",
     "Porywy wiatru": "Пориви на вятъра",
     "Ukryj niedostępne wiersze": "Скрий недостъпните редове",
-    "Wybierz": "Избери"
+    "Wybierz": "Избери",
+    "Szybkie poziomy jasności": "Бързи нива на яркост",
+    "Przyciski na kafelku i w oknie światła. Stuknij poziom, aby go usunąć.": "Бутони на плочката и в прозореца на осветлението. Докоснете ниво, за да го премахнете.",
+    "Dodaj poziom": "Добави ниво",
+    "Jasność od 1 do 100%": "Яркост от 1 до 100%",
+    "Podaj jasność od 1 do 100%.": "Въведете яркост от 1 до 100%.",
+    "Najwyżej {n} poziomów.": "Най-много {n} нива."
   },
   "demo": {
     "Sufit": "Таван",

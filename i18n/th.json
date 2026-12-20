@@ -1843,7 +1843,13 @@
     "Okres rozliczeniowy: {d}": "รอบบิล: {d}",
     "Zużycie domu w okresie": "การใช้ไฟในบ้านช่วงรอบบิล",
     "Koszt prądu w okresie": "ค่าไฟฟ้าในช่วงรอบบิล",
-    "Średni dzienny koszt w okresie": "ค่าใช้จ่ายเฉลี่ยต่อวันในช่วงรอบบิล"
+    "Średni dzienny koszt w okresie": "ค่าใช้จ่ายเฉลี่ยต่อวันในช่วงรอบบิล",
+    "Szybkie poziomy jasności": "ระดับความสว่างด่วน",
+    "Przyciski na kafelku i w oknie światła. Stuknij poziom, aby go usunąć.": "ปุ่มบนการ์ดและในหน้าต่างไฟ แตะระดับเพื่อลบออก",
+    "Dodaj poziom": "เพิ่มระดับ",
+    "Jasność od 1 do 100%": "ความสว่าง 1 ถึง 100%",
+    "Podaj jasność od 1 do 100%.": "ป้อนความสว่าง 1 ถึง 100%",
+    "Najwyżej {n} poziomów.": "ไม่เกิน {n} ระดับ"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

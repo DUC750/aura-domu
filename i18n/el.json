@@ -1843,7 +1843,13 @@
     "Okres rozliczeniowy: {d}": "Περίοδος χρέωσης: {d}",
     "Zużycie domu w okresie": "Κατανάλωση σπιτιού στην περίοδο",
     "Koszt prądu w okresie": "Κόστος ρεύματος στην περίοδο",
-    "Średni dzienny koszt w okresie": "Μέσο ημερήσιο κόστος στην περίοδο"
+    "Średni dzienny koszt w okresie": "Μέσο ημερήσιο κόστος στην περίοδο",
+    "Szybkie poziomy jasności": "Γρήγορα επίπεδα φωτεινότητας",
+    "Przyciski na kafelku i w oknie światła. Stuknij poziom, aby go usunąć.": "Κουμπιά στο πλακίδιο και στο παράθυρο του φωτός. Πατήστε ένα επίπεδο για να το αφαιρέσετε.",
+    "Dodaj poziom": "Προσθήκη επιπέδου",
+    "Jasność od 1 do 100%": "Φωτεινότητα από 1 έως 100%",
+    "Podaj jasność od 1 do 100%.": "Εισαγάγετε φωτεινότητα από 1 έως 100%.",
+    "Najwyżej {n} poziomów.": "Έως {n} επίπεδα."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

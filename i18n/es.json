@@ -1843,7 +1843,13 @@
     "Okres rozliczeniowy: {d}": "Período de facturación: {d}",
     "Zużycie domu w okresie": "Consumo del hogar en el período",
     "Koszt prądu w okresie": "Coste eléctrico en el período",
-    "Średni dzienny koszt w okresie": "Coste diario medio en el período"
+    "Średni dzienny koszt w okresie": "Coste diario medio en el período",
+    "Szybkie poziomy jasności": "Niveles rápidos de brillo",
+    "Przyciski na kafelku i w oknie światła. Stuknij poziom, aby go usunąć.": "Botones en la tarjeta y en la ventana de la luz. Toca un nivel para quitarlo.",
+    "Dodaj poziom": "Añadir nivel",
+    "Jasność od 1 do 100%": "Brillo del 1 al 100 %",
+    "Podaj jasność od 1 do 100%.": "Introduce un brillo del 1 al 100 %.",
+    "Najwyżej {n} poziomów.": "Como máximo {n} niveles."
   },
   "demo": {
     "Sufit": "Luz del techo",

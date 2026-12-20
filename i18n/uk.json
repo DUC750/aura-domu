@@ -1847,7 +1847,13 @@
     "Okres rozliczeniowy: {d}": "Розрахунковий період: {d}",
     "Zużycie domu w okresie": "Споживання дому за період",
     "Koszt prądu w okresie": "Вартість енергії за період",
-    "Średni dzienny koszt w okresie": "Середня денна вартість за період"
+    "Średni dzienny koszt w okresie": "Середня денна вартість за період",
+    "Szybkie poziomy jasności": "Швидкі рівні яскравості",
+    "Przyciski na kafelku i w oknie światła. Stuknij poziom, aby go usunąć.": "Кнопки на плитці та у вікні світла. Торкніться рівня, щоб видалити його.",
+    "Dodaj poziom": "Додати рівень",
+    "Jasność od 1 do 100%": "Яскравість від 1 до 100%",
+    "Podaj jasność od 1 do 100%.": "Введіть яскравість від 1 до 100%.",
+    "Najwyżej {n} poziomów.": "Не більше {n} рівнів."
   },
   "demo": {
     "Sufit": "Стельове світло",

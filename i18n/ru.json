@@ -1846,7 +1846,13 @@
     "Okres rozliczeniowy: {d}": "Расчётный период: {d}",
     "Zużycie domu w okresie": "Потребление дома за период",
     "Koszt prądu w okresie": "Стоимость энергии за период",
-    "Średni dzienny koszt w okresie": "Средний дневной расход за период"
+    "Średni dzienny koszt w okresie": "Средний дневной расход за период",
+    "Szybkie poziomy jasności": "Быстрые уровни яркости",
+    "Przyciski na kafelku i w oknie światła. Stuknij poziom, aby go usunąć.": "Кнопки на плитке и в окне света. Нажмите на уровень, чтобы удалить его.",
+    "Dodaj poziom": "Добавить уровень",
+    "Jasność od 1 do 100%": "Яркость от 1 до 100%",
+    "Podaj jasność od 1 do 100%.": "Введите яркость от 1 до 100%.",
+    "Najwyżej {n} poziomów.": "Не больше {n} уровней."
   },
   "demo": {
     "Sufit": "Потолочный свет",

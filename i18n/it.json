@@ -1843,7 +1843,13 @@
     "Okres rozliczeniowy: {d}": "Periodo di fatturazione: {d}",
     "Zużycie domu w okresie": "Consumo casa nel periodo",
     "Koszt prądu w okresie": "Costo elettrico nel periodo",
-    "Średni dzienny koszt w okresie": "Costo medio giornaliero nel periodo"
+    "Średni dzienny koszt w okresie": "Costo medio giornaliero nel periodo",
+    "Szybkie poziomy jasności": "Livelli di luminosità rapidi",
+    "Przyciski na kafelku i w oknie światła. Stuknij poziom, aby go usunąć.": "Pulsanti sul riquadro e nella finestra della luce. Tocca un livello per rimuoverlo.",
+    "Dodaj poziom": "Aggiungi livello",
+    "Jasność od 1 do 100%": "Luminosità da 1 a 100%",
+    "Podaj jasność od 1 do 100%.": "Inserisci una luminosità da 1 a 100%.",
+    "Najwyżej {n} poziomów.": "Al massimo {n} livelli."
   },
   "demo": {
     "Sufit": "Plafoniera",

@@ -1843,7 +1843,13 @@
     "Okres rozliczeniowy: {d}": "Période de facturation : {d}",
     "Zużycie domu w okresie": "Consommation du foyer sur la période",
     "Koszt prądu w okresie": "Coût de l’électricité sur la période",
-    "Średni dzienny koszt w okresie": "Coût journalier moyen sur la période"
+    "Średni dzienny koszt w okresie": "Coût journalier moyen sur la période",
+    "Szybkie poziomy jasności": "Niveaux de luminosité rapides",
+    "Przyciski na kafelku i w oknie światła. Stuknij poziom, aby go usunąć.": "Boutons sur la tuile et dans la fenêtre de la lumière. Touchez un niveau pour le supprimer.",
+    "Dodaj poziom": "Ajouter un niveau",
+    "Jasność od 1 do 100%": "Luminosité de 1 à 100 %",
+    "Podaj jasność od 1 do 100%.": "Saisissez une luminosité de 1 à 100 %.",
+    "Najwyżej {n} poziomów.": "{n} niveaux au maximum."
   },
   "demo": {
     "Sufit": "Plafonnier",
