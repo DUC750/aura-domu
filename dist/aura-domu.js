@@ -1436,6 +1436,8 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .pop-power{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;border:1px solid var(--edge);background:var(--convex);box-shadow:var(--raised);color:var(--muted);cursor:pointer;transition:color .2s ease,box-shadow .2s ease}
 .pop-power svg{width:34px;height:34px}.pop-power[aria-pressed=true]{color:var(--accent);box-shadow:var(--raised),0 0 26px color-mix(in srgb,var(--accent) 30%,transparent)}.pop-power:disabled{opacity:.6}
 .pop-dim{display:grid;gap:8px;font-size:13px;color:var(--muted)}.pop-dim .dim{width:100%}
+.pop-dim :is(.ct,.hue){-webkit-appearance:none;appearance:none;width:100%;height:12px;margin:5px 0;border-radius:999px;cursor:pointer}.pop-dim .ct{background:linear-gradient(90deg,#ffa95c,#fff1de,#cfe2ff)}.pop-dim .hue{background:linear-gradient(90deg,#f33,#fb3,#ff3,#3d5,#3cf,#36f,#c3f,#f33)}.pop-dim :is(.ct,.hue)::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid color-mix(in srgb,var(--muted) 60%,transparent);box-shadow:0 1px 4px rgba(0,0,0,.25)}.pop-dim :is(.ct,.hue)::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid color-mix(in srgb,var(--muted) 60%,transparent)}.pop-dim :is(.ct,.hue):disabled{opacity:.5}
+.light-swatches{display:flex;flex-wrap:wrap;gap:10px}.light-swatches .swatch{width:32px;height:32px;padding:0;border-radius:50%;background:var(--sw);border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);cursor:pointer}.light-swatches .swatch[aria-pressed=true]{outline:2px solid var(--text);outline-offset:2px}
 .pop-spark{position:relative;height:96px;margin:0 0 16px;padding:14px 0 12px;border-radius:16px;background:var(--low);box-shadow:var(--sunken-sm);overflow:hidden}
 .pop-spark svg{display:block;width:100%;height:100%}.pop-spark .line{fill:none;stroke:var(--hot);stroke-width:2;vector-effect:non-scaling-stroke}.pop-spark .area{fill:color-mix(in srgb,var(--hot) 16%,transparent)}
 .pop-spark small{position:absolute;left:10px;font-size:10px;color:var(--muted)}.pop-spark .ps-max{top:4px}.pop-spark .ps-min{bottom:2px}.pop-spark .ps-span{left:auto;right:10px;top:4px}
@@ -2047,7 +2049,7 @@ const EN = {
   'Zgaszone':'All off','Gotowy na pierwsze urządzenie':'Ready for the first device','encja':'entity','encje':'entities','encji':'entities','Otwórz':'Open','Zgaś światła':'Turn off lights','Zapal światła':'Turn on lights',
   'Brak pomieszczeń. Dodaj listę „rooms” w konfiguracji karty.':'No rooms. Add a “rooms” list to the card configuration.',
   'Dane demonstracyjne':'Demo data','Połączono z HA':'Connected to HA','Brak połączenia':'Offline','Włącz jasny motyw':'Switch to light theme','Włącz ciemny motyw':'Switch to dark theme',
-  'pomieszczenie':'room','pomieszczenia':'rooms','pomieszczeń':'rooms','pomieszczeniu':'room','pomieszczeniach':'rooms','{n} wł. świateł':'{n} lights on','wszystkie światła zgaszone':'all lights off',
+  'pomieszczenie':'room','pomieszczenia':'rooms','pomieszczeń':'rooms','pomieszczeniu':'room','pomieszczeniach':'rooms','{n} wł. świateł':'{n} lights on','{n} wł. światło':'{n} light on','wszystkie światła zgaszone':'all lights off',
   'Brak połączenia z Home Assistantem':'No connection to Home Assistant','Zdarzenie':'Event','Energia · na żywo':'Energy · live','Stan domu':'Home status','Chwilowy pobór mocy domu':'Current power draw of the house',
   // stany encji
   'Brak encji':'No entity','Brak encji w HA':'Entity not found in HA','O':'At','Ostatnio':'Last','Wykryto':'Detected','Wykryto obecność':'Presence detected','Brak wykrycia':'Clear','Brak stanu':'No state',
@@ -2181,7 +2183,7 @@ const EN = {
   'Przeglądarka nie pozwala na schowek. Zaznacz YAML poniżej i skopiuj ręcznie.':'The browser blocks the clipboard. Select the YAML below and copy it manually.',
   // komunikaty i zdarzenia
   'Urządzenie nie przyjęło polecenia.':'The device rejected the command.','Odtwarzacz nie przyjął polecenia.':'The player rejected the command.','Nie udało się zmienić trybu.':'Could not change the mode.','Home Assistant nie przyjął polecenia.':'Home Assistant rejected the command.',
-  'Nie udało się zmienić jasności.':'Could not change the brightness.','Szybkie poziomy jasności':'Quick brightness levels','Przyciski na kafelku i w oknie światła. Stuknij poziom, aby go usunąć.':'Buttons on the tile and in the light window. Tap a level to remove it.','Dodaj poziom':'Add level','Jasność od 1 do 100%':'Brightness from 1 to 100%','Podaj jasność od 1 do 100%.':'Enter a brightness from 1 to 100%.','Najwyżej {n} poziomów.':'At most {n} levels.','Nie udało się zapalić świateł':'Could not turn on the lights','Nie udało się zgasić świateł':'Could not turn off the lights','Nie udało się zgasić świateł.':'Could not turn off the lights.','Zgaszono {n}':'Turned off {n}',
+  'Nie udało się zmienić jasności.':'Could not change the brightness.','Nie udało się zmienić koloru.':'Could not change the colour.','Barwa światła':'Colour temperature','Czerwony':'Red','Pomarańczowy':'Orange','Żółty':'Yellow','Zielony':'Green','Niebieski':'Blue','Fioletowy':'Purple','Szybkie poziomy jasności':'Quick brightness levels','Przyciski na kafelku i w oknie światła. Stuknij poziom, aby go usunąć.':'Buttons on the tile and in the light window. Tap a level to remove it.','Dodaj poziom':'Add level','Jasność od 1 do 100%':'Brightness from 1 to 100%','Podaj jasność od 1 do 100%.':'Enter a brightness from 1 to 100%.','Najwyżej {n} poziomów.':'At most {n} levels.','Nie udało się zapalić świateł':'Could not turn on the lights','Nie udało się zgasić świateł':'Could not turn off the lights','Nie udało się zgasić świateł.':'Could not turn off the lights.','Zgaszono {n}':'Turned off {n}',
   'Termostat nie przyjął temperatury.':'The thermostat rejected the temperature.','Nie udało się włączyć sceny.':'Could not activate the scene.','Suszenie zakończone':'Drying finished','Pranie zakończone':'Washing finished','Dzwonek do drzwi':'Doorbell',
   'Czujnik wykrył zdarzenie alarmowe':'A sensor detected an alarm event','Zarejestrowano naciśnięcie dzwonka':'The doorbell was pressed','Program dobiegł końca':'The program has finished',
   'Szybkie menu w pokojach':'Quick menu in rooms','Szybkie menu':'Quick menu','Włączone':'On','Dodaje ikony na kafelkach pokoi. Stuknij ikonę albo przytrzymaj żarówkę, aby otworzyć menu.':'Adds icons to room tiles. Tap an icon or hold the bulb to open the menu.','Słabo':'Dim','Średnio':'Medium','Jasno':'Bright','Do połowy':'Halfway','Cieplej':'Warmer','Chłodniej':'Cooler',
@@ -2393,7 +2395,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-a9d3f726e2184180.json","checksum":"a9d3f726e21841804c98e26e357a57d9010cf504d96b8840c7e1ec9bf41530bb"},{"code":"cs","name":"Čeština","filename":"language-cs-373e7dfb7cca5f81.json","checksum":"373e7dfb7cca5f81ed1b0c39d28a4706c01ff20be27ff6fdeefb9dc67d1f11fb"},{"code":"da","name":"Dansk","filename":"language-da-0b7cadea2ef65e56.json","checksum":"0b7cadea2ef65e566f5763fdfd478c696d087378f72fc8e110718126fe266b4d"},{"code":"de","name":"Deutsch","filename":"language-de-c212fda428d4e78b.json","checksum":"c212fda428d4e78bb380d535ee1c3d0fe888dc078c251f252cb70f55a47e49ee"},{"code":"el","name":"Ελληνικά","filename":"language-el-51b2cdb66fca23ec.json","checksum":"51b2cdb66fca23eca030300ecf9be30d586d216396f08484d1385c2aa6035061"},{"code":"es","name":"Español","filename":"language-es-e1788a4305b69fc8.json","checksum":"e1788a4305b69fc8dde5b2025c117fba51bf60bd006f5ba2a72037bbe9848df4"},{"code":"fr","name":"Français","filename":"language-fr-a31a3e00ddb90a98.json","checksum":"a31a3e00ddb90a98940952cf0af9f5ef9d7fa89f57693d8c8f415c13f99f81e7"},{"code":"hu","name":"Magyar","filename":"language-hu-0deba9ffb3d445f8.json","checksum":"0deba9ffb3d445f8585a1a6b666297481d6356108e0c5e3dc0c3d1e4c1332c5b"},{"code":"it","name":"Italiano","filename":"language-it-9e5ecae79d93a2e8.json","checksum":"9e5ecae79d93a2e82f853a579851999f525b7d41adae860c69710ac9175e25e6"},{"code":"nl","name":"Nederlands","filename":"language-nl-39f86db18edfad95.json","checksum":"39f86db18edfad9570cebbdefc7ab3c17216a70fc9d0a8bd6bbd81f532bf77b1"},{"code":"pt","name":"Português","filename":"language-pt-e98f66ed77c68b75.json","checksum":"e98f66ed77c68b75e803db5f0ababd6c008ab205d9ba9eca8f7c76e0591aa5f1"},{"code":"ro","name":"Română","filename":"language-ro-d2647e62f44b93a6.json","checksum":"d2647e62f44b93a6c41550ccd7aeefddbbafb8c4aa3ffd035e1dd79d473d7968"},{"code":"ru","name":"Русский","filename":"language-ru-7bdb3e9a8136a68f.json","checksum":"7bdb3e9a8136a68f7b084795fd52a02cc02797b103fef35b8ab54c4b147f673a"},{"code":"sk","name":"Slovenčina","filename":"language-sk-f2c7f3d12e52c8cf.json","checksum":"f2c7f3d12e52c8cf75bad2c1241462526f6c3d5634246cea86dc61cb39937a49"},{"code":"sv","name":"Svenska","filename":"language-sv-42e82ac8210a44b1.json","checksum":"42e82ac8210a44b1f08802f768d7f184a82fd4f14ccd3267c821740000ecf7eb"},{"code":"th","name":"ไทย","filename":"language-th-28ac8206a9176763.json","checksum":"28ac8206a917676362c3f4198e694797f5eb3589d83c46dca324b876c3233e81"},{"code":"uk","name":"Українська","filename":"language-uk-53e49a13ed0edb94.json","checksum":"53e49a13ed0edb9477a8e80aa2c790fb175aa2c2ca62e66fa0ce64e4691ca4b2"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-85121b1fad0a0add.json","checksum":"85121b1fad0a0add11936ab72fcc260bb516d4137970297ed1f354eaea4ee8fb"},{"code":"cs","name":"Čeština","filename":"language-cs-41dcd735ca6b0bb7.json","checksum":"41dcd735ca6b0bb7979132a35466e5758690fe9c24474dd10ef7ecac56b60802"},{"code":"da","name":"Dansk","filename":"language-da-91119bd42bd2f2eb.json","checksum":"91119bd42bd2f2ebb616c63ddbf5dd1eef10ecaab541fd132bfd2cb024fcec36"},{"code":"de","name":"Deutsch","filename":"language-de-dc4023e88134c37b.json","checksum":"dc4023e88134c37b833821f344038d8506fdc0d331f91bebeea7dd37d3f5f122"},{"code":"el","name":"Ελληνικά","filename":"language-el-3e32350bf2c3ee88.json","checksum":"3e32350bf2c3ee88cc6840a6fe962dfff0f4fe36c8fd1a7f4c85bca2d21745ca"},{"code":"es","name":"Español","filename":"language-es-98de88e8e60c6646.json","checksum":"98de88e8e60c6646284d35c0d0a843a2d820464bb17edf75138b425c7b9379bd"},{"code":"fr","name":"Français","filename":"language-fr-b749ac89b4c0eae3.json","checksum":"b749ac89b4c0eae3ad6895abf975ccc60e44fd7cb19dc1711cab1a7bcbe51c51"},{"code":"hu","name":"Magyar","filename":"language-hu-9af68700ff6d77a1.json","checksum":"9af68700ff6d77a1e277c22346bc9f172b20b90f93682844f840ad2fabf31e99"},{"code":"it","name":"Italiano","filename":"language-it-eda38b1ac8110d4b.json","checksum":"eda38b1ac8110d4bd3cb979a44ec3dd3720c02129f60a75ad3b5932a91554b9a"},{"code":"nl","name":"Nederlands","filename":"language-nl-eacf6369773bcc53.json","checksum":"eacf6369773bcc5365334df90511e3dc3c5f5e2918a0babc860b670ac33924d8"},{"code":"pt","name":"Português","filename":"language-pt-63e1d63f370bd934.json","checksum":"63e1d63f370bd93464c9343acfdc2de69e2133b9ebb9c303fdb6279541056732"},{"code":"ro","name":"Română","filename":"language-ro-314bd427e03f2fee.json","checksum":"314bd427e03f2fee067ecae1235cbd8258caf68a34ce220ed574a7bcf29cb943"},{"code":"ru","name":"Русский","filename":"language-ru-2d26d2cf9cf3ec0a.json","checksum":"2d26d2cf9cf3ec0a61e93050de79f5605fc01ce1f24c93e3a37f3d759e537f17"},{"code":"sk","name":"Slovenčina","filename":"language-sk-850c7f4c3de96ff2.json","checksum":"850c7f4c3de96ff2a34aa1a13872817b00ce96c98bdc29fb986ba84aa7e2a4a1"},{"code":"sv","name":"Svenska","filename":"language-sv-47343c5d59ae6308.json","checksum":"47343c5d59ae63085ede357f492ec7d9c68e653d7abfb943db1e42ba9e942c06"},{"code":"th","name":"ไทย","filename":"language-th-ad21fe6593484daf.json","checksum":"ad21fe6593484daf9d2eb433e1852927a49fc5514675257b0d2ec5184f29bb84"},{"code":"uk","name":"Українська","filename":"language-uk-42aca8797958a622.json","checksum":"42aca8797958a622a819ddd4840c2a51969115b0c8d28ee1eb03d4d18171d222"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -2646,6 +2648,9 @@ const ENTITY_REF = /^[a-z0-9_]+\.[a-z0-9_]+(#[a-z0-9_]+)?$/;
 const prim = v => typeof v === 'boolean' || typeof v === 'number' && Number.isFinite(v) || typeof v === 'string' && v.length <= 200;
 // szybkie poziomy jasności światła: liczby całkowite 1–100 %, bez powtórzeń, rosnąco, najwyżej LIGHT_LEVEL_MAX
 const LIGHT_LEVEL_MAX = 12;
+// #376: tryby koloru HA i gotowe kolory w okienku światła (odcień 0–359)
+const LIGHT_COLOR_MODES = ['hs','xy','rgb','rgbw','rgbww'];
+const LIGHT_SWATCHES = [[0,'Czerwony'],[30,'Pomarańczowy'],[55,'Żółty'],[120,'Zielony'],[220,'Niebieski'],[280,'Fioletowy']];
 const lightLevelList = v => Array.isArray(v) ? [...new Set(v.map(Number).filter(n=>Number.isInteger(n) && n >= 1 && n <= 100))].sort((a,b)=>a - b).slice(0,LIGHT_LEVEL_MAX) : null;
 const PREF_FIELD = {
   central_heat:v=>typeof v === 'boolean',
@@ -3371,6 +3376,15 @@ const plN = (n,a,b,c) => {
 const lightsOnLabel = n => (pluralRules ||= new Intl.PluralRules(loc())).select(n) === 'one'
   ? (LANG === 'pl' ? `${n} wł.` : T('{n} światło wł.',{n}))
   : T('{n} wł.',{n});
+// #377: nagłówek Pokoi „N włączonych świateł”: osobna forma dla 1 (np. „1 light on”, rum. „1 lumină aprinsă”),
+// po polsku 2–4 „wł. światła”, a po rumuńsku od 20 z „de” („20 de lumini aprinse”), jak w plN
+const lightsOnRoomsLabel = n => {
+  const form = (pluralRules ||= new Intl.PluralRules(loc())).select(n);
+  if (form === 'one') return T('{n} wł. światło',{n});
+  if (LANG === 'pl' && form === 'few') return `${n} wł. światła`;
+  const de = I18N[LANG]?.plural === 'ro' && n >= 20 && (n % 100 === 0 || n % 100 >= 20);
+  return T('{n} wł. świateł',{n:de ? `${n} de` : n});
+};
 const durationHM = (min, showHours = min >= 60) => {
   const hours = showHours ? T('{n} godz.',{n:Math.floor(min / 60)}) + ' ' : '';
   return hours + T('{n} min',{n:min % 60});
@@ -6143,10 +6157,12 @@ class AuraDomu extends HTMLElement {
       if (ev.target.matches('.bin-kind-name')) { this.setBinKind(ev.target.dataset.key,'name',ev.target.value.trim().slice(0,40)); return; }
       if (this.editMode && this.ui.page === 'room') return;
       if (ev.target.matches('.dim')) void this.dim(ev.target.dataset.id,Number(ev.target.value));
+      if (ev.target.matches('.ct')) void this.lightColor(ev.target.dataset.id,{color_temp_kelvin:Math.round(Number(ev.target.value))});
+      if (ev.target.matches('.hue')) void this.lightColor(ev.target.dataset.id,{hs_color:[Math.round(Number(ev.target.value)),100]});
       if (ev.target.matches('.cover-pos')) this.coverPos(ev.target.dataset.id,Number(ev.target.value));
     });
     this.root.addEventListener('pointerdown',ev => {
-      if (ev.target.matches?.('.dim, .cover-pos')) this.dragging = true;
+      if (ev.target.matches?.('.dim, .cover-pos, .ct, .hue')) this.dragging = true;
       this.pressStart(ev);
     });
     this.root.addEventListener('pointermove',ev => this.lightTile(ev),{passive:true});
@@ -6233,7 +6249,7 @@ class AuraDomu extends HTMLElement {
     const container = this.$(selector);
     const focus = this.shadowRoot.activeElement;
     // nie przerywaj przeciągania suwaka jasności
-    if (focus?.matches?.('.dim, .cover-pos') && container.contains(focus) && this.dragging) return;
+    if (focus?.matches?.('.dim, .cover-pos, .ct, .hue') && container.contains(focus) && this.dragging) return;
     // a pressed button is not replaced (e.g. a cover reporting its position many times a second while it moves);
     // the new content is drawn right after release. Safety limit: a press held longer than 10 s no longer blocks
     if (this.holdsPress(container)) { this.heldBack = true; return; }
@@ -9272,6 +9288,31 @@ class AuraDomu extends HTMLElement {
       return `<button class="mini${on ? ' on' : ''}${armed ? ' arm' : ''}" data-act="light-level" data-id="${id}" data-val="${n}" aria-pressed="${on}" aria-label="${escapeHTML(armed ? T('Stuknij ponownie') : `${T('Jasność')} ${n}%`)}" ${this.pending.has(row.id) ? 'disabled' : ''}>${armed ? escapeHTML(T('Stuknij ponownie')) : `${n}%`}</button>`;
     }).join('')}</div>`;
   }
+  // #376: suwak barwy bieli (kelwiny z zakresu światła), suwak koloru i kilka gotowych kolorów
+  lightColorHTML(row) {
+    const modes = Array.isArray(row.attrs.supported_color_modes) ? row.attrs.supported_color_modes : [];
+    const ct = modes.includes('color_temp'), col = modes.some(m=>LIGHT_COLOR_MODES.includes(m));
+    if (!ct && !col) return '';
+    const id = escapeHTML(row.id), name = escapeHTML(this.labelFor(row)), busy = this.pending.has(row.id) ? ' disabled' : '';
+    let out = '';
+    if (ct) {
+      const lo = Math.round(Number(row.attrs.min_color_temp_kelvin) || 2000), hi = Math.round(Number(row.attrs.max_color_temp_kelvin) || 6500), cur = Number(row.attrs.color_temp_kelvin);
+      const val = Math.round(Number.isFinite(cur) && cur > 0 ? Math.min(hi,Math.max(lo,cur)) : (lo + hi) / 2);
+      if (hi > lo) out += `<label class="pop-dim pop-ct"><span>${escapeHTML(T('Barwa światła'))}</span><input class="ct" type="range" min="${lo}" max="${hi}" step="50" value="${val}" data-id="${id}" aria-label="${escapeHTML(T('Barwa światła'))} · ${name}"${busy}></label>`;
+    }
+    if (col) {
+      const hs = row.attrs.hs_color, hue = row.attrs.color_mode !== 'color_temp' && Array.isArray(hs) && Number.isFinite(Number(hs[0])) ? Math.round(Number(hs[0])) : null;
+      const near = h => hue != null && Math.min(Math.abs(hue - h),360 - Math.abs(hue - h)) < 15;
+      out += `<label class="pop-dim pop-hue"><span>${escapeHTML(T('Kolor'))}</span><input class="hue" type="range" min="0" max="359" step="1" value="${hue ?? 0}" data-id="${id}" aria-label="${escapeHTML(T('Kolor'))} · ${name}"${busy}></label>
+        <div class="light-swatches" role="group" aria-label="${escapeHTML(T('Kolor'))}">${LIGHT_SWATCHES.map(([h,label])=>`<button class="swatch" data-act="light-hue" data-id="${id}" data-val="${h}" style="--sw:hsl(${h} 90% 55%)" aria-pressed="${near(h)}" aria-label="${escapeHTML(T(label))}"${busy}></button>`).join('')}</div>`;
+    }
+    return out;
+  }
+  async lightColor(id,data) {
+    const row = this.row(id);
+    if (!row || row.domain !== 'light' || this.readOnly(id)) return;
+    await this.call(id,'light','turn_on',{entity_id:id,...data},'Nie udało się zmienić koloru.');
+  }
   coverPresets(id) { const o = this.prefs().entities[id]; return isObj(o) && Array.isArray(o.presets) ? [...o.presets].sort((a,b)=>a - b) : COVER_PRESETS; }
   readOnly(id) { const o = this.prefs().entities[id]; return isObj(o) && o.readonly === true; }
 
@@ -10769,7 +10810,7 @@ class AuraDomu extends HTMLElement {
       // bez świateł nagłówek mówi o pokojach i podpowiada, jak oznaczyć przełącznik ścienny jako światło
       if (!lights.length) this.renderPageScene('rooms','Pokoje',plN(named.length,'pomieszczenie','pomieszczenia','pomieszczeń'),T('Brak świateł. Przełącznik ścienny oznaczysz jako „Światło” w oknie urządzenia.'),[],false);
       else this.renderPageScene('rooms','Światła',
-        lightsOn ? T('{n} wł. świateł',{n:lightsOn}) : T(knownOff ? 'Wszystkie światła zgaszone' : reach.length ? 'Brak odczytu' : 'Światła niedostępne'),lost && reach.length ? T('niedostępne: {n}',{n:lost}) : '',[
+        lightsOn ? lightsOnRoomsLabel(lightsOn) : T(knownOff ? 'Wszystkie światła zgaszone' : reach.length ? 'Brak odczytu' : 'Światła niedostępne'),lost && reach.length ? T('niedostępne: {n}',{n:lost}) : '',[
           ['rooms',plN(named.length,'pomieszczenie','pomieszczenia','pomieszczeń')]
         ],lightsOn > 0);
       const editing = this.tabEdit === 'rooms', fg = this.floorGroups(rooms);
@@ -11916,6 +11957,8 @@ class AuraDomu extends HTMLElement {
     if (dimmable) controls = `<label class="pop-dim"><span>${escapeHTML(T('Jasność'))}</span><input class="dim" type="range" min="1" max="100" value="${bri}" data-id="${id}" aria-label="${escapeHTML(T('Jasność'))} · ${escapeHTML(name)}"></label>`;
     // szybkie poziomy także przy zgaszonym świetle: stuknięcie zapala je od razu z tą jasnością
     if (d === 'light' && on) controls += this.lightLevelsHTML(row);
+    // #376: barwa bieli i kolor tylko dla świateł, które je obsługują (supported_color_modes), i tylko gdy świeci
+    if (d === 'light' && on && isOn && !this.readOnly(row.id)) controls += this.lightColorHTML(row);
     if (run && on) controls = `<div class="pop-lock-btns"><button class="mini" data-act="scene" data-id="${id}" ${this.pending.has(row.id) ? 'disabled' : ''}>${icon('play')}${escapeHTML(T(d === 'scene' ? 'Włącz' : 'Uruchom'))}</button></div>`;
     const bat = this.deviceBatteryRow(row.id);
     return {
@@ -19267,6 +19310,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'hvac') void this.call(`${id}:set_hvac_mode`,'climate','set_hvac_mode',{entity_id:id,hvac_mode:button.dataset.val},'Termostat nie przyjął zmiany.');
     if (act === 'preset') void this.call(`${id}:set_preset_mode`,'climate','set_preset_mode',{entity_id:id,preset_mode:button.dataset.val},'Termostat nie przyjął zmiany.');
     if (act === 'ac') { const data = {entity_id:id}; if (button.dataset.field) data[button.dataset.field] = button.dataset.val; void this.call(`${id}:${button.dataset.cmd}`,'climate',button.dataset.cmd,data,'Klimatyzacja nie przyjęła polecenia.'); }
+    if (act === 'light-hue') { const h = Number(button.dataset.val); if (LIGHT_SWATCHES.some(([x])=>x === h)) void this.lightColor(id,{hs_color:[h,100]}); }
     if (act === 'light-level') {
       // zgaszone światło z „Pytaj przed przełączeniem” zapala się dopiero po drugim stuknięciu, jak przy przycisku zasilania
       const n = Number(button.dataset.val), row = this.row(id);

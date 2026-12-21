@@ -260,6 +260,19 @@ test('liczebniki po zmianie języka, również gdy polskie formy są identyczne'
   assert.equal(run("setLang('pl'); lightsOnLabel(2)"),'2 wł.');
   assert.equal(run("setLang('en'); lightsOnLabel(1)"),'1 on');
   assert.equal(run("setLang('en'); lightsOnLabel(2)"),'2 on');
+  // #377: nagłówek Pokoi z osobną formą dla 1, po polsku 2–4 „światła”, po rumuńsku „de” od 20
+  assert.equal(run("setLang('en'); lightsOnRoomsLabel(1)"),'1 light on');
+  assert.equal(run("setLang('en'); lightsOnRoomsLabel(3)"),'3 lights on');
+  assert.equal(run("setLang('pl'); lightsOnRoomsLabel(1)"),'1 wł. światło');
+  assert.equal(run("setLang('pl'); lightsOnRoomsLabel(3)"),'3 wł. światła');
+  assert.equal(run("setLang('pl'); lightsOnRoomsLabel(5)"),'5 wł. świateł');
+  assert.equal(run("setLang('ro'); lightsOnRoomsLabel(1)"),'1 lumină aprinsă');
+  assert.equal(run("setLang('ro'); lightsOnRoomsLabel(2)"),'2 lumini aprinse');
+  assert.equal(run("setLang('ro'); lightsOnRoomsLabel(19)"),'19 lumini aprinse');
+  assert.equal(run("setLang('ro'); lightsOnRoomsLabel(20)"),'20 de lumini aprinse');
+  assert.equal(run("setLang('ro'); lightsOnRoomsLabel(101)"),'101 lumini aprinse');
+  assert.equal(run("setLang('ro'); lightsOnLabel(1)"),'1 aprinsă');
+  assert.equal(run("setLang('ro'); lightsOnLabel(2)"),'2 aprinse');
   assert.equal(run("setLang('cs'); plN(2,'dzień','dni','dni')"),'2 dny');
   assert.equal(run("setLang('uk'); plN(3,'dzień','dni','dni')"),'3 дні');
   assert.equal(run("setLang('uk'); plN(5,'dzień','dni','dni')"),'5 днів');
