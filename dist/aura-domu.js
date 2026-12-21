@@ -13605,6 +13605,14 @@ class AuraDomu extends HTMLElement {
       const cfg = this.config?.energy_page?.ev !== undefined ? this.config.energy_page.ev : this.prefs().energy.ev;
       if (cfg === false) return [];
       const one = v => typeof v === 'string' && v ? v : Array.isArray(v) && typeof v[0] === 'string' ? v[0] : null;
+      const reg = this._hass?.entities || {}, devs = this._hass?.devices || {}, m = this.getModel();
+      const byDev = new Map();
+      for (const e of Object.values(reg)) if (e?.device_id && m.byId.has(e.entity_id) && !m.byId.get(e.entity_id).hidden) { if (!byDev.has(e.device_id)) byDev.set(e.device_id,[]); byDev.get(e.device_id).push(m.byId.get(e.entity_id)); }
+      const key = r => fold(`${r.id.split('.')[1]} ${reg[r.id]?.translation_key || ''} ${r.name}`);
+      const tracker = rows => {
+        const locations = rows.filter(r=>r.domain === 'device_tracker' && !/destination|route|cel/.test(key(r)));
+        return locations.length === 1 ? locations[0].id : undefined;
+      };
       if (Array.isArray(cfg)) return cfg.filter(isObj).map(x=>{
         const ev = {name:typeof x.name === 'string' ? x.name : '',soc:one(x.soc),power:one(x.power),range:one(x.range),charging:one(x.charging)};
         for (const k of EV_EXTRA) { const v = one(x[k]); if (v) ev[k] = v; }
@@ -13615,20 +13623,37 @@ class AuraDomu extends HTMLElement {
         if (typeof x.charge_period === 'string' && x.charge_period.trim()) ev.charge_period = x.charge_period.trim().slice(0,40);
         // pełna karta: `card: true` albo dowolne pole poza podstawowymi; `card: false` zostawia mały kafelek
         ev.card = x.card === false ? false : x.card === true || EV_EXTRA.some(k=>ev[k]) || Boolean(ev.openings?.length || (ev.tyres && Object.keys(ev.tyres).length));
+        // Tylko lokalizacja urządzenia mierzącego moc, nigdy auta przypisanego do wspólnej ładowarki.
+        const dev = reg[ev.power]?.device_id;
+        if (!ev.location && this.vehicleDevs?.has(dev)) ev.location = tracker(byDev.get(dev) || []);
         return ev;
       });
-      const reg = this._hass?.entities || {}, devs = this._hass?.devices || {}, m = this.getModel();
-      const byDev = new Map();
-      for (const e of Object.values(reg)) if (e?.device_id && m.byId.has(e.entity_id) && !m.byId.get(e.entity_id).hidden) { if (!byDev.has(e.device_id)) byDev.set(e.device_id,[]); byDev.get(e.device_id).push(m.byId.get(e.entity_id)); }
-      const key = r => fold(`${r.id.split('.')[1]} ${reg[r.id]?.translation_key || ''} ${r.name}`);
       const pick = (rows,test,prefer) => { const all = rows.filter(test); return all.find(r=>prefer.test(key(r))) || all[0] || null; };
+      // Nie wybieraj pierwszej mocy urządzenia (np. silnika, limitu lub licznika sieci).
+      const batteries = this.energySources()?.battery || [];
+      const chargingPower = (rows, charger = false) => {
+        const matches = rows.filter(r=>{
+          if (r.domain !== 'sensor' || r.attrs.device_class !== 'power') return false;
+          if (batteries.some(({power:p})=>[p?.rate,p?.from,p?.to].includes(r.id))) return false;
+          if (r.attrs.state_class && r.attrs.state_class !== 'measurement') return false;
+          const k = key(r).replace(/[ _-]+/g,' ');
+          if (/\b(max\w*|min|limit\w*|rated|peak|average|mean|estimated|motor|discharge|discharging|nominal|available|target|setpoint|grid|solar|pv|house|phase|l[123])\b/.test(k)) return false;
+          if (/\b((charg(e|er|ing)|ladowani[ae]) power|power charg(e|ing)|ladeleistung|moc ladowania)\b/.test(k)) return true;
+          if (!charger || /\b(battery|home|load|consumption|export|import)\b/.test(k)) return false;
+          const entry = reg[r.id];
+          return [entry.translation_key,r.name,r.id.slice(7)].some(value=>/^(power|moc|leistung|(?:wb|wallbox|evse|active|total) power)$/.test(fold(value).replace(/_/g,' '))) ||
+            r.id === 'sensor.' + entry.platform + '_power';
+        });
+        return matches.length === 1 ? matches[0] : null;
+      };
       const cars = [...(this.vehicleDevs || [])].map(dev=>{
         const rows = byDev.get(dev) || [];
         const soc = pick(rows,r=>r.domain === 'sensor' && r.attrs.device_class === 'battery' && r.attrs.unit_of_measurement === '%' && !/12v|aux|key|kluczyk|tpms|tire|opon/.test(key(r)),/battery_level|state_of_charge|(^|_)soc|charge_level|bateria|battery/);
         if (!soc) return null;
-        const power = pick(rows,r=>r.domain === 'sensor' && r.attrs.device_class === 'power',/charg|ladow/);
+        const power = chargingPower(rows);
         const range = pick(rows,r=>r.domain === 'sensor' && r.attrs.device_class === 'distance' && /range|zasieg/.test(key(r)),/range|zasieg/);
-        const charging = pick(rows,r=>r.domain === 'binary_sensor' && ['battery_charging','plug'].includes(r.attrs.device_class) || r.domain === 'sensor' && /charging_state|charge_state|charging_status|charger_state|stan_ladowania/.test(key(r)),/charging|ladow/);
+        const charging = pick(rows,r=>r.domain === 'binary_sensor' && r.attrs.device_class === 'battery_charging' || r.domain === 'sensor' && /charging_state|charge_state|charging_status|charger_state|stan_ladowania/.test(key(r)),/charging|ladow/)
+          || rows.find(r=>r.domain === 'binary_sensor' && r.attrs.device_class === 'plug');
         const d = devs[dev] || {};
         const ev = {name:d.name_by_user || d.name || soc.name,soc:soc.id,power:power?.id || null,range:range?.id || null,charging:charging?.id || null,card:true};
         const s = (re,test = r=>r.domain === 'sensor') => rows.find(r=>test(r) && re.test(key(r)))?.id;
@@ -13640,7 +13665,7 @@ class AuraDomu extends HTMLElement {
           state:s(/vehicle_state|car_state|(^| )status( |$)|sleep|asleep/,r=>['sensor','binary_sensor'].includes(r.domain) && !/charg|lock|door|window/.test(key(r))),
           shift_state:s(/shift_state|gear|bieg/),
           speed:rows.find(r=>r.domain === 'sensor' && (r.attrs.device_class === 'speed' || /speed|predkosc/.test(key(r))) && !/wind|fan/.test(key(r)))?.id,
-          location:rows.find(r=>r.domain === 'device_tracker' && !/destination|route|cel/.test(key(r)))?.id,
+          location:tracker(rows),
           locked:rows.find(r=>r.domain === 'lock' && !/charge|port|ladow/.test(key(r)))?.id || rows.find(r=>r.domain === 'binary_sensor' && r.attrs.device_class === 'lock')?.id,
           sentry:s(/sentry|straznik/,r=>['switch','binary_sensor'].includes(r.domain)),
           inside_temp:s(/inside|interior|cabin|wewn/,r=>r.domain === 'sensor' && r.attrs.device_class === 'temperature'),
@@ -13660,14 +13685,14 @@ class AuraDomu extends HTMLElement {
       }).filter(Boolean);
       // ładowarka bez auta w HA albo jedno auto + jedna ładowarka: moc ładowania z ładowarki
       const chargers = [...byDev.entries()].filter(([dev,rows])=>!this.vehicleDevs?.has(dev) && rows.some(r=>CHARGER_PLATFORMS.test(reg[r.id]?.platform || '')))
-        .map(([dev,rows])=>({dev,power:pick(rows,r=>r.domain === 'sensor' && r.attrs.device_class === 'power',/charg|ladow|power|moc/)})).filter(c=>c.power);
+        .map(([dev,rows])=>({dev,power:chargingPower(rows,true)})).filter(c=>c.power);
       return [...cars,...chargers.map(c=>({name:devs[c.dev]?.name_by_user || devs[c.dev]?.name || this.labelFor(c.power),soc:null,power:c.power.id,range:null,charging:null,charger:true}))];
     });
   }
   // stan auta: bateria %, moc ładowania (W), zasięg, ładuje / podłączony / nie ładuje (tylko gdy wiadomo)
   evState(ev) {
     const soc = this.row(ev.soc), range = this.row(ev.range), ch = this.row(ev.charging);
-    const power = ev.power ? this.watts(ev.power) : undefined;
+    const power = !ev.power ? undefined : this.evVal(ev.power) ? this.watts(ev.power) : null;
     const st = fold(ch?.state || '').replace(/[\s-]+/g,'_');
     let charging = null, plugged = null;
     if (ch?.domain === 'binary_sensor' && available(ch)) { if (ch.attrs.device_class === 'plug') plugged = ch.state === 'on'; else charging = ch.state === 'on'; }
@@ -13675,7 +13700,9 @@ class AuraDomu extends HTMLElement {
       charging = /^(charging|on|laduje|ladowanie)$/.test(st);
       plugged = /^(charging|connected|plugged|plugged_in|stopped|complete|completed|nopower|no_power|ready|podlaczony)$/.test(st) ? true : /^(disconnected|unplugged|odlaczony)$/.test(st) ? false : null;
     }
-    if (charging == null && power != null) charging = power > 50;
+    if (this.evVal(ev.plugged_in)?.state === 'off') plugged = false;
+    if (plugged === false) charging = false;
+    else if (charging == null && power != null) charging = power > 50 ? true : power === 0 ? false : null;
     return {name:ev.name,card:Boolean(ev.card) && ev.soc != null,charger:Boolean(ev.charger),soc:available(soc) && Number.isFinite(Number(soc.state)) ? Number(soc.state) : null,power,
       range:available(range) && Number.isFinite(Number(range.state)) ? format(range.state,range.attrs.unit_of_measurement || '') : null,charging,plugged};
   }
@@ -13746,14 +13773,26 @@ class AuraDomu extends HTMLElement {
     // ładowanie aut na diagramie: suma tylko wtedy, gdy nie ma ryzyka podwójnego liczenia — same ładowarki, same auta
     // albo ręczna lista `energy_page.ev` (każda pozycja to jedno źródło). Auta i ładowarki z czujnikiem mocy naraz, bez
     // wskazania, co czym jest ładowane = suma nieznana („—”); kafle pokazują każde urządzenie osobno
-    const evs = this.evList().map(ev=>this.evState(ev)), withPower = evs.filter(e=>e.power !== undefined);
-    let ev;
-    if (withPower.length) {
-      const mixed = withPower.some(e=>e.charger) && withPower.some(e=>!e.charger);
-      ev = mixed || withPower.some(e=>e.power == null) ? null : withPower.reduce((a,e)=>a + e.power,0);
+    const entries = this.evList(), evs = entries.map(e=>this.evState(e));
+    const readings = new Map();
+    let ev, evCar;
+    for (const [i,entry] of entries.entries()) {
+      if (!entry.power) continue;
+      ev = null;
+      const loc = this.evVal(entry.location);
+      if (loc && !this.atHome(loc)) continue;
+      const state = evs[i];
+      // Sprzeczny odczyt unieważnia sumę także przy powtórzonym czujniku.
+      if (!readings.has(entry.power)) readings.set(entry.power,state);
+      if (state.power == null || state.power !== 0 && state.charging === false) readings.set(entry.power,null);
+    }
+    const sources = [...readings.values()];
+    if (sources.length && sources.every(e=>e && e.charger === sources[0].charger)) {
+      ev = total(sources.map(e=>e.power));
+      if (sources.length === 1) evCar = sources[0];
     }
     const devices = this.flowDevices().map(d=>({...d,power:this.watts(d.id)}));
-    return {grid:gridNow,gridRates,solar,battery,batteries,home:home ?? null,soc:soc ?? null,evs,ev,devices,src};
+    return {grid:gridNow,gridRates,solar,battery,batteries,home:home ?? null,soc:soc ?? null,evs,ev,evCar,devices,src};
   }
   // energia dziś: zmiana statystyk HA od północy (recorder/statistic_during_period), odświeżana co 5 min
   async loadEnergyDay() {
@@ -13937,7 +13976,7 @@ class AuraDomu extends HTMLElement {
     const name = {grid:'Sieć',home:'Dom',solar:'Fotowoltaika',battery:'Magazyn energii',ev:'Samochód'};
     const sub = {grid:now.grid == null || Math.abs(now.grid) < 5 ? T('Sieć') : T(now.grid > 0 ? 'pobór z sieci' : 'oddawanie do sieci'),home:T('Dom'),solar:T('Fotowoltaika'),
       battery:now.soc != null ? `${format(now.soc)}% · ${T(now.battery == null || Math.abs(now.battery) < 5 ? 'Magazyn energii' : now.battery > 0 ? 'rozładowanie' : 'ładowanie')}` : T('Magazyn energii'),
-      ev:(()=>{ const e = (now.evs || []).find(x=>x.soc != null); return e ? `${format(e.soc)}% · ${T(e.charging ? 'ładuje' : 'Samochód')}` : T('Samochód'); })()};
+      ev:(()=>{ const e = now.evCar; return e?.soc != null ? `${format(e.soc)}% · ${T(e.charging ? 'ładuje' : 'Samochód')}` : T('Samochód'); })()};
     const cut = t => { const a = Array.from(t); return a.length > 14 ? `${a.slice(0,13).join('')}…` : t; };
     devs.forEach((d,i)=>{ name[`d${i}`] = d.name; sub[`d${i}`] = cut(this.displayText(d.name)); });
     const labels = {};
