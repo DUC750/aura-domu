@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.92
+
+- PL: **Kolor i barwa światła w okienku światła (#376):** dla świateł, które to obsługują, okienko światła ma suwak barwy bieli (od ciepłej do zimnej, w zakresie podanym przez światło), suwak koloru i 6 gotowych kolorów. Proste żarówki wyglądają jak dotąd, a światła *Tylko podgląd* nie dostają tych przycisków.
+- EN: **Colour and white temperature in the light window (#376):** for lights that support it, the light window has a white temperature slider (warm to cool, within the light's own range), a colour slider and 6 quick colours. Simple bulbs look the same as before, and *View only* lights get no such controls.
+- PL: **Liczba pojedyncza w nagłówku Pokoi i poprawki rumuńskie (#377):** nagłówek *Światła* na zakładce *Pokoje* ma osobną formę dla 1 (np. „1 light on”, po polsku „1 wł. światło”, „3 wł. światła”), a po rumuńsku od 20 dochodzi „de” („20 de lumini aprinse”). Rumuński używa teraz wszędzie „aprinsă / aprinse”.
+- EN: **Singular in the Rooms header and Romanian fixes (#377):** the *Lights* header on the *Rooms* tab has its own form for 1 (for example "1 light on"), and Romanian adds "de" from 20 ("20 de lumini aprinse"). Romanian now uses "aprinsă / aprinse" everywhere.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.91
 
 - PL: **Kafelek Zadania na Domu (#374):** nowy, opcjonalny kafelek dla wybranych list zadań z HA (np. *Obowiązki*). Pokazuje się dopiero po wybraniu list w *Ustawienia → Karty na ekranie głównym → Zadania* albo w YAML `task_lists`, więc istniejące pulpity się nie zmieniają. Liczy otwarte zadania, wyróżnia zadania po terminie i na dziś, a okienko (jak przy Zakupach) sortuje zadania według terminu z opisem *Dziś*, *Jutro* albo datą. Karta Zakupy bez zmian; przy automatycznym doborze pomija listy wybrane do Zadań.
