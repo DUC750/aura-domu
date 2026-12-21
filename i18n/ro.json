@@ -1892,7 +1892,22 @@
     "Podaj jasność od 1 do 100%.": "Introdu o luminozitate de la 1 la 100%.",
     "Najwyżej {n} poziomów.": "Cel mult {n} niveluri.",
     "Powtarzaj co miesiąc": "Repetă în fiecare lună",
-    "Wyczyść daty": "Șterge datele"
+    "Wyczyść daty": "Șterge datele",
+    "Rekuperator": "Recuperator de căldură",
+    "Tryb": "Mod",
+    "Bieg": "Treaptă",
+    "Nieobecność": "Absent",
+    "Wolniej": "Mai încet",
+    "Szybciej": "Mai repede",
+    "Wymień filtr": "Înlocuiți filtrul",
+    "Powietrze zewnętrzne": "Aer exterior",
+    "Powietrze nawiewane": "Aer introdus",
+    "Powietrze wywiewane": "Aer extras",
+    "Powietrze wyrzucane": "Aer evacuat",
+    "Przepływ nawiewu": "Debit introdus",
+    "Przepływ wywiewu": "Debit extras",
+    "GWC": "Schimbător geotermal",
+    "Rekuperator nie przyjął polecenia.": "Recuperatorul nu a acceptat comanda."
   },
   "demo": {
     "Sufit": "Plafonieră",

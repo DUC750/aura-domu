@@ -365,7 +365,7 @@ test('"More" on device and appliance tiles opens HA more-info directly; the tile
   assert.ok(!c.editing, 'no Aura popup');
   assert.deepEqual(events, ['fan.bedroom']);
   const src = c.constructor.toString();
-  assert.equal((src.match(/data-act="details" data-ha="1"/g) || []).length, 2, 'both "More" buttons are marked');
+  assert.equal((src.match(/data-act="details" data-ha="1"/g) || []).length, 3, 'all "More" buttons are marked (device, appliance, ventilation #385)');
   assert.match(src, /if \(act === 'details'\) this\.details\(id,button\.dataset\.ha === '1'\);/);
   c.details('fan.bedroom');
   assert.equal(c.editing?.type, 'devpop');

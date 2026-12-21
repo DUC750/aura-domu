@@ -1891,7 +1891,22 @@
     "Podaj jasność od 1 do 100%.": "Introduce un brillo del 1 al 100 %.",
     "Najwyżej {n} poziomów.": "Como máximo {n} niveles.",
     "Powtarzaj co miesiąc": "Repetir cada mes",
-    "Wyczyść daty": "Borrar fechas"
+    "Wyczyść daty": "Borrar fechas",
+    "Rekuperator": "Recuperador de calor",
+    "Tryb": "Modo",
+    "Bieg": "Velocidad",
+    "Nieobecność": "Ausente",
+    "Wolniej": "Más lento",
+    "Szybciej": "Más rápido",
+    "Wymień filtr": "Cambie el filtro",
+    "Powietrze zewnętrzne": "Aire exterior",
+    "Powietrze nawiewane": "Aire de impulsión",
+    "Powietrze wywiewane": "Aire de extracción",
+    "Powietrze wyrzucane": "Aire de expulsión",
+    "Przepływ nawiewu": "Caudal de impulsión",
+    "Przepływ wywiewu": "Caudal de extracción",
+    "GWC": "Intercambiador geotérmico",
+    "Rekuperator nie przyjął polecenia.": "El recuperador no aceptó la orden."
   },
   "demo": {
     "Sufit": "Luz del techo",

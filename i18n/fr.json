@@ -1891,7 +1891,22 @@
     "Podaj jasność od 1 do 100%.": "Saisissez une luminosité de 1 à 100 %.",
     "Najwyżej {n} poziomów.": "{n} niveaux au maximum.",
     "Powtarzaj co miesiąc": "Répéter chaque mois",
-    "Wyczyść daty": "Effacer les dates"
+    "Wyczyść daty": "Effacer les dates",
+    "Rekuperator": "VMC double flux",
+    "Tryb": "Mode",
+    "Bieg": "Vitesse",
+    "Nieobecność": "Absence",
+    "Wolniej": "Plus lent",
+    "Szybciej": "Plus rapide",
+    "Wymień filtr": "Remplacez le filtre",
+    "Powietrze zewnętrzne": "Air extérieur",
+    "Powietrze nawiewane": "Air soufflé",
+    "Powietrze wywiewane": "Air repris",
+    "Powietrze wyrzucane": "Air rejeté",
+    "Przepływ nawiewu": "Débit soufflé",
+    "Przepływ wywiewu": "Débit repris",
+    "GWC": "Puits canadien",
+    "Rekuperator nie przyjął polecenia.": "La VMC n’a pas accepté la commande."
   },
   "demo": {
     "Sufit": "Plafonnier",

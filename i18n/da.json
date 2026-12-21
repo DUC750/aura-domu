@@ -1891,7 +1891,22 @@
     "Podaj jasność od 1 do 100%.": "Angiv en lysstyrke fra 1 til 100 %.",
     "Najwyżej {n} poziomów.": "Højst {n} niveauer.",
     "Powtarzaj co miesiąc": "Gentag hver måned",
-    "Wyczyść daty": "Ryd datoer"
+    "Wyczyść daty": "Ryd datoer",
+    "Rekuperator": "Ventilationsanlæg",
+    "Tryb": "Tilstand",
+    "Bieg": "Ventilatortrin",
+    "Nieobecność": "Fravær",
+    "Wolniej": "Langsommere",
+    "Szybciej": "Hurtigere",
+    "Wymień filtr": "Skift filteret",
+    "Powietrze zewnętrzne": "Udeluft",
+    "Powietrze nawiewane": "Indblæsningsluft",
+    "Powietrze wywiewane": "Udsugningsluft",
+    "Powietrze wyrzucane": "Afkastluft",
+    "Przepływ nawiewu": "Indblæsningsflow",
+    "Przepływ wywiewu": "Udsugningsflow",
+    "GWC": "Jordvarmeveksler",
+    "Rekuperator nie przyjął polecenia.": "Ventilationsanlægget accepterede ikke kommandoen."
   },
   "demo": {
     "Sufit": "Loftlys",

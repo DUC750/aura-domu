@@ -1891,7 +1891,22 @@
     "Podaj jasność od 1 do 100%.": "Introduza um brilho de 1 a 100%.",
     "Najwyżej {n} poziomów.": "No máximo {n} níveis.",
     "Powtarzaj co miesiąc": "Repetir todos os meses",
-    "Wyczyść daty": "Limpar datas"
+    "Wyczyść daty": "Limpar datas",
+    "Rekuperator": "Recuperador de calor",
+    "Tryb": "Modo",
+    "Bieg": "Velocidade",
+    "Nieobecność": "Ausente",
+    "Wolniej": "Mais lento",
+    "Szybciej": "Mais rápido",
+    "Wymień filtr": "Substitua o filtro",
+    "Powietrze zewnętrzne": "Ar exterior",
+    "Powietrze nawiewane": "Ar de insuflação",
+    "Powietrze wywiewane": "Ar de extração",
+    "Powietrze wyrzucane": "Ar de expulsão",
+    "Przepływ nawiewu": "Caudal de insuflação",
+    "Przepływ wywiewu": "Caudal de extração",
+    "GWC": "Permutador geotérmico",
+    "Rekuperator nie przyjął polecenia.": "O recuperador não aceitou o comando."
   },
   "demo": {
     "Sufit": "Luz do teto",

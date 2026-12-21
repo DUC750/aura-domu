@@ -1891,7 +1891,22 @@
     "Podaj jasność od 1 do 100%.": "Adj meg 1 és 100% közötti fényerőt.",
     "Najwyżej {n} poziomów.": "Legfeljebb {n} szint.",
     "Powtarzaj co miesiąc": "Ismétlés minden hónapban",
-    "Wyczyść daty": "Dátumok törlése"
+    "Wyczyść daty": "Dátumok törlése",
+    "Rekuperator": "Hővisszanyerő szellőző",
+    "Tryb": "Mód",
+    "Bieg": "Fokozat",
+    "Nieobecność": "Távollét",
+    "Wolniej": "Lassabban",
+    "Szybciej": "Gyorsabban",
+    "Wymień filtr": "Cserélje a szűrőt",
+    "Powietrze zewnętrzne": "Külső levegő",
+    "Powietrze nawiewane": "Befújt levegő",
+    "Powietrze wywiewane": "Elszívott levegő",
+    "Powietrze wyrzucane": "Kidobott levegő",
+    "Przepływ nawiewu": "Befújt légmennyiség",
+    "Przepływ wywiewu": "Elszívott légmennyiség",
+    "GWC": "Talajhőcserélő",
+    "Rekuperator nie przyjął polecenia.": "A szellőző nem fogadta el a parancsot."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

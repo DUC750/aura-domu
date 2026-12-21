@@ -1891,7 +1891,22 @@
     "Podaj jasność od 1 do 100%.": "Въведете яркост от 1 до 100%.",
     "Najwyżej {n} poziomów.": "Най-много {n} нива.",
     "Powtarzaj co miesiąc": "Повтаряй всеки месец",
-    "Wyczyść daty": "Изчисти датите"
+    "Wyczyść daty": "Изчисти датите",
+    "Rekuperator": "Рекуператор",
+    "Tryb": "Режим",
+    "Bieg": "Степен",
+    "Nieobecność": "Отсъствие",
+    "Wolniej": "По-бавно",
+    "Szybciej": "По-бързо",
+    "Wymień filtr": "Сменете филтъра",
+    "Powietrze zewnętrzne": "Външен въздух",
+    "Powietrze nawiewane": "Подаван въздух",
+    "Powietrze wywiewane": "Извличан въздух",
+    "Powietrze wyrzucane": "Изхвърлян въздух",
+    "Przepływ nawiewu": "Дебит на подаване",
+    "Przepływ wywiewu": "Дебит на извличане",
+    "GWC": "Земен топлообменник",
+    "Rekuperator nie przyjął polecenia.": "Рекуператорът не прие командата."
   },
   "demo": {
     "Sufit": "Таван",

@@ -1891,7 +1891,22 @@
     "Podaj jasność od 1 do 100%.": "Gib eine Helligkeit von 1 bis 100 % ein.",
     "Najwyżej {n} poziomów.": "Höchstens {n} Stufen.",
     "Powtarzaj co miesiąc": "Jeden Monat wiederholen",
-    "Wyczyść daty": "Daten löschen"
+    "Wyczyść daty": "Daten löschen",
+    "Rekuperator": "Lüftungsanlage",
+    "Tryb": "Modus",
+    "Bieg": "Lüfterstufe",
+    "Nieobecność": "Abwesend",
+    "Wolniej": "Langsamer",
+    "Szybciej": "Schneller",
+    "Wymień filtr": "Filter wechseln",
+    "Powietrze zewnętrzne": "Außenluft",
+    "Powietrze nawiewane": "Zuluft",
+    "Powietrze wywiewane": "Abluft",
+    "Powietrze wyrzucane": "Fortluft",
+    "Przepływ nawiewu": "Zuluftmenge",
+    "Przepływ wywiewu": "Abluftmenge",
+    "GWC": "Erdwärmetauscher",
+    "Rekuperator nie przyjął polecenia.": "Die Lüftungsanlage hat den Befehl nicht angenommen."
   },
   "demo": {
     "Sufit": "Deckenlicht",

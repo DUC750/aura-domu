@@ -1895,7 +1895,22 @@
     "Podaj jasność od 1 do 100%.": "Zadejte jas od 1 do 100 %.",
     "Najwyżej {n} poziomów.": "Nejvýše {n} úrovní.",
     "Powtarzaj co miesiąc": "Opakovat každý měsíc",
-    "Wyczyść daty": "Vymazat data"
+    "Wyczyść daty": "Vymazat data",
+    "Rekuperator": "Rekuperace",
+    "Tryb": "Režim",
+    "Bieg": "Rychlost",
+    "Nieobecność": "Nepřítomnost",
+    "Wolniej": "Pomaleji",
+    "Szybciej": "Rychleji",
+    "Wymień filtr": "Vyměňte filtr",
+    "Powietrze zewnętrzne": "Venkovní vzduch",
+    "Powietrze nawiewane": "Přiváděný vzduch",
+    "Powietrze wywiewane": "Odváděný vzduch",
+    "Powietrze wyrzucane": "Odpadní vzduch",
+    "Przepływ nawiewu": "Průtok přívodu",
+    "Przepływ wywiewu": "Průtok odvodu",
+    "GWC": "Zemní výměník",
+    "Rekuperator nie przyjął polecenia.": "Rekuperace nepřijala příkaz."
   },
   "demo": {
     "Sufit": "Stropní světlo",

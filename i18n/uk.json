@@ -1895,7 +1895,22 @@
     "Podaj jasność od 1 do 100%.": "Введіть яскравість від 1 до 100%.",
     "Najwyżej {n} poziomów.": "Не більше {n} рівнів.",
     "Powtarzaj co miesiąc": "Повторювати щомісяця",
-    "Wyczyść daty": "Очистити дати"
+    "Wyczyść daty": "Очистити дати",
+    "Rekuperator": "Рекуператор",
+    "Tryb": "Режим",
+    "Bieg": "Швидкість",
+    "Nieobecność": "Відсутність",
+    "Wolniej": "Повільніше",
+    "Szybciej": "Швидше",
+    "Wymień filtr": "Замініть фільтр",
+    "Powietrze zewnętrzne": "Зовнішнє повітря",
+    "Powietrze nawiewane": "Припливне повітря",
+    "Powietrze wywiewane": "Витяжне повітря",
+    "Powietrze wyrzucane": "Викидне повітря",
+    "Przepływ nawiewu": "Витрата припливу",
+    "Przepływ wywiewu": "Витрата витяжки",
+    "GWC": "Ґрунтовий теплообмінник",
+    "Rekuperator nie przyjął polecenia.": "Рекуператор не прийняв команду."
   },
   "demo": {
     "Sufit": "Стельове світло",

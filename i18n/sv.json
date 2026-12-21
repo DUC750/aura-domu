@@ -1856,7 +1856,22 @@
     "Podaj jasność od 1 do 100%.": "Ange en ljusstyrka från 1 till 100 %.",
     "Najwyżej {n} poziomów.": "Högst {n} nivåer.",
     "Powtarzaj co miesiąc": "Upprepa varje månad",
-    "Wyczyść daty": "Rensa datum"
+    "Wyczyść daty": "Rensa datum",
+    "Rekuperator": "Ventilationsaggregat",
+    "Tryb": "Läge",
+    "Bieg": "Fläkthastighet",
+    "Nieobecność": "Borta",
+    "Wolniej": "Långsammare",
+    "Szybciej": "Snabbare",
+    "Wymień filtr": "Byt filtret",
+    "Powietrze zewnętrzne": "Uteluft",
+    "Powietrze nawiewane": "Tilluft",
+    "Powietrze wywiewane": "Frånluft",
+    "Powietrze wyrzucane": "Avluft",
+    "Przepływ nawiewu": "Tilluftsflöde",
+    "Przepływ wywiewu": "Frånluftsflöde",
+    "GWC": "Markvärmeväxlare",
+    "Rekuperator nie przyjął polecenia.": "Ventilationsaggregatet tog inte emot kommandot."
   },
   "countries": {
     "Australia": "Australien",

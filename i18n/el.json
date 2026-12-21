@@ -1891,7 +1891,22 @@
     "Podaj jasność od 1 do 100%.": "Εισαγάγετε φωτεινότητα από 1 έως 100%.",
     "Najwyżej {n} poziomów.": "Έως {n} επίπεδα.",
     "Powtarzaj co miesiąc": "Επανάληψη κάθε μήνα",
-    "Wyczyść daty": "Εκκαθάριση ημερομηνιών"
+    "Wyczyść daty": "Εκκαθάριση ημερομηνιών",
+    "Rekuperator": "Μονάδα ανάκτησης θερμότητας",
+    "Tryb": "Λειτουργία",
+    "Bieg": "Ταχύτητα",
+    "Nieobecność": "Απουσία",
+    "Wolniej": "Πιο αργά",
+    "Szybciej": "Πιο γρήγορα",
+    "Wymień filtr": "Αλλάξτε το φίλτρο",
+    "Powietrze zewnętrzne": "Εξωτερικός αέρας",
+    "Powietrze nawiewane": "Αέρας προσαγωγής",
+    "Powietrze wywiewane": "Αέρας απαγωγής",
+    "Powietrze wyrzucane": "Αέρας απόρριψης",
+    "Przepływ nawiewu": "Ροή προσαγωγής",
+    "Przepływ wywiewu": "Ροή απαγωγής",
+    "GWC": "Γεωθερμικός εναλλάκτης",
+    "Rekuperator nie przyjął polecenia.": "Η μονάδα δεν δέχτηκε την εντολή."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

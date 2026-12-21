@@ -1891,7 +1891,22 @@
     "Podaj jasność od 1 do 100%.": "ป้อนความสว่าง 1 ถึง 100%",
     "Najwyżej {n} poziomów.": "ไม่เกิน {n} ระดับ",
     "Powtarzaj co miesiąc": "ทำซ้ำทุกเดือน",
-    "Wyczyść daty": "ล้างวันที่"
+    "Wyczyść daty": "ล้างวันที่",
+    "Rekuperator": "เครื่องระบายอากาศแบบนำความร้อนกลับ",
+    "Tryb": "โหมด",
+    "Bieg": "ความเร็วพัดลม",
+    "Nieobecność": "ไม่อยู่บ้าน",
+    "Wolniej": "ช้าลง",
+    "Szybciej": "เร็วขึ้น",
+    "Wymień filtr": "เปลี่ยนแผ่นกรอง",
+    "Powietrze zewnętrzne": "อากาศภายนอก",
+    "Powietrze nawiewane": "อากาศจ่ายเข้า",
+    "Powietrze wywiewane": "อากาศดึงออก",
+    "Powietrze wyrzucane": "อากาศทิ้ง",
+    "Przepływ nawiewu": "อัตราการไหลอากาศจ่ายเข้า",
+    "Przepływ wywiewu": "อัตราการไหลอากาศดึงออก",
+    "GWC": "ท่อแลกเปลี่ยนความร้อนใต้ดิน",
+    "Rekuperator nie przyjął polecenia.": "เครื่องระบายอากาศไม่รับคำสั่ง"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

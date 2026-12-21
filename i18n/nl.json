@@ -1891,7 +1891,22 @@
     "Podaj jasność od 1 do 100%.": "Voer een helderheid van 1 tot 100% in.",
     "Najwyżej {n} poziomów.": "Maximaal {n} niveaus.",
     "Powtarzaj co miesiąc": "Elke maand herhalen",
-    "Wyczyść daty": "Datums wissen"
+    "Wyczyść daty": "Datums wissen",
+    "Rekuperator": "Ventilatie-unit",
+    "Tryb": "Modus",
+    "Bieg": "Ventilatorstand",
+    "Nieobecność": "Afwezig",
+    "Wolniej": "Langzamer",
+    "Szybciej": "Sneller",
+    "Wymień filtr": "Vervang het filter",
+    "Powietrze zewnętrzne": "Buitenlucht",
+    "Powietrze nawiewane": "Toevoerlucht",
+    "Powietrze wywiewane": "Afvoerlucht",
+    "Powietrze wyrzucane": "Uitblaaslucht",
+    "Przepływ nawiewu": "Toevoerdebiet",
+    "Przepływ wywiewu": "Afvoerdebiet",
+    "GWC": "Aardwarmtewisselaar",
+    "Rekuperator nie przyjął polecenia.": "De ventilatie-unit accepteerde het commando niet."
   },
   "demo": {
     "Sufit": "Plafondlamp",

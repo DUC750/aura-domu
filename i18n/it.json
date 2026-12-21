@@ -1891,7 +1891,22 @@
     "Podaj jasność od 1 do 100%.": "Inserisci una luminosità da 1 a 100%.",
     "Najwyżej {n} poziomów.": "Al massimo {n} livelli.",
     "Powtarzaj co miesiąc": "Ripeti ogni mese",
-    "Wyczyść daty": "Cancella le date"
+    "Wyczyść daty": "Cancella le date",
+    "Rekuperator": "Recuperatore di calore",
+    "Tryb": "Modalità",
+    "Bieg": "Velocità",
+    "Nieobecność": "Assenza",
+    "Wolniej": "Più lento",
+    "Szybciej": "Più veloce",
+    "Wymień filtr": "Sostituisci il filtro",
+    "Powietrze zewnętrzne": "Aria esterna",
+    "Powietrze nawiewane": "Aria di mandata",
+    "Powietrze wywiewane": "Aria di ripresa",
+    "Powietrze wyrzucane": "Aria espulsa",
+    "Przepływ nawiewu": "Portata di mandata",
+    "Przepływ wywiewu": "Portata di ripresa",
+    "GWC": "Scambiatore geotermico",
+    "Rekuperator nie przyjął polecenia.": "Il recuperatore non ha accettato il comando."
   },
   "demo": {
     "Sufit": "Plafoniera",

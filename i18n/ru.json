@@ -1894,7 +1894,22 @@
     "Podaj jasność od 1 do 100%.": "Введите яркость от 1 до 100%.",
     "Najwyżej {n} poziomów.": "Не больше {n} уровней.",
     "Powtarzaj co miesiąc": "Повторять каждый месяц",
-    "Wyczyść daty": "Очистить даты"
+    "Wyczyść daty": "Очистить даты",
+    "Rekuperator": "Рекуператор",
+    "Tryb": "Режим",
+    "Bieg": "Скорость",
+    "Nieobecność": "Отсутствие",
+    "Wolniej": "Медленнее",
+    "Szybciej": "Быстрее",
+    "Wymień filtr": "Замените фильтр",
+    "Powietrze zewnętrzne": "Наружный воздух",
+    "Powietrze nawiewane": "Приточный воздух",
+    "Powietrze wywiewane": "Вытяжной воздух",
+    "Powietrze wyrzucane": "Выбросной воздух",
+    "Przepływ nawiewu": "Расход притока",
+    "Przepływ wywiewu": "Расход вытяжки",
+    "GWC": "Грунтовый теплообменник",
+    "Rekuperator nie przyjął polecenia.": "Рекуператор не принял команду."
   },
   "demo": {
     "Sufit": "Потолочный свет",
