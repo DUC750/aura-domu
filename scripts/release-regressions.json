@@ -613,6 +613,12 @@
       "light-color-376.test.mjs",
       "i18n.test.mjs",
       "light-levels.test.mjs"
+    ],
+    "0.19.93 (Daily meters in Settings #354, vacuum rows #380)": [
+      "daily-meters-354.test.mjs",
+      "vacuum-rows-380.test.mjs",
+      "vacuum-card-338.test.mjs",
+      "settings-folds.test.mjs"
     ]
   },
   "translationKeys": [

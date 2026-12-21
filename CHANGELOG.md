@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.93
+
+- PL: **Liczniki dzienne w Ustawieniach (#354):** w *Ustawienia → Energia → Liczniki dzienne* wybierasz z listy czujniki do kafelków *Prąd dziś* i *Gaz dziś* (zużycie, koszt, opłata stała, stawka gazu; np. z Octopus Energy). Nie trzeba panelu Energia w HA ani YAML. Kafelek *Gaz dziś* pokazuje też opłatę stałą za gaz. Klucze YAML `energy_page` działają dalej, a wybór w Ustawieniach wygrywa.
+- EN: **Daily meters in Settings (#354):** in *Settings → Energy → Daily meters* pick the sensors for the *Electricity today* and *Gas today* tiles (usage, cost, standing charge, gas rate; for example from Octopus Energy). No HA Energy dashboard or YAML needed. The *Gas today* tile also shows the gas standing charge. YAML `energy_page` keys still work, and the Settings choice wins.
+- PL: **Karta robota sprzątającego (#380):** pokazuje teraz także `filter`, `water_full` i własne wiersze `rows`, tak jak inne karty urządzeń. Niedostępne odczyty są pomijane, przyciski bez zmian.
+- EN: **Robot vacuum card (#380):** now also shows `filter`, `water_full` and your own `rows`, like other device cards. Unavailable readings are left out; the buttons are unchanged.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.92
 
 - PL: **Kolor i barwa światła w okienku światła (#376):** dla świateł, które to obsługują, okienko światła ma suwak barwy bieli (od ciepłej do zimnej, w zakresie podanym przez światło), suwak koloru i 6 gotowych kolorów. Proste żarówki wyglądają jak dotąd, a światła *Tylko podgląd* nie dostają tych przycisków.
