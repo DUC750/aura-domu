@@ -268,7 +268,10 @@ test('#42: live settings updates keep the focused input and refresh the device l
   let lists = 0, bodies = 0;
   c.renderDevList = () => lists++;
   c.setHTML = selector => { if (selector === '#settings-body') bodies++; };
-  c.shadowRoot.activeElement = {matches:s=>s === '[data-peak-field]'};
+  const field = {matches:s=>s.split(',').map(x=>x.trim()).includes('[data-peak-field]')};
+  const $ = c.$.bind(c);
+  c.$ = sel => sel === '#settings-body' ? {contains:el=>el === field} : $(sel);
+  c.shadowRoot.activeElement = field;
   c.renderSettings([],[]);
   assert.equal(lists,1);
   assert.equal(bodies,0);

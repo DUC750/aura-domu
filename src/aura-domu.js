@@ -2563,6 +2563,8 @@ const securityClasses = new Set(['door','window','opening','garage_door','lock',
 // słowa wykryć kamery (UniFi Protect, Reolink, Nest, Frigate, Dahua): takie encje nie są naciśnięciem dzwonka
 const DOORBELL_NOT = ['motion','person','people','human','vehicle','car','animal','pet','dog','cat','package','parcel','face','license','licence','plate','smart','sound','audio','noise','speaking','speech','baby','cry','crossline','intrusion','linger','loitering','fence','object','occupancy','presence','detection','detected','detect','glass','ruch','osoba','osoby','pojazd','samochod','zwierze','paczka','dzwiek'];
 const criticalClasses = new Set(['moisture','smoke','gas','carbon_monoxide','safety','tamper']);
+// text fields in Settings: while one has focus, Settings are not redrawn (cursor stays where the user types)
+const SETTINGS_TYPING = 'textarea, input:not([type]), input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], [data-peak-field]';
 const openingClasses = new Set(['door','window','opening','garage_door']);
 // drzwi AGD (pralka, ekspres) nie są drzwiami domu. Pewność daje integracja wyłącznie do AGD albo nazwa AGD razem z danymi
 // programu lub cyklu z tego samego urządzenia. W razie wątpliwości czujnik zostaje w Ochronie.
@@ -6146,7 +6148,7 @@ class AuraDomu extends HTMLElement {
     });
     this.root.addEventListener('scroll', ev => { if (ev.target?.classList?.contains('nav')) this.navEdges(); }, {capture:true,passive:true});
     this.root.addEventListener('focusout', ev => {
-      if (this.peakSettingsPending && ev.target.matches?.('[data-peak-field]')) this.queue();
+      if (this.peakSettingsPending && ev.target.matches?.(SETTINGS_TYPING)) { this.peakSettingsPending = false; this.queue(); }
       if (!this.navOpen) return;
       const nav = this.$('.nav');
       if (nav?.contains(ev.target) && !nav.contains(ev.relatedTarget)) { this.navOpen = false; this.queue(); }
@@ -18059,8 +18061,10 @@ class AuraDomu extends HTMLElement {
       ${section('advanced','Zaawansowane','tune',advancedSec,state('advanced'))}
     </div>`;
     // Defer only replacement of the focused field's container until focusout.
-    const changed = settingsHTML !== before;
-    this.peakSettingsPending = changed && !!this.shadowRoot?.activeElement?.matches?.('[data-peak-field]');
+    // Any text field in Settings counts (device search, setup search, names): a live value elsewhere in the house
+    // redrew Settings while typing, the field lost focus and the cursor jumped away
+    const changed = settingsHTML !== before, focused = this.shadowRoot?.activeElement;
+    this.peakSettingsPending = changed && !!focused?.matches?.(SETTINGS_TYPING) && !!this.$('#settings-body')?.contains(focused);
     // The empty device list can temporarily shorten Settings and clamp the scroll position (#203).
     const scrollBoxes = changed && !this.peakSettingsPending ? this.captureScrollPositions() : null;
     if (!this.peakSettingsPending) this.setHTML('#settings-body',settingsHTML);
