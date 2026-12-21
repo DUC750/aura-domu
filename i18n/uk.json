@@ -1910,7 +1910,9 @@
     "Przepływ nawiewu": "Витрата припливу",
     "Przepływ wywiewu": "Витрата витяжки",
     "GWC": "Ґрунтовий теплообмінник",
-    "Rekuperator nie przyjął polecenia.": "Рекуператор не прийняв команду."
+    "Rekuperator nie przyjął polecenia.": "Рекуператор не прийняв команду.",
+    "Główny termostat": "Головний термостат",
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Термостат, що вмикає котел. Плитка котла, час роботи та запити тепла беруть дані з нього."
   },
   "demo": {
     "Sufit": "Стельове світло",

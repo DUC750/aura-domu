@@ -1906,7 +1906,9 @@
     "Przepływ nawiewu": "Дебит на подаване",
     "Przepływ wywiewu": "Дебит на извличане",
     "GWC": "Земен топлообменник",
-    "Rekuperator nie przyjął polecenia.": "Рекуператорът не прие командата."
+    "Rekuperator nie przyjął polecenia.": "Рекуператорът не прие командата.",
+    "Główny termostat": "Основен термостат",
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Термостатът, който включва котела. Плочката на котела, времето на работа и заявките за топлина използват неговите данни."
   },
   "demo": {
     "Sufit": "Таван",

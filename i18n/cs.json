@@ -1910,7 +1910,9 @@
     "Przepływ nawiewu": "Průtok přívodu",
     "Przepływ wywiewu": "Průtok odvodu",
     "GWC": "Zemní výměník",
-    "Rekuperator nie przyjął polecenia.": "Rekuperace nepřijala příkaz."
+    "Rekuperator nie przyjął polecenia.": "Rekuperace nepřijala příkaz.",
+    "Główny termostat": "Hlavní termostat",
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Termostat, který zapíná kotel. Dlaždice kotle, doba chodu a požadavky na teplo berou data z něj."
   },
   "demo": {
     "Sufit": "Stropní světlo",

@@ -1906,7 +1906,9 @@
     "Przepływ nawiewu": "Débit soufflé",
     "Przepływ wywiewu": "Débit repris",
     "GWC": "Puits canadien",
-    "Rekuperator nie przyjął polecenia.": "La VMC n’a pas accepté la commande."
+    "Rekuperator nie przyjął polecenia.": "La VMC n’a pas accepté la commande.",
+    "Główny termostat": "Thermostat principal",
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Le thermostat qui allume la chaudière. La tuile chaudière, la durée de fonctionnement et les demandes de chaleur utilisent ses données."
   },
   "demo": {
     "Sufit": "Plafonnier",

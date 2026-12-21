@@ -1906,7 +1906,9 @@
     "Przepływ nawiewu": "Portata di mandata",
     "Przepływ wywiewu": "Portata di ripresa",
     "GWC": "Scambiatore geotermico",
-    "Rekuperator nie przyjął polecenia.": "Il recuperatore non ha accettato il comando."
+    "Rekuperator nie przyjął polecenia.": "Il recuperatore non ha accettato il comando.",
+    "Główny termostat": "Termostato principale",
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Il termostato che accende la caldaia. Il riquadro caldaia, il tempo di funzionamento e le richieste di calore usano i suoi dati."
   },
   "demo": {
     "Sufit": "Plafoniera",

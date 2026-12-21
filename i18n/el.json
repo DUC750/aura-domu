@@ -1906,7 +1906,9 @@
     "Przepływ nawiewu": "Ροή προσαγωγής",
     "Przepływ wywiewu": "Ροή απαγωγής",
     "GWC": "Γεωθερμικός εναλλάκτης",
-    "Rekuperator nie przyjął polecenia.": "Η μονάδα δεν δέχτηκε την εντολή."
+    "Rekuperator nie przyjął polecenia.": "Η μονάδα δεν δέχτηκε την εντολή.",
+    "Główny termostat": "Κύριος θερμοστάτης",
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Ο θερμοστάτης που ανάβει τον λέβητα. Το πλακίδιο λέβητα, ο χρόνος λειτουργίας και οι κλήσεις θερμότητας χρησιμοποιούν τα δεδομένα του."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

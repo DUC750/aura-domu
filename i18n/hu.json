@@ -1906,7 +1906,9 @@
     "Przepływ nawiewu": "Befújt légmennyiség",
     "Przepływ wywiewu": "Elszívott légmennyiség",
     "GWC": "Talajhőcserélő",
-    "Rekuperator nie przyjął polecenia.": "A szellőző nem fogadta el a parancsot."
+    "Rekuperator nie przyjął polecenia.": "A szellőző nem fogadta el a parancsot.",
+    "Główny termostat": "Fő termosztát",
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "A termosztát, amely bekapcsolja a kazánt. A kazán csempe, az üzemidő és a hőigények ennek adatait használják."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

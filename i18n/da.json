@@ -1906,7 +1906,9 @@
     "Przepływ nawiewu": "Indblæsningsflow",
     "Przepływ wywiewu": "Udsugningsflow",
     "GWC": "Jordvarmeveksler",
-    "Rekuperator nie przyjął polecenia.": "Ventilationsanlægget accepterede ikke kommandoen."
+    "Rekuperator nie przyjął polecenia.": "Ventilationsanlægget accepterede ikke kommandoen.",
+    "Główny termostat": "Hovedtermostat",
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Termostaten, der tænder kedlen. Kedelfeltet, driftstid og varmebehov bruger dens data."
   },
   "demo": {
     "Sufit": "Loftlys",

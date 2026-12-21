@@ -1909,7 +1909,9 @@
     "Przepływ nawiewu": "Расход притока",
     "Przepływ wywiewu": "Расход вытяжки",
     "GWC": "Грунтовый теплообменник",
-    "Rekuperator nie przyjął polecenia.": "Рекуператор не принял команду."
+    "Rekuperator nie przyjął polecenia.": "Рекуператор не принял команду.",
+    "Główny termostat": "Главный термостат",
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Термостат, который включает котёл. Плитка котла, время работы и запросы тепла берут данные из него."
   },
   "demo": {
     "Sufit": "Потолочный свет",

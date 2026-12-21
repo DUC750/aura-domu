@@ -1871,7 +1871,9 @@
     "Przepływ nawiewu": "Tilluftsflöde",
     "Przepływ wywiewu": "Frånluftsflöde",
     "GWC": "Markvärmeväxlare",
-    "Rekuperator nie przyjął polecenia.": "Ventilationsaggregatet tog inte emot kommandot."
+    "Rekuperator nie przyjął polecenia.": "Ventilationsaggregatet tog inte emot kommandot.",
+    "Główny termostat": "Huvudtermostat",
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Termostaten som slår på pannan. Pannrutan, drifttid och värmebehov använder dess data."
   },
   "countries": {
     "Australia": "Australien",

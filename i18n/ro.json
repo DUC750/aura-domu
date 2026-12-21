@@ -1907,7 +1907,9 @@
     "Przepływ nawiewu": "Debit introdus",
     "Przepływ wywiewu": "Debit extras",
     "GWC": "Schimbător geotermal",
-    "Rekuperator nie przyjął polecenia.": "Recuperatorul nu a acceptat comanda."
+    "Rekuperator nie przyjął polecenia.": "Recuperatorul nu a acceptat comanda.",
+    "Główny termostat": "Termostat principal",
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Termostatul care pornește centrala. Cardul centralei, timpul de funcționare și cererile de căldură folosesc datele lui."
   },
   "demo": {
     "Sufit": "Plafonieră",

@@ -1906,7 +1906,9 @@
     "Przepływ nawiewu": "อัตราการไหลอากาศจ่ายเข้า",
     "Przepływ wywiewu": "อัตราการไหลอากาศดึงออก",
     "GWC": "ท่อแลกเปลี่ยนความร้อนใต้ดิน",
-    "Rekuperator nie przyjął polecenia.": "เครื่องระบายอากาศไม่รับคำสั่ง"
+    "Rekuperator nie przyjął polecenia.": "เครื่องระบายอากาศไม่รับคำสั่ง",
+    "Główny termostat": "เทอร์โมสตัตหลัก",
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "เทอร์โมสตัตที่สั่งเปิดหม้อต้ม ไทล์หม้อต้ม เวลาทำงาน และการเรียกความร้อนใช้ข้อมูลจากตัวนี้"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

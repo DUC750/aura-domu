@@ -1906,7 +1906,9 @@
     "Przepływ nawiewu": "Caudal de insuflação",
     "Przepływ wywiewu": "Caudal de extração",
     "GWC": "Permutador geotérmico",
-    "Rekuperator nie przyjął polecenia.": "O recuperador não aceitou o comando."
+    "Rekuperator nie przyjął polecenia.": "O recuperador não aceitou o comando.",
+    "Główny termostat": "Termóstato principal",
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "O termóstato que liga a caldeira. O cartão da caldeira, o tempo de funcionamento e os pedidos de calor usam os seus dados."
   },
   "demo": {
     "Sufit": "Luz do teto",

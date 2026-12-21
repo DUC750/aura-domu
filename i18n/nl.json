@@ -1906,7 +1906,9 @@
     "Przepływ nawiewu": "Toevoerdebiet",
     "Przepływ wywiewu": "Afvoerdebiet",
     "GWC": "Aardwarmtewisselaar",
-    "Rekuperator nie przyjął polecenia.": "De ventilatie-unit accepteerde het commando niet."
+    "Rekuperator nie przyjął polecenia.": "De ventilatie-unit accepteerde het commando niet.",
+    "Główny termostat": "Hoofdthermostaat",
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "De thermostaat die de ketel aanzet. De keteltegel, looptijd en warmtevragen gebruiken zijn gegevens."
   },
   "demo": {
     "Sufit": "Plafondlamp",

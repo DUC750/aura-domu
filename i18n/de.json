@@ -1906,7 +1906,9 @@
     "Przepływ nawiewu": "Zuluftmenge",
     "Przepływ wywiewu": "Abluftmenge",
     "GWC": "Erdwärmetauscher",
-    "Rekuperator nie przyjął polecenia.": "Die Lüftungsanlage hat den Befehl nicht angenommen."
+    "Rekuperator nie przyjął polecenia.": "Die Lüftungsanlage hat den Befehl nicht angenommen.",
+    "Główny termostat": "Hauptthermostat",
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Das Thermostat, das den Kessel einschaltet. Kesselkachel, Laufzeit und Wärmeanforderungen nutzen seine Daten."
   },
   "demo": {
     "Sufit": "Deckenlicht",
