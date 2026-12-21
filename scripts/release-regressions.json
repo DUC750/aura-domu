@@ -631,6 +631,11 @@
       "device-popup.test.mjs",
       "i18n.test.mjs",
       "language-assets.test.mjs"
+    ],
+    "0.19.96 (main thermostat over radiator TRVs and Main thermostat setting, no weather sensor as room temperature #388)": [
+      "heating-source-388.test.mjs",
+      "i18n.test.mjs",
+      "language-assets.test.mjs"
     ]
   },
   "translationKeys": [

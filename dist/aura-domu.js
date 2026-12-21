@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.95
+// Aura domu — karta Home Assistanta · v0.19.96
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.95 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.96 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -1918,6 +1918,8 @@ const signalScenes = `
 /* ---------- język: polski (teksty w kodzie) albo angielski (słownik EN, klucz = polski tekst) ---------- */
 let LANG = 'pl';
 const EN = {
+  // #388
+  'Główny termostat':'Main thermostat','Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.':'The thermostat that switches the boiler on. The boiler tile, run time and heat calls use its data.',
   // #385: rekuperator
   'Rekuperator':'Ventilation unit','Tryb':'Mode','Bieg':'Fan speed','Nieobecność':'Away','Wolniej':'Slower','Szybciej':'Faster','Wymień filtr':'Replace the filter',
   'Powietrze zewnętrzne':'Outdoor air','Powietrze nawiewane':'Supply air','Powietrze wywiewane':'Extract air','Powietrze wyrzucane':'Exhaust air',
@@ -2400,7 +2402,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-7455669df483d4a4.json","checksum":"7455669df483d4a438db0944ca45a1459277a4f6280c8ba82ff5a8b6b3402053"},{"code":"cs","name":"Čeština","filename":"language-cs-3e42401270e4a96f.json","checksum":"3e42401270e4a96f036ce8d6a11462e9109816cca060700b14f5b244b2798fab"},{"code":"da","name":"Dansk","filename":"language-da-4a171e310184c1a3.json","checksum":"4a171e310184c1a38f0c00eab44ceabbfff915d729be0ec8dea4b0be6da420e0"},{"code":"de","name":"Deutsch","filename":"language-de-8af903b98d31b03c.json","checksum":"8af903b98d31b03c0f7d14592965a9c8ef7d08eaa51b97868d9fbf25012928fc"},{"code":"el","name":"Ελληνικά","filename":"language-el-9d5e1966502b0a1a.json","checksum":"9d5e1966502b0a1adc9aafc9a6abc3a64d2a29a5ad08aff5d9a769a9c5e95065"},{"code":"es","name":"Español","filename":"language-es-7eaf9b3f9829e756.json","checksum":"7eaf9b3f9829e75698e7ed0802503cefd6c58f9cf3ac03bbd61c89ea5d15b8f1"},{"code":"fr","name":"Français","filename":"language-fr-562ac290f7dedf94.json","checksum":"562ac290f7dedf941987a406c2fa5843b547a15a25aeb5a4717ac7aa6d3f6965"},{"code":"hu","name":"Magyar","filename":"language-hu-b0d9c9b6a10aaf20.json","checksum":"b0d9c9b6a10aaf20add830684a57047fec5426f4b5cfc7554848603fbf09e199"},{"code":"it","name":"Italiano","filename":"language-it-62ac961dd556ba0a.json","checksum":"62ac961dd556ba0ad4434f838ef8ac2b8377e611177f513093b12f00322c34b4"},{"code":"nl","name":"Nederlands","filename":"language-nl-62c3f0fe88323a05.json","checksum":"62c3f0fe88323a05a5db2761c2555dbbb6ac7afae2adf1ad65821d9327c76279"},{"code":"pt","name":"Português","filename":"language-pt-39165b6263675622.json","checksum":"39165b626367562243049cfc5cc31276fc9533561db22c5f2ef2be6c970fc76c"},{"code":"ro","name":"Română","filename":"language-ro-2f054edb9b101a2b.json","checksum":"2f054edb9b101a2b9213e5c7f5cfdd3a9ab7566dce802b870886a38204934341"},{"code":"ru","name":"Русский","filename":"language-ru-8a6e173591f5beb0.json","checksum":"8a6e173591f5beb0ce89b037f839416732bd957e33d5a47d4681964f84c74fed"},{"code":"sk","name":"Slovenčina","filename":"language-sk-826fa2ab27ec1c97.json","checksum":"826fa2ab27ec1c978e9f926f054aad7277fb9ebb3c64feb3a2f801eadd6c1aa7"},{"code":"sv","name":"Svenska","filename":"language-sv-7602000ed34d3556.json","checksum":"7602000ed34d3556a454ce386e5b9e7ac3a6c2139fb0def12237fcd118fb5410"},{"code":"th","name":"ไทย","filename":"language-th-995df94aadd5599c.json","checksum":"995df94aadd5599c768ff11b14fe4e0653fea3160d7452ea9bd69112b54a9e71"},{"code":"uk","name":"Українська","filename":"language-uk-4dcf49a9f1954c49.json","checksum":"4dcf49a9f1954c495a91fd05bf9476fd79897394d50eef0607f59e782879d679"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-7a27d32959975a32.json","checksum":"7a27d32959975a32538ca9b6fdcd437f61f0c0dce49c6f1710221117dec1eb26"},{"code":"cs","name":"Čeština","filename":"language-cs-e766f61bb9dcca5b.json","checksum":"e766f61bb9dcca5bc022f73f7542ea84196f2e3eb40c30ea2234f7fa1c85eead"},{"code":"da","name":"Dansk","filename":"language-da-867767d1df9c5fdb.json","checksum":"867767d1df9c5fdb37208abba5bff6204e60d89efb6925f223542a7ff05ec316"},{"code":"de","name":"Deutsch","filename":"language-de-fa7a8a3b55d23053.json","checksum":"fa7a8a3b55d230537be897c5bb27ccd9be6dd6e70e1d6856f48c90a186d3c5ec"},{"code":"el","name":"Ελληνικά","filename":"language-el-73279bc2c7e90e80.json","checksum":"73279bc2c7e90e80864cef8f5d0562ac47cab1a11a1c47532195fc901d3c8d24"},{"code":"es","name":"Español","filename":"language-es-5665f235e9a7cbc1.json","checksum":"5665f235e9a7cbc1849df90e36d071532e254d74d0303bc5cf00fe0dae92bc06"},{"code":"fr","name":"Français","filename":"language-fr-770cbcf3ab7a6f10.json","checksum":"770cbcf3ab7a6f1096cdca35bb690b9a3f44510ab729ff99acb1beac655a826d"},{"code":"hu","name":"Magyar","filename":"language-hu-ca045cb3ff92a69a.json","checksum":"ca045cb3ff92a69ae634484f45ed05cc607ea6f72f1b3e1b1d2dc0c9a1b61c42"},{"code":"it","name":"Italiano","filename":"language-it-a87bebd114abdf1d.json","checksum":"a87bebd114abdf1d7e9897f09cb83195eba5c533e2cc9c9af4bce08149d2bde1"},{"code":"nl","name":"Nederlands","filename":"language-nl-4e08b89991779740.json","checksum":"4e08b89991779740908aeb01dd2452630481f082f0c9f3715f8a80bda6d31060"},{"code":"pt","name":"Português","filename":"language-pt-a222c5400983d620.json","checksum":"a222c5400983d620151033765a5dffb57e256c1e0ab5ef401c9d1814eeb84231"},{"code":"ro","name":"Română","filename":"language-ro-133589f16598d445.json","checksum":"133589f16598d4450c84fc137623a44c6a12b83d3628b646a5937ec4125d8d69"},{"code":"ru","name":"Русский","filename":"language-ru-3481819c8a0b4d26.json","checksum":"3481819c8a0b4d264124872a94d9f2f90033c1cb9b17e4a69825dda1f68d7928"},{"code":"sk","name":"Slovenčina","filename":"language-sk-fe55a5eb8ca67626.json","checksum":"fe55a5eb8ca676261fe0b9e35b67b63e9bf461c4098c75da28e39eefe341fa77"},{"code":"sv","name":"Svenska","filename":"language-sv-a00838b840a4028a.json","checksum":"a00838b840a4028abb46434b77ef63acdb3ea84fea86fe3e2b153b04c21fc91b"},{"code":"th","name":"ไทย","filename":"language-th-af926d44ea68c23b.json","checksum":"af926d44ea68c23bad9e21df7c1e14a30867d679e449ef2bd21fc6cead65b0ee"},{"code":"uk","name":"Українська","filename":"language-uk-8528f11dcc84a933.json","checksum":"8528f11dcc84a9330831569060a539843638b728dcf6d71edeb31cda6db86ee9"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3131,7 +3133,9 @@ const CAR_MAKERS = /^(tesla|bmw|mini|mercedes|volvo|kia|hyundai|renault|dacia|sk
 // temperatura i wilgotność pokoju: integracje systemowe i słowa w nazwie encji lub urządzenia (nie pokoju!), które oznaczają
 // elektronikę, wodę, podłogę, zewnątrz albo wartość zadaną
 const SYSTEM_PLATFORMS = /^(systemmonitor|synology_dsm|unifi|unifiprotect|glances|nut|apcupsd|proxmoxve|hassio|unraid|opnsense|pfsense|fritz|fritzbox_callmonitor|asuswrt|netgear|tplink_omada|qnap|ipmi|snmp|octoprint|prusalink|bambu_lab|roborock|ecovacs|androidtv|androidtv_remote|webostv|samsungtv|braviatv|denonavr|sonos|plex|nvidia|hddtemp|rpi_power|raspberry_pi|cpuspeed|mobile_app)$/;
-const NOT_ROOM = /battery|bateri|cpu|mcu|gpu|(^|[\s_.])soc([\s_.]|$)|process|nozzle|dysz|bed temp|chamber|komor|fridge|lodow|freezer|zamraz|oven|piekarn|water|(^|[\s_.])wod[ay]|boiler|bojler|kociol|outdoor|outside|zewn|exterior|external|floor|podlog|radiator|grzejnik|pipe|(^|[\s_.])rur|(^|[\s_.])flow|return|powrot|zasilani|inlet|outlet|_in_|_out_|setpoint|target|zadan|forecast|prognoz|(^|[\s_.])ema([\s_.]|$)|slope|offset|calibrat|kalibr|correction|korekt|internal|device temp|(^|[\s_.])chip|board|(^|[\s_.])nas([\s_.]|$)|router|(^|[\s_.])ups([\s_.]|$)|inverter|falownik|charger|ladowar|wall_connector|wall connector|(^|[\s_.])handle|pcba?([\s_.]|$)|printer|drukar|(^|[\s_.])ams([\s_.]|$)|(^|[\s_.])plug|socket|gniazd|relay|przekaz|(^|[\s_.])fan([\s_.]|$)|wentyl|(^|[\s_.])tv([\s_.]|$)|telewiz|konsol|console|amplitun|amplifier|receiver/;
+// #388: odczuwalna, punkt rosy, wind chill z serwisu pogody to nie temperatura pokoju
+const WEATHER_PLATFORMS = /^(openweathermap|accuweather|met|met_eireann|metoffice|pirateweather|tomorrowio|open_meteo|openmeteo|buienradar|smhi|nws|meteo_france|meteoalarm|environment_canada|ipma|aemet|bom|weatherflow|weatherflow_cloud|weatherkit|weatherbit|climacell|darksky|knmi|dwd_weather|deutscher_wetterdienst|brightsky|meteoblue|yr|msweather|google_weather|meteo_lt|imgw|imgw_pib|irm_kmi|ambient_station|ecowitt_cloud|weather_underground|wunderground|nam_forecast)$/;
+const NOT_ROOM = /apparent|feels[\s_.]?like|odczuw|gefuhlt|ressenti|(^|[\s_.])dew|taupunkt|punkt[\s_.]?rosy|wind[\s_.]?chill|heat[\s_.]?index|battery|bateri|cpu|mcu|gpu|(^|[\s_.])soc([\s_.]|$)|process|nozzle|dysz|bed temp|chamber|komor|fridge|lodow|freezer|zamraz|oven|piekarn|water|(^|[\s_.])wod[ay]|boiler|bojler|kociol|outdoor|outside|zewn|exterior|external|floor|podlog|radiator|grzejnik|pipe|(^|[\s_.])rur|(^|[\s_.])flow|return|powrot|zasilani|inlet|outlet|_in_|_out_|setpoint|target|zadan|forecast|prognoz|(^|[\s_.])ema([\s_.]|$)|slope|offset|calibrat|kalibr|correction|korekt|internal|device temp|(^|[\s_.])chip|board|(^|[\s_.])nas([\s_.]|$)|router|(^|[\s_.])ups([\s_.]|$)|inverter|falownik|charger|ladowar|wall_connector|wall connector|(^|[\s_.])handle|pcba?([\s_.]|$)|printer|drukar|(^|[\s_.])ams([\s_.]|$)|(^|[\s_.])plug|socket|gniazd|relay|przekaz|(^|[\s_.])fan([\s_.]|$)|wentyl|(^|[\s_.])tv([\s_.]|$)|telewiz|konsol|console|amplitun|amplifier|receiver/;
 // rodzaje coverów: tylko „shade” (roleta, zasłona, żaluzja, okiennica) trafia do zakładki Rolety i „otwórz wszystkie”
 // pola pełnej karty auta (#30) poza podstawowymi soc/power/range/charging
 // #371: statystyki ładowania auta (albo samej ładowarki) z gotowych czujników HA; Aura niczego nie dolicza poza średnim kosztem za kWh
@@ -6798,6 +6802,7 @@ class AuraDomu extends HTMLElement {
       if (id === 'orb_status_entity') return {title:T('Czujnik stanu kuli'),value:U.orb_status_entity || '',options:[['',T('Automatycznie')],
         ...this.pickerList(ents(r=>['sensor','binary_sensor','input_text','input_select'].includes(r.domain)),r=>available(r) ? this.stateText(r) : T('Brak odczytu'))]};
       if (id.startsWith('heat_pump_') && HP_KEYS.includes(id.slice(10))) return this.heatPumpOptions(id.slice(10));
+      if (id === 'heat_source') return this.heatSourceOptions();
       if (id === 'energy_tile') return {title:T('Duża liczba na kafelku Energia'),value:U.energy_tile || '',options:[['',T('Automatycznie')],
         ...this.pickerList(ents(r=>r.domain === 'sensor' && (r.attrs.device_class === 'power' || /^k?W$/i.test(String(r.attrs.unit_of_measurement || '')))),r=>available(r) ? format(r.state,r.attrs.unit_of_measurement || 'W') : T('Brak odczytu'))]};
       return null;
@@ -9249,7 +9254,14 @@ class AuraDomu extends HTMLElement {
       // główny termostat: z konfiguracji, albo taki z trybem eco (np. Nest), albo pierwszy niepodłogowy
       const boilerPlatforms = /^(nest|ecobee|honeywell|evohome|opentherm_gw|ebusd|vaillant|viessmann|bosch|nibe|plugwise|netatmo|tado|google|homematicip_cloud|sensibo)$/;
       const roomPlatforms = /^(versatile_thermostat|better_thermostat|generic_thermostat|dual_smart_thermostat)$/;
-      const score = h => { const p = registry[h.row.id]?.platform || ''; return (h.row.id === this.config?.climate_entity ? 100 : 0) + (boilerPlatforms.test(p) ? 20 : 0) - (roomPlatforms.test(p) ? 10 : 0) - (floor(h) ? 30 : 0) + ((h.row.attrs.preset_modes || []).includes('eco') ? 2 : 0); };
+      // #388 (Hive i podobne): termostat i głowice z tej samej integracji — wygrywa urządzenie z ciepłą wodą / nazwą termostatu
+      // albo kotła, głowice grzejnikowe (TRV) tracą; przy remisie jak dotąd pierwszy pokój
+      const waterDevs = new Set(Object.values(registry).filter(e=>e?.device_id && /^water_heater\./.test(e.entity_id || '')).map(e=>e.device_id));
+      const devText = h => { const d = devices[registry[h.row.id]?.device_id] || {}; return fold(`${h.row.name} ${h.row.id} ${d.name_by_user || ''} ${d.name || ''} ${d.model || ''}`); };
+      const trv = h => /(^|[^a-z])trv([^a-z]|$)|radiator|grzejnik|glowic|heizkorper|thermostatic[\s_.-]?valve|valve|zawor|ventil/.test(devText(h));
+      const main = h => /thermostat|termostat|boiler|kociol|kessel|heizung|(^|[^a-z])heating([^a-z]|$)|central/.test(devText(h));
+      const score = h => { const p = registry[h.row.id]?.platform || ''; return (h.row.id === this.config?.climate_entity ? 100 : 0) + (boilerPlatforms.test(p) ? 20 : 0) - (roomPlatforms.test(p) ? 10 : 0) - (floor(h) ? 30 : 0) + ((h.row.attrs.preset_modes || []).includes('eco') ? 2 : 0)
+        + (waterDevs.has(registry[h.row.id]?.device_id) ? 15 : 0) + (main(h) && !trv(h) ? 8 : 0) - (trv(h) ? 15 : 0); };
       const pick = [...heat].sort((a,b)=>score(b) - score(a))[0];
       // jeden obieg na pokój: termostat (albo głowica), podłogówka osobno
       const byArea = new Map();
@@ -9439,7 +9451,7 @@ class AuraDomu extends HTMLElement {
   climateSensorScore(row,kind,ctx) {
     if (row.domain !== 'sensor' || row.attrs.device_class !== kind || row.vehicle) return null;
     const e = ctx.registry[row.id];
-    if (!e || e.entity_category || e.hidden || e.hidden_by || e.disabled_by || SYSTEM_PLATFORMS.test(e.platform || '') || CHARGER_PLATFORMS.test(e.platform || '') || e.device_id && ctx.machines?.has(e.device_id)) return null;
+    if (!e || e.entity_category || e.hidden || e.hidden_by || e.disabled_by || SYSTEM_PLATFORMS.test(e.platform || '') || WEATHER_PLATFORMS.test(e.platform || '') || CHARGER_PLATFORMS.test(e.platform || '') || e.device_id && ctx.machines?.has(e.device_id)) return null;
     const dev = e.device_id ? ctx.devices[e.device_id] : null;
     if (NOT_ROOM.test(fold(`${row.name} ${row.id.split('.')[1]} ${dev?.name_by_user || ''} ${dev?.name || ''}`))) return null;
     // wartość poza zakresem pokoju (sonda lodówki, piekarnik) odpada; brak wartości (niedostępny) nie zmienia wyboru
@@ -9458,7 +9470,7 @@ class AuraDomu extends HTMLElement {
   isRoomTemp(row) {
     if (row.domain !== 'sensor' || row.attrs.device_class !== 'temperature' || !available(row) || row.vehicle) return false;
     const e = this._hass?.entities?.[row.id];
-    if (e?.entity_category || SYSTEM_PLATFORMS.test(e?.platform || '')) return false;
+    if (e?.entity_category || SYSTEM_PLATFORMS.test(e?.platform || '') || WEATHER_PLATFORMS.test(e?.platform || '')) return false;
     if (NOT_ROOM.test(fold(`${row.name} ${row.id.split('.')[1]}`))) return false;
     const value = convertTemp(Number(row.state),tempUnitOf(row.attrs),'°C');
     return Number.isFinite(value) && value > -30 && value < 45;
@@ -16879,7 +16891,11 @@ class AuraDomu extends HTMLElement {
 
   /* ---------- zakładka Ogrzewanie (jak w Home Pulse: kocioł, obiegi, tryby, czas pracy) ---------- */
   heatCfg() {
-    return this.memo('heatCfg',()=>{
+    return this.memo('heatCfg',()=>this.withHeatSource(this.heatCfgBase()));
+  }
+  // konfiguracja ogrzewania bez wyboru „Główny termostat” z Ustawień (YAML / automatyczna)
+  heatCfgBase() {
+    return this.memo('heatCfgBase',()=>{
       const p = this.config?.heating_page, auto = this.auto?.heating_page, entities = this.prefs().entities;
       const excluded = id => entities[id]?.central_heat === false;
       if (!p?.source) {
@@ -16911,6 +16927,26 @@ class AuraDomu extends HTMLElement {
       if (!rooms.length && !this.heatPumpOn()) return null;
       return {...cfg,source:null,source_name:undefined,system:'rooms'};
     });
+  }
+  // #388: „Główny termostat” z Ustawień (konto HA, `ui.heat_source`) wygrywa z wyborem automatycznym i z YAML `heating_page.source`
+  withHeatSource(cfg) {
+    const id = this.uiPrefs().heat_source, row = typeof id === 'string' ? this.row(id) : null;
+    if (!cfg || !row || row.domain !== 'climate') return cfg;
+    return {...cfg,source:row.id,source_name:this.labelFor(row)};
+  }
+  heatSourceRows() { return this.getModel().rows.filter(r=>r.domain === 'climate' && !r.hidden && !r.vehicle && !r.hrv && !this.isAC(r)); }
+  heatSourceOptions() {
+    const own = this.uiPrefs().heat_source, list = this.heatSourceRows().sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b)));
+    const base = this.heatCfgBase(), auto = base?.source ? this.row(base.source) : null;
+    return {title:T('Główny termostat'),value:typeof own === 'string' && list.some(r=>r.id === own) ? own : '',
+      options:[['',auto ? `${T('Automatycznie')} (${this.labelFor(auto)})` : T('Automatycznie')],...this.pickerList(list,r=>r.attrs.current_temperature != null ? format(r.attrs.current_temperature,this.tempUnit()) : '',false)]};
+  }
+  heatSourceTile() {
+    if (!this.heatCfg() || !this.heatSourceRows().length) return '';
+    return `<article class="tile wide-tile" id="heat-source"><span class="label">${icon('thermo')}${T('Główny termostat')}</span><div class="card-body">
+      <p class="note-line">${T('Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.')}</p>
+      <div class="cost-sensors"><div class="ui-pref"><p>${T('Termostat')}</p>${this.pickButton('ui','heat-source-pick','heat_source')}</div></div>
+      <p class="note-line">${T('Zapis: Twoje konto HA.')}</p></div></article>`;
   }
   heatRooms() { return Array.isArray(this.heatCfg()?.rooms) ? this.heatCfg().rooms : []; }
   // rodzaj instalacji (`heating_page.system`): `boiler` — kocioł, obiegi i czas pracy kotła (domyślnie, jak dotąd);
@@ -18005,7 +18041,7 @@ class AuraDomu extends HTMLElement {
       ${assistVal === 'off' ? '' : line('Jak odpowiada',T('Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.'),`<div class="modes">${[['orb',T('Kula')],['ha',T('Okno Home Assistanta')]].map(([v,l])=>`<button class="preset" data-act="orb-assist-view" data-val="${v}" aria-pressed="${(this.uiPrefs().orb_assist_view === 'ha' ? 'ha' : 'orb') === v}">${escapeHTML(l)}</button>`).join('')}</div>`)}
       ${assistVal === 'off' || this.uiPrefs().orb_assist_view === 'ha' ? '' : this.voiceSettings()}</div></article>`;
     const homeSec = `${homeTile}${assistTile}${noticeTile}${homeData}${peopleTile}${calsTile}${binsTile}${weatherTile}${roomTile}${this.homeTypeTile()}`;
-    const heatingSec = `${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}`;
+    const heatingSec = `${this.heatSourceTile()}${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}`;
     const addSecurityAction = this.tabAvailable('security') ? '' : this.securityActionAddButton();
     const devicesSec = `${devs}${addSecurityAction ? tile('shield','Ochrona',`<div class="device-actions">${addSecurityAction}</div>`) : ''}${this.sportTile()}`;
     const advancedSec = `${aura}${gen}<div class="settings-bottom">${dash}${ha}</div>`;
@@ -19804,7 +19840,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.95 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.96 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.96
+
+- PL: **Główny termostat zamiast głowicy (#388):** przy Hive i podobnych systemach Aura brała jako kocioł głowicę grzejnikową z pierwszego pokoju. Teraz wybiera termostat, który ma też ciepłą wodę albo „thermostat” / „boiler” w nazwie, a głowice (TRV) odpadają. Nowy wybór *Ustawienia → Ogrzewanie → Główny termostat* pozwala wskazać go ręcznie, bez YAML.
+- EN: **Main thermostat instead of a radiator TRV (#388):** with Hive and similar systems Aura took a radiator TRV from the first room as the boiler. It now picks the thermostat that also has hot water, or "thermostat" / "boiler" in its name, and skips TRVs. The new *Settings → Heating → Main thermostat* choice lets you pick it yourself, no YAML needed.
+- PL: **Temperatura pokoju bez prognozy pogody (#388):** czujniki serwisów pogodowych (OpenWeatherMap, AccuWeather, Met.no i inne) oraz temperatura odczuwalna, punkt rosy i wind chill nie są już brane jako temperatura pokoju, także gdy urządzenie pogody stoi w obszarze pokoju.
+- EN: **Room temperature without the weather service (#388):** sensors from weather services (OpenWeatherMap, AccuWeather, Met.no and others) and apparent / feels-like temperature, dew point and wind chill are no longer used as a room temperature, also when the weather device sits in a room's area.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.95
 
 - PL: **Karta rekuperatora (#385):** rekuperator (HRV / ERV, np. ThesslaGreen AirPack, Zehnder ComfoAir) jest teraz jedną kartą urządzenia w swoim pokoju. Pokazuje tylko to, co urządzenie ma: tryb (do zmiany na karcie), zasilanie, bieg − / +, Boost i Nieobecność, powietrze zewnętrzne, nawiewane, wywiewane i wyrzucane, przepływ nawiewu i wywiewu, bypass, GWC, filtr i aktywne alarmy. Aura rozpoznaje go sama, a w Ustawieniach encja wentylatora ma nową kategorię *Rekuperator*. Termostat rekuperatora nie liczy się już jako ogrzewanie w Klimacie.
