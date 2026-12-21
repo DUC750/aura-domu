@@ -624,6 +624,13 @@
       "energy-costs-period-359.test.mjs",
       "i18n.test.mjs",
       "language-assets.test.mjs"
+    ],
+    "0.19.95 (ventilation unit card #385, EV charging power in the energy diagram PR #386)": [
+      "ventilation-385.test.mjs",
+      "ev.test.mjs",
+      "device-popup.test.mjs",
+      "i18n.test.mjs",
+      "language-assets.test.mjs"
     ]
   },
   "translationKeys": [
