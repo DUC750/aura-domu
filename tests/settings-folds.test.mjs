@@ -64,10 +64,10 @@ test('Ustawienia: otwarta sekcja zostaje otwarta po odświeżeniu, „Szukaj w u
 test('Ustawienia: trzy duże kafelki podzielone w tych samych sekcjach, wszystkie przyciski zostają', () => {
   const {render} = setup();
   const out = render(), secs = sections(out);
-  assert.deepEqual(labels(secs.energy).slice(0, 3), ['Czujniki energii', 'Cena prądu', 'Szczyt mocy']);
+  assert.deepEqual(labels(secs.energy).slice(0, 4), ['Czujniki energii', 'Liczniki dzienne', 'Cena prądu', 'Szczyt mocy']);
   assert.match(secs.appearance, /Ten ekran[\s\S]*Menu i ekran Domu[\s\S]*Wygaszacz i animacje[\s\S]*Zakładki w menu/);
   assert.match(secs.home, /Karty na Domu[\s\S]*Komunikaty na Domu[\s\S]*>Dom i domownicy<[\s\S]*>Osoby<[\s\S]*>Kalendarze<[\s\S]*>Kosze<[\s\S]*>Pogoda<[\s\S]*Pokoje i piętra/);
-  assert.match(secs.energy, />Czujniki energii<[\s\S]*>Cena prądu<[\s\S]*>Szczyt mocy</);
+  assert.match(secs.energy, />Czujniki energii<[\s\S]*>Liczniki dzienne<[\s\S]*>Cena prądu<[\s\S]*>Szczyt mocy</);
   // kafelki: każdy przycisk z dawnych dużych kafelków jest w swojej sekcji
   const tileOf = (body, name) => body.split('<article').find(t => t.includes(`${name}</span>`)) || '';
   const screen = tileOf(secs.appearance, 'Ten ekran'), menu = tileOf(secs.appearance, 'Menu i ekran Domu'), saver = tileOf(secs.appearance, 'Wygaszacz i animacje');

@@ -2003,7 +2003,7 @@ const EN = {
   'Falownik wyłącza się w nocy':'Inverter shuts down at night','Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.':'After sunset, count an unavailable PV sensor as 0 W to calculate household consumption.',
   'Stacja jakości powietrza':'Air quality station','Druga stacja powietrza':'Second air quality station','Automatycznie: stacja z największą liczbą działających czujników.':'Automatic: the station with the most working sensors.','Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.':'A separate block on the Weather tab, e.g. to compare with a nearby sensor.',
   'Koszt prądu w miesiącu':'Electricity cost this month',
-  'Koszt prądu dziś':'Electricity cost today',
+  'Liczniki dzienne':'Daily meters','Czujniki do kafelków „Prąd dziś” i „Gaz dziś” na zakładce Energia, np. z Octopus Energy. Nie trzeba panelu Energia w HA ani YAML. Zapis: Twoje konto HA.':'Sensors for the “Electricity today” and “Gas today” tiles on the Energy tab, for example from Octopus Energy. No HA Energy dashboard or YAML needed. Saved to your HA account.','Koszt prądu':'Electricity cost','Opłata stała prądu':'Electricity standing charge','Gaz dziś (kWh)':'Gas today (kWh)','Gaz dziś (m³)':'Gas today (m³)','Koszt gazu':'Gas cost','Stawka gazu':'Gas rate','Opłata stała gazu':'Gas standing charge','Z konfiguracji YAML':'From YAML configuration','Koszt prądu dziś':'Electricity cost today',
   'Całkowite zużycie domu w miesiącu':'Total home consumption this month',
   'Całkowite zużycie domu dziś':'Total home consumption today',
   'Koszty urządzeń':'Device costs',
@@ -3966,6 +3966,9 @@ const STAGE_MAX = 379, STAGE_SHORT = 345, STAGE_MINI = 250, STAGE_MIN = 164, FIT
 // czujniki mocy wybierane w Ustawieniach (Twoje konto HA); kilka paneli i magazynów, jeden dom
 // do 10 czujników na listę: tyle przyjmuje zapis ustawień na koncie HA (`refList`)
 // własne czujniki kosztu z HA (np. koszt miesiąca z opustem, prognoza rachunku): pokazywane zamiast wyliczenia Aury
+// #354: liczniki dzienne z Ustawień (zamiast YAML `energy_page`): kafelki „Prąd dziś” i „Gaz dziś” na Energii
+const DAILY_METERS = {el_today:['Prąd dziś','kwh'],el_cost:['Koszt prądu','cost'],el_standing:['Opłata stała prądu','cost'],
+  gas_today_kwh:['Gaz dziś (kWh)','kwh'],gas_today_m3:['Gaz dziś (m³)','volume'],gas_cost:['Koszt gazu','cost'],gas_rate:['Stawka gazu','rate'],gas_standing:['Opłata stała gazu','cost']};
 const COST_SENSORS = {cost_today:'Koszt prądu dziś',cost_month:'Koszt prądu w miesiącu',cost_mean:'Średni dzienny koszt w miesiącu',cost_forecast:'Prognoza rachunku'};
 // osobne dodatnie czujniki (np. Growatt): pobór i oddawanie do sieci, ładowanie i rozładowanie magazynu; parę liczymy jak
 // „od/do” z panelu Energia HA (sieć: pobór − oddawanie, magazyn: rozładowanie − ładowanie), bez pomocniczych czujników netto
@@ -6715,6 +6718,12 @@ class AuraDomu extends HTMLElement {
       const opts = this.pickerList(rows,r=>available(r) ? money(r) : T('Brak odczytu'));
       return {title:T(COST_SENSORS[id]),value:typeof own === 'string' && opts.some(([v])=>v === own) ? own : '',options:[['',T(id === 'cost_forecast' ? 'Brak' : 'Liczone przez Aurę')],...opts]};
     }
+    if (kind === 'meter' && DAILY_METERS[id]) {
+      const own = this.prefs().energy[id], [label,type] = DAILY_METERS[id];
+      const opts = this.pickerList(this.dailyMeterRows(type),r=>available(r) ? this.stateText(r) : T('Brak odczytu'));
+      const yaml = (this.config?.energy_page || this.config?.energy || {})[id];
+      return {title:T(label),search:opts.length > 12,value:typeof own === 'string' && opts.some(([v])=>v === own) ? own : '',options:[['',typeof yaml === 'string' && yaml ? `${T('Z konfiguracji YAML')} (${yaml})` : T('Brak')],...opts]};
+    }
     if (kind === 'peak') return this.peakPickOptions(id);
     if (kind === 'price') {
       const own = this.prefs().energy.price_chart, auto = this.priceSource({auto:true});
@@ -6802,7 +6811,7 @@ class AuraDomu extends HTMLElement {
     this.picking = {kind,id,selected:p.multi ? new Set(p.selected) : null};
     if (dlg.dataset) dlg.dataset.back = kind === 'person-device'
       ? `[data-pick="person-device"][data-id="${CSS.escape(id)}"]`
-      : kind === 'lang' ? '.lang-pick' : kind === 'media' ? `.media-kind[data-id="${id.replace(/["\\]/g,'')}"]` : kind === 'energy' ? `[data-act=energy-add][data-key=${id}]` : kind === 'price' ? '.price-pick' : kind === 'cost' ? `[data-pick=cost][data-id=${id}]` : kind === 'ui' ? `[data-pick=ui][data-id="${id.replace(/["\\]/g,m=>`\\${m}`)}"]` : kind === 'tab_add' ? `[data-act=tab-add][data-val="${id.replace(/["\\]/g,m=>`\\${m}`)}"]` : kind === 'sockpow' ? '.sockpow-pick' : kind === 'devicon' ? '.devicon-pick' : kind === 'chip' ? '.chip-add' : '.ed-room';
+      : kind === 'lang' ? '.lang-pick' : kind === 'media' ? `.media-kind[data-id="${id.replace(/["\\]/g,'')}"]` : kind === 'energy' ? `[data-act=energy-add][data-key=${id}]` : kind === 'price' ? '.price-pick' : kind === 'cost' ? `[data-pick=cost][data-id=${id}]` : kind === 'meter' ? `[data-pick=meter][data-id=${id}]` : kind === 'ui' ? `[data-pick=ui][data-id="${id.replace(/["\\]/g,m=>`\\${m}`)}"]` : kind === 'tab_add' ? `[data-act=tab-add][data-val="${id.replace(/["\\]/g,m=>`\\${m}`)}"]` : kind === 'sockpow' ? '.sockpow-pick' : kind === 'devicon' ? '.devicon-pick' : kind === 'chip' ? '.chip-add' : '.ed-room';
     if (kind === 'security_action') dlg.dataset.back = '[data-pick="security_action"]';
     if (kind === 'security_action_icon') dlg.dataset.back = '[data-act="ed-sec-action-icon"]';
     if (p.back && dlg.dataset) dlg.dataset.back = p.back;
@@ -6892,6 +6901,7 @@ class AuraDomu extends HTMLElement {
     else if (pick.kind === 'ui' && pick.id.startsWith('icon:')) this.setPrefs(q=>{ const m = {...(isObj(q.ui.quick_icons) ? q.ui.quick_icons : {})}, e = pick.id.slice(5); if (val) m[e] = val; else delete m[e]; if (Object.keys(m).length) q.ui.quick_icons = m; else delete q.ui.quick_icons; });
     else if (pick.kind === 'ui') this.setPrefs(q=>{ if (val) q.ui[pick.id] = val; else delete q.ui[pick.id]; });
     if (pick.kind === 'cost') this.setPrefs(p=>{ if (val) p.energy[pick.id] = val; else delete p.energy[pick.id]; });
+    if (pick.kind === 'meter' && DAILY_METERS[pick.id] && (!val || ENTITY_REF.test(val))) this.setPrefs(p=>{ if (val) p.energy[pick.id] = val; else delete p.energy[pick.id]; });
     if (pick.kind === 'price') this.setPrefs(p=>{ if (val) p.energy.price_chart = val; else delete p.energy.price_chart; });
     if (pick.kind === 'peak' && Object.hasOwn(PEAK_KEYS,pick.id)) this.setPrefs(p=>{ if (val) p.energy[`peak_${pick.id}`] = val; else delete p.energy[`peak_${pick.id}`]; });
     if (pick.kind === 'energy' && val) this.setPrefs(p=>{ p.energy[pick.id] = [...strList(p.energy[pick.id]).filter(x=>x !== val),val].slice(0,ENERGY_KEYS[pick.id].max); });
@@ -12693,6 +12703,13 @@ class AuraDomu extends HTMLElement {
       level && [T('Bateria'),level],
       a.fan_speed && [T('Moc ssania'),String(a.fan_speed)],
       status && status !== row.state && [T('Stan'),statusLabel ? T(statusLabel) : status],
+      // #380: filtr, zbiornik wody i własne wiersze (`rows`) jak na innych kartach urządzeń; bez odczytu — bez wiersza
+      ...[['filter',device.filter],['water_full',device.water_full],...listOf(device.rows).map(r=>[null,r?.entity,typeof r?.label === 'string' ? r.label.trim() : ''])].map(([key,eid,label])=>{
+        const r = typeof eid === 'string' ? this.row(eid) : null;
+        if (!r || !available(r) || ['button','switch','light','select'].includes(r.domain)) return null;
+        const text = r.domain === 'binary_sensor' ? T(r.state === 'on' ? (key === 'water_full' ? 'Pełny' : 'Tak') : key === 'water_full' ? 'OK' : 'Nie') : this.applianceState(r,{useRawState:false});
+        return [label || (key ? T(deviceLabels[key]) : this.labelFor(r)),text];
+      }),
     ].filter(Boolean).map(([k,v])=>`<div><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`).join('');
     const sf = Number(a.supported_features), can = bit => !Number.isFinite(sf) || (sf & bit) > 0;
     const cmd = (svc,label,glyph,ok = true) => `<button class="mini" data-act="vacuum" data-cmd="${svc}" data-id="${id}" ${!on || !ok || this.pending.has(`${row.id}:${svc}`) ? 'disabled' : ''}>${icon(glyph)}${escapeHTML(T(label))}</button>`;
@@ -13134,6 +13151,24 @@ class AuraDomu extends HTMLElement {
     this.queue();
   }
 
+  // konfiguracja zakładki Energia: YAML `energy_page` plus liczniki dzienne wybrane w Ustawieniach (wybór w Ustawieniach wygrywa)
+  energyPage() {
+    const e = this.config?.energy_page || this.config?.energy || {}, P = this.prefs().energy || {};
+    const own = Object.keys(DAILY_METERS).filter(k=>typeof P[k] === 'string' && ENTITY_REF.test(P[k]));
+    return own.length ? {...e,...Object.fromEntries(own.map(k=>[k,P[k]]))} : e;
+  }
+  dailyMeterRows(type) {
+    const unit = r => String(r.attrs.unit_of_measurement || '').trim(), u = r => fold(unit(r));
+    const fit = type === 'kwh' ? r=>u(r) in ENERGY_UNIT
+      : type === 'volume' ? r=>['m³','m3','ft³','ft3','ccf','l'].includes(u(r)) || r.attrs.device_class === 'gas'
+      : type === 'rate' ? r=>/\//.test(unit(r)) && costCurrency(unit(r).split('/')[0])
+      : r=>(r.attrs.device_class === 'monetary' || costCurrency(unit(r))) && !/\//.test(unit(r));
+    return this.getModel().rows.filter(r=>r.domain === 'sensor' && !r.hidden && fit(r)).sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,300);
+  }
+  dailyMetersSettings() {
+    const rows = Object.entries(DAILY_METERS).map(([key,[label]])=>`<div class="ui-pref"><p>${escapeHTML(T(label))}</p>${this.pickButton('meter','meter-pick',key)}</div>`).join('');
+    return `<article class="tile wide-tile"><span class="label">${icon('bolt')}${escapeHTML(T('Liczniki dzienne'))}</span><div class="card-body"><p class="note-line">${escapeHTML(T('Czujniki do kafelków „Prąd dziś” i „Gaz dziś” na zakładce Energia, np. z Octopus Energy. Nie trzeba panelu Energia w HA ani YAML. Zapis: Twoje konto HA.'))}</p><div class="cost-sensors">${rows}</div></div></article>`;
+  }
   energyCostPlan(e) {
     const cfg = this.energyCostConfig(), haCurrency = costCurrency(this._hass?.config?.currency);
     const grid = this.energyGridCosts();
@@ -13362,7 +13397,7 @@ class AuraDomu extends HTMLElement {
   // gaz i urządzenia z panelu Energia. Gaz albo lista `devices` w `energy_page` mają pierwszeństwo (pusta lista wyłącza urządzenia)
   energyExtras() {
     return this.memo('energyExtras',()=>{
-      const e = this.config?.energy_page || this.config?.energy || {}, P = this.energyPrefs || {}, text = v => typeof v === 'string' && v ? v : null, seen = new Set();
+      const e = this.energyPage(), P = this.energyPrefs || {}, text = v => typeof v === 'string' && v ? v : null, seen = new Set();
       const gas = e.gas_today_kwh || e.gas_today_m3 ? [] : [...new Set((Array.isArray(P.energy_sources) ? P.energy_sources : []).filter(x=>x?.type === 'gas').map(x=>text(x.stat_energy_from)).filter(Boolean))];
       // woda z panelu Energia HA: ręczne opcje wody w `energy_page` mają pierwszeństwo (wtedy tylko dotychczasowy kafelek)
       const water = WATER_KEYS.some(k=>e[k]) ? [] : this.energyWaterSources().map(x=>({stat:x.stat_energy_from,cost:costStat(x.stat_cost) || costStat(this.energyCostSensors?.[x.stat_energy_from])}));
@@ -13376,7 +13411,7 @@ class AuraDomu extends HTMLElement {
   // w Ustawieniach → Czujniki energii. Ta sama encja w obu: nazwa i ikona z YAML.
   flowDevices() {
     return this.memo('flowDevices',()=>{
-      const e = this.config?.energy_page || this.config?.energy || {}, seen = new Set(), out = [];
+      const e = this.energyPage(), seen = new Set(), out = [];
       const ref = v => typeof v === 'string' && /^(sensor|input_number|number)\.[a-z0-9_]+$/.test(v) ? v : null;
       const add = (id,name,glyph) => { if (!id || seen.has(id)) return; seen.add(id); out.push({id,name:typeof name === 'string' && name.trim() ? name.trim().slice(0,60) : null,icon:typeof glyph === 'string' && ownIconOk(glyph) ? glyph : null}); };
       for (const d of Array.isArray(e.flow_devices) ? e.flow_devices : []) isObj(d) ? add(ref(d.power || d.entity),d.name,d.icon) : add(ref(d));
@@ -13439,7 +13474,7 @@ class AuraDomu extends HTMLElement {
   }
   // encje kafelków urządzeń energii: w ich oknie są chipy (dodatkowy odczyt) jak na kafelkach Domu
   energyDeviceIds() {
-    const e = this.config?.energy_page || this.config?.energy || {};
+    const e = this.energyPage();
     const ids = (Array.isArray(e.devices) ? e.devices : []).map(d=>this.row(d?.today) ? d.today : this.row(d?.power) ? d.power : null);
     return new Set([...ids,...this.energyExtras().devices.map(d=>d.stat)].filter(Boolean));
   }
@@ -13458,7 +13493,7 @@ class AuraDomu extends HTMLElement {
   }
   // #42: szczyt mocy: encje z Ustawień albo z YAML `energy_page.peak`; bez bieżącego okresu i prognozy kafelka nie ma
   peakConfig() {
-    const e = this.config?.energy_page || this.config?.energy || {};
+    const e = this.energyPage();
     if (!isObj(e) || e.peak === false) return null;
     const yaml = isObj(e.peak) ? e.peak : {}, E = this.prefs().energy;
     const cfg = {};
@@ -13707,7 +13742,7 @@ class AuraDomu extends HTMLElement {
   }
   // prognoza PV: {source, ids:{rola:[entity_id]}} albo null. all = także wyłączona w Ustawieniach (do kafelka w Ustawieniach)
   pvForecast({all = false} = {}) {
-    const e = this.config?.energy_page || this.config?.energy || {}, cfg = e.forecast;
+    const e = this.energyPage(), cfg = e.forecast;
     if (cfg === false || !all && this.prefs().energy?.forecast === false) return null;
     return this.memo('pvForecast',()=>{
       const registry = this._hass?.entities || {}, found = {};
@@ -14194,7 +14229,7 @@ class AuraDomu extends HTMLElement {
   }
 
   renderEnergy(rows) {
-    const e = this.config?.energy_page || this.config?.energy || {};
+    const e = this.energyPage();
     const r = key => this.row(e[key]);
     const energy = this.powerRow(rows);
     const tariffs = [...new Set(this.energyGridCosts().map(flow=>flow.entity_energy_price).filter(Boolean))];
@@ -14228,7 +14263,7 @@ class AuraDomu extends HTMLElement {
         r('cheap_heating') && ['Tanie grzanie',this.stateText(r('cheap_heating'))]],false,`${levelBadge}${stats ? `<small class="note-line price-tile-now">${escapeHTML(T('Teraz'))}</small>` : ''}`)},
       (()=>{ const peak = this.peakTile(); return peak && {key:'eng:peak',label:T('Szczyt mocy'),html:peak}; })(),
       (()=>{ const pv = this.pvForecastTile(); return pv && {key:'eng:pv_forecast',label:T('Prognoza PV'),html:pv}; })(),
-      (r('gas_today_kwh') || r('gas_today_m3')) && (()=>{ const k = r('gas_today_kwh') ? 'gas_today_kwh' : 'gas_today_m3', row = r(k), v = val(k); return {key:'eng:gas_kwh',label:T('Gaz dziś'),html:tile('fire','Gaz dziś',v,[r('gas_today_kwh') && r('gas_today_m3') && ['Objętość',val('gas_today_m3')],r('gas_cost') && ['Koszt',money(r('gas_cost'))],r('gas_rate') && ['Stawka',this.energyRate(r('gas_rate'))?.text ?? '—']],false,!available(row) || v === '—' ? `<small class="note-line">${escapeHTML(T('Brak odczytu ze źródła gazu'))}</small>` : '',drawing('gas'))}; })(),
+      (r('gas_today_kwh') || r('gas_today_m3')) && (()=>{ const k = r('gas_today_kwh') ? 'gas_today_kwh' : 'gas_today_m3', row = r(k), v = val(k); return {key:'eng:gas_kwh',label:T('Gaz dziś'),html:tile('fire','Gaz dziś',v,[r('gas_today_kwh') && r('gas_today_m3') && ['Objętość',val('gas_today_m3')],r('gas_cost') && ['Koszt',money(r('gas_cost'))],r('gas_standing') && ['Opłata stała',money(r('gas_standing'))],r('gas_rate') && ['Stawka',this.energyRate(r('gas_rate'))?.text ?? '—']],false,!available(row) || v === '—' ? `<small class="note-line">${escapeHTML(T('Brak odczytu ze źródła gazu'))}</small>` : '',drawing('gas'))}; })(),
       extras.gas.length && {key:'eng:gas_stats',label:T('Gaz dziś'),html:tile('fire','Gaz dziś',gasFromStats,[],false,gasFromStats === '—' ? `<small class="note-line">${escapeHTML(T('Brak odczytu ze źródła gazu'))}</small>` : '',drawing('gas'))},
       waterFromStats && {key:'eng:water_stats',label:T('Woda dziś'),html:tile('water','Woda dziś',waterFromStats.text,[waterFromStats.cost && ['Koszt',waterFromStats.cost]])},
       r('water_yday') && {key:'eng:water_yday',label:T('Woda wczoraj'),html:tile('water','Woda wczoraj',val('water_yday'),[r('water_cost') && ['Woda',money(r('water_cost'))],r('sewer_cost') && ['Ścieki',money(r('sewer_cost'))],r('water_reading') && ['Odczyt',val('water_reading')]])},
@@ -17356,7 +17391,7 @@ class AuraDomu extends HTMLElement {
       <p class="note-line">${T('Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).')}</p></div></article>`;
   }
   heatGasTile(p) {
-    const ep = this.config?.energy_page || this.config?.energy || {};
+    const ep = this.energyPage();
     const gasRow = this.row(p.gas_kwh || ep.gas_today_kwh || ep.gas_today_m3), gasCost = this.row(p.gas_cost || ep.gas_cost);
     if (!gasRow) void this.loadEnergyPrefs();
     const gasStats = !gasRow && this.energyExtras().gas.length ? (void this.loadEnergyDay(), this.gasToday(this.energyDayFor === this.dayKey(Date.now()) ? this.energyDay || {} : {})) : null;
@@ -17781,7 +17816,7 @@ class AuraDomu extends HTMLElement {
     const settingsHTML = `<div class="cards settings-layout">
       ${section('appearance','Wygląd','sun',appearance,state('appearance'))}
       ${section('home','Dom','home',homeSec,state('home'))}
-      ${section('energy','Energia','bolt',`${energyTile}${priceTile}${peakTile}${this.pvForecastSettings()}`,state('energy'))}
+      ${section('energy','Energia','bolt',`${energyTile}${this.dailyMetersSettings()}${priceTile}${peakTile}${this.pvForecastSettings()}`,state('energy'))}
       ${section('heating','Ogrzewanie','fire',heatingSec)}
       ${section('devices','Urządzenia','device',devicesSec,state('devices'))}
       ${section('diagnostics','Diagnostyka konfiguracji','settings',diagnostics)}

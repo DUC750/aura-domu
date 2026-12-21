@@ -2003,7 +2003,7 @@ const EN = {
   'Falownik wyłącza się w nocy':'Inverter shuts down at night','Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.':'After sunset, count an unavailable PV sensor as 0 W to calculate household consumption.',
   'Stacja jakości powietrza':'Air quality station','Druga stacja powietrza':'Second air quality station','Automatycznie: stacja z największą liczbą działających czujników.':'Automatic: the station with the most working sensors.','Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.':'A separate block on the Weather tab, e.g. to compare with a nearby sensor.',
   'Koszt prądu w miesiącu':'Electricity cost this month',
-  'Koszt prądu dziś':'Electricity cost today',
+  'Liczniki dzienne':'Daily meters','Czujniki do kafelków „Prąd dziś” i „Gaz dziś” na zakładce Energia, np. z Octopus Energy. Nie trzeba panelu Energia w HA ani YAML. Zapis: Twoje konto HA.':'Sensors for the “Electricity today” and “Gas today” tiles on the Energy tab, for example from Octopus Energy. No HA Energy dashboard or YAML needed. Saved to your HA account.','Koszt prądu':'Electricity cost','Opłata stała prądu':'Electricity standing charge','Gaz dziś (kWh)':'Gas today (kWh)','Gaz dziś (m³)':'Gas today (m³)','Koszt gazu':'Gas cost','Stawka gazu':'Gas rate','Opłata stała gazu':'Gas standing charge','Z konfiguracji YAML':'From YAML configuration','Koszt prądu dziś':'Electricity cost today',
   'Całkowite zużycie domu w miesiącu':'Total home consumption this month',
   'Całkowite zużycie domu dziś':'Total home consumption today',
   'Koszty urządzeń':'Device costs',
@@ -2395,7 +2395,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-85121b1fad0a0add.json","checksum":"85121b1fad0a0add11936ab72fcc260bb516d4137970297ed1f354eaea4ee8fb"},{"code":"cs","name":"Čeština","filename":"language-cs-41dcd735ca6b0bb7.json","checksum":"41dcd735ca6b0bb7979132a35466e5758690fe9c24474dd10ef7ecac56b60802"},{"code":"da","name":"Dansk","filename":"language-da-91119bd42bd2f2eb.json","checksum":"91119bd42bd2f2ebb616c63ddbf5dd1eef10ecaab541fd132bfd2cb024fcec36"},{"code":"de","name":"Deutsch","filename":"language-de-dc4023e88134c37b.json","checksum":"dc4023e88134c37b833821f344038d8506fdc0d331f91bebeea7dd37d3f5f122"},{"code":"el","name":"Ελληνικά","filename":"language-el-3e32350bf2c3ee88.json","checksum":"3e32350bf2c3ee88cc6840a6fe962dfff0f4fe36c8fd1a7f4c85bca2d21745ca"},{"code":"es","name":"Español","filename":"language-es-98de88e8e60c6646.json","checksum":"98de88e8e60c6646284d35c0d0a843a2d820464bb17edf75138b425c7b9379bd"},{"code":"fr","name":"Français","filename":"language-fr-b749ac89b4c0eae3.json","checksum":"b749ac89b4c0eae3ad6895abf975ccc60e44fd7cb19dc1711cab1a7bcbe51c51"},{"code":"hu","name":"Magyar","filename":"language-hu-9af68700ff6d77a1.json","checksum":"9af68700ff6d77a1e277c22346bc9f172b20b90f93682844f840ad2fabf31e99"},{"code":"it","name":"Italiano","filename":"language-it-eda38b1ac8110d4b.json","checksum":"eda38b1ac8110d4bd3cb979a44ec3dd3720c02129f60a75ad3b5932a91554b9a"},{"code":"nl","name":"Nederlands","filename":"language-nl-eacf6369773bcc53.json","checksum":"eacf6369773bcc5365334df90511e3dc3c5f5e2918a0babc860b670ac33924d8"},{"code":"pt","name":"Português","filename":"language-pt-63e1d63f370bd934.json","checksum":"63e1d63f370bd93464c9343acfdc2de69e2133b9ebb9c303fdb6279541056732"},{"code":"ro","name":"Română","filename":"language-ro-314bd427e03f2fee.json","checksum":"314bd427e03f2fee067ecae1235cbd8258caf68a34ce220ed574a7bcf29cb943"},{"code":"ru","name":"Русский","filename":"language-ru-2d26d2cf9cf3ec0a.json","checksum":"2d26d2cf9cf3ec0a61e93050de79f5605fc01ce1f24c93e3a37f3d759e537f17"},{"code":"sk","name":"Slovenčina","filename":"language-sk-850c7f4c3de96ff2.json","checksum":"850c7f4c3de96ff2a34aa1a13872817b00ce96c98bdc29fb986ba84aa7e2a4a1"},{"code":"sv","name":"Svenska","filename":"language-sv-47343c5d59ae6308.json","checksum":"47343c5d59ae63085ede357f492ec7d9c68e653d7abfb943db1e42ba9e942c06"},{"code":"th","name":"ไทย","filename":"language-th-ad21fe6593484daf.json","checksum":"ad21fe6593484daf9d2eb433e1852927a49fc5514675257b0d2ec5184f29bb84"},{"code":"uk","name":"Українська","filename":"language-uk-42aca8797958a622.json","checksum":"42aca8797958a622a819ddd4840c2a51969115b0c8d28ee1eb03d4d18171d222"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-54c9c381f104d85d.json","checksum":"54c9c381f104d85d9a2d8846a0a431175488cdaa4d52fb07735fd2bea8102406"},{"code":"cs","name":"Čeština","filename":"language-cs-360bff420ac8f338.json","checksum":"360bff420ac8f338c76f6909e165f1191f0d2ac4bcf1f00b35c55a925e1b2392"},{"code":"da","name":"Dansk","filename":"language-da-c7f24e7d41c503c0.json","checksum":"c7f24e7d41c503c07b830982b68521945d00ec5a864475c36963a6e955cc705c"},{"code":"de","name":"Deutsch","filename":"language-de-d65eda4f725b5c5f.json","checksum":"d65eda4f725b5c5f55dcdaefd03b7bdefc65eebded75c2c3a81157b0f3b6481e"},{"code":"el","name":"Ελληνικά","filename":"language-el-fdbeea56ec578bdc.json","checksum":"fdbeea56ec578bdc14d6bccf8cf6b2fd754df357cfc1ebf7119f65a453b90897"},{"code":"es","name":"Español","filename":"language-es-9eb05917811ab64f.json","checksum":"9eb05917811ab64fac1b6aa522880e4b19831495280932019d54ef4015249513"},{"code":"fr","name":"Français","filename":"language-fr-7efd8f8397a575b3.json","checksum":"7efd8f8397a575b367e301dff82f38eebda1cca58367a7027fd5c2ea5839e073"},{"code":"hu","name":"Magyar","filename":"language-hu-afdf5adb54d253db.json","checksum":"afdf5adb54d253db3972e9a36fd3c5373c87fac212d06d306d03b62419ed167d"},{"code":"it","name":"Italiano","filename":"language-it-c50afcb2fa972f06.json","checksum":"c50afcb2fa972f06f5ded1c7f16e729f961101feb9e5d540c1fc519db8a7d701"},{"code":"nl","name":"Nederlands","filename":"language-nl-a68d6216060c9b49.json","checksum":"a68d6216060c9b493d325749b2ddfe5d9eced2d14e97ec2200abc9fda1cf8f12"},{"code":"pt","name":"Português","filename":"language-pt-4d7b9f7abc9ab220.json","checksum":"4d7b9f7abc9ab220b7dd2e017e57673cefc67063061a1c258c1798360a4c5358"},{"code":"ro","name":"Română","filename":"language-ro-17e6f8ef811884fc.json","checksum":"17e6f8ef811884fc3df78e5e3280060ba52980c467360244dcfc9bce5f86cc6e"},{"code":"ru","name":"Русский","filename":"language-ru-bedd75190a0b394c.json","checksum":"bedd75190a0b394ce7b55c7f70689449c699b02b7380e0f75510bf2e8172a8bd"},{"code":"sk","name":"Slovenčina","filename":"language-sk-c3385db41edae5cf.json","checksum":"c3385db41edae5cf8f5b35c25a621487ac73a9202e85e3d665eb2da72a8dc3cc"},{"code":"sv","name":"Svenska","filename":"language-sv-56172c53c5134fd0.json","checksum":"56172c53c5134fd08744f4b7a591bcceefaedaa6df76935c7896e19f12f1725b"},{"code":"th","name":"ไทย","filename":"language-th-70776cc332ad5e1c.json","checksum":"70776cc332ad5e1c3776393df00cb193d69b6bd8c10fe1c8fcd084507b93dc21"},{"code":"uk","name":"Українська","filename":"language-uk-7f6be51ff4f9567e.json","checksum":"7f6be51ff4f9567e9b5c1beb72b9aa4bce1b53804a37f3809b9b413f31f23bfb"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3967,6 +3967,9 @@ const STAGE_MAX = 379, STAGE_SHORT = 345, STAGE_MINI = 250, STAGE_MIN = 164, FIT
 // czujniki mocy wybierane w Ustawieniach (Twoje konto HA); kilka paneli i magazynów, jeden dom
 // do 10 czujników na listę: tyle przyjmuje zapis ustawień na koncie HA (`refList`)
 // własne czujniki kosztu z HA (np. koszt miesiąca z opustem, prognoza rachunku): pokazywane zamiast wyliczenia Aury
+// #354: liczniki dzienne z Ustawień (zamiast YAML `energy_page`): kafelki „Prąd dziś” i „Gaz dziś” na Energii
+const DAILY_METERS = {el_today:['Prąd dziś','kwh'],el_cost:['Koszt prądu','cost'],el_standing:['Opłata stała prądu','cost'],
+  gas_today_kwh:['Gaz dziś (kWh)','kwh'],gas_today_m3:['Gaz dziś (m³)','volume'],gas_cost:['Koszt gazu','cost'],gas_rate:['Stawka gazu','rate'],gas_standing:['Opłata stała gazu','cost']};
 const COST_SENSORS = {cost_today:'Koszt prądu dziś',cost_month:'Koszt prądu w miesiącu',cost_mean:'Średni dzienny koszt w miesiącu',cost_forecast:'Prognoza rachunku'};
 // osobne dodatnie czujniki (np. Growatt): pobór i oddawanie do sieci, ładowanie i rozładowanie magazynu; parę liczymy jak
 // „od/do” z panelu Energia HA (sieć: pobór − oddawanie, magazyn: rozładowanie − ładowanie), bez pomocniczych czujników netto
@@ -6716,6 +6719,12 @@ class AuraDomu extends HTMLElement {
       const opts = this.pickerList(rows,r=>available(r) ? money(r) : T('Brak odczytu'));
       return {title:T(COST_SENSORS[id]),value:typeof own === 'string' && opts.some(([v])=>v === own) ? own : '',options:[['',T(id === 'cost_forecast' ? 'Brak' : 'Liczone przez Aurę')],...opts]};
     }
+    if (kind === 'meter' && DAILY_METERS[id]) {
+      const own = this.prefs().energy[id], [label,type] = DAILY_METERS[id];
+      const opts = this.pickerList(this.dailyMeterRows(type),r=>available(r) ? this.stateText(r) : T('Brak odczytu'));
+      const yaml = (this.config?.energy_page || this.config?.energy || {})[id];
+      return {title:T(label),search:opts.length > 12,value:typeof own === 'string' && opts.some(([v])=>v === own) ? own : '',options:[['',typeof yaml === 'string' && yaml ? `${T('Z konfiguracji YAML')} (${yaml})` : T('Brak')],...opts]};
+    }
     if (kind === 'peak') return this.peakPickOptions(id);
     if (kind === 'price') {
       const own = this.prefs().energy.price_chart, auto = this.priceSource({auto:true});
@@ -6803,7 +6812,7 @@ class AuraDomu extends HTMLElement {
     this.picking = {kind,id,selected:p.multi ? new Set(p.selected) : null};
     if (dlg.dataset) dlg.dataset.back = kind === 'person-device'
       ? `[data-pick="person-device"][data-id="${CSS.escape(id)}"]`
-      : kind === 'lang' ? '.lang-pick' : kind === 'media' ? `.media-kind[data-id="${id.replace(/["\\]/g,'')}"]` : kind === 'energy' ? `[data-act=energy-add][data-key=${id}]` : kind === 'price' ? '.price-pick' : kind === 'cost' ? `[data-pick=cost][data-id=${id}]` : kind === 'ui' ? `[data-pick=ui][data-id="${id.replace(/["\\]/g,m=>`\\${m}`)}"]` : kind === 'tab_add' ? `[data-act=tab-add][data-val="${id.replace(/["\\]/g,m=>`\\${m}`)}"]` : kind === 'sockpow' ? '.sockpow-pick' : kind === 'devicon' ? '.devicon-pick' : kind === 'chip' ? '.chip-add' : '.ed-room';
+      : kind === 'lang' ? '.lang-pick' : kind === 'media' ? `.media-kind[data-id="${id.replace(/["\\]/g,'')}"]` : kind === 'energy' ? `[data-act=energy-add][data-key=${id}]` : kind === 'price' ? '.price-pick' : kind === 'cost' ? `[data-pick=cost][data-id=${id}]` : kind === 'meter' ? `[data-pick=meter][data-id=${id}]` : kind === 'ui' ? `[data-pick=ui][data-id="${id.replace(/["\\]/g,m=>`\\${m}`)}"]` : kind === 'tab_add' ? `[data-act=tab-add][data-val="${id.replace(/["\\]/g,m=>`\\${m}`)}"]` : kind === 'sockpow' ? '.sockpow-pick' : kind === 'devicon' ? '.devicon-pick' : kind === 'chip' ? '.chip-add' : '.ed-room';
     if (kind === 'security_action') dlg.dataset.back = '[data-pick="security_action"]';
     if (kind === 'security_action_icon') dlg.dataset.back = '[data-act="ed-sec-action-icon"]';
     if (p.back && dlg.dataset) dlg.dataset.back = p.back;
@@ -6893,6 +6902,7 @@ class AuraDomu extends HTMLElement {
     else if (pick.kind === 'ui' && pick.id.startsWith('icon:')) this.setPrefs(q=>{ const m = {...(isObj(q.ui.quick_icons) ? q.ui.quick_icons : {})}, e = pick.id.slice(5); if (val) m[e] = val; else delete m[e]; if (Object.keys(m).length) q.ui.quick_icons = m; else delete q.ui.quick_icons; });
     else if (pick.kind === 'ui') this.setPrefs(q=>{ if (val) q.ui[pick.id] = val; else delete q.ui[pick.id]; });
     if (pick.kind === 'cost') this.setPrefs(p=>{ if (val) p.energy[pick.id] = val; else delete p.energy[pick.id]; });
+    if (pick.kind === 'meter' && DAILY_METERS[pick.id] && (!val || ENTITY_REF.test(val))) this.setPrefs(p=>{ if (val) p.energy[pick.id] = val; else delete p.energy[pick.id]; });
     if (pick.kind === 'price') this.setPrefs(p=>{ if (val) p.energy.price_chart = val; else delete p.energy.price_chart; });
     if (pick.kind === 'peak' && Object.hasOwn(PEAK_KEYS,pick.id)) this.setPrefs(p=>{ if (val) p.energy[`peak_${pick.id}`] = val; else delete p.energy[`peak_${pick.id}`]; });
     if (pick.kind === 'energy' && val) this.setPrefs(p=>{ p.energy[pick.id] = [...strList(p.energy[pick.id]).filter(x=>x !== val),val].slice(0,ENERGY_KEYS[pick.id].max); });
@@ -12694,6 +12704,13 @@ class AuraDomu extends HTMLElement {
       level && [T('Bateria'),level],
       a.fan_speed && [T('Moc ssania'),String(a.fan_speed)],
       status && status !== row.state && [T('Stan'),statusLabel ? T(statusLabel) : status],
+      // #380: filtr, zbiornik wody i własne wiersze (`rows`) jak na innych kartach urządzeń; bez odczytu — bez wiersza
+      ...[['filter',device.filter],['water_full',device.water_full],...listOf(device.rows).map(r=>[null,r?.entity,typeof r?.label === 'string' ? r.label.trim() : ''])].map(([key,eid,label])=>{
+        const r = typeof eid === 'string' ? this.row(eid) : null;
+        if (!r || !available(r) || ['button','switch','light','select'].includes(r.domain)) return null;
+        const text = r.domain === 'binary_sensor' ? T(r.state === 'on' ? (key === 'water_full' ? 'Pełny' : 'Tak') : key === 'water_full' ? 'OK' : 'Nie') : this.applianceState(r,{useRawState:false});
+        return [label || (key ? T(deviceLabels[key]) : this.labelFor(r)),text];
+      }),
     ].filter(Boolean).map(([k,v])=>`<div><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`).join('');
     const sf = Number(a.supported_features), can = bit => !Number.isFinite(sf) || (sf & bit) > 0;
     const cmd = (svc,label,glyph,ok = true) => `<button class="mini" data-act="vacuum" data-cmd="${svc}" data-id="${id}" ${!on || !ok || this.pending.has(`${row.id}:${svc}`) ? 'disabled' : ''}>${icon(glyph)}${escapeHTML(T(label))}</button>`;
@@ -13135,6 +13152,24 @@ class AuraDomu extends HTMLElement {
     this.queue();
   }
 
+  // konfiguracja zakładki Energia: YAML `energy_page` plus liczniki dzienne wybrane w Ustawieniach (wybór w Ustawieniach wygrywa)
+  energyPage() {
+    const e = this.config?.energy_page || this.config?.energy || {}, P = this.prefs().energy || {};
+    const own = Object.keys(DAILY_METERS).filter(k=>typeof P[k] === 'string' && ENTITY_REF.test(P[k]));
+    return own.length ? {...e,...Object.fromEntries(own.map(k=>[k,P[k]]))} : e;
+  }
+  dailyMeterRows(type) {
+    const unit = r => String(r.attrs.unit_of_measurement || '').trim(), u = r => fold(unit(r));
+    const fit = type === 'kwh' ? r=>u(r) in ENERGY_UNIT
+      : type === 'volume' ? r=>['m³','m3','ft³','ft3','ccf','l'].includes(u(r)) || r.attrs.device_class === 'gas'
+      : type === 'rate' ? r=>/\//.test(unit(r)) && costCurrency(unit(r).split('/')[0])
+      : r=>(r.attrs.device_class === 'monetary' || costCurrency(unit(r))) && !/\//.test(unit(r));
+    return this.getModel().rows.filter(r=>r.domain === 'sensor' && !r.hidden && fit(r)).sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,300);
+  }
+  dailyMetersSettings() {
+    const rows = Object.entries(DAILY_METERS).map(([key,[label]])=>`<div class="ui-pref"><p>${escapeHTML(T(label))}</p>${this.pickButton('meter','meter-pick',key)}</div>`).join('');
+    return `<article class="tile wide-tile"><span class="label">${icon('bolt')}${escapeHTML(T('Liczniki dzienne'))}</span><div class="card-body"><p class="note-line">${escapeHTML(T('Czujniki do kafelków „Prąd dziś” i „Gaz dziś” na zakładce Energia, np. z Octopus Energy. Nie trzeba panelu Energia w HA ani YAML. Zapis: Twoje konto HA.'))}</p><div class="cost-sensors">${rows}</div></div></article>`;
+  }
   energyCostPlan(e) {
     const cfg = this.energyCostConfig(), haCurrency = costCurrency(this._hass?.config?.currency);
     const grid = this.energyGridCosts();
@@ -13363,7 +13398,7 @@ class AuraDomu extends HTMLElement {
   // gaz i urządzenia z panelu Energia. Gaz albo lista `devices` w `energy_page` mają pierwszeństwo (pusta lista wyłącza urządzenia)
   energyExtras() {
     return this.memo('energyExtras',()=>{
-      const e = this.config?.energy_page || this.config?.energy || {}, P = this.energyPrefs || {}, text = v => typeof v === 'string' && v ? v : null, seen = new Set();
+      const e = this.energyPage(), P = this.energyPrefs || {}, text = v => typeof v === 'string' && v ? v : null, seen = new Set();
       const gas = e.gas_today_kwh || e.gas_today_m3 ? [] : [...new Set((Array.isArray(P.energy_sources) ? P.energy_sources : []).filter(x=>x?.type === 'gas').map(x=>text(x.stat_energy_from)).filter(Boolean))];
       // woda z panelu Energia HA: ręczne opcje wody w `energy_page` mają pierwszeństwo (wtedy tylko dotychczasowy kafelek)
       const water = WATER_KEYS.some(k=>e[k]) ? [] : this.energyWaterSources().map(x=>({stat:x.stat_energy_from,cost:costStat(x.stat_cost) || costStat(this.energyCostSensors?.[x.stat_energy_from])}));
@@ -13377,7 +13412,7 @@ class AuraDomu extends HTMLElement {
   // w Ustawieniach → Czujniki energii. Ta sama encja w obu: nazwa i ikona z YAML.
   flowDevices() {
     return this.memo('flowDevices',()=>{
-      const e = this.config?.energy_page || this.config?.energy || {}, seen = new Set(), out = [];
+      const e = this.energyPage(), seen = new Set(), out = [];
       const ref = v => typeof v === 'string' && /^(sensor|input_number|number)\.[a-z0-9_]+$/.test(v) ? v : null;
       const add = (id,name,glyph) => { if (!id || seen.has(id)) return; seen.add(id); out.push({id,name:typeof name === 'string' && name.trim() ? name.trim().slice(0,60) : null,icon:typeof glyph === 'string' && ownIconOk(glyph) ? glyph : null}); };
       for (const d of Array.isArray(e.flow_devices) ? e.flow_devices : []) isObj(d) ? add(ref(d.power || d.entity),d.name,d.icon) : add(ref(d));
@@ -13440,7 +13475,7 @@ class AuraDomu extends HTMLElement {
   }
   // encje kafelków urządzeń energii: w ich oknie są chipy (dodatkowy odczyt) jak na kafelkach Domu
   energyDeviceIds() {
-    const e = this.config?.energy_page || this.config?.energy || {};
+    const e = this.energyPage();
     const ids = (Array.isArray(e.devices) ? e.devices : []).map(d=>this.row(d?.today) ? d.today : this.row(d?.power) ? d.power : null);
     return new Set([...ids,...this.energyExtras().devices.map(d=>d.stat)].filter(Boolean));
   }
@@ -13459,7 +13494,7 @@ class AuraDomu extends HTMLElement {
   }
   // #42: szczyt mocy: encje z Ustawień albo z YAML `energy_page.peak`; bez bieżącego okresu i prognozy kafelka nie ma
   peakConfig() {
-    const e = this.config?.energy_page || this.config?.energy || {};
+    const e = this.energyPage();
     if (!isObj(e) || e.peak === false) return null;
     const yaml = isObj(e.peak) ? e.peak : {}, E = this.prefs().energy;
     const cfg = {};
@@ -13708,7 +13743,7 @@ class AuraDomu extends HTMLElement {
   }
   // prognoza PV: {source, ids:{rola:[entity_id]}} albo null. all = także wyłączona w Ustawieniach (do kafelka w Ustawieniach)
   pvForecast({all = false} = {}) {
-    const e = this.config?.energy_page || this.config?.energy || {}, cfg = e.forecast;
+    const e = this.energyPage(), cfg = e.forecast;
     if (cfg === false || !all && this.prefs().energy?.forecast === false) return null;
     return this.memo('pvForecast',()=>{
       const registry = this._hass?.entities || {}, found = {};
@@ -14195,7 +14230,7 @@ class AuraDomu extends HTMLElement {
   }
 
   renderEnergy(rows) {
-    const e = this.config?.energy_page || this.config?.energy || {};
+    const e = this.energyPage();
     const r = key => this.row(e[key]);
     const energy = this.powerRow(rows);
     const tariffs = [...new Set(this.energyGridCosts().map(flow=>flow.entity_energy_price).filter(Boolean))];
@@ -14229,7 +14264,7 @@ class AuraDomu extends HTMLElement {
         r('cheap_heating') && ['Tanie grzanie',this.stateText(r('cheap_heating'))]],false,`${levelBadge}${stats ? `<small class="note-line price-tile-now">${escapeHTML(T('Teraz'))}</small>` : ''}`)},
       (()=>{ const peak = this.peakTile(); return peak && {key:'eng:peak',label:T('Szczyt mocy'),html:peak}; })(),
       (()=>{ const pv = this.pvForecastTile(); return pv && {key:'eng:pv_forecast',label:T('Prognoza PV'),html:pv}; })(),
-      (r('gas_today_kwh') || r('gas_today_m3')) && (()=>{ const k = r('gas_today_kwh') ? 'gas_today_kwh' : 'gas_today_m3', row = r(k), v = val(k); return {key:'eng:gas_kwh',label:T('Gaz dziś'),html:tile('fire','Gaz dziś',v,[r('gas_today_kwh') && r('gas_today_m3') && ['Objętość',val('gas_today_m3')],r('gas_cost') && ['Koszt',money(r('gas_cost'))],r('gas_rate') && ['Stawka',this.energyRate(r('gas_rate'))?.text ?? '—']],false,!available(row) || v === '—' ? `<small class="note-line">${escapeHTML(T('Brak odczytu ze źródła gazu'))}</small>` : '',drawing('gas'))}; })(),
+      (r('gas_today_kwh') || r('gas_today_m3')) && (()=>{ const k = r('gas_today_kwh') ? 'gas_today_kwh' : 'gas_today_m3', row = r(k), v = val(k); return {key:'eng:gas_kwh',label:T('Gaz dziś'),html:tile('fire','Gaz dziś',v,[r('gas_today_kwh') && r('gas_today_m3') && ['Objętość',val('gas_today_m3')],r('gas_cost') && ['Koszt',money(r('gas_cost'))],r('gas_standing') && ['Opłata stała',money(r('gas_standing'))],r('gas_rate') && ['Stawka',this.energyRate(r('gas_rate'))?.text ?? '—']],false,!available(row) || v === '—' ? `<small class="note-line">${escapeHTML(T('Brak odczytu ze źródła gazu'))}</small>` : '',drawing('gas'))}; })(),
       extras.gas.length && {key:'eng:gas_stats',label:T('Gaz dziś'),html:tile('fire','Gaz dziś',gasFromStats,[],false,gasFromStats === '—' ? `<small class="note-line">${escapeHTML(T('Brak odczytu ze źródła gazu'))}</small>` : '',drawing('gas'))},
       waterFromStats && {key:'eng:water_stats',label:T('Woda dziś'),html:tile('water','Woda dziś',waterFromStats.text,[waterFromStats.cost && ['Koszt',waterFromStats.cost]])},
       r('water_yday') && {key:'eng:water_yday',label:T('Woda wczoraj'),html:tile('water','Woda wczoraj',val('water_yday'),[r('water_cost') && ['Woda',money(r('water_cost'))],r('sewer_cost') && ['Ścieki',money(r('sewer_cost'))],r('water_reading') && ['Odczyt',val('water_reading')]])},
@@ -17357,7 +17392,7 @@ class AuraDomu extends HTMLElement {
       <p class="note-line">${T('Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).')}</p></div></article>`;
   }
   heatGasTile(p) {
-    const ep = this.config?.energy_page || this.config?.energy || {};
+    const ep = this.energyPage();
     const gasRow = this.row(p.gas_kwh || ep.gas_today_kwh || ep.gas_today_m3), gasCost = this.row(p.gas_cost || ep.gas_cost);
     if (!gasRow) void this.loadEnergyPrefs();
     const gasStats = !gasRow && this.energyExtras().gas.length ? (void this.loadEnergyDay(), this.gasToday(this.energyDayFor === this.dayKey(Date.now()) ? this.energyDay || {} : {})) : null;
@@ -17782,7 +17817,7 @@ class AuraDomu extends HTMLElement {
     const settingsHTML = `<div class="cards settings-layout">
       ${section('appearance','Wygląd','sun',appearance,state('appearance'))}
       ${section('home','Dom','home',homeSec,state('home'))}
-      ${section('energy','Energia','bolt',`${energyTile}${priceTile}${peakTile}${this.pvForecastSettings()}`,state('energy'))}
+      ${section('energy','Energia','bolt',`${energyTile}${this.dailyMetersSettings()}${priceTile}${peakTile}${this.pvForecastSettings()}`,state('energy'))}
       ${section('heating','Ogrzewanie','fire',heatingSec)}
       ${section('devices','Urządzenia','device',devicesSec,state('devices'))}
       ${section('diagnostics','Diagnostyka konfiguracji','settings',diagnostics)}
