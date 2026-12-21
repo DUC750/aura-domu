@@ -1889,7 +1889,9 @@
     "Udział PV": "Quota solar",
     "Jasność od 1 do 100%": "Brilho de 1 a 100%",
     "Podaj jasność od 1 do 100%.": "Introduza um brilho de 1 a 100%.",
-    "Najwyżej {n} poziomów.": "No máximo {n} níveis."
+    "Najwyżej {n} poziomów.": "No máximo {n} níveis.",
+    "Powtarzaj co miesiąc": "Repetir todos os meses",
+    "Wyczyść daty": "Limpar datas"
   },
   "demo": {
     "Sufit": "Luz do teto",

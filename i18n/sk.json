@@ -1893,7 +1893,9 @@
     "Udział PV": "Podiel FV",
     "Jasność od 1 do 100%": "Jas od 1 do 100 %",
     "Podaj jasność od 1 do 100%.": "Zadajte jas od 1 do 100 %.",
-    "Najwyżej {n} poziomów.": "Najviac {n} úrovní."
+    "Najwyżej {n} poziomów.": "Najviac {n} úrovní.",
+    "Powtarzaj co miesiąc": "Opakovať každý mesiac",
+    "Wyczyść daty": "Vymazať dátumy"
   },
   "demo": {
     "Sufit": "Stropné svetlo",

@@ -104,3 +104,60 @@ test('koszty energii: przycisk „Z panelu Energia HA” pozostaje aktywny przy 
   assert.match(settingsHtml, /data-act="cost-stat" data-key="grid" data-val="" aria-pressed="true"/);
   assert.match(settingsHtml, /data-act="cost-stat" data-key="home" data-val="none" aria-pressed="true"/);
 });
+
+// #359 (dalej): okres co miesiąc i własny przycisk „Wyczyść daty” (Wyczyść w kalendarzu iOS nie czyści pola)
+test('#359: billing period repeats every month and dates can be cleared', () => {
+  const hass = makeHass({language:'en', entities:[{id:'sensor.grid_kwh', name:'Grid', state:'100', attrs:{unit_of_measurement:'kWh'}}]});
+  hass.config.currency = 'BGN';
+  const c = cardWith(hass, {energy_page:{}});
+  c.queue = c.toast = () => {};
+  c.$ = () => null;
+  let settingsHtml = '';
+  c.setHTML = (sel, html) => { if (sel === '#energy-cost-settings') settingsHtml = html; };
+  const form = obj => ({has:k => Object.hasOwn(obj, k), get:k => obj[k]});
+  const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const now = new Date(), today = ymd(now);
+  // okres sprzed trzech miesięcy: 15 – 14 następnego miesiąca
+  const s = ymd(new Date(now.getFullYear(), now.getMonth() - 3, 15)), e = ymd(new Date(now.getFullYear(), now.getMonth() - 2, 14));
+  c.saveEnergyCostConfig(form({price:'0.25', bill_start:s, bill_end:e, bill_repeat:'on'}));
+  const cfg = c.energyCostConfig();
+  assert.equal(cfg.bill_repeat, true);
+  assert.ok(cfg.bill_start <= today && today <= cfg.bill_end, `${cfg.bill_start}..${cfg.bill_end} covers ${today}`);
+  assert.match(cfg.bill_start, /-15$/);
+  assert.match(cfg.bill_end, /-14$/);
+  // formularz pokazuje zapisane daty, a nie przesunięte
+  c.renderEnergyCosts(c.config.energy_page);
+  assert.match(settingsHtml, new RegExp(`name="bill_start" type="date" value="${s}"`));
+  assert.match(settingsHtml, /name="bill_repeat" checked/);
+  assert.match(settingsHtml, /data-act="cost-bill-clear"/);
+  // zapis bez zaznaczenia wyłącza powtarzanie; inny zapis (tylko cena) go nie rusza
+  c.saveEnergyCostConfig(form({price:'0.25', bill_start:s, bill_end:e}));
+  assert.equal(c.energyCostConfig().bill_start, s);
+  assert.equal(c.energyCostConfig().bill_repeat, false);
+  // tylko początek + co miesiąc: koniec to dzień przed tym samym dniem następnego miesiąca
+  c.saveEnergyCostConfig(form({bill_start:s, bill_end:'', bill_repeat:'on'}));
+  c.saveEnergyCostConfig(form({price:'0.3'}));
+  const open = c.energyCostConfig();
+  assert.equal(open.bill_repeat, true);
+  assert.ok(open.bill_start <= today && today <= open.bill_end);
+  assert.match(open.bill_end, /-14$/);
+  // „Wyczyść daty” wraca do miesiąca kalendarzowego
+  c.click({preventDefault(){}, stopPropagation(){}, target:{closest:sel => sel === 'button' ? {dataset:{act:'cost-bill-clear'}, closest:() => null} : null}});
+  const cleared = c.energyCostConfig();
+  assert.equal(cleared.bill_start, '');
+  assert.equal(cleared.bill_end, '');
+  assert.equal(cleared.bill_repeat, false);
+  c.renderEnergyCosts(c.config.energy_page);
+  assert.doesNotMatch(settingsHtml, /data-act="cost-bill-clear"/);
+});
+
+test('#359: monthly roll keeps the day and fits short months', async () => {
+  const {readFileSync} = await import('node:fs');
+  const src = readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  const code = src.match(/const billYmd[^]*?\n};\n/)[0];
+  const billRoll = new Function(`${code}; return billRoll;`)();
+  assert.deepEqual(billRoll('2026-01-31','2026-02-27','2026-03-05'), {start:'2026-02-28', end:'2026-03-27'});
+  assert.deepEqual(billRoll('2026-01-15','2026-02-14','2026-02-10'), {start:'2026-01-15', end:'2026-02-14'});
+  assert.deepEqual(billRoll('2026-11-15','','2026-12-21'), {start:'2026-12-15', end:'2027-01-14'});
+  assert.deepEqual(billRoll('2026-12-01','2026-12-31','2027-02-10'), {start:'2027-02-01', end:'2027-02-28'});
+});

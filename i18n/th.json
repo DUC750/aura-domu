@@ -1889,7 +1889,9 @@
     "Udział PV": "สัดส่วนโซลาร์",
     "Jasność od 1 do 100%": "ความสว่าง 1 ถึง 100%",
     "Podaj jasność od 1 do 100%.": "ป้อนความสว่าง 1 ถึง 100%",
-    "Najwyżej {n} poziomów.": "ไม่เกิน {n} ระดับ"
+    "Najwyżej {n} poziomów.": "ไม่เกิน {n} ระดับ",
+    "Powtarzaj co miesiąc": "ทำซ้ำทุกเดือน",
+    "Wyczyść daty": "ล้างวันที่"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

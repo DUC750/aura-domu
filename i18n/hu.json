@@ -1889,7 +1889,9 @@
     "Udział PV": "Napelem aránya",
     "Jasność od 1 do 100%": "Fényerő 1 és 100% között",
     "Podaj jasność od 1 do 100%.": "Adj meg 1 és 100% közötti fényerőt.",
-    "Najwyżej {n} poziomów.": "Legfeljebb {n} szint."
+    "Najwyżej {n} poziomów.": "Legfeljebb {n} szint.",
+    "Powtarzaj co miesiąc": "Ismétlés minden hónapban",
+    "Wyczyść daty": "Dátumok törlése"
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

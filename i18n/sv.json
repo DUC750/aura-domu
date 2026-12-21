@@ -1854,7 +1854,9 @@
     "Udział PV": "Solandel",
     "Jasność od 1 do 100%": "Ljusstyrka från 1 till 100 %",
     "Podaj jasność od 1 do 100%.": "Ange en ljusstyrka från 1 till 100 %.",
-    "Najwyżej {n} poziomów.": "Högst {n} nivåer."
+    "Najwyżej {n} poziomów.": "Högst {n} nivåer.",
+    "Powtarzaj co miesiąc": "Upprepa varje månad",
+    "Wyczyść daty": "Rensa datum"
   },
   "countries": {
     "Australia": "Australien",

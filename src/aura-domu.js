@@ -353,6 +353,7 @@ button.state-chip{cursor:pointer;font:inherit;font-size:11px;min-height:28px}
 .energy-cost-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;align-items:end;margin:12px 0}
 .energy-cost-form label{display:grid;gap:5px;min-width:0}
 .energy-cost-form input{width:100%;box-sizing:border-box}
+.energy-cost-form .bill-repeat{display:flex;align-items:center;gap:8px}.energy-cost-form .bill-repeat input{width:auto;margin:0}
 #energy-cost-settings{margin:14px 0}
 #energy-cost-results .device-rows b{overflow-wrap:anywhere}
 .energy-pick{display:flex;align-items:center;gap:8px;font-size:13px;padding:3px 0}
@@ -1918,7 +1919,7 @@ const signalScenes = `
 let LANG = 'pl';
 const EN = {
   'Języki':'Languages',
-  'Początek okresu rozliczeniowego':'Billing period start','Koniec okresu rozliczeniowego':'Billing period end','Sprawdź daty okresu rozliczeniowego.':'Check the billing period dates.','Okres rozliczeniowy: {d}':'Billing period: {d}','Zużycie domu w okresie':'Home consumption in period','Koszt prądu w okresie':'Electricity cost in period','Średni dzienny koszt w okresie':'Average daily cost in period',
+  'Początek okresu rozliczeniowego':'Billing period start','Koniec okresu rozliczeniowego':'Billing period end','Sprawdź daty okresu rozliczeniowego.':'Check the billing period dates.','Okres rozliczeniowy: {d}':'Billing period: {d}','Powtarzaj co miesiąc':'Repeat every month','Wyczyść daty':'Clear dates','Zużycie domu w okresie':'Home consumption in period','Koszt prądu w okresie':'Electricity cost in period','Średni dzienny koszt w okresie':'Average daily cost in period',
   'Bardzo tanio':'Very cheap','Bardzo drogo':'Very expensive','Trend':'Trend','Mocno spada':'Falling fast','Spada':'Falling','Stabilnie':'Stable','Rośnie':'Rising','Mocno rośnie':'Rising fast',
   'Zainstaluj':'Install',
   'Zainstalowany':'Installed',
@@ -4106,6 +4107,16 @@ const costCurrency = value => {
   return unit === '£' ? 'GBP' : unit === '€' ? 'EUR' : /^zł$/i.test(unit) ? 'PLN' : /^(?!XXX$)[A-Z]{3}$/.test(unit) ? unit : null;
 };
 const costStat = value => typeof value === 'string' && /^[a-z0-9_]+[.:][a-z0-9_.:-]+$/i.test(value.trim()) ? value.trim() : null;
+// #359: okres rozliczeniowy „co miesiąc” – po końcu okresu oba dni przesuwają się o pełne miesiące (dzień z zapisu, przycięty do długości miesiąca)
+const billYmd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const billAddMonths = (day,k) => { const [y,m,d] = day.split('-').map(Number); return billYmd(new Date(y,m - 1 + k,Math.min(d,new Date(y,m + k,0).getDate()))); };
+const billRoll = (start,end,today) => {
+  if (!start) return {start,end};
+  const endOf = k => end ? billAddMonths(end,k) : (d => billYmd(new Date(d.getFullYear(),d.getMonth(),d.getDate() - 1)))(new Date(`${billAddMonths(start,k + 1)}T00:00:00`));
+  let k = 0;
+  while (endOf(k) < today && k < 1200) k++;
+  return k ? {start:billAddMonths(start,k),end:endOf(k)} : {start,end:end || endOf(0)};
+};
 // Kopia ekranu obejmuje tylko ustawienia, bez pamięci podręcznej i danych konta.
 const screenOptions = {
   theme:['auto','light','dark'], lang:langCodes(), nav:['top','side','bottom'], 'nav-style':['standard','icons'], anim:['on','idle','off'],
@@ -13098,8 +13109,23 @@ class AuraDomu extends HTMLElement {
       devices:isObj(raw.devices) ? raw.devices : {},
       // początek naliczania po resecie (ms); przyszła albo zła wartość jest pomijana
       since:Number.isFinite(Number(local?.since)) && Number(local.since) > 0 && Number(local.since) <= Date.now() ? Number(local.since) : null,
-      bill_start:/^\d{4}-\d{2}-\d{2}$/.test(local?.bill_start || '') ? local.bill_start : '',
-      bill_end:/^\d{4}-\d{2}-\d{2}$/.test(local?.bill_end || '') ? local.bill_end : ''};
+      ...this.billPeriod(local)};
+  }
+  billPeriod(local) {
+    const day = k => /^\d{4}-\d{2}-\d{2}$/.test(local?.[k] || '') ? local[k] : '';
+    const start = day('bill_start'), end = day('bill_end'), repeat = local?.bill_repeat === true && Boolean(start);
+    const now = repeat ? billRoll(start,end,billYmd(new Date())) : {start,end};
+    // bill_start/bill_end: okres liczony teraz; *_set: daty zapisane w formularzu
+    return {bill_start:now.start,bill_end:now.end,bill_start_set:start,bill_end_set:end,bill_repeat:repeat};
+  }
+  clearBillPeriod() {
+    let cur = null;
+    try { cur = JSON.parse(localStorage.getItem('aura-domu:energy-costs') || 'null'); } catch {}
+    const next = {...(isObj(cur) ? cur : {})};
+    delete next.bill_start; delete next.bill_end; delete next.bill_repeat;
+    try { localStorage.setItem('aura-domu:energy-costs',JSON.stringify(next)); this.energyCostData = null; } catch { this.toast(T('Nie udało się zapisać ustawień kosztów.')); return; }
+    this.toast(T('Zapisano ustawienia kosztów.'));
+    this.queue();
   }
   // reset: zapisujemy tylko chwilę startu, a koszty i zużycie od tej chwili liczy HA ze swoich statystyk
   setCostSince(value) {
@@ -13136,12 +13162,13 @@ class AuraDomu extends HTMLElement {
       return;
     }
     const dateOk = d => !d || /^\d{4}-\d{2}-\d{2}$/.test(d);
+    const repeat = data.has('bill_start') ? data.has('bill_repeat') : isObj(saved) && saved.bill_repeat === true;
     if (!dateOk(input.bill_start) || !dateOk(input.bill_end) || (input.bill_start && input.bill_end && input.bill_end < input.bill_start)) {
       this.toast(T('Sprawdź daty okresu rozliczeniowego.'));
       return;
     }
     try {
-      localStorage.setItem('aura-domu:energy-costs',JSON.stringify({price,currency,...Object.fromEntries(fields.map(key=>[key,input[key] === 'none' ? '' : input[key] || null])),...(input.bill_start ? {bill_start:input.bill_start} : {}),...(input.bill_end ? {bill_end:input.bill_end} : {}),...(isObj(saved) && saved.since ? {since:saved.since} : {})}));
+      localStorage.setItem('aura-domu:energy-costs',JSON.stringify({price,currency,...Object.fromEntries(fields.map(key=>[key,input[key] === 'none' ? '' : input[key] || null])),...(input.bill_start ? {bill_start:input.bill_start} : {}),...(input.bill_end ? {bill_end:input.bill_end} : {}),...(repeat && input.bill_start ? {bill_repeat:true} : {}),...(isObj(saved) && saved.since ? {since:saved.since} : {})}));
       this.energyCostData = null;
     } catch {
       this.toast(T('Nie udało się zapisać ustawień kosztów.'));
@@ -13339,7 +13366,7 @@ class AuraDomu extends HTMLElement {
       this.setHTML('#energy-cost-results','');
       return;
     }
-    const input = (key,label,type = 'text',attrs = '')=>`<label>${T(label)}<input class="ed-input" name="${key}" type="${type}" value="${escapeHTML(plan.cfg[key] ?? '')}" ${attrs}></label>`;
+    const input = (key,label,type = 'text',attrs = '')=>`<label>${T(label)}<input class="ed-input" name="${key}" type="${type}" value="${escapeHTML(plan.cfg[`${key}_set`] ?? plan.cfg[key] ?? '')}" ${attrs}></label>`;
     // statystyki z listy (bez wpisywania identyfikatorów): Automatycznie / Brak / wykryte liczniki
     const cand = this.costCandidates(), haGrid = this.energyGridCosts().length > 0;
     const pickStat = (key,label,list) => {
@@ -13362,6 +13389,8 @@ class AuraDomu extends HTMLElement {
       ${pickStat('cost','Statystyka narastającego kosztu',cand.money)}
       ${input('bill_start','Początek okresu rozliczeniowego','date')}
       ${input('bill_end','Koniec okresu rozliczeniowego','date')}
+      <label class="bill-repeat"><input type="checkbox" name="bill_repeat"${plan.cfg.bill_repeat ? ' checked' : ''}>${T('Powtarzaj co miesiąc')}</label>
+      ${plan.cfg.bill_start_set || plan.cfg.bill_end_set ? `<button class="preset" type="button" data-act="cost-bill-clear">${T('Wyczyść daty')}</button>` : ''}
       <button class="preset" type="submit">${T('Zapisz')}</button></form>
       <small>${T('Stała cena daje szacunek. Do taryf dynamicznych użyj statystyki kosztu z HA.')}</small>
       <div class="cost-reset"><p class="note-line">${escapeHTML(plan.cfg.since ? T('Liczone od: {d}',{d:`${this.f1Day(plan.cfg.since)} ${this.time(plan.cfg.since)}`}) : T('Liczone od początku dnia i miesiąca.'))}</p>
@@ -19308,6 +19337,7 @@ class AuraDomu extends HTMLElement {
       else { this.lockArm = null; clearTimeout(this.lockArmTimer); this.setCostSince(Date.now()); }
     }
     if (act === 'cost-reset-undo') this.setCostSince(null);
+    if (act === 'cost-bill-clear') this.clearBillPeriod();
     if (act === 'rate-unit' && ['rate_pln','rate_gbp','rate_eur'].includes(button.dataset.key) && ['major','minor','auto'].includes(button.dataset.val)) {
       this.setPrefs(p=>{ p.energy[button.dataset.key] = button.dataset.val; });
     }

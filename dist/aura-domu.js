@@ -353,6 +353,7 @@ button.state-chip{cursor:pointer;font:inherit;font-size:11px;min-height:28px}
 .energy-cost-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;align-items:end;margin:12px 0}
 .energy-cost-form label{display:grid;gap:5px;min-width:0}
 .energy-cost-form input{width:100%;box-sizing:border-box}
+.energy-cost-form .bill-repeat{display:flex;align-items:center;gap:8px}.energy-cost-form .bill-repeat input{width:auto;margin:0}
 #energy-cost-settings{margin:14px 0}
 #energy-cost-results .device-rows b{overflow-wrap:anywhere}
 .energy-pick{display:flex;align-items:center;gap:8px;font-size:13px;padding:3px 0}
@@ -1918,7 +1919,7 @@ const signalScenes = `
 let LANG = 'pl';
 const EN = {
   'Języki':'Languages',
-  'Początek okresu rozliczeniowego':'Billing period start','Koniec okresu rozliczeniowego':'Billing period end','Sprawdź daty okresu rozliczeniowego.':'Check the billing period dates.','Okres rozliczeniowy: {d}':'Billing period: {d}','Zużycie domu w okresie':'Home consumption in period','Koszt prądu w okresie':'Electricity cost in period','Średni dzienny koszt w okresie':'Average daily cost in period',
+  'Początek okresu rozliczeniowego':'Billing period start','Koniec okresu rozliczeniowego':'Billing period end','Sprawdź daty okresu rozliczeniowego.':'Check the billing period dates.','Okres rozliczeniowy: {d}':'Billing period: {d}','Powtarzaj co miesiąc':'Repeat every month','Wyczyść daty':'Clear dates','Zużycie domu w okresie':'Home consumption in period','Koszt prądu w okresie':'Electricity cost in period','Średni dzienny koszt w okresie':'Average daily cost in period',
   'Bardzo tanio':'Very cheap','Bardzo drogo':'Very expensive','Trend':'Trend','Mocno spada':'Falling fast','Spada':'Falling','Stabilnie':'Stable','Rośnie':'Rising','Mocno rośnie':'Rising fast',
   'Zainstaluj':'Install',
   'Zainstalowany':'Installed',
@@ -2395,7 +2396,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-54c9c381f104d85d.json","checksum":"54c9c381f104d85d9a2d8846a0a431175488cdaa4d52fb07735fd2bea8102406"},{"code":"cs","name":"Čeština","filename":"language-cs-360bff420ac8f338.json","checksum":"360bff420ac8f338c76f6909e165f1191f0d2ac4bcf1f00b35c55a925e1b2392"},{"code":"da","name":"Dansk","filename":"language-da-c7f24e7d41c503c0.json","checksum":"c7f24e7d41c503c07b830982b68521945d00ec5a864475c36963a6e955cc705c"},{"code":"de","name":"Deutsch","filename":"language-de-d65eda4f725b5c5f.json","checksum":"d65eda4f725b5c5f55dcdaefd03b7bdefc65eebded75c2c3a81157b0f3b6481e"},{"code":"el","name":"Ελληνικά","filename":"language-el-fdbeea56ec578bdc.json","checksum":"fdbeea56ec578bdc14d6bccf8cf6b2fd754df357cfc1ebf7119f65a453b90897"},{"code":"es","name":"Español","filename":"language-es-9eb05917811ab64f.json","checksum":"9eb05917811ab64fac1b6aa522880e4b19831495280932019d54ef4015249513"},{"code":"fr","name":"Français","filename":"language-fr-7efd8f8397a575b3.json","checksum":"7efd8f8397a575b367e301dff82f38eebda1cca58367a7027fd5c2ea5839e073"},{"code":"hu","name":"Magyar","filename":"language-hu-afdf5adb54d253db.json","checksum":"afdf5adb54d253db3972e9a36fd3c5373c87fac212d06d306d03b62419ed167d"},{"code":"it","name":"Italiano","filename":"language-it-c50afcb2fa972f06.json","checksum":"c50afcb2fa972f06f5ded1c7f16e729f961101feb9e5d540c1fc519db8a7d701"},{"code":"nl","name":"Nederlands","filename":"language-nl-a68d6216060c9b49.json","checksum":"a68d6216060c9b493d325749b2ddfe5d9eced2d14e97ec2200abc9fda1cf8f12"},{"code":"pt","name":"Português","filename":"language-pt-4d7b9f7abc9ab220.json","checksum":"4d7b9f7abc9ab220b7dd2e017e57673cefc67063061a1c258c1798360a4c5358"},{"code":"ro","name":"Română","filename":"language-ro-17e6f8ef811884fc.json","checksum":"17e6f8ef811884fc3df78e5e3280060ba52980c467360244dcfc9bce5f86cc6e"},{"code":"ru","name":"Русский","filename":"language-ru-bedd75190a0b394c.json","checksum":"bedd75190a0b394ce7b55c7f70689449c699b02b7380e0f75510bf2e8172a8bd"},{"code":"sk","name":"Slovenčina","filename":"language-sk-c3385db41edae5cf.json","checksum":"c3385db41edae5cf8f5b35c25a621487ac73a9202e85e3d665eb2da72a8dc3cc"},{"code":"sv","name":"Svenska","filename":"language-sv-56172c53c5134fd0.json","checksum":"56172c53c5134fd08744f4b7a591bcceefaedaa6df76935c7896e19f12f1725b"},{"code":"th","name":"ไทย","filename":"language-th-70776cc332ad5e1c.json","checksum":"70776cc332ad5e1c3776393df00cb193d69b6bd8c10fe1c8fcd084507b93dc21"},{"code":"uk","name":"Українська","filename":"language-uk-7f6be51ff4f9567e.json","checksum":"7f6be51ff4f9567e9b5c1beb72b9aa4bce1b53804a37f3809b9b413f31f23bfb"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-eacb02420e520fd8.json","checksum":"eacb02420e520fd8120b1b7f0fff43239b04667d4109bef6f183e162800c04ca"},{"code":"cs","name":"Čeština","filename":"language-cs-b026c6ff0d418d5f.json","checksum":"b026c6ff0d418d5fdfe9293e3f8ef13ecd1c1ebbddc2142507d1d4f0bfbac1c4"},{"code":"da","name":"Dansk","filename":"language-da-cf405f4ceac74713.json","checksum":"cf405f4ceac74713951a7cfc1582ae6c179ac84ddfd886ad9f919996249c7f45"},{"code":"de","name":"Deutsch","filename":"language-de-bd341eba5f1a9dcd.json","checksum":"bd341eba5f1a9dcd176eb19a0e1d9da94aa5a2b180fc2d38e0c8030f71569784"},{"code":"el","name":"Ελληνικά","filename":"language-el-ad18e6be103069fb.json","checksum":"ad18e6be103069fbafc5a2f332642ec77e1e214b0e1546508c6f8ec344d7b00b"},{"code":"es","name":"Español","filename":"language-es-8ef72d07af77831a.json","checksum":"8ef72d07af77831aeca17e38c82657c06bd7517930cfb96f345d7dba7f4b3787"},{"code":"fr","name":"Français","filename":"language-fr-2dc8dd77f53022db.json","checksum":"2dc8dd77f53022db00f8efb2e7e7f29ee15a1261768c0503c47759414b297519"},{"code":"hu","name":"Magyar","filename":"language-hu-dff37d6bebe3ed9b.json","checksum":"dff37d6bebe3ed9bc63d8cb036a7d041dee38b2110d93d2571a61a4528e066a2"},{"code":"it","name":"Italiano","filename":"language-it-7c970e89cabbf4c8.json","checksum":"7c970e89cabbf4c81122995613c5117e544a3b82e5b4adb32c04ddfd580b4433"},{"code":"nl","name":"Nederlands","filename":"language-nl-c43c53777bae724f.json","checksum":"c43c53777bae724f31a0d2f473786713e459441a6f2bb7d15f4cc90f358afb11"},{"code":"pt","name":"Português","filename":"language-pt-e91f803aee13afc7.json","checksum":"e91f803aee13afc72321520e40228423ae6af27f36d62ec8551e3e21496e256d"},{"code":"ro","name":"Română","filename":"language-ro-28582236630f0636.json","checksum":"28582236630f06368070317b1ec4a15abbc4add4f397ce8f4a68a3a226b9de7b"},{"code":"ru","name":"Русский","filename":"language-ru-bd926f02c8724050.json","checksum":"bd926f02c8724050d7bd7b78357203a62ae36c2a7588984e49c737399458a8c7"},{"code":"sk","name":"Slovenčina","filename":"language-sk-dca6acc3ba6ffbbf.json","checksum":"dca6acc3ba6ffbbf885a9f7f67cdf781c1c7dd3f87c1e19dfb3f8255f8c12b74"},{"code":"sv","name":"Svenska","filename":"language-sv-c7c584d8f1e0e1a5.json","checksum":"c7c584d8f1e0e1a5f850cc61a69a4e9e54e40539d9379f6999d13db149e365f2"},{"code":"th","name":"ไทย","filename":"language-th-db8a99a2e00266f0.json","checksum":"db8a99a2e00266f0eca914862f9273eaeb0bebb98d07a75d7623e52c9da347f9"},{"code":"uk","name":"Українська","filename":"language-uk-f8ddebc491125d43.json","checksum":"f8ddebc491125d43d6282692477f8332a8847b8f8128635a34129ec2248d952e"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -4107,6 +4108,16 @@ const costCurrency = value => {
   return unit === '£' ? 'GBP' : unit === '€' ? 'EUR' : /^zł$/i.test(unit) ? 'PLN' : /^(?!XXX$)[A-Z]{3}$/.test(unit) ? unit : null;
 };
 const costStat = value => typeof value === 'string' && /^[a-z0-9_]+[.:][a-z0-9_.:-]+$/i.test(value.trim()) ? value.trim() : null;
+// #359: okres rozliczeniowy „co miesiąc” – po końcu okresu oba dni przesuwają się o pełne miesiące (dzień z zapisu, przycięty do długości miesiąca)
+const billYmd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const billAddMonths = (day,k) => { const [y,m,d] = day.split('-').map(Number); return billYmd(new Date(y,m - 1 + k,Math.min(d,new Date(y,m + k,0).getDate()))); };
+const billRoll = (start,end,today) => {
+  if (!start) return {start,end};
+  const endOf = k => end ? billAddMonths(end,k) : (d => billYmd(new Date(d.getFullYear(),d.getMonth(),d.getDate() - 1)))(new Date(`${billAddMonths(start,k + 1)}T00:00:00`));
+  let k = 0;
+  while (endOf(k) < today && k < 1200) k++;
+  return k ? {start:billAddMonths(start,k),end:endOf(k)} : {start,end:end || endOf(0)};
+};
 // Kopia ekranu obejmuje tylko ustawienia, bez pamięci podręcznej i danych konta.
 const screenOptions = {
   theme:['auto','light','dark'], lang:langCodes(), nav:['top','side','bottom'], 'nav-style':['standard','icons'], anim:['on','idle','off'],
@@ -13099,8 +13110,23 @@ class AuraDomu extends HTMLElement {
       devices:isObj(raw.devices) ? raw.devices : {},
       // początek naliczania po resecie (ms); przyszła albo zła wartość jest pomijana
       since:Number.isFinite(Number(local?.since)) && Number(local.since) > 0 && Number(local.since) <= Date.now() ? Number(local.since) : null,
-      bill_start:/^\d{4}-\d{2}-\d{2}$/.test(local?.bill_start || '') ? local.bill_start : '',
-      bill_end:/^\d{4}-\d{2}-\d{2}$/.test(local?.bill_end || '') ? local.bill_end : ''};
+      ...this.billPeriod(local)};
+  }
+  billPeriod(local) {
+    const day = k => /^\d{4}-\d{2}-\d{2}$/.test(local?.[k] || '') ? local[k] : '';
+    const start = day('bill_start'), end = day('bill_end'), repeat = local?.bill_repeat === true && Boolean(start);
+    const now = repeat ? billRoll(start,end,billYmd(new Date())) : {start,end};
+    // bill_start/bill_end: okres liczony teraz; *_set: daty zapisane w formularzu
+    return {bill_start:now.start,bill_end:now.end,bill_start_set:start,bill_end_set:end,bill_repeat:repeat};
+  }
+  clearBillPeriod() {
+    let cur = null;
+    try { cur = JSON.parse(localStorage.getItem('aura-domu:energy-costs') || 'null'); } catch {}
+    const next = {...(isObj(cur) ? cur : {})};
+    delete next.bill_start; delete next.bill_end; delete next.bill_repeat;
+    try { localStorage.setItem('aura-domu:energy-costs',JSON.stringify(next)); this.energyCostData = null; } catch { this.toast(T('Nie udało się zapisać ustawień kosztów.')); return; }
+    this.toast(T('Zapisano ustawienia kosztów.'));
+    this.queue();
   }
   // reset: zapisujemy tylko chwilę startu, a koszty i zużycie od tej chwili liczy HA ze swoich statystyk
   setCostSince(value) {
@@ -13137,12 +13163,13 @@ class AuraDomu extends HTMLElement {
       return;
     }
     const dateOk = d => !d || /^\d{4}-\d{2}-\d{2}$/.test(d);
+    const repeat = data.has('bill_start') ? data.has('bill_repeat') : isObj(saved) && saved.bill_repeat === true;
     if (!dateOk(input.bill_start) || !dateOk(input.bill_end) || (input.bill_start && input.bill_end && input.bill_end < input.bill_start)) {
       this.toast(T('Sprawdź daty okresu rozliczeniowego.'));
       return;
     }
     try {
-      localStorage.setItem('aura-domu:energy-costs',JSON.stringify({price,currency,...Object.fromEntries(fields.map(key=>[key,input[key] === 'none' ? '' : input[key] || null])),...(input.bill_start ? {bill_start:input.bill_start} : {}),...(input.bill_end ? {bill_end:input.bill_end} : {}),...(isObj(saved) && saved.since ? {since:saved.since} : {})}));
+      localStorage.setItem('aura-domu:energy-costs',JSON.stringify({price,currency,...Object.fromEntries(fields.map(key=>[key,input[key] === 'none' ? '' : input[key] || null])),...(input.bill_start ? {bill_start:input.bill_start} : {}),...(input.bill_end ? {bill_end:input.bill_end} : {}),...(repeat && input.bill_start ? {bill_repeat:true} : {}),...(isObj(saved) && saved.since ? {since:saved.since} : {})}));
       this.energyCostData = null;
     } catch {
       this.toast(T('Nie udało się zapisać ustawień kosztów.'));
@@ -13340,7 +13367,7 @@ class AuraDomu extends HTMLElement {
       this.setHTML('#energy-cost-results','');
       return;
     }
-    const input = (key,label,type = 'text',attrs = '')=>`<label>${T(label)}<input class="ed-input" name="${key}" type="${type}" value="${escapeHTML(plan.cfg[key] ?? '')}" ${attrs}></label>`;
+    const input = (key,label,type = 'text',attrs = '')=>`<label>${T(label)}<input class="ed-input" name="${key}" type="${type}" value="${escapeHTML(plan.cfg[`${key}_set`] ?? plan.cfg[key] ?? '')}" ${attrs}></label>`;
     // statystyki z listy (bez wpisywania identyfikatorów): Automatycznie / Brak / wykryte liczniki
     const cand = this.costCandidates(), haGrid = this.energyGridCosts().length > 0;
     const pickStat = (key,label,list) => {
@@ -13363,6 +13390,8 @@ class AuraDomu extends HTMLElement {
       ${pickStat('cost','Statystyka narastającego kosztu',cand.money)}
       ${input('bill_start','Początek okresu rozliczeniowego','date')}
       ${input('bill_end','Koniec okresu rozliczeniowego','date')}
+      <label class="bill-repeat"><input type="checkbox" name="bill_repeat"${plan.cfg.bill_repeat ? ' checked' : ''}>${T('Powtarzaj co miesiąc')}</label>
+      ${plan.cfg.bill_start_set || plan.cfg.bill_end_set ? `<button class="preset" type="button" data-act="cost-bill-clear">${T('Wyczyść daty')}</button>` : ''}
       <button class="preset" type="submit">${T('Zapisz')}</button></form>
       <small>${T('Stała cena daje szacunek. Do taryf dynamicznych użyj statystyki kosztu z HA.')}</small>
       <div class="cost-reset"><p class="note-line">${escapeHTML(plan.cfg.since ? T('Liczone od: {d}',{d:`${this.f1Day(plan.cfg.since)} ${this.time(plan.cfg.since)}`}) : T('Liczone od początku dnia i miesiąca.'))}</p>
@@ -19309,6 +19338,7 @@ class AuraDomu extends HTMLElement {
       else { this.lockArm = null; clearTimeout(this.lockArmTimer); this.setCostSince(Date.now()); }
     }
     if (act === 'cost-reset-undo') this.setCostSince(null);
+    if (act === 'cost-bill-clear') this.clearBillPeriod();
     if (act === 'rate-unit' && ['rate_pln','rate_gbp','rate_eur'].includes(button.dataset.key) && ['major','minor','auto'].includes(button.dataset.val)) {
       this.setPrefs(p=>{ p.energy[button.dataset.key] = button.dataset.val; });
     }

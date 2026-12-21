@@ -1889,7 +1889,9 @@
     "Udział PV": "Zonaandeel",
     "Jasność od 1 do 100%": "Helderheid van 1 tot 100%",
     "Podaj jasność od 1 do 100%.": "Voer een helderheid van 1 tot 100% in.",
-    "Najwyżej {n} poziomów.": "Maximaal {n} niveaus."
+    "Najwyżej {n} poziomów.": "Maximaal {n} niveaus.",
+    "Powtarzaj co miesiąc": "Elke maand herhalen",
+    "Wyczyść daty": "Datums wissen"
   },
   "demo": {
     "Sufit": "Plafondlamp",

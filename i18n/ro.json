@@ -1890,7 +1890,9 @@
     "Udział PV": "Pondere PV",
     "Jasność od 1 do 100%": "Luminozitate de la 1 la 100%",
     "Podaj jasność od 1 do 100%.": "Introdu o luminozitate de la 1 la 100%.",
-    "Najwyżej {n} poziomów.": "Cel mult {n} niveluri."
+    "Najwyżej {n} poziomów.": "Cel mult {n} niveluri.",
+    "Powtarzaj co miesiąc": "Repetă în fiecare lună",
+    "Wyczyść daty": "Șterge datele"
   },
   "demo": {
     "Sufit": "Plafonieră",

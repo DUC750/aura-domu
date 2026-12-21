@@ -1889,7 +1889,9 @@
     "Udział PV": "Solandel",
     "Jasność od 1 do 100%": "Lysstyrke fra 1 til 100 %",
     "Podaj jasność od 1 do 100%.": "Angiv en lysstyrke fra 1 til 100 %.",
-    "Najwyżej {n} poziomów.": "Højst {n} niveauer."
+    "Najwyżej {n} poziomów.": "Højst {n} niveauer.",
+    "Powtarzaj co miesiąc": "Gentag hver måned",
+    "Wyczyść daty": "Ryd datoer"
   },
   "demo": {
     "Sufit": "Loftlys",
