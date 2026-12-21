@@ -619,6 +619,11 @@
       "vacuum-rows-380.test.mjs",
       "vacuum-card-338.test.mjs",
       "settings-folds.test.mjs"
+    ],
+    "0.19.94 (billing period every month and Clear dates #359, Bulgarian PR #381)": [
+      "energy-costs-period-359.test.mjs",
+      "i18n.test.mjs",
+      "language-assets.test.mjs"
     ]
   },
   "translationKeys": [

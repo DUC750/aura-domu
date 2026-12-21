@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.94
+
+- PL: **Okres rozliczeniowy co miesiąc (#359):** w *Energia → Ustawienia kosztów energii* jest pole *Powtarzaj co miesiąc*. Po końcu okresu Aura sama przesuwa obie daty o miesiąc (np. 15.11–14.12 → 15.12–14.01), więc nie trzeba ich zmieniać co miesiąc. Nowy przycisk *Wyczyść daty* usuwa daty na każdym urządzeniu, także w aplikacji HA na iOS, gdzie przycisk kalendarza nie czyścił pola.
+- EN: **Billing period every month (#359):** *Energy → Energy cost settings* has a *Repeat every month* option. After the period ends, Aura moves both dates on by a month (for example 15.11–14.12 → 15.12–14.01), so you no longer change them by hand. A new *Clear dates* button removes the dates on every device, also in the HA app on iOS, where the calendar's Clear button did not empty the field.
+- PL: **Bułgarski:** poprawione nazwy zużycia w okresie rozliczeniowym.
+- EN: **Bulgarian:** improved wording for consumption in the billing period.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.93
 
 - PL: **Liczniki dzienne w Ustawieniach (#354):** w *Ustawienia → Energia → Liczniki dzienne* wybierasz z listy czujniki do kafelków *Prąd dziś* i *Gaz dziś* (zużycie, koszt, opłata stała, stawka gazu; np. z Octopus Energy). Nie trzeba panelu Energia w HA ani YAML. Kafelek *Gaz dziś* pokazuje też opłatę stałą za gaz. Klucze YAML `energy_page` działają dalej, a wybór w Ustawieniach wygrywa.
