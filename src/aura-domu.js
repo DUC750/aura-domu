@@ -136,7 +136,10 @@ button svg{flex:none}
 .top{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:12px}
 /* górne menu przyklejone pod nagłówkiem HA; po przewinięciu robi się niższe, z przezroczystym tłem i cieniem */
 .top-sentinel{height:1px;margin-bottom:-1px}
-.aura[data-nav=top] .top{position:sticky;top:var(--aura-top,var(--header-height,0px));z-index:25;transition:min-height .25s,padding .25s,background .25s,box-shadow .25s}
+/* przyklejony pasek jest niższy, ale zajmuje w układzie tyle samo miejsca (--stuck-mb, liczone w setStuck): inaczej treść podjeżdżała,
+   przeglądarka przewijała stronę z powrotem, pasek się odklejał i na telefonie skakał w pętli. Wysokość bez animacji, żeby dało się ją zmierzyć od razu */
+.aura[data-nav=top] .top{position:sticky;top:var(--aura-top,var(--header-height,0px));z-index:25;transition:background .25s,box-shadow .25s}
+.aura[data-nav=top][data-stuck] .top{margin-bottom:var(--stuck-mb,12px)}
 .aura[data-nav=top][data-stuck] .top{min-height:54px;margin-left:-14px;margin-right:-14px;padding:6px 14px;border-radius:0 0 24px 24px;background:color-mix(in srgb,var(--base) 86%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 24px -18px rgba(0,0,0,.45),0 1px 0 var(--edge)}
 .aura[data-nav=top][data-stuck] .nav button{min-height:34px;padding:6px 15px}
 .cam-motion-thumb{width:48px;height:32px;object-fit:cover;border-radius:8px;flex:none;background:var(--low)}
@@ -6320,8 +6323,32 @@ class AuraDomu extends HTMLElement {
     this.root.style.setProperty('--aura-top',`${head / (this.zoomNow || 1)}px`);
     // kiosk-mode i podobne dodatki chowają pasek HA chwilę po wczytaniu — mierzymy jeszcze raz po 1,5 i 5 s
     if (!this.topRecheck) { this.topRecheck = [1500,5000].map(ms=>setTimeout(()=>{ if (this.isConnected) { this.observeTop(); this.fitHome(true); this.fitArt(); } },ms)); }
-    this.topObserver = new IntersectionObserver(([e])=>{ this.root?.toggleAttribute('data-stuck',!e.isIntersecting && e.boundingClientRect.top < head + 1); },{rootMargin:`-${head}px 0px 0px 0px`,threshold:0});
+    this.topObserver = new IntersectionObserver(([e])=>this.setStuck(!e.isIntersecting && e.boundingClientRect.top < head + 1),{rootMargin:`-${head}px 0px 0px 0px`,threshold:0});
     this.topObserver.observe(mark);
+  }
+
+  // przyklejenie górnego menu: o ile pasek zmalał, o tyle rośnie jego dolny margines, więc treść pod nim stoi w miejscu.
+  // Mierzymy położenie treści, a nie same marginesy: górny margines sekcji pod paskiem łączy się z dolnym marginesem paska
+  setStuck(on) {
+    const root = this.root, top = this.$('.top');
+    if (!root || root.hasAttribute('data-stuck') === on) return;
+    if (!on || !top) { root.toggleAttribute('data-stuck',on); return; }
+    let next = top.nextElementSibling;
+    while (next && !next.getBoundingClientRect().height) next = next.nextElementSibling;
+    const y0 = next?.getBoundingClientRect().top, zoom = this.zoomNow || 1;
+    // na tę klatkę bez scroll anchoring: przeglądarka nie „poprawia” przewinięcia po chwilowym stanie z niedokończonym marginesem
+    root.style.overflowAnchor = 'none';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>root.style.removeProperty('overflow-anchor')));
+    top.style.removeProperty('--stuck-mb');
+    root.toggleAttribute('data-stuck',true);
+    if (!next) return;
+    // dwa podejścia: drugie poprawia przypadek, gdy pierwsza zmiana zmieściła się jeszcze w marginesie sekcji
+    for (let k = 0; k < 2; k++) {
+      const gap = (y0 - next.getBoundingClientRect().top) / zoom;
+      if (Math.abs(gap) < .5) break;
+      const mb = parseFloat(getComputedStyle(top).marginBottom) || 0;
+      top.style.setProperty('--stuck-mb',`${Math.max(0,mb + gap)}px`);
+    }
   }
 
   $(selector) { return this.shadowRoot.querySelector(selector); }
