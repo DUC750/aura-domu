@@ -656,6 +656,16 @@
       "orb-assist-289.test.mjs",
       "i18n.test.mjs",
       "language-assets.test.mjs"
+    ],
+    "0.19.100 (heating plan: manual edits safe #396, real hours #400; doorbell camera PR #399, Eufy bell; smooth tabs and sticky menu PR #402; gate and garage icons PR #395)": [
+      "heating-rooms.test.mjs",
+      "doorbell-camera.test.mjs",
+      "enter-viewport.test.mjs",
+      "sticky-top.test.mjs",
+      "settings-folds.test.mjs",
+      "gate-garage-icons.test.mjs",
+      "i18n.test.mjs",
+      "language-assets.test.mjs"
     ]
   },
   "translationKeys": [

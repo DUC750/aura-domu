@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.19.100
+
+- PL: **Plan ogrzewania: ręczne zmiany są bezpieczne (#396):** gdy ktoś zmienił automatyzację planu w Home Assistant, Aura już jej po cichu nie nadpisuje. Kafelek o tym mówi, a zapis i usunięcie planu najpierw pytają. Błędy Home Assistant są widoczne i niczego nie kasują po drodze.
+- EN: **Heating plan: manual edits are safe (#396):** if someone changed the plan automation in Home Assistant, Aura no longer replaces it silently. The tile says so, and saving or deleting the plan asks first. Home Assistant errors are shown and nothing is removed halfway.
+- PL: **Plan ogrzewania: widać prawdziwe godziny (#400):** gdy okresy „Ciepło” się łączą, okno od razu to mówi, a kafelek pokazuje godziny, które dostaje Home Assistant. Okres do 00:00 daje się zapisać.
+- EN: **Heating plan: shows the real hours (#400):** when Warm periods join together, the window says so at once and the tile shows the hours Home Assistant gets. A period ending at 00:00 can be saved.
+- PL: **Kamera po dzwonku (PR #399):** wygaszacz nie zatrzymuje już obrazu na żywo, a kamera otwarta później ręcznie nie zamyka się sama po 3 minutach.
+- EN: **Doorbell camera (PR #399):** the screensaver no longer stops the live picture, and a camera you open by hand later no longer closes by itself after 3 minutes.
+- PL: **Dzwonki Eufy:** naciśnięcie dzwonka („Ringing”) otwiera kamerę, a wyciszenie (Snooze) nie jest już brane za dzwonek.
+- EN: **Eufy doorbells:** pressing the bell ("Ringing") opens the camera, and Snooze is no longer taken for a ring.
+- PL: **Płynniejsze zakładki i spokojne górne menu (PR #402):** kafelki pojawiają się płynniej, zwłaszcza na telefonie, a treść nie skacze, gdy górne menu się przykleja.
+- EN: **Smoother tabs and a steady top menu (PR #402):** tiles appear more smoothly, especially on phones, and the content no longer jumps when the top menu sticks.
+- PL: **Ikony Brama i Garaż (PR #395):** do wyboru dla urządzeń, wirtualnych urządzeń i własnych kafelków.
+- EN: **Gate and Garage icons (PR #395):** available for devices, virtual devices and your own tiles.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.99
 
 - PL: **Głos kuli: pytanie uzupełniające (PR #394):** gdy odpowiedź jest jeszcze na ekranie, ponowne przytrzymanie kuli od razu słucha następnego pytania. Gdy kula słucha, myśli albo mówi, przytrzymanie nadal ją zatrzymuje.
