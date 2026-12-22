@@ -1914,7 +1914,8 @@
     "Kamera": "กล้อง",
     "Dodaj godziny": "เพิ่มช่วงเวลา",
     "Usuń godziny": "ลบช่วงเวลา",
-    "Jak wszystkie: {r}": "เหมือนทุกห้อง: {r}"
+    "Jak wszystkie: {r}": "เหมือนทุกห้อง: {r}",
+    "Wirtualne urządzenie: {n}": "อุปกรณ์เสมือน: {n}"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

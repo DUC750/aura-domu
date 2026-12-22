@@ -1914,7 +1914,8 @@
     "Kamera": "Caméra",
     "Dodaj godziny": "Ajouter des horaires",
     "Usuń godziny": "Supprimer les horaires",
-    "Jak wszystkie: {r}": "Comme toutes : {r}"
+    "Jak wszystkie: {r}": "Comme toutes : {r}",
+    "Wirtualne urządzenie: {n}": "Appareil virtuel : {n}"
   },
   "demo": {
     "Sufit": "Plafonnier",

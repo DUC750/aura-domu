@@ -1914,7 +1914,8 @@
     "Kamera": "Kamera",
     "Dodaj godziny": "Időszak hozzáadása",
     "Usuń godziny": "Időszak törlése",
-    "Jak wszystkie: {r}": "Mint minden szoba: {r}"
+    "Jak wszystkie: {r}": "Mint minden szoba: {r}",
+    "Wirtualne urządzenie: {n}": "Virtuális eszköz: {n}"
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

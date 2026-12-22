@@ -1914,7 +1914,8 @@
     "Kamera": "Cámara",
     "Dodaj godziny": "Añadir horas",
     "Usuń godziny": "Quitar horas",
-    "Jak wszystkie: {r}": "Como todas las habitaciones: {r}"
+    "Jak wszystkie: {r}": "Como todas las habitaciones: {r}",
+    "Wirtualne urządzenie: {n}": "Dispositivo virtual: {n}"
   },
   "demo": {
     "Sufit": "Luz del techo",

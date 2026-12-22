@@ -1879,7 +1879,8 @@
     "Kamera": "Kamera",
     "Dodaj godziny": "Lägg till tider",
     "Usuń godziny": "Ta bort tider",
-    "Jak wszystkie: {r}": "Som alla rum: {r}"
+    "Jak wszystkie: {r}": "Som alla rum: {r}",
+    "Wirtualne urządzenie: {n}": "Virtuell enhet: {n}"
   },
   "countries": {
     "Australia": "Australien",

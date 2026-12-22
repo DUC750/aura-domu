@@ -1914,7 +1914,8 @@
     "Kamera": "Kamera",
     "Dodaj godziny": "Zeiten hinzufügen",
     "Usuń godziny": "Zeiten entfernen",
-    "Jak wszystkie: {r}": "Wie alle Räume: {r}"
+    "Jak wszystkie: {r}": "Wie alle Räume: {r}",
+    "Wirtualne urządzenie: {n}": "Virtuelles Gerät: {n}"
   },
   "demo": {
     "Sufit": "Deckenlicht",

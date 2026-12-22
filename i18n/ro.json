@@ -1915,7 +1915,8 @@
     "Kamera": "Cameră",
     "Dodaj godziny": "Adaugă ore",
     "Usuń godziny": "Elimină orele",
-    "Jak wszystkie: {r}": "Ca toate: {r}"
+    "Jak wszystkie: {r}": "Ca toate: {r}",
+    "Wirtualne urządzenie: {n}": "Dispozitiv virtual: {n}"
   },
   "demo": {
     "Sufit": "Plafonieră",

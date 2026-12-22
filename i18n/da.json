@@ -1914,7 +1914,8 @@
     "Kamera": "Kamera",
     "Dodaj godziny": "Tilføj tider",
     "Usuń godziny": "Fjern tider",
-    "Jak wszystkie: {r}": "Som alle rum: {r}"
+    "Jak wszystkie: {r}": "Som alle rum: {r}",
+    "Wirtualne urządzenie: {n}": "Virtuel enhed: {n}"
   },
   "demo": {
     "Sufit": "Loftlys",

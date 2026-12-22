@@ -1917,7 +1917,8 @@
     "Kamera": "Камера",
     "Dodaj godziny": "Добавить часы",
     "Usuń godziny": "Удалить часы",
-    "Jak wszystkie: {r}": "Как все: {r}"
+    "Jak wszystkie: {r}": "Как все: {r}",
+    "Wirtualne urządzenie: {n}": "Виртуальное устройство: {n}"
   },
   "demo": {
     "Sufit": "Потолочный свет",

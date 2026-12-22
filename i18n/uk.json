@@ -1918,7 +1918,8 @@
     "Kamera": "Камера",
     "Dodaj godziny": "Додати години",
     "Usuń godziny": "Видалити години",
-    "Jak wszystkie: {r}": "Як усі кімнати: {r}"
+    "Jak wszystkie: {r}": "Як усі кімнати: {r}",
+    "Wirtualne urządzenie: {n}": "Віртуальний пристрій: {n}"
   },
   "demo": {
     "Sufit": "Стельове світло",

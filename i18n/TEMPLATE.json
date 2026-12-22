@@ -27,6 +27,7 @@
     "Dodaj godziny": "Add hours",
     "Usuń godziny": "Remove hours",
     "Jak wszystkie: {r}": "Like all rooms: {r}",
+    "Wirtualne urządzenie: {n}": "Virtual device: {n}",
     "Główny termostat": "Main thermostat",
     "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "The thermostat that switches the boiler on. The boiler tile, run time and heat calls use its data.",
     "Rekuperator": "Ventilation unit",

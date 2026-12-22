@@ -1920,6 +1920,7 @@ let LANG = 'pl';
 const EN = {
   // #388
   'Kamera po dzwonku':'Doorbell camera','Po naciśnięciu dzwonka otwiera się podgląd kamery na żywo, na każdej zakładce. Okno zamyka się samo po 3 minutach.':'When the doorbell is pressed, the live camera view opens on every tab. The window closes by itself after 3 minutes.','Kamera':'Camera','Dodaj godziny':'Add hours','Usuń godziny':'Remove hours','Jak wszystkie: {r}':'Like all rooms: {r}',
+  'Wirtualne urządzenie: {n}':'Virtual device: {n}',
   'Główny termostat':'Main thermostat','Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.':'The thermostat that switches the boiler on. The boiler tile, run time and heat calls use its data.',
   // #385: rekuperator
   'Rekuperator':'Ventilation unit','Tryb':'Mode','Bieg':'Fan speed','Nieobecność':'Away','Wolniej':'Slower','Szybciej':'Faster','Wymień filtr':'Replace the filter',
@@ -4117,6 +4118,8 @@ const QUICK_ICONS = [['spark','Scena'],['light','Światło'],['sofa','Relaks'],[
 const DEVICE_ICONS = [...QUICK_ICONS,['sensor','Czujnik'],['water','Woda'],['door','Drzwi'],['lock','Zamek'],['plug','Gniazdko'],['bolt','Energia'],['tv','Telewizor'],['speaker','Głośnik'],['car','Samochód'],['battery','Bateria'],['wind','Wiatr'],['fire','Ogień'],['kitchen','Gotowanie'],['bath','Kąpiel'],['wash','Pranie'],['clock','Zegar'],['calendar','Kalendarz'],['shield','Ochrona'],['person','Osoba'],['rain','Deszcz']];
 const VIRTUAL_DEVICE = Symbol('virtual device');
 const VIRTUAL_DEVICE_LIMIT = 40, VIRTUAL_ROW_LIMIT = 12, VIRTUAL_NAME_LIMIT = 60;
+// #391: przedrostek kafelka wirtualnego urządzenia na liście kafelków zakładki
+const VIRTUAL_TILE = 'virtual.';
 const virtualIdOk = id => typeof id === 'string' && /^virtual:[a-f0-9]{32}$/.test(id);
 const virtualEntityOk = id => typeof id === 'string' && id.length <= 255 && ENTITY_REF.test(id) && !id.includes('#');
 const virtualTextOk = text => typeof text === 'string' && text.length <= VIRTUAL_NAME_LIMIT && !/[\u0000-\u001f]/.test(text);
@@ -4811,6 +4814,12 @@ class AuraDomu extends HTMLElement {
   resolveTabGroup(tab,baseItems,{includeAdd = false} = {}) {
     const tc = this.tabCustom(tab), items = [...baseItems];
     if (includeAdd) for (const id of tc.add) {
+      // #391: wirtualne urządzenie dodane na zakładkę (Dom, Energia…): ta sama karta co w pokoju; usunięte urządzenie znika
+      if (id.startsWith(VIRTUAL_TILE)) {
+        const vid = this.virtualTileId(id), def = vid && this.virtualTileDef(vid);
+        if (def) items.push({key:`ent:${id}`,label:def.name,html:this.deviceCard({...def,[VIRTUAL_DEVICE]:vid}),on:true,canShow:true,custom:true});
+        continue;
+      }
       if (this.sharedArea('entities') && this.row(id)?.hidden || this.sharedArea('people')?.hidden?.includes(id)) continue;
       if (tab === 'home' && this.sharedArea('home') && (!this._hass?.states?.[id] || this.row(id)?.hidden || !this.row(id))) continue;
       if (tab === 'climate' && this.climateFans().has(id)) continue;
@@ -6885,6 +6894,8 @@ class AuraDomu extends HTMLElement {
       const rows = this.getModel().rows.filter(r=>!r.hidden && !taken.has(r.id))
         .sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,1500);
       const opts = this.pickerList(rows,r=>[r.roomName && r.roomName !== T('Bez pokoju') ? this.displayText(r.roomName) : '',r.id].filter(Boolean).join(' · '));
+      // #391: wirtualne urządzenia na zakładkach wbudowanych (własne zakładki i wspólny Dom mają własną listę kafelków)
+      if (this.virtualTileTab(id)) opts.unshift(...this.virtualTileList().filter(([key])=>!taken.has(key)).map(([key,def])=>[key,T('Wirtualne urządzenie: {n}',{n:def.name})]));
       if (SPECIAL_TILE_CREATION_ENABLED && this.specialPageMatches(id) && (!OWN_TABS.includes(id) || this.ownTabs()[id])) {
         const types = specialTileTypes().filter(def=>def.editor && (OWN_TABS.includes(id) || def.anyTab) && (!def.editor.available || def.editor.available(this)));
         opts.unshift(...types.map(def=>['special:' + def.type,def.editor.title]));
@@ -8517,6 +8528,12 @@ class AuraDomu extends HTMLElement {
   virtualDashboardKey() {
     return Array.isArray(this.config?.rooms) ? null : virtualStorage.key();
   }
+  // #391: kafelek wirtualnego urządzenia na zakładce: na liście `add` jako `virtual.<32 hex>` (lista przyjmuje tylko
+  // identyfikatory w kształcie encji; HA nie ma domeny `virtual`, więc nie myli się z żadną encją)
+  virtualTileId(key) { const id = typeof key === 'string' && key.startsWith(VIRTUAL_TILE) ? `virtual:${key.slice(VIRTUAL_TILE.length)}` : ''; return virtualIdOk(id) ? id : ''; }
+  virtualTileDef(vid) { return !Array.isArray(this.config?.rooms) && this.virtualStorageKey === this.virtualDashboardKey() ? this.virtualDefinitions?.[vid] || null : null; }
+  virtualTileList() { return Object.keys(this.virtualDefinitions || {}).map(vid=>[`${VIRTUAL_TILE}${vid.slice(8)}`,this.virtualTileDef(vid)]).filter(([,def])=>def).sort((a,b)=>collator.compare(a[1].name,b[1].name)); }
+  virtualTileTab(tab) { return TAB_CUSTOM_KEYS.includes(tab) && !OWN_TABS.includes(tab) && !(tab === 'home' && this.sharedArea('home')); }
   canManageVirtual() {
     return Boolean(this.virtualDashboardKey() && this.virtualStorageKey === this.virtualDashboardKey() &&
       this.virtualStorageStatus === 'ready' && this._hass?.user?.is_admin === true && this._hass.connected !== false &&

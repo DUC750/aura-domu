@@ -1914,7 +1914,8 @@
     "Kamera": "Κάμερα",
     "Dodaj godziny": "Προσθήκη ωρών",
     "Usuń godziny": "Αφαίρεση ωρών",
-    "Jak wszystkie: {r}": "Όπως όλα: {r}"
+    "Jak wszystkie: {r}": "Όπως όλα: {r}",
+    "Wirtualne urządzenie: {n}": "Εικονική συσκευή: {n}"
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

@@ -1914,7 +1914,8 @@
     "Kamera": "Camera",
     "Dodaj godziny": "Tijden toevoegen",
     "Usuń godziny": "Tijden verwijderen",
-    "Jak wszystkie: {r}": "Zoals alle kamers: {r}"
+    "Jak wszystkie: {r}": "Zoals alle kamers: {r}",
+    "Wirtualne urządzenie: {n}": "Virtueel apparaat: {n}"
   },
   "demo": {
     "Sufit": "Plafondlamp",

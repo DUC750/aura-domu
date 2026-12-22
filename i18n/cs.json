@@ -1918,7 +1918,8 @@
     "Kamera": "Kamera",
     "Dodaj godziny": "Přidat hodiny",
     "Usuń godziny": "Odebrat hodiny",
-    "Jak wszystkie: {r}": "Jako všechny: {r}"
+    "Jak wszystkie: {r}": "Jako všechny: {r}",
+    "Wirtualne urządzenie: {n}": "Virtuální zařízení: {n}"
   },
   "demo": {
     "Sufit": "Stropní světlo",

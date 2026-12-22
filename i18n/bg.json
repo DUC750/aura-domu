@@ -1914,7 +1914,8 @@
     "Kamera": "Камера",
     "Dodaj godziny": "Добави часове",
     "Usuń godziny": "Премахни часове",
-    "Jak wszystkie: {r}": "Като всички стаи: {r}"
+    "Jak wszystkie: {r}": "Като всички стаи: {r}",
+    "Wirtualne urządzenie: {n}": "Виртуално устройство: {n}"
   },
   "demo": {
     "Sufit": "Таван",

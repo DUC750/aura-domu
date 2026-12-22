@@ -1914,7 +1914,8 @@
     "Kamera": "Telecamera",
     "Dodaj godziny": "Aggiungi orari",
     "Usuń godziny": "Rimuovi orari",
-    "Jak wszystkie: {r}": "Come tutte: {r}"
+    "Jak wszystkie: {r}": "Come tutte: {r}",
+    "Wirtualne urządzenie: {n}": "Dispositivo virtuale: {n}"
   },
   "demo": {
     "Sufit": "Plafoniera",
