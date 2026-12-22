@@ -66,3 +66,13 @@ test('styl: wysokość menu i jego margines zmieniają się razem; padding bez a
   assert.doesNotMatch(sticky, /padding \./);
   assert.match(css, /@media\(max-width:600px\)\{\.aura\[data-nav=top\] \.top\{transition:background \.25s,box-shadow \.25s\}\}/);
 });
+
+test('styl: przyklejone menu nie zmienia rozmiaru zakładek ani ich położenia w poziomie', () => {
+  const {run} = loadCard();
+  const css = run('AURA_CSS');
+  // mniejsze przyciski po przyklejeniu przesuwały całe menu (zgłoszenie: „zmienia się rozmiar elementów w menu”)
+  assert.doesNotMatch(css, /\[data-stuck\] \.nav button\{/);
+  // margines -14 px równoważy odstęp 14 px, więc zakładki zostają w tym samym miejscu (także na telefonie)
+  assert.match(css, /\.aura\[data-nav=top\]\[data-stuck\] \.top\{min-height:54px;margin-left:-14px;margin-right:-14px;padding:4px 14px;/);
+  assert.match(css, /\.aura\[data-nav=top\]\[data-stuck\] \.top\{min-height:0;padding:6px 14px\}/);
+});
