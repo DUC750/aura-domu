@@ -1386,7 +1386,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .heat-foot .tile{min-height:130px;justify-content:flex-start}
 #heat-pump .ui-pref{min-width:0}.tile.heatpump{margin-top:17px;min-height:0}.heatpump .device-rows{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));column-gap:28px}.heatpump .device-rows .warn b{color:var(--warn)}.heatpump .device-rows .bad b{color:var(--bad)}
 .heat-foot.no-gas{grid-template-columns:1.6fr 1fr}.heat-foot.rooms-foot{grid-template-columns:1fr 1.6fr}.heat-foot.rooms-foot.no-gas{grid-template-columns:1fr}
-.heat-foot.custom{grid-template-columns:var(--foot)}.heat-foot.rooms-foot{grid-template-columns:1fr 1.6fr 1.2fr}.heat-foot.rooms-foot.no-gas{grid-template-columns:1.6fr 1.2fr}.plan-tile .card-body{gap:6px}.plan-tile .mini{align-self:flex-start;margin-top:6px}.heat-plan{margin-top:17px}.heat-plan .tile{min-height:0}.heat-plan .card-body{gap:6px}.heat-plan .mini{align-self:flex-start;margin-top:6px}.hp-form{display:grid;gap:12px;margin:8px 0 4px}.hp-times{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hp-times+.hp-times{margin-top:8px}.hp-times:has(.hp-slot-del){grid-template-columns:1fr 1fr auto;align-items:end}.hp-slot-del{min-width:40px;justify-content:center}.hp-slot-add{justify-self:start;align-self:flex-start;margin-top:8px}.hp-rooms{display:grid;gap:10px}.hp-room{padding:10px 12px;border-radius:16px;background:var(--low);box-shadow:var(--sunken-sm)}.hp-room > small{color:var(--muted);font-size:12px}.hp-room .ac-row b{color:var(--ink)}
+.heat-foot.custom{grid-template-columns:var(--foot)}.heat-foot.rooms-foot{grid-template-columns:1fr 1.6fr 1.2fr}.heat-foot.rooms-foot.no-gas{grid-template-columns:1.6fr 1.2fr}.plan-tile .card-body{gap:6px}.plan-tile .mini{align-self:flex-start;margin-top:6px}.heat-plan{margin-top:17px}.heat-plan .tile{min-height:0}.heat-plan .card-body{gap:6px}.heat-plan .mini{align-self:flex-start;margin-top:6px}.hp-form{display:grid;gap:12px;margin:8px 0 4px}.hp-times{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hp-slot{display:grid;gap:8px;min-width:0}.hp-slot+.hp-slot{margin-top:4px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--muted) 14%,transparent)}.hp-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.hp-days .mini{justify-content:center;min-width:0;min-height:40px;padding:0 2px;overflow:hidden}.hp-days .mini[aria-pressed=false]{color:var(--muted)}.hp-tools{display:flex;justify-content:space-between;gap:8px}.hp-tools .mini{min-height:40px}.hp-slot-del{min-width:40px;justify-content:center}.hp-slot-add{justify-self:start;align-self:flex-start;margin-top:8px}.hp-rooms{display:grid;gap:10px}.hp-room{padding:10px 12px;border-radius:16px;background:var(--low);box-shadow:var(--sunken-sm)}.hp-room > small{color:var(--muted);font-size:12px}.hp-room .ac-row b{color:var(--ink)}
 .tile.heat-link{flex-direction:row;align-items:center;gap:12px;width:100%;min-height:0;margin-top:15px;padding:14px 18px;color:var(--ink);text-align:left;font-size:13.5px}.tile.heat-link svg{width:20px;height:20px;color:var(--hot);flex:none}.heat-link span:first-of-type{flex:1}.heat-link-go{color:var(--muted);font-size:18px}
 .preset.arm{outline:2px dashed var(--accent);outline-offset:2px}.person-ava{overflow:hidden;font-weight:600;font-size:14px;color:var(--accent)}.person-ava img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.entity[data-away=true] .person-ava{opacity:.55;filter:grayscale(1)}.rooms-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}.floor-sum{font-size:12px;color:var(--muted);font-weight:450}.tile.ac-tile{grid-column:span 2}.ac-panel{display:grid;gap:12px;width:100%;margin-top:4px}.ac-modes{display:flex;flex-wrap:wrap;gap:8px}.ac-modes .preset{padding:8px 12px;font-size:12.5px}.ac-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}.ac-step{display:flex;align-items:center;gap:8px}.ac-step b{min-width:104px;text-align:center;color:var(--ink);font-weight:550}.ac-step .round{width:32px;height:32px}.ac-presets{display:flex;flex-wrap:wrap;gap:6px}.ac-head{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}.overview[data-n='5'],.overview[data-n='6']{grid-template-columns:repeat(3,minmax(0,1fr))}.blind-art{width:100%;max-width:200px;margin:2px auto;align-self:center;color:var(--ink);user-select:none}.blind-casing{position:relative;z-index:2;height:12px;margin:0 2px;border-radius:6px;background:linear-gradient(180deg,color-mix(in srgb,var(--high) 85%,var(--base)),color-mix(in srgb,var(--ink) 10%,var(--low)));border:1px solid color-mix(in srgb,var(--ink) 18%,var(--edge));box-shadow:0 3px 6px color-mix(in srgb,var(--ink) 14%,transparent)}.blind-well{position:relative;height:86px;margin:-5px 10px 0;border-radius:0 0 13px 13px;background:var(--concave);box-shadow:inset 2.5px 3px 7px color-mix(in srgb,var(--ink) 18%,transparent),inset -2px -2px 5px color-mix(in srgb,var(--high) 65%,transparent);border:1px solid color-mix(in srgb,var(--ink) 18%,var(--edge));border-top:0;overflow:hidden}.blind-glass{position:absolute;inset:0;background:linear-gradient(170deg,color-mix(in srgb,#6a9ee0 26%,transparent),color-mix(in srgb,#6a9ee0 8%,transparent))}.blind-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 88%,color-mix(in srgb,var(--hot) 34%,transparent),transparent 72%);opacity:var(--open-glow,.4);transition:opacity .2s ease}.blind-well svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.blind-well .sheen{fill:color-mix(in srgb,var(--high) 58%,transparent)}.blind-well .horizon{stroke:color-mix(in srgb,var(--ink) 26%,transparent)}.blind-shutter{position:absolute;top:0;left:0;right:0;height:var(--drop,0%);background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 10%,var(--high)),color-mix(in srgb,var(--ink) 19%,var(--low)));box-shadow:0 4px 10px color-mix(in srgb,var(--ink) 22%,transparent);border-radius:0 0 9px 9px;border-bottom:1.5px solid color-mix(in srgb,var(--ink) 28%,var(--edge));overflow:hidden;transition:height .2s ease}.blind-slats{position:absolute;inset:4px 6px 8px;background:repeating-linear-gradient(180deg,color-mix(in srgb,var(--high) 35%,transparent) 0 4.5px,color-mix(in srgb,var(--ink) 28%,transparent) 4.5px 6px,transparent 6px 7.5px);opacity:.9}.blind-shutter.unsure .blind-slats{mask-image:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 10px);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 10px)}.tile.blind.moving .blind-slats{animation:pipe 1.2s linear infinite}.blind-bar{position:absolute;left:0;right:0;bottom:0;height:6px;border-radius:0 0 9px 9px;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 14%,var(--high)),color-mix(in srgb,var(--ink) 24%,var(--low)));border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}.blind-bead{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--drop,0%) + 3px);width:24px;height:4px;border-radius:99px;background:var(--hot);box-shadow:0 0 8px color-mix(in srgb,var(--hot) 55%,transparent)}.tile.blind:not(.active) .blind-bead{background:color-mix(in srgb,var(--ink) 45%,transparent);box-shadow:none}.blind-sill{position:relative;z-index:2;height:6px;margin:2px 4px 0;border-radius:99px;background:linear-gradient(180deg,color-mix(in srgb,var(--high) 85%,var(--base)),color-mix(in srgb,var(--ink) 12%,var(--low)));border:1px solid color-mix(in srgb,var(--ink) 18%,var(--edge));box-shadow:0 2px 5px color-mix(in srgb,var(--ink) 14%,transparent)}.blind-ctl{display:flex;align-items:center;gap:8px;width:100%}.air{display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:15px}.air-hero{justify-content:center;gap:8px}.air-hero .label{white-space:nowrap}.air-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--aq);box-shadow:0 0 0 5px color-mix(in srgb,var(--aq) 18%,transparent);margin-right:10px;vertical-align:middle}.air-rows{display:grid;gap:10px;align-content:center}.air-row{display:grid;grid-template-columns:64px 1fr 92px;align-items:center;gap:12px;font-size:12.5px}.air-row b{font-weight:550}.air-row small{color:var(--muted);text-align:right}.pollen .air-row{grid-template-columns:96px 1fr 132px}.air.solo{grid-template-columns:1fr}.pollen-hint{margin:0;font-size:13px;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}.air-bar{height:6px;border-radius:6px;background:var(--low);box-shadow:var(--sunken-sm);overflow:hidden}.air-bar i{display:block;height:100%;border-radius:inherit;background:var(--aq)}@media(max-width:700px){.air{grid-template-columns:1fr}}.blind-art .slat.unsure{stroke-dasharray:4 4}.tile.blind.off .blind-art{opacity:.4}.cover-pos{flex:1;min-width:0;height:36px;margin:0;padding:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;touch-action:pan-y;--fill:calc(var(--pos,50) * 1%)}
 .cover-pos::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--hot) var(--fill),transparent var(--fill)),var(--low);box-shadow:var(--sunken-sm)}
@@ -2154,7 +2154,7 @@ const EN = {
   'Harmonogram':'Schedule','Oszczędnie':'Save','Dogrzej':'Heat up','Harmonogram: termostaty wracają do swoich harmonogramów.':'Schedule: the thermostats return to their own schedules.','Ciepło: wszystkie pokoje {b}°.':'Warm: all rooms {b}°.','Oszczędnie: wszystkie pokoje {b}°.':'Save: all rooms {b}°.','Dogrzej: wszystkie pokoje o {b}° cieplej niż teraz, bez automatycznego powrotu.':'Heat up: every room {b}° warmer than now, no automatic return.','Za chwilę wszystkie pokoje dostaną {t}°.':'All rooms get {t}° in a moment.','Przyciski ustawiają od razu wszystkie pokoje. Plus i minus zmieniają temperaturę we wszystkich pokojach naraz.':'The buttons set every room at once. Plus and minus change the temperature in all rooms together.','Wszystkie pokoje: {t}°':'All rooms: {t}°',
   'Te godziny się łączą. Ciepło będzie: {r}.':'These hours join together. Warm will be: {r}.','Automatyzację planu ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.':'The plan automation was changed in Home Assistant. Saving from Aura will replace those changes.','Automatyzację planu ktoś zmienił w Home Assistant. Usunięcie planu skasuje ją razem z tymi zmianami.':'The plan automation was changed in Home Assistant. Deleting the plan removes it together with those changes.','Lista termostatów się zmieniła, ale automatyzację planu ktoś zmienił w Home Assistant, więc Aura jej nie rusza. Zapisz plan w Aurze, aby ją zastąpić.':'The list of thermostats changed, but the plan automation was edited in Home Assistant, so Aura leaves it alone. Save the plan in Aura to replace it.','Zastąp zmiany':'Replace changes','Usuń mimo to':'Delete anyway','Nie udało się usunąć planu w Home Assistant.':'Could not delete the plan in Home Assistant.','Nie udało się zaktualizować planu w Home Assistant.':'Could not update the plan in Home Assistant.','Plan zapisany, ale w Home Assistant został zbędny Harmonogram pokoju.':'Plan saved, but an unused room Schedule was left in Home Assistant.',
   'Aura plan ogrzewania':'Aura heating plan','Utworzone w Aura domu (Ogrzewanie → Plan ogrzewania). Zmieniaj tam, tu zmiany zostaną nadpisane.':'Created by Aura domu (Heating → Heating plan). Change it there; edits here will be overwritten.','Godziny „od” i „do” muszą się różnić.':'The two times must be different.','Plan ogrzewania zapisany':'Heating plan saved','Nie udało się zapisać planu w Home Assistant.':'Could not save the plan in Home Assistant.','Plan ogrzewania usunięty':'Heating plan deleted','Plan ogrzewania':'Heating plan','Ustaw plan':'Set up a plan','Brak planu':'No plan','Np. w nocy oszczędnie, rano znów ciepło. Przełącza Home Assistant, także gdy panel jest zamknięty.':'For example save at night and warm again in the morning. Home Assistant switches, even when the dashboard is closed.','Ustawić może tylko administrator HA.':'Only an HA administrator can set it up.','{a}: Ciepło {w}°, poza tym Oszczędnie {s}°':'{a}: Warm {w}°, otherwise Save {s}°','Ustawiony na innym koncie HA':'Set up in another HA account','Wstrzymany':'Paused','Teraz Ciepło · od {t} Oszczędnie':'Now Warm · Save from {t}','Teraz Ciepło':'Now Warm','Teraz Oszczędnie · od {t} Ciepło':'Now Save · Warm from {t}','Teraz Oszczędnie':'Now Save','Zmień plan':'Change plan','Aura zapisze w Home Assistant pomocnika „Harmonogram” i automatyzację „Aura plan ogrzewania”. Przełączają termostaty także przy zamkniętym panelu. Ręczna zmiana na termostacie obowiązuje do następnej godziny z planu.':'Aura saves a “Schedule” helper and an automation “Aura heating plan” in Home Assistant. They switch the thermostats even when the dashboard is closed. A manual change on a thermostat lasts until the next time in the plan.','Usuń plan':'Delete plan','Wstrzymaj plan':'Pause plan','Włącz plan':'Turn plan on','Nie udało się przełączyć planu.':'Could not switch the plan.','Ciepło od':'Warm from','Oszczędnie od':'Save from',
-  'Własne godziny: {r}':'Own times: {r}','Jak wszystkie: {a}–{b}':'Like all rooms: {a}–{b}','Codziennie. Każdy pokój może mieć własne godziny.':'Every day. Each room can have its own times.','Jak wszystkie':'Like all rooms','Własne godziny':'Own times',
+  'Własne godziny: {r}':'Own times: {r}','Jak wszystkie: {a}–{b}':'Like all rooms: {a}–{b}','Wybierz godziny i dni. Każdy pokój może mieć własne.':'Choose times and days. Each room can have its own.','Dni tygodnia':'Days of the week','Wybierz dni tygodnia.':'Choose the days of the week.','Ciepło będzie: {r}.':'Warm will be: {r}.','Godziny w Harmonogramie ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.':'The times in the Schedule helper were changed in Home Assistant. Saving from Aura will replace those changes.','Godziny w Harmonogramie ktoś zmienił w Home Assistant. Usunięcie planu skasuje je razem z tymi zmianami.':'The times in the Schedule helper were changed in Home Assistant. Deleting the plan removes them together with those changes.','Godziny w Harmonogramie ktoś zmienił w Home Assistant. Tu widać godziny z Home Assistant.':'The times in the Schedule helper were changed in Home Assistant. The times shown here come from Home Assistant.','Jak wszystkie':'Like all rooms','Własne godziny':'Own times',
   'Termostaty ogrzewania: {n} · sterowanie w zakładce {t}':'Heating thermostats: {n} · control them in the {t} tab',
   'żaden':'none',
   'Pozostałe pomieszczenia':'Other rooms',
@@ -2423,7 +2423,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-b31491c67c720394.json","checksum":"b31491c67c720394c04e06df8ca0e97c238f073bb83291c31bdfd89876c62384"},{"code":"cs","name":"Čeština","filename":"language-cs-ccd68aef4daa0880.json","checksum":"ccd68aef4daa08806ef339b90e3e5f80b12ee329fa62591fce808e8827405f85"},{"code":"da","name":"Dansk","filename":"language-da-9979ba8831c159f6.json","checksum":"9979ba8831c159f62fa0a313a9a28a320b13984e4df8f9bb535c28ec087882ae"},{"code":"de","name":"Deutsch","filename":"language-de-86ae7ac2ac392085.json","checksum":"86ae7ac2ac392085c561cc5673e5759d38177c52834b27cab7195cf592353132"},{"code":"el","name":"Ελληνικά","filename":"language-el-03c81e22cabec6ff.json","checksum":"03c81e22cabec6ffc1570f14938e5b6dd89bd9625d8fe5b3ea59661154f1cec5"},{"code":"es","name":"Español","filename":"language-es-c93d85b9baea1342.json","checksum":"c93d85b9baea13422235dadc666926ae658658eb1904e217bf9fdcc03afc02f1"},{"code":"fr","name":"Français","filename":"language-fr-1e934c705a0660b9.json","checksum":"1e934c705a0660b9d14c53e2cfe12acf8770ccb202fb45a7f1f14ecd8d82d98b"},{"code":"hu","name":"Magyar","filename":"language-hu-c92d4da239699b4f.json","checksum":"c92d4da239699b4f148de8b975b89dc1647c468a453b8fe5f27cc3c13b070740"},{"code":"it","name":"Italiano","filename":"language-it-5356aa2da29eea0f.json","checksum":"5356aa2da29eea0ffd55492b617bdb68248619766309f1fcdda86e62de10d43b"},{"code":"nl","name":"Nederlands","filename":"language-nl-c3f544c98ba11862.json","checksum":"c3f544c98ba1186294bbcfb6aa6d50375ffeae5080a7af38b55403173928f00e"},{"code":"pt","name":"Português","filename":"language-pt-150f693374cb1470.json","checksum":"150f693374cb14706ee60fc87e3d674cdee407680f4e4ee5bafaec2b0ba64166"},{"code":"ro","name":"Română","filename":"language-ro-b49adcde224dafd2.json","checksum":"b49adcde224dafd25d51733c1b26bfd9fe5ff9f4fb0d1bf753c740cc3d6b4499"},{"code":"ru","name":"Русский","filename":"language-ru-c7531ff13fae31ae.json","checksum":"c7531ff13fae31ae98f9580fc52fd02365d2480082eea69a5a6f895a0b249cd9"},{"code":"sk","name":"Slovenčina","filename":"language-sk-589d5ca4e8111107.json","checksum":"589d5ca4e81111073208a996c4514bb8f17ddefedd51614ddc2f38a66b3acb22"},{"code":"sv","name":"Svenska","filename":"language-sv-97645c5a3cc931f3.json","checksum":"97645c5a3cc931f3f7b8424ebd93cc14c7f2246aa7d56049b5d75f79aef36be1"},{"code":"th","name":"ไทย","filename":"language-th-7aacb04ce4749ee1.json","checksum":"7aacb04ce4749ee19ca6500924dca83b159ddcb5c2ee9ada286f0882776d8b9b"},{"code":"uk","name":"Українська","filename":"language-uk-6572c0d97e456e40.json","checksum":"6572c0d97e456e40a8f798cda70235874d6c7c63fca69f27cd53fcce80e07480"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-622c8fd55bf22af3.json","checksum":"622c8fd55bf22af3ca32a9f4175330f86f772fec7c61385d7c9124a8a18bd1c5"},{"code":"cs","name":"Čeština","filename":"language-cs-2b5e2f3fbbf82825.json","checksum":"2b5e2f3fbbf828259b001891cb7622ac6dd3415ebe7957584135f2a5890293fe"},{"code":"da","name":"Dansk","filename":"language-da-2aa9ba054b095b8f.json","checksum":"2aa9ba054b095b8f5731bcabc7c46127b61d455d0122894782452d97cd9f4573"},{"code":"de","name":"Deutsch","filename":"language-de-52a007e560d0f3a7.json","checksum":"52a007e560d0f3a7cb4151789be63f571a314e76b1a7758913f7001fb48b20eb"},{"code":"el","name":"Ελληνικά","filename":"language-el-9049cefd2907307c.json","checksum":"9049cefd2907307c5263690a211ea11b6b898dd4d8531e95dc86f2f382e03cfd"},{"code":"es","name":"Español","filename":"language-es-459102b008b55ca1.json","checksum":"459102b008b55ca11a4e54f0c1739c264307eaa8cccb47d18a98e8b76fcffe1c"},{"code":"fr","name":"Français","filename":"language-fr-48222d06cd0973cf.json","checksum":"48222d06cd0973cf84b22240e00238540c1ad2e22703010002d2f7cb8ee5b301"},{"code":"hu","name":"Magyar","filename":"language-hu-8776dd12aaabf4d2.json","checksum":"8776dd12aaabf4d28f0f30617c2da36c220b458558becba2dddd66781d564adc"},{"code":"it","name":"Italiano","filename":"language-it-e521ad9985d461b8.json","checksum":"e521ad9985d461b8fa814b51c3afc92d581d936182d5aebb7d3072567c6ff126"},{"code":"nl","name":"Nederlands","filename":"language-nl-7ff16b3efa55c180.json","checksum":"7ff16b3efa55c1801710641def2b7943e0db861bdf40fa3a703ae1a8c109cf2e"},{"code":"pt","name":"Português","filename":"language-pt-cf1ac8fed97194a1.json","checksum":"cf1ac8fed97194a1a1bbb5eff0ae22ce6ffd784bcc69c8383ce42d08bb79953d"},{"code":"ro","name":"Română","filename":"language-ro-5d375be5b6a72fc4.json","checksum":"5d375be5b6a72fc49e1b63942926b5b7cabd1c7342cfdc3659afe959782e1d78"},{"code":"ru","name":"Русский","filename":"language-ru-4cf9faa48032a615.json","checksum":"4cf9faa48032a61501d88ea70696081aaa8cdeb56368a5c8465ae3af4c70aa18"},{"code":"sk","name":"Slovenčina","filename":"language-sk-975bdd1d7b66a3b8.json","checksum":"975bdd1d7b66a3b8ac5f8974690c05763b908dba6cd2e934b9274c77938c8560"},{"code":"sv","name":"Svenska","filename":"language-sv-9d214a7c1fad1d78.json","checksum":"9d214a7c1fad1d78b5806df66aca2437659ce67b30aaf467ac86c169e5ee020e"},{"code":"th","name":"ไทย","filename":"language-th-157a2f18b183070f.json","checksum":"157a2f18b183070f70ee1054193d576c53a62e2b5d0aac10c09045409ab5a417"},{"code":"uk","name":"Українська","filename":"language-uk-05bd0bf26fedb7ba.json","checksum":"05bd0bf26fedb7baf3e07c4a45d6a27aabe5d26d8ca1c069321c5eed7f278250"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -2587,8 +2587,12 @@ const DOORBELL_NOT = ['snooze','debug','motion','person','people','human','vehic
 const criticalClasses = new Set(['moisture','smoke','gas','carbon_monoxide','safety','tamper']);
 // text fields in Settings: while one has focus, Settings are not redrawn (cursor stays where the user types)
 const SETTINGS_TYPING = 'textarea, input:not([type]), input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], [data-peak-field]';
-// #393: przedziały „Ciepło” planu ogrzewania (pierwszy i dwa dodatkowe)
-const HP_SLOTS = [['from','to'],['from2','to2'],['from3','to3']];
+// #393: przedziały „Ciepło” planu ogrzewania: [od, do, dni]. Dni to cyfry 1–7 (poniedziałek–niedziela), brak pola = codziennie.
+// Siedem, żeby każdy dzień mógł mieć własne godziny; 00:00–00:00 to cała doba
+const HP_SLOTS = [['from','to','days'],...[2,3,4,5,6,7].map(n=>[`from${n}`,`to${n}`,`days${n}`])];
+const HP_DAYS = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday'];
+const HP_DAY = 1440, HP_WEEK = 7 * HP_DAY;
+const hpClock = m => `${String(Math.floor(m / 60)).padStart(2,'0')}:${String(m % 60).padStart(2,'0')}`;
 // okno kamery po dzwonku zamyka się samo po tym czasie (strumień nie leci bez końca na panelu ściennym)
 const BELL_CAMERA_MS = 180000;
 const openingClasses = new Set(['door','window','opening','garage_door']);
@@ -3838,14 +3842,29 @@ function powerIllustration() {
 }
 
 // rysunki nagłówków zakładek (ilustracje od autora, styl Aury); pogoda i F1 zostają jako SVG
-const headerImage = file => {
-  const url = new URL('./img/' + file, import.meta.url);
+const headerImage = file => assetUrl('img',file);
+const assetUrl = (dir,file) => {
+  const url = new URL(`./${dir}/${file}`, import.meta.url);
   // Marketplace/HACS install loose release assets beside the module.
   if (/^\/(?:hacsfiles|local\/community)\//.test(url.pathname)) {
     return new URL('./' + file, import.meta.url).href;
   }
   return url.href;
 };
+// #397: czcionka Inter Tight (licencja OFL) leży obok karty, bez żadnych połączeń z Google. Podział na pliki, zakresy znaków i grubości
+// takie jak wcześniej z Google, więc wygląd się nie zmienia, a przeglądarka pobiera tylko potrzebne pliki. Brak pliku = czcionka systemowa
+const fontFile = file => assetUrl('fonts',file);
+const FONT_FILES = [
+  [fontFile('font-88599e6f2f36551c.woff2'),'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB'],
+  [fontFile('font-83735bbea54cc7c4.woff2'),'U+1F00-1FFF'],
+  [fontFile('font-815c54f4279b399a.woff2'),'U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF'],
+  [fontFile('font-9bba92a871106008.woff2'),'U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F'],
+  [fontFile('font-3937173d62f23817.woff2'),'U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116'],
+  [fontFile('font-fd9beddaaec64494.woff2'),'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF'],
+  [fontFile('font-77fefe8ca19b9f69.woff2'),'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'],
+];
+const fontCSS = () => [300,400,450,500,600].flatMap(w=>FONT_FILES.map(([url,range])=>
+  `@font-face{font-family:'Inter Tight';font-style:normal;font-weight:${w};font-display:swap;src:url(${JSON.stringify(url)}) format('woff2');unicode-range:${range}}`)).join('\n');
 const SCENE_IMG = {
   covers:headerImage('header-b8d8dd4eb0caa305.webp'),
   media:headerImage('header-754bd462f19a9f4b.webp'),
@@ -4634,10 +4653,11 @@ class AuraDomu extends HTMLElement {
   }
 
   connectedCallback() {
-    if (this.config?.load_font !== false && !document.querySelector('link[data-aura-font]')) {
-      const link = Object.assign(document.createElement('link'),{rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;450;500;600&display=swap'});
-      link.dataset.auraFont = '';
-      document.head.append(link);
+    if (this.config?.load_font !== false && !document.querySelector('style[data-aura-font]')) {
+      // @font-face działa tylko w dokumencie, nie w shadow DOM karty
+      const style = Object.assign(document.createElement('style'),{textContent:fontCSS()});
+      style.dataset.auraFont = '';
+      document.head.append(style);
     }
     if (!this.root) this.mount(); else this.observeTop();
     this.startPrefs();
@@ -6277,7 +6297,7 @@ class AuraDomu extends HTMLElement {
       this.saveEnergyCostConfig(new FormData(ev.target));
     });
     this.root.addEventListener('change', ev => {
-      if (ev.target.matches('.hp-time') && /^\d\d:\d\d/.test(ev.target.value)) { const o = this.hpTarget(ev.target.dataset.room || ''); if (o && HP_SLOTS.flat().includes(ev.target.dataset.k)) { o[ev.target.dataset.k] = ev.target.value.slice(0,5); const n = [...this.$('.aura-dialog').querySelectorAll('[data-hp-note]')].find(x=>x.dataset.hpNote === (ev.target.dataset.room || '')); if (n) n.textContent = this.hpOverlap(o); } return; }
+      if (ev.target.matches('.hp-time') && /^\d\d:\d\d/.test(ev.target.value)) { const o = this.hpTarget(ev.target.dataset.room || ''); if (o && HP_SLOTS.some(([f,t])=>[f,t].includes(ev.target.dataset.k))) { o[ev.target.dataset.k] = ev.target.value.slice(0,5); const n = [...this.$('.aura-dialog').querySelectorAll('[data-hp-note]')].find(x=>x.dataset.hpNote === (ev.target.dataset.room || '')); if (n) n.textContent = this.hpNote(o); } return; }
       if (ev.target.matches('.voice-id')) { const o = this.voiceChoice(); if (o) this.setVoiceChoice({...o,v:ev.target.value.trim(),custom:true}); return; }
       if (ev.target.matches('.ed-name')) { const v = ev.target.value.trim(); this.editTilePresentation(ev.target.dataset.id,o=>{ if (v) o.name = v; else delete o.name; },true); return; }
       if (ev.target.matches('.prefs-file-in')) { void this.readPrefsFile(ev.target); return; }
@@ -17289,35 +17309,92 @@ class AuraDomu extends HTMLElement {
     const ids = [...new Set(this.heatRooms().map(r=>r.climate).filter(id=>id && this.row(id) && id !== src))].sort();
     return {src:src && this.row(src) ? src : null,ids};
   }
-  // bloki „Ciepło” na dobę; okres przez północ (np. 22:00–6:00) to dwa bloki
-  hpBlocks(from,to) {
-    const t = v => `${v}:00`;
-    if (from === to) return [];
-    if (from < to) return [{from:t(from),to:t(to)}];
-    // „do 00:00” kończy się o północy: bez pustego bloku 00:00–00:00
-    return [...(to === '00:00' ? [] : [{from:'00:00:00',to:t(to)}]),{from:t(from),to:'24:00:00'}];
+  // #393: kilka przedziałów „Ciepło” (np. 6–8 i 17–20): pierwszy w from/to/days, kolejne w from2/to2/days2…
+  // (pola ustawień pokoi muszą być proste)
+  hpSlots(o) { return this.hpParts(o).map(({a,b})=>[a,b]); }
+  hpParts(o) {
+    const ok = v => typeof v === 'string' && /^\d\d:\d\d$/.test(v);
+    return HP_SLOTS.filter(([f,t])=>ok(o?.[f]) && ok(o?.[t])).map(([f,t,d])=>({a:o[f],b:o[t],days:this.hpDays(o[d])}));
   }
-  // #393: kilka przedziałów „Ciepło” na dobę (np. 6–8 i 17–20): pierwszy w from/to, kolejne w from2/to2 i from3/to3
-  // (pola ustawień pokoi muszą być proste). Pomocnik „Harmonogram” dostaje wszystkie bloki, nakładające się są łączone
-  hpSlots(o) { return HP_SLOTS.map(([f,t])=>[o?.[f],o?.[t]]).filter(([a,b])=>typeof a === 'string' && typeof b === 'string' && /^\d\d:\d\d$/.test(a) && /^\d\d:\d\d$/.test(b)); }
-  hpPlanBlocks(o) {
-    const list = this.hpSlots(o).flatMap(([a,b])=>this.hpBlocks(a,b)).sort((x,y)=>x.from < y.from ? -1 : x.from > y.from ? 1 : 0), out = [];
-    for (const b of list) { const last = out[out.length - 1]; if (last && b.from <= last.to) { if (b.to > last.to) last.to = b.to; } else out.push({...b}); }
+  // dni przedziału jako 0–6 (poniedziałek–niedziela); plany sprzed 0.19.101 nie mają pola, czyli codziennie
+  hpDays(v) { return typeof v === 'string' ? HP_DAYS.map((_,i)=>i).filter(i=>v.includes(String(i + 1))) : HP_DAYS.map((_,i)=>i); }
+  // długość przedziału w minutach: przez północ przechodzi na następny dzień, 00:00–00:00 to cała doba, inne równe godziny nic nie znaczą
+  hpLength({a,b}) {
+    const min = v => Number(v.slice(0,2)) * 60 + Number(v.slice(3));
+    return a === b ? (a === '00:00' ? HP_DAY : 0) : (min(b) - min(a) + HP_DAY) % HP_DAY;
+  }
+  // „Ciepło” w tygodniu: [od, do) w minutach od poniedziałku 00:00, stykające się i nakładające połączone, bez przejścia przez koniec tygodnia
+  hpSpans(parts) {
+    const raw = parts.flatMap(p=>{
+      const len = this.hpLength(p), at = Number(p.a.slice(0,2)) * 60 + Number(p.a.slice(3));
+      return len ? p.days.map(d=>[d * HP_DAY + at,d * HP_DAY + at + len]) : [];
+    });
+    return this.hpJoin(raw.flatMap(([s,e])=>e > HP_WEEK ? [[s,HP_WEEK],[0,e - HP_WEEK]] : [[s,e]]));
+  }
+  hpJoin(list) {
+    const out = [];
+    for (const [s,e] of [...list].sort((x,y)=>x[0] - y[0])) { const last = out[out.length - 1]; if (last && s <= last[1]) last[1] = Math.max(last[1],e); else out.push([s,e]); }
     return out;
   }
-  hpValid(o) { const list = this.hpSlots(o); return list.length > 0 && list.every(([a,b])=>this.hpBlocks(a,b).length); }
-  // #400: godziny tak, jak dostaje je Home Assistant (nakładające się połączone); blok do północy i od północy to jeden okres
-  hpMerged(o) {
-    const list = this.hpPlanBlocks(o).map(b=>[b.from.slice(0,5),b.to.slice(0,5)]), first = list[0], last = list[list.length - 1];
-    if (list.length > 1 && first[0] === '00:00' && last[1] === '24:00') { list.shift(); last[1] = first[1]; }
-    else if (last && last[1] === '24:00' && last[0] !== '00:00') last[1] = '00:00';
+  // okres z niedzieli na poniedziałek to jeden okres
+  hpWrap(spans) {
+    const list = spans.map(x=>[...x]), last = list[list.length - 1];
+    if (list.length > 1 && list[0][0] === 0 && last[1] === HP_WEEK) last[1] += list.shift()[1];
     return list;
   }
-  hpRange(o) { return this.hpMerged(o).map(([a,b])=>`${a}–${b}`).join(', '); }
-  // #400: dodany przedział, który łączy się z innym, nic nie zmienia albo tylko wydłuża tamten: okno mówi to od razu
-  hpOverlap(o) { return this.hpValid(o) && this.hpMerged(o).length < this.hpSlots(o).length ? T('Te godziny się łączą. Ciepło będzie: {r}.',{r:this.hpRange(o)}) : ''; }
-  // dodatkowe przedziały (bez pierwszego) do kopiowania między szkicem a ustawieniami
-  hpExtra(o) { return Object.fromEntries(HP_SLOTS.slice(1).flat().filter(k=>typeof o?.[k] === 'string' && o[k]).map(k=>[k,o[k]])); }
+  // bloki pomocnika „Harmonogram” na każdy dzień; koniec doby to 24:00:00 (HA odrzuca bloki puste i nakładające się)
+  hpWeek(o) {
+    const spans = this.hpSpans(this.hpParts(o));
+    return HP_DAYS.map((_,d)=>spans.map(([s,e])=>[Math.max(s - d * HP_DAY,0),Math.min(e - d * HP_DAY,HP_DAY)]).filter(([s,e])=>s < e).map(([s,e])=>({from:`${hpClock(s)}:00`,to:`${hpClock(e)}:00`})));
+  }
+  hpValid(o) { const list = this.hpParts(o); return list.length > 0 && list.every(p=>p.days.length && this.hpLength(p)); }
+  // krótkie nazwy mieszczą się na przyciskach w telefonie: portugalskie „segunda” → „seg”, tajskie w najkrótszej postaci
+  hpDayName(d,weekday = 'short') {
+    const name = w => this.binDate(`2024-01-0${d % 7 + 1}`,{weekday:w}).replace('.','');
+    if (weekday !== 'short') return name(weekday);
+    if (loc().startsWith('th')) return name('narrow');
+    const text = name('short');
+    return loc().startsWith('pt') ? text.slice(0,3) : text;
+  }
+  // #400: godziny tak, jak dostaje je Home Assistant (połączone). Codziennie to samo: bez nazw dni; okres przez kilka dni: „pt 17:00 – niedz 12:00”
+  hpText(spans) {
+    const list = this.hpWrap(spans), byTime = new Map(), rows = [];
+    const add = (d,at,text) => { const x = byTime.get(text) || {at,days:new Set()}; x.days.add(d % 7); byTime.set(text,x); };
+    for (const [s,e] of list) {
+      const d = Math.floor(s / HP_DAY), at = s % HP_DAY, end = e % HP_DAY;
+      if (!at && !end) for (let i = d; i * HP_DAY < e; i++) add(i,0,'00:00–24:00');
+      else if (e - s < HP_DAY) add(d,at,`${hpClock(at)}–${hpClock(end)}`);
+      else rows.push({first:s,text:`${this.hpDayName(d)} ${hpClock(at)} – ${this.hpDayName(Math.floor((e - 1) / HP_DAY))} ${end ? hpClock(end) : '24:00'}`});
+    }
+    const byDays = new Map();
+    for (const [text,{at,days}] of [...byTime].sort((x,y)=>x[1].at - y[1].at)) {
+      const key = [...days].sort().join(''); if (!byDays.has(key)) byDays.set(key,{at,texts:[]}); byDays.get(key).texts.push(text);
+    }
+    if (!rows.length && byDays.size === 1 && byDays.has('0123456')) return byDays.get('0123456').texts.join(', ');
+    for (const [key,{at,texts}] of byDays) rows.push({first:Number(key[0]) * HP_DAY + at,text:`${this.hpDayList([...key].map(Number))} ${texts.join(', ')}`});
+    return rows.sort((x,y)=>x.first - y.first).map(r=>r.text).join('; ') || '—';
+  }
+  // „pon–pt”, „sob, niedz”: trzy dni z rzędu i więcej jako zakres
+  hpDayList(days) {
+    const runs = [];
+    for (const d of days) { const r = runs[runs.length - 1]; if (r && r[r.length - 1] === d - 1) r.push(d); else runs.push([d]); }
+    return runs.map(r=>r.length > 2 ? `${this.hpDayName(r[0])}–${this.hpDayName(r[r.length - 1])}` : r.map(d=>this.hpDayName(d)).join(', ')).join(', ');
+  }
+  hpRange(o) { return this.hpText(this.hpSpans(this.hpParts(o))); }
+  // #400: przedział, który łączy się z innym, nic nie zmienia albo tylko wydłuża tamten: okno mówi to od razu
+  hpOverlap(o) {
+    if (!this.hpValid(o)) return '';
+    const parts = this.hpParts(o), count = list => this.hpWrap(this.hpSpans(list)).length;
+    return count(parts) < parts.reduce((n,p)=>n + count([p]),0) ? T('Te godziny się łączą. Ciepło będzie: {r}.',{r:this.hpRange(o)}) : '';
+  }
+  // zwykły plan na co dzień nie potrzebuje podsumowania; z dniami albo całą dobą okno pokazuje, co dostanie Home Assistant
+  hpPlain(o) { return this.hpParts(o).every(p=>p.days.length === 7 && p.a !== p.b); }
+  hpNote(o) {
+    if (this.hpParts(o).some(p=>!p.days.length)) return T('Wybierz dni tygodnia.');
+    return this.hpOverlap(o) || (this.hpValid(o) && !this.hpPlain(o) ? T('Ciepło będzie: {r}.',{r:this.hpRange(o)}) : '');
+  }
+  // dni pierwszego przedziału i dodatkowe przedziały do kopiowania między szkicem a ustawieniami
+  hpExtra(o) { return Object.fromEntries(HP_SLOTS.flat().slice(2).filter(k=>typeof o?.[k] === 'string' && o[k]).map(k=>[k,o[k]])); }
   hpSlotAdd(room = '') {
     const o = this.hpTarget(room), n = o && HP_SLOTS.findIndex(([f])=>!o[f]);
     if (!o || n == null || n < 1) return;
@@ -17329,9 +17406,27 @@ class AuraDomu extends HTMLElement {
     const o = this.hpTarget(room);
     if (!o || !(n >= 1 && n < HP_SLOTS.length)) return;
     for (let i = n; i < HP_SLOTS.length; i++) {
-      const [f,t] = HP_SLOTS[i], next = HP_SLOTS[i + 1];
-      if (next && o[next[0]]) { o[f] = o[next[0]]; o[t] = o[next[1]]; } else { delete o[f]; delete o[t]; }
+      const cur = HP_SLOTS[i], next = HP_SLOTS[i + 1];
+      cur.forEach((k,j)=>{ const v = next && o[next[0]] ? o[next[j]] : undefined; if (v === undefined) delete o[k]; else o[k] = v; });
     }
+    this.hpRender();
+  }
+  // dzień wł./wył.; wszystkie zaznaczone = bez pola (codziennie)
+  hpDay(room,n,day) {
+    const o = this.hpTarget(room), k = HP_SLOTS[n]?.[2];
+    if (!o || !k || !(day >= 0 && day < 7)) return;
+    const days = this.hpDays(o[k]), next = days.includes(day) ? days.filter(d=>d !== day) : [...days,day].sort();
+    if (next.length === 7) delete o[k]; else o[k] = next.map(d=>d + 1).join('');
+    this.hpRender();
+  }
+  // cała doba = 00:00–00:00; po wyłączeniu wracają poprzednie godziny
+  hpAllDay(room,n) {
+    const o = this.hpTarget(room), [f,t] = HP_SLOTS[n] || [];
+    if (!o || !o[f]) return;
+    this.hpHours ||= {};
+    const key = `${room}|${n}`;
+    if (o[f] === '00:00' && o[t] === '00:00') [o[f],o[t]] = this.hpHours[key] || ['06:00','22:00'];
+    else { this.hpHours[key] = [o[f],o[t]]; o[f] = o[t] = '00:00'; }
     this.hpRender();
   }
   // własne godziny pokoju: osobny klucz w ustawieniach (pola muszą być proste), id termostatu skrócone do limitu klucza
@@ -17399,33 +17494,70 @@ class AuraDomu extends HTMLElement {
     try { saved = await this.hpRead(); } catch {}
     return this.hpPrint(saved || cfg);
   }
-  // pomocnik „Harmonogram” (codziennie te same bloki): aktualizacja istniejącego albo nowy
-  async hpSchedulePut(old,name,blocks) {
-    const days = Object.fromEntries(['monday','tuesday','wednesday','thursday','friday','saturday','sunday'].map(d=>[d,blocks]));
-    if (old?.sid && old?.eid && this._hass.states?.[old.eid]) {
-      await this._hass.callWS({type:'schedule/update',schedule_id:old.sid,name,icon:'mdi:radiator',...days});
-      return {sid:old.sid,eid:old.eid};
+  // pomocniki „Harmonogram” zapisane w HA (id → wpis). Błąd leci dalej: bez odczytu niczego nie nadpisujemy
+  async hpItems(sids) {
+    if (!sids.length) return new Map();
+    const list = await this._hass.callWS({type:'schedule/list'});
+    if (!Array.isArray(list)) throw new Error('schedule list');
+    return new Map(list.filter(x=>isObj(x) && sids.includes(x.id)).map(x=>[x.id,x]));
+  }
+  // zapisane plany, które mają własny pomocnik (wspólny i pokoje)
+  hpPlans() { return [this.hpPrefs(),...this.hpRoomList().map(r=>this.hpRoomPrefs(r.id))].filter(o=>o?.sid); }
+  // godziny tygodnia w jednej postaci do porównania; dodatkowe dane bloku dopisane w HA też są ręczną zmianą
+  hpWeekPrint(item) {
+    const time = v => { const [h = '00',m = '00',s = '00'] = String(v).split(':'); return [h,m,s.slice(0,2)].map(x=>x.padStart(2,'0')).join(':'); };
+    return JSON.stringify(HP_DAYS.map(d=>(Array.isArray(item?.[d]) ? item[d] : []).map(b=>[time(b?.from),time(b?.to),isObj(b?.data) && Object.keys(b.data).length ? b.data : 0]).sort((x,y)=>x[0] < y[0] ? -1 : 1)));
+  }
+  hpDaysOf(week) { return Object.fromEntries(HP_DAYS.map((d,i)=>[d,week[i]])); }
+  // pomocniki, których godziny ktoś zmienił w HA: inne niż w zapisanym planie i inne niż ostatni zapis z tej karty
+  // (zapis przerwany błędem HA mógł zmienić sam pomocnik). Usunięty pomocnik: nie ma czego chronić
+  hpEdited(items) { return this.hpDiffer(items).filter(o=>this.hpWeekPrint(items.get(o.sid)) !== this.hpWrote?.[o.sid]); }
+  hpDiffer(items) { return this.hpPlans().filter(o=>items.has(o.sid) && this.hpWeekPrint(items.get(o.sid)) !== this.hpWeekPrint(this.hpDaysOf(this.hpWeek(o)))); }
+  // aktualizacja istniejącego pomocnika albo nowy. Nazwę i ikonę zmienioną w HA zostawiamy
+  async hpSchedulePut(old,name,week,items) {
+    const days = this.hpDaysOf(week), item = old?.sid && items.get(old.sid);
+    const entity = async id => {
+      const reg = await this._hass.callWS({type:'config/entity_registry/list'});
+      const eid = (Array.isArray(reg) ? reg : []).find(e=>e?.platform === 'schedule' && e?.unique_id === id)?.entity_id || null;
+      if (!eid) throw new Error('schedule entity');
+      return eid;
+    };
+    this.hpWrote ||= {};
+    if (item) {
+      const eid = old.eid && this._hass.states?.[old.eid] ? old.eid : await entity(old.sid);
+      const label = item.name && item.name !== old.sn ? item.name : name;
+      await this._hass.callWS({type:'schedule/update',schedule_id:old.sid,name:label,icon:item.icon || 'mdi:radiator',...days});
+      this.hpWrote[old.sid] = this.hpWeekPrint(days);
+      return {sid:old.sid,eid,...(label === name ? {sn:name} : {})};
     }
-    const item = await this._hass.callWS({type:'schedule/create',name,icon:'mdi:radiator',...days});
-    const reg = await this._hass.callWS({type:'config/entity_registry/list'});
-    const eid = (Array.isArray(reg) ? reg : []).find(e=>e?.platform === 'schedule' && e?.unique_id === item?.id)?.entity_id || null;
-    if (!eid) throw new Error('schedule entity');
-    return {sid:item.id,eid};
+    const made = await this._hass.callWS({type:'schedule/create',name,icon:'mdi:radiator',...days});
+    this.hpWrote[made?.id] = this.hpWeekPrint(days);
+    return {sid:made.id,eid:await entity(made?.id),sn:name};
   }
   async hpScheduleDrop(sid) {
     try { await this._hass.callWS({type:'schedule/delete',schedule_id:sid}); } catch (err) { if (err?.code !== 'not_found') throw err; }
   }
+  // ręczne zmiany w HA (automatyzacja albo godziny w pomocniku): okno pyta, zanim Aura je zastąpi albo skasuje
+  hpAsk(what,cur,items) {
+    const auto = !this.hpOurs(cur), hours = this.hpEdited(items).length > 0;
+    if (!auto && !hours) return false;
+    this.hpBusy = false; this.hpReview = what; this.hpReviewOf = {auto,hours}; this.hpRender();
+    return true;
+  }
   // force: administrator widział ostrzeżenie o ręcznych zmianach i potwierdził
   async hpSave(draft,force = false) {
     if (!this.hpAdmin() || this.hpBusy) return;
-    const plan = {from:draft.from,to:draft.to,...this.hpExtra(draft),tw:draft.tw,ts:draft.ts}, rooms = this.hpRoomList();
+    const rooms = this.hpRoomList(), drafts = [draft,...rooms.map(r=>draft.rooms?.[r.id]).filter(Boolean)];
+    if (drafts.some(o=>this.hpParts(o).some(p=>!p.days.length))) { this.toast(T('Wybierz dni tygodnia.')); return; }
+    if (!drafts.every(o=>this.hpValid(o))) { this.toast(T('Godziny „od” i „do” muszą się różnić.')); return; }
+    const plan = {from:draft.from,to:draft.to,...this.hpExtra(draft),tw:draft.tw,ts:draft.ts};
     const own = rooms.filter(r=>draft.rooms?.[r.id]).map(r=>({...r,plan:{...draft.rooms[r.id]}}));
-    if (![plan,...own.map(r=>r.plan)].every(x=>this.hpValid(x))) { this.toast(T('Godziny „od” i „do” muszą się różnić.')); return; }
     this.hpBusy = true; this.hpReview = null; this.hpRender();
     try {
-      if (!force && !this.hpOurs(await this.hpRead())) { this.hpBusy = false; this.hpReview = 'save'; this.hpRender(); return; }
-      Object.assign(plan,await this.hpSchedulePut(this.hpPrefs(),T('Aura plan ogrzewania'),this.hpPlanBlocks(plan)));
-      for (const r of own) Object.assign(r.plan,await this.hpSchedulePut(this.hpRoomPrefs(r.id),`${T('Aura plan ogrzewania')} · ${r.name}`,this.hpPlanBlocks(r.plan)));
+      const cur = await this.hpRead(), items = await this.hpItems(this.hpPlans().map(o=>o.sid));
+      if (!force && this.hpAsk('save',cur,items)) return;
+      Object.assign(plan,await this.hpSchedulePut(this.hpPrefs(),T('Aura plan ogrzewania'),this.hpWeek(plan),items));
+      for (const r of own) Object.assign(r.plan,await this.hpSchedulePut(this.hpRoomPrefs(r.id),`${T('Aura plan ogrzewania')} · ${r.name}`,this.hpWeek(r.plan),items));
       const map = new Map(own.map(r=>[r.id,r.plan])), groups = this.hpGroups(plan,id=>map.get(id));
       const fp = await this.hpWrite(this.hpAutomationConfig(groups));
       // pokój wrócił do wspólnych godzin: jego pomocnik jest zbędny (dopiero gdy automatyzacja już go nie używa)
@@ -17435,11 +17567,11 @@ class AuraDomu extends HTMLElement {
         p.rooms['@heatplan'] = {...plan,ids:this.hpSig(groups),fp};
         for (const r of rooms) { const k = this.hpKey(r.id); if (map.has(r.id)) p.rooms[k] = map.get(r.id); else delete p.rooms[k]; }
       });
-      this.hpDraft = null; this.hpBusy = false; this.hpSyncNote = ''; this.hpSynced = null;
+      this.hpDraft = null; this.hpBusy = false; this.hpSyncNote = ''; this.hpSynced = null; this.hpLooked = ''; this.hpFound = null; this.hpForeign = false;
       this.$('.aura-dialog')?.close?.();
       this.toast(T(left ? 'Plan zapisany, ale w Home Assistant został zbędny Harmonogram pokoju.' : 'Plan ogrzewania zapisany'));
     } catch {
-      this.hpBusy = false; this.hpRender();
+      this.hpBusy = false; this.hpLooked = ''; this.hpRender();
       this.toast(T('Nie udało się zapisać planu w Home Assistant.'));
     }
   }
@@ -17449,7 +17581,7 @@ class AuraDomu extends HTMLElement {
     this.hpBusy = true; this.hpReview = null; this.hpRender();
     try {
       const cur = await this.hpRead();
-      if (!force && !this.hpOurs(cur)) { this.hpBusy = false; this.hpReview = 'delete'; this.hpRender(); return; }
+      if (!force && this.hpAsk('delete',cur,await this.hpItems(this.hpPlans().map(o=>o.sid)))) return;
       if (cur) await this._hass.callApi('DELETE',`config/automation/config/${HEAT_PLAN_ID}`);
       for (const sid of [old.sid,...rooms.map(r=>this.hpRoomPrefs(r.id)?.sid)].filter(Boolean)) await this.hpScheduleDrop(sid);
     } catch {
@@ -17459,7 +17591,7 @@ class AuraDomu extends HTMLElement {
       return;
     }
     this.setPrefs(p=>{ delete p.rooms['@heatplan']; for (const k of Object.keys(p.rooms)) if (k.startsWith('@hp:')) delete p.rooms[k]; });
-    this.hpDraft = null; this.hpBusy = false; this.hpSyncNote = ''; this.hpSynced = null;
+    this.hpDraft = null; this.hpBusy = false; this.hpSyncNote = ''; this.hpSynced = null; this.hpLooked = ''; this.hpFound = null; this.hpForeign = false;
     this.$('.aura-dialog')?.close?.();
     this.toast(T('Plan ogrzewania usunięty'));
   }
@@ -17486,37 +17618,77 @@ class AuraDomu extends HTMLElement {
     } catch { this.hpSyncNote = 'failed'; }
     this.queue();
   }
-  hpTime(iso) { const d = iso ? new Date(iso) : null; return d && Number.isFinite(d.getTime()) ? this.time(d) : ''; }
+  // godziny zmienione w pomocniku w HA: kafelek ma pokazywać to, co naprawdę działa. Odczyt po zmianie stanu pomocnika i najwyżej co 10 minut
+  async hpLook() {
+    const plans = this.hpPlans();
+    if (!plans.length || !this.hpAdmin() || this.hpBusy) return;
+    const key = [Math.floor(Date.now() / 600000),...plans.map(o=>`${o.sid} ${this._hass.states?.[o.eid]?.last_updated || ''} ${this.hpRange(o)}`)].join('|');
+    if (this.hpLooked === key) return;
+    this.hpLooked = key;
+    try {
+      const items = await this.hpItems(plans.map(o=>o.sid));
+      if (this.hpLooked !== key || this.hpBusy) return;
+      const edited = this.hpEdited(items).length > 0, found = new Map(this.hpDiffer(items).map(o=>[o.sid,items.get(o.sid)])), print = m => JSON.stringify([...(m || [])]);
+      if (print(found) === print(this.hpFound) && edited === Boolean(this.hpForeign)) return;
+      this.hpFound = found; this.hpForeign = edited;
+      this.queue(); this.hpRender();
+    } catch {}
+  }
+  // „Ciepło” planu tak, jak działa w HA: godziny zmienione w pomocniku mają pierwszeństwo
+  hpLive(o) {
+    const item = this.hpFound?.get(o?.sid);
+    if (!item) return this.hpSpans(this.hpParts(o));
+    const min = v => { const [h,m] = String(v).split(':').map(Number); return h * 60 + m; };
+    return this.hpJoin(HP_DAYS.flatMap((d,i)=>(Array.isArray(item[d]) ? item[d] : []).map(b=>[i * HP_DAY + min(b.from),i * HP_DAY + min(b.to)]).filter(([a,b])=>a < b)));
+  }
+  // następna zmiana. HA podaje też granicę doby w środku okresu (pt 17:00 – nd 12:00 ma „zmianę” o północy): wtedy liczy się koniec okresu.
+  // Za dobę i później z nazwą dnia
+  hpTime(iso,spans = []) {
+    const d = iso ? new Date(iso) : null;
+    if (!d || !Number.isFinite(d.getTime())) return '';
+    const dayOf = () => (new Date(`${this.dayKey(d)}T12:00:00Z`).getUTCDay() + 6) % 7;
+    const at = dayOf() * HP_DAY + this.minuteOfDay(d);
+    if (spans.length === 1 && spans[0][0] === 0 && spans[0][1] === HP_WEEK) return '';
+    const inside = this.hpWrap(spans).map(([s,e])=>at < s ? [s - HP_WEEK,e - HP_WEEK] : [s,e]).find(([s,e])=>at > s && at < e);
+    if (inside) {
+      d.setTime(d.getTime() + (inside[1] - at) * 60000);
+      // zmiana czasu po drodze: godzina ma być taka jak w planie
+      const off = (((inside[1] % HP_DAY - this.minuteOfDay(d)) % HP_DAY) + HP_DAY + 720) % HP_DAY - 720;
+      if (off) d.setTime(d.getTime() + off * 60000);
+    }
+    return d.getTime() - Date.now() < 864e5 ? this.time(d) : `${this.hpDayName(dayOf())} ${this.time(d)}`;
+  }
   hpTile(bare = false) {
     // w mieszkaniu plan stoi w dolnym rzędzie obok trybów; w domu (trzy kafelki) w osobnym rzędzie
     const wrap = h => bare ? h.replace('<article class="tile','<article class="tile plan-tile') : `<div class="heat-plan">${h}</div>`;
     const hp = this.hpPrefs(), aid = this.hpAutomation(), sid = this.hpSchedule(), auto = this.row(aid), sch = this._hass?.states?.[sid];
     const M = this.heatModesCfg(), admin = this.hpAdmin();
-    this.hpSync();
+    this.hpSync(); void this.hpLook();
     const head = `<span class="label">${icon('clock')}${T('Plan ogrzewania')}</span>`;
     if (!aid) {
       const act = admin ? `<button class="mini" data-act="hp-open">${icon('plus')}${T('Ustaw plan')}</button>` : '';
       return wrap(`<article class="tile">${head}<div class="card-body"><span class="value">${T('Brak planu')}</span>
         <p class="note-line">${escapeHTML(T('Np. w nocy oszczędnie, rano znów ciepło. Przełącza Home Assistant, także gdy panel jest zamknięty.'))}${admin ? '' : ` ${escapeHTML(T('Ustawić może tylko administrator HA.'))}`}</p>${act}</div></article>`);
     }
-    const on = auto?.state === 'on', warm = sch?.state === 'on', next = this.hpTime(sch?.attributes?.next_event);
-    const range = this.hpRange(hp);
+    const on = auto?.state === 'on', warm = sch?.state === 'on', live = this.hpLive(hp), next = this.hpTime(sch?.attributes?.next_event,live);
+    const range = this.hpText(live);
     const what = hp.from ? T('{a}: Ciepło {w}°, poza tym Oszczędnie {s}°',{a:range,w:format(M.comfort.rooms),s:format(M.eco.rooms)}) : T('Ustawiony na innym koncie HA');
     const status = !on ? T('Wstrzymany') : warm ? (next ? T('Teraz Ciepło · od {t} Oszczędnie',{t:next}) : T('Teraz Ciepło')) : (next ? T('Teraz Oszczędnie · od {t} Ciepło',{t:next}) : T('Teraz Oszczędnie'));
     const own = this.hpRoomList().map(r=>({...r,o:this.hpRoomPrefs(r.id)})).filter(r=>r.o);
-    const ownLine = own.length ? `<small>${escapeHTML(T('Własne godziny: {r}',{r:own.map(r=>`${r.name} ${this.hpRange(r.o)}`).join('; ')}))}</small>` : '';
+    const ownLine = own.length ? `<small>${escapeHTML(T('Własne godziny: {r}',{r:own.map(r=>`${r.name} ${this.hpText(this.hpLive(r.o))}`).join(' · ')}))}</small>` : '';
     const power = `<button class="toggle" data-act="hp-toggle" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Wstrzymaj plan' : 'Włącz plan'))}" ${this.pending.has('hp') ? 'disabled' : ''}>${icon('power')}</button>`;
     return wrap(`<article class="tile${on ? ' active' : ''}"><div class="ac-head">${head}${power}</div><div class="card-body">
-      <span class="value">${escapeHTML(status)}</span><small>${escapeHTML(what)}</small>${ownLine}${admin && this.hpSyncNote ? `<p class="note-line hp-warn">${escapeHTML(T(this.hpSyncNote === 'edited' ? 'Lista termostatów się zmieniła, ale automatyzację planu ktoś zmienił w Home Assistant, więc Aura jej nie rusza. Zapisz plan w Aurze, aby ją zastąpić.' : 'Nie udało się zaktualizować planu w Home Assistant.'))}</p>` : ''}
+      <span class="value">${escapeHTML(status)}</span><small>${escapeHTML(what)}</small>${ownLine}${admin && this.hpSyncNote ? `<p class="note-line hp-warn">${escapeHTML(T(this.hpSyncNote === 'edited' ? 'Lista termostatów się zmieniła, ale automatyzację planu ktoś zmienił w Home Assistant, więc Aura jej nie rusza. Zapisz plan w Aurze, aby ją zastąpić.' : 'Nie udało się zaktualizować planu w Home Assistant.'))}</p>` : ''}${admin && this.hpForeign ? `<p class="note-line hp-warn">${escapeHTML(T('Godziny w Harmonogramie ktoś zmienił w Home Assistant. Tu widać godziny z Home Assistant.'))}</p>` : ''}
       ${admin && hp.from ? `<button class="mini" data-act="hp-open">${T('Zmień plan')}</button>` : ''}</div></article>`);
   }
   hpRender() { if (this.editing?.type === 'heatplan') { delete this.signatures['.aura-dialog']; this.renderEditor(); } }
   hpOpen() {
-    this.hpReview = null;
+    this.hpReview = null; this.hpHours = {}; this.hpLooked = '';
     const hp = this.hpPrefs(), M = this.heatModesCfg();
     const rooms = Object.fromEntries(this.hpRoomList().map(r=>{ const o = this.hpRoomPrefs(r.id); return [r.id,o ? {from:o.from,to:o.to,...this.hpExtra(o),tw:Number(o.tw),ts:Number(o.ts)} : null]; }));
     this.hpDraft = {from:hp.from || '06:00',to:hp.to || '22:00',...(hp.from && hp.to ? this.hpExtra(hp) : {}),tw:Number(hp.tw ?? M.comfort.rooms),ts:Number(hp.ts ?? M.eco.rooms),rooms};
     this.openEditor({type:'heatplan'});
+    void this.hpLook();
   }
   hpTarget(room) { const x = this.hpDraft; return !x ? null : room ? x.rooms?.[room] || null : x; }
   hpStep(k,d,room = '') {
@@ -17538,21 +17710,32 @@ class AuraDomu extends HTMLElement {
     const unit = this.tempUnit(), rooms = this.hpRoomList(), review = this.hpReview;
     const step = (o,k,label,room = '') => `<div class="ac-row"><span>${escapeHTML(T(label))}</span><span class="ac-step"><button class="round" data-act="hp-step" data-k="${k}" data-room="${escapeHTML(room)}" data-d="-0.5" aria-label="${escapeHTML(T('Chłodniej'))}" ${busy}>−</button><b>${escapeHTML(format(o[k],unit))}</b><button class="round" data-act="hp-step" data-k="${k}" data-room="${escapeHTML(room)}" data-d="0.5" aria-label="${escapeHTML(T('Cieplej'))}" ${busy}>+</button></span></div>`;
     const time = (o,k,label,room = '') => `<label class="ed-label">${escapeHTML(T(label))}<input class="ed-input hp-time" type="time" data-k="${k}" data-room="${escapeHTML(room)}" value="${escapeHTML(o[k])}" ${busy}></label>`;
-    // #393: kolejne przedziały pod pierwszym, każdy z przyciskiem usuwania; najwyżej trzy na dobę
-    const slots = (o,room) => HP_SLOTS.map(([f,t],n)=>!n || o[f] ? `<div class="hp-times">${time(o,f,'Ciepło od',room)}${time(o,t,'Oszczędnie od',room)}${n ? `<button class="mini hp-slot-del" data-act="hp-slot-del" data-room="${escapeHTML(room)}" data-n="${n}" aria-label="${escapeHTML(T('Usuń godziny'))}" ${busy}>×</button>` : ''}</div>` : '').join('');
+    // #393: kolejne przedziały pod pierwszym, każdy z dniami, całą dobą i (oprócz pierwszego) usuwaniem
+    const btn = (act,room,n) => `data-act="${act}" data-room="${escapeHTML(room)}" data-n="${n}"`;
+    const days = (o,k,room,n) => { const on = this.hpDays(o[k]); return `<div class="hp-days" role="group" aria-label="${escapeHTML(T('Dni tygodnia'))}">${HP_DAYS.map((_,d)=>`<button class="mini" ${btn('hp-day',room,n)} data-day="${d}" aria-pressed="${on.includes(d)}" aria-label="${escapeHTML(this.hpDayName(d,'long'))}" ${busy}>${escapeHTML(this.hpDayName(d))}</button>`).join('')}</div>`; };
+    const slots = (o,room) => HP_SLOTS.map(([f,t,d],n)=>{
+      if (n && !o[f]) return '';
+      const all = o[f] === '00:00' && o[t] === '00:00';
+      return `<div class="hp-slot">${all ? '' : `<div class="hp-times">${time(o,f,'Ciepło od',room)}${time(o,t,'Oszczędnie od',room)}</div>`}${days(o,d,room,n)}
+        <div class="hp-tools"><button class="mini" ${btn('hp-allday',room,n)} aria-pressed="${all}" ${busy}>${T('Cały dzień')}</button>${n ? `<button class="mini hp-slot-del" ${btn('hp-slot-del',room,n)} aria-label="${escapeHTML(T('Usuń godziny'))}" ${busy}>×</button>` : ''}</div></div>`;
+    }).join('');
     const more = (o,room) => HP_SLOTS.some(([f],n)=>n && !o[f]) ? `<button class="mini hp-slot-add" data-act="hp-slot-add" data-room="${escapeHTML(room)}" ${busy}>${icon('plus')}${T('Dodaj godziny')}</button>` : '';
-    const note = (o,room) => `<p class="note-line hp-warn" data-hp-note="${escapeHTML(room)}">${escapeHTML(this.hpOverlap(o))}</p>`;
+    const note = (o,room) => `<p class="note-line hp-warn" data-hp-note="${escapeHTML(room)}">${escapeHTML(this.hpNote(o))}</p>`;
     const fields = (o,room = '') => `${slots(o,room)}${note(o,room)}${more(o,room)}${step(o,'tw','Ciepło',room)}${step(o,'ts','Oszczędnie',room)}`;
     const roomRows = rooms.map(r=>{
       const o = x.rooms?.[r.id];
       return `<div class="hp-room${o ? ' own' : ''}"><div class="ac-row"><b>${escapeHTML(r.name)}</b><button class="mini" data-act="hp-own" data-room="${escapeHTML(r.id)}" aria-pressed="${Boolean(o)}" ${busy}>${T(o ? 'Jak wszystkie' : 'Własne godziny')}</button></div>
-        ${o ? `<div class="hp-form">${fields(o,r.id)}</div>` : `<small>${escapeHTML(this.hpSlots(x).length > 1 ? T('Jak wszystkie: {r}',{r:this.hpRange(x)}) : T('Jak wszystkie: {a}–{b}',{a:x.from,b:x.to}))}</small>`}</div>`;
+        ${o ? `<div class="hp-form">${fields(o,r.id)}</div>` : `<small>${escapeHTML(this.hpSlots(x).length > 1 || !this.hpPlain(x) ? T('Jak wszystkie: {r}',{r:this.hpRange(x)}) : T('Jak wszystkie: {a}–{b}',{a:x.from,b:x.to}))}</small>`}</div>`;
     }).join('');
-    return `<h2>${T('Plan ogrzewania')}</h2><p class="ed-sub">${escapeHTML(T('Codziennie. Każdy pokój może mieć własne godziny.'))}</p>
+    const of = this.hpReviewOf || {auto:true}, warn = review === 'delete'
+      ? [of.auto && 'Automatyzację planu ktoś zmienił w Home Assistant. Usunięcie planu skasuje ją razem z tymi zmianami.',of.hours && 'Godziny w Harmonogramie ktoś zmienił w Home Assistant. Usunięcie planu skasuje je razem z tymi zmianami.'].filter(Boolean)
+      : [of.auto && 'Automatyzację planu ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.',of.hours && 'Godziny w Harmonogramie ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.'].filter(Boolean);
+    const changed = !review && this.hpForeign ? `<p class="note-line hp-warn">${escapeHTML(T('Godziny w Harmonogramie ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.'))}</p>` : '';
+    return `<h2>${T('Plan ogrzewania')}</h2><p class="ed-sub">${escapeHTML(T('Wybierz godziny i dni. Każdy pokój może mieć własne.'))}</p>${changed}
       <p class="note-line">${T('Wszystkie pokoje')}</p><div class="hp-form">${fields(x)}</div>
       ${rooms.length > 1 ? `<p class="note-line">${T('Pokoje')}</p><div class="hp-rooms">${roomRows}</div>` : ''}
       <p class="note-line">${escapeHTML(T('Aura zapisze w Home Assistant pomocnika „Harmonogram” i automatyzację „Aura plan ogrzewania”. Przełączają termostaty także przy zamkniętym panelu. Ręczna zmiana na termostacie obowiązuje do następnej godziny z planu.'))}</p>
-      ${review ? `<p class="note-line hp-warn" role="alert">${escapeHTML(T(review === 'save' ? 'Automatyzację planu ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.' : 'Automatyzację planu ktoś zmienił w Home Assistant. Usunięcie planu skasuje ją razem z tymi zmianami.'))}</p>
+      ${review ? `${warn.map(t=>`<p class="note-line hp-warn" role="alert">${escapeHTML(T(t))}</p>`).join('')}
       <div class="ed-actions"><button class="mini" data-act="${review === 'save' ? 'hp-save' : 'hp-delete'}" data-force="1">${T(review === 'save' ? 'Zastąp zmiany' : 'Usuń mimo to')}</button><button class="mini" data-act="hp-keep">${T('Anuluj')}</button></div>` : `
       <div class="ed-actions">${hp.sid ? `<button class="mini" data-act="hp-delete" ${busy}>${T('Usuń plan')}</button>` : ''}<button class="mini" data-act="hp-save" ${busy}>${T(this.hpBusy ? 'Chwilę…' : 'Zapisz')}</button><button class="mini" data-act="ed-close">${T('Zamknij')}</button></div>`}`;
   }
@@ -19411,7 +19594,8 @@ class AuraDomu extends HTMLElement {
       dev?.focus({preventScroll:true});
       return;
     }
-    if (room) this.navigate('room',room);
+    // przyciski okna planu ogrzewania też mają data-room (termostat), ale niczego nie otwierają
+    if (room && !act?.startsWith('hp-')) this.navigate('room',room);
     if (group) this.openGroup(group);
     if (index != null && this.events[index]) this.showEvent(this.events[index]);
     if (act === 'theme' || act === 'theme-mode') {
@@ -19460,6 +19644,8 @@ class AuraDomu extends HTMLElement {
     if (act === 'hp-open') this.hpOpen();
     if (act === 'hp-step') this.hpStep(button.dataset.k,Number(button.dataset.d),button.dataset.room || '');
     if (act === 'hp-own') this.hpOwn(button.dataset.room);
+    if (act === 'hp-day') this.hpDay(button.dataset.room || '',Number(button.dataset.n),Number(button.dataset.day));
+    if (act === 'hp-allday') this.hpAllDay(button.dataset.room || '',Number(button.dataset.n));
     if (act === 'hp-slot-add') this.hpSlotAdd(button.dataset.room || '');
     if (act === 'hp-slot-del') this.hpSlotDel(button.dataset.room || '',Number(button.dataset.n));
     if (act === 'hp-save' && this.hpDraft) void this.hpSave(this.hpDraft,button.dataset.force === '1');
