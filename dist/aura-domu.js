@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.98
+// Aura domu — karta Home Assistanta · v0.19.99
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.98 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.99 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -11806,7 +11806,8 @@ class AuraDomu extends HTMLElement {
   // (mowa → asystent → mowa), dźwięk z mikrofonu idzie gniazdem HA jako ramki binarne z numerem obsługi na początku.
   // Bez mikrofonu (brak zgody, brak HTTPS) otwiera się okno Assist z HA.
   async voiceStart(id) {
-    if (this.voice) { this.voiceStop(); return; }
+    // the answer is only still on screen: holding again asks the next question straight away
+    if (this.voice) { const done = this.voice.phase === 'done'; this.voiceStop(); if (!done) return; }
     const conn = this._hass?.connection, md = globalThis.navigator?.mediaDevices, AC = globalThis.AudioContext || globalThis.webkitAudioContext;
     if (!conn?.subscribeMessage || !md?.getUserMedia || !AC) { this.assistDialog(id); return; }
     const v = this.voice = {phase:'listen',heard:'',reply:'',level:0,queue:[],handler:null};
@@ -11838,8 +11839,8 @@ class AuraDomu extends HTMLElement {
     try { v.unsub = await conn.subscribeMessage(ev=>this.voiceEvent(v,ev),run); }
     catch { this.voiceEnd(v,T('Asystent nie odpowiada.')); return; }
     if (this.voice !== v) { v.unsub?.(); return; }
-    // nikt nic nie mówi: po 12 s kula przestaje słuchać sama
-    v.timer = setTimeout(()=>{ if (v.phase === 'listen') this.voiceMicOff(v); },12000);
+    // HA ends the recording itself (silence after speech, at most 15 s); this is only a safety net if it doesn't
+    v.timer = setTimeout(()=>{ if (v.phase === 'listen') this.voiceMicOff(v); },20000);
   }
   voiceSend(v,pcm) {
     const sock = this._hass?.connection?.socket;
@@ -11858,13 +11859,23 @@ class AuraDomu extends HTMLElement {
     if (v.handler != null) try { this._hass?.connection?.socket?.send(new Uint8Array([v.handler])); } catch {}
     v.stream?.getTracks().forEach(t=>t.stop());
     try { v.proc?.disconnect(); } catch {}
-    if (v.phase === 'listen') v.phase = 'think';
+    if (v.phase === 'listen') { v.phase = 'think'; this.voiceUi(); }
+    this.voiceWatch(v);
     this.voiceLevel(v,0);
   }
+  // HA went quiet while thinking (connection lost, agent hangs): say so instead of "Thinking…" forever
+  voiceWatch(v) {
+    clearTimeout(v.watch);
+    if (this.voice === v && v.phase === 'think') v.watch = setTimeout(()=>this.voiceStuck(v),60000);
+  }
+  voiceStuck(v) {
+    if (this.voice === v && v.phase === 'think') this.voiceEnd(v,T('Asystent nie odpowiada.'));
+  }
   voiceEvent(v,ev) {
-    if (this.voice !== v || !ev) return;
+    if (this.voice !== v || v.phase === 'done' || !ev) return;
+    this.voiceWatch(v);
     const d = ev.data || {};
-    if (ev.type === 'run-start') { v.handler = d.runner_data?.stt_binary_handler_id ?? null; for (const pcm of v.queue.splice(0)) this.voiceSend(v,pcm); }
+    if (ev.type === 'run-start') { v.handler = d.runner_data?.stt_binary_handler_id ?? null; for (const pcm of v.queue.splice(0)) this.voiceSend(v,pcm); if (v.micOff && v.handler != null) this.voiceSend(v,new Int16Array(0)); }
     else if (ev.type === 'stt-vad-end') this.voiceMicOff(v);
     else if (ev.type === 'stt-end') { this.voiceMicOff(v); v.heard = String(d.stt_output?.text || '').trim(); }
     else if (ev.type === 'intent-progress' && typeof d.chat_log_delta?.content === 'string') v.reply += d.chat_log_delta.content;
@@ -11922,6 +11933,7 @@ class AuraDomu extends HTMLElement {
     cancelAnimationFrame(v.raf);
     if (err) { v.reply = err; v.error = true; }
     v.phase = 'done';
+    clearTimeout(v.watch);
     this.voiceLevel(v,0);
     try { v.unsub?.(); } catch {}
     v.unsub = null;
@@ -11935,6 +11947,7 @@ class AuraDomu extends HTMLElement {
     if (!v) return;
     this.voice = null;
     this.voiceMicOff(v);
+    clearTimeout(v.watch);
     clearTimeout(v.hide);
     cancelAnimationFrame(v.raf);
     try { v.unsub?.(); } catch {}
@@ -19954,7 +19967,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.98 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.99 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

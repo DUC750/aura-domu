@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.19.99
+
+- PL: **Głos kuli: pytanie uzupełniające (PR #394):** gdy odpowiedź jest jeszcze na ekranie, ponowne przytrzymanie kuli od razu słucha następnego pytania. Gdy kula słucha, myśli albo mówi, przytrzymanie nadal ją zatrzymuje.
+- EN: **Orb voice: follow-up questions (PR #394):** while the answer is still on screen, holding the orb again listens for the next question straight away. Holding while it listens, thinks or speaks still stops it.
+- PL: **Głos kuli bez „Myślę…” w nieskończoność (PR #394):** gdy Home Assistant zamilknie po nagraniu, po 60 s pojawia się „Asystent nie odpowiada”.
+- EN: **Orb voice without endless "Thinking…" (PR #394):** if Home Assistant goes quiet after the recording, "The assistant is not responding" appears after 60 s.
+- PL: **Głos kuli nie ucina zdania po 12 s (PR #394):** o końcu nagrania decyduje Home Assistant (najwyżej 15 s), Aura przerywa dopiero po 20 s.
+- EN: **Orb voice no longer cuts you off after 12 s (PR #394):** Home Assistant decides when you are done (at most 15 s); Aura only steps in after 20 s.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.98
 
 - PL: **Wirtualne urządzenia na Domu i Energii (#391):** w trybie *Dostosuj* przycisk *+ Dodaj kafelek* na Domu, Energii i innych wbudowanych zakładkach pokazuje teraz wirtualne urządzenia. Kafelek to ta sama karta co w pokoju, a urządzenie zostaje też w swoim pokoju.

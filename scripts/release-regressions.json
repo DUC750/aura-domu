@@ -651,6 +651,11 @@
       "tab-customise.test.mjs",
       "i18n.test.mjs",
       "language-assets.test.mjs"
+    ],
+    "0.19.99 (orb voice: follow-up questions, no endless Thinking, no 12 s cut-off, PR #394)": [
+      "orb-assist-289.test.mjs",
+      "i18n.test.mjs",
+      "language-assets.test.mjs"
     ]
   },
   "translationKeys": [
