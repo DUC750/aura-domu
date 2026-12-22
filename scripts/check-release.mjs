@@ -21,12 +21,22 @@ function verifyLanguageFiles(cwd,assets,flat = false) {
   }
 }
 
+function verifyFonts(dir,files) {
+  assert(files.size, 'No fonts in the release build');
+  const names = fs.readdirSync(dir).filter(name=>name.startsWith('font-')).sort();
+  assert.deepEqual(names,[...files.keys()].sort(),'Wrong font set');
+  for (const [name, bytes] of files) assert(fs.readFileSync(path.join(dir,name)).equals(bytes),'Wrong font file: '+name);
+}
+
 if (process.argv[2] === '--assets') {
   assert(process.argv[3], 'Usage: node scripts/check-release.mjs --assets RELEASE_DIRECTORY');
   const {languageAssets} = await import('./i18n.mjs');
-  const assets = languageAssets(fs.readFileSync(path.join(root,'src/aura-domu.js'),'utf8'));
+  const {fontFiles} = await import('./fonts.mjs');
+  const source = fs.readFileSync(path.join(root,'src/aura-domu.js'),'utf8');
+  const assets = languageAssets(source), fonts = fontFiles(source,root).files;
   verifyLanguageFiles(process.argv[3],assets,true);
-  console.log(`Verified languages.json and ${assets.files.size} flat language assets.`);
+  verifyFonts(process.argv[3],fonts);
+  console.log(`Verified languages.json, ${assets.files.size} flat language assets and ${fonts.size} font files.`);
   process.exit(0);
 }
 const [version, baseline, devPath, devVersion] = process.argv.slice(2);
@@ -75,6 +85,13 @@ async function verify(cwd,expected) {
     for (const [name, bytes] of images.files) {
       assert(fs.readFileSync(path.join(imageDir,name)).equals(bytes),'Wrong header image: '+name);
     }
+  }
+  const fontBuild = path.join(cwd,'scripts/fonts.mjs');
+  if (cwd === root || fs.existsSync(fontBuild)) {
+    const {fontFiles} = await import(pathToFileURL(fontBuild).href);
+    const fonts = fontFiles(code,cwd);
+    code = fonts.code;
+    verifyFonts(path.join(cwd,'dist/fonts'),fonts.files);
   }
   const assets = languageAssets?.(code,dictionaries);
   if (assets) verifyLanguageFiles(cwd,assets);

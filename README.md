@@ -200,13 +200,14 @@ Since Home Assistant 2026.11, HACS is built into Home Assistant as **Marketplace
 
 Marketplace and HACS add the dashboard resource for you and tell you about new versions. If you manage dashboard resources in YAML, add the resource line the install window shows. Installed Aura with HACS before? After you update Home Assistant to 2026.11, Marketplace takes it over with its resource, so there is nothing to reinstall. Added it earlier as a custom repository? You can remove that entry, because Aura domu is in the default list. More: [Marketplace in the Home Assistant docs](https://www.home-assistant.io/integrations/marketplace/).
 
-Marketplace and HACS install the header illustrations alongside the module. Aura loads them when the relevant tab is visible.
+Marketplace and HACS install the header illustrations alongside the module. Aura loads them when the relevant tab is visible. The Inter Tight font comes with the release too, so Aura does not contact Google Fonts.
 
 ### Manual
 1. Download `aura-domu.js` from the [latest release](../../releases/latest) to `/config/www/aura-domu.js`.
 2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/aura-domu.js?v=0.19.100`, type **JavaScript module**.
 3. For the built-in header illustrations, download all `header-*.webp` assets from the same release into `/config/www/img/`. The module also works on its own and shows a placeholder in place of each missing header illustration.
-4. Change `?v=` after every update — browsers cache `/local` files for up to 31 days.
+4. For the Inter Tight font, download all `font-*` assets from the same release into `/config/www/fonts/`. Without them Aura uses your device’s system font.
+5. Change `?v=` after every update — browsers cache `/local` files for up to 31 days.
 
 ### Languages
 
@@ -373,7 +374,7 @@ rooms:
 | `people` | Household members for the Home chip (*At home 3/4*) and the Security tab; default: every `person.*`; `people: false` hides them. |
 | `language` | `en`, `pl`, `de`, `ro`, `nl`, `fr`, `cs`, `sv`, `it`, `el`, `da`, `th`, `sk`, `ru`, `pt`, `es` or `hu`. Default: the language of your HA profile, or `en` if it is not available. A choice made in **Settings → Language** on a device wins over this. |
 | `labels` | Optional translations for your own names and descriptions. For example, `labels: {en: {Salon: Living room}}`. Use the exact original text as the key. Missing labels keep the original name. |
-| `load_font` | `false` disables the Inter Tight font from Google Fonts. |
+| `load_font` | `false` disables the bundled Inter Tight font; Aura then uses the system font. The font is loaded from your Home Assistant, never from Google. |
 
 ### Own notices
 Anything you can put in a template can show up in the notices bar, for example weather warnings or "gate open". Add the sensor with `notices: [sensor.my_notices]` (short form) or in `notices.entities`, or pick it in **Settings → Notices on Home**.
@@ -457,7 +458,7 @@ Open the gear beside a tab title to choose **Large**, **Small** or **Hidden**. T
 
 **Your settings survive updates.** Aura settings (saved to your HA account or this screen) and your dashboard YAML stay. Keep customisations in YAML or Settings.
 
-With Marketplace (formerly HACS), update Aura Domu there and refresh the dashboard. For a manual installation replace the module file and update its resource URL to `/local/aura-domu.js?v=0.19.100`. If you installed the header illustrations, copy the assets from the new release into `/config/www/img/`. Keep the existing dashboard YAML and browser settings.
+With Marketplace (formerly HACS), update Aura Domu there and refresh the dashboard. For a manual installation replace the module file and update its resource URL to `/local/aura-domu.js?v=0.19.100`. If you installed the header illustrations, copy the assets from the new release into `/config/www/img/`. Do the same with the `font-*` files and `/config/www/fonts/`. Keep the existing dashboard YAML and browser settings.
 
 ### Room (`rooms[]`)
 | Option | Description |

@@ -3837,8 +3837,9 @@ function powerIllustration() {
 }
 
 // rysunki nagłówków zakładek (ilustracje od autora, styl Aury); pogoda i F1 zostają jako SVG
-const headerImage = file => {
-  const url = new URL('./img/' + file, import.meta.url);
+const headerImage = file => assetUrl('img',file);
+const assetUrl = (dir,file) => {
+  const url = new URL(`./${dir}/${file}`, import.meta.url);
   // Marketplace/HACS install loose release assets beside the module.
   if (/^\/(?:hacsfiles|local\/community)\//.test(url.pathname)) {
     return new URL('./' + file, import.meta.url).href;
@@ -3849,6 +3850,20 @@ const SCENE_IMG = {
   covers:headerImage('covers.webp'),
   media:headerImage('media.webp'),
   settings:headerImage('settings.webp'),
+// #397: czcionka Inter Tight (licencja OFL) leży obok karty, bez żadnych połączeń z Google. Podział na pliki, zakresy znaków i grubości
+// takie jak wcześniej z Google, więc wygląd się nie zmienia, a przeglądarka pobiera tylko potrzebne pliki. Brak pliku = czcionka systemowa
+const fontFile = file => assetUrl('fonts',file);
+const FONT_FILES = [
+  [fontFile('inter-tight-vietnamese.woff2'),'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB'],
+  [fontFile('inter-tight-greek-ext.woff2'),'U+1F00-1FFF'],
+  [fontFile('inter-tight-greek.woff2'),'U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF'],
+  [fontFile('inter-tight-cyrillic-ext.woff2'),'U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F'],
+  [fontFile('inter-tight-cyrillic.woff2'),'U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116'],
+  [fontFile('inter-tight-latin-ext.woff2'),'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF'],
+  [fontFile('inter-tight-latin.woff2'),'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'],
+];
+const fontCSS = () => [300,400,450,500,600].flatMap(w=>FONT_FILES.map(([url,range])=>
+  `@font-face{font-family:'Inter Tight';font-style:normal;font-weight:${w};font-display:swap;src:url(${JSON.stringify(url)}) format('woff2');unicode-range:${range}}`)).join('\n');
   rooms:headerImage('rooms.webp'),
   climate:headerImage('climate.webp'),
   heating:headerImage('heating.webp'),
@@ -4633,10 +4648,11 @@ class AuraDomu extends HTMLElement {
   }
 
   connectedCallback() {
-    if (this.config?.load_font !== false && !document.querySelector('link[data-aura-font]')) {
-      const link = Object.assign(document.createElement('link'),{rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;450;500;600&display=swap'});
-      link.dataset.auraFont = '';
-      document.head.append(link);
+    if (this.config?.load_font !== false && !document.querySelector('style[data-aura-font]')) {
+      // @font-face działa tylko w dokumencie, nie w shadow DOM karty
+      const style = Object.assign(document.createElement('style'),{textContent:fontCSS()});
+      style.dataset.auraFont = '';
+      document.head.append(style);
     }
     if (!this.root) this.mount(); else this.observeTop();
     this.startPrefs();
