@@ -2,7 +2,7 @@
 // heating_page.heat_pump; each row is a role the user picks a sensor for, only picked rows are shown.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cardWith} from './harness.mjs';
+import {cardWith, loadCard} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
 const trv = (id, attrs = {}) => ({id, name:id, state:'heat', attrs:{current_temperature:20, temperature:21, hvac_action:'idle', hvac_modes:['off','heat'], ...attrs}});
@@ -211,4 +211,35 @@ test('#324: missing or disabled mappings do not create a Heating tab', () => {
     p.ui.heat_pump = 'off';
   });
   assert.equal(c.tabAvailable('heating'), false);
+});
+
+test('header drawing: thermometer shows the main thermostat (measured and target), the dial the COP; only swapped on a change', () => {
+  const c = card({heat_pump:{flow_temp:'sensor.heat_pump_flow', hot_water:'water_heater.dhw', power:'sensor.heat_pump_compressor_power', energy_today:'sensor.heat_pump_electricity_today', heat_today:'sensor.heat_pump_heat_today', modulation:'sensor.heat_pump_modulation'}});
+  const r = c.heatPumpReadings();
+  assert.deepEqual([r.unit, r.temp, r.target, r.mod, r.watt], ['°C', 20, 21, 46, 1450], 'thermostat, not flow or hot water');
+  assert.equal(Math.round(r.cop * 10) / 10, 4, 'COP worked out from heat and electricity today');
+  let writes = 0, html = '';
+  const g = {set innerHTML(v) { writes++; html = v; }};
+  c.$ = sel => sel === '#heating .hp-live' ? g : null;
+  c.heatPumpHeader(); c.heatPumpHeader();
+  assert.equal(writes, 1);
+  assert.match(html, />COP 4<\/text>/);
+  assert.match(html, />30<\/text>.*>20<\/text>.*>10<\/text>.*>°C<\/text>/s);
+  assert.match(html, /class="wx-mark hp-target"/);
+  const off = card(); off.$ = () => { throw new Error('not touched when the heat pump is off'); };
+  off.heatPumpHeader();
+});
+
+test('header drawing: a thermostat without a measured temperature shows its target; °F scale; nothing invented without readings', () => {
+  const only = cardWith(makeHass({entities:[trv('climate.main', {current_temperature:null, temperature:19.5}), trv('climate.a'), ...pump]}), {heating_page:{source:'climate.main', heat_pump:{}, rooms:[{name:'Living', climate:'climate.a'}]}}).heatPumpReadings();
+  assert.equal(only.temp, 19.5); assert.ok(Number.isNaN(only.target));
+  const {run} = loadCard(), live = o => run(`heatPumpLive(${o})`);
+  const top = o => Number(live(o).match(/class="wx-mercury" d="M548 ([\d.]+)V/)[1]);
+  assert.ok(top('{temp:24}') < top('{temp:18}'), 'warmer = higher');
+  assert.match(live(`{unit:'°F',temp:70}`), />90<\/text>.*>70<\/text>.*>50<\/text>.*>°F<\/text>/s);
+  assert.match(live('{mod:46,watt:900}'), />46%<\/text>/);
+  assert.match(live('{watt:900}'), />900 W<\/text>/);
+  assert.match(live('{watt:1450}'), />1[.,]5 kW<\/text>/);
+  assert.doesNotMatch(live('{}'), /<text|NaN|undefined|wx-hot-arc|hp-target/);
+  assert.doesNotMatch(live('{cop:99,temp:900,target:-50}'), /NaN|undefined/);
 });

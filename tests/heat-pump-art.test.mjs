@@ -23,10 +23,10 @@ function bladePoints(d) {
   return pts;
 }
 
-for (const [label, svg, cls, hub, ring] of [['tile', tile, 'fan', [72, 86], 33], ['header', scene, 'hp-fan', [334, 191], 38]]) {
+for (const [label, svg, cls, hub, ring] of [['tile', tile, 'fan', [72, 86], 33], ['header', scene, 'hp-fan', [212, 222], 52]]) {
   test(`${label}: fan group is centred on the hub and carries a box the size of its ring`, () => {
     assert.match(svg, new RegExp(`<g transform="translate\\(${hub[0]} ${hub[1]}\\)"><g class="${cls}"><circle class="fan-box" r="${ring}"/>`));
-    assert.match(svg, new RegExp(`<circle cx="${hub[0]}" cy="${hub[1]}" r="${ring}" opacity="[.\\d]+"/>`), 'inner ring drawn with the same radius');
+    assert.match(svg, new RegExp(`<circle (?:class="hp-ring" )?cx="${hub[0]}" cy="${hub[1]}" r="${ring}" opacity="[.\\d]+"/>`), 'inner ring drawn with the same radius');
   });
 
   test(`${label}: three identical blades 120° apart, all inside the ring`, () => {
@@ -43,12 +43,13 @@ for (const [label, svg, cls, hub, ring] of [['tile', tile, 'fan', [72, 86], 33],
 
 test('air lines flow into the unit (tile and header), warmth rises above the radiator (header)', () => {
   assert.equal((tile.match(/class="hp-air"/g) || []).length, 3);
-  assert.equal((scene.match(/class="far hp-air"/g) || []).length, 3);
-  assert.equal((scene.match(/class="far hp-heat"/g) || []).length, 3);
+  assert.equal((scene.match(/class="hp-air"/g) || []).length, 3);
+  assert.equal((scene.match(/class="hp-heat"/g) || []).length, 3);
   assert.match(tile, /<g class="hp-airs">/); assert.match(scene, /<g class="hp-airs">/); assert.match(scene, /<g class="hp-heats">/);
   assert.match(tile, /viewBox="-46 0 246 210"/, 'tile widened for the air lines');
   assert.match(src, /#heating\[data-hp=on\] \.hp-scene \.hp-air,\.boiler\.heating \.hp-art \.hp-air\{stroke:var\(--aqua\);/);
   assert.match(src, /#heating\[data-hp=on\] \.hp-scene \.hp-heat\{stroke:var\(--hot\)\}/);
+  assert.match(src, /#heating\[data-hp=idle\] \.hp-scene \.hp-heats\{opacity:0\}/, 'no warmth in standby');
 });
 
 test('lightweight: one animation per group, a few cycles only, fully off when Aura is still or animations are off', () => {

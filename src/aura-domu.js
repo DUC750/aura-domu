@@ -1346,6 +1346,45 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 @keyframes hp-rise{0%{transform:translateY(4px);opacity:0}35%{opacity:1}100%{transform:translateY(-8px);opacity:0}}
 /* Animacje wyłączone, bezczynność albo ukryta karta: linie stoją w kolorze pracy, bez zatrzymania w połowie kreski */
 .aura:is([data-still],[data-anim-off]) :is(.hp-scene,.hp-art) :is(.hp-airs,.hp-heats){animation:none!important}.aura:is([data-still],[data-anim-off]) :is(.hp-scene,.hp-art) .hp-air{stroke-dasharray:none!important}
+/* nagłówek pompy ciepła: wygląd obrazków w nagłówkach innych zakładek; wentylator i grzejnik świecą na pomarańczowo, gdy grzeje */
+.hp-scene{--wx-line:#46536a;--wx-dimc:#a3aebd;--wx-fillc:#eef2f6;--wx-shadec:#c9d3df;--wx-hot1:#fbe0d5;--wx-hot2:#eba78e;--wx-rim:#46536a;--wx-glow:#f0875f;--wx-acc:#e2795a;--wx-water:#6f8fb4;stroke:var(--wx-line);stroke-width:1.9}
+.aura[data-theme=dark] .hp-scene{--wx-line:#e9effa;--wx-dimc:#7f8ba0;--wx-fillc:#222937;--wx-shadec:#131a28;--wx-hot1:#ffa286;--wx-hot2:#fb6c49;--wx-rim:#ffdccf;--wx-glow:#ff6a42;--wx-acc:#ff7d5c;--wx-water:#a9c8f0}
+.weather-hero .hp-scene{overflow:visible!important;color:var(--wx-line)}
+.hp-scene .wx-dim{stroke:var(--wx-dimc);stroke-width:1.5;opacity:.75}
+.hp-scene .wx-link{stroke:var(--wx-dimc);stroke-width:1.6;stroke-dasharray:7 6}
+.hp-scene .wx-node{fill:var(--wx-fillc);stroke:var(--wx-dimc);stroke-width:1.6}
+.hp-scene .wx-ground{stroke:var(--wx-dimc);stroke-width:1.6}
+.hp-scene .wx-ground.front{stroke:color-mix(in srgb,var(--wx-line) 70%,var(--wx-dimc))}
+.hp-scene .wx-hot{fill:url(#hph-hot);stroke:var(--wx-rim);stroke-width:2.4;filter:drop-shadow(0 0 9px color-mix(in srgb,var(--wx-glow) 60%,transparent))}
+.hp-scene .wx-shine{stroke:#fff;stroke-width:3;opacity:.75}
+.hp-scene .wx-ticks{stroke-width:1.6}
+.hp-scene .wx-hot-arc{stroke:var(--wx-acc);stroke-width:4.5;opacity:.75}
+.hp-scene .wx-needle{stroke:var(--wx-acc);stroke-width:3.4}
+.hp-scene .wx-mercury{stroke:var(--wx-acc);stroke-width:9}
+.hp-scene .wx-num{fill:var(--wx-line);stroke:none;font:600 15px/1 system-ui,sans-serif}
+.hp-scene .wx-unit{fill:var(--wx-acc)}
+.hp-scene .wx-mark{fill:var(--wx-acc);stroke:none}
+.hp-scene .wx-led{fill:var(--wx-acc);stroke:none;filter:drop-shadow(0 0 5px var(--wx-glow))}
+.hp-scene .wx-fill{fill:var(--wx-fillc)}
+.hp-scene .wx-dark{fill:var(--wx-shadec);stroke-width:1.3}
+.hp-scene .hp-glow{stroke:none;transition:opacity .6s}
+.hp-scene .hp-disc{fill:var(--wx-shadec);stroke-width:2.4}
+#heating[data-hp=on] .hp-scene .hp-disc{fill:url(#hph-hot);stroke:var(--wx-rim);filter:drop-shadow(0 0 9px color-mix(in srgb,var(--wx-glow) 60%,transparent))}
+#heating[data-hp=idle] .hp-scene .hp-glow:not(.hp-room){opacity:.35}
+.hp-scene .tint{stroke:var(--wx-line);stroke-width:1.6}
+#heating[data-hp=idle] .hp-scene .hp-heats{opacity:0}
+#heating[data-hp=on] .hp-scene .hp-ring{stroke:var(--wx-rim)}
+.hp-scene .hp-case{stroke-width:2.3}
+.hp-scene .hp-air,.hp-scene .hp-heat{stroke:var(--wx-dimc);stroke-width:2.2}
+.hp-scene .hp-pipe{stroke-width:9;stroke:var(--wx-shadec)}
+.hp-scene .hp-room{opacity:0}
+#heating[data-hp=on] .hp-scene .hp-room{opacity:.75}
+.hp-scene .hp-rad{fill:var(--wx-shadec);stroke-width:1.6}
+#heating[data-hp=on] .hp-scene .hp-rad{fill:url(#hph-hot);stroke:var(--wx-rim)}
+.hp-scene .hp-rad-line{stroke-width:1.2;opacity:.6}
+#heating .hp-scene .hp-fan .tint{fill:var(--wx-fillc);fill-opacity:1;opacity:1}
+#heating[data-hp=on] .hp-scene .hp-fan .tint{fill:color-mix(in srgb,#fff 84%,var(--wx-hot2));stroke:var(--wx-rim)}
+#heating[data-hp=idle] .hp-scene .wx-led{fill:var(--wx-dimc);filter:none}
 .hp-scene .hp-flow{stroke-dasharray:5 7;opacity:.5}#heating[data-hp=on] .hp-scene .hp-flow{stroke:var(--hot);opacity:1;animation:current 1s linear infinite}
 .tile.heatpump.side{margin-top:0}
 #heating[data-system=rooms] .boiler-part{display:none}#heating[data-system=rooms] .radiator-part{transform:translateX(-150px)}
@@ -3979,23 +4018,47 @@ const heatPumpArt = `<svg class="boiler-art hp-art" viewBox="-46 0 246 210" fill
   <path class="flow" d="M120 152v30h80M140 152v18h60"/>
 </svg>`;
 // to samo w nagłówku zakładki (zamiast obrazka z kotłem, gdy w Ustawieniach włączona jest pompa ciepła)
-const heatPumpScene = `<svg class="wx-scene illustration hp-scene" viewBox="0 0 800 304" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-    <defs><radialGradient id="tab-light-heatpump"><stop stop-color="var(--scene-light)" stop-opacity=".49"/><stop offset=".55" stop-color="var(--scene-light)" stop-opacity=".14"/><stop offset="1" stop-color="var(--scene-light)" stop-opacity="0"/></radialGradient></defs>
-    <circle class="glow" cx="334" cy="191" r="130" fill="url(#tab-light-heatpump)"/>
-    <path class="far" d="M96 262h660m-560 0-24 30m470-30 30 30"/>
-    <g class="hp-airs"><path class="far hp-air" d="M168 168q18-12 36 0t36 0"/><path class="far hp-air" d="M156 194q18-12 36 0t36 0"/><path class="far hp-air" d="M168 220q18-12 36 0t36 0"/></g>
-    <path class="surface" d="M548 262V108l86-52 86 52v154Z"/><path d="M536 114l98-60 98 60"/>
-    <rect class="plane" x="604" y="128" width="60" height="50" rx="4"/><path d="M634 128v50m-30-25h60"/>
-    <rect x="598" y="212" width="72" height="30" rx="5"/><path d="M612 216v22m15-22v22m15-22v22m15-22v22"/>
-    <g class="hp-heats"><path class="far hp-heat" d="M614 202q-6-8 0-16"/><path class="far hp-heat" d="M634 202q-6-8 0-16"/><path class="far hp-heat" d="M654 202q-6-8 0-16"/></g>
-    <path class="far" d="M240 270h258"/>
-    <rect class="surface" x="262" y="132" width="214" height="118" rx="12"/><path d="M276 132v-6h186v6" opacity=".6"/>
-    <circle cx="334" cy="191" r="46"/><circle cx="334" cy="191" r="38" opacity=".55"/>
-    <g transform="translate(334 191)"><g class="hp-fan"><circle class="fan-box" r="38"/><circle r="6"/><path class="tint" d="M0-6c-4-14 2-26 14-28 4 10-2 22-14 28Z"/><path class="tint" d="M0-6c-4-14 2-26 14-28 4 10-2 22-14 28Z" transform="rotate(120)"/><path class="tint" d="M0-6c-4-14 2-26 14-28 4 10-2 22-14 28Z" transform="rotate(240)"/></g></g>
-    <path d="M402 152h56m-56 12h56m-56 12h56m-56 12h56m-56 12h56m-56 12h56" opacity=".6"/>
-    <path d="M280 250v12m178-12v12"/>
-    <path class="hp-flow" d="M476 212h72m-72 16h72"/>
+const heatPumpScene = `<svg class="wx-scene illustration hp-scene" viewBox="0 0 640 400" preserveAspectRatio="xMaxYMax meet" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="hph-hot" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="var(--wx-hot1)"/><stop offset="1" stop-color="var(--wx-hot2)"/></linearGradient><radialGradient id="hph-glow"><stop offset="0" stop-color="var(--wx-glow)" stop-opacity=".62"/><stop offset=".45" stop-color="var(--wx-glow)" stop-opacity=".34"/><stop offset=".75" stop-color="var(--wx-glow)" stop-opacity=".09"/><stop offset="1" stop-color="var(--wx-glow)" stop-opacity="0"/></radialGradient></defs>
+    <g class="wx-dim"><path d="M66 112V96M66 96H48l18-24-13 0 13-20 13 20-13 0 18 24zM104 112v-12M104 100H90l14-19-9 0 9-15 9 15-9 0 14 19z"/><path d="M-26 12a11 11 0 0 1 0-22a15 15 0 0 1 28-7a12 12 0 0 1 20 9a10 10 0 0 1 4 20z" transform="translate(262 90) scale(.8)"/></g>
+    <g class="wx-link"><path d="M140 62C190 14 300 8 372 38"/><path d="M412 46c26-14 46-10 66 6"/><path d="M436 120v-14c0-10-6-14-14-14h-14"/></g><circle class="wx-node" cx="392" cy="50" r="5"/><circle class="wx-node" cx="404" cy="92" r="4"/>
+    <path class="wx-ground" d="M6 304c70-22 128-14 190 4s118 28 190 8 138-30 248-6"/>
+    <path class="hp-pipe" d="M318 274h48M318 298h48"/><path class="hp-flow" d="M318 274h48M318 298h48"/>
+    <g transform="translate(8 53) scale(.84)">
+    <g class="hp-airs"><path class="hp-air" d="M34 184q17-11 34 0t34 0"/><path class="hp-air" d="M22 214q17-11 34 0t34 0"/><path class="hp-air" d="M34 244q17-11 34 0t34 0"/></g>
+    <circle class="hp-glow" cx="212" cy="222" r="142" fill="url(#hph-glow)"/>
+    <path class="wx-fill" d="M132 138l12-14h236l-12 14z"/><path class="wx-dark" d="M368 138l12-14v168l-12 14z"/><rect class="wx-fill hp-case" x="124" y="138" width="246" height="168" rx="12"/>
+    <path class="wx-dark" d="M146 306h26v14h-26zM322 306h26v14h-26z"/><path class="wx-fill" d="M112 320h274l-6 12H118z"/>
+    <circle class="wx-dark" cx="212" cy="222" r="70"/><circle class="hp-disc" cx="212" cy="222" r="61"/><circle class="hp-ring" cx="212" cy="222" r="52" opacity=".6"/>
+    <g transform="translate(212 222)"><g class="hp-fan"><circle class="fan-box" r="52"/><path class="tint" d="M0-8c-6-17 3-33 19-36 6 13-3 28-19 36Z"/><path class="tint" d="M0-8c-6-17 3-33 19-36 6 13-3 28-19 36Z" transform="rotate(120)"/><path class="tint" d="M0-8c-6-17 3-33 19-36 6 13-3 28-19 36Z" transform="rotate(240)"/><circle class="wx-fill" r="9"/></g></g>
+    <path d="M302 160h50M302 174h50M302 188h50M302 202h50M302 216h50M302 230h50"/><rect class="wx-dark" x="302" y="248" width="50" height="38" rx="5"/><path d="M311 260h20M311 269h13"/><circle class="wx-led" cx="342" cy="275" r="3.6"/>
+    </g>
+    <path class="wx-fill hp-case" d="M366 192v140h144V192l-72-60z"/><path class="wx-dark" d="M492 190v142h18V198l-18-15z"/><path class="wx-fill hp-case" d="M352 194l86-72 86 72-8 10-78-64-78 64z"/>
+    <circle class="hp-glow hp-room" cx="429" cy="292" r="78" fill="url(#hph-glow)"/>
+    <rect class="wx-dark" x="406" y="184" width="46" height="40" rx="3"/><path d="M429 184v40M406 204h46M400 226h58"/>
+    <g class="hp-heats"><path class="hp-heat" d="M402 262q-6-7 0-13t0-13"/><path class="hp-heat" d="M429 262q-6-7 0-13t0-13"/><path class="hp-heat" d="M456 262q-6-7 0-13t0-13"/></g>
+    <path d="M388 318v14M470 318v14"/><path class="hp-rad" d="${[0,1,2,3,4,5,6,7].map(i=>`M${382 + i * 12} 276a5 5 0 0 1 10 0v37a5 5 0 0 1-10 0z`).join('')}"/><path class="hp-rad-line" d="M381 282h96M381 308h96"/>
+    <g class="hp-live"></g>
+    <path class="wx-ground front" d="M40 356c84-26 150-14 226 4s146 18 212-4 96-14 140-4"/><path class="wx-ground" d="M210 382c70-12 130-2 190 2s90-2 124-10"/>
   </svg>`;
+// żywa część rysunku: tarcza (COP 0–7, bez niego modulacja albo moc 0–5 kW) i termometr z temperaturą termostatu (`o.temp`, znacznik
+// przy skali = zadana `o.target`) w jednostce HA. Bez odczytu: tarcza na zerze bez liczby, termometr bez skali
+function heatPumpLive(o = {}) {
+  const f = n => Number(n.toFixed(1)), ok = Number.isFinite, gx = 540, gy = 88;
+  const polar = (r,deg) => { const a = deg * Math.PI / 180; return `${f(gx + Math.cos(a) * r)} ${f(gy + Math.sin(a) * r)}`; };
+  const [part,label] = ok(o.cop) ? [o.cop / 7,`COP ${format(Math.round(o.cop * 10) / 10)}`] : ok(o.mod) ? [o.mod / 100,`${format(Math.round(o.mod))}%`] : ok(o.watt) ? [o.watt / 5000,o.watt < 1000 ? `${format(Math.round(o.watt))} W` : `${format(Math.round(o.watt / 100) / 10)} kW`] : [0,''];
+  const na = 135 + Math.min(1,Math.max(0,part)) * 270, big = na - 135 > 180 ? 1 : 0;
+  let s = `<g class="wx-dev"><circle class="wx-dark" cx="${gx + 5}" cy="${gy + 5}" r="58"/><circle class="wx-fill" cx="${gx}" cy="${gy}" r="58"/><circle cx="${gx}" cy="${gy}" r="50"/>
+    <path class="wx-ticks" d="${Array.from({length:19},(_,i)=>`M${polar(i % 3 ? 41 : 37,135 + i * 15)}L${polar(45,135 + i * 15)}`).join('')}"/>${na > 136 ? `<path class="wx-hot-arc" d="M${polar(29,135)}A29 29 0 ${big} 1 ${polar(29,na)}"/>` : ''}
+    <path class="wx-needle" d="M${polar(9,na + 180)}L${polar(35,na)}"/><circle class="wx-fill" cx="${gx}" cy="${gy}" r="6"/></g>${label ? `<text class="wx-num" x="${gx}" y="${gy + 82}" text-anchor="middle">${escapeHTML(label)}</text>` : ''}`;
+  const fahr = /F/.test(o.unit || ''), [lo,hi,marks] = fahr ? [40,90,[90,70,50]] : [5,30,[30,20,10]], ty = v => f(296 - (v - lo) / (hi - lo) * 78);
+  const has = ok(o.temp), top = has ? ty(Math.min(hi,Math.max(lo + (hi - lo) * .04,o.temp))) : ty((lo + hi) / 2), x = 548;
+  s += `<circle class="hp-glow" cx="${x}" cy="316" r="62" fill="url(#hph-glow)"/><g class="wx-dev"><path class="wx-fill" d="M534 292v-80a14 14 0 0 1 28 0v80a27 27 0 1 1-28 0z"/><path class="wx-ticks" d="${marks.map((v,i)=>`M570 ${ty(v)}h13${i ? `M570 ${f((ty(v) + ty(marks[i - 1])) / 2)}h7` : ''}`).join('')}"/></g>
+    ${has ? `${marks.map(v=>`<text class="wx-num" x="589" y="${f(ty(v) + 5)}">${v}</text>`).join('')}<text class="wx-num wx-unit" x="589" y="${f(ty(hi) - 14)}">${fahr ? '°F' : '°C'}</text>` : ''}
+    <path class="wx-mercury" d="M${x} ${top}V310"/><circle class="wx-hot" cx="${x}" cy="315" r="16"/><path class="wx-shine" d="M539 312a10 10 0 0 1 6-7"/>`;
+  if (has && ok(o.target)) s += `<path class="wx-mark hp-target" d="M531 ${ty(Math.min(hi,Math.max(lo,o.target)))}l-10-6v12z"/>`;
+  return s;
+}
 const pageOfHash = Object.fromEntries(Object.entries(pages).map(([k,v])=>[v,k]));
 // #94: symbol kafelka czujnika z device_class (termometr dla temperatury itd.); bez klasy: symbol domeny, jak dotąd
 const CLASS_GLYPHS = {
@@ -17878,6 +17941,7 @@ class AuraDomu extends HTMLElement {
     if (sec?.dataset) { if (this.heatSystem() === 'rooms') sec.dataset.system = 'rooms'; else delete sec.dataset.system; }
     // z pompą ciepła rysunek na górze i w karcie pokazuje jednostkę zewnętrzną zamiast kotła
     if (sec?.dataset) { if (this.heatPumpOn()) sec.dataset.hp = this.heatOn() && !this.heatUnknown() ? 'on' : 'idle'; else delete sec.dataset.hp; }
+    this.heatPumpHeader();
     if (this.heatSystem() === 'rooms') return this.renderHeatingRooms();
     const unk = this.heatUnknown();
     const p = this.heatCfg(), on = this.heatOn(), src = this.row(p.source), sa = src?.attrs || {}, srcN = this.displayText(p.source_name || src?.name || T('Termostat'));
@@ -18031,6 +18095,24 @@ class AuraDomu extends HTMLElement {
     return this.stateText(row);
   }
   heatPumpKwh(row) { const n = Number(row?.state), u = fold(row?.attrs?.unit_of_measurement || 'kwh'); return available(row) && Number.isFinite(n) ? n * (ENERGY_UNIT[u] ?? 1) : null; }
+  // wartości na rysunku w nagłówku; podmieniana jest tylko żywa część i tylko po zmianie (reszta i animacje stoją)
+  heatPumpReadings() {
+    const get = k => { const r = this.row(this.heatPumpEntity(k)); return r && available(r) ? r : null; };
+    const num = v => v == null || v === '' ? NaN : Number(v);
+    const heat = this.heatPumpKwh(get('heat_today')), el = this.heatPumpKwh(get('energy_today')), power = get('power');
+    const cop = get('cop') ? num(get('cop').state) : heat != null && el != null && el > 0.1 ? heat / el : NaN;
+    const watt = power ? num(power.state) * ({kw:1000,mw:1e6}[String(power.attrs?.unit_of_measurement || 'W').toLowerCase()] || 1) : NaN;
+    // termometr = termostat główny, te same liczby co „21° → 21,5°” w karcie obok; bez zmierzonej temperatury sama zadana
+    const src = this.row(this.heatCfg()?.source), sa = src && available(src) ? src.attrs || {} : {}, target = num(sa.temperature), cur = num(sa.current_temperature);
+    return {unit:this.tempUnit(),temp:Number.isFinite(cur) ? cur : target,target:Number.isFinite(cur) ? target : NaN,cop,mod:num(get('modulation')?.state),watt};
+  }
+  heatPumpHeader() {
+    if (!this.heatPumpOn()) return;
+    const g = this.$('#heating .hp-live');
+    if (!g) return;
+    const html = heatPumpLive(this.heatPumpReadings());
+    if (g.auraHtml !== html) { g.auraHtml = html; g.innerHTML = html; }
+  }
   heatPumpCard(side = false) {
     if (!this.heatPumpOn()) return '';
     const sc = side ? ' side' : '';
