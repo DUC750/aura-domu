@@ -516,7 +516,9 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 #notices .notice-txt b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .notice-txt small{color:var(--muted);font-size:12px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .notice .mini,.notice .round{flex:none}
-.inner{animation:rise .3s ease both}
+/* zakładka pojawia się samą przezroczystością: bez przesunięcia (transform na całej sekcji kazał malować ją co klatkę,
+   gdy w środku wyrastają kafelki) i bez wyłączania na czas wejścia (powrót animacji po zdjęciu .enter dawał mignięcie) */
+.inner{animation:inner-in .3s ease both}@keyframes inner-in{from{opacity:0}}
 .page-title{font-size:clamp(31px,5vw,51px);font-weight:400;letter-spacing:-.075em;line-height:1.05;margin:12px 0 10px}
 .intro{color:var(--muted);margin-bottom:17px}
 .room-banner{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;background:var(--concave);box-shadow:var(--sunken);min-height:136px;padding:20px 200px 20px 24px;margin:12px 0 16px}
@@ -1468,9 +1470,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 
 /* ---------- wejście do pokoju: kafelki wyrastają z wklęsłego kółka ---------- */
 /* ten sam efekt na każdej zakładce z górnego menu (sekcje .inner) */
-/* wydajność: animuje się tylko to, co widać na ekranie (.enter-skip = poza ekranem, pokazuje się od razu),
-   a sama sekcja nie przesuwa się w tym czasie (transform na rodzicu kazałby co klatkę malować całą, wysoką warstwę) */
-.inner.enter{animation:none}
+/* wydajność: animuje się tylko to, co widać na ekranie (.enter-skip = poza ekranem, pokazuje się od razu) */
 .inner.enter :is(.room-banner,.status-banner,.weather-hero):not(.enter-skip){animation:dimple .85s cubic-bezier(.2,.8,.25,1) both}
 .inner.enter :is(.block-head,.heat-top,.page-title,.intro):not(.enter-skip){animation:rise .5s ease both;animation-delay:calc(var(--i,0) * 55ms)}
 .entity{position:relative}

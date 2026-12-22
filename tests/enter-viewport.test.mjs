@@ -60,7 +60,9 @@ test('styl: wejście kafelków i banera animuje tylko transform i opacity, bez c
     assert.ok(kf(name), name);
     assert.doesNotMatch(kf(name), /clip-path|box-shadow/, name);
   }
-  assert.match(css, /\.inner\.enter\{animation:none\}/);
+  // sekcja: tylko przezroczystość i ta sama animacja z .enter i bez niego, inaczej po zdjęciu .enter odtwarzała się od nowa (mignięcie)
+  assert.match(css, /\.inner\{animation:inner-in [^}]*\}@keyframes inner-in\{from\{opacity:0\}\}/);
+  assert.doesNotMatch(css, /\.inner\.enter\{[^}]*animation/);
   // pauza animacji w trybie bezczynności bez selektora *:not(.enter *), który przy każdym wejściu przeliczał style całej sekcji
   assert.doesNotMatch(css, /\*:not\(\.enter \*\)/);
 });
