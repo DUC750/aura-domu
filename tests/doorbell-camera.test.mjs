@@ -119,3 +119,25 @@ test('closing the bell window ends its 3 minutes: the same camera opened by hand
   c.bellCameraClose('camera.g4_doorbell_high', at);
   assert.equal(closed, 0);
 });
+
+test('Eufy: "Ringing" (class running) opens the camera of the same device; snooze, debug and motion do not', () => {
+  for (const base of ['dzwonek_do_drzwi', 'front_door']) {
+    const bs = (key, name, dc) => ({id:`binary_sensor.${base}_${key}`, device:'eufy', platform:'eufy_security', state:'off', name:`Front door  ${name}`, attrs:dc ? {device_class:dc} : {}});
+    const c = cardWith(makeHass({language:'en', areas:[{id:'hall', name:'Hall'}],
+      devices:[{id:'eufy', area:'hall', name:'Front door', manufacturer:'Eufy'}, {id:'wash', area:'hall', name:'Washer'}],
+      entities:[bs('ringing','Ringing','running'), bs('snooze','Snooze'), bs('debug_device','Debug (device)'), bs('motion_detected','Motion detected','motion'),
+        {id:`camera.${base}`, device:'eufy', platform:'eufy_security', state:'idle', name:'Front door', attrs:{entity_picture:'/api/x'}},
+        {id:'binary_sensor.washer_running', device:'wash', platform:'demo', state:'off', name:'Washer running', attrs:{device_class:'running'}},
+        {id:'binary_sensor.phone_ringing', device:'wash', platform:'demo', state:'off', name:'Phone ringing', attrs:{device_class:'running'}}]}));
+    c.queue = () => {}; c.showEvent = () => {};
+    const press = id => {
+      const opened = []; c.details = x => opened.push(x);
+      const before = c._hass.states;
+      c.observeEvents(before, {...before, [id]:{...before[id], state:'on', last_changed:new Date().toISOString()}});
+      clearTimeout(c.bellCameraTimer);
+      return opened;
+    };
+    assert.deepEqual(press(`binary_sensor.${base}_ringing`), [`camera.${base}`], base);
+    for (const id of [`${base}_snooze`, `${base}_debug_device`, `${base}_motion_detected`, 'washer_running', 'phone_ringing']) assert.deepEqual(press(`binary_sensor.${id}`), [], id);
+  }
+});
