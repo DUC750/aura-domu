@@ -136,11 +136,15 @@ button svg{flex:none}
 .top{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:12px}
 /* górne menu przyklejone pod nagłówkiem HA; po przewinięciu robi się niższe, z przezroczystym tłem i cieniem */
 .top-sentinel{height:1px;margin-bottom:-1px}
-.aura[data-nav=top] .top{position:sticky;top:var(--aura-top,var(--header-height,0px));z-index:25;transition:min-height .25s,padding .25s,background .25s,box-shadow .25s}
-.aura[data-nav=top][data-stuck] .top{min-height:54px;margin-left:-14px;margin-right:-14px;padding:6px 14px;border-radius:0 0 24px 24px;background:color-mix(in srgb,var(--base) 86%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 24px -18px rgba(0,0,0,.45),0 1px 0 var(--edge)}
-.aura[data-nav=top][data-stuck] .nav button{min-height:34px;padding:6px 15px}
+/* przyklejony pasek jest niższy, ale zajmuje w układzie tyle samo miejsca (dolny margines liczony w setStuck): inaczej treść podjeżdżała,
+   przeglądarka przewijała stronę z powrotem, pasek się odklejał i na telefonie skakał w pętli. Wysokość i margines zmieniają się
+   w tym samym tempie, więc ich suma stoi w miejscu; na telefonie bez animacji, bo tam znika cały wiersz z nazwą */
+.aura[data-nav=top] .top{position:sticky;top:var(--aura-top,var(--header-height,0px));z-index:25;transition:min-height .25s,margin-bottom .25s,background .25s,box-shadow .25s}
+@media(max-width:600px){.aura[data-nav=top] .top{transition:background .25s,box-shadow .25s}}
+.aura[data-nav=top][data-stuck] .top{min-height:54px;margin-left:-14px;margin-right:-14px;padding:4px 14px;border-radius:0 0 24px 24px;background:color-mix(in srgb,var(--base) 86%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 24px -18px rgba(0,0,0,.45),0 1px 0 var(--edge)}
+/* przyciski zakładek tej samej wielkości po przyklejeniu: mniejsze przesuwały całe menu (pasek niższy tylko o odstęp wokół menu) */
 .cam-motion-thumb{width:48px;height:32px;object-fit:cover;border-radius:8px;flex:none;background:var(--low)}
-@media(max-width:600px){.aura[data-nav=top][data-stuck] .top > :not(.nav):not(.nav-rail){display:none}.aura[data-nav=top][data-stuck] .top{min-height:0;padding:6px 10px}}
+@media(max-width:600px){.aura[data-nav=top][data-stuck] .top > :not(.nav):not(.nav-rail){display:none}.aura[data-nav=top][data-stuck] .top{min-height:0;padding:6px 14px}}
 .brand{display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:600;letter-spacing:-.025em;font-size:18px}
 .brand-mark{width:27px;height:27px;color:var(--ink)}
 .nav{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--low);box-shadow:var(--sunken-sm)}.nav-ico{display:none}.nav-more{display:none}.aura:not([data-nav=bottom]) .nav .nav-more{display:none}.aura[data-nav=bottom]{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}.aura[data-nav=bottom] .nav{position:fixed;z-index:30;left:max(10px,calc(50% - 290px));right:max(10px,calc(50% - 290px));bottom:calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px;border-radius:26px;background:color-mix(in srgb,var(--base) 90%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:var(--raised),0 0 0 1px var(--edge);overflow:visible;-webkit-mask-image:none;mask-image:none;transition:border-radius .25s}.aura[data-nav=bottom] .nav button{display:grid;justify-items:center;align-content:center;gap:3px;min-width:0;min-height:54px;padding:7px 2px 6px;border-radius:19px;font-size:10px;line-height:1.1;white-space:nowrap}.aura[data-nav=bottom] .nav-txt{max-width:100%;overflow:hidden;text-overflow:ellipsis}.aura[data-nav=bottom] .nav-ico{display:block;line-height:0}.aura[data-nav=bottom] .nav-ico svg{width:21px;height:21px}.aura[data-nav=bottom] .nav [data-slot=more]{display:none}.aura[data-nav=bottom] .nav-more{display:grid}.aura[data-nav=bottom] .nav.open{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:4px;border-radius:28px;padding:10px 6px 6px;max-height:calc((100vh - var(--header-height,0px)) / var(--aura-zoom,1) - 28px - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}.aura[data-nav=bottom] .nav.open [data-slot=more]:not([hidden]){display:grid}.aura[data-nav=bottom] .nav [aria-current=page]{background:var(--concave);box-shadow:var(--sunken-sm);border-color:transparent;color:var(--accent)}.aura[data-nav=bottom] .top{flex-wrap:nowrap;min-height:58px}.nav-scrim{position:fixed;inset:0;z-index:29;background:color-mix(in srgb,#10141a 22%,transparent);-webkit-tap-highlight-color:transparent;animation:rise .2s ease both}.nav-scrim[hidden]{display:none}
@@ -516,7 +520,9 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 #notices .notice-txt b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .notice-txt small{color:var(--muted);font-size:12px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .notice .mini,.notice .round{flex:none}
-.inner{animation:rise .3s ease both}
+/* zakładka pojawia się samą przezroczystością: bez przesunięcia (transform na całej sekcji kazał malować ją co klatkę,
+   gdy w środku wyrastają kafelki) i bez wyłączania na czas wejścia (powrót animacji po zdjęciu .enter dawał mignięcie) */
+.inner{animation:inner-in .3s ease both}@keyframes inner-in{from{opacity:0}}
 .page-title{font-size:clamp(31px,5vw,51px);font-weight:400;letter-spacing:-.075em;line-height:1.05;margin:12px 0 10px}
 .intro{color:var(--muted);margin-bottom:17px}
 .room-banner{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;background:var(--concave);box-shadow:var(--sunken);min-height:136px;padding:20px 200px 20px 24px;margin:12px 0 16px}
@@ -1258,7 +1264,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .std-row .bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--hot),var(--accent))}
 .std-row .pt{text-align:right;font-weight:550;font-variant-numeric:tabular-nums}
 .track-about{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:18px;align-items:center;width:100%}
-.track-about img{width:100%;height:auto;filter:brightness(0) saturate(0) opacity(.75)}.track-svg{width:100%;height:auto;overflow:visible;color:var(--ink)}.track-svg .ribbon{stroke:currentColor;stroke-opacity:.09;stroke-linejoin:round}.track-svg .line{stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;fill:none}.track-svg .car{fill:var(--hot);stroke:var(--base);filter:drop-shadow(0 0 4px var(--hot))}.track-wait{aspect-ratio:3/2;border-radius:16px;background:var(--concave);box-shadow:var(--sunken-sm)}.aura[data-still] *:not(.enter *),.aura[data-still] *:not(.enter *)::before,.aura[data-still] *:not(.enter *)::after{animation-play-state:paused!important}
+.track-about img{width:100%;height:auto;filter:brightness(0) saturate(0) opacity(.75)}.track-svg{width:100%;height:auto;overflow:visible;color:var(--ink)}.track-svg .ribbon{stroke:currentColor;stroke-opacity:.09;stroke-linejoin:round}.track-svg .line{stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;fill:none}.track-svg .car{fill:var(--hot);stroke:var(--base);filter:drop-shadow(0 0 4px var(--hot))}.track-wait{aspect-ratio:3/2;border-radius:16px;background:var(--concave);box-shadow:var(--sunken-sm)}.aura[data-still] *,.aura[data-still] *::before,.aura[data-still] *::after{animation-play-state:paused!important}.aura[data-still] .enter :is(.entity,.tile,.hour,.day,.bin-row,.room-banner,.status-banner,.weather-hero,.block-head,.heat-top,.page-title,.intro,.room-strip),.aura[data-still] .enter :is(.entity,.tile,.hour,.day,.bin-row)::before,.aura[data-still] .enter :is(.entity,.tile,.hour,.day,.bin-row)>*{animation-play-state:running!important}
 /* bez animacji (wyłączone, spoczynek, „ogranicz ruch” w systemie): jednorazowe animacje wejścia startują od niewidocznej
    klatki, więc wstrzymane zostawiłyby zakładkę, komunikat czy rysunek niewidoczne — wyłączamy je, element jest od razu w stanie końcowym */
 .aura[data-still] :is(.ring-dialog,.ring-item,.holding,.pick-dialog,.inner,.stage-copy.is-event,.toast,.nav-scrim,.room-banner .drawing,.tile .drawing){animation:none!important}
@@ -1468,22 +1474,28 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 
 /* ---------- wejście do pokoju: kafelki wyrastają z wklęsłego kółka ---------- */
 /* ten sam efekt na każdej zakładce z górnego menu (sekcje .inner) */
-.inner.enter :is(.room-banner,.status-banner,.weather-hero){animation:dimple .85s cubic-bezier(.2,.8,.25,1) both}
-.inner.enter :is(.block-head,.heat-top,.page-title,.intro){animation:rise .5s ease both;animation-delay:calc(var(--i,0) * 55ms)}
+/* wydajność: animuje się tylko to, co widać na ekranie (.enter-skip = poza ekranem, pokazuje się od razu) */
+.inner.enter :is(.room-banner,.status-banner,.weather-hero):not(.enter-skip){animation:dimple .85s cubic-bezier(.2,.8,.25,1) both}
+.inner.enter :is(.block-head,.heat-top,.page-title,.intro):not(.enter-skip){animation:rise .5s ease both;animation-delay:calc(var(--i,0) * 55ms)}
 .entity{position:relative}
 .bin-row{position:relative}
-:is(.inner,.settings-fold-body).enter :is(.entity,.tile,.hour,.day,.bin-row){--d:calc(var(--i,0) * 60ms + 100ms);animation:emerge .95s cubic-bezier(.45,.05,.2,1) backwards;animation-delay:var(--d)}
-:is(.inner,.settings-fold-body).enter :is(.entity,.tile,.hour,.day,.bin-row)::before{content:'';position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;z-index:4;pointer-events:none;background:var(--concave);box-shadow:var(--sunken-sm),inset 0 0 0 1px color-mix(in srgb,var(--hot) 18%,transparent);animation:pit .95s cubic-bezier(.3,.7,.3,1) both;animation-delay:var(--d)}
-:is(.inner,.settings-fold-body).enter :is(.entity,.tile,.hour,.day,.bin-row) > *{animation:emerge-in .5s ease-out backwards;animation-delay:calc(var(--d) + 520ms)}
+:is(.inner,.settings-fold-body).enter :is(.entity,.tile,.hour,.day,.bin-row):not(.enter-skip){--d:calc(var(--i,0) * 60ms + 100ms);animation:emerge .65s cubic-bezier(.2,.8,.25,1) backwards;animation-delay:var(--d)}
+:is(.inner,.settings-fold-body).enter :is(.entity,.tile,.hour,.day,.bin-row):not(.enter-skip)::before{content:'';position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;z-index:4;pointer-events:none;background:var(--concave);box-shadow:var(--sunken-sm),inset 0 0 0 1px color-mix(in srgb,var(--hot) 18%,transparent);animation:pit-pop .65s cubic-bezier(.3,.7,.3,1) both;animation-delay:var(--d)}
+/* treść wchodzi, gdy kafelek kończy rosnąć: bez przerwy, w której stał pusty z samym kółkiem */
+:is(.inner,.settings-fold-body).enter :is(.entity,.tile,.hour,.day,.bin-row):not(.enter-skip) > *{animation:emerge-in .35s ease-out backwards;animation-delay:calc(var(--d) + 200ms)}
 .inner.enter .room-strip{animation:rise .5s .35s ease both}
+/* tylko transform i opacity: liczy to karta graficzna, bez malowania kafelka co klatkę (clip-path malował go od nowa
+   w każdej klatce i przy wielu kafelkach słabszy telefon gubił połowę klatek) */
 @keyframes emerge{
-  0%{clip-path:circle(0 at 50% 50%)}
-  28%,46%{clip-path:circle(27px at 50% 50%)}
-  100%{clip-path:circle(140% at 50% 50%)}
+  0%{opacity:0;transform:scale(.4)}
+  22%{opacity:1}
+  100%{opacity:1;transform:none}
 }
 /* Ustawienia: wysokie kafelki wyrastają z kółka przy górnej krawędzi (środek bywał poza ekranem) */
-.settings-fold-body.enter .tile{animation-name:fold-emerge}
-.settings-fold-body.enter .tile::before{top:52px}
+.settings-fold-body.enter .tile:not(.enter-skip){animation-name:fold-emerge;animation-duration:.95s;animation-timing-function:cubic-bezier(.45,.05,.2,1)}
+/* Ustawienia zostają przy dawnym rytmie: kółko się zatrzymuje, kafelek odsłania się okręgiem, treść na końcu */
+.settings-fold-body.enter .tile:not(.enter-skip)::before{top:52px;animation-name:pit;animation-duration:.95s}
+.settings-fold-body.enter .tile:not(.enter-skip)>*{animation-duration:.5s;animation-delay:calc(var(--d) + 520ms)}
 .settings-fold-body.leave .tile{position:relative;animation:fold-sink .5s cubic-bezier(.5,0,.75,0) forwards;animation-delay:calc(var(--i,0) * 40ms)}
 .settings-fold-body.leave .tile::before{content:'';position:absolute;left:50%;top:52px;width:50px;height:50px;margin:-25px;border-radius:50%;z-index:4;pointer-events:none;background:var(--concave);box-shadow:var(--sunken-sm),inset 0 0 0 1px color-mix(in srgb,var(--hot) 18%,transparent);animation:pit-out .5s ease forwards;animation-delay:calc(var(--i,0) * 40ms)}
 .settings-fold-body.leave .tile>*{animation:fade-out .22s ease forwards;animation-delay:calc(var(--i,0) * 40ms)}
@@ -1492,8 +1504,11 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 @keyframes fade-out{to{opacity:0;transform:scale(.96)}}
 @keyframes fold-emerge{0%{clip-path:circle(0 at 50% 52px)}28%,46%{clip-path:circle(27px at 50% 52px)}100%{clip-path:circle(150% at 50% 52px)}}
 @keyframes pit{0%{transform:scale(0)}28%,46%{transform:scale(1);opacity:1}72%{transform:scale(2.6);opacity:0}100%{opacity:0}}
+/* kółko na zakładkach: jeden ruch bez postoju (wyskakuje i rozchodzi się, gdy kafelek rośnie) */
+@keyframes pit-pop{0%{transform:scale(.2);opacity:1}35%{transform:scale(1);opacity:1}100%{transform:scale(2.4);opacity:0}}
 @keyframes emerge-in{from{opacity:0;transform:translateY(5px) scale(.96)}}
-@keyframes dimple{from{clip-path:circle(0% at 50% 50%);box-shadow:var(--sunken)}to{clip-path:circle(150% at 50% 50%)}}
+/* baner zakładki: też tylko transform i opacity (clip-path na dużym banerze kosztował najwięcej w każdej klatce) */
+@keyframes dimple{from{opacity:0;transform:scale(.9)}40%{opacity:1}}
 
 @keyframes float{50%{translate:0 -7px}}
 @keyframes contact{50%{scale:.82;opacity:.6}}
@@ -6311,8 +6326,61 @@ class AuraDomu extends HTMLElement {
     this.root.style.setProperty('--aura-top',`${head / (this.zoomNow || 1)}px`);
     // kiosk-mode i podobne dodatki chowają pasek HA chwilę po wczytaniu — mierzymy jeszcze raz po 1,5 i 5 s
     if (!this.topRecheck) { this.topRecheck = [1500,5000].map(ms=>setTimeout(()=>{ if (this.isConnected) { this.observeTop(); this.fitHome(true); this.fitArt(); } },ms)); }
-    this.topObserver = new IntersectionObserver(([e])=>{ this.root?.toggleAttribute('data-stuck',!e.isIntersecting && e.boundingClientRect.top < head + 1); },{rootMargin:`-${head}px 0px 0px 0px`,threshold:0});
+    this.topObserver = new IntersectionObserver(([e])=>this.setStuck(!e.isIntersecting && e.boundingClientRect.top < head + 1),{rootMargin:`-${head}px 0px 0px 0px`,threshold:0});
     this.topObserver.observe(mark);
+  }
+
+  // przyklejenie górnego menu: o ile pasek zmalał, o tyle rośnie jego dolny margines, więc treść pod nim stoi w miejscu.
+  // Mierzymy położenie treści, a nie same marginesy: górny margines sekcji pod paskiem łączy się z dolnym marginesem paska
+  setStuck(on) {
+    const root = this.root, top = this.$('.top');
+    if (!root || root.hasAttribute('data-stuck') === on) return;
+    if (!top) { root.toggleAttribute('data-stuck',on); return; }
+    clearTimeout(this.stuckTimer);
+    // na tę klatkę bez scroll anchoring: przeglądarka nie „poprawia” przewinięcia po chwilowych stanach z pomiaru
+    root.style.overflowAnchor = 'none';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>root.style.removeProperty('overflow-anchor')));
+    // płynnie tam, gdzie pasek maleje stopniowo; na telefonie znika cały wiersz z nazwą, więc zmiana od razu
+    const smooth = matchMedia('(min-width: 601px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!on) {
+      // odklejenie: margines wraca do odstępu sprzed przyklejenia w tym samym tempie, w jakim pasek rośnie, potem znika
+      if (this.topGap != null) top.style.marginBottom = `${this.topGap}px`; else top.style.removeProperty('margin-bottom');
+      root.toggleAttribute('data-stuck',false);
+      this.stuckTimer = setTimeout(()=>{ if (!root.hasAttribute('data-stuck')) top.style.removeProperty('margin-bottom'); },smooth ? 320 : 0);
+      return;
+    }
+    let next = top.nextElementSibling;
+    while (next && !next.getBoundingClientRect().height) next = next.nextElementSibling;
+    if (!next) { root.toggleAttribute('data-stuck',true); return; }
+    const zoom = this.zoomNow || 1, y0 = next.getBoundingClientRect().top;
+    // 1. układ końcowy bez animacji: odstęp pod paskiem przed przyklejeniem i margines, przy którym treść zostaje na miejscu
+    top.style.transition = 'none';
+    top.style.removeProperty('margin-bottom');
+    // dół paska w układzie strony, nie przyklejony: pasek zaczyna się tam, gdzie znacznik nad nim (1 px z marginesem -1 px)
+    const mark = this.$('.top-sentinel'), flowTop = mark ? mark.getBoundingClientRect().top : top.getBoundingClientRect().top;
+    this.topGap = Math.max(0,(y0 - flowTop - top.getBoundingClientRect().height) / zoom);
+    top.style.marginBottom = `${this.topGap}px`;
+    root.toggleAttribute('data-stuck',true);
+    // dwa podejścia: drugie poprawia przypadek, gdy pierwsza zmiana zmieściła się jeszcze w marginesie sekcji
+    for (let k = 0; k < 2; k++) {
+      const gap = (y0 - next.getBoundingClientRect().top) / zoom;
+      if (Math.abs(gap) < .5) break;
+      const mb = parseFloat(getComputedStyle(top).marginBottom) || 0;
+      top.style.marginBottom = `${Math.max(0,mb + gap)}px`;
+    }
+    const end = top.style.marginBottom;
+    if (smooth) {
+      // 2. ten sam ruch jeszcze raz, z animacją od stanu sprzed przyklejenia
+      root.toggleAttribute('data-stuck',false);
+      top.style.marginBottom = `${this.topGap}px`;
+      void top.getBoundingClientRect();
+      top.style.removeProperty('transition');
+      root.toggleAttribute('data-stuck',true);
+      top.style.marginBottom = end;
+    } else {
+      void top.getBoundingClientRect();
+      top.style.removeProperty('transition');
+    }
   }
 
   $(selector) { return this.shadowRoot.querySelector(selector); }
@@ -10828,6 +10896,8 @@ class AuraDomu extends HTMLElement {
     this.theme = this.resolveTheme();
     this.root.dataset.theme = this.theme;
     this.root.dataset.nav = this.navMode();
+    // margines przyklejonego górnego menu nie przechodzi do menu bocznego ani dolnego
+    if (this.root.dataset.nav !== 'top' && this.$('.top')?.style.marginBottom) { this.$('.top').style.removeProperty('margin-bottom'); this.topGap = null; }
     const icons = this.navIcons();
     if (('navIcons' in this.root.dataset) !== icons) {
       this.root.toggleAttribute('data-nav-icons',icons);
@@ -12729,14 +12799,25 @@ class AuraDomu extends HTMLElement {
   playSectionEnter(page) {
     const section = this.$(`#${page}`);
     if (!section || page === 'home' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    [...section.querySelectorAll('.page-title, .intro, .heat-top, .block-head, .entity, .tile, .hour, .day, .bin-row')].forEach((el,i)=>el.style.setProperty('--i',Math.min(i,16)));
+    // animują się tylko elementy widoczne na ekranie: przy 80 światłach reszta (pod spodem) stoi od razu na miejscu,
+    // zamiast dziesiątek równoległych animacji, które na słabszym telefonie gubiły co drugą klatkę
+    // navigate() przewija zaraz potem do początku karty (scrollToCard): to przesunięcie liczy się już tutaj
+    const vh = globalThis.innerHeight || document.documentElement?.clientHeight || 800;
+    const top = this.getBoundingClientRect().top, head = this.headerOffset(), shift = top < head ? head - top : 0;
+    let n = 0;
+    for (const el of section.querySelectorAll('.page-title, .intro, .heat-top, .block-head, .room-banner, .status-banner, .weather-hero, .entity, .tile, .hour, .day, .bin-row')) {
+      const r = el.getBoundingClientRect(), seen = r.bottom + shift > 0 && r.top + shift < vh && r.width > 0;
+      el.classList.toggle('enter-skip',!seen);
+      if (seen && !el.matches('.room-banner, .status-banner, .weather-hero')) el.style.setProperty('--i',Math.min(n++,16));
+    }
     section.classList.add('enter');
     this.enterSection = section;
     // Zastosuj najświeższy stan po animacji, bez ponownego tworzenia animowanych kafelków.
+    // ostatni kafelek: opóźnienie 100 ms + 60 ms na pozycję, kafelek i kółko 650 ms, treść kończy się 550 ms po starcie
     this.enterTimer = setTimeout(()=>{
       this.stopSectionEnter();
       this.queue();
-    },2200);
+    },100 + Math.min(Math.max(n - 1,0),16) * 60 + 750);
   }
 
   // otwarta sekcja Ustawień: kafelki wyrastają z wklęsłego kółka jak na zakładkach (tylko po stuknięciu w nagłówek)
@@ -12744,7 +12825,7 @@ class AuraDomu extends HTMLElement {
     const body = fold?.querySelector?.('.settings-fold-body');
     if (!body || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     this.stopSectionEnter();
-    [...body.querySelectorAll('.tile')].forEach((el,i)=>el.style.setProperty('--i',Math.min(i,8)));
+    [...body.querySelectorAll('.tile')].forEach((el,i)=>{ el.classList?.remove('enter-skip'); el.style.setProperty('--i',Math.min(i,8)); });
     body.classList.add('enter');
     this.enterSection = body;
     this.enterTimer = setTimeout(()=>{ this.stopSectionEnter(); this.queue(); },1800);
