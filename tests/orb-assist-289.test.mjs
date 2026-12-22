@@ -303,3 +303,34 @@ test('Voice: the chosen voice survives the preference cleaner (saved to the HA a
   card.setPrefs(q => { q.ui.orb_assist_voice = {e:'bad engine"><x', v:'a'}; });
   assert.equal(card.uiPrefs().orb_assist_voice, undefined, 'junk is dropped');
 });
+
+test('Voice: holding again while the answer is still shown asks the next question; while it works, a hold stops it', async () => {
+  const {c, runs, emit} = voiceCard();
+  c.startAssist(); await tick(); await tick();
+  emit({type:'intent-end', data:{intent_output:{response:{speech:{plain:{speech:'Hi'}}}}}}); emit({type:'run-end'});
+  assert.equal(c.voice.phase, 'done');
+  c.startAssist(); await tick(); await tick();
+  assert.equal(runs.length, 2);
+  assert.equal(c.voice.phase, 'listen');
+  c.startAssist();
+  assert.equal(c.voice, null, 'a hold while listening still stops');
+  assert.equal(runs.length, 2);
+});
+
+test('Voice: "Thinking…" ends with a message when HA goes quiet, never cuts off an answer being spoken', async () => {
+  const {c, emit, reply} = voiceCard();
+  c.startAssist(); await tick(); await tick();
+  const v = c.voice;
+  c.voiceStuck(v);
+  assert.equal(v.phase, 'listen', 'not while listening');
+  emit({type:'run-start', data:{runner_data:{stt_binary_handler_id:3}}}); emit({type:'stt-vad-end'});
+  assert.equal(v.phase, 'think');
+  assert.ok(v.watch, 'watchdog runs while thinking');
+  c.voiceStuck(v);
+  assert.equal(v.phase, 'done');
+  assert.equal(v.error, true);
+  assert.equal(reply.textContent, 'The assistant is not responding.');
+  emit({type:'tts-end', data:{tts_output:{url:'/late.mp3'}}});
+  assert.equal(v.phase, 'done', 'a late answer is ignored');
+  c.voiceStop();
+});
