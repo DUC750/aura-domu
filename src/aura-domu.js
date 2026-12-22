@@ -1086,7 +1086,9 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .weather-scene .led{fill:var(--scene-light,#ed986c);stroke:none;filter:drop-shadow(0 0 5px var(--scene-light,#ed986c))}
 .weather-scene .bolt-glow{animation:bolt 5.5s infinite;opacity:0}
 .weather-scene .bolt{fill:color-mix(in srgb,var(--scene-light,#ed986c) 70%,#ffd27a);stroke:var(--scene-light,#ed986c)}
-.weather-scene .flake{fill:var(--high)}
+.weather-scene .flake{fill:#eef3fa;stroke:none}
+.aura:not([data-theme=dark]) .weather-scene .flake{fill:#fff;stroke:currentColor;stroke-width:1.2}
+.weather-hero .weather-scene{overflow:visible!important}
 @media(prefers-reduced-motion:reduce){.weather-scene :is(.drift,.vane,.rays,.halo){animation:none}}
 .wx-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
 .wx-stats .tile{min-height:150px;justify-content:flex-start}
@@ -3650,7 +3652,7 @@ function weatherHeroScene(cond,night,o = {}) {
   // clouds with a bit of depth: one big one in the middle, smaller ones behind
   if (!clear) {
     const big = partly || wind ? [552,138,1.32] : fog ? [520,104,1.45] : [532,128,1.6];
-    const back = partly || wind ? [[700,74,.62]] : [[372,98,.7],[704,70,.66]];
+    const back = partly || wind ? [[700,74,.62]] : [[700,72,.8]];
     s += back.map(([x,y,k],i)=>`<g class="drift" style="--dur:${28 + i * 6}s;--dx:${i ? 20 : -24}px">${cloud(x,y,k,' far-cloud')}</g>`).join('');
     s += `<g class="drift" style="--dur:32s;--dx:16px">${cloud(...big)}</g>`;
   }
@@ -3662,7 +3664,7 @@ function weatherHeroScene(cond,night,o = {}) {
   if (fog) s += [184,204,224,244].map((y,i)=>`<path class="fogline" style="--dur:${8 + i * 2}s;--dx:${i % 2 ? -30 : 30}px" d="M${360 + i * 16} ${y}q36-9 72 0t72 0t72 0t72 0"/>`).join('');
   if (wind) s += [[316,96],[344,134],[326,170]].map(([x,y],i)=>`<path class="gust" pathLength="1" style="--dl:${i * .55}s" d="M${x} ${y}h${170 - i * 30}c22 0 28-26 10-29s-22 15-8 19"/>`).join('');
   // weather station on the left: wind vane and cups on top of a pole, a louvred sensor box below
-  const target = sky ? [lx - lr - 30,ly - 14] : [430,96];
+  const target = sky ? [lx - lr - 30,ly - 14] : [420,92];
   s += `<path class="dash" d="M304 118C318 70 ${target[0] - 70} ${target[1] - 30} ${target[0]} ${target[1]}"/><circle class="node" cx="${target[0]}" cy="${target[1]}" r="3.2"/>
     <path d="M290 284V122"/><path class="plane" d="M268 286l22-12 22 12z"/>
     <g class="vane"><path d="M268 110h44"/><path d="M306 104l8 6-8 6"/><path class="plane" d="M270 104l-8-5v22l8-5z"/></g><path d="M290 110v12"/>
