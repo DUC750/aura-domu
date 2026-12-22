@@ -646,6 +646,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .pick-opt svg{width:18px;height:18px;flex:none;visibility:hidden}
 .pick-opt[aria-pressed=true]{background:var(--concave);border-color:transparent;color:var(--accent);box-shadow:var(--sunken-sm),inset 0 0 0 1px color-mix(in srgb,var(--hot) 32%,transparent)}
 .pick-opt[aria-pressed=true] svg{visibility:visible}
+.pick-opt>span{flex:1;min-width:0}.pick-ico{display:inline-flex;flex:none;width:22px;height:22px;align-items:center;justify-content:center;color:var(--muted);font-style:normal}.pick-ico svg,.pick-opt[aria-pressed=true] .pick-ico svg,.pick .pick-ico svg{width:22px;height:22px;visibility:visible;color:inherit}.pick-ico ha-icon{--mdc-icon-size:22px}.pick-opt[aria-pressed=true] .pick-ico{color:var(--accent)}.pick .pick-ico{color:var(--accent)}.pick:has(.pick-ico)>span{flex:1}
 .media-chip{min-height:28px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .media-chip-state{display:grid;place-items:center;margin-left:1px}
 .media-chip-state svg{width:11px;height:11px}
@@ -2195,7 +2196,7 @@ const EN = {
   'Rozpoznane: {k}':'Detected: {k}','„{n}” wygląda na lampę. Pokazać jako światło?':'“{n}” looks like a lamp. Show it as a light?','Pokazane jako światło. Zmienisz to w „Dostosuj”.':'Shown as a light. You can change this under “Customise”.','Przywrócono ustawienia automatyczne.':'Automatic settings restored.',
   'Urządzenia w Aura':'Devices in Aura','Wyszukaj urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. W pokoju to samo zrobisz przyciskiem „Dostosuj”.':'Search for a device to hide it or change its name, category or room. In a room, use the Customise button.',
   'Rozwiń wszystko':'Expand all','Zwiń wszystko':'Collapse all',
-  'Szukaj urządzenia…':'Search devices…','Szukaj w ustawieniach…':'Search settings…','Nie ma takiego ustawienia.':'No matching setting.','Szukaj wśród urządzeń':'Search devices instead','Zmienione':'Changed','Ukryte':'Hidden','Do sprawdzenia':'To check',
+  'Szukaj urządzenia…':'Search devices…','Szukaj w ustawieniach…':'Search settings…','Szukaj ikony…':'Search icons…','Nie ma takiego ustawienia.':'No matching setting.','Szukaj wśród urządzeń':'Search devices instead','Zmienione':'Changed','Ukryte':'Hidden','Do sprawdzenia':'To check',
   'ukryte':'hidden','nazwa':'name','kategoria':'category','samochód':'car',
   'Nic tu jeszcze nie zmieniono.':'Nothing changed yet.','Brak ukrytych urządzeń.':'No hidden devices.','Nic do sprawdzenia.':'Nothing to check.','{n} więcej — zawęź wyszukiwanie':'{n} more — refine the search','Zapis':'Saved in','Twoje konto HA · wszystkie Twoje urządzenia':'Your HA account · all your devices','Tylko ta przeglądarka':'This browser only','Twoje zmiany':'Your changes','Domyślne dla domu':'Home defaults',
   'Ukryte, przemianowane i ręcznie wybrane urządzenia zapisują się na Twoim koncie Home Assistanta i działają na każdym Twoim urządzeniu. Kopia przenosi je na inne konto, np. tabletu na ścianie. Karta nie zmienia niczego w Home Assistant.':'Hidden, renamed and manually chosen devices are saved on your Home Assistant account and apply on all your devices. A backup copy moves them to another account, such as a wall tablet. The card never changes anything in Home Assistant.',
@@ -6726,7 +6727,7 @@ class AuraDomu extends HTMLElement {
     const p = kind === 'peak' ? this.peakPickOptions(id,true) : this.pickOptions(kind,id);
     if (!p) return '';
     const now = p.options.find(([v])=>v === p.value) || p.options[0];
-    return `<button class="pick ${cls}" data-act="pick" data-pick="${kind}"${id ? ` data-id="${escapeHTML(id)}"` : ''} aria-haspopup="dialog" aria-label="${escapeHTML(`${p.title}: ${now[1]}`)}"><span>${escapeHTML(now[1])}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
+    return `<button class="pick ${cls}" data-act="pick" data-pick="${kind}"${id ? ` data-id="${escapeHTML(id)}"` : ''} aria-haspopup="dialog" aria-label="${escapeHTML(`${p.title}: ${now[1]}`)}">${now[2] ? `<i class="pick-ico">${now[2]}</i>` : ''}<span>${escapeHTML(now[1])}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
   }
   peakPickOptions(id,selectedOnly = false) {
     if (!Object.hasOwn(PEAK_KEYS,id)) return null;
@@ -6858,7 +6859,7 @@ class AuraDomu extends HTMLElement {
     }
     if (kind === 'devicon') {
       const own = this.prefs().entities[id]?.icon;
-      return {title:T('Ikona'),value:typeof own === 'string' ? own : '',options:[['',T('Automatycznie')],...DEVICE_ICONS.map(([g,l])=>[g,T(l)])]};
+      return {title:T('Ikona'),value:typeof own === 'string' ? own : '',options:[['',T('Automatycznie')],...DEVICE_ICONS.map(([g,l])=>[g,T(l),icon(g)])]};
     }
     if (kind === 'sockpow') {
       const list = this.socketPowerOptions(id), own = this.prefs().entities[id]?.power;
@@ -6875,11 +6876,11 @@ class AuraDomu extends HTMLElement {
         const key = id.slice(id.indexOf(':') + 1), b = this.binKindsList().find(x=>(x.pkey || x.key) === key), own = isObj(U.bin_kinds?.[key]) ? U.bin_kinds[key] : {};
         if (!b) return null;
         if (id.startsWith('bincol:')) return {title:`${T('Kolor')}: ${b.name}`,value:binColour(own.color) ? String(own.color) : '',options:[['',`${T('Automatycznie')}`],...BIN_COLOURS.map(([k,,l])=>[k,cap(T(l))])]};
-        return {title:`${T('Ikona')}: ${b.name}`,value:binIcon(own.icon) && !/^mdi:/.test(own.icon) ? own.icon : '',options:[['',T('Automatycznie')],...BIN_ICONS.map(([g,l])=>[g,T(l)])]};
+        return {title:`${T('Ikona')}: ${b.name}`,value:binIcon(own.icon) && !/^mdi:/.test(own.icon) ? own.icon : '',options:[['',T('Automatycznie')],...BIN_ICONS.map(([g,l])=>[g,T(l),icon(g)])]};
       }
       if (id.startsWith('icon:')) {
         const ent = id.slice(5);
-        return {title:`${T('Ikona')}: ${entLabelOf(ent)}`,value:U.quick_icons?.[ent] || '',options:[['',T('Automatycznie')],...QUICK_ICONS.map(([g,l])=>[g,T(l)])]};
+        return {title:`${T('Ikona')}: ${entLabelOf(ent)}`,value:U.quick_icons?.[ent] || '',options:[['',T('Automatycznie')],...QUICK_ICONS.map(([g,l])=>[g,T(l),icon(g)])]};
       }
       if (id === 'people') {
         const people = this.sharedArea('people');
@@ -6984,7 +6985,7 @@ class AuraDomu extends HTMLElement {
       options:this.pickerList(this.securityActionCandidates(),r=>this.displayText(r.roomName))};
     if (kind === 'security_action_icon' && this.editing?.type === 'securityAction') {
       return {title:T('Wybierz ikonę'),value:this.editing.icon || '',options:[['',T('Automatycznie')],
-        ...DEVICE_ICONS.map(([g,label])=>[g,T(label)])]};
+        ...DEVICE_ICONS.map(([g,label])=>[g,T(label),icon(g)])]};
     }
     if (kind === 'tab_add' && tabKeyOk(id)) {
       const taken = new Set(this.tabCustom(id).add);
@@ -7027,8 +7028,10 @@ class AuraDomu extends HTMLElement {
     if (kind === 'security_action') dlg.dataset.back = '[data-pick="security_action"]';
     if (kind === 'security_action_icon') dlg.dataset.back = '[data-act="ed-sec-action-icon"]';
     if (p.back && dlg.dataset) dlg.dataset.back = p.back;
+    const hasIco = p.options.some(o=>o[2]);
+    const searchText = hasIco ? 'Szukaj ikony…' : 'Szukaj urządzenia…';
     dlg.innerHTML = `<div class="pick-head"><h2 id="pick-title">${escapeHTML(p.title)}</h2><button class="round" data-act="pick-close" aria-label="${escapeHTML(T('Zamknij'))}">×</button></div>
-      ${p.search || p.options.length > 12 ? `<input class="ed-input pick-search" type="search" placeholder="${escapeHTML(T('Szukaj urządzenia…'))}" aria-label="${escapeHTML(T('Szukaj urządzenia…'))}">` : ''}<div class="pick-list" role="group" aria-labelledby="pick-title">${p.options.map(([v,name])=>`<button class="pick-opt" data-act="pick-set" data-val="${escapeHTML(v)}" aria-pressed="${p.multi ? p.selected.includes(v) : v === p.value}"><span>${escapeHTML(name)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`).join('')}</div>${p.multi && kind === 'energy' ? `<p class="note-line pick-note">${T('Wybierz czujnik zbiorczy albo jego składowe, żeby nie liczyć poboru dwa razy.')}</p>` : ''}`;
+      ${p.search || p.options.length > 12 ? `<input class="ed-input pick-search" type="search" placeholder="${escapeHTML(T(searchText))}" aria-label="${escapeHTML(T(searchText))}">` : ''}<div class="pick-list" role="group" aria-labelledby="pick-title">${p.options.map(([v,name,ico])=>`<button class="pick-opt" data-act="pick-set" data-val="${escapeHTML(v)}" aria-pressed="${p.multi ? p.selected.includes(v) : v === p.value}">${hasIco ? `<i class="pick-ico">${ico || ''}</i>` : ''}<span>${escapeHTML(name)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`).join('')}</div>${p.multi && kind === 'energy' ? `<p class="note-line pick-note">${T('Wybierz czujnik zbiorczy albo jego składowe, żeby nie liczyć poboru dwa razy.')}</p>` : ''}`;
     // wiele czujników: zaznaczenie zapisuje się od razu, „Zakończ wybór” u góry tylko zamyka okno
     if (p.multi) dlg.querySelector('.pick-head .round')?.insertAdjacentHTML('beforebegin',`<button class="mini" data-act="pick-close">${escapeHTML(T('Zakończ wybór'))}</button>`);
     dlg.showModal();
@@ -8691,7 +8694,7 @@ class AuraDomu extends HTMLElement {
     } else if (field === 'icon') {
       title = T('Ikona');
       value = d.icon;
-      options = [['device',T('Urządzenie')],...DEVICE_ICONS.map(([key,label])=>[key,T(label)])];
+      options = [['device',T('Urządzenie'),icon('device')],...DEVICE_ICONS.map(([key,label])=>[key,T(label),icon(key)])];
       apply = next=>{ d.icon = next; };
     } else {
       const index = /^row:\d+$/.test(field) ? Number(field.slice(4)) : -1;
@@ -8748,7 +8751,7 @@ class AuraDomu extends HTMLElement {
       const row = this.row(id);
       return row ? this.labelFor(row) : `${T('Brak encji')} · ${id}`;
     };
-    const pick = (field,label,disabled = false) => `<button class="preset" data-act="ed-virtual-pick" data-val="${field}" aria-haspopup="dialog"${disabled || ed.saving ? ' disabled' : ''}>${escapeHTML(label)}</button>`;
+    const pick = (field,label,disabled = false,glyph = '') => `<button class="preset" data-act="ed-virtual-pick" data-val="${field}" aria-haspopup="dialog"${disabled || ed.saving ? ' disabled' : ''}>${glyph}${escapeHTML(label)}</button>`;
     const roomLabel = area ? this.displayText(area.name || d.room) : d.room ? T('Ten pokój nie istnieje') : T('Wybierz pokój…');
     const iconLabel = DEVICE_ICONS.find(([key])=>key === d.icon)?.[1] || 'Urządzenie';
     const rows = d.rows.map((row,i)=>`<div class="card-list"><div class="modes">
@@ -8760,7 +8763,7 @@ class AuraDomu extends HTMLElement {
       <div class="card-list virtual-fields">
         <label class="ed-label">${T('Nazwa')}<input class="ed-input virtual-name" maxlength="${VIRTUAL_NAME_LIMIT}" value="${escapeHTML(d.name)}" autocomplete="off"${ed.saving ? ' disabled' : ''}></label>
         <p class="note-line">${T('Pokój')}</p>${pick('room',roomLabel)}
-        <p class="note-line">${T('Ikona')}</p>${pick('icon',T(iconLabel))}
+        <p class="note-line">${T('Ikona')}</p>${pick('icon',T(iconLabel),false,icon(virtualIconOk(d.icon) ? d.icon : 'device'))}
         <p class="note-line">${T('Główny stan')}</p>${pick('status',d.status ? labelOf(d.status) : T('Brak'))}
         <button class="preset" data-act="ed-virtual-hide-unavailable" aria-pressed="${Boolean(d.hide_unavailable)}"${ed.saving ? ' disabled' : ''}>${escapeHTML(T('Ukryj niedostępne wiersze'))}</button>
         ${rows}${pick('add',T('Dodaj encję'),d.rows.length >= VIRTUAL_ROW_LIMIT)}
