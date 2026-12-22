@@ -141,3 +141,37 @@ test('Eufy: "Ringing" (class running) opens the camera of the same device; snooz
     for (const id of [`${base}_snooze`, `${base}_debug_device`, `${base}_motion_detected`, 'washer_running', 'phone_ringing']) assert.deepEqual(press(`binary_sensor.${id}`), [], id);
   }
 });
+
+// #405 Aarlo (Arlo): the doorbell press is a binary_sensor "Ding <name>" without a device class
+const aarlo = ({name = 'Ding Front Door', id = 'binary_sensor.aarlo_ding_front_door', attrs = {chimes_silenced:false, calls_silenced:false}, camera = true, other = []} = {}) => {
+  const c = cardWith(makeHass({
+    areas:[{id:'hall', name:'Hall'}], devices:[{id:'bell', name:'Front Door', area:'hall'}, {id:'garden', name:'Garden', area:'hall'}, {id:'x', name:'X'}],
+    entities:[{id, name, device:'bell', platform:'aarlo', state:'off', attrs}, {id:'binary_sensor.aarlo_motion_front_door', name:'Motion Front Door', device:'bell', platform:'aarlo', state:'off', attrs:{device_class:'motion'}},
+      ...(camera ? [{id:'camera.aarlo_front_door', name:'Front Door', device:'bell', platform:'aarlo', state:'idle', attrs:{}}] : []),
+      {id:'camera.aarlo_garden', name:'Garden', device:'garden', platform:'aarlo', state:'idle', attrs:{}}, {id:'camera.aarlo_drive', name:'Drive', device:'garden', platform:'aarlo', state:'idle', attrs:{}}, ...other]}));
+  const press = (sensor = id) => {
+    const opened = []; c.details = x => opened.push(x); c.queue = () => {}; c.showEvent = () => {}; c.editing = null;
+    const $ = c.$.bind(c); c.$ = sel => sel === '.aura-dialog' ? null : $(sel);
+    const before = c._hass.states, after = {...before, [sensor]:{...before[sensor], state:'on', last_changed:new Date().toISOString()}};
+    c.observeEvents(before, after); clearTimeout(c.bellCameraTimer);
+    return opened;
+  };
+  return {c, press};
+};
+
+test('#405 Aarlo "Ding": a press opens the camera of that doorbell, also renamed or next to a typed doorbell', () => {
+  assert.deepEqual(aarlo().press(), ['camera.aarlo_front_door']);
+  assert.deepEqual(aarlo({name:'Voordeur', id:'binary_sensor.voordeur'}).press(), ['camera.aarlo_front_door'], 'recognised by its attribute, whatever the name');
+  assert.deepEqual(aarlo({other:[{id:'event.other', name:'Other', device:'x', state:'2026-01-01T00:00:00Z', attrs:{device_class:'doorbell'}}]}).press(), ['camera.aarlo_front_door']);
+  assert.deepEqual(aarlo({attrs:{}}).press(), ['camera.aarlo_front_door'], 'without the attribute: "ding" and a camera of the same device');
+});
+
+test('#405 Aarlo: a doorbell without a camera uses the camera picked in Settings; motion and other sensors do not ring', () => {
+  const {c, press} = aarlo({camera:false});
+  assert.deepEqual(press(), [], 'two other cameras: nothing is guessed');
+  assert.deepEqual(aarlo().press('binary_sensor.aarlo_motion_front_door'), []);
+  withUi(c, {bell_camera:'camera.aarlo_garden'});
+  assert.deepEqual(press(), ['camera.aarlo_garden']);
+  assert.deepEqual(aarlo({attrs:{}, camera:false}).press(), [], '"ding" alone, without attribute or camera, is not a doorbell');
+  assert.deepEqual(aarlo({attrs:{device_class:'door'}}).press(), [], 'a typed sensor called "ding" is not a doorbell');
+});
