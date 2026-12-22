@@ -1258,7 +1258,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .std-row .bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--hot),var(--accent))}
 .std-row .pt{text-align:right;font-weight:550;font-variant-numeric:tabular-nums}
 .track-about{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:18px;align-items:center;width:100%}
-.track-about img{width:100%;height:auto;filter:brightness(0) saturate(0) opacity(.75)}.track-svg{width:100%;height:auto;overflow:visible;color:var(--ink)}.track-svg .ribbon{stroke:currentColor;stroke-opacity:.09;stroke-linejoin:round}.track-svg .line{stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;fill:none}.track-svg .car{fill:var(--hot);stroke:var(--base);filter:drop-shadow(0 0 4px var(--hot))}.track-wait{aspect-ratio:3/2;border-radius:16px;background:var(--concave);box-shadow:var(--sunken-sm)}.aura[data-still] *:not(.enter *),.aura[data-still] *:not(.enter *)::before,.aura[data-still] *:not(.enter *)::after{animation-play-state:paused!important}
+.track-about img{width:100%;height:auto;filter:brightness(0) saturate(0) opacity(.75)}.track-svg{width:100%;height:auto;overflow:visible;color:var(--ink)}.track-svg .ribbon{stroke:currentColor;stroke-opacity:.09;stroke-linejoin:round}.track-svg .line{stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;fill:none}.track-svg .car{fill:var(--hot);stroke:var(--base);filter:drop-shadow(0 0 4px var(--hot))}.track-wait{aspect-ratio:3/2;border-radius:16px;background:var(--concave);box-shadow:var(--sunken-sm)}.aura[data-still] *,.aura[data-still] *::before,.aura[data-still] *::after{animation-play-state:paused!important}.aura[data-still] .enter :is(.entity,.tile,.hour,.day,.bin-row,.room-banner,.status-banner,.weather-hero,.block-head,.heat-top,.page-title,.intro,.room-strip),.aura[data-still] .enter :is(.entity,.tile,.hour,.day,.bin-row)::before,.aura[data-still] .enter :is(.entity,.tile,.hour,.day,.bin-row)>*{animation-play-state:running!important}
 /* bez animacji (wyłączone, spoczynek, „ogranicz ruch” w systemie): jednorazowe animacje wejścia startują od niewidocznej
    klatki, więc wstrzymane zostawiłyby zakładkę, komunikat czy rysunek niewidoczne — wyłączamy je, element jest od razu w stanie końcowym */
 .aura[data-still] :is(.ring-dialog,.ring-item,.holding,.pick-dialog,.inner,.stage-copy.is-event,.toast,.nav-scrim,.room-banner .drawing,.tile .drawing){animation:none!important}
@@ -1468,22 +1468,27 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 
 /* ---------- wejście do pokoju: kafelki wyrastają z wklęsłego kółka ---------- */
 /* ten sam efekt na każdej zakładce z górnego menu (sekcje .inner) */
-.inner.enter :is(.room-banner,.status-banner,.weather-hero){animation:dimple .85s cubic-bezier(.2,.8,.25,1) both}
-.inner.enter :is(.block-head,.heat-top,.page-title,.intro){animation:rise .5s ease both;animation-delay:calc(var(--i,0) * 55ms)}
+/* wydajność: animuje się tylko to, co widać na ekranie (.enter-skip = poza ekranem, pokazuje się od razu),
+   a sama sekcja nie przesuwa się w tym czasie (transform na rodzicu kazałby co klatkę malować całą, wysoką warstwę) */
+.inner.enter{animation:none}
+.inner.enter :is(.room-banner,.status-banner,.weather-hero):not(.enter-skip){animation:dimple .85s cubic-bezier(.2,.8,.25,1) both}
+.inner.enter :is(.block-head,.heat-top,.page-title,.intro):not(.enter-skip){animation:rise .5s ease both;animation-delay:calc(var(--i,0) * 55ms)}
 .entity{position:relative}
 .bin-row{position:relative}
-:is(.inner,.settings-fold-body).enter :is(.entity,.tile,.hour,.day,.bin-row){--d:calc(var(--i,0) * 60ms + 100ms);animation:emerge .95s cubic-bezier(.45,.05,.2,1) backwards;animation-delay:var(--d)}
-:is(.inner,.settings-fold-body).enter :is(.entity,.tile,.hour,.day,.bin-row)::before{content:'';position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;z-index:4;pointer-events:none;background:var(--concave);box-shadow:var(--sunken-sm),inset 0 0 0 1px color-mix(in srgb,var(--hot) 18%,transparent);animation:pit .95s cubic-bezier(.3,.7,.3,1) both;animation-delay:var(--d)}
-:is(.inner,.settings-fold-body).enter :is(.entity,.tile,.hour,.day,.bin-row) > *{animation:emerge-in .5s ease-out backwards;animation-delay:calc(var(--d) + 520ms)}
+:is(.inner,.settings-fold-body).enter :is(.entity,.tile,.hour,.day,.bin-row):not(.enter-skip){--d:calc(var(--i,0) * 60ms + 100ms);animation:emerge .8s cubic-bezier(.2,.75,.25,1) backwards;animation-delay:var(--d)}
+:is(.inner,.settings-fold-body).enter :is(.entity,.tile,.hour,.day,.bin-row):not(.enter-skip)::before{content:'';position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;z-index:4;pointer-events:none;background:var(--concave);box-shadow:var(--sunken-sm),inset 0 0 0 1px color-mix(in srgb,var(--hot) 18%,transparent);animation:pit .95s cubic-bezier(.3,.7,.3,1) both;animation-delay:var(--d)}
+:is(.inner,.settings-fold-body).enter :is(.entity,.tile,.hour,.day,.bin-row):not(.enter-skip) > *{animation:emerge-in .5s ease-out backwards;animation-delay:calc(var(--d) + 520ms)}
 .inner.enter .room-strip{animation:rise .5s .35s ease both}
+/* tylko transform i opacity: liczy to karta graficzna, bez malowania kafelka co klatkę (clip-path malował go od nowa
+   w każdej klatce i przy wielu kafelkach słabszy telefon gubił połowę klatek) */
 @keyframes emerge{
-  0%{clip-path:circle(0 at 50% 50%)}
-  28%,46%{clip-path:circle(27px at 50% 50%)}
-  100%{clip-path:circle(140% at 50% 50%)}
+  0%{opacity:0;transform:scale(.4)}
+  22%{opacity:1}
+  100%{opacity:1;transform:none}
 }
 /* Ustawienia: wysokie kafelki wyrastają z kółka przy górnej krawędzi (środek bywał poza ekranem) */
-.settings-fold-body.enter .tile{animation-name:fold-emerge}
-.settings-fold-body.enter .tile::before{top:52px}
+.settings-fold-body.enter .tile:not(.enter-skip){animation-name:fold-emerge;animation-duration:.95s;animation-timing-function:cubic-bezier(.45,.05,.2,1)}
+.settings-fold-body.enter .tile:not(.enter-skip)::before{top:52px}
 .settings-fold-body.leave .tile{position:relative;animation:fold-sink .5s cubic-bezier(.5,0,.75,0) forwards;animation-delay:calc(var(--i,0) * 40ms)}
 .settings-fold-body.leave .tile::before{content:'';position:absolute;left:50%;top:52px;width:50px;height:50px;margin:-25px;border-radius:50%;z-index:4;pointer-events:none;background:var(--concave);box-shadow:var(--sunken-sm),inset 0 0 0 1px color-mix(in srgb,var(--hot) 18%,transparent);animation:pit-out .5s ease forwards;animation-delay:calc(var(--i,0) * 40ms)}
 .settings-fold-body.leave .tile>*{animation:fade-out .22s ease forwards;animation-delay:calc(var(--i,0) * 40ms)}
@@ -1493,7 +1498,8 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 @keyframes fold-emerge{0%{clip-path:circle(0 at 50% 52px)}28%,46%{clip-path:circle(27px at 50% 52px)}100%{clip-path:circle(150% at 50% 52px)}}
 @keyframes pit{0%{transform:scale(0)}28%,46%{transform:scale(1);opacity:1}72%{transform:scale(2.6);opacity:0}100%{opacity:0}}
 @keyframes emerge-in{from{opacity:0;transform:translateY(5px) scale(.96)}}
-@keyframes dimple{from{clip-path:circle(0% at 50% 50%);box-shadow:var(--sunken)}to{clip-path:circle(150% at 50% 50%)}}
+/* baner zakładki: też tylko transform i opacity (clip-path na dużym banerze kosztował najwięcej w każdej klatce) */
+@keyframes dimple{from{opacity:0;transform:scale(.9)}40%{opacity:1}}
 
 @keyframes float{50%{translate:0 -7px}}
 @keyframes contact{50%{scale:.82;opacity:.6}}
@@ -12727,14 +12733,25 @@ class AuraDomu extends HTMLElement {
   playSectionEnter(page) {
     const section = this.$(`#${page}`);
     if (!section || page === 'home' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    [...section.querySelectorAll('.page-title, .intro, .heat-top, .block-head, .entity, .tile, .hour, .day, .bin-row')].forEach((el,i)=>el.style.setProperty('--i',Math.min(i,16)));
+    // animują się tylko elementy widoczne na ekranie: przy 80 światłach reszta (pod spodem) stoi od razu na miejscu,
+    // zamiast dziesiątek równoległych animacji, które na słabszym telefonie gubiły co drugą klatkę
+    // navigate() przewija zaraz potem do początku karty (scrollToCard): to przesunięcie liczy się już tutaj
+    const vh = globalThis.innerHeight || document.documentElement?.clientHeight || 800;
+    const top = this.getBoundingClientRect().top, head = this.headerOffset(), shift = top < head ? head - top : 0;
+    let n = 0;
+    for (const el of section.querySelectorAll('.page-title, .intro, .heat-top, .block-head, .room-banner, .status-banner, .weather-hero, .entity, .tile, .hour, .day, .bin-row')) {
+      const r = el.getBoundingClientRect(), seen = r.bottom + shift > 0 && r.top + shift < vh && r.width > 0;
+      el.classList.toggle('enter-skip',!seen);
+      if (seen && !el.matches('.room-banner, .status-banner, .weather-hero')) el.style.setProperty('--i',Math.min(n++,16));
+    }
     section.classList.add('enter');
     this.enterSection = section;
     // Zastosuj najświeższy stan po animacji, bez ponownego tworzenia animowanych kafelków.
+    // ostatni kafelek: opóźnienie 100 ms + 60 ms na pozycję, kółko 950 ms, treść kończy się 1020 ms po starcie
     this.enterTimer = setTimeout(()=>{
       this.stopSectionEnter();
       this.queue();
-    },2200);
+    },Math.min(2200,100 + Math.min(Math.max(n - 1,0),16) * 60 + 1100));
   }
 
   // otwarta sekcja Ustawień: kafelki wyrastają z wklęsłego kółka jak na zakładkach (tylko po stuknięciu w nagłówek)
@@ -12742,7 +12759,7 @@ class AuraDomu extends HTMLElement {
     const body = fold?.querySelector?.('.settings-fold-body');
     if (!body || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     this.stopSectionEnter();
-    [...body.querySelectorAll('.tile')].forEach((el,i)=>el.style.setProperty('--i',Math.min(i,8)));
+    [...body.querySelectorAll('.tile')].forEach((el,i)=>{ el.classList?.remove('enter-skip'); el.style.setProperty('--i',Math.min(i,8)); });
     body.classList.add('enter');
     this.enterSection = body;
     this.enterTimer = setTimeout(()=>{ this.stopSectionEnter(); this.queue(); },1800);

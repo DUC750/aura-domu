@@ -71,6 +71,14 @@ put('light.dziecko_led', 'on', {friendly_name: 'LED', brightness: 200, supported
 put('switch.dziecko_glowne', 'off', {friendly_name: L('Światło główne', 'Main light')});
 put('switch.lazienka_glowne', 'off', {friendly_name: L('Światło', 'Light')});
 put('switch.lazienka_wentylator', 'on', {friendly_name: L('Wentylator', 'Extractor fan')});
+// ?many=40: dużo świateł i gniazdek w salonie, do sprawdzania płynności wejścia na zakładkę z wieloma kafelkami
+const many = Math.min(200, Math.max(0, parseInt(q.get('many'), 10) || 0)), manyLights = [], manySockets = [];
+for (let i = 1; i <= many; i++) {
+  put(`light.demo_${i}`, i % 3 ? 'off' : 'on', {friendly_name: `${L('Lampa', 'Lamp')} ${i}`, brightness: 180, supported_color_modes: ['brightness']});
+  put(`switch.demo_gniazdko_${i}`, i % 4 ? 'off' : 'on', {friendly_name: `${L('Gniazdko', 'Socket')} ${i}`, device_class: 'outlet'});
+  manyLights.push({entity: `light.demo_${i}`, name: `${L('Lampa', 'Lamp')} ${i}`});
+  manySockets.push({entity: `switch.demo_gniazdko_${i}`, name: `${L('Gniazdko', 'Socket')} ${i}`});
+}
 put('fan.oczyszczacz', 'on', {friendly_name: L('Oczyszczacz', 'Air purifier')});
 put('vacuum.robot', 'docked', {friendly_name: L('Robot sprzątający', 'Robot vacuum'), battery_level: 100, fan_speed: 'standard', supported_features: 8192 | 4 | 16 | 32 | 64});
 put('sensor.zmywarka_status', 'running', {friendly_name: L('Zmywarka', 'Dishwasher')});
@@ -288,8 +296,8 @@ const config = {
   scenes: [{entity: 'scene.wieczor', name: L('Wieczór', 'Evening')}, {entity: 'scene.film', name: L('Film', 'Movie')}, {entity: 'scene.dobranoc', name: L('Dobranoc', 'Good night')}, {entity: 'scene.wyjscie', name: L('Wyjście', 'Away', 'Poza domem')}],
   rooms: [
     {id: 'salon', floor: L('Parter', 'Ground floor'), name: L('Salon', 'Living room'), subtitle: L('Ciepłe światło. Dobry odpoczynek.', 'Warm light. Good rest.'), temperature: 'sensor.salon_temperatura', humidity: 'sensor.salon_wilgotnosc',
-      lights: [{entity: 'light.salon_sufit', name: L('Sufit', 'Ceiling')}, {entity: 'switch.salon_lampa', name: L('Lampa podłogowa', 'Floor lamp')}, {entity: 'switch.salon_tv_swiatlo', name: L('Światło TV', 'TV light')}],
-      sockets: [{entity: 'switch.salon_gniazdko_lampa', name: L('Lampa do czytania', 'Reading lamp')}, {entity: 'switch.salon_gniazdko_tv', name: L('Gniazdko TV', 'TV socket')}],
+      lights: [{entity: 'light.salon_sufit', name: L('Sufit', 'Ceiling')}, {entity: 'switch.salon_lampa', name: L('Lampa podłogowa', 'Floor lamp')}, {entity: 'switch.salon_tv_swiatlo', name: L('Światło TV', 'TV light')}, ...manyLights],
+      sockets: [{entity: 'switch.salon_gniazdko_lampa', name: L('Lampa do czytania', 'Reading lamp')}, {entity: 'switch.salon_gniazdko_tv', name: L('Gniazdko TV', 'TV socket')}, ...manySockets],
       climate: [{entity: 'climate.salon', name: L('Termostat', 'Thermostat')}], media: [{entity: 'media_player.salon_tv', name: L('Telewizor', 'TV')}], covers: [{entity: 'cover.salon_roleta', name: L('Roleta', 'Blind')}, {entity: 'cover.salon_taras', name: L('Roleta tarasowa', 'Patio blind')}], cameras: [{entity: 'camera.salon', name: L('Kamera', 'Camera', 'kamera')}],
       sensors: [{entity: 'sensor.salon_pm25', name: L('Pyły PM2.5', 'PM2.5'), type: 'pm'}, {entity: 'binary_sensor.salon_okno', name: L('Okno', 'Window'), type: 'window'}],
       devices: [{type: 'purifier', name: L('Oczyszczacz', 'Air purifier'), entity: 'fan.oczyszczacz', pm25: 'sensor.salon_pm25', filter: 'sensor.oczyszczacz_filtr'}, {type: 'vacuum', name: L('Robot sprzątający', 'Robot vacuum'), entity: 'vacuum.robot'}]},

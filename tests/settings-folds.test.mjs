@@ -138,8 +138,10 @@ test('otwarcie sekcji: kafelki wyrastają z wklęsłego kółka (klasa enter), p
 
 test('styl: kółko w Ustawieniach przy górnej krawędzi kafelka, ten sam efekt co na zakładkach', () => {
   const css = loadCard().run('AURA_CSS');
-  assert.match(css, /:is\(\.inner,\.settings-fold-body\)\.enter :is\(\.entity,\.tile,\.hour,\.day,\.bin-row\)::before/);
-  assert.match(css, /\.settings-fold-body\.enter \.tile\{animation-name:fold-emerge\}/);
+  assert.match(css, /:is\(\.inner,\.settings-fold-body\)\.enter :is\(\.entity,\.tile,\.hour,\.day,\.bin-row\):not\(\.enter-skip\)::before/);
+  // ta sama (lub wyższa) waga selektora co reguła ogólna, inaczej Ustawienia dostałyby kółko na środku kafelka
+  assert.match(css, /\.settings-fold-body\.enter \.tile:not\(\.enter-skip\)\{animation-name:fold-emerge;/);
+  assert.match(css, /\.settings-fold-body\.enter \.tile:not\(\.enter-skip\)::before\{top:52px\}/);
 });
 
 test('zamknięcie sekcji: kafelki chowają się w kółko (od dołu), potem sekcja się zwija i zapomina', async () => {
