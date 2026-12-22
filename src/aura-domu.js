@@ -1099,6 +1099,10 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .weather-scene .wx-hot-arc{stroke:var(--wx-acc);stroke-width:4.5;opacity:.75}
 .weather-scene .wx-needle{stroke:var(--wx-acc);stroke-width:3.4}
 .weather-scene .wx-mercury{stroke:var(--wx-acc);stroke-width:9}
+.weather-scene .wx-num{fill:var(--wx-line);stroke:none;font:600 15px/1 system-ui,sans-serif}
+.weather-scene .wx-dir{font-size:14px}
+.weather-scene .wx-unit{fill:var(--wx-acc)}
+.weather-scene .wx-wind .wx-hot{stroke-width:1.4;filter:none}
 .weather-scene .wx-led{fill:var(--wx-acc);stroke:none;filter:drop-shadow(0 0 5px var(--wx-glow))}
 .weather-scene .vane{transform-box:fill-box;transform-origin:50% 50%;animation:vane 7s ease-in-out infinite alternate}
 .weather-hero:has(.gust) .weather-scene .vane{animation-duration:1.6s}
@@ -3645,7 +3649,7 @@ const decSep = () => nf(loc()).format(1.5).charAt(1);
 const rnd = i => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
 const cloudPath = 'M-58 24c-14 0-23-10-21-21s13-18 25-16c4-16 20-26 38-24s30 14 32 30c12-4 26 2 30 14s-2 23-17 23z';
 // Weather tab header, in the look of the other header pictures: a big solid sun, moon or cloud, a weather station,
-// a barometer (`o.hpa`) and a thermometer (`o.temp`, °C) with the real readings. It follows the weather and day or night.
+// a wind compass (`o.wind`, degrees; a barometer from `o.hpa` without it) and a thermometer (`o.temp` in `o.unit`) with the real readings. It follows the weather and day or night.
 // The Horizon screensaver keeps its own landscape (weatherScene below).
 // jednostki ciśnienia encji pogody → hPa (wskazówka barometru w nagłówku)
 const PRESSURE_HPA = {hPa:1,mbar:1,kPa:10,cbar:10,bar:1000,Pa:.01,inHg:33.8639,mmHg:1.33322,psi:68.9476};
@@ -3691,15 +3695,25 @@ function weatherHeroScene(cond,night,o = {}) {
     <path d="M96 106V88M60 82h72"/><path class="wx-fill" d="M62 70a12 12 0 0 0 0 24z"/><path class="wx-fill" d="M130 70a12 12 0 0 1 0 24z"/><circle class="wx-fill" cx="96" cy="81" r="10"/><circle class="wx-dark" cx="96" cy="81" r="4"/>
     ${[0,1,2,3,4].map(i=>`<path class="wx-fill" d="M70 ${164 + i * 13}q26-9 52 0l5 7q-31 8-62 0z"/><path class="wx-dark" d="M106 ${161.4 + i * 13}q9 .6 16 2.6l5 7q-10 2.7-21 3.4z"/>`).join('')}<path class="wx-fill" d="M76 160q20-16 40 0z"/>
     <rect class="wx-fill" x="70" y="250" width="52" height="62" rx="6"/><path class="wx-dark" d="M110 250h6a6 6 0 0 1 6 6v50a6 6 0 0 1-6 6h-6z"/><rect class="wx-dark" x="77" y="258" width="27" height="17" rx="3"/><path d="M78 285h24M78 293h16"/></g><circle class="wx-led" cx="100" cy="302" r="3.6"/>`;
-  // barometer: ticks and a needle at the real pressure (960–1060 hPa; middle when unknown)
-  const p = Number.isFinite(o.hpa) ? Math.min(1,Math.max(0,(o.hpa - 960) / 100)) : .5, gx = 540, gy = 98, na = 135 + p * 270;
-  s += `<g class="wx-dev"><circle class="wx-dark" cx="${gx + 5}" cy="${gy + 5}" r="58"/><circle class="wx-fill" cx="${gx}" cy="${gy}" r="58"/><circle cx="${gx}" cy="${gy}" r="49"/>
-    <path class="wx-ticks" d="${Array.from({length:19},(_,i)=>`M${polar(gx,gy,i % 3 ? 39 : 35,135 + i * 15)}L${polar(gx,gy,43,135 + i * 15)}`).join('')}"/><path class="wx-hot-arc" d="M${polar(gx,gy,28,315)}A28 28 0 0 1 ${polar(gx,gy,28,405)}"/>
-    <path class="wx-needle" d="M${polar(gx,gy,9,na + 180)}L${polar(gx,gy,33,na)}"/><circle class="wx-fill" cx="${gx}" cy="${gy}" r="6"/></g>`;
-  // thermometer: the column follows the real temperature (−20…40 °C)
-  const t = Number.isFinite(o.temp) ? Math.min(1,Math.max(.04,(o.temp + 20) / 60)) : .5, top = f(296 - t * 92);
-  s += `<circle class="halo" cx="548" cy="312" r="62" fill="url(#wxh-glow)"/><g class="wx-dev"><path class="wx-fill" d="M534 288v-84a14 14 0 0 1 28 0v84a27 27 0 1 1-28 0z"/><path d="M572 206h16M572 224h10M572 242h16M572 260h10M572 278h16"/></g>
-    <path class="wx-mercury" d="M548 ${top}V306"/><circle class="wx-hot" cx="548" cy="311" r="16"/><path class="wx-shine" d="M539 308a10 10 0 0 1 6-7"/>`;
+  // round dial: a wind compass (the needle points where the wind blows to, like on the Wind tile; the degrees say where it
+  // comes from). Without a wind direction it is a barometer, 960–1060 hPa, with the needle in the middle when that is unknown too
+  const gx = 540, gy = 88, dial = `<circle class="wx-dark" cx="${gx + 5}" cy="${gy + 5}" r="58"/><circle class="wx-fill" cx="${gx}" cy="${gy}" r="58"/><circle cx="${gx}" cy="${gy}" r="50"/>`;
+  if (Number.isFinite(o.wind)) {
+    const w = ((o.wind % 360) + 360) % 360, own = [0,2,4,6].map(i=>String(windNames()[i])), names = own.every(n=>n.length <= 2) ? own : ['N','E','S','W']; // whole words (pl, th) don't fit on the dial
+    s += `<g class="wx-dev">${dial}<path class="wx-ticks" d="${Array.from({length:24},(_,i)=>i % 6 ? `M${polar(gx,gy,i % 3 ? 43 : 40,i * 15)}L${polar(gx,gy,46,i * 15)}` : '').join('')}"/>
+      ${names.map((n,i)=>`<text class="wx-num wx-dir" x="${gx + [0,37,0,-37][i]}" y="${gy + 5 + [-37,0,37,0][i]}" text-anchor="middle">${escapeHTML(n)}</text>`).join('')}
+      <g class="wx-wind" style="transform:rotate(${f(w + 180)}deg);transform-origin:${gx}px ${gy}px"><path class="wx-hot" d="M${gx} ${gy - 27}l8 27h-16z"/><path class="wx-dark" d="M${gx} ${gy + 27}l8-27h-16z"/></g><circle class="wx-fill" cx="${gx}" cy="${gy}" r="4"/></g><text class="wx-num" x="${gx}" y="${gy + 82}" text-anchor="middle">${Math.round(w) % 360}°</text>`;
+  } else {
+    const na = 135 + (Number.isFinite(o.hpa) ? Math.min(1,Math.max(0,(o.hpa - 960) / 100)) : .5) * 270;
+    s += `<g class="wx-dev">${dial}<path class="wx-ticks" d="${Array.from({length:19},(_,i)=>`M${polar(gx,gy,i % 3 ? 39 : 35,135 + i * 15)}L${polar(gx,gy,43,135 + i * 15)}`).join('')}"/><path class="wx-hot-arc" d="M${polar(gx,gy,28,315)}A28 28 0 0 1 ${polar(gx,gy,28,405)}"/>
+      <path class="wx-needle" d="M${polar(gx,gy,9,na + 180)}L${polar(gx,gy,33,na)}"/><circle class="wx-fill" cx="${gx}" cy="${gy}" r="6"/></g>`;
+  }
+  // thermometer: the column follows the real temperature on a scale in the unit of the weather entity (°C or °F)
+  const fahr = /F/.test(o.unit || ''), [lo,hi,marks] = fahr ? [0,100,[100,75,50,25]] : [-20,40,[40,20,0]], ty = v => f(296 - (v - lo) / (hi - lo) * 78);
+  const top = Number.isFinite(o.temp) ? ty(Math.min(hi,Math.max(lo + (hi - lo) * .04,o.temp))) : ty((lo + hi) / 2);
+  s += `<circle class="halo" cx="548" cy="316" r="62" fill="url(#wxh-glow)"/><g class="wx-dev"><path class="wx-fill" d="M534 292v-80a14 14 0 0 1 28 0v80a27 27 0 1 1-28 0z"/><path class="wx-ticks" d="${marks.map((v,i)=>`M570 ${ty(v)}h13${i ? `M570 ${f((ty(v) + ty(marks[i - 1])) / 2)}h7` : ''}`).join('')}"/></g>
+    ${marks.map(v=>`<text class="wx-num" x="589" y="${f(ty(v) + 5)}">${v}</text>`).join('')}<text class="wx-num wx-unit" x="589" y="${f(ty(hi) - 14)}">${fahr ? '°F' : '°C'}</text>
+    <path class="wx-mercury" d="M548 ${top}V310"/><circle class="wx-hot" cx="548" cy="315" r="16"/><path class="wx-shine" d="M539 312a10 10 0 0 1 6-7"/>`;
   // front hills
   s += `<path class="wx-ground front" d="M40 356c84-26 150-14 226 4s146 18 212-4 96-14 140-4"/><path class="wx-ground" d="M210 382c70-12 130-2 190 2s90-2 124-10"/>`;
   return `<svg class="wx-scene illustration weather-scene" viewBox="0 0 640 400" preserveAspectRatio="xMaxYMax meet" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><defs><clipPath id="wxh-cloud"><path d="${big}"/></clipPath><linearGradient id="wxh-hot" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="var(--wx-hot1)"/><stop offset="1" stop-color="var(--wx-hot2)"/></linearGradient><radialGradient id="wxh-glow"><stop offset="0" stop-color="var(--wx-glow)" stop-opacity=".62"/><stop offset=".45" stop-color="var(--wx-glow)" stop-opacity=".34"/><stop offset=".75" stop-color="var(--wx-glow)" stop-opacity=".09"/><stop offset="1" stop-color="var(--wx-glow)" stop-opacity="0"/></radialGradient></defs>${s}</svg>`;
@@ -16976,7 +16990,7 @@ class AuraDomu extends HTMLElement {
     this.$('#weather-intro').textContent = `${label}, ${format(a.temperature,unit)}${a.wind_speed != null ? ` · ${T('wiatr')} ${format(a.wind_speed,windUnit)}${dir ? ` ${T('z kierunku {d}',{d:dir})}` : ''}` : ''}`;
     const hero = `<div class="weather-hero illustrated-hero sizeable-hero" data-scene="weather" data-night="${night}"><div class="wx-copy"><span class="date">${escapeHTML(date)}</span><span class="wx-temp">${deg(a.temperature)}</span><span class="wx-cond">${escapeHTML(label)}</span>${fromHour ? `<small class="note-line">${escapeHTML(`${T('wg prognozy na tę godzinę')}${Number(hourNow.precipitation) > 0 ? ` · ${format(hourNow.precipitation,rainUnit)}` : ''}`)}</small>` : ''}
       <div class="chips">${today ? chip('thermo',`${deg(today.temperature)} / ${deg(today.templow)}`) : ''}${a.humidity != null ? chip('water',`${format(a.humidity)}%`) : ''}${a.wind_speed != null ? chip('wind',`${format(a.wind_speed,windUnit)}`) : ''}</div></div>
-      ${weatherHeroScene(cond,night,{temp:a.temperature == null ? NaN : convertTemp(Number(a.temperature),unit,'°C'),hpa:a.pressure == null ? NaN : Number(a.pressure) * (PRESSURE_HPA[a.pressure_unit] || 1)})}</div>`;
+      ${weatherHeroScene(cond,night,{temp:a.temperature == null ? NaN : Number(a.temperature),unit,wind:a.wind_bearing == null || a.wind_bearing === '' ? NaN : Number(a.wind_bearing),hpa:a.pressure == null ? NaN : Number(a.pressure) * (PRESSURE_HPA[a.pressure_unit] || 1)})}</div>`;
     const row = (k,v) => `<div><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`;
     // `extra` (the wind compass) sits at the end of the label row, so it can't run into the big value on a narrow phone tile
     const tile = (g,title,value,rows,extra = '') => `<article class="tile"><span class="label${extra ? ' with-extra' : ''}">${icon(g)}${escapeHTML(T(title))}${extra}</span><div class="card-body"><span class="big-value">${escapeHTML(value)}</span>${rows ? `<div class="device-rows">${rows}</div>` : ''}</div></article>`;

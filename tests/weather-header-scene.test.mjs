@@ -29,15 +29,29 @@ test('Weather header: follows the weather and day or night', () => {
   assert.doesNotMatch(scene('cloudy'), /wx-rays|wx-moon/);
 });
 
-test('Weather header: thermometer and barometer show the real readings and stay in range', () => {
+test('Weather header: the thermometer has a scale in °C or °F and shows the real temperature', () => {
   const top = o => Number(scene('sunny', false, o).match(/class="wx-mercury" d="M548 ([\d.]+)V/)[1]);
-  const needle = o => scene('sunny', false, o).match(/class="wx-needle" d="([^"]+)"/)[1];
   assert.ok(top('{temp:30}') < top('{temp:5}'), 'warmer = higher');
   assert.equal(top('{temp:90}'), top('{temp:40}'));
   assert.equal(top('{temp:-60}'), top('{temp:-20}'));
+  assert.equal(top(`{temp:50,unit:'°F'}`), top('{temp:10}'), 'middle of both scales');
+  const c = scene('sunny', false, `{temp:7.1,unit:'°C'}`), fh = scene('sunny', false, `{temp:45,unit:'°F'}`);
+  assert.match(c, />40<\/text>.*>20<\/text>.*>0<\/text>.*>°C<\/text>/s);
+  assert.match(fh, />100<\/text>.*>75<\/text>.*>50<\/text>.*>25<\/text>.*>°F<\/text>/s);
+  assert.match(src, /weatherHeroScene\(cond,night,\{temp:a\.temperature == null \? NaN : Number\(a\.temperature\),unit,wind:a\.wind_bearing == null/);
+});
+
+test('Weather header: the dial is a wind compass with degrees, and a barometer without a wind direction', () => {
+  const south = scene('sunny', false, '{wind:172.9}');
+  assert.match(south, /class="wx-wind" style="transform:rotate\(352\.9deg\)/, 'points where the wind blows to, like the Wind tile');
+  assert.match(south, />173°<\/text>/);
+  assert.match(south, />N<\/text>.*>E<\/text>.*>S<\/text>.*>W<\/text>/s, 'Polish names are whole words: N E S W on the dial');
+  assert.match(scene('sunny', false, '{wind:359.8}'), />0°<\/text>/);
+  const needle = o => scene('sunny', false, o).match(/class="wx-needle" d="([^"]+)"/)[1];
+  assert.doesNotMatch(south, /wx-needle/);
   assert.notEqual(needle('{hpa:980}'), needle('{hpa:1030}'));
   assert.equal(needle('{hpa:700}'), needle('{hpa:960}'));
-  assert.equal(needle('{hpa:NaN}'), needle('{hpa:1010}'), 'unknown pressure: needle in the middle');
+  assert.equal(needle('{wind:NaN,hpa:NaN}'), needle('{hpa:1010}'), 'nothing known: needle in the middle');
   assert.match(src, /hpa:a\.pressure == null \? NaN : Number\(a\.pressure\) \* \(PRESSURE_HPA\[a\.pressure_unit\] \|\| 1\)/);
 });
 
