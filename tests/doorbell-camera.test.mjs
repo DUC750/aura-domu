@@ -102,3 +102,20 @@ test('Settings → Devices shows "Doorbell camera" with the automatic camera nam
   assert.deepEqual(JSON.parse(JSON.stringify(opts.options[1])), ['off', 'Off']);
   assert.equal(cardWith(makeHass({})).bellCameraTile(), '');
 });
+
+test('closing the bell window ends its 3 minutes: the same camera opened by hand later stays open', () => {
+  const c = cardWith(house());
+  let closed = 0;
+  const dialog = {open:false, close() { closed++; }};
+  c.details = id => { dialog.open = true; c.editing = {type:'devpop', id}; };
+  const $ = c.$.bind(c);
+  c.$ = sel => sel === '.aura-dialog' ? dialog : $(sel);
+  c.openBellCamera('event.g4_doorbell_doorbell');
+  const at = c.bellCameraAt;
+  assert.equal(c.bellCameraOpen(), true, 'holds the screensaver back');
+  dialog.open = false; c.editing = null; c.bellCameraEnd();
+  c.details('camera.g4_doorbell_high');
+  assert.equal(c.bellCameraOpen(), false);
+  c.bellCameraClose('camera.g4_doorbell_high', at);
+  assert.equal(closed, 0);
+});
