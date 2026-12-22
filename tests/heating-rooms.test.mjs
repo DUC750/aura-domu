@@ -283,7 +283,8 @@ test('dom z kotłem: tryby Komfort/Eco/Boost jak w oryginale, bez „Wszystkie p
 
 // plan ogrzewania: Aura zapisuje w HA pomocnika „Harmonogram” i automatyzację, które przełączają termostaty bez panelu
 function planHass(c, admin = true) {
-  const ws = [], api = [];
+  // stored: automatyzacja zapisana w HA (GET zwraca ją razem z id, jak edytor HA; brak = 404)
+  const ws = [], api = [], ha = {stored:null, reads:0};
   c._hass.user = {is_admin:admin};
   c._hass.callWS = async msg => {
     ws.push(plain(msg));
@@ -291,9 +292,14 @@ function planHass(c, admin = true) {
     if (msg.type === 'config/entity_registry/list') return [{platform:'schedule', unique_id:'sch1', entity_id:'schedule.aura_heizplan'}];
     return {};
   };
-  c._hass.callApi = async (method, path, body) => { api.push([method, path, plain(body ?? null)]); return {result:'ok'}; };
+  c._hass.callApi = async (method, path, body) => {
+    if (method === 'GET') { ha.reads++; if (ha.stored) return structuredClone(ha.stored); throw {status_code:404, error:'Response error: 404'}; }
+    api.push([method, path, plain(body ?? null)]);
+    ha.stored = method === 'DELETE' ? null : {id:'aura_domu_heating_plan', ...plain(body)};
+    return {result:'ok'};
+  };
   c.toast = () => {}; c.queue = () => {}; c.$ = () => null; c.openEditor = () => {};
-  return {ws, api};
+  return {ws, api, ha};
 }
 
 test('plan ogrzewania: bez planu kafelek zaprasza do ustawienia (tylko administrator), w domu i w mieszkaniu', () => {
@@ -331,7 +337,8 @@ test('plan ogrzewania: zapis tworzy Harmonogram (codziennie 6:00–22:00) i auto
   assert.deepEqual(warm.sequence.map(a => [a.action, a.target.entity_id, a.data.temperature]), [['climate.set_temperature', ['climate.schlaf','climate.wohn'], 21.5]]);
   assert.deepEqual(save.conditions, [{condition:'trigger', id:'p0'}]);
   assert.deepEqual(save.sequence.map(a => [a.action, a.target.entity_id, a.data.temperature]), [['climate.set_temperature', ['climate.schlaf','climate.wohn'], 17.5]]);
-  const hp = plain(c.hpPrefs());
+  const {fp, ...hp} = plain(c.hpPrefs());
+  assert.match(fp, /^[0-9a-z]+-[0-9a-z]+$/);
   assert.deepEqual(hp, {from:'06:30', to:'22:00', tw:21.5, ts:17.5, sid:'sch1', eid:'schedule.aura_heizplan', ids:'climate.schlaf,climate.wohn'});
   assert.deepEqual(plain(c.hpDraft), null);
   // Warm/Sparen z planu to też wartości przycisków
@@ -378,7 +385,7 @@ test('plan ogrzewania: nowy termostat dopisywany do automatyzacji, usuwanie czy�
   c.hpSync();
   assert.equal(api.length, 0); // bez zmian w termostatach nic nie zapisuje
   c.hpTargets = () => ({src:null, ids:['climate.bad','climate.schlaf','climate.wohn']});
-  c.hpSync(); c.hpSync();
+  await Promise.all([c.hpSync(), c.hpSync()]);
   assert.equal(api.length, 1);
   assert.deepEqual(api[0][2].actions[0].choose[1].sequence[0].target.entity_id, ['climate.bad','climate.schlaf','climate.wohn']);
   await c.hpDelete();
@@ -568,4 +575,95 @@ test('#393: pokój z własnymi godzinami może mieć kilka przedziałów (łazie
   assert.deepEqual(creates[0].monday, [{from:'06:00:00', to:'22:00:00'}]);
   assert.deepEqual(creates[1].monday, [{from:'06:00:00', to:'08:00:00'}, {from:'17:00:00', to:'20:00:00'}]);
   assert.deepEqual([c.hpRoomPrefs('climate.schlaf').from2, c.hpRoomPrefs('climate.schlaf').to2], ['17:00', '20:00']);
+});
+
+// ---------- #396: ręczne zmiany automatyzacji w HA ----------
+async function savedPlan() {
+  const c = cardWith(apartment('en'), {}), h = planHass(c), toasts = [];
+  c.toast = t => { toasts.push(t); };
+  await c.hpSave({from:'06:00', to:'22:00', tw:21, ts:18});
+  c._hass.states['automation.plan'] = {entity_id:'automation.plan', state:'on', attributes:{id:'aura_domu_heating_plan'}};
+  c._hass.states['schedule.aura_heizplan'] = {entity_id:'schedule.aura_heizplan', state:'on', attributes:{}};
+  c.invalidate?.();
+  h.api.length = 0; h.ws.length = 0; toasts.length = 0;
+  return {c, ...h, toasts};
+}
+const moreRooms = c => { c.hpTargets = () => ({src:null, ids:['climate.bad','climate.schlaf','climate.wohn']}); };
+const edit = ha => { ha.stored.actions.push({action:'notify.phone', data:{message:'x'}}); };
+
+test('#396: nowy termostat nie nadpisuje automatyzacji zmienionej ręcznie; kafelek prosi o decyzję', async () => {
+  const {c, api, ha} = await savedPlan();
+  edit(ha); moreRooms(c);
+  c.hpTile(); await c.hpSync(); await new Promise(r => setTimeout(r, 0));
+  assert.equal(api.length, 0);
+  assert.equal(ha.stored.actions.length, 2);
+  assert.match(c.hpTile(), /edited in Home Assistant, so Aura leaves it alone/);
+});
+
+test('#396: zapis i usunięcie pytają przy ręcznych zmianach, dopiero potwierdzenie działa', async () => {
+  const {c, api, ws, ha} = await savedPlan();
+  edit(ha); c.hpOpen();
+  await c.hpSave(c.hpDraft);
+  assert.deepEqual([api.length, ws.length, c.hpBusy], [0, 0, false]);
+  assert.match(c.hpDialog(), /Saving from Aura will replace those changes/);
+  assert.match(c.hpDialog(), /data-act="hp-save" data-force="1"/); assert.match(c.hpDialog(), /data-act="hp-keep"/);
+  await c.hpDelete();
+  assert.deepEqual([api.length, ws.length], [0, 0]);
+  assert.match(c.hpDialog(), /data-act="hp-delete" data-force="1"/);
+  await c.hpSave(c.hpDraft, true);
+  assert.deepEqual(api.map(a => a[0]), ['POST']);
+  assert.equal(ha.stored.actions.length, 1);
+  // po zastąpieniu automatyzacja znów należy do Aury: zwykłe usunięcie bez pytania
+  await c.hpDelete();
+  assert.equal(ha.stored, null); assert.deepEqual(plain(c.hpPrefs()), {});
+});
+
+test('#396: plan zapisany przed odciskami: niezmieniony synchronizuje się dalej, zmieniony jest chroniony', async () => {
+  for (const changed of [false, true]) {
+    const {c, api, ha} = await savedPlan();
+    c.setPrefs(p => { const {fp, ...old} = p.rooms['@heatplan']; p.rooms['@heatplan'] = old; });
+    // HA może oddać pola w innej kolejności
+    ha.stored = Object.fromEntries(Object.entries(ha.stored).reverse());
+    if (changed) edit(ha);
+    moreRooms(c); await c.hpSync();
+    assert.equal(api.length, changed ? 0 : 1);
+    assert.equal(Boolean(c.hpPrefs().fp), !changed);
+  }
+});
+
+test('#396: błędy HA są widoczne i niczego nie kasują po drodze', async () => {
+  const {c, ws, ha, toasts} = await savedPlan(), ok = c._hass.callApi;
+  c._hass.callApi = async (m, ...a) => { if (m !== 'GET') throw {status_code:500}; return ok(m, ...a); };
+  await c.hpDelete();
+  assert.deepEqual(toasts, ['Could not delete the plan in Home Assistant.']);
+  assert.equal(ws.length, 0); assert.ok(ha.stored); assert.equal(c.hpPrefs().sid, 'sch1');
+  moreRooms(c); await c.hpSync();
+  assert.match(c.hpTile(), /Could not update the plan in Home Assistant/);
+  // bez odczytu nie ma zapisu
+  let writes = 0;
+  c._hass.callApi = async m => { if (m === 'GET') throw {status_code:500}; writes++; };
+  c.hpOpen(); await c.hpSave(c.hpDraft); await c.hpDelete();
+  assert.equal(writes, 0); assert.equal(ws.length, 0);
+  // Harmonogram usunięty wcześniej ręcznie nie blokuje usunięcia planu
+  c._hass.callApi = ok; c._hass.callWS = async () => { throw {code:'not_found'}; };
+  await c.hpDelete();
+  assert.deepEqual(plain(c.hpPrefs()), {});
+});
+
+test('#400: domyślne „Dodaj godziny” od razu mówi, że godziny się łączą; kafelek pokazuje to, co dostaje HA', async () => {
+  const c = cardWith(apartment('en'), {}), {ws} = planHass(c);
+  c.hpOpen();
+  assert.doesNotMatch(c.hpDialog(), /join together/);
+  c.hpSlotAdd();
+  assert.match(c.hpDialog(), /These hours join together\. Warm will be: 06:00–22:00\./);
+  assert.equal(c.hpRange(c.hpDraft), '06:00–22:00');
+  c.hpDraft.to = '08:00';
+  assert.equal(c.hpOverlap(c.hpDraft), '');
+  assert.equal(c.hpRange(c.hpDraft), '06:00–08:00, 17:00–20:00');
+  // przez północ, do północy i cała doba
+  assert.equal(c.hpRange({from:'22:00', to:'06:00', from2:'05:00', to2:'08:00'}), '22:00–08:00');
+  assert.equal(c.hpRange({from:'17:00', to:'00:00'}), '17:00–00:00');
+  assert.equal(c.hpRange({from:'00:00', to:'12:00', from2:'12:00', to2:'00:00'}), '00:00–24:00');
+  await c.hpSave({from:'17:00', to:'00:00', tw:21, ts:18});
+  assert.deepEqual(ws.find(m => m.type === 'schedule/create').monday, [{from:'17:00:00', to:'24:00:00'}]);
 });

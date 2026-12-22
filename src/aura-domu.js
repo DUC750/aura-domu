@@ -900,6 +900,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .entity[data-off=true] .entity-state{color:var(--muted);font-style:italic}
 .entity[data-off=true] .entity-icon{color:var(--symbol);opacity:.7}
 .note-line{color:var(--muted);font-size:11px;margin-top:8px;max-width:40ch}
+.aura-dialog .note-line.hp-warn,.note-line.hp-warn{color:var(--ink);font-size:12px;max-width:none}.note-line.hp-warn:empty{display:none}
 #settings .tile .note-line{margin-bottom:4px;min-width:0;overflow-wrap:anywhere}
 #settings .ui-pref>p:first-child,#settings .tile .card-body>p:not([class]),#settings .tile .note-line.set-label{color:var(--ink);font-size:13px;font-weight:600;margin-bottom:6px}
 #settings .tile .note-line.set-label{margin-top:14px}
@@ -2151,6 +2152,7 @@ const EN = {
   'koszt':'cost','Tryb ogrzewania':'Heating mode','Kafelki w zakładce Ogrzewanie':'Tiles on the Heating tab','Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.':'Turn off the tiles you do not need. Saved in your HA account.','Praca kotła dziś':'Boiler runtime today','Włącz kocioł':'Turn boiler on','Wyłącz kocioł':'Turn boiler off','Przycisk Wł./Wył. na kafelku kotła':'On/off button on the boiler tile','Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.':'Switches the boiler relay. Two taps: the first one arms, the second one switches.','według kotła':'from the boiler',
   'według żądań termostatu':'from thermostat demand','pokoje proszą o ciepło':'rooms calling for heat','Pokoje proszą o ciepło':'Rooms calling for heat','stan wg: {s}':'status from: {s}','Tryb systemu':'System mode','czuwa':'standby',
   'Harmonogram':'Schedule','Oszczędnie':'Save','Dogrzej':'Heat up','Harmonogram: termostaty wracają do swoich harmonogramów.':'Schedule: the thermostats return to their own schedules.','Ciepło: wszystkie pokoje {b}°.':'Warm: all rooms {b}°.','Oszczędnie: wszystkie pokoje {b}°.':'Save: all rooms {b}°.','Dogrzej: wszystkie pokoje o {b}° cieplej niż teraz, bez automatycznego powrotu.':'Heat up: every room {b}° warmer than now, no automatic return.','Za chwilę wszystkie pokoje dostaną {t}°.':'All rooms get {t}° in a moment.','Przyciski ustawiają od razu wszystkie pokoje. Plus i minus zmieniają temperaturę we wszystkich pokojach naraz.':'The buttons set every room at once. Plus and minus change the temperature in all rooms together.','Wszystkie pokoje: {t}°':'All rooms: {t}°',
+  'Te godziny się łączą. Ciepło będzie: {r}.':'These hours join together. Warm will be: {r}.','Automatyzację planu ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.':'The plan automation was changed in Home Assistant. Saving from Aura will replace those changes.','Automatyzację planu ktoś zmienił w Home Assistant. Usunięcie planu skasuje ją razem z tymi zmianami.':'The plan automation was changed in Home Assistant. Deleting the plan removes it together with those changes.','Lista termostatów się zmieniła, ale automatyzację planu ktoś zmienił w Home Assistant, więc Aura jej nie rusza. Zapisz plan w Aurze, aby ją zastąpić.':'The list of thermostats changed, but the plan automation was edited in Home Assistant, so Aura leaves it alone. Save the plan in Aura to replace it.','Zastąp zmiany':'Replace changes','Usuń mimo to':'Delete anyway','Nie udało się usunąć planu w Home Assistant.':'Could not delete the plan in Home Assistant.','Nie udało się zaktualizować planu w Home Assistant.':'Could not update the plan in Home Assistant.','Plan zapisany, ale w Home Assistant został zbędny Harmonogram pokoju.':'Plan saved, but an unused room Schedule was left in Home Assistant.',
   'Aura plan ogrzewania':'Aura heating plan','Utworzone w Aura domu (Ogrzewanie → Plan ogrzewania). Zmieniaj tam, tu zmiany zostaną nadpisane.':'Created by Aura domu (Heating → Heating plan). Change it there; edits here will be overwritten.','Godziny „od” i „do” muszą się różnić.':'The two times must be different.','Plan ogrzewania zapisany':'Heating plan saved','Nie udało się zapisać planu w Home Assistant.':'Could not save the plan in Home Assistant.','Plan ogrzewania usunięty':'Heating plan deleted','Plan ogrzewania':'Heating plan','Ustaw plan':'Set up a plan','Brak planu':'No plan','Np. w nocy oszczędnie, rano znów ciepło. Przełącza Home Assistant, także gdy panel jest zamknięty.':'For example save at night and warm again in the morning. Home Assistant switches, even when the dashboard is closed.','Ustawić może tylko administrator HA.':'Only an HA administrator can set it up.','{a}: Ciepło {w}°, poza tym Oszczędnie {s}°':'{a}: Warm {w}°, otherwise Save {s}°','Ustawiony na innym koncie HA':'Set up in another HA account','Wstrzymany':'Paused','Teraz Ciepło · od {t} Oszczędnie':'Now Warm · Save from {t}','Teraz Ciepło':'Now Warm','Teraz Oszczędnie · od {t} Ciepło':'Now Save · Warm from {t}','Teraz Oszczędnie':'Now Save','Zmień plan':'Change plan','Aura zapisze w Home Assistant pomocnika „Harmonogram” i automatyzację „Aura plan ogrzewania”. Przełączają termostaty także przy zamkniętym panelu. Ręczna zmiana na termostacie obowiązuje do następnej godziny z planu.':'Aura saves a “Schedule” helper and an automation “Aura heating plan” in Home Assistant. They switch the thermostats even when the dashboard is closed. A manual change on a thermostat lasts until the next time in the plan.','Usuń plan':'Delete plan','Wstrzymaj plan':'Pause plan','Włącz plan':'Turn plan on','Nie udało się przełączyć planu.':'Could not switch the plan.','Ciepło od':'Warm from','Oszczędnie od':'Save from',
   'Własne godziny: {r}':'Own times: {r}','Jak wszystkie: {a}–{b}':'Like all rooms: {a}–{b}','Codziennie. Każdy pokój może mieć własne godziny.':'Every day. Each room can have its own times.','Jak wszystkie':'Like all rooms','Własne godziny':'Own times',
   'Termostaty ogrzewania: {n} · sterowanie w zakładce {t}':'Heating thermostats: {n} · control them in the {t} tab',
@@ -6274,7 +6276,7 @@ class AuraDomu extends HTMLElement {
       this.saveEnergyCostConfig(new FormData(ev.target));
     });
     this.root.addEventListener('change', ev => {
-      if (ev.target.matches('.hp-time') && /^\d\d:\d\d/.test(ev.target.value)) { const o = this.hpTarget(ev.target.dataset.room || ''); if (o && HP_SLOTS.flat().includes(ev.target.dataset.k)) o[ev.target.dataset.k] = ev.target.value.slice(0,5); return; }
+      if (ev.target.matches('.hp-time') && /^\d\d:\d\d/.test(ev.target.value)) { const o = this.hpTarget(ev.target.dataset.room || ''); if (o && HP_SLOTS.flat().includes(ev.target.dataset.k)) { o[ev.target.dataset.k] = ev.target.value.slice(0,5); const n = [...this.$('.aura-dialog').querySelectorAll('[data-hp-note]')].find(x=>x.dataset.hpNote === (ev.target.dataset.room || '')); if (n) n.textContent = this.hpOverlap(o); } return; }
       if (ev.target.matches('.voice-id')) { const o = this.voiceChoice(); if (o) this.setVoiceChoice({...o,v:ev.target.value.trim(),custom:true}); return; }
       if (ev.target.matches('.ed-name')) { const v = ev.target.value.trim(); this.editTilePresentation(ev.target.dataset.id,o=>{ if (v) o.name = v; else delete o.name; },true); return; }
       if (ev.target.matches('.prefs-file-in')) { void this.readPrefsFile(ev.target); return; }
@@ -17290,7 +17292,9 @@ class AuraDomu extends HTMLElement {
   hpBlocks(from,to) {
     const t = v => `${v}:00`;
     if (from === to) return [];
-    return from < to ? [{from:t(from),to:t(to)}] : [{from:'00:00:00',to:t(to)},{from:t(from),to:'24:00:00'}];
+    if (from < to) return [{from:t(from),to:t(to)}];
+    // „do 00:00” kończy się o północy: bez pustego bloku 00:00–00:00
+    return [...(to === '00:00' ? [] : [{from:'00:00:00',to:t(to)}]),{from:t(from),to:'24:00:00'}];
   }
   // #393: kilka przedziałów „Ciepło” na dobę (np. 6–8 i 17–20): pierwszy w from/to, kolejne w from2/to2 i from3/to3
   // (pola ustawień pokoi muszą być proste). Pomocnik „Harmonogram” dostaje wszystkie bloki, nakładające się są łączone
@@ -17301,7 +17305,16 @@ class AuraDomu extends HTMLElement {
     return out;
   }
   hpValid(o) { const list = this.hpSlots(o); return list.length > 0 && list.every(([a,b])=>this.hpBlocks(a,b).length); }
-  hpRange(o) { return this.hpSlots(o).map(([a,b])=>`${a}–${b}`).join(', '); }
+  // #400: godziny tak, jak dostaje je Home Assistant (nakładające się połączone); blok do północy i od północy to jeden okres
+  hpMerged(o) {
+    const list = this.hpPlanBlocks(o).map(b=>[b.from.slice(0,5),b.to.slice(0,5)]), first = list[0], last = list[list.length - 1];
+    if (list.length > 1 && first[0] === '00:00' && last[1] === '24:00') { list.shift(); last[1] = first[1]; }
+    else if (last && last[1] === '24:00' && last[0] !== '00:00') last[1] = '00:00';
+    return list;
+  }
+  hpRange(o) { return this.hpMerged(o).map(([a,b])=>`${a}–${b}`).join(', '); }
+  // #400: dodany przedział, który łączy się z innym, nic nie zmienia albo tylko wydłuża tamten: okno mówi to od razu
+  hpOverlap(o) { return this.hpValid(o) && this.hpMerged(o).length < this.hpSlots(o).length ? T('Te godziny się łączą. Ciepło będzie: {r}.',{r:this.hpRange(o)}) : ''; }
   // dodatkowe przedziały (bez pierwszego) do kopiowania między szkicem a ustawieniami
   hpExtra(o) { return Object.fromEntries(HP_SLOTS.slice(1).flat().filter(k=>typeof o?.[k] === 'string' && o[k]).map(k=>[k,o[k]])); }
   hpSlotAdd(room = '') {
@@ -17347,6 +17360,44 @@ class AuraDomu extends HTMLElement {
       triggers:list.map((g,i)=>({trigger:'state',entity_id:g.eid,to:['on','off'],not_from:['unavailable','unknown'],id:`p${i}`})),conditions:[],
       actions:[{choose:list.flatMap((g,i)=>[{conditions:[{condition:'trigger',id:`p${i}`},{condition:'state',entity_id:g.eid,state:'on'}],sequence:warm(g)},{conditions:[{condition:'trigger',id:`p${i}`}],sequence:save(g)}])}]};
   }
+  // #396: odcisk automatyzacji (kolejność pól bez znaczenia), zapamiętany po każdym zapisie z Aury. Inny odcisk w HA = ktoś ją zmienił
+  hpPrint(cfg) {
+    const canon = v => Array.isArray(v) ? v.map(canon) : isObj(v) ? Object.fromEntries(Object.keys(v).sort().map(k=>[k,canon(v[k])])) : v;
+    const {id,...rest} = cfg, text = JSON.stringify(canon(rest));
+    let a = 5381, b = 52711;
+    for (let i = 0; i < text.length; i++) { const c = text.charCodeAt(i); a = Math.imul(a,33) ^ c; b = Math.imul(b,31) + c | 0; }
+    return `${(a >>> 0).toString(36)}-${(b >>> 0).toString(36)}`;
+  }
+  // automatyzacja zapisana w HA; null, gdy jej tam nie ma. Inny błąd leci dalej: bez odczytu niczego nie nadpisujemy
+  async hpRead() {
+    try { const cfg = await this._hass.callApi('GET',`config/automation/config/${HEAT_PLAN_ID}`); return isObj(cfg) ? cfg : null; }
+    catch (err) { if (err?.status_code === 404) return null; throw err; }
+  }
+  // plan sprzed 0.19.100 nie ma odcisku: ostatnią wersję Aury odtwarza zapisana lista termostatów
+  hpLastConfig(hp) {
+    if (typeof hp.ids !== 'string' || !hp.eid) return null;
+    const groups = hp.ids.split('|').map((part,i)=>{
+      const all = part.split(',').filter(Boolean), ids = all.filter(id=>!id.startsWith('*')), src = all.find(id=>id.startsWith('*'))?.slice(1) || null;
+      const o = i ? this.hpRoomPrefs(ids[0] || '') : hp;
+      return o?.eid ? {eid:o.eid,ids,src,tw:o.tw,ts:o.ts} : null;
+    });
+    return groups.every(Boolean) ? this.hpAutomationConfig(groups) : null;
+  }
+  // czy automatyzacja w HA jest dokładnie taka, jaką zapisała Aura (nie ma jej wcale: nie ma czego chronić)
+  hpOurs(cur) {
+    if (!cur) return !this.hpAutomation();
+    const hp = this.hpPrefs(), print = this.hpPrint(cur);
+    if (hp.fp) return print === hp.fp;
+    const last = this.hpLastConfig(hp);
+    return Boolean(last) && print === this.hpPrint(last);
+  }
+  // zapis automatyzacji; odcisk z tego, co HA faktycznie zapisał
+  async hpWrite(cfg) {
+    await this._hass.callApi('POST',`config/automation/config/${HEAT_PLAN_ID}`,cfg);
+    let saved = null;
+    try { saved = await this.hpRead(); } catch {}
+    return this.hpPrint(saved || cfg);
+  }
   // pomocnik „Harmonogram” (codziennie te same bloki): aktualizacja istniejącego albo nowy
   async hpSchedulePut(old,name,blocks) {
     const days = Object.fromEntries(['monday','tuesday','wednesday','thursday','friday','saturday','sunday'].map(d=>[d,blocks]));
@@ -17360,52 +17411,79 @@ class AuraDomu extends HTMLElement {
     if (!eid) throw new Error('schedule entity');
     return {sid:item.id,eid};
   }
-  async hpSave(draft) {
+  async hpScheduleDrop(sid) {
+    try { await this._hass.callWS({type:'schedule/delete',schedule_id:sid}); } catch (err) { if (err?.code !== 'not_found') throw err; }
+  }
+  // force: administrator widział ostrzeżenie o ręcznych zmianach i potwierdził
+  async hpSave(draft,force = false) {
     if (!this.hpAdmin() || this.hpBusy) return;
     const plan = {from:draft.from,to:draft.to,...this.hpExtra(draft),tw:draft.tw,ts:draft.ts}, rooms = this.hpRoomList();
     const own = rooms.filter(r=>draft.rooms?.[r.id]).map(r=>({...r,plan:{...draft.rooms[r.id]}}));
     if (![plan,...own.map(r=>r.plan)].every(x=>this.hpValid(x))) { this.toast(T('Godziny „od” i „do” muszą się różnić.')); return; }
-    this.hpBusy = true; this.hpRender();
+    this.hpBusy = true; this.hpReview = null; this.hpRender();
     try {
+      if (!force && !this.hpOurs(await this.hpRead())) { this.hpBusy = false; this.hpReview = 'save'; this.hpRender(); return; }
       Object.assign(plan,await this.hpSchedulePut(this.hpPrefs(),T('Aura plan ogrzewania'),this.hpPlanBlocks(plan)));
       for (const r of own) Object.assign(r.plan,await this.hpSchedulePut(this.hpRoomPrefs(r.id),`${T('Aura plan ogrzewania')} · ${r.name}`,this.hpPlanBlocks(r.plan)));
-      // pokój wrócił do wspólnych godzin: jego pomocnik jest zbędny
-      const gone = rooms.filter(r=>!draft.rooms?.[r.id] && this.hpRoomPrefs(r.id)?.sid);
-      for (const r of gone) { try { await this._hass.callWS({type:'schedule/delete',schedule_id:this.hpRoomPrefs(r.id).sid}); } catch {} }
       const map = new Map(own.map(r=>[r.id,r.plan])), groups = this.hpGroups(plan,id=>map.get(id));
-      await this._hass.callApi('POST',`config/automation/config/${HEAT_PLAN_ID}`,this.hpAutomationConfig(groups));
+      const fp = await this.hpWrite(this.hpAutomationConfig(groups));
+      // pokój wrócił do wspólnych godzin: jego pomocnik jest zbędny (dopiero gdy automatyzacja już go nie używa)
+      let left = false;
+      for (const r of rooms.filter(r=>!draft.rooms?.[r.id] && this.hpRoomPrefs(r.id)?.sid)) { try { await this.hpScheduleDrop(this.hpRoomPrefs(r.id).sid); } catch { left = true; } }
       this.setPrefs(p=>{
-        p.rooms['@heatplan'] = {...plan,ids:this.hpSig(groups)};
+        p.rooms['@heatplan'] = {...plan,ids:this.hpSig(groups),fp};
         for (const r of rooms) { const k = this.hpKey(r.id); if (map.has(r.id)) p.rooms[k] = map.get(r.id); else delete p.rooms[k]; }
       });
-      this.hpDraft = null; this.hpBusy = false;
+      this.hpDraft = null; this.hpBusy = false; this.hpSyncNote = ''; this.hpSynced = null;
       this.$('.aura-dialog')?.close?.();
-      this.toast(T('Plan ogrzewania zapisany'));
+      this.toast(T(left ? 'Plan zapisany, ale w Home Assistant został zbędny Harmonogram pokoju.' : 'Plan ogrzewania zapisany'));
     } catch {
       this.hpBusy = false; this.hpRender();
       this.toast(T('Nie udało się zapisać planu w Home Assistant.'));
     }
   }
-  async hpDelete() {
+  async hpDelete(force = false) {
     if (!this.hpAdmin() || this.hpBusy) return;
     const old = this.hpPrefs(), rooms = this.hpRoomList();
-    this.hpBusy = true; this.hpRender();
-    try { await this._hass.callApi('DELETE',`config/automation/config/${HEAT_PLAN_ID}`); } catch {}
-    for (const sid of [old.sid,...rooms.map(r=>this.hpRoomPrefs(r.id)?.sid)].filter(Boolean)) { try { await this._hass.callWS({type:'schedule/delete',schedule_id:sid}); } catch {} }
+    this.hpBusy = true; this.hpReview = null; this.hpRender();
+    try {
+      const cur = await this.hpRead();
+      if (!force && !this.hpOurs(cur)) { this.hpBusy = false; this.hpReview = 'delete'; this.hpRender(); return; }
+      if (cur) await this._hass.callApi('DELETE',`config/automation/config/${HEAT_PLAN_ID}`);
+      for (const sid of [old.sid,...rooms.map(r=>this.hpRoomPrefs(r.id)?.sid)].filter(Boolean)) await this.hpScheduleDrop(sid);
+    } catch {
+      // ustawienia zostają, więc usuwanie można powtórzyć
+      this.hpBusy = false; this.hpRender();
+      this.toast(T('Nie udało się usunąć planu w Home Assistant.'));
+      return;
+    }
     this.setPrefs(p=>{ delete p.rooms['@heatplan']; for (const k of Object.keys(p.rooms)) if (k.startsWith('@hp:')) delete p.rooms[k]; });
-    this.hpDraft = null; this.hpBusy = false;
+    this.hpDraft = null; this.hpBusy = false; this.hpSyncNote = ''; this.hpSynced = null;
     this.$('.aura-dialog')?.close?.();
     this.toast(T('Plan ogrzewania usunięty'));
   }
-  // nowy albo usunięty termostat: administrator otwiera Ogrzewanie, Aura po cichu poprawia automatyzację
-  hpSync() {
+  // nowy albo usunięty termostat: administrator otwiera Ogrzewanie, Aura po cichu poprawia automatyzację.
+  // #396: tylko gdy nikt jej nie zmienił w HA; inaczej zostaje jak jest, a kafelek prosi o decyzję
+  async hpSync() {
     const hp = this.hpPrefs();
     if (!hp.eid || !this.hpAdmin() || this.hpBusy || !this.hpAutomation()) return;
     const groups = this.hpGroups(hp,id=>this.hpRoomPrefs(id)), sig = this.hpSig(groups);
     if (sig === String(hp.ids ?? '') || this.hpSynced === sig) return;
     this.hpSynced = sig;
-    Promise.resolve(this._hass.callApi('POST',`config/automation/config/${HEAT_PLAN_ID}`,this.hpAutomationConfig(groups)))
-      .then(()=>this.setPrefs(p=>{ p.rooms['@heatplan'] = {...this.hpPrefs(),ids:sig}; })).catch(()=>{});
+    const stale = () => this.hpBusy || this.hpPrefs().ids !== hp.ids || this.hpPrefs().fp !== hp.fp;
+    try {
+      const cur = await this.hpRead();
+      if (stale()) { this.hpSynced = null; return; }
+      if (!this.hpOurs(cur)) this.hpSyncNote = 'edited';
+      else {
+        const cfg = this.hpAutomationConfig(groups), same = this.hpPrint(cur) === this.hpPrint(cfg);
+        const fp = same ? this.hpPrint(cur) : await this.hpWrite(cfg);
+        this.hpSyncNote = '';
+        if (stale()) { this.hpSynced = null; return; }
+        this.setPrefs(p=>{ p.rooms['@heatplan'] = {...this.hpPrefs(),ids:sig,fp}; });
+      }
+    } catch { this.hpSyncNote = 'failed'; }
+    this.queue();
   }
   hpTime(iso) { const d = iso ? new Date(iso) : null; return d && Number.isFinite(d.getTime()) ? this.time(d) : ''; }
   hpTile(bare = false) {
@@ -17428,11 +17506,12 @@ class AuraDomu extends HTMLElement {
     const ownLine = own.length ? `<small>${escapeHTML(T('Własne godziny: {r}',{r:own.map(r=>`${r.name} ${this.hpRange(r.o)}`).join('; ')}))}</small>` : '';
     const power = `<button class="toggle" data-act="hp-toggle" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Wstrzymaj plan' : 'Włącz plan'))}" ${this.pending.has('hp') ? 'disabled' : ''}>${icon('power')}</button>`;
     return wrap(`<article class="tile${on ? ' active' : ''}"><div class="ac-head">${head}${power}</div><div class="card-body">
-      <span class="value">${escapeHTML(status)}</span><small>${escapeHTML(what)}</small>${ownLine}
+      <span class="value">${escapeHTML(status)}</span><small>${escapeHTML(what)}</small>${ownLine}${admin && this.hpSyncNote ? `<p class="note-line hp-warn">${escapeHTML(T(this.hpSyncNote === 'edited' ? 'Lista termostatów się zmieniła, ale automatyzację planu ktoś zmienił w Home Assistant, więc Aura jej nie rusza. Zapisz plan w Aurze, aby ją zastąpić.' : 'Nie udało się zaktualizować planu w Home Assistant.'))}</p>` : ''}
       ${admin && hp.from ? `<button class="mini" data-act="hp-open">${T('Zmień plan')}</button>` : ''}</div></article>`);
   }
   hpRender() { if (this.editing?.type === 'heatplan') { delete this.signatures['.aura-dialog']; this.renderEditor(); } }
   hpOpen() {
+    this.hpReview = null;
     const hp = this.hpPrefs(), M = this.heatModesCfg();
     const rooms = Object.fromEntries(this.hpRoomList().map(r=>{ const o = this.hpRoomPrefs(r.id); return [r.id,o ? {from:o.from,to:o.to,...this.hpExtra(o),tw:Number(o.tw),ts:Number(o.ts)} : null]; }));
     this.hpDraft = {from:hp.from || '06:00',to:hp.to || '22:00',...(hp.from && hp.to ? this.hpExtra(hp) : {}),tw:Number(hp.tw ?? M.comfort.rooms),ts:Number(hp.ts ?? M.eco.rooms),rooms};
@@ -17455,13 +17534,14 @@ class AuraDomu extends HTMLElement {
   hpDialog() {
     const x = this.hpDraft, busy = this.hpBusy ? 'disabled' : '', hp = this.hpPrefs();
     if (!x) return `<h2>${T('Plan ogrzewania')}</h2><div class="ed-actions"><button class="mini" data-act="ed-close">${T('Zamknij')}</button></div>`;
-    const unit = this.tempUnit(), rooms = this.hpRoomList();
+    const unit = this.tempUnit(), rooms = this.hpRoomList(), review = this.hpReview;
     const step = (o,k,label,room = '') => `<div class="ac-row"><span>${escapeHTML(T(label))}</span><span class="ac-step"><button class="round" data-act="hp-step" data-k="${k}" data-room="${escapeHTML(room)}" data-d="-0.5" aria-label="${escapeHTML(T('Chłodniej'))}" ${busy}>−</button><b>${escapeHTML(format(o[k],unit))}</b><button class="round" data-act="hp-step" data-k="${k}" data-room="${escapeHTML(room)}" data-d="0.5" aria-label="${escapeHTML(T('Cieplej'))}" ${busy}>+</button></span></div>`;
     const time = (o,k,label,room = '') => `<label class="ed-label">${escapeHTML(T(label))}<input class="ed-input hp-time" type="time" data-k="${k}" data-room="${escapeHTML(room)}" value="${escapeHTML(o[k])}" ${busy}></label>`;
     // #393: kolejne przedziały pod pierwszym, każdy z przyciskiem usuwania; najwyżej trzy na dobę
     const slots = (o,room) => HP_SLOTS.map(([f,t],n)=>!n || o[f] ? `<div class="hp-times">${time(o,f,'Ciepło od',room)}${time(o,t,'Oszczędnie od',room)}${n ? `<button class="mini hp-slot-del" data-act="hp-slot-del" data-room="${escapeHTML(room)}" data-n="${n}" aria-label="${escapeHTML(T('Usuń godziny'))}" ${busy}>×</button>` : ''}</div>` : '').join('');
     const more = (o,room) => HP_SLOTS.some(([f],n)=>n && !o[f]) ? `<button class="mini hp-slot-add" data-act="hp-slot-add" data-room="${escapeHTML(room)}" ${busy}>${icon('plus')}${T('Dodaj godziny')}</button>` : '';
-    const fields = (o,room = '') => `${slots(o,room)}${more(o,room)}${step(o,'tw','Ciepło',room)}${step(o,'ts','Oszczędnie',room)}`;
+    const note = (o,room) => `<p class="note-line hp-warn" data-hp-note="${escapeHTML(room)}">${escapeHTML(this.hpOverlap(o))}</p>`;
+    const fields = (o,room = '') => `${slots(o,room)}${note(o,room)}${more(o,room)}${step(o,'tw','Ciepło',room)}${step(o,'ts','Oszczędnie',room)}`;
     const roomRows = rooms.map(r=>{
       const o = x.rooms?.[r.id];
       return `<div class="hp-room${o ? ' own' : ''}"><div class="ac-row"><b>${escapeHTML(r.name)}</b><button class="mini" data-act="hp-own" data-room="${escapeHTML(r.id)}" aria-pressed="${Boolean(o)}" ${busy}>${T(o ? 'Jak wszystkie' : 'Własne godziny')}</button></div>
@@ -17471,7 +17551,9 @@ class AuraDomu extends HTMLElement {
       <p class="note-line">${T('Wszystkie pokoje')}</p><div class="hp-form">${fields(x)}</div>
       ${rooms.length > 1 ? `<p class="note-line">${T('Pokoje')}</p><div class="hp-rooms">${roomRows}</div>` : ''}
       <p class="note-line">${escapeHTML(T('Aura zapisze w Home Assistant pomocnika „Harmonogram” i automatyzację „Aura plan ogrzewania”. Przełączają termostaty także przy zamkniętym panelu. Ręczna zmiana na termostacie obowiązuje do następnej godziny z planu.'))}</p>
-      <div class="ed-actions">${hp.sid ? `<button class="mini" data-act="hp-delete" ${busy}>${T('Usuń plan')}</button>` : ''}<button class="mini" data-act="hp-save" ${busy}>${T(this.hpBusy ? 'Chwilę…' : 'Zapisz')}</button><button class="mini" data-act="ed-close">${T('Zamknij')}</button></div>`;
+      ${review ? `<p class="note-line hp-warn" role="alert">${escapeHTML(T(review === 'save' ? 'Automatyzację planu ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.' : 'Automatyzację planu ktoś zmienił w Home Assistant. Usunięcie planu skasuje ją razem z tymi zmianami.'))}</p>
+      <div class="ed-actions"><button class="mini" data-act="${review === 'save' ? 'hp-save' : 'hp-delete'}" data-force="1">${T(review === 'save' ? 'Zastąp zmiany' : 'Usuń mimo to')}</button><button class="mini" data-act="hp-keep">${T('Anuluj')}</button></div>` : `
+      <div class="ed-actions">${hp.sid ? `<button class="mini" data-act="hp-delete" ${busy}>${T('Usuń plan')}</button>` : ''}<button class="mini" data-act="hp-save" ${busy}>${T(this.hpBusy ? 'Chwilę…' : 'Zapisz')}</button><button class="mini" data-act="ed-close">${T('Zamknij')}</button></div>`}`;
   }
   async hpToggle() {
     const aid = this.hpAutomation();
@@ -19379,8 +19461,9 @@ class AuraDomu extends HTMLElement {
     if (act === 'hp-own') this.hpOwn(button.dataset.room);
     if (act === 'hp-slot-add') this.hpSlotAdd(button.dataset.room || '');
     if (act === 'hp-slot-del') this.hpSlotDel(button.dataset.room || '',Number(button.dataset.n));
-    if (act === 'hp-save' && this.hpDraft) void this.hpSave(this.hpDraft);
-    if (act === 'hp-delete') void this.hpDelete();
+    if (act === 'hp-save' && this.hpDraft) void this.hpSave(this.hpDraft,button.dataset.force === '1');
+    if (act === 'hp-delete') void this.hpDelete(button.dataset.force === '1');
+    if (act === 'hp-keep') { this.hpReview = null; this.hpRender(); }
     if (act === 'hp-toggle') void this.hpToggle();
     if (act === 'gen-toggle') { this.showGen = !this.showGen; this.queue(); }
     if (act === 'gen-copy') void this.copyText(this.genYaml);
