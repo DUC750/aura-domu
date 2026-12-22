@@ -5878,8 +5878,8 @@ class AuraDomu extends HTMLElement {
   showSaver(on) {
     const el = this.$('.saver');
     clearInterval(this.saverClock);
-    // nie przy edycji pulpitu, w ukrytej karcie ani przy alarmie na ekranie
-    if (on && (!el || !this.isConnected || document.hidden || this.haEditing() || this.ui.event?.priority)) { this.saverOn = false; this.saverKey = null; this.armSaver(); return; }
+    // nie przy edycji pulpitu, w ukrytej karcie, przy alarmie na ekranie ani przy kamerze po dzwonku (zatrzymałby obraz na żywo)
+    if (on && (!el || !this.isConnected || document.hidden || this.haEditing() || this.ui.event?.priority || this.bellCameraOpen())) { this.saverOn = false; this.saverKey = null; this.armSaver(); return; }
     if (on) { this.stopLiveCameras(true); this.stopHomeCameras(); }
     else if (this.saverOn && ['security','home'].includes(this.ui.page)) this.queue();
     this.saverOn = Boolean(on);
@@ -6217,7 +6217,7 @@ class AuraDomu extends HTMLElement {
         (picker || tile)?.scrollIntoView({block:'start',behavior:'smooth'});
       }
     });
-    this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); if (this.editing?.type === 'devpop') { this.$('.aura-dialog').querySelectorAll('iframe').forEach(f=>f.remove()); this.disarm(); } this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
+    this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); if (this.editing?.type === 'devpop') { this.$('.aura-dialog').querySelectorAll('iframe').forEach(f=>f.remove()); this.disarm(); } this.bellCameraEnd(); this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
     this.$('.aura-dialog').addEventListener('cancel',ev=>{ if (this.editing?.saving) ev.preventDefault(); });
     this.picking = null;
     const pick = this.$('.pick-dialog');
@@ -19901,6 +19901,9 @@ class AuraDomu extends HTMLElement {
     this.bellCameraTimer = setTimeout(()=>this.bellCameraClose(cam,at),BELL_CAMERA_MS);
     return true;
   }
+  // the bell window is gone: its 3 minutes must not close the same camera opened by hand later
+  bellCameraEnd() { clearTimeout(this.bellCameraTimer); this.bellCameraAt = 0; }
+  bellCameraOpen() { return Boolean(this.bellCameraAt && this.$('.aura-dialog')?.open && this.editing?.type === 'devpop'); }
   bellCameraClose(cam,at) { const d = this.$('.aura-dialog'); if (this.bellCameraAt === at && d?.open && this.editing?.type === 'devpop' && this.editing.id === cam) d.close(); }
   bellCameraOptions() {
     const own = this.uiPrefs().bell_camera, cams = this.getModel().rows.filter(r=>r.domain === 'camera' && !r.hidden).sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b)));
