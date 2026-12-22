@@ -33,6 +33,11 @@ const LOCK = {id:'lock.front_door', name:'Front door', state:'locked', attrs:{su
 const LOCK_BAT = {id:'sensor.front_door_battery', name:'Front door battery', state:'15', attrs:{device_class:'battery', unit_of_measurement:'%'}, device:'dev-lock'};
 const GARAGE = {id:'cover.garage_door', name:'Garage door', state:'closed', attrs:{device_class:'garage', supported_features:15, current_position:0}};
 
+test('light popup: the brightness slider keeps inside the popup (no tile side margins on top of its full width)', () => {
+  const src = readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  assert.match(src, /\.pop-dim \.dim\{width:100%;margin:0\}/);
+});
+
 test('tapping a lock or a cover opens the Aura popup; other devices, read-only ones and popups: false keep HA more-info', () => {
   const {c, events} = card([LOCK, GARAGE, {id:'climate.living', name:'Living', state:'heat'}]);
   c.details('lock.front_door');
