@@ -1931,7 +1931,9 @@
     "Dodaj godziny": "Añadir horas",
     "Usuń godziny": "Quitar horas",
     "Jak wszystkie: {r}": "Como todas las habitaciones: {r}",
-    "Wirtualne urządzenie: {n}": "Dispositivo virtual: {n}"
+    "Wirtualne urządzenie: {n}": "Dispositivo virtual: {n}",
+    "Przyciski przy kamerze": "Botones en la cámara",
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Abre el portón, la puerta o el garaje mientras ves la imagen. Hasta 3 botones por cámara: debajo de la imagen y en la ventana en directo. Por seguridad hay que tocar dos veces."
   },
   "demo": {
     "Sufit": "Luz del techo",

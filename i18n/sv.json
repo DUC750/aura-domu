@@ -1896,7 +1896,9 @@
     "Dodaj godziny": "Lägg till tider",
     "Usuń godziny": "Ta bort tider",
     "Jak wszystkie: {r}": "Som alla rum: {r}",
-    "Wirtualne urządzenie: {n}": "Virtuell enhet: {n}"
+    "Wirtualne urządzenie: {n}": "Virtuell enhet: {n}",
+    "Przyciski przy kamerze": "Knappar vid kameran",
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Öppna grind, dörr eller garage medan du ser bilden. Högst 3 knappar per kamera: under bilden och i livefönstret. För säkerhets skull måste du trycka två gånger."
   },
   "countries": {
     "Australia": "Australien",

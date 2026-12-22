@@ -1931,7 +1931,9 @@
     "Dodaj godziny": "Tijden toevoegen",
     "Usuń godziny": "Tijden verwijderen",
     "Jak wszystkie: {r}": "Zoals alle kamers: {r}",
-    "Wirtualne urządzenie: {n}": "Virtueel apparaat: {n}"
+    "Wirtualne urządzenie: {n}": "Virtueel apparaat: {n}",
+    "Przyciski przy kamerze": "Knoppen bij de camera",
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Open een hek, deur of garage terwijl je naar het beeld kijkt. Maximaal 3 knoppen per camera: onder het beeld en in het livevenster. Voor de veiligheid moet je twee keer tikken."
   },
   "demo": {
     "Sufit": "Plafondlamp",

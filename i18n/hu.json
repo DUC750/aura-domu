@@ -1931,7 +1931,9 @@
     "Dodaj godziny": "Időszak hozzáadása",
     "Usuń godziny": "Időszak törlése",
     "Jak wszystkie: {r}": "Mint minden szoba: {r}",
-    "Wirtualne urządzenie: {n}": "Virtuális eszköz: {n}"
+    "Wirtualne urządzenie: {n}": "Virtuális eszköz: {n}",
+    "Przyciski przy kamerze": "Gombok a kameránál",
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Nyisd ki a kaput, az ajtót vagy a garázst, miközben a képet nézed. Kameránként legfeljebb 3 gomb: a kép alatt és az élő ablakban. A biztonság kedvéért kétszer kell koppintani."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

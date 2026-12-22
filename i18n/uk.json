@@ -1935,7 +1935,9 @@
     "Dodaj godziny": "Додати години",
     "Usuń godziny": "Видалити години",
     "Jak wszystkie: {r}": "Як усі кімнати: {r}",
-    "Wirtualne urządzenie: {n}": "Віртуальний пристрій: {n}"
+    "Wirtualne urządzenie: {n}": "Віртуальний пристрій: {n}",
+    "Przyciski przy kamerze": "Кнопки біля камери",
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Відкривайте ворота, двері або гараж, дивлячись на зображення. До 3 кнопок на камеру: під зображенням і у вікні живого перегляду. Для безпеки потрібно торкнутися двічі."
   },
   "demo": {
     "Sufit": "Стельове світло",

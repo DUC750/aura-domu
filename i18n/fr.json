@@ -1931,7 +1931,9 @@
     "Dodaj godziny": "Ajouter des horaires",
     "Usuń godziny": "Supprimer les horaires",
     "Jak wszystkie: {r}": "Comme toutes : {r}",
-    "Wirtualne urządzenie: {n}": "Appareil virtuel : {n}"
+    "Wirtualne urządzenie: {n}": "Appareil virtuel : {n}",
+    "Przyciski przy kamerze": "Boutons sur la caméra",
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Ouvrez un portail, une porte ou un garage en regardant l’image. 3 boutons au maximum par caméra : sous l’image et dans la fenêtre en direct. Par sécurité, il faut toucher deux fois."
   },
   "demo": {
     "Sufit": "Plafonnier",

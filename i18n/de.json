@@ -1931,7 +1931,9 @@
     "Dodaj godziny": "Zeiten hinzufügen",
     "Usuń godziny": "Zeiten entfernen",
     "Jak wszystkie: {r}": "Wie alle Räume: {r}",
-    "Wirtualne urządzenie: {n}": "Virtuelles Gerät: {n}"
+    "Wirtualne urządzenie: {n}": "Virtuelles Gerät: {n}",
+    "Przyciski przy kamerze": "Tasten an der Kamera",
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Öffne Tor, Tür oder Garage, während du das Bild siehst. Höchstens 3 Tasten pro Kamera: unter dem Bild und im Live-Fenster. Zur Sicherheit musst du zweimal tippen."
   },
   "demo": {
     "Sufit": "Deckenlicht",

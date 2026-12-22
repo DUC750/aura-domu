@@ -1931,7 +1931,9 @@
     "Dodaj godziny": "Προσθήκη ωρών",
     "Usuń godziny": "Αφαίρεση ωρών",
     "Jak wszystkie: {r}": "Όπως όλα: {r}",
-    "Wirtualne urządzenie: {n}": "Εικονική συσκευή: {n}"
+    "Wirtualne urządzenie: {n}": "Εικονική συσκευή: {n}",
+    "Przyciski przy kamerze": "Κουμπιά στην κάμερα",
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Ανοίξτε πύλη, πόρτα ή γκαράζ βλέποντας την εικόνα. Έως 3 κουμπιά ανά κάμερα: κάτω από την εικόνα και στο ζωντανό παράθυρο. Για ασφάλεια πρέπει να πατήσετε δύο φορές."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

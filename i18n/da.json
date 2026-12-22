@@ -1931,7 +1931,9 @@
     "Dodaj godziny": "Tilføj tider",
     "Usuń godziny": "Fjern tider",
     "Jak wszystkie: {r}": "Som alle rum: {r}",
-    "Wirtualne urządzenie: {n}": "Virtuel enhed: {n}"
+    "Wirtualne urządzenie: {n}": "Virtuel enhed: {n}",
+    "Przyciski przy kamerze": "Knapper ved kameraet",
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Åbn port, dør eller garage, mens du ser billedet. Højst 3 knapper pr. kamera: under billedet og i livevinduet. Af sikkerhedshensyn skal du trykke to gange."
   },
   "demo": {
     "Sufit": "Loftlys",

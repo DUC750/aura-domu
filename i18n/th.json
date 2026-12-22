@@ -1931,7 +1931,9 @@
     "Dodaj godziny": "เพิ่มช่วงเวลา",
     "Usuń godziny": "ลบช่วงเวลา",
     "Jak wszystkie: {r}": "เหมือนทุกห้อง: {r}",
-    "Wirtualne urządzenie: {n}": "อุปกรณ์เสมือน: {n}"
+    "Wirtualne urządzenie: {n}": "อุปกรณ์เสมือน: {n}",
+    "Przyciski przy kamerze": "ปุ่มที่กล้อง",
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "เปิดประตูรั้ว ประตู หรือโรงรถขณะดูภาพ ไม่เกิน 3 ปุ่มต่อกล้อง: ใต้ภาพและในหน้าต่างภาพสด เพื่อความปลอดภัยต้องแตะสองครั้ง"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

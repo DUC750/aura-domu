@@ -1931,7 +1931,9 @@
     "Dodaj godziny": "Добави часове",
     "Usuń godziny": "Премахни часове",
     "Jak wszystkie: {r}": "Като всички стаи: {r}",
-    "Wirtualne urządzenie: {n}": "Виртуално устройство: {n}"
+    "Wirtualne urządzenie: {n}": "Виртуално устройство: {n}",
+    "Przyciski przy kamerze": "Бутони при камерата",
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Отворете портал, врата или гараж, докато гледате картината. До 3 бутона на камера: под картината и в прозореца на живо. За сигурност трябва да докоснете два пъти."
   },
   "demo": {
     "Sufit": "Таван",

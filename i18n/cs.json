@@ -1935,7 +1935,9 @@
     "Dodaj godziny": "Přidat hodiny",
     "Usuń godziny": "Odebrat hodiny",
     "Jak wszystkie: {r}": "Jako všechny: {r}",
-    "Wirtualne urządzenie: {n}": "Virtuální zařízení: {n}"
+    "Wirtualne urządzenie: {n}": "Virtuální zařízení: {n}",
+    "Przyciski przy kamerze": "Tlačítka u kamery",
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Otevřete bránu, branku nebo garáž a sledujte přitom obraz. Nejvýše 3 tlačítka na kameru: pod obrazem a v živém okně. Kvůli bezpečnosti je třeba klepnout dvakrát."
   },
   "demo": {
     "Sufit": "Stropní světlo",

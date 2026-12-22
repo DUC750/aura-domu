@@ -534,7 +534,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .filters{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0}
 .search{flex:1 0 220px;max-width:100%}
 .result-count{color:var(--muted);font-size:12px;margin:0 0 12px}
-.entity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px}.tile.cam{padding:0;aspect-ratio:16/9;min-height:0;justify-content:flex-end;cursor:pointer;font:inherit}.overview .tile.cam{width:100%;min-height:0}.cam iframe{border:0;pointer-events:none}.cam img,.cam iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.cam-off{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;color:var(--muted);font-size:13px}.cam-off svg{width:26px;height:26px;opacity:.6}.security-camera-player{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:0}.security-camera-player[data-playing]{opacity:1}.security-camera-player hui-picture-entity-card{display:block;width:100%;--ha-card-border-width:0px;--ha-card-border-radius:0px}.cam-label{position:relative;z-index:1;width:100%;display:flex;align-items:center;gap:8px;padding:28px 16px 13px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,#000a)}.cam-label svg{width:16px;height:16px;flex:none}.cam-label small{margin-left:auto;font-weight:500;font-size:12px;color:#fff;opacity:.9}.cam[data-alert=true] .cam-label small{color:#ffb39b;opacity:1}.cam:not(:has(img,iframe,[data-playing])) .cam-label,.cam:not(:has(img,iframe,[data-playing])) .cam-label small{color:var(--ink);background:none}
+.entity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px}.tile.cam{padding:0;aspect-ratio:16/9;min-height:0;justify-content:flex-end;cursor:pointer;font:inherit}.overview .tile.cam{width:100%;min-height:0}.cam iframe{border:0;pointer-events:none}.cam img,.cam iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.cam-off{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;color:var(--muted);font-size:13px}.cam-off svg{width:26px;height:26px;opacity:.6}.security-camera-player{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:0}.cam-box{display:flex;flex-direction:column;gap:9px;min-width:0}.cam-gates{display:flex;flex-wrap:wrap;gap:8px}.cam-gates:empty{display:none}.cam-gates .mini{flex:1 1 40%;min-width:0;min-height:44px;justify-content:center;text-align:center;overflow-wrap:anywhere}[data-part=controls]>.cam-gates{margin:0 0 16px}.security-camera-player[data-playing]{opacity:1}.security-camera-player hui-picture-entity-card{display:block;width:100%;--ha-card-border-width:0px;--ha-card-border-radius:0px}.cam-label{position:relative;z-index:1;width:100%;display:flex;align-items:center;gap:8px;padding:28px 16px 13px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,#000a)}.cam-label svg{width:16px;height:16px;flex:none}.cam-label small{margin-left:auto;font-weight:500;font-size:12px;color:#fff;opacity:.9}.cam[data-alert=true] .cam-label small{color:#ffb39b;opacity:1}.cam:not(:has(img,iframe,[data-playing])) .cam-label,.cam:not(:has(img,iframe,[data-playing])) .cam-label small{color:var(--ink);background:none}
 .entity{min-height:72px;border-radius:18px;display:flex;align-items:center;min-width:0;overflow:hidden;transition:background .3s,box-shadow .3s}
 .lamp-ask{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 12px;padding:10px 14px;border-radius:16px;background:var(--low);box-shadow:inset 2px 2px 5px var(--inset),inset -2px -2px 5px var(--glint)}.lamp-ask>svg{width:20px;height:20px;color:var(--accent);flex:none}.lamp-ask p{margin:0;flex:1 1 200px;min-width:0;font-size:13px;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}.lamp-ask-btns{display:flex;gap:8px;margin-left:auto}
 .entity[data-on=true]{background:linear-gradient(90deg,var(--wash),transparent 60%),var(--convex)}
@@ -1936,6 +1936,8 @@ const signalScenes = `
 /* ---------- język: polski (teksty w kodzie) albo angielski (słownik EN, klucz = polski tekst) ---------- */
 let LANG = 'pl';
 const EN = {
+  // #392
+  'Przyciski przy kamerze':'Buttons on the camera','Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.':'Open a gate, door or garage while watching the picture. Up to 3 buttons per camera: under the picture and in the live window. For safety you need to tap twice.',
   // #388
   'Kamera po dzwonku':'Doorbell camera','Po naciśnięciu dzwonka otwiera się podgląd kamery na żywo, na każdej zakładce. Okno zamyka się samo po 3 minutach.':'When the doorbell is pressed, the live camera view opens on every tab. The window closes by itself after 3 minutes.','Kamera':'Camera','Dodaj godziny':'Add hours','Usuń godziny':'Remove hours','Jak wszystkie: {r}':'Like all rooms: {r}',
   'Wirtualne urządzenie: {n}':'Virtual device: {n}',
@@ -2757,12 +2759,15 @@ const ENTITY_REF = /^[a-z0-9_]+\.[a-z0-9_]+(#[a-z0-9_]+)?$/;
 const prim = v => typeof v === 'boolean' || typeof v === 'number' && Number.isFinite(v) || typeof v === 'string' && v.length <= 200;
 // szybkie poziomy jasności światła: liczby całkowite 1–100 %, bez powtórzeń, rosnąco, najwyżej LIGHT_LEVEL_MAX
 const LIGHT_LEVEL_MAX = 12;
+// #392: przyciski bramy, furtki albo garażu przy kamerze
+const CAM_GATE_MAX = 3, CAM_GATE_ID = /^(?:button|input_button|script|switch|lock|cover)\.[a-z0-9_]+$/;
 // #376: tryby koloru HA i gotowe kolory w okienku światła (odcień 0–359)
 const LIGHT_COLOR_MODES = ['hs','xy','rgb','rgbw','rgbww'];
 const LIGHT_SWATCHES = [[0,'Czerwony'],[30,'Pomarańczowy'],[55,'Żółty'],[120,'Zielony'],[220,'Niebieski'],[280,'Fioletowy']];
 const lightLevelList = v => Array.isArray(v) ? [...new Set(v.map(Number).filter(n=>Number.isInteger(n) && n >= 1 && n <= 100))].sort((a,b)=>a - b).slice(0,LIGHT_LEVEL_MAX) : null;
 const PREF_FIELD = {
   central_heat:v=>typeof v === 'boolean',
+  gates:v=>Array.isArray(v) && v.length <= CAM_GATE_MAX && v.every(x=>typeof x === 'string' && CAM_GATE_ID.test(x)) && new Set(v).size === v.length,
   levels:v=>Array.isArray(v) && v.length <= LIGHT_LEVEL_MAX && v.every(n=>Number.isInteger(n) && n >= 1 && n <= 100) && new Set(v).size === v.length,
   hidden:v=>typeof v === 'boolean',vehicle:v=>typeof v === 'boolean',readonly:v=>typeof v === 'boolean',confirm:v=>typeof v === 'boolean',presets:v=>Array.isArray(v) && v.length <= 4 && v.every(n=>Number.isInteger(n) && n >= 0 && n <= 100),nosec:v=>typeof v === 'boolean',nolamp:v=>typeof v === 'boolean',batmute:v=>typeof v === 'boolean',power:v=>typeof v === 'string' && ENTITY_REF.test(v),icon:v=>typeof v === 'string' && DEVICE_ICONS.some(([g])=>g === v),name:v=>typeof v === 'string' && v.trim().length > 0 && v.length <= 60,
   media_audio:v=>typeof v === 'string' && /^media_player\.[a-z0-9_]+$/.test(v),kind:v=>['shade','awning','window','gate','door','damper','other','light','fan','socket','tv','soundbar','speaker','radio','receiver'].includes(v),room:v=>typeof v === 'string' && v.length > 0 && v.length <= 64,
@@ -3044,7 +3049,7 @@ const personTrackerBatteryValue = (a,strict = false) => {
   return Number.isFinite(v) && raw !== '' ? Math.round(v) : null;
 };
 const PREF_CLEAN = {
-  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','levels','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio']) : undefined,
+  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','levels','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio','gates']) : undefined,
   rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','room_notice','pos','hidden']) : undefined,
   cameras:(id,v)=>id.length <= 300 && typeof v === 'string' && /^camera\.[a-z0-9_]+$/.test(v) ? v : undefined,
   energy:(id,v)=>['grid_power','solar_power','battery_power','battery_soc','home_power','usage_energy','flow_devices','invert',...SPLIT_POWER_KEYS].includes(id) ? (refList(v) ? v : undefined)
@@ -6974,6 +6979,7 @@ class AuraDomu extends HTMLElement {
         this.setVoiceChoice({e:val.slice(0,cut),l:e?.lang || o?.l || '',v:val.slice(cut + 1)});
       }};
     }
+    if (kind === 'camgates') return this.camGateOptions(id);
     if (kind === 'security_action') return {title:T('Dodaj akcję'),value:'',search:true,
       options:this.pickerList(this.securityActionCandidates(),r=>this.displayText(r.roomName))};
     if (kind === 'security_action_icon' && this.editing?.type === 'securityAction') {
@@ -8580,6 +8586,7 @@ class AuraDomu extends HTMLElement {
       ${cover && this.coverKindOf(row) === 'shade' && (Number(row.attrs.supported_features) & 4) > 0 ? `<p class="note-line">${T('Przyciski pozycji na kafelku (najwyżej 4)')}</p><div class="modes">${COVER_PRESET_OPTIONS.map(n=>btn('ed-preset',`${n}%`,String(n),this.coverPresets(row.id).includes(n))).join('')}${Array.isArray(own.presets) ? btn('ed-preset',T('Domyślne'),'reset',false) : ''}</div>` : ''}
       ${row.domain === 'light' && this.canDim(row) && !own.readonly ? this.lightLevelEditor(row,own) : ''}
       ${group ? `<p class="note-line">${T('Strumień kamery')}</p><div class="modes">${btn('ed-stream',T('Automatycznie'),'',!stream)}${group.options.map(o=>btn('ed-stream',this.row(o)?.name || o,o,stream === o)).join('')}</div>` : ''}
+      ${row.domain === 'camera' ? `<p class="note-line">${T('Przyciski przy kamerze')}</p>${this.camGatePick(row.id)}` : ''}
       ${foot(`${this.canControl(row) && toggleDomains.has(row.domain) && !own.readonly ? `<button class="mini" data-act="ed-confirm" aria-pressed="${own.confirm === true}">${icon('check')}${T('Pytaj przed przełączeniem')}</button>` : ''}${this.canControl(row) ? `<button class="mini" data-act="ed-ro" aria-pressed="${own.readonly === true}">${icon('eye')}${T(own.readonly ? 'Pozwól sterować' : 'Tylko podgląd')}</button>` : ''}${this.securityKind(row) ? `<button class="mini" data-act="ed-nosec" aria-pressed="${own.nosec === true}">${icon('shield')}${T(own.nosec ? 'Licz w ocenie Ochrony' : 'Nie licz w ocenie Ochrony')}</button>` : ''}<button class="mini" data-act="ed-hide">${icon('power')}${T(own.hidden || own.hidden !== false && this.wrappedHidden?.has(row.id) ? 'Pokaż w Aura domu' : 'Ukryj w Aura domu')}</button>${row.vehicle || own.vehicle === false ? `<button class="mini" data-act="ed-vehicle">${icon('spark')}${T(row.vehicle ? 'To nie jest samochód' : 'To jest samochód')}</button>` : ''}${changed ? `<button class="mini" data-act="ed-reset">${icon('arrow')}${T('Przywróć automat')}</button>` : ''}<button class="mini" data-act="ed-ha">${icon('settings')}${T('Szczegóły w Home Assistant')}</button>`)}`);
   }
   // własne `rooms` z YAML: pokój bez klucza `sockets` dostaje gniazdka wykryte w obszarze HA o tym samym id (albo nazwie).
@@ -11074,6 +11081,7 @@ class AuraDomu extends HTMLElement {
     if (this.editing?.type === 'virtual-device') this.renderVirtualPreview();
     else if (this.editing && !['virtual-backup','special'].includes(this.editing.type)) this.renderEditor();
     if (this.saverOn) this.drawSaver();
+    this.fillCamGates();
     this.shadowRoot.querySelectorAll('[data-act="covers"]').forEach(b=>b.classList.toggle('arm',this.lockArm === `covers:${b.dataset.cmd}`));
     // dopasuj piktogramy synchronicznie przed namalowaniem klatki i przed animacją wejścia,
     // żeby odświeżenie np. watów na Energii nie powodowało 1-klatkowego mignięcia ukrytych rysunków (#175)
@@ -11553,12 +11561,14 @@ class AuraDomu extends HTMLElement {
     // Keep an unchanged camera button connected while unrelated Home tiles refresh.
     const template = document.createElement('template');
     template.innerHTML = value;
-    const old = [...container.children].filter(el=>el.matches('[data-home-camera]'));
+    const HOME_CAM = '[data-home-camera],.cam-box:has(>[data-home-camera])';
+    const old = [...container.children].filter(el=>el.matches(HOME_CAM));
     const next = [...template.content.children];
-    const wanted = next.filter(el=>el.matches('[data-home-camera]'));
+    const wanted = next.filter(el=>el.matches(HOME_CAM));
     if (old.length !== wanted.length || old.some((el,i)=>{
       const clone = el.cloneNode(true);
       clone.querySelector('iframe')?.remove();
+      clone.querySelector('.cam-gates')?.replaceChildren();
       return clone.outerHTML !== wanted[i].outerHTML;
     })) { container.innerHTML = value; return; }
     const keep = new Set(old);
@@ -11584,7 +11594,87 @@ class AuraDomu extends HTMLElement {
       preview = `<img src="${escapeHTML(pic)}"${snapAttrs} alt="" loading="lazy" onerror="this.remove()">`;
     }
     const off = !available(row) || row.state === 'off';
-    return `<button class="tile cam" data-act="details" data-id="${escapeHTML(row.id)}" data-alert="${alert}"${observed ? ' data-home-camera' : ''}${securityLive ? ' data-security-camera' : ''}>${src && !off && (!visibleOnly || observed || preview) ? preview : `<span class="cam-off">${icon('shield')}${escapeHTML(T(off ? 'Kamera wyłączona' : 'Brak podglądu'))}</span>`}<span class="cam-label">${icon('shield')}${name}<small>${escapeHTML(note || (row.state === 'idle' ? '' : this.stateText(row)))}</small>${item.chips || ''}</span></button>`;
+    const tile = `<button class="tile cam" data-act="details" data-id="${escapeHTML(row.id)}" data-alert="${alert}"${observed ? ' data-home-camera' : ''}${securityLive ? ' data-security-camera' : ''}>${src && !off && (!visibleOnly || observed || preview) ? preview : `<span class="cam-off">${icon('shield')}${escapeHTML(T(off ? 'Kamera wyłączona' : 'Brak podglądu'))}</span>`}<span class="cam-label">${icon('shield')}${name}<small>${escapeHTML(note || (row.state === 'idle' ? '' : this.stateText(row)))}</small>${item.chips || ''}</span></button>`;
+    // same przyciski dopisuje fillCamGates(): stuknięcie nie może przebudować kafelka, bo obraz ładowałby się od nowa
+    return this.camGates(row.id).length ? `<div class="cam-box">${tile}<div class="cam-gates" data-cam="${escapeHTML(row.id)}"></div></div>` : tile;
+  }
+  // #392: brama, furtka, garaż przy kamerze. Wybór jest zapisany przy kamerze, a zmiana jej strumienia go nie gubi
+  camGateIds(cam) { return [cam,...(this.camGroupOf(cam)?.options || []).filter(id=>id !== cam)]; }
+  camGates(cam) {
+    const E = this.prefs().entities;
+    for (const id of this.camGateIds(cam)) { const own = E[id]; if (isObj(own) && Array.isArray(own.gates)) return own.gates.filter(x=>CAM_GATE_ID.test(x)); }
+    return [];
+  }
+  // {domain, service, label} dla stanu urządzenia w tej chwili; null = teraz nic nie można wysłać
+  camGateCmd(id) {
+    const row = this.row(id), st = row?.state, d = String(id).split('.')[0];
+    if (!row || !available(row) && !(d === 'script' && st === 'unknown') || this._hass?.connected === false || this.readOnly(id)) return null;
+    if (d === 'button' || d === 'input_button') return {domain:d,service:'press',label:''};
+    if (d === 'script') return {domain:d,service:'turn_on',label:''};
+    if (d === 'switch') return st === 'on' ? {domain:d,service:'turn_off',label:'Wyłącz'} : {domain:d,service:'turn_on',label:''};
+    if (d === 'lock') return ['locking','unlocking','opening'].includes(st) ? null : ['unlocked','open'].includes(st) ? {domain:d,service:'lock',label:'Zablokuj'} : {domain:d,service:'unlock',label:'Odblokuj'};
+    if (d !== 'cover') return null;
+    const sf = Number(row.attrs.supported_features), can = bit => !Number.isFinite(sf) || (sf & bit) > 0;
+    if (['opening','closing'].includes(st)) return can(8) ? {domain:d,service:'stop_cover',label:'Zatrzymaj',now:true} : null;
+    if (st === 'open' && can(2)) return {domain:d,service:'close_cover',label:'Zamknij'};
+    return can(1) ? {domain:d,service:'open_cover',label:'Otwórz'} : null;
+  }
+  camGateKey(cam,id,cmd) { return `cam-gate:${cam}:${id}:${cmd.service}`; }
+  camGateButtons(cam) {
+    return this.camGates(cam).map(id=>{
+      const row = this.row(id), cmd = this.camGateCmd(id), name = row ? this.labelFor(row) : id, kind = row?.domain === 'cover' ? this.coverKindOf(row) : '';
+      const armed = Boolean(cmd) && this.lockArm === this.camGateKey(cam,id,cmd), busy = this.pending.has(`cam-gate:${id}`);
+      const text = armed ? `${T('Stuknij ponownie')} · ${name}` : [cmd?.label && T(cmd.label),name].filter(Boolean).join(' · ');
+      const own = this.prefs().entities[id]?.icon, glyph = ownIconOk(own) ? ownIcon(own) : icon(row?.domain === 'lock' ? 'lock' : kind === 'garage' ? 'garage' : kind === 'gate' ? 'gate' : 'door');
+      return `<button class="mini${armed ? ' arm' : ''}" data-act="cam-gate" data-cam="${escapeHTML(cam)}" data-id="${escapeHTML(id)}"${cmd && !busy ? '' : ' disabled'}>${glyph}<span>${escapeHTML(text)}</span></button>`;
+    }).join('');
+  }
+  fillCamGates() {
+    this.shadowRoot?.querySelectorAll?.('.cam-box>.cam-gates').forEach(box=>{
+      const html = this.camGateButtons(box.dataset.cam);
+      if (box.camGateHTML === html) return;
+      if (this.holdsPress(box)) { this.heldBack = true; return; }
+      const had = this.shadowRoot.activeElement, back = had && box.contains(had) ? had.dataset.id : null;
+      box.camGateHTML = html; box.innerHTML = html;
+      if (back) [...box.children].find(b=>b.dataset.id === back && !b.disabled)?.focus({preventScroll:true});
+    });
+  }
+  // pierwsze stuknięcie tylko pyta (5 s), drugie wysyła; ■ w ruchu działa od razu. Podwójne kliknięcie nie otwiera bramy,
+  // a gdy stan zmieni się między stuknięciami (np. brama już otwarta), polecenie jest inne i trzeba potwierdzić od nowa
+  async camGateTap(cam,id) {
+    if (this.editMode && this.ui.page === 'room' || this.secEdit && this.ui.page === 'security' || this.tabEdit && this.ui.page === this.tabEdit) return;
+    const cmd = this.camGates(cam).includes(id) && this.camGateCmd(id), now = Date.now();
+    if (!cmd || this.pending.has(`cam-gate:${id}`)) return;
+    if (!cmd.now) {
+      const key = this.camGateKey(cam,id,cmd);
+      if (this.lockArm === key && now - (this.camGateAt || 0) < 500) return;
+      if (this.lockArm !== key) this.camGateAt = now;
+      if (!this.armTap(key)) return;
+    }
+    await this.call(`cam-gate:${id}`,cmd.domain,cmd.service,{entity_id:id},'Urządzenie nie przyjęło polecenia.');
+  }
+  camGateOptions(cam) {
+    if (this.row(cam)?.domain !== 'camera') return null;
+    const rows = this.getModel().rows.filter(r=>CAM_GATE_ID.test(r.id) && !r.vehicle && !this.readOnly(r.id)), known = new Set(rows.map(r=>r.id));
+    return {title:`${T('Przyciski przy kamerze')} · ${this.labelFor(this.row(cam))}`,multi:true,search:true,max:CAM_GATE_MAX,
+      options:this.pickerList(rows,r=>[r.roomName && this.displayText(r.roomName),r.id].filter(Boolean).join(' · ')),
+      selected:this.camGates(cam).filter(id=>known.has(id)),back:`[data-pick="camgates"][data-id="${cam}"]`,
+      save:list=>{
+        for (const id of this.camGateIds(cam)) if (id === cam || this.prefs().entities[id]?.gates) this.editEntity(id,o=>{ if (id === cam && list.length) o.gates = list; else delete o.gates; });
+      }};
+  }
+  camGatePick(cam) {
+    const names = this.camGates(cam).map(id=>{ const r = this.row(id); return r ? this.labelFor(r) : id; }).join(', ');
+    return `<button class="pick" data-act="pick" data-pick="camgates" data-id="${escapeHTML(cam)}" aria-haspopup="dialog"><span>${escapeHTML(names || T('Brak'))}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
+  }
+  camGateTile() {
+    const seen = new Set(), cams = this.getModel().rows.filter(r=>r.domain === 'camera' && !r.hidden && !/(^|_)(map|mapa|karte|lidar)(_|$)/.test(r.id.split('.')[1]))
+      .filter(r=>{ if (seen.has(r.id)) return false; this.camGateIds(r.id).forEach(id=>seen.add(id)); return true; }).sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b)));
+    if (!cams.length) return '';
+    return `<article class="tile wide-tile" id="cam-gates"><span class="label">${icon('gate')}${T('Przyciski przy kamerze')}</span><div class="card-body">
+      <p class="note-line">${T('Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.')}</p>
+      <div class="cost-sensors">${cams.map(r=>`<div class="ui-pref"><p>${escapeHTML(this.labelFor(r))}</p>${this.camGatePick(r.id)}</div>`).join('')}</div>
+      <p class="note-line">${T('Zapis: Twoje konto HA.')}</p></div></article>`;
   }
   // roleta / brama: ▲ ■ ▼ według możliwości encji (OPEN 1, CLOSE 2, STOP 8)
   coverTile(item) {
@@ -12127,7 +12217,8 @@ class AuraDomu extends HTMLElement {
   }
   cameraParts(row) {
     const name = this.labelFor(row);
-    return {head:this.popHead('shield','',name,[this.popRoom(row,name),this.stateText(row)].filter(Boolean).join(' · ')),visual:this.popCamera(row),actions:this.popActions(row)};
+    return {head:this.popHead('shield','',name,[this.popRoom(row,name),this.stateText(row)].filter(Boolean).join(' · ')),visual:this.popCamera(row),
+      ...(this.camGates(row.id).length ? {controls:`<div class="cam-gates">${this.camGateButtons(row.id)}</div>`} : {}),actions:this.popActions(row)};
   }
   // zamek, brama, drzwi, roleta: rysunek, przyciski z podpisem i ostrzeżeniem przed drugim stuknięciem
   deviceParts(row) {
@@ -18459,7 +18550,7 @@ class AuraDomu extends HTMLElement {
     const homeSec = `${homeTile}${assistTile}${noticeTile}${homeData}${peopleTile}${calsTile}${binsTile}${weatherTile}${roomTile}${this.homeTypeTile()}`;
     const heatingSec = `${this.heatSourceTile()}${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}`;
     const addSecurityAction = this.tabAvailable('security') ? '' : this.securityActionAddButton();
-    const devicesSec = `${devs}${this.bellCameraTile()}${addSecurityAction ? tile('shield','Ochrona',`<div class="device-actions">${addSecurityAction}</div>`) : ''}${this.sportTile()}`;
+    const devicesSec = `${devs}${this.bellCameraTile()}${this.camGateTile()}${addSecurityAction ? tile('shield','Ochrona',`<div class="device-actions">${addSecurityAction}</div>`) : ''}${this.sportTile()}`;
     const advancedSec = `${aura}${gen}<div class="settings-bottom">${dash}${ha}</div>`;
     const diagnostics = tile('settings','Diagnostyka konfiguracji',`<p class="note-line">${escapeHTML(T('Wyniki na podstawie danych widocznych dla tego konta.'))}</p>
       <input type="search" class="search setup-search" aria-label="${escapeHTML(T('Szukaj w diagnozie…'))}" placeholder="${escapeHTML(T('Szukaj w diagnozie…'))}">
@@ -19999,6 +20090,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'scene') void this.activateScene(id);
     if (act === 'sec-action-run' && !(ev.detail > 1)) void this.runSecurityAction(id);
     if (act === 'valve' && ['open_valve','close_valve'].includes(button.dataset.cmd)) void this.call(id,'valve',button.dataset.cmd,{entity_id:id},'Urządzenie nie przyjęło polecenia.');
+    if (act === 'cam-gate' && !(ev.detail > 1)) void this.camGateTap(button.dataset.cam,id);
     if (act === 'press') {
       const domain = id.split('.')[0];
       if (['button','input_button'].includes(domain)) void this.call(id,domain,'press',{entity_id:id},'Urządzenie nie przyjęło polecenia.');

@@ -1934,7 +1934,9 @@
     "Dodaj godziny": "Добавить часы",
     "Usuń godziny": "Удалить часы",
     "Jak wszystkie: {r}": "Как все: {r}",
-    "Wirtualne urządzenie: {n}": "Виртуальное устройство: {n}"
+    "Wirtualne urządzenie: {n}": "Виртуальное устройство: {n}",
+    "Przyciski przy kamerze": "Кнопки у камеры",
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Открывайте ворота, дверь или гараж, глядя на изображение. Не больше 3 кнопок на камеру: под изображением и в окне прямого просмотра. Для безопасности нужно нажать два раза."
   },
   "demo": {
     "Sufit": "Потолочный свет",

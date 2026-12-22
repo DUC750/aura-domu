@@ -21,6 +21,8 @@
     "NW"
   ],
   "strings": {
+    "Przyciski przy kamerze": "Buttons on the camera",
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Open a gate, door or garage while watching the picture. Up to 3 buttons per camera: under the picture and in the live window. For safety you need to tap twice.",
     "Kamera po dzwonku": "Doorbell camera",
     "Po naciśnięciu dzwonka otwiera się podgląd kamery na żywo, na każdej zakładce. Okno zamyka się samo po 3 minutach.": "When the doorbell is pressed, the live camera view opens on every tab. The window closes by itself after 3 minutes.",
     "Kamera": "Camera",

@@ -1932,7 +1932,9 @@
     "Dodaj godziny": "Adaugă ore",
     "Usuń godziny": "Elimină orele",
     "Jak wszystkie: {r}": "Ca toate: {r}",
-    "Wirtualne urządzenie: {n}": "Dispozitiv virtual: {n}"
+    "Wirtualne urządzenie: {n}": "Dispozitiv virtual: {n}",
+    "Przyciski przy kamerze": "Butoane la cameră",
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Deschide poarta, ușa sau garajul în timp ce privești imaginea. Cel mult 3 butoane pe cameră: sub imagine și în fereastra live. Pentru siguranță trebuie să atingi de două ori."
   },
   "demo": {
     "Sufit": "Plafonieră",

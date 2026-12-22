@@ -1931,7 +1931,9 @@
     "Dodaj godziny": "Aggiungi orari",
     "Usuń godziny": "Rimuovi orari",
     "Jak wszystkie: {r}": "Come tutte: {r}",
-    "Wirtualne urządzenie: {n}": "Dispositivo virtuale: {n}"
+    "Wirtualne urządzenie: {n}": "Dispositivo virtuale: {n}",
+    "Przyciski przy kamerze": "Pulsanti sulla telecamera",
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Apri il cancello, la porta o il garage guardando l’immagine. Massimo 3 pulsanti per telecamera: sotto l’immagine e nella finestra live. Per sicurezza bisogna toccare due volte."
   },
   "demo": {
     "Sufit": "Plafoniera",
