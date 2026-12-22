@@ -469,3 +469,16 @@ test('review 3: person map only for real coordinates (null, empty, out of range 
     if (!ok) assert.match(text(out), /No GPS location/, JSON.stringify(attrs));
   }
 });
+
+test('"Details in Home Assistant" is a gear next to the ×, not a text button at the bottom; it opens HA more-info', () => {
+  const {c, html, events} = card([LOCK]);
+  c.openEditor({type:'devpop', id:'lock.front_door'});
+  const out = html['.aura-dialog'];
+  assert.match(out, /^<button class="round pop-x"[^>]*>.*?<\/button><button class="round pop-ha" data-act="ed-ha" data-val="lock\.front_door" aria-label="Details in Home Assistant" title="Details in Home Assistant">/s);
+  assert.equal((out.match(/data-act="ed-ha"/g) || []).length, 1);
+  assert.doesNotMatch(text(out), /Details in Home Assistant/, 'icon only');
+  const btn = {dataset:{act:'ed-ha', val:'lock.front_door'}, closest:() => null};
+  c.$ = () => ({close() {}});
+  c.click({target:{closest:sel => sel === 'button' ? btn : null}, preventDefault() {}, stopPropagation() {}});
+  assert.deepEqual(events, ['lock.front_door']);
+});

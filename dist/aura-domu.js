@@ -1393,9 +1393,9 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .cover-pos::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-8px;border-radius:50%;background:radial-gradient(circle,var(--hot) 0 5px,transparent 6px),var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs)}
 .cover-pos::-moz-range-track{height:12px;border-radius:6px;background:var(--low);box-shadow:var(--sunken-sm)}
 .cover-pos::-moz-range-progress{height:12px;border-radius:6px;background:var(--hot)}
-.aura-dialog .pop-head{display:flex;align-items:center;gap:14px;margin-bottom:6px;padding-right:44px}
+.aura-dialog .pop-head{display:flex;align-items:center;gap:14px;margin-bottom:6px;padding-right:88px}.aura-dialog .pop-head>div{min-width:0;overflow-wrap:anywhere}
 .aura-dialog .pop-head:focus{outline:none}
-.aura-dialog .pop-x{position:absolute;top:14px;right:14px;width:38px;height:38px;z-index:2}.aura-dialog .pop-x svg{width:16px;height:16px}.aura-dialog .pop-head h2{margin:0}.aura-dialog .pop-head .ed-sub{margin:2px 0 0}
+.aura-dialog .pop-x{position:absolute;top:14px;right:14px;width:38px;height:38px;z-index:2}.aura-dialog .pop-x svg{width:16px;height:16px}.aura-dialog .pop-ha{position:absolute;top:14px;right:60px;width:38px;height:38px;z-index:2}.aura-dialog .pop-ha svg{width:18px;height:18px}.aura-dialog .pop-head h2{margin:0}.aura-dialog .pop-head .ed-sub{margin:2px 0 0}
 .pop-ico{--tc:var(--muted);display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:50%;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-sm);color:var(--tc)}.pop-ico svg{width:24px;height:24px}
 .pop-state{--tc:var(--ink);margin:14px 0 16px;font-size:30px;font-weight:300;letter-spacing:-.02em;color:var(--tc)}
 :is(.pop-ico,.pop-state)[data-tone=good]{--tc:var(--good)}:is(.pop-ico,.pop-state)[data-tone=warn]{--tc:var(--warn)}:is(.pop-ico,.pop-state)[data-tone=bad]{--tc:var(--bad)}:is(.pop-ico,.pop-state)[data-tone=busy],:is(.pop-ico,.pop-state)[data-tone=open]{--tc:var(--accent)}
@@ -12185,7 +12185,7 @@ class AuraDomu extends HTMLElement {
   }
   popState(text,tone) { return `<div class="pop-state" data-tone="${tone}" aria-live="polite">${escapeHTML(text)}</div>`; }
   popActions(row,extra = '') {
-    return `<div class="ed-actions">${extra}<button class="mini" data-act="ed-ha" data-val="${escapeHTML(row.id)}">${icon('settings')}${T('Szczegóły w Home Assistant')}</button><button class="mini" data-act="ed-close">${T('Zamknij')}</button></div>`;
+    return `<div class="ed-actions">${extra}<button class="mini" data-act="ed-close">${T('Zamknij')}</button></div>`;
   }
   // okienko osoby (Osoby, Dom) i lokalizatora zwierzaka: gdzie jest teraz na mapie, od kiedy, dokładność, bateria telefonu
   personParts(row) {
@@ -12327,10 +12327,12 @@ class AuraDomu extends HTMLElement {
     return this.genericParts(row);
   }
   renderPopup() {
-    const parts = this.popupParts(this.row(this.editing.id)), keys = ['head','state','visual','controls','info','actions'].filter(k=>parts[k] != null);
+    const row = this.row(this.editing.id), parts = this.popupParts(row), keys = ['head','state','visual','controls','info','actions'].filter(k=>parts[k] != null);
     // × w prawym górnym rogu, jak w oknach Home Assistanta; fokus startuje na tytule, więc × nie jest podświetlony
     const x = `<button class="round pop-x" data-act="ed-close" aria-label="${escapeHTML(T('Zamknij'))}" title="${escapeHTML(T('Zamknij'))}">${icon('cross')}</button>`;
-    const skel = x + keys.map(k=>k === 'head' ? `<div class="pop-head" data-part="head" tabindex="-1" autofocus></div>` : `<div class="pop-part" data-part="${k}"></div>`).join('');
+    // zębatka obok ×: szczegóły encji w Home Assistant
+    const more = T('Szczegóły w Home Assistant'), gear = row ? `<button class="round pop-ha" data-act="ed-ha" data-val="${escapeHTML(row.id)}" aria-label="${escapeHTML(more)}" title="${escapeHTML(more)}">${icon('settings')}</button>` : '';
+    const skel = x + gear + keys.map(k=>k === 'head' ? `<div class="pop-head" data-part="head" tabindex="-1" autofocus></div>` : `<div class="pop-part" data-part="${k}"></div>`).join('');
     if (this.signatures['.aura-dialog'] !== skel) {
       this.setHTML('.aura-dialog',skel);
       for (const k of keys) delete this.signatures[`.aura-dialog [data-part="${k}"]`];
