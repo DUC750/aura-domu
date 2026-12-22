@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.97
+// Aura domu — karta Home Assistanta · v0.19.98
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.97 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.98 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -1920,6 +1920,7 @@ let LANG = 'pl';
 const EN = {
   // #388
   'Kamera po dzwonku':'Doorbell camera','Po naciśnięciu dzwonka otwiera się podgląd kamery na żywo, na każdej zakładce. Okno zamyka się samo po 3 minutach.':'When the doorbell is pressed, the live camera view opens on every tab. The window closes by itself after 3 minutes.','Kamera':'Camera','Dodaj godziny':'Add hours','Usuń godziny':'Remove hours','Jak wszystkie: {r}':'Like all rooms: {r}',
+  'Wirtualne urządzenie: {n}':'Virtual device: {n}',
   'Główny termostat':'Main thermostat','Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.':'The thermostat that switches the boiler on. The boiler tile, run time and heat calls use its data.',
   // #385: rekuperator
   'Rekuperator':'Ventilation unit','Tryb':'Mode','Bieg':'Fan speed','Nieobecność':'Away','Wolniej':'Slower','Szybciej':'Faster','Wymień filtr':'Replace the filter',
@@ -2403,7 +2404,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-154277c2e96302aa.json","checksum":"154277c2e96302aa65940a4b5488c58e14415279baa7f82f7827415ace6aba6b"},{"code":"cs","name":"Čeština","filename":"language-cs-6d06643ff16bb04e.json","checksum":"6d06643ff16bb04e8b3b57a4d7fd91aa000b3b7773298fc191be21a88547e3c8"},{"code":"da","name":"Dansk","filename":"language-da-411dbdc530df3bc7.json","checksum":"411dbdc530df3bc7fc5564e7833e0ea510c67feb791c500c282b64408e03ff9c"},{"code":"de","name":"Deutsch","filename":"language-de-1315d1e779f0eac0.json","checksum":"1315d1e779f0eac06f83718a61bcbab5e126b4c9a3284c75adf398b21042754c"},{"code":"el","name":"Ελληνικά","filename":"language-el-04c1689de688ab01.json","checksum":"04c1689de688ab0104f14a66cd6d99d9f6cdd5a94d9d900f361faaa3e3d0ee22"},{"code":"es","name":"Español","filename":"language-es-4d478e3e52168b76.json","checksum":"4d478e3e52168b76273bb9b6f875a4fe1ad6232299a024d6afc15dbef0779529"},{"code":"fr","name":"Français","filename":"language-fr-b318ceda2f06d13b.json","checksum":"b318ceda2f06d13b5a5f46569028981fb18e73554bab9fc3891175491aa8e7ad"},{"code":"hu","name":"Magyar","filename":"language-hu-a987470864e54f29.json","checksum":"a987470864e54f29c6a37ebd7da3c10b7e6859afef96cc20d961710068565f4a"},{"code":"it","name":"Italiano","filename":"language-it-34d6fe973685360e.json","checksum":"34d6fe973685360ee4d96477a5894a75ebe739227654a4d6ea7c57a5a637bc41"},{"code":"nl","name":"Nederlands","filename":"language-nl-664eccc1d43280cc.json","checksum":"664eccc1d43280cc0643336f2939609fc19fce7c6436d7448770d33e2c0800bc"},{"code":"pt","name":"Português","filename":"language-pt-f438f4c4d683ab63.json","checksum":"f438f4c4d683ab63dfef2e236c927e039a9489f3cd648855ebaef75053bbb49b"},{"code":"ro","name":"Română","filename":"language-ro-6b531d9612bf6a1f.json","checksum":"6b531d9612bf6a1f7583a8a4d6500c6f425b520cfe2a0a554087a9cd190f7deb"},{"code":"ru","name":"Русский","filename":"language-ru-0d499d37a348c78a.json","checksum":"0d499d37a348c78aefa2ebefb02d00526014cf1190bbed213060d72b6faffa51"},{"code":"sk","name":"Slovenčina","filename":"language-sk-b02cefbbe3fdf087.json","checksum":"b02cefbbe3fdf08769994471747e09319f514984d196dc8a6e031501a25eb822"},{"code":"sv","name":"Svenska","filename":"language-sv-78b889cf68e3fc5c.json","checksum":"78b889cf68e3fc5cbbf32db02bbfcc0ad3b1da3d0d75a7c3dfae9074008b593c"},{"code":"th","name":"ไทย","filename":"language-th-fc255b38b4ca3fa1.json","checksum":"fc255b38b4ca3fa158c8fcf2ed6a9c05dc28803f7239722ac3fbb54e8ecfdbb6"},{"code":"uk","name":"Українська","filename":"language-uk-bf42399e4336c0ae.json","checksum":"bf42399e4336c0aefbab23be9762f7f1b9862416e0e189bd9b2fbe010980f8a9"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-6a9db3d772f0ed4a.json","checksum":"6a9db3d772f0ed4acbd9d27c281895db7fdbe6d658cbc22bac1beeb440e1afa6"},{"code":"cs","name":"Čeština","filename":"language-cs-f5512b019a5e2f7c.json","checksum":"f5512b019a5e2f7c51234ce318c323858e24956e720ff3f9f7f9fa2323897a5e"},{"code":"da","name":"Dansk","filename":"language-da-d717b801d48e1984.json","checksum":"d717b801d48e198482cdda92e4d9a3c4a8ee6585519a9b3e83e34017fad0f389"},{"code":"de","name":"Deutsch","filename":"language-de-6a9c28476ecb9de6.json","checksum":"6a9c28476ecb9de6eafb5bb8fae0c5269a8e3e0154de6edc5401b2b1d42d6cce"},{"code":"el","name":"Ελληνικά","filename":"language-el-0d2d6206f9c23484.json","checksum":"0d2d6206f9c234847f952d3a08bb69b09f973468036bf8074144d8459b2326b7"},{"code":"es","name":"Español","filename":"language-es-319b27bc51eb1eda.json","checksum":"319b27bc51eb1eda940543f0a3a9b8cc535bc6b58d24093ba31aace977b1a63d"},{"code":"fr","name":"Français","filename":"language-fr-030dcd361f9a824d.json","checksum":"030dcd361f9a824dc3cfaeb1f49d7e9a5d51f11a7d225efe4cf69e46c3a7f5e2"},{"code":"hu","name":"Magyar","filename":"language-hu-1eb627f248b21bdc.json","checksum":"1eb627f248b21bdc35c47d5bfa0f55c783457718e49d58e8fa8dedee7a3d5b9b"},{"code":"it","name":"Italiano","filename":"language-it-3fb451ae6c7846b7.json","checksum":"3fb451ae6c7846b768e3e7ba3c418b51ae83378e88aa638770ae5cf60010171c"},{"code":"nl","name":"Nederlands","filename":"language-nl-8ce41ce1ddf12aad.json","checksum":"8ce41ce1ddf12aadf236a1f2aeb4cf8f7ca12e4840d97b90de7eec48257ceffb"},{"code":"pt","name":"Português","filename":"language-pt-a999e41a2724394c.json","checksum":"a999e41a2724394ca6313f084b76d38f7ab6656b080e304ee79c97789c6262b3"},{"code":"ro","name":"Română","filename":"language-ro-d10a4f15a356feb7.json","checksum":"d10a4f15a356feb780d43d28234dbf0abf2666d254f244704490b3db18c63639"},{"code":"ru","name":"Русский","filename":"language-ru-299eac474ea41085.json","checksum":"299eac474ea41085cdb1544f459026de909c754a34bb921e3a37d974df3d46f9"},{"code":"sk","name":"Slovenčina","filename":"language-sk-9089f73c39273e9c.json","checksum":"9089f73c39273e9c71d2df044c4e83f2ea013eb209800311e86824b93939f865"},{"code":"sv","name":"Svenska","filename":"language-sv-08eb73014dbc0a68.json","checksum":"08eb73014dbc0a68b7c5848c1d9a38d2806e416aba0fe114663a2fa12e61a7d2"},{"code":"th","name":"ไทย","filename":"language-th-3933ec1eb17b0c6b.json","checksum":"3933ec1eb17b0c6b40b99a5217b95db99e0808b0fbc52cdd055e806c9fbe0f47"},{"code":"uk","name":"Українська","filename":"language-uk-71bbf6cd65ff8aee.json","checksum":"71bbf6cd65ff8aee5c2606a3d1f816b733246e601ff34fbe4dee1efb0e04c176"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -4118,6 +4119,8 @@ const QUICK_ICONS = [['spark','Scena'],['light','Światło'],['sofa','Relaks'],[
 const DEVICE_ICONS = [...QUICK_ICONS,['sensor','Czujnik'],['water','Woda'],['door','Drzwi'],['lock','Zamek'],['plug','Gniazdko'],['bolt','Energia'],['tv','Telewizor'],['speaker','Głośnik'],['car','Samochód'],['battery','Bateria'],['wind','Wiatr'],['fire','Ogień'],['kitchen','Gotowanie'],['bath','Kąpiel'],['wash','Pranie'],['clock','Zegar'],['calendar','Kalendarz'],['shield','Ochrona'],['person','Osoba'],['rain','Deszcz']];
 const VIRTUAL_DEVICE = Symbol('virtual device');
 const VIRTUAL_DEVICE_LIMIT = 40, VIRTUAL_ROW_LIMIT = 12, VIRTUAL_NAME_LIMIT = 60;
+// #391: przedrostek kafelka wirtualnego urządzenia na liście kafelków zakładki
+const VIRTUAL_TILE = 'virtual.';
 const virtualIdOk = id => typeof id === 'string' && /^virtual:[a-f0-9]{32}$/.test(id);
 const virtualEntityOk = id => typeof id === 'string' && id.length <= 255 && ENTITY_REF.test(id) && !id.includes('#');
 const virtualTextOk = text => typeof text === 'string' && text.length <= VIRTUAL_NAME_LIMIT && !/[\u0000-\u001f]/.test(text);
@@ -4812,6 +4815,12 @@ class AuraDomu extends HTMLElement {
   resolveTabGroup(tab,baseItems,{includeAdd = false} = {}) {
     const tc = this.tabCustom(tab), items = [...baseItems];
     if (includeAdd) for (const id of tc.add) {
+      // #391: wirtualne urządzenie dodane na zakładkę (Dom, Energia…): ta sama karta co w pokoju; usunięte urządzenie znika
+      if (id.startsWith(VIRTUAL_TILE)) {
+        const vid = this.virtualTileId(id), def = vid && this.virtualTileDef(vid);
+        if (def) items.push({key:`ent:${id}`,label:def.name,html:this.deviceCard({...def,[VIRTUAL_DEVICE]:vid}),on:true,canShow:true,custom:true});
+        continue;
+      }
       if (this.sharedArea('entities') && this.row(id)?.hidden || this.sharedArea('people')?.hidden?.includes(id)) continue;
       if (tab === 'home' && this.sharedArea('home') && (!this._hass?.states?.[id] || this.row(id)?.hidden || !this.row(id))) continue;
       if (tab === 'climate' && this.climateFans().has(id)) continue;
@@ -6886,6 +6895,8 @@ class AuraDomu extends HTMLElement {
       const rows = this.getModel().rows.filter(r=>!r.hidden && !taken.has(r.id))
         .sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,1500);
       const opts = this.pickerList(rows,r=>[r.roomName && r.roomName !== T('Bez pokoju') ? this.displayText(r.roomName) : '',r.id].filter(Boolean).join(' · '));
+      // #391: wirtualne urządzenia na zakładkach wbudowanych (własne zakładki i wspólny Dom mają własną listę kafelków)
+      if (this.virtualTileTab(id)) opts.unshift(...this.virtualTileList().filter(([key])=>!taken.has(key)).map(([key,def])=>[key,T('Wirtualne urządzenie: {n}',{n:def.name})]));
       if (SPECIAL_TILE_CREATION_ENABLED && this.specialPageMatches(id) && (!OWN_TABS.includes(id) || this.ownTabs()[id])) {
         const types = specialTileTypes().filter(def=>def.editor && (OWN_TABS.includes(id) || def.anyTab) && (!def.editor.available || def.editor.available(this)));
         opts.unshift(...types.map(def=>['special:' + def.type,def.editor.title]));
@@ -8518,6 +8529,12 @@ class AuraDomu extends HTMLElement {
   virtualDashboardKey() {
     return Array.isArray(this.config?.rooms) ? null : virtualStorage.key();
   }
+  // #391: kafelek wirtualnego urządzenia na zakładce: na liście `add` jako `virtual.<32 hex>` (lista przyjmuje tylko
+  // identyfikatory w kształcie encji; HA nie ma domeny `virtual`, więc nie myli się z żadną encją)
+  virtualTileId(key) { const id = typeof key === 'string' && key.startsWith(VIRTUAL_TILE) ? `virtual:${key.slice(VIRTUAL_TILE.length)}` : ''; return virtualIdOk(id) ? id : ''; }
+  virtualTileDef(vid) { return !Array.isArray(this.config?.rooms) && this.virtualStorageKey === this.virtualDashboardKey() ? this.virtualDefinitions?.[vid] || null : null; }
+  virtualTileList() { return Object.keys(this.virtualDefinitions || {}).map(vid=>[`${VIRTUAL_TILE}${vid.slice(8)}`,this.virtualTileDef(vid)]).filter(([,def])=>def).sort((a,b)=>collator.compare(a[1].name,b[1].name)); }
+  virtualTileTab(tab) { return TAB_CUSTOM_KEYS.includes(tab) && !OWN_TABS.includes(tab) && !(tab === 'home' && this.sharedArea('home')); }
   canManageVirtual() {
     return Boolean(this.virtualDashboardKey() && this.virtualStorageKey === this.virtualDashboardKey() &&
       this.virtualStorageStatus === 'ready' && this._hass?.user?.is_admin === true && this._hass.connected !== false &&
@@ -19937,7 +19954,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.97 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.98 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

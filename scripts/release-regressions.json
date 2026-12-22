@@ -644,6 +644,13 @@
       "energy-peak-42.test.mjs",
       "i18n.test.mjs",
       "language-assets.test.mjs"
+    ],
+    "0.19.98 (virtual devices as tiles on Home, Energy and the other built-in tabs #391)": [
+      "virtual-tiles-391.test.mjs",
+      "virtual-devices-166.test.mjs",
+      "tab-customise.test.mjs",
+      "i18n.test.mjs",
+      "language-assets.test.mjs"
     ]
   },
   "translationKeys": [

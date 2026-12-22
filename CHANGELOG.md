@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.98
+
+- PL: **Wirtualne urządzenia na Domu i Energii (#391):** w trybie *Dostosuj* przycisk *+ Dodaj kafelek* na Domu, Energii i innych wbudowanych zakładkach pokazuje teraz wirtualne urządzenia. Kafelek to ta sama karta co w pokoju, a urządzenie zostaje też w swoim pokoju.
+- EN: **Virtual devices on Home and Energy (#391):** in *Customise* mode, *+ Add tile* on Home, Energy and the other built-in tabs now lists your virtual devices. The tile is the same card as in the room, and the device stays in its room too.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.97
 
 - PL: **Kamera po dzwonku:** po naciśnięciu dzwonka (UniFi, Ring, Nest, Reolink, DoorBird i inne) otwiera się podgląd kamery na żywo, na każdej zakładce. Aura bierze kamerę z tego samego urządzenia albo jedyną kamerę w pokoju dzwonka. *Ustawienia → Urządzenia → Kamera po dzwonku* pozwala wybrać inną kamerę albo to wyłączyć. Okno nie przerywa innego otwartego okna i zamyka się samo po 3 minutach.
