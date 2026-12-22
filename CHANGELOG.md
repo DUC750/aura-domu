@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.19.101
+
+- PL: **Czcionka bez Google (#397):** Inter Tight jest teraz w wydaniu i wczytuje się z Twojego Home Assistanta. Aura nie łączy się z Google Fonts, a wygląd się nie zmienia.
+- EN: **Font without Google (#397):** Inter Tight now comes with the release and loads from your own Home Assistant. Aura does not contact Google Fonts, and the look stays the same.
+- PL: **Plan ogrzewania: dni tygodnia (#393):** każdy okres „Ciepło” ma swoje dni i przycisk „Cały dzień”, wspólnie albo dla pokoju. Da się ustawić np. od piątku 17:00 do niedzieli 12:00. Dotychczasowe plany działają bez zmian.
+- EN: **Heating plan: days of the week (#393):** every Warm period has its own days and an "All day" button, for all rooms or for one room. You can set, for example, Friday 17:00 to Sunday 12:00. Existing plans work as before.
+- PL: **Plan ogrzewania: ręczne zmiany w Harmonogramie są bezpieczne:** gdy ktoś zmienił godziny w pomocniku w Home Assistant, kafelek je pokazuje, a Aura pyta, zanim je zastąpi albo usunie.
+- EN: **Heating plan: manual edits in the Schedule helper are safe:** if someone changed the times in Home Assistant, the tile shows them and Aura asks before replacing or deleting them.
+- PL: **Plan ogrzewania:** przyciski pokoju w oknie planu nie przełączają już zakładki w tle na Pokoje, a kafelek nie podaje północy jako zmiany, gdy ciepło trwa dalej.
+- EN: **Heating plan:** the room buttons in the plan window no longer switch the tab behind it to Rooms, and the tile no longer shows midnight as a change when Warm continues.
+- PL: **Przyciski bramy przy kamerze (#392):** w Ustawienia → Urządzenia wybierzesz do 3 przycisków bramy, furtki albo garażu. Są pod obrazem kamery i w oknie na żywo. Pierwsze stuknięcie tylko pyta, drugie otwiera.
+- EN: **Gate buttons on the camera (#392):** in Settings → Devices you can pick up to 3 buttons for a gate, door or garage. They are under the camera picture and in the live window. The first tap only asks, the second one opens.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.100
 
 - PL: **Plan ogrzewania: ręczne zmiany są bezpieczne (#396):** gdy ktoś zmienił automatyzację planu w Home Assistant, Aura już jej po cichu nie nadpisuje. Kafelek o tym mówi, a zapis i usunięcie planu najpierw pytają. Błędy Home Assistant są widoczne i niczego nie kasują po drodze.
