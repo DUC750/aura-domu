@@ -33,6 +33,9 @@ test('Weather header: the thermometer has a scale in °C or °F and shows the re
   const top = o => Number(scene('sunny', false, o).match(/class="wx-mercury" d="M548 ([\d.]+)V/)[1]);
   assert.ok(top('{temp:30}') < top('{temp:5}'), 'warmer = higher');
   assert.equal(top('{temp:90}'), top('{temp:40}'));
+  const mark = o => Number(scene('sunny', false, o).match(/class="wx-mark" d="M531 ([\d.]+)l/)[1]);
+  for (const o of ['{temp:7.1}', '{temp:-60}', `{temp:45,unit:'°F'}`]) assert.equal(mark(o), top(o), 'the triangle points at the top of the column');
+  assert.doesNotMatch(scene('sunny', false, '{}'), /wx-mark/, 'no reading, no triangle');
   assert.equal(top('{temp:-60}'), top('{temp:-20}'));
   assert.equal(top(`{temp:50,unit:'°F'}`), top('{temp:10}'), 'middle of both scales');
   const c = scene('sunny', false, `{temp:7.1,unit:'°C'}`), fh = scene('sunny', false, `{temp:45,unit:'°F'}`);

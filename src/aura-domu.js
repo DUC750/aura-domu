@@ -1103,6 +1103,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .weather-scene .wx-dir{font-size:14px}
 .weather-scene .wx-unit{fill:var(--wx-acc)}
 .weather-scene .wx-wind .wx-hot{stroke-width:1.4;filter:none}
+.weather-scene .wx-mark{fill:var(--wx-acc);stroke:none}
 .weather-scene .wx-led{fill:var(--wx-acc);stroke:none;filter:drop-shadow(0 0 5px var(--wx-glow))}
 .weather-scene .vane{transform-box:fill-box;transform-origin:50% 50%;animation:vane 7s ease-in-out infinite alternate}
 .weather-hero:has(.gust) .weather-scene .vane{animation-duration:1.6s}
@@ -3713,7 +3714,7 @@ function weatherHeroScene(cond,night,o = {}) {
   const top = Number.isFinite(o.temp) ? ty(Math.min(hi,Math.max(lo + (hi - lo) * .04,o.temp))) : ty((lo + hi) / 2);
   s += `<circle class="halo" cx="548" cy="316" r="62" fill="url(#wxh-glow)"/><g class="wx-dev"><path class="wx-fill" d="M534 292v-80a14 14 0 0 1 28 0v80a27 27 0 1 1-28 0z"/><path class="wx-ticks" d="${marks.map((v,i)=>`M570 ${ty(v)}h13${i ? `M570 ${f((ty(v) + ty(marks[i - 1])) / 2)}h7` : ''}`).join('')}"/></g>
     ${marks.map(v=>`<text class="wx-num" x="589" y="${f(ty(v) + 5)}">${v}</text>`).join('')}<text class="wx-num wx-unit" x="589" y="${f(ty(hi) - 14)}">${fahr ? '°F' : '°C'}</text>
-    <path class="wx-mercury" d="M548 ${top}V310"/><circle class="wx-hot" cx="548" cy="315" r="16"/><path class="wx-shine" d="M539 312a10 10 0 0 1 6-7"/>`;
+    <path class="wx-mercury" d="M548 ${top}V310"/><circle class="wx-hot" cx="548" cy="315" r="16"/><path class="wx-shine" d="M539 312a10 10 0 0 1 6-7"/>${Number.isFinite(o.temp) ? `<path class="wx-mark" d="M531 ${top}l-10-6v12z"/>` : ''}`;
   // front hills
   s += `<path class="wx-ground front" d="M40 356c84-26 150-14 226 4s146 18 212-4 96-14 140-4"/><path class="wx-ground" d="M210 382c70-12 130-2 190 2s90-2 124-10"/>`;
   return `<svg class="wx-scene illustration weather-scene" viewBox="0 0 640 400" preserveAspectRatio="xMaxYMax meet" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><defs><clipPath id="wxh-cloud"><path d="${big}"/></clipPath><linearGradient id="wxh-hot" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="var(--wx-hot1)"/><stop offset="1" stop-color="var(--wx-hot2)"/></linearGradient><radialGradient id="wxh-glow"><stop offset="0" stop-color="var(--wx-glow)" stop-opacity=".62"/><stop offset=".45" stop-color="var(--wx-glow)" stop-opacity=".34"/><stop offset=".75" stop-color="var(--wx-glow)" stop-opacity=".09"/><stop offset="1" stop-color="var(--wx-glow)" stop-opacity="0"/></radialGradient></defs>${s}</svg>`;
