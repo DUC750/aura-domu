@@ -56,7 +56,7 @@ test('wejście: przewinięcie do początku karty (scrollToCard) liczy się przy 
 test('styl: wejście kafelków i banera animuje tylko transform i opacity, bez clip-path', () => {
   const css = loadCard().run('AURA_CSS');
   const kf = name => css.match(new RegExp(`@keyframes ${name}\\{[\\s\\S]*?\\}\\s*\\}`))?.[0] || '';
-  for (const name of ['emerge', 'dimple', 'pit', 'emerge-in']) {
+  for (const name of ['emerge', 'dimple', 'pit', 'pit-pop', 'emerge-in']) {
     assert.ok(kf(name), name);
     assert.doesNotMatch(kf(name), /clip-path|box-shadow/, name);
   }
@@ -65,4 +65,15 @@ test('styl: wejście kafelków i banera animuje tylko transform i opacity, bez c
   assert.doesNotMatch(css, /\.inner\.enter\{[^}]*animation/);
   // pauza animacji w trybie bezczynności bez selektora *:not(.enter *), który przy każdym wejściu przeliczał style całej sekcji
   assert.doesNotMatch(css, /\*:not\(\.enter \*\)/);
+});
+
+test('styl: na zakładkach kółko nie stoi w miejscu, a treść wchodzi razem z końcem wzrostu kafelka', () => {
+  const css = loadCard().run('AURA_CSS');
+  const popKf = css.match(/@keyframes pit-pop\{[^@]*?\}\}/)?.[0] || '';
+  // postój „28%,46%” w starym pit dawał wrażenie zatrzymania na kółku
+  assert.doesNotMatch(popKf, /\d+%,\d+%/);
+  assert.match(css, /:not\(\.enter-skip\)::before\{[^}]*animation:pit-pop \.65s/);
+  assert.match(css, /:not\(\.enter-skip\) > \*\{animation:emerge-in \.35s ease-out backwards;animation-delay:calc\(var\(--d\) \+ 200ms\)\}/);
+  // Ustawienia zachowują dawny rytm z kółkiem
+  assert.match(css, /\.settings-fold-body\.enter \.tile:not\(\.enter-skip\)::before\{top:52px;animation-name:pit;animation-duration:\.95s\}/);
 });

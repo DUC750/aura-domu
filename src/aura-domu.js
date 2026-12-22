@@ -1475,9 +1475,10 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .inner.enter :is(.block-head,.heat-top,.page-title,.intro):not(.enter-skip){animation:rise .5s ease both;animation-delay:calc(var(--i,0) * 55ms)}
 .entity{position:relative}
 .bin-row{position:relative}
-:is(.inner,.settings-fold-body).enter :is(.entity,.tile,.hour,.day,.bin-row):not(.enter-skip){--d:calc(var(--i,0) * 60ms + 100ms);animation:emerge .8s cubic-bezier(.2,.75,.25,1) backwards;animation-delay:var(--d)}
-:is(.inner,.settings-fold-body).enter :is(.entity,.tile,.hour,.day,.bin-row):not(.enter-skip)::before{content:'';position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;z-index:4;pointer-events:none;background:var(--concave);box-shadow:var(--sunken-sm),inset 0 0 0 1px color-mix(in srgb,var(--hot) 18%,transparent);animation:pit .95s cubic-bezier(.3,.7,.3,1) both;animation-delay:var(--d)}
-:is(.inner,.settings-fold-body).enter :is(.entity,.tile,.hour,.day,.bin-row):not(.enter-skip) > *{animation:emerge-in .5s ease-out backwards;animation-delay:calc(var(--d) + 520ms)}
+:is(.inner,.settings-fold-body).enter :is(.entity,.tile,.hour,.day,.bin-row):not(.enter-skip){--d:calc(var(--i,0) * 60ms + 100ms);animation:emerge .65s cubic-bezier(.2,.8,.25,1) backwards;animation-delay:var(--d)}
+:is(.inner,.settings-fold-body).enter :is(.entity,.tile,.hour,.day,.bin-row):not(.enter-skip)::before{content:'';position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;z-index:4;pointer-events:none;background:var(--concave);box-shadow:var(--sunken-sm),inset 0 0 0 1px color-mix(in srgb,var(--hot) 18%,transparent);animation:pit-pop .65s cubic-bezier(.3,.7,.3,1) both;animation-delay:var(--d)}
+/* treść wchodzi, gdy kafelek kończy rosnąć: bez przerwy, w której stał pusty z samym kółkiem */
+:is(.inner,.settings-fold-body).enter :is(.entity,.tile,.hour,.day,.bin-row):not(.enter-skip) > *{animation:emerge-in .35s ease-out backwards;animation-delay:calc(var(--d) + 200ms)}
 .inner.enter .room-strip{animation:rise .5s .35s ease both}
 /* tylko transform i opacity: liczy to karta graficzna, bez malowania kafelka co klatkę (clip-path malował go od nowa
    w każdej klatce i przy wielu kafelkach słabszy telefon gubił połowę klatek) */
@@ -1488,7 +1489,9 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 }
 /* Ustawienia: wysokie kafelki wyrastają z kółka przy górnej krawędzi (środek bywał poza ekranem) */
 .settings-fold-body.enter .tile:not(.enter-skip){animation-name:fold-emerge;animation-duration:.95s;animation-timing-function:cubic-bezier(.45,.05,.2,1)}
-.settings-fold-body.enter .tile:not(.enter-skip)::before{top:52px}
+/* Ustawienia zostają przy dawnym rytmie: kółko się zatrzymuje, kafelek odsłania się okręgiem, treść na końcu */
+.settings-fold-body.enter .tile:not(.enter-skip)::before{top:52px;animation-name:pit;animation-duration:.95s}
+.settings-fold-body.enter .tile:not(.enter-skip)>*{animation-duration:.5s;animation-delay:calc(var(--d) + 520ms)}
 .settings-fold-body.leave .tile{position:relative;animation:fold-sink .5s cubic-bezier(.5,0,.75,0) forwards;animation-delay:calc(var(--i,0) * 40ms)}
 .settings-fold-body.leave .tile::before{content:'';position:absolute;left:50%;top:52px;width:50px;height:50px;margin:-25px;border-radius:50%;z-index:4;pointer-events:none;background:var(--concave);box-shadow:var(--sunken-sm),inset 0 0 0 1px color-mix(in srgb,var(--hot) 18%,transparent);animation:pit-out .5s ease forwards;animation-delay:calc(var(--i,0) * 40ms)}
 .settings-fold-body.leave .tile>*{animation:fade-out .22s ease forwards;animation-delay:calc(var(--i,0) * 40ms)}
@@ -1497,6 +1500,8 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 @keyframes fade-out{to{opacity:0;transform:scale(.96)}}
 @keyframes fold-emerge{0%{clip-path:circle(0 at 50% 52px)}28%,46%{clip-path:circle(27px at 50% 52px)}100%{clip-path:circle(150% at 50% 52px)}}
 @keyframes pit{0%{transform:scale(0)}28%,46%{transform:scale(1);opacity:1}72%{transform:scale(2.6);opacity:0}100%{opacity:0}}
+/* kółko na zakładkach: jeden ruch bez postoju (wyskakuje i rozchodzi się, gdy kafelek rośnie) */
+@keyframes pit-pop{0%{transform:scale(.2);opacity:1}35%{transform:scale(1);opacity:1}100%{transform:scale(2.4);opacity:0}}
 @keyframes emerge-in{from{opacity:0;transform:translateY(5px) scale(.96)}}
 /* baner zakładki: też tylko transform i opacity (clip-path na dużym banerze kosztował najwięcej w każdej klatce) */
 @keyframes dimple{from{opacity:0;transform:scale(.9)}40%{opacity:1}}
@@ -12747,11 +12752,11 @@ class AuraDomu extends HTMLElement {
     section.classList.add('enter');
     this.enterSection = section;
     // Zastosuj najświeższy stan po animacji, bez ponownego tworzenia animowanych kafelków.
-    // ostatni kafelek: opóźnienie 100 ms + 60 ms na pozycję, kółko 950 ms, treść kończy się 1020 ms po starcie
+    // ostatni kafelek: opóźnienie 100 ms + 60 ms na pozycję, kafelek i kółko 650 ms, treść kończy się 550 ms po starcie
     this.enterTimer = setTimeout(()=>{
       this.stopSectionEnter();
       this.queue();
-    },Math.min(2200,100 + Math.min(Math.max(n - 1,0),16) * 60 + 1100));
+    },100 + Math.min(Math.max(n - 1,0),16) * 60 + 750);
   }
 
   // otwarta sekcja Ustawień: kafelki wyrastają z wklęsłego kółka jak na zakładkach (tylko po stuknięciu w nagłówek)
