@@ -1909,7 +1909,13 @@
     "GWC": "Schimbător geotermal",
     "Rekuperator nie przyjął polecenia.": "Recuperatorul nu a acceptat comanda.",
     "Główny termostat": "Termostat principal",
-    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Termostatul care pornește centrala. Cardul centralei, timpul de funcționare și cererile de căldură folosesc datele lui."
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Termostatul care pornește centrala. Cardul centralei, timpul de funcționare și cererile de căldură folosesc datele lui.",
+    "Kamera po dzwonku": "Cameră la sonerie",
+    "Po naciśnięciu dzwonka otwiera się podgląd kamery na żywo, na każdej zakładce. Okno zamyka się samo po 3 minutach.": "Când sună cineva la ușă se deschide imaginea live a camerei, pe orice filă. Fereastra se închide singură după 3 minute.",
+    "Kamera": "Cameră",
+    "Dodaj godziny": "Adaugă ore",
+    "Usuń godziny": "Elimină orele",
+    "Jak wszystkie: {r}": "Ca toate: {r}"
   },
   "demo": {
     "Sufit": "Plafonieră",

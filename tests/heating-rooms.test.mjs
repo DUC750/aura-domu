@@ -499,3 +499,73 @@ test('heating mode switches on the first tap and the note says what was set', as
   assert.doesNotMatch(body, /zweimal/);
   assert.ok(body.includes(c.heatPlan('comfort')[0].replace(/„|“/g, '')) || body.includes(c.heatPlan('comfort')[0]));
 });
+
+// #393: kilka przedziałów „Ciepło” na dobę (np. łazienka 6–8 i 17–20)
+test('#393: plan z dwoma przedziałami: Harmonogram dostaje oba bloki, kafelek i okno pokazują oba', async () => {
+  const c = cardWith(apartment('en'), {});
+  const {ws} = planHass(c);
+  c.hpOpen();
+  assert.match(c.hpDialog(), /data-act="hp-slot-add" data-room=""/);
+  c.hpSlotAdd();
+  assert.deepEqual(plain(c.hpDraft).from2, '17:00');
+  c.hpDraft.from = '06:00'; c.hpDraft.to = '08:00';
+  const dlg = c.hpDialog();
+  assert.match(dlg, /data-k="from2"[^>]*value="17:00"/); assert.match(dlg, /data-k="to2"[^>]*value="20:00"/);
+  assert.match(dlg, /data-act="hp-slot-del" data-room="" data-n="1"/);
+  assert.match(dlg, /Like all rooms: 06:00–08:00, 17:00–20:00/);
+  await c.hpSave(c.hpDraft);
+  const create = ws.find(m => m.type === 'schedule/create');
+  for (const d of ['monday','sunday']) assert.deepEqual(create[d], [{from:'06:00:00', to:'08:00:00'}, {from:'17:00:00', to:'20:00:00'}]);
+  assert.deepEqual([c.hpPrefs().from2, c.hpPrefs().to2], ['17:00', '20:00']);
+  c._hass.states['automation.aura_plan'] = {entity_id:'automation.aura_plan', state:'on', attributes:{id:'aura_domu_heating_plan'}};
+  c._hass.states['schedule.aura_heizplan'] = {entity_id:'schedule.aura_heizplan', state:'off', attributes:{}};
+  assert.match(c.hpTile(), /06:00–08:00, 17:00–20:00/);
+  // ponowne otwarcie wczytuje drugi przedział
+  c.hpOpen();
+  assert.deepEqual([c.hpDraft.from2, c.hpDraft.to2], ['17:00', '20:00']);
+});
+
+test('#393: nakładające się i przez północ przedziały są łączone, puste odrzucone, najwyżej trzy', () => {
+  const c = cardWith(apartment('en'), {});
+  assert.deepEqual(plain(c.hpPlanBlocks({from:'06:00', to:'09:00', from2:'08:00', to2:'10:00', from3:'22:00', to3:'06:30'})),
+    [{from:'00:00:00', to:'10:00:00'}, {from:'22:00:00', to:'24:00:00'}]);
+  assert.equal(c.hpValid({from:'06:00', to:'08:00', from2:'17:00', to2:'17:00'}), false);
+  assert.equal(c.hpValid({from:'06:00', to:'08:00', from2:'17:00', to2:'20:00'}), true);
+  // nieprawidłowe pola z kopii ustawień są pomijane
+  assert.deepEqual(plain(c.hpSlots({from:'06:00', to:'08:00', from2:'x', to2:5})), [['06:00','08:00']]);
+  planHass(c); c.hpOpen();
+  c.hpSlotAdd(); c.hpSlotAdd(); c.hpSlotAdd();
+  assert.deepEqual([c.hpDraft.from3, c.hpDraft.to3], ['12:00', '14:00']);
+  assert.doesNotMatch(c.hpDialog(), /hp-slot-add/);
+  // usunięcie drugiego przesuwa trzeci na jego miejsce
+  c.hpSlotDel('', 1);
+  assert.deepEqual([c.hpDraft.from2, c.hpDraft.to2, c.hpDraft.from3], ['12:00', '14:00', undefined]);
+});
+
+test('#393: pokój z własnymi godzinami może mieć kilka przedziałów (łazienka), zapis waliduje każdy', async () => {
+  const c = cardWith(apartment('en'), {});
+  const {ws} = planHass(c);
+  let n = 0;
+  c._hass.callWS = async msg => {
+    ws.push(plain(msg));
+    if (msg.type === 'schedule/create') { n += 1; return {id:`sch${n}`}; }
+    if (msg.type === 'config/entity_registry/list') return Array.from({length:n}, (_, i) => ({platform:'schedule', unique_id:`sch${i + 1}`, entity_id:`schedule.plan_${i + 1}`}));
+    return {};
+  };
+  let toast = '';
+  c.toast = t => { toast = t; };
+  c.hpOpen(); c.hpOwn('climate.schlaf');
+  const own = c.hpDraft.rooms['climate.schlaf'];
+  own.from = '06:00'; own.to = '08:00';
+  c.hpSlotAdd('climate.schlaf');
+  own.from2 = '17:00'; own.to2 = '17:00';
+  await c.hpSave(c.hpDraft);
+  assert.equal(ws.filter(m => m.type === 'schedule/create').length, 0);
+  assert.match(toast, /differ|różnić/);
+  own.to2 = '20:00';
+  await c.hpSave(c.hpDraft);
+  const creates = ws.filter(m => m.type === 'schedule/create');
+  assert.deepEqual(creates[0].monday, [{from:'06:00:00', to:'22:00:00'}]);
+  assert.deepEqual(creates[1].monday, [{from:'06:00:00', to:'08:00:00'}, {from:'17:00:00', to:'20:00:00'}]);
+  assert.deepEqual([c.hpRoomPrefs('climate.schlaf').from2, c.hpRoomPrefs('climate.schlaf').to2], ['17:00', '20:00']);
+});

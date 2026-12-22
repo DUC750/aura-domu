@@ -1908,7 +1908,13 @@
     "GWC": "Erdwärmetauscher",
     "Rekuperator nie przyjął polecenia.": "Die Lüftungsanlage hat den Befehl nicht angenommen.",
     "Główny termostat": "Hauptthermostat",
-    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Das Thermostat, das den Kessel einschaltet. Kesselkachel, Laufzeit und Wärmeanforderungen nutzen seine Daten."
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Das Thermostat, das den Kessel einschaltet. Kesselkachel, Laufzeit und Wärmeanforderungen nutzen seine Daten.",
+    "Kamera po dzwonku": "Kamera bei Türklingel",
+    "Po naciśnięciu dzwonka otwiera się podgląd kamery na żywo, na każdej zakładce. Okno zamyka się samo po 3 minutach.": "Wenn jemand klingelt, öffnet sich das Live-Bild der Kamera, auf jedem Tab. Das Fenster schließt sich nach 3 Minuten von selbst.",
+    "Kamera": "Kamera",
+    "Dodaj godziny": "Zeiten hinzufügen",
+    "Usuń godziny": "Zeiten entfernen",
+    "Jak wszystkie: {r}": "Wie alle Räume: {r}"
   },
   "demo": {
     "Sufit": "Deckenlicht",

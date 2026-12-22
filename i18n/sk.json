@@ -1912,7 +1912,13 @@
     "GWC": "Zemný výmenník",
     "Rekuperator nie przyjął polecenia.": "Rekuperácia neprijala príkaz.",
     "Główny termostat": "Hlavný termostat",
-    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Termostat, ktorý zapína kotol. Dlaždica kotla, doba chodu a požiadavky na teplo berú údaje z neho."
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Termostat, ktorý zapína kotol. Dlaždica kotla, doba chodu a požiadavky na teplo berú údaje z neho.",
+    "Kamera po dzwonku": "Kamera pri zvonení",
+    "Po naciśnięciu dzwonka otwiera się podgląd kamery na żywo, na każdej zakładce. Okno zamyka się samo po 3 minutach.": "Po stlačení zvončeka sa otvorí živý obraz z kamery, na každej karte. Okno sa samo zatvorí po 3 minútach.",
+    "Kamera": "Kamera",
+    "Dodaj godziny": "Pridať hodiny",
+    "Usuń godziny": "Odobrať hodiny",
+    "Jak wszystkie: {r}": "Ako všetky: {r}"
   },
   "demo": {
     "Sufit": "Stropné svetlo",

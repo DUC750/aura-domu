@@ -1908,7 +1908,13 @@
     "GWC": "Γεωθερμικός εναλλάκτης",
     "Rekuperator nie przyjął polecenia.": "Η μονάδα δεν δέχτηκε την εντολή.",
     "Główny termostat": "Κύριος θερμοστάτης",
-    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Ο θερμοστάτης που ανάβει τον λέβητα. Το πλακίδιο λέβητα, ο χρόνος λειτουργίας και οι κλήσεις θερμότητας χρησιμοποιούν τα δεδομένα του."
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Ο θερμοστάτης που ανάβει τον λέβητα. Το πλακίδιο λέβητα, ο χρόνος λειτουργίας και οι κλήσεις θερμότητας χρησιμοποιούν τα δεδομένα του.",
+    "Kamera po dzwonku": "Κάμερα στο κουδούνι",
+    "Po naciśnięciu dzwonka otwiera się podgląd kamery na żywo, na każdej zakładce. Okno zamyka się samo po 3 minutach.": "Όταν χτυπά το κουδούνι, ανοίγει η ζωντανή εικόνα της κάμερας σε κάθε καρτέλα. Το παράθυρο κλείνει μόνο του μετά από 3 λεπτά.",
+    "Kamera": "Κάμερα",
+    "Dodaj godziny": "Προσθήκη ωρών",
+    "Usuń godziny": "Αφαίρεση ωρών",
+    "Jak wszystkie: {r}": "Όπως όλα: {r}"
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

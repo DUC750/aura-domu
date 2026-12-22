@@ -1911,7 +1911,13 @@
     "GWC": "Грунтовый теплообменник",
     "Rekuperator nie przyjął polecenia.": "Рекуператор не принял команду.",
     "Główny termostat": "Главный термостат",
-    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Термостат, который включает котёл. Плитка котла, время работы и запросы тепла берут данные из него."
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Термостат, который включает котёл. Плитка котла, время работы и запросы тепла берут данные из него.",
+    "Kamera po dzwonku": "Камера при звонке",
+    "Po naciśnięciu dzwonka otwiera się podgląd kamery na żywo, na każdej zakładce. Okno zamyka się samo po 3 minutach.": "При нажатии дверного звонка открывается живое изображение с камеры, на любой вкладке. Окно закрывается само через 3 минуты.",
+    "Kamera": "Камера",
+    "Dodaj godziny": "Добавить часы",
+    "Usuń godziny": "Удалить часы",
+    "Jak wszystkie: {r}": "Как все: {r}"
   },
   "demo": {
     "Sufit": "Потолочный свет",

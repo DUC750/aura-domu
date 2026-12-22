@@ -1908,7 +1908,13 @@
     "GWC": "Jordvarmeveksler",
     "Rekuperator nie przyjął polecenia.": "Ventilationsanlægget accepterede ikke kommandoen.",
     "Główny termostat": "Hovedtermostat",
-    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Termostaten, der tænder kedlen. Kedelfeltet, driftstid og varmebehov bruger dens data."
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Termostaten, der tænder kedlen. Kedelfeltet, driftstid og varmebehov bruger dens data.",
+    "Kamera po dzwonku": "Kamera ved dørklokke",
+    "Po naciśnięciu dzwonka otwiera się podgląd kamery na żywo, na każdej zakładce. Okno zamyka się samo po 3 minutach.": "Når dørklokken trykkes, åbner kameraets livebillede på alle faner. Vinduet lukker af sig selv efter 3 minutter.",
+    "Kamera": "Kamera",
+    "Dodaj godziny": "Tilføj tider",
+    "Usuń godziny": "Fjern tider",
+    "Jak wszystkie: {r}": "Som alle rum: {r}"
   },
   "demo": {
     "Sufit": "Loftlys",

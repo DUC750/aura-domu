@@ -1908,7 +1908,13 @@
     "GWC": "Scambiatore geotermico",
     "Rekuperator nie przyjął polecenia.": "Il recuperatore non ha accettato il comando.",
     "Główny termostat": "Termostato principale",
-    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Il termostato che accende la caldaia. Il riquadro caldaia, il tempo di funzionamento e le richieste di calore usano i suoi dati."
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Il termostato che accende la caldaia. Il riquadro caldaia, il tempo di funzionamento e le richieste di calore usano i suoi dati.",
+    "Kamera po dzwonku": "Telecamera al campanello",
+    "Po naciśnięciu dzwonka otwiera się podgląd kamery na żywo, na każdej zakładce. Okno zamyka się samo po 3 minutach.": "Quando suona il campanello si apre la vista live della telecamera, in ogni scheda. La finestra si chiude da sola dopo 3 minuti.",
+    "Kamera": "Telecamera",
+    "Dodaj godziny": "Aggiungi orari",
+    "Usuń godziny": "Rimuovi orari",
+    "Jak wszystkie: {r}": "Come tutte: {r}"
   },
   "demo": {
     "Sufit": "Plafoniera",

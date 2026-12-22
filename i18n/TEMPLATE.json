@@ -21,6 +21,12 @@
     "NW"
   ],
   "strings": {
+    "Kamera po dzwonku": "Doorbell camera",
+    "Po naciśnięciu dzwonka otwiera się podgląd kamery na żywo, na każdej zakładce. Okno zamyka się samo po 3 minutach.": "When the doorbell is pressed, the live camera view opens on every tab. The window closes by itself after 3 minutes.",
+    "Kamera": "Camera",
+    "Dodaj godziny": "Add hours",
+    "Usuń godziny": "Remove hours",
+    "Jak wszystkie: {r}": "Like all rooms: {r}",
     "Główny termostat": "Main thermostat",
     "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "The thermostat that switches the boiler on. The boiler tile, run time and heat calls use its data.",
     "Rekuperator": "Ventilation unit",

@@ -1908,7 +1908,13 @@
     "GWC": "Permutador geotérmico",
     "Rekuperator nie przyjął polecenia.": "O recuperador não aceitou o comando.",
     "Główny termostat": "Termóstato principal",
-    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "O termóstato que liga a caldeira. O cartão da caldeira, o tempo de funcionamento e os pedidos de calor usam os seus dados."
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "O termóstato que liga a caldeira. O cartão da caldeira, o tempo de funcionamento e os pedidos de calor usam os seus dados.",
+    "Kamera po dzwonku": "Câmara ao tocar a campainha",
+    "Po naciśnięciu dzwonka otwiera się podgląd kamery na żywo, na każdej zakładce. Okno zamyka się samo po 3 minutach.": "Quando tocam à campainha abre a imagem em direto da câmara, em qualquer separador. A janela fecha sozinha após 3 minutos.",
+    "Kamera": "Câmara",
+    "Dodaj godziny": "Adicionar horas",
+    "Usuń godziny": "Remover horas",
+    "Jak wszystkie: {r}": "Como todas: {r}"
   },
   "demo": {
     "Sufit": "Luz do teto",

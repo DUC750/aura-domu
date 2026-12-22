@@ -1379,7 +1379,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .heat-foot .tile{min-height:130px;justify-content:flex-start}
 #heat-pump .ui-pref{min-width:0}.tile.heatpump{margin-top:17px;min-height:0}.heatpump .device-rows{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));column-gap:28px}.heatpump .device-rows .warn b{color:var(--warn)}.heatpump .device-rows .bad b{color:var(--bad)}
 .heat-foot.no-gas{grid-template-columns:1.6fr 1fr}.heat-foot.rooms-foot{grid-template-columns:1fr 1.6fr}.heat-foot.rooms-foot.no-gas{grid-template-columns:1fr}
-.heat-foot.custom{grid-template-columns:var(--foot)}.heat-foot.rooms-foot{grid-template-columns:1fr 1.6fr 1.2fr}.heat-foot.rooms-foot.no-gas{grid-template-columns:1.6fr 1.2fr}.plan-tile .card-body{gap:6px}.plan-tile .mini{align-self:flex-start;margin-top:6px}.heat-plan{margin-top:17px}.heat-plan .tile{min-height:0}.heat-plan .card-body{gap:6px}.heat-plan .mini{align-self:flex-start;margin-top:6px}.hp-form{display:grid;gap:12px;margin:8px 0 4px}.hp-times{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hp-rooms{display:grid;gap:10px}.hp-room{padding:10px 12px;border-radius:16px;background:var(--low);box-shadow:var(--sunken-sm)}.hp-room > small{color:var(--muted);font-size:12px}.hp-room .ac-row b{color:var(--ink)}
+.heat-foot.custom{grid-template-columns:var(--foot)}.heat-foot.rooms-foot{grid-template-columns:1fr 1.6fr 1.2fr}.heat-foot.rooms-foot.no-gas{grid-template-columns:1.6fr 1.2fr}.plan-tile .card-body{gap:6px}.plan-tile .mini{align-self:flex-start;margin-top:6px}.heat-plan{margin-top:17px}.heat-plan .tile{min-height:0}.heat-plan .card-body{gap:6px}.heat-plan .mini{align-self:flex-start;margin-top:6px}.hp-form{display:grid;gap:12px;margin:8px 0 4px}.hp-times{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hp-times+.hp-times{margin-top:8px}.hp-times:has(.hp-slot-del){grid-template-columns:1fr 1fr auto;align-items:end}.hp-slot-del{min-width:40px;justify-content:center}.hp-slot-add{justify-self:start;align-self:flex-start;margin-top:8px}.hp-rooms{display:grid;gap:10px}.hp-room{padding:10px 12px;border-radius:16px;background:var(--low);box-shadow:var(--sunken-sm)}.hp-room > small{color:var(--muted);font-size:12px}.hp-room .ac-row b{color:var(--ink)}
 .tile.heat-link{flex-direction:row;align-items:center;gap:12px;width:100%;min-height:0;margin-top:15px;padding:14px 18px;color:var(--ink);text-align:left;font-size:13.5px}.tile.heat-link svg{width:20px;height:20px;color:var(--hot);flex:none}.heat-link span:first-of-type{flex:1}.heat-link-go{color:var(--muted);font-size:18px}
 .preset.arm{outline:2px dashed var(--accent);outline-offset:2px}.person-ava{overflow:hidden;font-weight:600;font-size:14px;color:var(--accent)}.person-ava img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.entity[data-away=true] .person-ava{opacity:.55;filter:grayscale(1)}.rooms-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}.floor-sum{font-size:12px;color:var(--muted);font-weight:450}.tile.ac-tile{grid-column:span 2}.ac-panel{display:grid;gap:12px;width:100%;margin-top:4px}.ac-modes{display:flex;flex-wrap:wrap;gap:8px}.ac-modes .preset{padding:8px 12px;font-size:12.5px}.ac-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}.ac-step{display:flex;align-items:center;gap:8px}.ac-step b{min-width:104px;text-align:center;color:var(--ink);font-weight:550}.ac-step .round{width:32px;height:32px}.ac-presets{display:flex;flex-wrap:wrap;gap:6px}.ac-head{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}.overview[data-n='5'],.overview[data-n='6']{grid-template-columns:repeat(3,minmax(0,1fr))}.blind-art{width:100%;max-width:200px;margin:2px auto;align-self:center;color:var(--ink);user-select:none}.blind-casing{position:relative;z-index:2;height:12px;margin:0 2px;border-radius:6px;background:linear-gradient(180deg,color-mix(in srgb,var(--high) 85%,var(--base)),color-mix(in srgb,var(--ink) 10%,var(--low)));border:1px solid color-mix(in srgb,var(--ink) 18%,var(--edge));box-shadow:0 3px 6px color-mix(in srgb,var(--ink) 14%,transparent)}.blind-well{position:relative;height:86px;margin:-5px 10px 0;border-radius:0 0 13px 13px;background:var(--concave);box-shadow:inset 2.5px 3px 7px color-mix(in srgb,var(--ink) 18%,transparent),inset -2px -2px 5px color-mix(in srgb,var(--high) 65%,transparent);border:1px solid color-mix(in srgb,var(--ink) 18%,var(--edge));border-top:0;overflow:hidden}.blind-glass{position:absolute;inset:0;background:linear-gradient(170deg,color-mix(in srgb,#6a9ee0 26%,transparent),color-mix(in srgb,#6a9ee0 8%,transparent))}.blind-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 88%,color-mix(in srgb,var(--hot) 34%,transparent),transparent 72%);opacity:var(--open-glow,.4);transition:opacity .2s ease}.blind-well svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.blind-well .sheen{fill:color-mix(in srgb,var(--high) 58%,transparent)}.blind-well .horizon{stroke:color-mix(in srgb,var(--ink) 26%,transparent)}.blind-shutter{position:absolute;top:0;left:0;right:0;height:var(--drop,0%);background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 10%,var(--high)),color-mix(in srgb,var(--ink) 19%,var(--low)));box-shadow:0 4px 10px color-mix(in srgb,var(--ink) 22%,transparent);border-radius:0 0 9px 9px;border-bottom:1.5px solid color-mix(in srgb,var(--ink) 28%,var(--edge));overflow:hidden;transition:height .2s ease}.blind-slats{position:absolute;inset:4px 6px 8px;background:repeating-linear-gradient(180deg,color-mix(in srgb,var(--high) 35%,transparent) 0 4.5px,color-mix(in srgb,var(--ink) 28%,transparent) 4.5px 6px,transparent 6px 7.5px);opacity:.9}.blind-shutter.unsure .blind-slats{mask-image:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 10px);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 10px)}.tile.blind.moving .blind-slats{animation:pipe 1.2s linear infinite}.blind-bar{position:absolute;left:0;right:0;bottom:0;height:6px;border-radius:0 0 9px 9px;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 14%,var(--high)),color-mix(in srgb,var(--ink) 24%,var(--low)));border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}.blind-bead{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--drop,0%) + 3px);width:24px;height:4px;border-radius:99px;background:var(--hot);box-shadow:0 0 8px color-mix(in srgb,var(--hot) 55%,transparent)}.tile.blind:not(.active) .blind-bead{background:color-mix(in srgb,var(--ink) 45%,transparent);box-shadow:none}.blind-sill{position:relative;z-index:2;height:6px;margin:2px 4px 0;border-radius:99px;background:linear-gradient(180deg,color-mix(in srgb,var(--high) 85%,var(--base)),color-mix(in srgb,var(--ink) 12%,var(--low)));border:1px solid color-mix(in srgb,var(--ink) 18%,var(--edge));box-shadow:0 2px 5px color-mix(in srgb,var(--ink) 14%,transparent)}.blind-ctl{display:flex;align-items:center;gap:8px;width:100%}.air{display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:15px}.air-hero{justify-content:center;gap:8px}.air-hero .label{white-space:nowrap}.air-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--aq);box-shadow:0 0 0 5px color-mix(in srgb,var(--aq) 18%,transparent);margin-right:10px;vertical-align:middle}.air-rows{display:grid;gap:10px;align-content:center}.air-row{display:grid;grid-template-columns:64px 1fr 92px;align-items:center;gap:12px;font-size:12.5px}.air-row b{font-weight:550}.air-row small{color:var(--muted);text-align:right}.pollen .air-row{grid-template-columns:96px 1fr 132px}.air.solo{grid-template-columns:1fr}.pollen-hint{margin:0;font-size:13px;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}.air-bar{height:6px;border-radius:6px;background:var(--low);box-shadow:var(--sunken-sm);overflow:hidden}.air-bar i{display:block;height:100%;border-radius:inherit;background:var(--aq)}@media(max-width:700px){.air{grid-template-columns:1fr}}.blind-art .slat.unsure{stroke-dasharray:4 4}.tile.blind.off .blind-art{opacity:.4}.cover-pos{flex:1;min-width:0;height:36px;margin:0;padding:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;touch-action:pan-y;--fill:calc(var(--pos,50) * 1%)}
 .cover-pos::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--hot) var(--fill),transparent var(--fill)),var(--low);box-shadow:var(--sunken-sm)}
@@ -1919,6 +1919,7 @@ const signalScenes = `
 let LANG = 'pl';
 const EN = {
   // #388
+  'Kamera po dzwonku':'Doorbell camera','Po naciśnięciu dzwonka otwiera się podgląd kamery na żywo, na każdej zakładce. Okno zamyka się samo po 3 minutach.':'When the doorbell is pressed, the live camera view opens on every tab. The window closes by itself after 3 minutes.','Kamera':'Camera','Dodaj godziny':'Add hours','Usuń godziny':'Remove hours','Jak wszystkie: {r}':'Like all rooms: {r}',
   'Główny termostat':'Main thermostat','Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.':'The thermostat that switches the boiler on. The boiler tile, run time and heat calls use its data.',
   // #385: rekuperator
   'Rekuperator':'Ventilation unit','Tryb':'Mode','Bieg':'Fan speed','Nieobecność':'Away','Wolniej':'Slower','Szybciej':'Faster','Wymień filtr':'Replace the filter',
@@ -2565,6 +2566,10 @@ const DOORBELL_NOT = ['motion','person','people','human','vehicle','car','animal
 const criticalClasses = new Set(['moisture','smoke','gas','carbon_monoxide','safety','tamper']);
 // text fields in Settings: while one has focus, Settings are not redrawn (cursor stays where the user types)
 const SETTINGS_TYPING = 'textarea, input:not([type]), input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], [data-peak-field]';
+// #393: przedziały „Ciepło” planu ogrzewania (pierwszy i dwa dodatkowe)
+const HP_SLOTS = [['from','to'],['from2','to2'],['from3','to3']];
+// okno kamery po dzwonku zamyka się samo po tym czasie (strumień nie leci bez końca na panelu ściennym)
+const BELL_CAMERA_MS = 180000;
 const openingClasses = new Set(['door','window','opening','garage_door']);
 // drzwi AGD (pralka, ekspres) nie są drzwiami domu. Pewność daje integracja wyłącznie do AGD albo nazwa AGD razem z danymi
 // programu lub cyklu z tego samego urządzenia. W razie wątpliwości czujnik zostaje w Ochronie.
@@ -6243,7 +6248,7 @@ class AuraDomu extends HTMLElement {
       this.saveEnergyCostConfig(new FormData(ev.target));
     });
     this.root.addEventListener('change', ev => {
-      if (ev.target.matches('.hp-time') && /^\d\d:\d\d/.test(ev.target.value)) { const o = this.hpTarget(ev.target.dataset.room || ''); if (o) o[ev.target.dataset.k] = ev.target.value.slice(0,5); return; }
+      if (ev.target.matches('.hp-time') && /^\d\d:\d\d/.test(ev.target.value)) { const o = this.hpTarget(ev.target.dataset.room || ''); if (o && HP_SLOTS.flat().includes(ev.target.dataset.k)) o[ev.target.dataset.k] = ev.target.value.slice(0,5); return; }
       if (ev.target.matches('.voice-id')) { const o = this.voiceChoice(); if (o) this.setVoiceChoice({...o,v:ev.target.value.trim(),custom:true}); return; }
       if (ev.target.matches('.ed-name')) { const v = ev.target.value.trim(); this.editTilePresentation(ev.target.dataset.id,o=>{ if (v) o.name = v; else delete o.name; },true); return; }
       if (ev.target.matches('.prefs-file-in')) { void this.readPrefsFile(ev.target); return; }
@@ -6804,6 +6809,7 @@ class AuraDomu extends HTMLElement {
         ...this.pickerList(ents(r=>['sensor','binary_sensor','input_text','input_select'].includes(r.domain)),r=>available(r) ? this.stateText(r) : T('Brak odczytu'))]};
       if (id.startsWith('heat_pump_') && HP_KEYS.includes(id.slice(10))) return this.heatPumpOptions(id.slice(10));
       if (id === 'heat_source') return this.heatSourceOptions();
+      if (id === 'bell_camera') return this.bellCameraOptions();
       if (id === 'energy_tile') return {title:T('Duża liczba na kafelku Energia'),value:U.energy_tile || '',options:[['',T('Automatycznie')],
         ...this.pickerList(ents(r=>r.domain === 'sensor' && (r.attrs.device_class === 'power' || /^k?W$/i.test(String(r.attrs.unit_of_measurement || '')))),r=>available(r) ? format(r.state,r.attrs.unit_of_measurement || 'W') : T('Brak odczytu'))]};
       return null;
@@ -17173,6 +17179,34 @@ class AuraDomu extends HTMLElement {
     if (from === to) return [];
     return from < to ? [{from:t(from),to:t(to)}] : [{from:'00:00:00',to:t(to)},{from:t(from),to:'24:00:00'}];
   }
+  // #393: kilka przedziałów „Ciepło” na dobę (np. 6–8 i 17–20): pierwszy w from/to, kolejne w from2/to2 i from3/to3
+  // (pola ustawień pokoi muszą być proste). Pomocnik „Harmonogram” dostaje wszystkie bloki, nakładające się są łączone
+  hpSlots(o) { return HP_SLOTS.map(([f,t])=>[o?.[f],o?.[t]]).filter(([a,b])=>typeof a === 'string' && typeof b === 'string' && /^\d\d:\d\d$/.test(a) && /^\d\d:\d\d$/.test(b)); }
+  hpPlanBlocks(o) {
+    const list = this.hpSlots(o).flatMap(([a,b])=>this.hpBlocks(a,b)).sort((x,y)=>x.from < y.from ? -1 : x.from > y.from ? 1 : 0), out = [];
+    for (const b of list) { const last = out[out.length - 1]; if (last && b.from <= last.to) { if (b.to > last.to) last.to = b.to; } else out.push({...b}); }
+    return out;
+  }
+  hpValid(o) { const list = this.hpSlots(o); return list.length > 0 && list.every(([a,b])=>this.hpBlocks(a,b).length); }
+  hpRange(o) { return this.hpSlots(o).map(([a,b])=>`${a}–${b}`).join(', '); }
+  // dodatkowe przedziały (bez pierwszego) do kopiowania między szkicem a ustawieniami
+  hpExtra(o) { return Object.fromEntries(HP_SLOTS.slice(1).flat().filter(k=>typeof o?.[k] === 'string' && o[k]).map(k=>[k,o[k]])); }
+  hpSlotAdd(room = '') {
+    const o = this.hpTarget(room), n = o && HP_SLOTS.findIndex(([f])=>!o[f]);
+    if (!o || n == null || n < 1) return;
+    const [f,t] = HP_SLOTS[n];
+    o[f] = n === 1 ? '17:00' : '12:00'; o[t] = n === 1 ? '20:00' : '14:00';
+    this.hpRender();
+  }
+  hpSlotDel(room,n) {
+    const o = this.hpTarget(room);
+    if (!o || !(n >= 1 && n < HP_SLOTS.length)) return;
+    for (let i = n; i < HP_SLOTS.length; i++) {
+      const [f,t] = HP_SLOTS[i], next = HP_SLOTS[i + 1];
+      if (next && o[next[0]]) { o[f] = o[next[0]]; o[t] = o[next[1]]; } else { delete o[f]; delete o[t]; }
+    }
+    this.hpRender();
+  }
   // własne godziny pokoju: osobny klucz w ustawieniach (pola muszą być proste), id termostatu skrócone do limitu klucza
   hpKey(id) { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return id.length <= 60 ? `@hp:${id}` : `@hp:#${h.toString(36)}`; }
   hpRoomPrefs(id) { const v = this.roomPrefs(this.hpKey(id)); return isObj(v) && v.from && v.to ? v : null; }
@@ -17215,13 +17249,13 @@ class AuraDomu extends HTMLElement {
   }
   async hpSave(draft) {
     if (!this.hpAdmin() || this.hpBusy) return;
-    const plan = {from:draft.from,to:draft.to,tw:draft.tw,ts:draft.ts}, rooms = this.hpRoomList();
+    const plan = {from:draft.from,to:draft.to,...this.hpExtra(draft),tw:draft.tw,ts:draft.ts}, rooms = this.hpRoomList();
     const own = rooms.filter(r=>draft.rooms?.[r.id]).map(r=>({...r,plan:{...draft.rooms[r.id]}}));
-    if (![plan,...own.map(r=>r.plan)].every(x=>this.hpBlocks(x.from,x.to).length)) { this.toast(T('Godziny „od” i „do” muszą się różnić.')); return; }
+    if (![plan,...own.map(r=>r.plan)].every(x=>this.hpValid(x))) { this.toast(T('Godziny „od” i „do” muszą się różnić.')); return; }
     this.hpBusy = true; this.hpRender();
     try {
-      Object.assign(plan,await this.hpSchedulePut(this.hpPrefs(),T('Aura plan ogrzewania'),this.hpBlocks(plan.from,plan.to)));
-      for (const r of own) Object.assign(r.plan,await this.hpSchedulePut(this.hpRoomPrefs(r.id),`${T('Aura plan ogrzewania')} · ${r.name}`,this.hpBlocks(r.plan.from,r.plan.to)));
+      Object.assign(plan,await this.hpSchedulePut(this.hpPrefs(),T('Aura plan ogrzewania'),this.hpPlanBlocks(plan)));
+      for (const r of own) Object.assign(r.plan,await this.hpSchedulePut(this.hpRoomPrefs(r.id),`${T('Aura plan ogrzewania')} · ${r.name}`,this.hpPlanBlocks(r.plan)));
       // pokój wrócił do wspólnych godzin: jego pomocnik jest zbędny
       const gone = rooms.filter(r=>!draft.rooms?.[r.id] && this.hpRoomPrefs(r.id)?.sid);
       for (const r of gone) { try { await this._hass.callWS({type:'schedule/delete',schedule_id:this.hpRoomPrefs(r.id).sid}); } catch {} }
@@ -17274,11 +17308,11 @@ class AuraDomu extends HTMLElement {
         <p class="note-line">${escapeHTML(T('Np. w nocy oszczędnie, rano znów ciepło. Przełącza Home Assistant, także gdy panel jest zamknięty.'))}${admin ? '' : ` ${escapeHTML(T('Ustawić może tylko administrator HA.'))}`}</p>${act}</div></article>`);
     }
     const on = auto?.state === 'on', warm = sch?.state === 'on', next = this.hpTime(sch?.attributes?.next_event);
-    const range = hp.from && hp.to ? `${hp.from}–${hp.to}` : '';
+    const range = this.hpRange(hp);
     const what = hp.from ? T('{a}: Ciepło {w}°, poza tym Oszczędnie {s}°',{a:range,w:format(M.comfort.rooms),s:format(M.eco.rooms)}) : T('Ustawiony na innym koncie HA');
     const status = !on ? T('Wstrzymany') : warm ? (next ? T('Teraz Ciepło · od {t} Oszczędnie',{t:next}) : T('Teraz Ciepło')) : (next ? T('Teraz Oszczędnie · od {t} Ciepło',{t:next}) : T('Teraz Oszczędnie'));
     const own = this.hpRoomList().map(r=>({...r,o:this.hpRoomPrefs(r.id)})).filter(r=>r.o);
-    const ownLine = own.length ? `<small>${escapeHTML(T('Własne godziny: {r}',{r:own.map(r=>`${r.name} ${r.o.from}–${r.o.to}`).join(', ')}))}</small>` : '';
+    const ownLine = own.length ? `<small>${escapeHTML(T('Własne godziny: {r}',{r:own.map(r=>`${r.name} ${this.hpRange(r.o)}`).join('; ')}))}</small>` : '';
     const power = `<button class="toggle" data-act="hp-toggle" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Wstrzymaj plan' : 'Włącz plan'))}" ${this.pending.has('hp') ? 'disabled' : ''}>${icon('power')}</button>`;
     return wrap(`<article class="tile${on ? ' active' : ''}"><div class="ac-head">${head}${power}</div><div class="card-body">
       <span class="value">${escapeHTML(status)}</span><small>${escapeHTML(what)}</small>${ownLine}
@@ -17287,8 +17321,8 @@ class AuraDomu extends HTMLElement {
   hpRender() { if (this.editing?.type === 'heatplan') { delete this.signatures['.aura-dialog']; this.renderEditor(); } }
   hpOpen() {
     const hp = this.hpPrefs(), M = this.heatModesCfg();
-    const rooms = Object.fromEntries(this.hpRoomList().map(r=>{ const o = this.hpRoomPrefs(r.id); return [r.id,o ? {from:o.from,to:o.to,tw:Number(o.tw),ts:Number(o.ts)} : null]; }));
-    this.hpDraft = {from:hp.from || '06:00',to:hp.to || '22:00',tw:Number(hp.tw ?? M.comfort.rooms),ts:Number(hp.ts ?? M.eco.rooms),rooms};
+    const rooms = Object.fromEntries(this.hpRoomList().map(r=>{ const o = this.hpRoomPrefs(r.id); return [r.id,o ? {from:o.from,to:o.to,...this.hpExtra(o),tw:Number(o.tw),ts:Number(o.ts)} : null]; }));
+    this.hpDraft = {from:hp.from || '06:00',to:hp.to || '22:00',...(hp.from && hp.to ? this.hpExtra(hp) : {}),tw:Number(hp.tw ?? M.comfort.rooms),ts:Number(hp.ts ?? M.eco.rooms),rooms};
     this.openEditor({type:'heatplan'});
   }
   hpTarget(room) { const x = this.hpDraft; return !x ? null : room ? x.rooms?.[room] || null : x; }
@@ -17302,7 +17336,7 @@ class AuraDomu extends HTMLElement {
   hpOwn(room) {
     const x = this.hpDraft;
     if (!x || !(room in (x.rooms || {}))) return;
-    x.rooms[room] = x.rooms[room] ? null : {from:x.from,to:x.to,tw:x.tw,ts:x.ts};
+    x.rooms[room] = x.rooms[room] ? null : {from:x.from,to:x.to,...this.hpExtra(x),tw:x.tw,ts:x.ts};
     this.hpRender();
   }
   hpDialog() {
@@ -17311,11 +17345,14 @@ class AuraDomu extends HTMLElement {
     const unit = this.tempUnit(), rooms = this.hpRoomList();
     const step = (o,k,label,room = '') => `<div class="ac-row"><span>${escapeHTML(T(label))}</span><span class="ac-step"><button class="round" data-act="hp-step" data-k="${k}" data-room="${escapeHTML(room)}" data-d="-0.5" aria-label="${escapeHTML(T('Chłodniej'))}" ${busy}>−</button><b>${escapeHTML(format(o[k],unit))}</b><button class="round" data-act="hp-step" data-k="${k}" data-room="${escapeHTML(room)}" data-d="0.5" aria-label="${escapeHTML(T('Cieplej'))}" ${busy}>+</button></span></div>`;
     const time = (o,k,label,room = '') => `<label class="ed-label">${escapeHTML(T(label))}<input class="ed-input hp-time" type="time" data-k="${k}" data-room="${escapeHTML(room)}" value="${escapeHTML(o[k])}" ${busy}></label>`;
-    const fields = (o,room = '') => `<div class="hp-times">${time(o,'from','Ciepło od',room)}${time(o,'to','Oszczędnie od',room)}</div>${step(o,'tw','Ciepło',room)}${step(o,'ts','Oszczędnie',room)}`;
+    // #393: kolejne przedziały pod pierwszym, każdy z przyciskiem usuwania; najwyżej trzy na dobę
+    const slots = (o,room) => HP_SLOTS.map(([f,t],n)=>!n || o[f] ? `<div class="hp-times">${time(o,f,'Ciepło od',room)}${time(o,t,'Oszczędnie od',room)}${n ? `<button class="mini hp-slot-del" data-act="hp-slot-del" data-room="${escapeHTML(room)}" data-n="${n}" aria-label="${escapeHTML(T('Usuń godziny'))}" ${busy}>×</button>` : ''}</div>` : '').join('');
+    const more = (o,room) => HP_SLOTS.some(([f],n)=>n && !o[f]) ? `<button class="mini hp-slot-add" data-act="hp-slot-add" data-room="${escapeHTML(room)}" ${busy}>${icon('plus')}${T('Dodaj godziny')}</button>` : '';
+    const fields = (o,room = '') => `${slots(o,room)}${more(o,room)}${step(o,'tw','Ciepło',room)}${step(o,'ts','Oszczędnie',room)}`;
     const roomRows = rooms.map(r=>{
       const o = x.rooms?.[r.id];
       return `<div class="hp-room${o ? ' own' : ''}"><div class="ac-row"><b>${escapeHTML(r.name)}</b><button class="mini" data-act="hp-own" data-room="${escapeHTML(r.id)}" aria-pressed="${Boolean(o)}" ${busy}>${T(o ? 'Jak wszystkie' : 'Własne godziny')}</button></div>
-        ${o ? `<div class="hp-form">${fields(o,r.id)}</div>` : `<small>${escapeHTML(T('Jak wszystkie: {a}–{b}',{a:x.from,b:x.to}))}</small>`}</div>`;
+        ${o ? `<div class="hp-form">${fields(o,r.id)}</div>` : `<small>${escapeHTML(this.hpSlots(x).length > 1 ? T('Jak wszystkie: {r}',{r:this.hpRange(x)}) : T('Jak wszystkie: {a}–{b}',{a:x.from,b:x.to}))}</small>`}</div>`;
     }).join('');
     return `<h2>${T('Plan ogrzewania')}</h2><p class="ed-sub">${escapeHTML(T('Codziennie. Każdy pokój może mieć własne godziny.'))}</p>
       <p class="note-line">${T('Wszystkie pokoje')}</p><div class="hp-form">${fields(x)}</div>
@@ -18044,7 +18081,7 @@ class AuraDomu extends HTMLElement {
     const homeSec = `${homeTile}${assistTile}${noticeTile}${homeData}${peopleTile}${calsTile}${binsTile}${weatherTile}${roomTile}${this.homeTypeTile()}`;
     const heatingSec = `${this.heatSourceTile()}${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}`;
     const addSecurityAction = this.tabAvailable('security') ? '' : this.securityActionAddButton();
-    const devicesSec = `${devs}${addSecurityAction ? tile('shield','Ochrona',`<div class="device-actions">${addSecurityAction}</div>`) : ''}${this.sportTile()}`;
+    const devicesSec = `${devs}${this.bellCameraTile()}${addSecurityAction ? tile('shield','Ochrona',`<div class="device-actions">${addSecurityAction}</div>`) : ''}${this.sportTile()}`;
     const advancedSec = `${aura}${gen}<div class="settings-bottom">${dash}${ha}</div>`;
     const diagnostics = tile('settings','Diagnostyka konfiguracji',`<p class="note-line">${escapeHTML(T('Wyniki na podstawie danych widocznych dla tego konta.'))}</p>
       <input type="search" class="search setup-search" aria-label="${escapeHTML(T('Szukaj w diagnozie…'))}" placeholder="${escapeHTML(T('Szukaj w diagnozie…'))}">
@@ -19227,6 +19264,8 @@ class AuraDomu extends HTMLElement {
     if (act === 'hp-open') this.hpOpen();
     if (act === 'hp-step') this.hpStep(button.dataset.k,Number(button.dataset.d),button.dataset.room || '');
     if (act === 'hp-own') this.hpOwn(button.dataset.room);
+    if (act === 'hp-slot-add') this.hpSlotAdd(button.dataset.room || '');
+    if (act === 'hp-slot-del') this.hpSlotDel(button.dataset.room || '',Number(button.dataset.n));
     if (act === 'hp-save' && this.hpDraft) void this.hpSave(this.hpDraft);
     if (act === 'hp-delete') void this.hpDelete();
     if (act === 'hp-toggle') void this.hpToggle();
@@ -19796,6 +19835,57 @@ class AuraDomu extends HTMLElement {
     if (this.bellFor !== current) { this.bellFor = current; this.bellClass = Object.values(current).some(x=>x?.attributes?.device_class === 'doorbell'); }
     return !this.bellClass;
   }
+  // świeże naciśnięcie: encja `event` po restarcie HA wraca ze starym czasem zdarzenia, które nie otwiera już kamery
+  bellFresh(id,state) { const t = id.startsWith('event.') ? Date.parse(state?.state) : NaN; return !Number.isFinite(t) || Math.abs(Date.now() - t) < 120000; }
+  // kamera po dzwonku (`ui.bell_camera` z Ustawień): '' = automatycznie, 'off' = wyłączone, albo wybrana kamera
+  bellCameraFor(bellId) {
+    const own = this.uiPrefs().bell_camera;
+    if (own === 'off') return null;
+    if (typeof own === 'string' && own) { const row = this.row(own); return row?.domain === 'camera' ? row.id : null; }
+    return this.autoBellCamera(bellId);
+  }
+  // automatycznie: kamera powiązana z dzwonkiem na Ochronie (`ring`), kamera tego samego urządzenia
+  // (UniFi, Reolink, Ring, Nest), a w ostateczności jedyna kamera w pokoju dzwonka
+  autoBellCamera(bellId) {
+    if (!bellId) return null;
+    const reg = this._hass?.entities || {}, devs = this._hass?.devices || {};
+    const cams = this.getModel().rows.filter(r=>r.domain === 'camera' && !r.hidden && !/(^|_)(map|mapa|karte|lidar)(_|$)/.test(r.id.split('.')[1]));
+    const linked = listOf(this.securityConfig()?.cameras).find(c=>c?.ring === bellId && cams.some(r=>r.id === c.entity));
+    if (linked) return linked.entity;
+    const dev = reg[bellId]?.device_id, same = dev && cams.filter(r=>reg[r.id]?.device_id === dev);
+    if (same?.length) return [...same].sort((a,b)=>Number(!available(a)) - Number(!available(b)) || (a.id < b.id ? -1 : 1))[0].id;
+    const area = id => reg[id]?.area_id || devs[reg[id]?.device_id]?.area_id || null;
+    const where = area(bellId), here = where ? cams.filter(r=>area(r.id) === where) : [];
+    return here.length === 1 ? here[0].id : null;
+  }
+  // dzwonek: okno kamery na żywo na każdej zakładce; nie przerywa innego otwartego okna (edycja, szkic),
+  // zamyka się samo po BELL_CAMERA_MS, jeśli nadal pokazuje tę kamerę
+  openBellCamera(bellId) {
+    const cam = this.bellCameraFor(bellId), row = cam && this.row(cam);
+    if (!row || !this.devicePopup(row)) return false;
+    const dlg = this.$('.aura-dialog'), ed = this.editing;
+    if (dlg?.open && !(ed?.type === 'devpop' && this.row(ed.id)?.domain === 'camera')) return false;
+    if (!(dlg?.open && ed?.id === cam)) this.details(cam);
+    const at = this.bellCameraAt = Date.now();
+    clearTimeout(this.bellCameraTimer);
+    this.bellCameraTimer = setTimeout(()=>this.bellCameraClose(cam,at),BELL_CAMERA_MS);
+    return true;
+  }
+  bellCameraClose(cam,at) { const d = this.$('.aura-dialog'); if (this.bellCameraAt === at && d?.open && this.editing?.type === 'devpop' && this.editing.id === cam) d.close(); }
+  bellCameraOptions() {
+    const own = this.uiPrefs().bell_camera, cams = this.getModel().rows.filter(r=>r.domain === 'camera' && !r.hidden).sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b)));
+    const bells = this.getModel().rows.filter(r=>['binary_sensor','event'].includes(r.domain) && r.attrs.device_class === 'doorbell');
+    const auto = bells.map(r=>this.autoBellCamera(r.id)).find(Boolean), autoRow = auto && this.row(auto);
+    return {title:T('Kamera po dzwonku'),value:own === 'off' || cams.some(r=>r.id === own) ? own : '',
+      options:[['',autoRow ? `${T('Automatycznie')} (${this.labelFor(autoRow)})` : T('Automatycznie')],['off',T('Wyłączone')],...this.pickerList(cams,r=>this.displayText(r.roomName),false)]};
+  }
+  bellCameraTile() {
+    if (!this.getModel().rows.some(r=>r.domain === 'camera')) return '';
+    return `<article class="tile wide-tile" id="bell-camera"><span class="label">${icon('bell')}${T('Kamera po dzwonku')}</span><div class="card-body">
+      <p class="note-line">${T('Po naciśnięciu dzwonka otwiera się podgląd kamery na żywo, na każdej zakładce. Okno zamyka się samo po 3 minutach.')}</p>
+      <div class="cost-sensors"><div class="ui-pref"><p>${T('Kamera')}</p>${this.pickButton('ui','bell-camera-pick','bell_camera')}</div></div>
+      <p class="note-line">${T('Zapis: Twoje konto HA.')}</p></div></article>`;
+  }
 
   // rodzaj AGD, którego czujnikiem stanu jest ta encja (pokoje z automatu albo `devices` z YAML)
   applianceKindOf(id) {
@@ -19830,7 +19920,7 @@ class AuraDomu extends HTMLElement {
       const title = custom?.title || (doorbell ? T('Dzwonek do drzwi') : laundry ? laundryTitle : name);
       const details = priority ? T('Czujnik wykrył zdarzenie alarmowe') : doorbell ? T('Zarejestrowano naciśnięcie dzwonka') : laundry ? T('Program dobiegł końca') : `${name} · ${stl(state.state)}`;
       const kind = priority ? 'alert' : doorbell ? 'bell' : laundry || custom?.kind === 'laundry' ? 'laundry' : custom?.kind === 'energy' ? 'energy' : 'status';
-      next.push({title,text:custom?.text || details,at,priority,kind});
+      next.push({title,text:custom?.text || details,at,priority,kind,...(doorbell && !priority && this.bellFresh(id,state) ? {bell:id} : {})});
     }
     if (!next.length) return userAction;
     next.sort((a,b)=>b.at-a.at);
@@ -19838,6 +19928,9 @@ class AuraDomu extends HTMLElement {
     if (next.some(event=>event.priority)) this.closeRing();
     // dzwonek i alarm zamykają wygaszacz na każdej zakładce
     if (this.saverOn && next.some(event=>event.priority || event.kind === 'bell')) this.wake();
+    // dzwonek bez alarmu: podgląd kamery przy drzwiach
+    const bell = !next.some(event=>event.priority) && next.find(event=>event.bell);
+    if (bell) this.openBellCamera(bell.bell);
     if (this.ui.page === 'home') this.showEvent(next.find(event=>event.priority) || next[0]);
     return true;
   }

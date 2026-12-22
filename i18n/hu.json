@@ -1908,7 +1908,13 @@
     "GWC": "Talajhőcserélő",
     "Rekuperator nie przyjął polecenia.": "A szellőző nem fogadta el a parancsot.",
     "Główny termostat": "Fő termosztát",
-    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "A termosztát, amely bekapcsolja a kazánt. A kazán csempe, az üzemidő és a hőigények ennek adatait használják."
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "A termosztát, amely bekapcsolja a kazánt. A kazán csempe, az üzemidő és a hőigények ennek adatait használják.",
+    "Kamera po dzwonku": "Kamera csengetéskor",
+    "Po naciśnięciu dzwonka otwiera się podgląd kamery na żywo, na każdej zakładce. Okno zamyka się samo po 3 minutach.": "Csengetéskor megnyílik a kamera élő képe, minden lapon. Az ablak 3 perc után magától bezárul.",
+    "Kamera": "Kamera",
+    "Dodaj godziny": "Időszak hozzáadása",
+    "Usuń godziny": "Időszak törlése",
+    "Jak wszystkie: {r}": "Mint minden szoba: {r}"
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

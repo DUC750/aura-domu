@@ -1,0 +1,104 @@
+// Doorbell → live camera window (request from a user: "get the camera on the screen if someone hits the doorbell")
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {cardWith} from './harness.mjs';
+import {makeHass} from './fixtures.mjs';
+
+const house = ({bellCam = true, yardCams = 1} = {}) => makeHass({
+  language:'en',
+  areas:[{id:'hall', name:'Hall'}, {id:'yard', name:'Yard'}],
+  devices:[{id:'g4', area:'hall', name:'G4 Doorbell', manufacturer:'Ubiquiti', model:'UVC G4 Doorbell'},
+    {id:'cam1', area:'yard', name:'Yard camera', manufacturer:'Ubiquiti'}, {id:'cam2', area:'yard', name:'Drive camera', manufacturer:'Ubiquiti'}],
+  entities:[
+    {id:'event.g4_doorbell_doorbell', device:'g4', platform:'unifiprotect', state:'2026-12-21T10:00:00.000+00:00', name:'G4 Doorbell Doorbell', attrs:{device_class:'doorbell', event_type:'ring', event_types:['ring']}},
+    ...(bellCam ? [{id:'camera.g4_doorbell_high', device:'g4', platform:'unifiprotect', state:'idle', name:'G4 Doorbell High', attrs:{entity_picture:'/api/camera_proxy/camera.g4_doorbell_high?token=t'}},
+      {id:'camera.g4_doorbell_package', device:'g4', platform:'unifiprotect', state:'unavailable', name:'G4 Doorbell Package'}] : []),
+    ...(yardCams ? [{id:'camera.yard', device:'cam1', platform:'unifiprotect', state:'idle', name:'Yard', attrs:{entity_picture:'/api/camera_proxy/camera.yard?token=t'}}] : []),
+    ...(yardCams > 1 ? [{id:'camera.drive', device:'cam2', platform:'unifiprotect', state:'idle', name:'Drive', attrs:{entity_picture:'/api/camera_proxy/camera.drive?token=t'}}] : []),
+  ],
+});
+const withUi = (card, ui) => {
+  const base = card.prefs.bind(card);
+  card.prefs = () => { const p = base(); return {...p, ui:{...p.ui, ...ui}}; };
+  card.prefsCache = null;
+  return card;
+};
+// press the bell: a new event state, as Home Assistant sends it
+function ring(c, {dialog = null, editing = null, when = new Date().toISOString()} = {}) {
+  const opened = [];
+  c.details = id => opened.push(id);
+  c.queue = () => {}; c.showEvent = () => {};
+  c.editing = editing;
+  const $ = c.$.bind(c);
+  c.$ = sel => sel === '.aura-dialog' ? dialog : $(sel);
+  const before = c._hass.states, id = 'event.g4_doorbell_doorbell';
+  const after = {...before, [id]:{...before[id], state:when, last_changed:new Date().toISOString()}};
+  c.observeEvents(before, after);
+  clearTimeout(c.bellCameraTimer);
+  return opened;
+}
+
+test('doorbell press opens the camera of the doorbell device (the available stream)', () => {
+  const c = cardWith(house());
+  assert.equal(c.autoBellCamera('event.g4_doorbell_doorbell'), 'camera.g4_doorbell_high');
+  assert.deepEqual(ring(c), ['camera.g4_doorbell_high']);
+  assert.equal(c.events[0].bell, 'event.g4_doorbell_doorbell');
+});
+
+test('no camera on the doorbell device: the only camera in the same room, otherwise nothing', () => {
+  const hall = house({bellCam:false});
+  hall.entities['camera.yard'].area_id = 'hall';
+  assert.equal(cardWith(hall).autoBellCamera('event.g4_doorbell_doorbell'), 'camera.yard');
+  assert.deepEqual(ring(cardWith(house({bellCam:false}))), []);
+});
+
+test('Settings: "Off" turns it off, a chosen camera wins over the automatic one', () => {
+  assert.deepEqual(ring(withUi(cardWith(house()), {bell_camera:'off'})), []);
+  assert.deepEqual(ring(withUi(cardWith(house({yardCams:2})), {bell_camera:'camera.drive'})), ['camera.drive']);
+  // a removed camera does not open anything
+  assert.deepEqual(ring(withUi(cardWith(house()), {bell_camera:'camera.gone'})), []);
+});
+
+test('the doorbell never interrupts another open window, but replaces a camera window', () => {
+  assert.deepEqual(ring(cardWith(house()), {dialog:{open:true}, editing:{type:'special'}}), []);
+  assert.deepEqual(ring(cardWith(house({yardCams:1})), {dialog:{open:true}, editing:{type:'devpop', id:'camera.yard'}}), ['camera.g4_doorbell_high']);
+  // the same camera already open: nothing reopens
+  assert.deepEqual(ring(cardWith(house()), {dialog:{open:true}, editing:{type:'devpop', id:'camera.g4_doorbell_high'}}), []);
+});
+
+test('after an HA restart the old ring time of an event entity does not open the camera', () => {
+  assert.deepEqual(ring(cardWith(house()), {when:'2026-12-20T08:00:00.000+00:00'}), []);
+});
+
+test('popups off in YAML: no camera window', () => {
+  assert.deepEqual(ring(cardWith(house(), {popups:false})), []);
+});
+
+test('the window closes by itself after 3 minutes, only if it still shows that camera', () => {
+  const c = cardWith(house());
+  let closed = 0;
+  const dialog = {open:false, close() { closed++; }};
+  c.details = id => { dialog.open = true; c.editing = {type:'devpop', id}; };
+  const $ = c.$.bind(c);
+  c.$ = sel => sel === '.aura-dialog' ? dialog : $(sel);
+  assert.equal(c.openBellCamera('event.g4_doorbell_doorbell'), true);
+  clearTimeout(c.bellCameraTimer);
+  const at = c.bellCameraAt;
+  c.editing = {type:'special'}; c.bellCameraClose('camera.g4_doorbell_high', at); assert.equal(closed, 0);
+  c.editing = {type:'devpop', id:'camera.g4_doorbell_high'};
+  c.bellCameraClose('camera.g4_doorbell_high', at - 1); assert.equal(closed, 0, 'a newer ring restarted the 3 minutes');
+  c.bellCameraClose('camera.g4_doorbell_high', at); assert.equal(closed, 1);
+  assert.match(c.openBellCamera.toString() + '', /BELL_CAMERA_MS/);
+});
+
+test('Settings → Devices shows "Doorbell camera" with the automatic camera named', () => {
+  const c = cardWith(house());
+  const tile = c.bellCameraTile();
+  assert.match(tile, /Doorbell camera/);
+  assert.match(tile, /data-pick="bell_camera"|bell_camera/);
+  const opts = c.bellCameraOptions();
+  assert.equal(opts.value, '');
+  assert.match(opts.options[0][1], /Automatic \(G4 Doorbell High\)/);
+  assert.deepEqual(JSON.parse(JSON.stringify(opts.options[1])), ['off', 'Off']);
+  assert.equal(cardWith(makeHass({})).bellCameraTile(), '');
+});

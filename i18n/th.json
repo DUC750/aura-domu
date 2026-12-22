@@ -1908,7 +1908,13 @@
     "GWC": "ท่อแลกเปลี่ยนความร้อนใต้ดิน",
     "Rekuperator nie przyjął polecenia.": "เครื่องระบายอากาศไม่รับคำสั่ง",
     "Główny termostat": "เทอร์โมสตัตหลัก",
-    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "เทอร์โมสตัตที่สั่งเปิดหม้อต้ม ไทล์หม้อต้ม เวลาทำงาน และการเรียกความร้อนใช้ข้อมูลจากตัวนี้"
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "เทอร์โมสตัตที่สั่งเปิดหม้อต้ม ไทล์หม้อต้ม เวลาทำงาน และการเรียกความร้อนใช้ข้อมูลจากตัวนี้",
+    "Kamera po dzwonku": "กล้องเมื่อกดกริ่ง",
+    "Po naciśnięciu dzwonka otwiera się podgląd kamery na żywo, na każdej zakładce. Okno zamyka się samo po 3 minutach.": "เมื่อมีคนกดกริ่ง ภาพสดจากกล้องจะเปิดขึ้นในทุกแท็บ หน้าต่างจะปิดเองหลัง 3 นาที",
+    "Kamera": "กล้อง",
+    "Dodaj godziny": "เพิ่มช่วงเวลา",
+    "Usuń godziny": "ลบช่วงเวลา",
+    "Jak wszystkie: {r}": "เหมือนทุกห้อง: {r}"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

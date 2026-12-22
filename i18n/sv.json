@@ -1873,7 +1873,13 @@
     "GWC": "Markvärmeväxlare",
     "Rekuperator nie przyjął polecenia.": "Ventilationsaggregatet tog inte emot kommandot.",
     "Główny termostat": "Huvudtermostat",
-    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Termostaten som slår på pannan. Pannrutan, drifttid och värmebehov använder dess data."
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Termostaten som slår på pannan. Pannrutan, drifttid och värmebehov använder dess data.",
+    "Kamera po dzwonku": "Kamera vid dörrklocka",
+    "Po naciśnięciu dzwonka otwiera się podgląd kamery na żywo, na każdej zakładce. Okno zamyka się samo po 3 minutach.": "När någon ringer på öppnas kamerans livebild, på alla flikar. Fönstret stängs av sig självt efter 3 minuter.",
+    "Kamera": "Kamera",
+    "Dodaj godziny": "Lägg till tider",
+    "Usuń godziny": "Ta bort tider",
+    "Jak wszystkie: {r}": "Som alla rum: {r}"
   },
   "countries": {
     "Australia": "Australien",

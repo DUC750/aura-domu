@@ -1908,7 +1908,13 @@
     "GWC": "Aardwarmtewisselaar",
     "Rekuperator nie przyjął polecenia.": "De ventilatie-unit accepteerde het commando niet.",
     "Główny termostat": "Hoofdthermostaat",
-    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "De thermostaat die de ketel aanzet. De keteltegel, looptijd en warmtevragen gebruiken zijn gegevens."
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "De thermostaat die de ketel aanzet. De keteltegel, looptijd en warmtevragen gebruiken zijn gegevens.",
+    "Kamera po dzwonku": "Camera bij deurbel",
+    "Po naciśnięciu dzwonka otwiera się podgląd kamery na żywo, na każdej zakładce. Okno zamyka się samo po 3 minutach.": "Als er wordt aangebeld, opent het livebeeld van de camera, op elk tabblad. Het venster sluit vanzelf na 3 minuten.",
+    "Kamera": "Camera",
+    "Dodaj godziny": "Tijden toevoegen",
+    "Usuń godziny": "Tijden verwijderen",
+    "Jak wszystkie: {r}": "Zoals alle kamers: {r}"
   },
   "demo": {
     "Sufit": "Plafondlamp",

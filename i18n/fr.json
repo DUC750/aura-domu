@@ -1908,7 +1908,13 @@
     "GWC": "Puits canadien",
     "Rekuperator nie przyjął polecenia.": "La VMC n’a pas accepté la commande.",
     "Główny termostat": "Thermostat principal",
-    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Le thermostat qui allume la chaudière. La tuile chaudière, la durée de fonctionnement et les demandes de chaleur utilisent ses données."
+    "Termostat, który włącza kocioł. Kafelek kotła, czas pracy i wezwania ciepła biorą dane z niego.": "Le thermostat qui allume la chaudière. La tuile chaudière, la durée de fonctionnement et les demandes de chaleur utilisent ses données.",
+    "Kamera po dzwonku": "Caméra à la sonnette",
+    "Po naciśnięciu dzwonka otwiera się podgląd kamery na żywo, na każdej zakładce. Okno zamyka się samo po 3 minutach.": "Quand on sonne, la vue en direct de la caméra s’ouvre, sur chaque onglet. La fenêtre se ferme toute seule après 3 minutes.",
+    "Kamera": "Caméra",
+    "Dodaj godziny": "Ajouter des horaires",
+    "Usuń godziny": "Supprimer les horaires",
+    "Jak wszystkie: {r}": "Comme toutes : {r}"
   },
   "demo": {
     "Sufit": "Plafonnier",
