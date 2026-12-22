@@ -666,6 +666,10 @@
       "gate-garage-icons.test.mjs",
       "i18n.test.mjs",
       "language-assets.test.mjs"
+    ],
+    "0.19.101 bundled font #397, heating plan weekdays #393, manual edits in the Schedule helper": [
+      "local-font-397.test.mjs",
+      "heating-rooms.test.mjs"
     ]
   },
   "translationKeys": [
@@ -889,6 +893,9 @@
     "Dzisiejszy ruch z kamer",
     "Falownik wyłącza się w nocy",
     "Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.",
-    "wszystkie wył."
+    "wszystkie wył.",
+    "Wybierz dni tygodnia.",
+    "Ciepło będzie: {r}.",
+    "Godziny w Harmonogramie ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany."
   ]
 }

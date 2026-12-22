@@ -282,16 +282,41 @@ test('dom z kotłem: tryby Komfort/Eco/Boost jak w oryginale, bez „Wszystkie p
 });
 
 // plan ogrzewania: Aura zapisuje w HA pomocnika „Harmonogram” i automatyzację, które przełączają termostaty bez panelu
-function planHass(c, admin = true) {
-  // stored: automatyzacja zapisana w HA (GET zwraca ją razem z id, jak edytor HA; brak = 404)
-  const ws = [], api = [], ha = {stored:null, reads:0};
-  c._hass.user = {is_admin:admin};
-  c._hass.callWS = async msg => {
-    ws.push(plain(msg));
-    if (msg.type === 'schedule/create') return {id:'sch1', name:msg.name};
-    if (msg.type === 'config/entity_registry/list') return [{platform:'schedule', unique_id:'sch1', entity_id:'schedule.aura_heizplan'}];
+const HA_DAYS = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday'];
+// pomocnik „Harmonogram” jak w HA 2026.12: zapis odrzuca bloki puste i nakładające się, koniec doby to 24:00:00, lista oddaje to, co zapisane
+function haSchedules(log) {
+  const items = new Map(), names = {};
+  const store = (id, msg) => {
+    const item = {...items.get(id), id, name:msg.name, icon:msg.icon};
+    for (const d of HA_DAYS) {
+      if (!msg[d]) continue;
+      const list = [...msg[d]].sort((a, b) => a.from < b.from ? -1 : 1);
+      list.forEach((b, i) => {
+        for (const t of [b.from, b.to]) if (!/^([01]\d|2[0-3]):[0-5]\d:[0-5]\d$|^24:00:00$/.test(t)) throw {code:'invalid_format', message:t};
+        if (b.from >= b.to) throw {code:'invalid_format', message:'Invalid time range'};
+        if (i && list[i - 1].to > b.from) throw {code:'invalid_format', message:'Overlapping times'};
+      });
+      item[d] = list;
+    }
+    items.set(id, item);
+    return item;
+  };
+  const call = async msg => {
+    if (msg.type === 'schedule/list') return structuredClone([...items.values()]);
+    log.push(plain(msg));
+    if (msg.type === 'schedule/create') { const id = `sch${items.size + 1}`; names[id] = items.size ? `schedule.aura_heizplan_${items.size + 1}` : 'schedule.aura_heizplan'; return store(id, plain(msg)); }
+    if (msg.type === 'schedule/update') { if (!items.has(msg.schedule_id)) throw {code:'not_found'}; return store(msg.schedule_id, plain(msg)); }
+    if (msg.type === 'schedule/delete') { if (!items.delete(msg.schedule_id)) throw {code:'not_found'}; return null; }
+    if (msg.type === 'config/entity_registry/list') return Object.entries(names).map(([unique_id, entity_id]) => ({platform:'schedule', unique_id, entity_id}));
     return {};
   };
+  return {items, call};
+}
+function planHass(c, admin = true) {
+  // stored: automatyzacja zapisana w HA (GET zwraca ją razem z id, jak edytor HA; brak = 404)
+  const ws = [], api = [], ha = {stored:null, reads:0}, {items, call} = haSchedules(ws);
+  c._hass.user = {is_admin:admin};
+  c._hass.callWS = call;
   c._hass.callApi = async (method, path, body) => {
     if (method === 'GET') { ha.reads++; if (ha.stored) return structuredClone(ha.stored); throw {status_code:404, error:'Response error: 404'}; }
     api.push([method, path, plain(body ?? null)]);
@@ -299,7 +324,7 @@ function planHass(c, admin = true) {
     return {result:'ok'};
   };
   c.toast = () => {}; c.queue = () => {}; c.$ = () => null; c.openEditor = () => {};
-  return {ws, api, ha};
+  return {ws, api, ha, items};
 }
 
 test('plan ogrzewania: bez planu kafelek zaprasza do ustawienia (tylko administrator), w domu i w mieszkaniu', () => {
@@ -337,7 +362,8 @@ test('plan ogrzewania: zapis tworzy Harmonogram (codziennie 6:00–22:00) i auto
   assert.deepEqual(warm.sequence.map(a => [a.action, a.target.entity_id, a.data.temperature]), [['climate.set_temperature', ['climate.schlaf','climate.wohn'], 21.5]]);
   assert.deepEqual(save.conditions, [{condition:'trigger', id:'p0'}]);
   assert.deepEqual(save.sequence.map(a => [a.action, a.target.entity_id, a.data.temperature]), [['climate.set_temperature', ['climate.schlaf','climate.wohn'], 17.5]]);
-  const {fp, ...hp} = plain(c.hpPrefs());
+  const {fp, sn, ...hp} = plain(c.hpPrefs());
+  assert.equal(sn, 'Aura Heizplan');
   assert.match(fp, /^[0-9a-z]+-[0-9a-z]+$/);
   assert.deepEqual(hp, {from:'06:30', to:'22:00', tw:21.5, ts:17.5, sid:'sch1', eid:'schedule.aura_heizplan', ids:'climate.schlaf,climate.wohn'});
   assert.deepEqual(plain(c.hpDraft), null);
@@ -354,8 +380,8 @@ test('plan ogrzewania: zapis tworzy Harmonogram (codziennie 6:00–22:00) i auto
 test('plan ogrzewania: okres przez północ to dwa bloki, równe godziny odrzucone, kafelek pokazuje stan i następną zmianę', async () => {
   const c = cardWith(apartment('de'), {});
   const {ws} = planHass(c);
-  assert.deepEqual(plain(c.hpBlocks('22:00','06:00')), [{from:'00:00:00', to:'06:00:00'}, {from:'22:00:00', to:'24:00:00'}]);
-  assert.deepEqual(plain(c.hpBlocks('07:00','07:00')), []);
+  for (const day of plain(c.hpWeek({from:'22:00', to:'06:00'}))) assert.deepEqual(day, [{from:'00:00:00', to:'06:00:00'}, {from:'22:00:00', to:'24:00:00'}]);
+  assert.deepEqual(plain(c.hpWeek({from:'07:00', to:'07:00'}))[0], []);
   await c.hpSave({from:'07:00', to:'07:00', tw:21, ts:18});
   assert.equal(ws.length, 0);
   // stan z HA: automatyzacja włączona, Harmonogram wyłączony → teraz Sparen, następna zmiana z next_event
@@ -397,13 +423,6 @@ test('plan ogrzewania: nowy termostat dopisywany do automatyzacji, usuwanie czy�
 test('plan ogrzewania: własne godziny pokoju = osobny Harmonogram i własna gałąź w tej samej automatyzacji', async () => {
   const c = cardWith(apartment('de'), {});
   const {ws, api} = planHass(c);
-  let n = 0;
-  c._hass.callWS = async msg => {
-    ws.push(plain(msg));
-    if (msg.type === 'schedule/create') { n += 1; return {id:`sch${n}`}; }
-    if (msg.type === 'config/entity_registry/list') return Array.from({length:n}, (_, i) => ({platform:'schedule', unique_id:`sch${i + 1}`, entity_id:i ? `schedule.aura_heizplan_${i + 1}` : 'schedule.aura_heizplan'}));
-    return {};
-  };
   c.hpOpen();
   c.hpOwn('climate.schlaf');
   assert.deepEqual(plain(c.hpDraft.rooms['climate.schlaf']), {from:'06:00', to:'22:00', tw:21, ts:18});
@@ -532,33 +551,26 @@ test('#393: plan z dwoma przedziałami: Harmonogram dostaje oba bloki, kafelek i
   assert.deepEqual([c.hpDraft.from2, c.hpDraft.to2], ['17:00', '20:00']);
 });
 
-test('#393: nakładające się i przez północ przedziały są łączone, puste odrzucone, najwyżej trzy', () => {
+test('#393: nakładające się i przez północ przedziały są łączone, puste odrzucone, najwyżej siedem', () => {
   const c = cardWith(apartment('en'), {});
-  assert.deepEqual(plain(c.hpPlanBlocks({from:'06:00', to:'09:00', from2:'08:00', to2:'10:00', from3:'22:00', to3:'06:30'})),
+  assert.deepEqual(plain(c.hpWeek({from:'06:00', to:'09:00', from2:'08:00', to2:'10:00', from3:'22:00', to3:'06:30'})[2]),
     [{from:'00:00:00', to:'10:00:00'}, {from:'22:00:00', to:'24:00:00'}]);
   assert.equal(c.hpValid({from:'06:00', to:'08:00', from2:'17:00', to2:'17:00'}), false);
   assert.equal(c.hpValid({from:'06:00', to:'08:00', from2:'17:00', to2:'20:00'}), true);
   // nieprawidłowe pola z kopii ustawień są pomijane
   assert.deepEqual(plain(c.hpSlots({from:'06:00', to:'08:00', from2:'x', to2:5})), [['06:00','08:00']]);
   planHass(c); c.hpOpen();
-  c.hpSlotAdd(); c.hpSlotAdd(); c.hpSlotAdd();
-  assert.deepEqual([c.hpDraft.from3, c.hpDraft.to3], ['12:00', '14:00']);
+  for (let i = 0; i < 9; i++) c.hpSlotAdd();
+  assert.deepEqual([c.hpDraft.from7, c.hpDraft.to7, c.hpDraft.from8], ['12:00', '14:00', undefined]);
   assert.doesNotMatch(c.hpDialog(), /hp-slot-add/);
   // usunięcie drugiego przesuwa trzeci na jego miejsce
   c.hpSlotDel('', 1);
-  assert.deepEqual([c.hpDraft.from2, c.hpDraft.to2, c.hpDraft.from3], ['12:00', '14:00', undefined]);
+  assert.deepEqual([c.hpDraft.from2, c.hpDraft.to2, c.hpDraft.from7], ['12:00', '14:00', undefined]);
 });
 
 test('#393: pokój z własnymi godzinami może mieć kilka przedziałów (łazienka), zapis waliduje każdy', async () => {
   const c = cardWith(apartment('en'), {});
   const {ws} = planHass(c);
-  let n = 0;
-  c._hass.callWS = async msg => {
-    ws.push(plain(msg));
-    if (msg.type === 'schedule/create') { n += 1; return {id:`sch${n}`}; }
-    if (msg.type === 'config/entity_registry/list') return Array.from({length:n}, (_, i) => ({platform:'schedule', unique_id:`sch${i + 1}`, entity_id:`schedule.plan_${i + 1}`}));
-    return {};
-  };
   let toast = '';
   c.toast = t => { toast = t; };
   c.hpOpen(); c.hpOwn('climate.schlaf');
@@ -645,7 +657,7 @@ test('#396: błędy HA są widoczne i niczego nie kasują po drodze', async () =
   c.hpOpen(); await c.hpSave(c.hpDraft); await c.hpDelete();
   assert.equal(writes, 0); assert.equal(ws.length, 0);
   // Harmonogram usunięty wcześniej ręcznie nie blokuje usunięcia planu
-  c._hass.callApi = ok; c._hass.callWS = async () => { throw {code:'not_found'}; };
+  c._hass.callApi = ok; c._hass.callWS = async m => { if (m.type === 'schedule/list') return []; throw {code:'not_found'}; };
   await c.hpDelete();
   assert.deepEqual(plain(c.hpPrefs()), {});
 });
@@ -666,4 +678,226 @@ test('#400: domyślne „Dodaj godziny” od razu mówi, że godziny się łącz
   assert.equal(c.hpRange({from:'00:00', to:'12:00', from2:'12:00', to2:'00:00'}), '00:00–24:00');
   await c.hpSave({from:'17:00', to:'00:00', tw:21, ts:18});
   assert.deepEqual(ws.find(m => m.type === 'schedule/create').monday, [{from:'17:00:00', to:'24:00:00'}]);
+});
+
+// ---------- #393: dni tygodnia ----------
+const weekend = {from:'17:00', to:'00:00', days:'5', from2:'00:00', to2:'00:00', days2:'6', from3:'00:00', to3:'12:00', days3:'7'};
+const block = (from, to) => ({from:`${from}:00`, to:`${to}:00`});
+const later = () => new Promise(r => setTimeout(r, 0));
+
+test('#393: od piątku 17:00 do niedzieli 12:00: HA dostaje trzy różne dni, kafelek i okno pokazują jeden okres', async () => {
+  const c = cardWith(apartment('en'), {}), {ws} = planHass(c);
+  c.hpOpen(); Object.assign(c.hpDraft, weekend);
+  assert.match(c.hpDialog(), /Warm will be: Fri 17:00 – Sun 12:00\.|These hours join together\. Warm will be: Fri 17:00 – Sun 12:00\./);
+  await c.hpSave(c.hpDraft);
+  const create = ws.find(m => m.type === 'schedule/create');
+  assert.deepEqual(HA_DAYS.map(d => create[d]), [[], [], [], [], [block('17:00','24:00')], [block('00:00','24:00')], [block('00:00','12:00')]]);
+  c._hass.states['automation.plan'] = {entity_id:'automation.plan', state:'on', attributes:{id:'aura_domu_heating_plan'}};
+  c._hass.states['schedule.aura_heizplan'] = {entity_id:'schedule.aura_heizplan', state:'off', attributes:{}};
+  c.invalidate?.();
+  assert.match(c.hpTile(), /Fri 17:00 – Sun 12:00: Warm/);
+  // zapis i ponowne otwarcie niczego nie gubią
+  c.hpOpen();
+  for (const [k, v] of Object.entries(weekend)) assert.equal(c.hpDraft[k], v, k);
+  assert.deepEqual(plain(c.hpWeek(c.hpDraft)), HA_DAYS.map(d => create[d]));
+});
+
+test('#393: okres przez północ przechodzi na następny dzień, z niedzieli na poniedziałek', () => {
+  const c = cardWith(apartment('en'), {});
+  const week = o => plain(c.hpWeek(o));
+  assert.deepEqual(week({from:'22:00', to:'06:00', days:'5'}), [[], [], [], [], [block('22:00','24:00')], [block('00:00','06:00')], []]);
+  assert.deepEqual(week({from:'22:00', to:'06:00', days:'7'}), [[block('00:00','06:00')], [], [], [], [], [], [block('22:00','24:00')]]);
+  assert.equal(c.hpRange({from:'22:00', to:'06:00', days:'7'}), 'Sun 22:00–06:00');
+  assert.equal(c.hpRange({from:'17:00', to:'00:00', days:'7', from2:'00:00', to2:'09:00', days2:'1'}), 'Sun 17:00–09:00');
+  assert.equal(c.hpRange({from:'06:00', to:'08:00', days:'12345', from2:'17:00', to2:'22:00', days2:'12345', from3:'08:00', to3:'23:00', days3:'67'}), 'Mon–Fri 06:00–08:00, 17:00–22:00; Sat, Sun 08:00–23:00');
+  assert.equal(c.hpRange({from:'06:00', to:'08:00', from2:'17:00', to2:'22:00', days2:'5'}), 'Mon–Sun 06:00–08:00; Fri 17:00–22:00');
+  assert.equal(c.hpRange({from:'00:00', to:'00:00', days:'67'}), 'Sat, Sun 00:00–24:00');
+  assert.equal(c.hpRange({from:'00:00', to:'00:00'}), '00:00–24:00');
+  // dokładnie doba od 17:00 do 17:00
+  assert.equal(c.hpRange({from:'17:00', to:'00:00', days:'5', from2:'00:00', to2:'17:00', days2:'6'}), 'Fri 17:00 – Sat 17:00');
+});
+
+test('#393: każdy plan daje bloki, które HA przyjmie, a zapis minut zgadza się z wybranymi okresami', async () => {
+  const c = cardWith(apartment('en'), {}), log = [], {call, items} = haSchedules(log);
+  let seed = 7; const rnd = n => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) % n;
+  const clock = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  for (let k = 0; k < 300; k++) {
+    const o = {}, warm = new Set();
+    for (let n = 1; n <= 1 + rnd(7); n++) {
+      const a = rnd(48) * 30, b = rnd(48) * 30, days = [1,2,3,4,5,6,7].filter(() => rnd(2)).join('') || '3', x = n > 1 ? n : '';
+      if (a === b && a) continue;
+      Object.assign(o, {[`from${x}`]:clock(a), [`to${x}`]:clock(b), [`days${x}`]:days});
+      const len = a === b ? 1440 : (b - a + 1440) % 1440;
+      for (const d of days) for (let m = 0; m < len; m += 30) warm.add(((Number(d) - 1) * 1440 + a + m) % 10080);
+    }
+    const week = plain(c.hpWeek(o)), item = await call({type:'schedule/create', name:'x', ...Object.fromEntries(HA_DAYS.map((d, i) => [d, week[i]]))});
+    const got = new Set(), min = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+    HA_DAYS.forEach((d, i) => item[d].forEach(b => { for (let m = min(b.from); m < min(b.to); m += 30) got.add(i * 1440 + m); }));
+    assert.deepEqual([...got].sort(), [...warm].sort(), JSON.stringify(o));
+  }
+  assert.equal(items.size, 300);
+});
+
+test('#393: okno: dni i cały dzień przy każdym okresie, też w pokoju; bez dni nie da się zapisać', async () => {
+  const c = cardWith(apartment('en'), {}), {ws, items} = planHass(c);
+  let toast = ''; c.toast = t => { toast = t; };
+  c.hpOpen();
+  assert.equal([...c.hpDialog().matchAll(/data-act="hp-day"[^>]*aria-pressed="true"/g)].length, 7);
+  assert.equal(c.hpDraft.days, undefined);
+  for (const d of [5, 6]) c.hpDay('', 0, d);
+  assert.equal(c.hpDraft.days, '12345');
+  assert.match(c.hpDialog(), /Warm will be: Mon–Fri 06:00–22:00\./);
+  c.hpDay('', 0, 6); c.hpDay('', 0, 5);
+  assert.equal(c.hpDraft.days, undefined); // wszystkie dni = plan jak dotąd
+  assert.doesNotMatch(c.hpDialog(), /Warm will be/);
+  c.hpDraft.from = '07:00';
+  c.hpAllDay('', 0);
+  assert.deepEqual([c.hpDraft.from, c.hpDraft.to], ['00:00', '00:00']);
+  assert.doesNotMatch(c.hpDialog(), /class="ed-input hp-time"/);
+  c.hpAllDay('', 0);
+  assert.deepEqual([c.hpDraft.from, c.hpDraft.to], ['07:00', '22:00']);
+  // pokój startuje od wspólnych dni, potem ma własne
+  c.hpDay('', 0, 6);
+  c.hpOwn('climate.schlaf');
+  assert.equal(c.hpDraft.rooms['climate.schlaf'].days, '123456');
+  for (const d of [0, 1, 2, 3, 4, 5]) c.hpDay('climate.schlaf', 0, d);
+  assert.match(c.hpDialog(), /Choose the days of the week/);
+  await c.hpSave(c.hpDraft);
+  assert.equal(ws.length, 0); assert.match(toast, /Choose the days/);
+  c.hpDay('climate.schlaf', 0, 6);
+  await c.hpSave(c.hpDraft);
+  assert.deepEqual([items.get('sch1').sunday, items.get('sch1').saturday.length, items.get('sch2').sunday.length, items.get('sch2').monday], [[], 1, 1, []]);
+  // to samo dla wspólnego planu bez dni
+  c.hpOpen(); c.hpDraft.days = ''; toast = '';
+  const before = ws.length;
+  await c.hpSave(c.hpDraft);
+  assert.equal(ws.length, before); assert.match(toast, /Choose the days/);
+});
+
+test('#393: usunięcie okresu przesuwa też jego dni', () => {
+  const c = cardWith(apartment('en'), {});
+  planHass(c); c.hpOpen(); Object.assign(c.hpDraft, weekend);
+  c.hpSlotDel('', 1);
+  assert.deepEqual([c.hpDraft.from2, c.hpDraft.to2, c.hpDraft.days2, c.hpDraft.from3, c.hpDraft.days3], ['00:00', '12:00', '7', undefined, undefined]);
+  c.hpSlotAdd();
+  assert.equal(c.hpDraft.days3, undefined);
+});
+
+test('#393: następna zmiana na kafelku: północ w środku okresu się nie liczy, dalsza ma nazwę dnia', () => {
+  const c = cardWith(apartment('en'), {});
+  c._hass.config = {...c._hass.config, time_zone:'Europe/Warsaw'};
+  const spans = c.hpSpans(c.hpParts(weekend)), time = iso => c.hpTime(iso, spans);
+  // 2099-01-02 to piątek: HA podaje „zmianę” o północy z piątku na sobotę (23:00 UTC)
+  assert.match(time('2099-01-02T23:00:00Z'), /^Sun 12:00/);
+  assert.match(time('2099-01-04T11:00:00Z'), /^Sun 12:00/);
+  assert.match(time('2099-01-02T16:00:00Z'), /^Fri (17:00|05:00)/);
+  // zmiana czasu w nocy z soboty na niedzielę (28.03.2099 → 29.03.2099)
+  assert.match(time('2099-03-27T23:00:00Z'), /^Sun 12:00/);
+  // cały tydzień ciepło: nie ma następnej zmiany
+  assert.equal(c.hpTime('2099-01-02T23:00:00Z', c.hpSpans(c.hpParts({from:'00:00', to:'00:00'}))), '');
+});
+
+// ---------- ręczne zmiany w pomocniku „Harmonogram” ----------
+test('plan sprzed 0.19.101 (bez dni) działa bez pytania i bez zapisu przy otwarciu', async () => {
+  const {c, api, ws, items} = await savedPlan();
+  c.setPrefs(p => { const {sn, ...old} = p.rooms['@heatplan']; p.rooms['@heatplan'] = old; });
+  c.hpTile(); await later();
+  assert.doesNotMatch(c.hpTile(), /changed in Home Assistant/);
+  assert.match(c.hpTile(), /06:00–22:00: Warm/);
+  assert.deepEqual([api.length, ws.length], [0, 0]);
+  c.hpOpen(); assert.equal(c.hpDraft.days, undefined);
+  await c.hpSave(c.hpDraft);
+  assert.deepEqual([c.hpReview, api.length], [null, 1]);
+  for (const d of HA_DAYS) assert.deepEqual(items.get('sch1')[d], [block('06:00','22:00')]);
+});
+
+test('godziny zmienione w Harmonogramie w HA: kafelek pokazuje prawdziwe, zapis i usunięcie pytają', async () => {
+  const {c, api, ws, items} = await savedPlan();
+  items.get('sch1').saturday = [block('09:00','23:00')];
+  c.hpTile(); await later();
+  assert.match(c.hpTile(), /Sat 09:00–23:00/);
+  assert.match(c.hpTile(), /times shown here come from Home Assistant/);
+  c.hpOpen();
+  await c.hpSave(c.hpDraft);
+  assert.deepEqual([api.length, ws.length, c.hpBusy, c.hpReview], [0, 0, false, 'save']);
+  assert.match(c.hpDialog(), /times in the Schedule helper were changed[^<]*Saving from Aura/);
+  assert.doesNotMatch(c.hpDialog(), /plan automation was changed/);
+  await c.hpDelete();
+  assert.deepEqual([api.length, ws.length, c.hpReview], [0, 0, 'delete']);
+  assert.match(c.hpDialog(), /times in the Schedule helper were changed[^<]*Deleting the plan/);
+  await c.hpSave(c.hpDraft, true);
+  assert.deepEqual(items.get('sch1').saturday, [block('06:00','22:00')]);
+  c.hpTile(); await later();
+  assert.doesNotMatch(c.hpTile(), /changed in Home Assistant/);
+  await c.hpDelete();
+  assert.equal(items.size, 0);
+});
+
+test('Harmonogram pokoju zmieniony w HA: „Jak wszystkie” też najpierw pyta; zmieniona nazwa i ikona zostają', async () => {
+  const {c, ws, items} = await savedPlan();
+  c.hpOpen(); c.hpOwn('climate.schlaf'); await c.hpSave(c.hpDraft);
+  c._hass.states['schedule.aura_heizplan_2'] = {entity_id:'schedule.aura_heizplan_2', state:'on', attributes:{}};
+  c.invalidate?.();
+  Object.assign(items.get('sch1'), {name:'Heizung', icon:'mdi:fire'});
+  c.hpOpen(); c.hpStep('tw', .5); await c.hpSave(c.hpDraft);
+  assert.deepEqual([items.get('sch1').name, items.get('sch1').icon, c.hpReview], ['Heizung', 'mdi:fire', null]);
+  // dodatkowe dane bloku to też ręczna zmiana
+  items.get('sch2').monday[0].data = {scene:'x'};
+  c.hpOpen(); c.hpOwn('climate.schlaf'); ws.length = 0;
+  await c.hpSave(c.hpDraft);
+  assert.deepEqual([c.hpReview, ws.length, items.size], ['save', 0, 2]);
+  await c.hpSave(c.hpDraft, true);
+  assert.equal(items.size, 1);
+});
+
+test('bez odczytu Harmonogramu nic nie jest zapisywane; przerwany zapis można powtórzyć bez pytania', async () => {
+  const {c, api, ws, items} = await savedPlan(), call = c._hass.callWS, send = c._hass.callApi;
+  c._hass.callWS = async m => { if (m.type === 'schedule/list') throw {code:'unknown_error'}; return call(m); };
+  c.hpOpen(); c.hpDraft.to = '21:00';
+  await c.hpSave(c.hpDraft); await c.hpDelete();
+  assert.deepEqual([api.length, ws.length], [0, 0]);
+  c._hass.callWS = call;
+  // pomocnik zapisany, automatyzacja nie: to zapis Aury, a nie ręczna zmiana
+  c._hass.callApi = async (m, ...a) => { if (m === 'POST') throw {status_code:500}; return send(m, ...a); };
+  await c.hpSave(c.hpDraft);
+  assert.deepEqual(items.get('sch1').monday, [block('06:00','21:00')]);
+  c.hpTile(); await later();
+  assert.match(c.hpTile(), /06:00–21:00: Warm/); assert.doesNotMatch(c.hpTile(), /changed in Home Assistant/);
+  c._hass.callApi = send;
+  await c.hpSave(c.hpDraft);
+  assert.deepEqual([c.hpReview, c.hpPrefs().to], [null, '21:00']);
+});
+
+test('Harmonogram usunięty w HA: zapis tworzy nowy, encja o zmienionej nazwie zostaje ta sama', async () => {
+  const {c, ws, items} = await savedPlan();
+  // zmieniona nazwa encji: ten sam pomocnik, bez drugiego
+  delete c._hass.states['schedule.aura_heizplan']; c.invalidate?.();
+  c.hpOpen(); await c.hpSave(c.hpDraft);
+  assert.deepEqual([ws.filter(m => m.type === 'schedule/create').length, items.size], [0, 1]);
+  items.clear();
+  c.hpOpen(); await c.hpSave(c.hpDraft);
+  assert.deepEqual([ws.filter(m => m.type === 'schedule/create').length, items.size], [1, 1]);
+});
+
+test('przyciski pokoju w oknie planu nie przełączają zakładki w tle', () => {
+  const c = cardWith(apartment('en'), {});
+  planHass(c); c.hpOpen();
+  const went = []; c.navigate = (...a) => { went.push(a); };
+  const tap = dataset => c.click({target:{closest:() => ({dataset, setAttribute() {}})}});
+  tap({act:'hp-own', room:'climate.schlaf'});
+  tap({act:'hp-slot-add', room:'climate.schlaf'});
+  tap({act:'hp-day', room:'climate.schlaf', n:'1', day:'6'});
+  tap({act:'hp-allday', room:'climate.schlaf', n:'0'});
+  assert.deepEqual(plain(c.hpDraft.rooms['climate.schlaf']), {from:'00:00', to:'00:00', tw:21, ts:18, from2:'17:00', to2:'20:00', days2:'123456'});
+  assert.deepEqual(went, []);
+  tap({room:'wohn'});
+  assert.deepEqual(went, [['room', 'wohn']]);
+});
+
+test('#393: krótkie nazwy dni mieszczą się na przyciskach w każdym języku', () => {
+  for (const lang of ['pl','en','bg','cs','da','de','el','es','fr','hu','it','nl','pt','ro','ru','sk','sv','th','uk']) {
+    const c = cardWith(apartment(lang), {}), names = [0,1,2,3,4,5,6].map(d => c.hpDayName(d));
+    assert.equal(new Set(names).size, 7, `${lang}: ${names}`);
+    for (const n of names) assert.ok(n && n.length <= 5, `${lang}: ${n}`);
+  }
 });
