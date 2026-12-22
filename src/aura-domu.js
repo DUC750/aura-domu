@@ -136,10 +136,11 @@ button svg{flex:none}
 .top{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:12px}
 /* górne menu przyklejone pod nagłówkiem HA; po przewinięciu robi się niższe, z przezroczystym tłem i cieniem */
 .top-sentinel{height:1px;margin-bottom:-1px}
-/* przyklejony pasek jest niższy, ale zajmuje w układzie tyle samo miejsca (--stuck-mb, liczone w setStuck): inaczej treść podjeżdżała,
-   przeglądarka przewijała stronę z powrotem, pasek się odklejał i na telefonie skakał w pętli. Wysokość bez animacji, żeby dało się ją zmierzyć od razu */
-.aura[data-nav=top] .top{position:sticky;top:var(--aura-top,var(--header-height,0px));z-index:25;transition:background .25s,box-shadow .25s}
-.aura[data-nav=top][data-stuck] .top{margin-bottom:var(--stuck-mb,12px)}
+/* przyklejony pasek jest niższy, ale zajmuje w układzie tyle samo miejsca (dolny margines liczony w setStuck): inaczej treść podjeżdżała,
+   przeglądarka przewijała stronę z powrotem, pasek się odklejał i na telefonie skakał w pętli. Wysokość i margines zmieniają się
+   w tym samym tempie, więc ich suma stoi w miejscu; na telefonie bez animacji, bo tam znika cały wiersz z nazwą */
+.aura[data-nav=top] .top{position:sticky;top:var(--aura-top,var(--header-height,0px));z-index:25;transition:min-height .25s,margin-bottom .25s,background .25s,box-shadow .25s}
+@media(max-width:600px){.aura[data-nav=top] .top{transition:background .25s,box-shadow .25s}}
 .aura[data-nav=top][data-stuck] .top{min-height:54px;margin-left:-14px;margin-right:-14px;padding:6px 14px;border-radius:0 0 24px 24px;background:color-mix(in srgb,var(--base) 86%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 24px -18px rgba(0,0,0,.45),0 1px 0 var(--edge)}
 .aura[data-nav=top][data-stuck] .nav button{min-height:34px;padding:6px 15px}
 .cam-motion-thumb{width:48px;height:32px;object-fit:cover;border-radius:8px;flex:none;background:var(--low)}
@@ -6332,22 +6333,51 @@ class AuraDomu extends HTMLElement {
   setStuck(on) {
     const root = this.root, top = this.$('.top');
     if (!root || root.hasAttribute('data-stuck') === on) return;
-    if (!on || !top) { root.toggleAttribute('data-stuck',on); return; }
-    let next = top.nextElementSibling;
-    while (next && !next.getBoundingClientRect().height) next = next.nextElementSibling;
-    const y0 = next?.getBoundingClientRect().top, zoom = this.zoomNow || 1;
-    // na tę klatkę bez scroll anchoring: przeglądarka nie „poprawia” przewinięcia po chwilowym stanie z niedokończonym marginesem
+    if (!top) { root.toggleAttribute('data-stuck',on); return; }
+    clearTimeout(this.stuckTimer);
+    // na tę klatkę bez scroll anchoring: przeglądarka nie „poprawia” przewinięcia po chwilowych stanach z pomiaru
     root.style.overflowAnchor = 'none';
     requestAnimationFrame(()=>requestAnimationFrame(()=>root.style.removeProperty('overflow-anchor')));
-    top.style.removeProperty('--stuck-mb');
+    // płynnie tam, gdzie pasek maleje stopniowo; na telefonie znika cały wiersz z nazwą, więc zmiana od razu
+    const smooth = matchMedia('(min-width: 601px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!on) {
+      // odklejenie: margines wraca do odstępu sprzed przyklejenia w tym samym tempie, w jakim pasek rośnie, potem znika
+      if (this.topGap != null) top.style.marginBottom = `${this.topGap}px`; else top.style.removeProperty('margin-bottom');
+      root.toggleAttribute('data-stuck',false);
+      this.stuckTimer = setTimeout(()=>{ if (!root.hasAttribute('data-stuck')) top.style.removeProperty('margin-bottom'); },smooth ? 320 : 0);
+      return;
+    }
+    let next = top.nextElementSibling;
+    while (next && !next.getBoundingClientRect().height) next = next.nextElementSibling;
+    if (!next) { root.toggleAttribute('data-stuck',true); return; }
+    const zoom = this.zoomNow || 1, y0 = next.getBoundingClientRect().top;
+    // 1. układ końcowy bez animacji: odstęp pod paskiem przed przyklejeniem i margines, przy którym treść zostaje na miejscu
+    top.style.transition = 'none';
+    top.style.removeProperty('margin-bottom');
+    // dół paska w układzie strony, nie przyklejony: pasek zaczyna się tam, gdzie znacznik nad nim (1 px z marginesem -1 px)
+    const mark = this.$('.top-sentinel'), flowTop = mark ? mark.getBoundingClientRect().top : top.getBoundingClientRect().top;
+    this.topGap = Math.max(0,(y0 - flowTop - top.getBoundingClientRect().height) / zoom);
+    top.style.marginBottom = `${this.topGap}px`;
     root.toggleAttribute('data-stuck',true);
-    if (!next) return;
     // dwa podejścia: drugie poprawia przypadek, gdy pierwsza zmiana zmieściła się jeszcze w marginesie sekcji
     for (let k = 0; k < 2; k++) {
       const gap = (y0 - next.getBoundingClientRect().top) / zoom;
       if (Math.abs(gap) < .5) break;
       const mb = parseFloat(getComputedStyle(top).marginBottom) || 0;
-      top.style.setProperty('--stuck-mb',`${Math.max(0,mb + gap)}px`);
+      top.style.marginBottom = `${Math.max(0,mb + gap)}px`;
+    }
+    const end = top.style.marginBottom;
+    if (smooth) {
+      // 2. ten sam ruch jeszcze raz, z animacją od stanu sprzed przyklejenia
+      root.toggleAttribute('data-stuck',false);
+      top.style.marginBottom = `${this.topGap}px`;
+      void top.getBoundingClientRect();
+      top.style.removeProperty('transition');
+      root.toggleAttribute('data-stuck',true);
+      top.style.marginBottom = end;
+    } else {
+      void top.getBoundingClientRect();
+      top.style.removeProperty('transition');
     }
   }
 
@@ -10864,6 +10894,8 @@ class AuraDomu extends HTMLElement {
     this.theme = this.resolveTheme();
     this.root.dataset.theme = this.theme;
     this.root.dataset.nav = this.navMode();
+    // margines przyklejonego górnego menu nie przechodzi do menu bocznego ani dolnego
+    if (this.root.dataset.nav !== 'top' && this.$('.top')?.style.marginBottom) { this.$('.top').style.removeProperty('margin-bottom'); this.topGap = null; }
     const icons = this.navIcons();
     if (('navIcons' in this.root.dataset) !== icons) {
       this.root.toggleAttribute('data-nav-icons',icons);
