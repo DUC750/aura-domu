@@ -636,6 +636,14 @@
       "heating-source-388.test.mjs",
       "i18n.test.mjs",
       "language-assets.test.mjs"
+    ],
+    "0.19.97 (doorbell opens the live camera window, heating plan with several periods #393, no Settings redraw while typing)": [
+      "doorbell-camera.test.mjs",
+      "heating-rooms.test.mjs",
+      "settings-typing-focus.test.mjs",
+      "energy-peak-42.test.mjs",
+      "i18n.test.mjs",
+      "language-assets.test.mjs"
     ]
   },
   "translationKeys": [

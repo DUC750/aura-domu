@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.19.97
+
+- PL: **Kamera po dzwonku:** po naciśnięciu dzwonka (UniFi, Ring, Nest, Reolink, DoorBird i inne) otwiera się podgląd kamery na żywo, na każdej zakładce. Aura bierze kamerę z tego samego urządzenia albo jedyną kamerę w pokoju dzwonka. *Ustawienia → Urządzenia → Kamera po dzwonku* pozwala wybrać inną kamerę albo to wyłączyć. Okno nie przerywa innego otwartego okna i zamyka się samo po 3 minutach.
+- EN: **Doorbell camera:** when the doorbell is pressed (UniFi, Ring, Nest, Reolink, DoorBird and others), the live camera view opens on every tab. Aura takes the camera of the same device, or the only camera in the doorbell's room. *Settings → Devices → Doorbell camera* lets you pick another camera or turn it off. The window never interrupts another open window and closes by itself after 3 minutes.
+- PL: **Kilka przedziałów w planie ogrzewania (#393):** przycisk *+ Dodaj godziny* pozwala ustawić do trzech okresów „Ciepło” na dobę, np. 6–8 i 17–20, dla wszystkich pokoi albo dla jednego pokoju z własnymi godzinami.
+- EN: **Several periods in the heating plan (#393):** the *+ Add hours* button sets up to three Warm periods a day, e.g. 6–8 and 17–20, for all rooms or for one room with its own hours.
+- PL: **Pisanie w Ustawieniach:** zmiana jakiejkolwiek wartości w domu nie przerysowuje już Ustawień w trakcie pisania, więc kursor nie ucieka z pola wyszukiwania ani innych pól tekstowych.
+- EN: **Typing in Settings:** a live value changing elsewhere in the house no longer redraws Settings while you type, so the cursor stays in the search field and other text fields.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.96
 
 - PL: **Główny termostat zamiast głowicy (#388):** przy Hive i podobnych systemach Aura brała jako kocioł głowicę grzejnikową z pierwszego pokoju. Teraz wybiera termostat, który ma też ciepłą wodę albo „thermostat” / „boiler” w nazwie, a głowice (TRV) odpadają. Nowy wybór *Ustawienia → Ogrzewanie → Główny termostat* pozwala wskazać go ręcznie, bez YAML.
