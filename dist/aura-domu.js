@@ -646,6 +646,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .pick-opt svg{width:18px;height:18px;flex:none;visibility:hidden}
 .pick-opt[aria-pressed=true]{background:var(--concave);border-color:transparent;color:var(--accent);box-shadow:var(--sunken-sm),inset 0 0 0 1px color-mix(in srgb,var(--hot) 32%,transparent)}
 .pick-opt[aria-pressed=true] svg{visibility:visible}
+.pick-opt>span{flex:1;min-width:0}.pick-ico{display:inline-flex;flex:none;width:22px;height:22px;align-items:center;justify-content:center;color:var(--muted);font-style:normal}.pick-ico svg,.pick-opt[aria-pressed=true] .pick-ico svg,.pick .pick-ico svg{width:22px;height:22px;visibility:visible;color:inherit}.pick-ico ha-icon{--mdc-icon-size:22px}.pick-opt[aria-pressed=true] .pick-ico{color:var(--accent)}.pick .pick-ico{color:var(--accent)}.pick:has(.pick-ico)>span{flex:1}
 .media-chip{min-height:28px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .media-chip-state{display:grid;place-items:center;margin-left:1px}
 .media-chip-state svg{width:11px;height:11px}
@@ -2195,7 +2196,7 @@ const EN = {
   'Rozpoznane: {k}':'Detected: {k}','„{n}” wygląda na lampę. Pokazać jako światło?':'“{n}” looks like a lamp. Show it as a light?','Pokazane jako światło. Zmienisz to w „Dostosuj”.':'Shown as a light. You can change this under “Customise”.','Przywrócono ustawienia automatyczne.':'Automatic settings restored.',
   'Urządzenia w Aura':'Devices in Aura','Wyszukaj urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. W pokoju to samo zrobisz przyciskiem „Dostosuj”.':'Search for a device to hide it or change its name, category or room. In a room, use the Customise button.',
   'Rozwiń wszystko':'Expand all','Zwiń wszystko':'Collapse all',
-  'Szukaj urządzenia…':'Search devices…','Szukaj w ustawieniach…':'Search settings…','Nie ma takiego ustawienia.':'No matching setting.','Szukaj wśród urządzeń':'Search devices instead','Zmienione':'Changed','Ukryte':'Hidden','Do sprawdzenia':'To check',
+  'Szukaj urządzenia…':'Search devices…','Szukaj w ustawieniach…':'Search settings…','Szukaj ikony…':'Search icons…','Nie ma takiego ustawienia.':'No matching setting.','Szukaj wśród urządzeń':'Search devices instead','Zmienione':'Changed','Ukryte':'Hidden','Do sprawdzenia':'To check',
   'ukryte':'hidden','nazwa':'name','kategoria':'category','samochód':'car',
   'Nic tu jeszcze nie zmieniono.':'Nothing changed yet.','Brak ukrytych urządzeń.':'No hidden devices.','Nic do sprawdzenia.':'Nothing to check.','{n} więcej — zawęź wyszukiwanie':'{n} more — refine the search','Zapis':'Saved in','Twoje konto HA · wszystkie Twoje urządzenia':'Your HA account · all your devices','Tylko ta przeglądarka':'This browser only','Twoje zmiany':'Your changes','Domyślne dla domu':'Home defaults',
   'Ukryte, przemianowane i ręcznie wybrane urządzenia zapisują się na Twoim koncie Home Assistanta i działają na każdym Twoim urządzeniu. Kopia przenosi je na inne konto, np. tabletu na ścianie. Karta nie zmienia niczego w Home Assistant.':'Hidden, renamed and manually chosen devices are saved on your Home Assistant account and apply on all your devices. A backup copy moves them to another account, such as a wall tablet. The card never changes anything in Home Assistant.',
@@ -2425,7 +2426,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-87ab9518b407c172.json","checksum":"87ab9518b407c1724b8bf24e8f400c6ddc68c96d1343175c0710fcfde989f6e3"},{"code":"cs","name":"Čeština","filename":"language-cs-1024a9d52fdad178.json","checksum":"1024a9d52fdad17869821ba7f34e3254e24ea88add043f184cef6a440a550125"},{"code":"da","name":"Dansk","filename":"language-da-8b36fd38e0df2d76.json","checksum":"8b36fd38e0df2d76c98146b9100a181722f7e3f97a5614e8d6a87387de1e8d04"},{"code":"de","name":"Deutsch","filename":"language-de-1c0e24776338df51.json","checksum":"1c0e24776338df519d18adcaa85f95d7f95e1997fcc8f68f69c4cc481de4aa32"},{"code":"el","name":"Ελληνικά","filename":"language-el-9b4b9375f4a9d307.json","checksum":"9b4b9375f4a9d30771cff1b375d2f1cafe0275053cdd1d5c185e4d57bb5cd007"},{"code":"es","name":"Español","filename":"language-es-c1594e0d63649db5.json","checksum":"c1594e0d63649db56ffdc5ade3f9a87bfaaee3c6e6e42326070a59b0b9e8bd92"},{"code":"fr","name":"Français","filename":"language-fr-22ec448faeddc187.json","checksum":"22ec448faeddc18751acbc6b7ecd9d81aa257a7106fdbbdf2eea3bd81c1d7562"},{"code":"hu","name":"Magyar","filename":"language-hu-bb5861da9d4f6ce1.json","checksum":"bb5861da9d4f6ce15564404267b8627c036234f258d97f8e6f2e1956e5b27e2f"},{"code":"it","name":"Italiano","filename":"language-it-15e58ebcb9501151.json","checksum":"15e58ebcb9501151735b9275dce37cafb2ec42eba6310ee98cb8eca4c4971e2c"},{"code":"nl","name":"Nederlands","filename":"language-nl-f3ab98fedb8b9595.json","checksum":"f3ab98fedb8b9595086a906f6a081cda08f6d05968a47f887e9da5a3484afd5a"},{"code":"pt","name":"Português","filename":"language-pt-fc3afbf61c6268ac.json","checksum":"fc3afbf61c6268ac269d2a5f00e95f4de6b4f94a607311b903d0d6c9c0d0acb8"},{"code":"ro","name":"Română","filename":"language-ro-3d0c73be04dacd96.json","checksum":"3d0c73be04dacd963bf24e60482ece5b018dbda3cbdb859c2b764a961912700b"},{"code":"ru","name":"Русский","filename":"language-ru-25537478c0734bf1.json","checksum":"25537478c0734bf161f0aa26abfe966f815d8894979e67526ec01a314716805a"},{"code":"sk","name":"Slovenčina","filename":"language-sk-1d6487c0cae46fe9.json","checksum":"1d6487c0cae46fe9a077e48c4e648e573e0229f328ee7b4b08df18ad4906e627"},{"code":"sv","name":"Svenska","filename":"language-sv-9a8635909f3f4307.json","checksum":"9a8635909f3f430755de94469756fa91b49f7ab10b013255fb5443f19c11d497"},{"code":"th","name":"ไทย","filename":"language-th-5a7de3100d170a18.json","checksum":"5a7de3100d170a18417268509632069281fe38c0d6dde252c8a56311ceaf70e6"},{"code":"uk","name":"Українська","filename":"language-uk-c3224548cd2c4cfb.json","checksum":"c3224548cd2c4cfb7cacf0e6b47fb866cbbc5a1286d81d3ae9191649feaab298"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-2de4eee88f07520a.json","checksum":"2de4eee88f07520aa64a2bba9ac5ad6a1d9b5b6e17b710c5631c0fa4c70b4076"},{"code":"cs","name":"Čeština","filename":"language-cs-27c437cc0d211b72.json","checksum":"27c437cc0d211b721ca5b0412230d4f05cac98482cd4626c6539def133f598bd"},{"code":"da","name":"Dansk","filename":"language-da-7382385e39d2a035.json","checksum":"7382385e39d2a035152d954471c3ce8354a1b0fc50440b5b38ad4fac9a4258f5"},{"code":"de","name":"Deutsch","filename":"language-de-49fe6699c1c63c04.json","checksum":"49fe6699c1c63c04eed32a43b70af7358d8711d6cb935b8a2afe1514ad5dd167"},{"code":"el","name":"Ελληνικά","filename":"language-el-0c8cfe9a5f5f269d.json","checksum":"0c8cfe9a5f5f269dd7e4255cb3b46b675a9b5601fad1d24184095a7477f3149e"},{"code":"es","name":"Español","filename":"language-es-af3e67aeb2d2a524.json","checksum":"af3e67aeb2d2a524bb5b68dae42020b98b3046afc3b00ac9e1991cc06741e75c"},{"code":"fr","name":"Français","filename":"language-fr-612cc7a685f61f69.json","checksum":"612cc7a685f61f693cd0e0cd211708d37ddb4e7e91a0820664b95a4d4b7b1cc1"},{"code":"hu","name":"Magyar","filename":"language-hu-1b1837f554dc0a6d.json","checksum":"1b1837f554dc0a6dad39cc3ca48a8591793816048f97b0fffb92869966bfff10"},{"code":"it","name":"Italiano","filename":"language-it-126c056f3ce045b7.json","checksum":"126c056f3ce045b7dbb61bbbce7eea767178489bf4a02aae149a09450a50c8e5"},{"code":"nl","name":"Nederlands","filename":"language-nl-65ee963b1254b8e7.json","checksum":"65ee963b1254b8e75d4ec2c9e574df6d4d27cb11715132e959b1bfe53604f0aa"},{"code":"pt","name":"Português","filename":"language-pt-47820d4c3265ac77.json","checksum":"47820d4c3265ac77698a202ad8b355120574f1ad597634f2401d486993181b3f"},{"code":"ro","name":"Română","filename":"language-ro-0cad98087de15457.json","checksum":"0cad98087de15457c9b5dcecd54306660bed8a2cd2e3c80c9ef19be098bd9b15"},{"code":"ru","name":"Русский","filename":"language-ru-46fb7b9ecdbf5c0c.json","checksum":"46fb7b9ecdbf5c0c4a9911f1ee8bc3dc4977181c898dcd27d5994828d75200b1"},{"code":"sk","name":"Slovenčina","filename":"language-sk-cf7f5fe3e0fa4f91.json","checksum":"cf7f5fe3e0fa4f916ac467015b6d4068971671dbf52093ad46cd4b3deab04fbd"},{"code":"sv","name":"Svenska","filename":"language-sv-affaa01d9ce84dea.json","checksum":"affaa01d9ce84dea4b8513dc649bd69aac0ac9ff7b870c417c6a48eec540aaa9"},{"code":"th","name":"ไทย","filename":"language-th-cfad044f47de3735.json","checksum":"cfad044f47de3735108e1a049e2cea47a64e25378737ae01ea115f90e19f2c5c"},{"code":"uk","name":"Українська","filename":"language-uk-1263a388a675e846.json","checksum":"1263a388a675e846b013d80e78f341bfc4fadd0a418b52cd6c188a7518dd7e97"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -6727,7 +6728,7 @@ class AuraDomu extends HTMLElement {
     const p = kind === 'peak' ? this.peakPickOptions(id,true) : this.pickOptions(kind,id);
     if (!p) return '';
     const now = p.options.find(([v])=>v === p.value) || p.options[0];
-    return `<button class="pick ${cls}" data-act="pick" data-pick="${kind}"${id ? ` data-id="${escapeHTML(id)}"` : ''} aria-haspopup="dialog" aria-label="${escapeHTML(`${p.title}: ${now[1]}`)}"><span>${escapeHTML(now[1])}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
+    return `<button class="pick ${cls}" data-act="pick" data-pick="${kind}"${id ? ` data-id="${escapeHTML(id)}"` : ''} aria-haspopup="dialog" aria-label="${escapeHTML(`${p.title}: ${now[1]}`)}">${now[2] ? `<i class="pick-ico">${now[2]}</i>` : ''}<span>${escapeHTML(now[1])}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
   }
   peakPickOptions(id,selectedOnly = false) {
     if (!Object.hasOwn(PEAK_KEYS,id)) return null;
@@ -6859,7 +6860,7 @@ class AuraDomu extends HTMLElement {
     }
     if (kind === 'devicon') {
       const own = this.prefs().entities[id]?.icon;
-      return {title:T('Ikona'),value:typeof own === 'string' ? own : '',options:[['',T('Automatycznie')],...DEVICE_ICONS.map(([g,l])=>[g,T(l)])]};
+      return {title:T('Ikona'),value:typeof own === 'string' ? own : '',options:[['',T('Automatycznie')],...DEVICE_ICONS.map(([g,l])=>[g,T(l),icon(g)])]};
     }
     if (kind === 'sockpow') {
       const list = this.socketPowerOptions(id), own = this.prefs().entities[id]?.power;
@@ -6876,11 +6877,11 @@ class AuraDomu extends HTMLElement {
         const key = id.slice(id.indexOf(':') + 1), b = this.binKindsList().find(x=>(x.pkey || x.key) === key), own = isObj(U.bin_kinds?.[key]) ? U.bin_kinds[key] : {};
         if (!b) return null;
         if (id.startsWith('bincol:')) return {title:`${T('Kolor')}: ${b.name}`,value:binColour(own.color) ? String(own.color) : '',options:[['',`${T('Automatycznie')}`],...BIN_COLOURS.map(([k,,l])=>[k,cap(T(l))])]};
-        return {title:`${T('Ikona')}: ${b.name}`,value:binIcon(own.icon) && !/^mdi:/.test(own.icon) ? own.icon : '',options:[['',T('Automatycznie')],...BIN_ICONS.map(([g,l])=>[g,T(l)])]};
+        return {title:`${T('Ikona')}: ${b.name}`,value:binIcon(own.icon) && !/^mdi:/.test(own.icon) ? own.icon : '',options:[['',T('Automatycznie')],...BIN_ICONS.map(([g,l])=>[g,T(l),icon(g)])]};
       }
       if (id.startsWith('icon:')) {
         const ent = id.slice(5);
-        return {title:`${T('Ikona')}: ${entLabelOf(ent)}`,value:U.quick_icons?.[ent] || '',options:[['',T('Automatycznie')],...QUICK_ICONS.map(([g,l])=>[g,T(l)])]};
+        return {title:`${T('Ikona')}: ${entLabelOf(ent)}`,value:U.quick_icons?.[ent] || '',options:[['',T('Automatycznie')],...QUICK_ICONS.map(([g,l])=>[g,T(l),icon(g)])]};
       }
       if (id === 'people') {
         const people = this.sharedArea('people');
@@ -6985,7 +6986,7 @@ class AuraDomu extends HTMLElement {
       options:this.pickerList(this.securityActionCandidates(),r=>this.displayText(r.roomName))};
     if (kind === 'security_action_icon' && this.editing?.type === 'securityAction') {
       return {title:T('Wybierz ikonę'),value:this.editing.icon || '',options:[['',T('Automatycznie')],
-        ...DEVICE_ICONS.map(([g,label])=>[g,T(label)])]};
+        ...DEVICE_ICONS.map(([g,label])=>[g,T(label),icon(g)])]};
     }
     if (kind === 'tab_add' && tabKeyOk(id)) {
       const taken = new Set(this.tabCustom(id).add);
@@ -7028,8 +7029,10 @@ class AuraDomu extends HTMLElement {
     if (kind === 'security_action') dlg.dataset.back = '[data-pick="security_action"]';
     if (kind === 'security_action_icon') dlg.dataset.back = '[data-act="ed-sec-action-icon"]';
     if (p.back && dlg.dataset) dlg.dataset.back = p.back;
+    const hasIco = p.options.some(o=>o[2]);
+    const searchText = hasIco ? 'Szukaj ikony…' : 'Szukaj urządzenia…';
     dlg.innerHTML = `<div class="pick-head"><h2 id="pick-title">${escapeHTML(p.title)}</h2><button class="round" data-act="pick-close" aria-label="${escapeHTML(T('Zamknij'))}">×</button></div>
-      ${p.search || p.options.length > 12 ? `<input class="ed-input pick-search" type="search" placeholder="${escapeHTML(T('Szukaj urządzenia…'))}" aria-label="${escapeHTML(T('Szukaj urządzenia…'))}">` : ''}<div class="pick-list" role="group" aria-labelledby="pick-title">${p.options.map(([v,name])=>`<button class="pick-opt" data-act="pick-set" data-val="${escapeHTML(v)}" aria-pressed="${p.multi ? p.selected.includes(v) : v === p.value}"><span>${escapeHTML(name)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`).join('')}</div>${p.multi && kind === 'energy' ? `<p class="note-line pick-note">${T('Wybierz czujnik zbiorczy albo jego składowe, żeby nie liczyć poboru dwa razy.')}</p>` : ''}`;
+      ${p.search || p.options.length > 12 ? `<input class="ed-input pick-search" type="search" placeholder="${escapeHTML(T(searchText))}" aria-label="${escapeHTML(T(searchText))}">` : ''}<div class="pick-list" role="group" aria-labelledby="pick-title">${p.options.map(([v,name,ico])=>`<button class="pick-opt" data-act="pick-set" data-val="${escapeHTML(v)}" aria-pressed="${p.multi ? p.selected.includes(v) : v === p.value}">${hasIco ? `<i class="pick-ico">${ico || ''}</i>` : ''}<span>${escapeHTML(name)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`).join('')}</div>${p.multi && kind === 'energy' ? `<p class="note-line pick-note">${T('Wybierz czujnik zbiorczy albo jego składowe, żeby nie liczyć poboru dwa razy.')}</p>` : ''}`;
     // wiele czujników: zaznaczenie zapisuje się od razu, „Zakończ wybór” u góry tylko zamyka okno
     if (p.multi) dlg.querySelector('.pick-head .round')?.insertAdjacentHTML('beforebegin',`<button class="mini" data-act="pick-close">${escapeHTML(T('Zakończ wybór'))}</button>`);
     dlg.showModal();
@@ -8692,7 +8695,7 @@ class AuraDomu extends HTMLElement {
     } else if (field === 'icon') {
       title = T('Ikona');
       value = d.icon;
-      options = [['device',T('Urządzenie')],...DEVICE_ICONS.map(([key,label])=>[key,T(label)])];
+      options = [['device',T('Urządzenie'),icon('device')],...DEVICE_ICONS.map(([key,label])=>[key,T(label),icon(key)])];
       apply = next=>{ d.icon = next; };
     } else {
       const index = /^row:\d+$/.test(field) ? Number(field.slice(4)) : -1;
@@ -8749,7 +8752,7 @@ class AuraDomu extends HTMLElement {
       const row = this.row(id);
       return row ? this.labelFor(row) : `${T('Brak encji')} · ${id}`;
     };
-    const pick = (field,label,disabled = false) => `<button class="preset" data-act="ed-virtual-pick" data-val="${field}" aria-haspopup="dialog"${disabled || ed.saving ? ' disabled' : ''}>${escapeHTML(label)}</button>`;
+    const pick = (field,label,disabled = false,glyph = '') => `<button class="preset" data-act="ed-virtual-pick" data-val="${field}" aria-haspopup="dialog"${disabled || ed.saving ? ' disabled' : ''}>${glyph}${escapeHTML(label)}</button>`;
     const roomLabel = area ? this.displayText(area.name || d.room) : d.room ? T('Ten pokój nie istnieje') : T('Wybierz pokój…');
     const iconLabel = DEVICE_ICONS.find(([key])=>key === d.icon)?.[1] || 'Urządzenie';
     const rows = d.rows.map((row,i)=>`<div class="card-list"><div class="modes">
@@ -8761,7 +8764,7 @@ class AuraDomu extends HTMLElement {
       <div class="card-list virtual-fields">
         <label class="ed-label">${T('Nazwa')}<input class="ed-input virtual-name" maxlength="${VIRTUAL_NAME_LIMIT}" value="${escapeHTML(d.name)}" autocomplete="off"${ed.saving ? ' disabled' : ''}></label>
         <p class="note-line">${T('Pokój')}</p>${pick('room',roomLabel)}
-        <p class="note-line">${T('Ikona')}</p>${pick('icon',T(iconLabel))}
+        <p class="note-line">${T('Ikona')}</p>${pick('icon',T(iconLabel),false,icon(virtualIconOk(d.icon) ? d.icon : 'device'))}
         <p class="note-line">${T('Główny stan')}</p>${pick('status',d.status ? labelOf(d.status) : T('Brak'))}
         <button class="preset" data-act="ed-virtual-hide-unavailable" aria-pressed="${Boolean(d.hide_unavailable)}"${ed.saving ? ' disabled' : ''}>${escapeHTML(T('Ukryj niedostępne wiersze'))}</button>
         ${rows}${pick('add',T('Dodaj encję'),d.rows.length >= VIRTUAL_ROW_LIMIT)}

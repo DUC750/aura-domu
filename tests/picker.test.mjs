@@ -107,3 +107,20 @@ test('strzałki, Home i End przechodzą po opcjach', () => {
   assert.deepEqual(press('Home'), [0, true]);
   assert.deepEqual(press('Tab'), [0, false]);
 });
+
+test('wybór ikony pokazuje samą ikonkę obok nazwy, inne okienka bez zmian', () => {
+  const {c, dlg} = setup({entities:{'switch.relay':{icon:'gate'}}});
+  assert.match(c.pickButton('devicon','devicon-pick','switch.relay'), /<i class="pick-ico"><svg[^]*<span>Brama<\/span>/);
+  c.openPicker('devicon','switch.relay');
+  assert.match(dlg.innerHTML, /data-val="gate" aria-pressed="true"><i class="pick-ico"><svg/);
+  assert.match(dlg.innerHTML, /data-val="" aria-pressed="false"><i class="pick-ico"><\/i><span>/);
+  c.closePicker();
+  c.openPicker('lang');
+  assert.equal(dlg.innerHTML.includes('pick-ico'), false);
+});
+
+test('okienko ikon ma własny podpis wyszukiwarki', () => {
+  const {c, dlg} = setup();
+  c.openPicker('devicon','switch.relay');
+  assert.match(dlg.innerHTML, /placeholder="Szukaj ikony…"/);
+});
