@@ -690,6 +690,11 @@
       "heat-pump-art.test.mjs",
       "heat-pump.test.mjs",
       "release-workflows.test.mjs"
+    ],
+    "0.19.104 Weather rows on narrow phones, appliance icons #372, Screenshots workflow YAML #398": [
+      "weather-narrow-rows.test.mjs",
+      "appliance-icons-372.test.mjs",
+      "release-workflows.test.mjs"
     ]
   },
   "translationKeys": [

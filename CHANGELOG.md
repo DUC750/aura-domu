@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.19.104
+
+- PL: **Pogoda na wąskich telefonach:** godzina zachodu słońca i inne wartości nie rozpadają się już na pojedyncze litery. Gdy brakuje miejsca, przechodzą w całości pod nazwę. Ikony w nagłówkach tych kafelków nie są już spłaszczone na większości telefonów.
+- EN: **Weather on narrow phones:** the sunset time and other values no longer break into single letters. When there is no room, they move below their name in one piece. The icons in these tile headers are no longer squeezed on most phones.
+- PL: **Własne ikony sprzętów (#372):** pralka, suszarka, zmywarka, ekspres do kawy i odkurzacz mają teraz różne ikony na kartach i w powiadomieniach o końcu programu.
+- EN: **Own appliance icons (#372):** the washer, dryer, dishwasher, coffee machine and robot vacuum now have different icons on their cards and in the "finished" notices.
+- PL: **Budowanie na GitHubie (#398):** naprawiony automat, który robi zrzuty ekranu i sprawdza pliki wydania.
+- EN: **Builds on GitHub (#398):** fixed the workflow that takes the screenshots and checks the release files.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.103
 
 - PL: **Kamery Arlo na żywo (#405):** okno kamery, także po dzwonku, pokazuje obraz na żywo z odtwarzacza Home Assistant zamiast ostatniego nagrania. Dla innych kamer możesz to włączyć w ustawieniach kamery; domyślnie działają jak dotąd.

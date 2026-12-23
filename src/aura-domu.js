@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.103
+// Aura domu — karta Home Assistanta · v0.19.104
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.103 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.104 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -1122,7 +1122,10 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .wx-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
 .wx-stats .tile{min-height:150px;justify-content:flex-start}
 .wx-stats .card-body{justify-content:flex-start}
-.wx-stats .device-rows b{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
+/* narrow phones: a value that does not fit next to its label goes below it in one piece, instead of breaking letter by letter */
+.wx-stats .device-rows div{flex-wrap:wrap;gap:2px 10px}
+.wx-stats .device-rows b{white-space:normal;overflow-wrap:anywhere;text-overflow:clip;max-width:100%;margin-left:auto}
+.wx-stats .label{max-width:100%}
 .sun-tile .sun-when{font-size:13px;color:var(--muted);margin-top:-5px}
 .label.with-extra{max-width:100%;width:100%;box-sizing:border-box}
 .label .compass{flex:none;width:40px;height:40px;margin:-6px 0 -6px auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--symbol)}
@@ -20766,7 +20769,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.103 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.104 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];
