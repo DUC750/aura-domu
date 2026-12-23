@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.19.107
+
+- **Scenes on the room page (#416):** the scenes of a room are now above its lights, up to six and the rest under "Show all". You can turn this off in Settings → Rooms and floors.
+- **Philips Hue scenes are found more reliably (#416):** Aura now also uses the lights of the Hue room, so the scenes show up even when a light has another area, or none, in Home Assistant.
+- Thank you all for your suggestions, translations and reports!
+
 ## 0.19.106
 
 - **Scenes in the light window (#416):** opening a light now shows the scenes of its room, for example from Philips Hue, and the scenes that include this light. It also works when the light is off.

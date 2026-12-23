@@ -105,3 +105,67 @@ test('the light of the Hue room offers its own scenes; a lamp outside the Hue ro
   assert.deepEqual(ids(controls(hue('lib', {entity_id:['light.other']}), 'light.lamp')), []);
   assert.deepEqual(ids(controls(hue('lib', {is_hue_group:undefined}), 'light.lamp')), []);
 });
+
+// the room page: only scenes of that room, above its lights
+const roomPage = (c, id) => { const room = c.getModel().rooms.find(r => r.id === id); return c.roomTileSections(room).find(s => s.id === 'lights').intro(); };
+
+test('the room page offers the scenes of the room, without scenes that reach other rooms', () => {
+  const more = [
+    {id:'light.bed', name:'Bed', state:'on', area:'bed', attrs:{supported_color_modes:['onoff']}},
+    scene('whole_house', 'Whole house', {attrs:{entity_id:['light.lamp', 'light.bed']}}),
+    scene('film', 'Film', {attrs:{entity_id:['light.lamp', 'light.off', 'media_player.tv']}}),
+  ];
+  const c = setup(more);
+  assert.deepEqual(ids(roomPage(c, 'living')), ['scene.film', 'scene.living_read', 'scene.living_relax']);
+  assert.deepEqual(ids(roomPage(c, 'bed')), ['scene.bed_night']);
+  // the light window still offers the scene of the whole house
+  assert.ok(ids(controls(c, 'light.lamp')).includes('scene.whole_house'));
+});
+
+test('a room without scenes gets nothing; Settings turn the row off, the light window keeps it', () => {
+  const c = setup();
+  const ui = c.uiPrefs.bind(c);
+  c.uiPrefs = () => ({...ui(), room_scenes:false});
+  assert.equal(roomPage(c, 'living'), '');
+  assert.equal(ids(controls(c, 'light.lamp')).length, 2);
+  const plain = cardWith(makeHass({language:'en', areas:[{id:'a', name:'A'}], entities:[{id:'light.a', name:'A', state:'on', area:'a'}]}), {});
+  assert.equal(roomPage(plain, 'a'), '');
+});
+
+test('Hue scenes reach the room page through the Hue room when all its lamps are in that room', () => {
+  assert.deepEqual(ids(roomPage(hue('lib'), 'lib')), ['scene.galaxy']);
+  assert.deepEqual(ids(roomPage(hue('lib', {entity_id:['light.lamp', 'light.elsewhere']}), 'lib')), []);
+});
+
+test('the room-scenes switch saves only "off" and removes it again', () => {
+  const c = setup();
+  const prefs = {ui:{}, entities:{}, rooms:{}};
+  c.setPrefs = edit => edit(prefs);
+  const button = {dataset:{act:'room-scenes'}, closest:() => null, matches:() => false};
+  const press = () => c.click({target:{closest:sel => sel === 'button' ? button : null}, preventDefault(){}, stopPropagation(){}});
+  press(); assert.equal(prefs.ui.room_scenes, false);
+  press(); assert.equal('room_scenes' in prefs.ui, false);
+});
+
+test('a room from YAML with its own id uses the area of its lights', () => {
+  const c = cardWith(makeHass({language:'en', areas:[{id:'living', name:'Living room'}], entities:[
+    {id:'light.lamp', name:'Lamp', state:'on', area:'living'}, scene('relax', 'Living room Relax', {area:'living'})]}),
+  {rooms:[{id:'salon', name:'Salon', lights:['light.lamp']}]});
+  c.queue = () => {};
+  assert.deepEqual(ids(roomPage(c, c.getModel().rooms[0].id)), ['scene.relax']);
+});
+
+test('a scene moved to another room in Aura shows only there, also when the layout is shared', () => {
+  const c = hue('lib');
+  const base = c.layoutPrefs.bind(c);
+  c.layoutPrefs = section => section === 'entities' ? {...base(section), 'scene.galaxy':{room:'amb'}} : base(section);
+  c.model = null;
+  assert.deepEqual(ids(roomPage(c, 'lib')), []);
+  assert.deepEqual(ids(roomPage(c, 'amb')).filter(id => id === 'scene.galaxy'), ['scene.galaxy']);
+});
+
+test('the room name is cut off as whole words, also with letters like ß', () => {
+  const c = cardWith(makeHass({language:'de', areas:[{id:'g', name:'Großer Saal'}], entities:[
+    {id:'light.a', name:'A', state:'on', area:'g'}, scene('x', 'Großer Saal Galaxie', {area:'g'})]}), {});
+  assert.match(roomPage(c, 'g'), /<\/svg>Galaxie<\/button>/);
+});

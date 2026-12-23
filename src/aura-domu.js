@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.106
+// Aura domu — karta Home Assistanta · v0.19.107
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.106 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.107 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -1568,7 +1568,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .pop-power svg{width:34px;height:34px}.pop-power[aria-pressed=true]{color:var(--accent);box-shadow:var(--raised),0 0 26px color-mix(in srgb,var(--accent) 30%,transparent)}.pop-power:disabled{opacity:.6}
 .pop-dim{display:grid;gap:8px;font-size:13px;color:var(--muted)}.pop-dim .dim{width:100%;margin:0}
 .pop-dim :is(.ct,.hue){-webkit-appearance:none;appearance:none;width:100%;height:12px;margin:5px 0;border-radius:999px;cursor:pointer}.pop-dim .ct{background:linear-gradient(90deg,#ffa95c,#fff1de,#cfe2ff)}.pop-dim .hue{background:linear-gradient(90deg,#f33,#fb3,#ff3,#3d5,#3cf,#36f,#c3f,#f33)}.pop-dim :is(.ct,.hue)::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid color-mix(in srgb,var(--muted) 60%,transparent);box-shadow:0 1px 4px rgba(0,0,0,.25)}.pop-dim :is(.ct,.hue)::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid color-mix(in srgb,var(--muted) 60%,transparent)}.pop-dim :is(.ct,.hue):disabled{opacity:.5}
-.light-scenes{display:flex;flex-wrap:wrap;gap:8px}.light-scenes>span{flex:0 0 100%;color:var(--muted);font-size:13px}.light-scenes .mini{min-height:40px;max-width:100%}.light-scenes .mini svg{flex:none}
+.light-scenes{display:flex;flex-wrap:wrap;gap:8px}.block>.light-scenes{margin-bottom:14px}.light-scenes>span{flex:0 0 100%;color:var(--muted);font-size:13px}.light-scenes .mini{min-height:40px;max-width:100%}.light-scenes .mini svg{flex:none}
 .light-swatches{display:flex;flex-wrap:wrap;gap:10px}.light-swatches .swatch{width:32px;height:32px;padding:0;border-radius:50%;background:var(--sw);border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);cursor:pointer}.light-swatches .swatch[aria-pressed=true]{outline:2px solid var(--text);outline-offset:2px}
 .pop-spark{position:relative;height:96px;margin:0 0 16px;padding:14px 0 12px;border-radius:16px;background:var(--low);box-shadow:var(--sunken-sm);overflow:hidden}
 .pop-spark svg{display:block;width:100%;height:100%}.pop-spark .line{fill:none;stroke:var(--hot);stroke-width:2;vector-effect:non-scaling-stroke}.pop-spark .area{fill:color-mix(in srgb,var(--hot) 16%,transparent)}
@@ -2418,7 +2418,7 @@ const EN = {
   'Pokaż: {n}':'Show: {n}',
   'Ukryj: {n}':'Hide: {n}',
   'Piętro':'Floor',
-  'Pokoje i piętra':'Rooms and floors','Pokaż obecność w pokojach':'Show room presence','Tylko obecność':'Presence only',
+  'Pokoje i piętra':'Rooms and floors','Pokaż obecność w pokojach':'Show room presence','Pokaż sceny na stronach pokoi':'Show scenes on room pages','Tylko obecność':'Presence only',
   'Wskaźnik na kafelku pokoju':'Room tile indicator',
   'Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.':'Set the room order and hide rooms or whole floors you don’t need. Saved to your HA account.',
   'Ukryj żarówki z grup świateł':'Hide bulbs that belong to light groups',
@@ -3210,7 +3210,7 @@ const PREF_CLEAN = {
     : ['bins_calendar','outdoor_temp','energy_tile','greeting_entity','weather_entity','orb_status_entity'].includes(id) ? (typeof v === 'string' && ENTITY_REF.test(v) ? v : undefined)
     : id === 'quick_icons' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,g])=>ENTITY_REF.test(k) && QUICK_ICONS.some(([x])=>x === g)) ? v : undefined)
     : id === 'cal_hide' ? (typeof v === 'string' && v.length <= 200 ? v : undefined)
-    : ['bins_in_events','room_presence','room_presence_motion'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
+    : ['bins_in_events','room_presence','room_presence_motion','room_scenes'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
     : id === 'heat_pump' ? (['on','off'].includes(v) ? v : undefined)
     : id.startsWith('heat_pump_') ? (HP_KEYS.includes(id.slice(10)) && typeof v === 'string' && (v === 'none' || ENTITY_REF.test(v) && !v.includes('#')) ? v : undefined)
     : id.startsWith('person_device:') ? (/^person_device:person\.[a-z0-9_]{1,255}$/.test(id) && personDeviceIdOk(v) ? v : undefined)
@@ -9894,26 +9894,46 @@ class AuraDomu extends HTMLElement {
   // #416: sceny w oknie światła: z tego samego pokoju (tak przypisuje je Hue) albo takie, które zawierają to światło.
   // Scena jeszcze nieużyta ma stan „unknown”, ale działa, więc odpada tylko „unavailable”
   lightScenes(row) {
-    const h = this._hass || {}, E = this.prefs().entities, reg = h.entities || {}, devs = h.devices || {};
-    const areaOf = id => { const own = isObj(E[id]) ? E[id].room : null, e = reg[id]; return own != null ? String(own) : e?.area_id || devs[e?.device_id]?.area_id || null; };
-    // Hue: the light of a room or zone lists its lamps (entity_id) and shares its device with the scenes,
-    // so the scenes are found also when the lamp has no area or another area in Home Assistant
-    const groups = new Set(Object.keys(h.states || {}).filter(id=>id.startsWith('light.') && h.states[id]?.attributes?.is_hue_group === true
-      && (id === row.id || [].concat(h.states[id].attributes.entity_id || []).includes(row.id))).map(id=>reg[id]?.device_id).filter(Boolean));
-    const area = areaOf(row.id), room = area ? fold(h.areas?.[area]?.name || '') : '';
-    return Object.keys(h.states || {}).filter(id=>id.startsWith('scene.') && h.states[id]?.state !== 'unavailable').filter(id=>{
-      const members = h.states[id].attributes?.entity_id;
-      return area && areaOf(id) === area || Array.isArray(members) && members.includes(row.id) || groups.has(reg[id]?.device_id);
-    }).map(id=>this.row(id)).filter(r=>r && !r.hidden && !reg[r.id]?.hidden && !(isObj(E[r.id]) && E[r.id].hidden === true) && !this.readOnly(r.id)).map(r=>{
-      const full = this.displayText(this.labelFor(r)), own = fold(r.attrs.group_name || ''), pre = [own,room].find(x=>x && fold(full).startsWith(`${x} `)), cut = pre ? full.slice(pre.length).trim() : '';
-      return {id:r.id,name:cut || full,glyph:this.uiPrefs().quick_icons?.[r.id] || lightSceneIcon(cut || full)};
-    }).sort((a,b)=>a.name.localeCompare(b.name,this.lang));
+    const reg = this._hass?.entities || {}, area = this.areaIdOf(row.id), groups = this.hueSceneDevices(lamps=>lamps.includes(row.id));
+    return this.sceneList(area,(id,members)=>area && this.areaIdOf(id) === area || members.includes(row.id) || !this.sceneMoved(id) && groups.has(reg[id]?.device_id));
   }
-  lightScenesHTML(row) {
-    const list = this.lightScenes(row);
+  // #416: the same scenes on the room page. A scene of Home Assistant (or a Hue zone) that reaches other rooms as well is left out
+  roomScenes(room) {
+    if (this.uiPrefs().room_scenes === false) return [];
+    const reg = this._hass?.entities || {}, own = new Set(listOf(room.cfg?.lights).map(i=>i.entity)), areas = new Set([...own].map(id=>this.areaIdOf(id)));
+    // a room from YAML may have its own id: then the area of its lights counts, if they all share one
+    const area = this._hass?.areas?.[room.id] ? String(room.id) : areas.size === 1 ? [...areas][0] : null;
+    const here = id => own.has(id) || area && this.areaIdOf(id) === area;
+    const groups = this.hueSceneDevices(lamps=>lamps.length > 0 && lamps.every(here));
+    return this.sceneList(area,(id,members)=>{
+      const lights = members.filter(m=>String(m).startsWith('light.'));
+      return area && this.areaIdOf(id) === area || !this.sceneMoved(id) && (lights.length > 0 && lights.every(here) || groups.has(reg[id]?.device_id));
+    });
+  }
+  // the room Aura already uses for this entity: set in Aura (also in a shared layout) or the Home Assistant area
+  areaIdOf(id) { const h = this._hass || {}, own = this.layoutPrefs('entities')[id], e = h.entities?.[id]; return isObj(own) && own.room != null && h.areas?.[own.room] ? String(own.room) : e?.area_id || h.devices?.[e?.device_id]?.area_id || null; }
+  // a scene moved to a room in Aura belongs only there
+  sceneMoved(id) { const own = this.layoutPrefs('entities')[id]; return isObj(own) && own.room != null && Boolean(this._hass?.areas?.[own.room]); }
+  // Hue: the light of a room or zone lists its lamps (entity_id) and shares its device with the scenes,
+  // so the scenes are found also when a lamp has no area or another area in Home Assistant
+  hueSceneDevices(match) {
+    const S = this._hass?.states || {}, reg = this._hass?.entities || {};
+    return new Set(Object.keys(S).filter(id=>id.startsWith('light.') && S[id]?.attributes?.is_hue_group === true
+      && (match([].concat(S[id].attributes.entity_id || [])) || match([id]))).map(id=>reg[id]?.device_id).filter(Boolean));
+  }
+  sceneList(area,match) {
+    const S = this._hass?.states || {}, reg = this._hass?.entities || {}, room = area ? fold(this._hass?.areas?.[area]?.name || '') : '';
+    return Object.keys(S).filter(id=>id.startsWith('scene.') && S[id]?.state !== 'unavailable' && match(id,[].concat(S[id].attributes?.entity_id || [])))
+      .map(id=>this.row(id)).filter(r=>r && !r.hidden && !reg[r.id]?.hidden && !this.readOnly(r.id)).map(r=>{
+        const full = this.displayText(this.labelFor(r)), pre = [fold(r.attrs.group_name || ''),room].find(x=>x && fold(full).startsWith(`${x} `)), cut = pre ? full.trim().split(/\s+/).slice(pre.trim().split(/\s+/).length).join(' ') : '';
+        return {id:r.id,name:cut || full,glyph:this.uiPrefs().quick_icons?.[r.id] || lightSceneIcon(cut || full)};
+      }).sort((a,b)=>a.name.localeCompare(b.name,this.lang));
+  }
+  lightScenesHTML(row) { return this.scenesHTML(this.lightScenes(row),row.id); }
+  scenesHTML(list,key) {
     if (!list.length) return '';
-    const more = list.length > LIGHT_SCENES_MAX, all = this.lightScenesAll === row.id, shown = more && !all ? list.slice(0,LIGHT_SCENES_MAX) : list;
-    return `<div class="light-scenes" role="group" aria-label="${escapeHTML(T('Sceny'))}"><span aria-hidden="true">${escapeHTML(T('Sceny'))}</span>${shown.map(s=>`<button class="mini" data-act="scene" data-id="${escapeHTML(s.id)}"${this.pending.has(s.id) ? ' disabled' : ''}>${icon(s.glyph)}${escapeHTML(s.name)}</button>`).join('')}${more ? `<button class="mini" data-act="light-scenes-all" data-id="${escapeHTML(row.id)}" aria-expanded="${all}">${escapeHTML(all ? T('Pokaż mniej') : T('Pokaż wszystkie ({n})',{n:list.length}))}</button>` : ''}</div>`;
+    const more = list.length > LIGHT_SCENES_MAX, all = this.lightScenesAll === key, shown = more && !all ? list.slice(0,LIGHT_SCENES_MAX) : list;
+    return `<div class="light-scenes" role="group" aria-label="${escapeHTML(T('Sceny'))}"><span aria-hidden="true">${escapeHTML(T('Sceny'))}</span>${shown.map(s=>`<button class="mini" data-act="scene" data-id="${escapeHTML(s.id)}"${this.pending.has(s.id) ? ' disabled' : ''}>${icon(s.glyph)}${escapeHTML(s.name)}</button>`).join('')}${more ? `<button class="mini" data-act="light-scenes-all" data-id="${escapeHTML(key)}" aria-expanded="${all}">${escapeHTML(all ? T('Pokaż mniej') : T('Pokaż wszystkie ({n})',{n:list.length}))}</button>` : ''}</div>`;
   }
   async lightColor(id,data) {
     const row = this.row(id);
@@ -13241,7 +13261,7 @@ class AuraDomu extends HTMLElement {
       && String(isObj(E[r.id]) && E[r.id].room ? E[r.id].room : r.room) === String(room.id)).map(r=>({entity:r.id}));
     const sensors = this.securitySensorNames(listOf(cfg.sensors).map(item=>({item,row:this.row(item.entity)}))).map(x=>x.item);
     return [
-      {id:'lights',title:'Światła',glyph:'light',items:lightItems.filter(i=>i.type !== 'fan'),render:i=>this.lampTile(i)},
+      {id:'lights',title:'Światła',glyph:'light',items:lightItems.filter(i=>i.type !== 'fan'),render:i=>this.lampTile(i),intro:()=>this.scenesHTML(this.roomScenes(room),`room:${room.id}`)},
       {id:'fans',title:'Wentylatory',glyph:'fan',items:lightItems.filter(i=>i.type === 'fan'),render:i=>this.entityTile(this.row(i.entity),{...i,glyph:'fan'})},
       {id:'sockets',title:'Gniazdka',glyph:'plug',items:sockets,render:i=>this.socketTile(i),intro:()=>this.lampAsk(sockets)},
       {id:'climate',title:this.climateTitle(climate),glyph:'thermo',items:climate,render:i=>this.climateCard(i),grid:'cards'},
@@ -19017,10 +19037,13 @@ class AuraDomu extends HTMLElement {
     const hasMotion = rooms.some(room=>this.roomPresenceSensors(room,true).some(r=>r.attrs.device_class === 'motion'));
     const presenceRow = presenceOn || rooms.some(room=>this.roomPresenceSensors(room,true).length)
       ? `<div class="f1-row${presenceOn ? '' : ' done'}">${icon('person')}<div><b>${escapeHTML(T('Pokaż obecność w pokojach'))}</b></div><button class="toggle" data-act="room-presence" aria-pressed="${presenceOn}" aria-label="${escapeHTML(T('Pokaż obecność w pokojach'))}">${icon('power')}</button></div>` : '';
+    const scenesOn = this.uiPrefs().room_scenes !== false;
+    const scenesRow = this.getModel().rows.some(r=>r.domain === 'scene')
+      ? `<div class="f1-row${scenesOn ? '' : ' done'}">${icon('spark')}<div><b>${escapeHTML(T('Pokaż sceny na stronach pokoi'))}</b></div><button class="toggle" data-act="room-scenes" aria-pressed="${scenesOn}" aria-label="${escapeHTML(T('Pokaż sceny na stronach pokoi'))}">${icon('power')}</button></div>` : '';
     const presenceModes = presenceOn && hasMotion ? `<div class="modes">${[[false,'Tylko obecność','person'],[true,'Ruch i obecność','sensor']].map(([v,l,g])=>`<button class="preset" data-act="room-presence-motion" data-val="${v}" aria-pressed="${presMotion === v}">${icon(g)}${escapeHTML(T(l))}</button>`).join('')}</div>` : '';
     const camSecNow = this.cameraRefreshSec();
     const camRefreshRow = line('Odświeżanie migawek kamer','',`<div class="modes">${CAM_REFRESH_TIMES.map(n=>`<button class="preset" data-act="cam-refresh" data-val="${n}" aria-pressed="${camSecNow === n}">${escapeHTML(T('{n} s',{n}))}</button>`).join('')}</div>`);
-    const roomTile = roomList.length ? `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Pokoje i piętra')}</span><div class="card-body"><p class="note-line">${T('Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.')}</p><div class="card-list">${roomRows}${groupRow}${presenceRow}</div>${presenceModes}${camRefreshRow}</div></article>` : '';
+    const roomTile = roomList.length ? `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Pokoje i piętra')}</span><div class="card-body"><p class="note-line">${T('Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.')}</p><div class="card-list">${roomRows}${groupRow}${scenesRow}${presenceRow}</div>${presenceModes}${camRefreshRow}</div></article>` : '';
     // gotowa konfiguracja: to, co karta teraz pokazuje, jako YAML do skopiowania (karta nie zapisuje pulpitu sama)
     const eff = this.effective(), m = this.getModel();
     const yaml = `type: custom:aura-domu\n${toYaml(eff)}`;
@@ -20575,6 +20598,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'clim-settings') { this.navigate('settings'); setTimeout(()=>this.shadowRoot.querySelector('#house-temp')?.scrollIntoView({block:'start',behavior:'smooth'}),400); }
     if ((act === 'room-hide' || act === 'floor-hide') && button.dataset.val) this.toggleRoomPref(button.dataset.val);
     if (act === 'group-members') this.toggleRoomPref('@options','group_members');
+    if (act === 'room-scenes') this.setPrefs(p=>{ if (p.ui.room_scenes === false) delete p.ui.room_scenes; else p.ui.room_scenes = false; });
     if (act === 'room-presence') this.setPrefs(p=>{
       if (p.ui.room_presence === true) delete p.ui.room_presence;
       else p.ui.room_presence = true;
@@ -20950,7 +20974,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.106 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.107 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

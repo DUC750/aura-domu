@@ -1541,6 +1541,7 @@
     "Piętro": "Floor",
     "Pokoje i piętra": "Rooms and floors",
     "Pokaż obecność w pokojach": "Show room presence",
+    "Pokaż sceny na stronach pokoi": "Show scenes on room pages",
     "Tylko obecność": "Presence only",
     "Wskaźnik na kafelku pokoju": "Room tile indicator",
     "Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.": "Set the room order and hide rooms or whole floors you don’t need. Saved to your HA account.",

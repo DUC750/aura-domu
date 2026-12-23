@@ -696,6 +696,9 @@
       "appliance-icons-372.test.mjs",
       "release-workflows.test.mjs"
     ],
+    "0.19.107 scenes on the room page, Hue scenes through the Hue room (416)": [
+      "light-scenes-416.test.mjs"
+    ],
     "0.19.106 scenes in the light window (416), Live label (413), narrow headings, header labels (PR 415)": [
       "light-scenes-416.test.mjs",
       "camera-live-player-405.test.mjs",
@@ -912,6 +915,7 @@
     "Stacja jakości powietrza",
     "Druga stacja powietrza",
     "Pokaż obecność w pokojach",
+    "Pokaż sceny na stronach pokoi",
     "Tylko obecność",
     "Rozwiń wszystko",
     "Zwiń wszystko",
