@@ -20304,10 +20304,12 @@ class AuraDomu extends HTMLElement {
   isDoorbellPress(id,state,current) {
     const a = state.attributes || {}, dc = a.device_class;
     if (dc === 'doorbell' || id.startsWith('event.') && a.event_type === 'ring') return true;
+    // #405 Aarlo (Arlo): czujnik „Ding” nie ma klasy, ale tylko on ma atrybut `chimes_silenced`, więc działa też po zmianie nazwy
+    if (!dc && id.startsWith('binary_sensor.') && 'chimes_silenced' in a) return true;
     if (dc && !['occupancy','sound','running'].includes(dc)) return false;
     const words = new Set(fold(`${id} ${a.friendly_name || ''}`).split(/[^a-z0-9]+/));
     // Eufy: „Ringing” ma klasę `running`; bez słowa „dzwonek” w nazwie (np. „Front door Ringing”) liczy się kamera tego samego urządzenia
-    const ringing = words.has('ringing');
+    const ringing = words.has('ringing') || !dc && words.has('ding'); // „Ding” bez klasy: tak jak „Ringing”, z kamerą tego samego urządzenia
     if (dc === 'running' && !ringing) return false;
     if (!(['doorbell','dzwonek','visitor'].some(w=>words.has(w)) || ringing && this.bellHasCamera(id)) || DOORBELL_NOT.some(w=>words.has(w))) return false;
     if (this.bellFor !== current) { this.bellFor = current; this.bellClass = Object.values(current).some(x=>x?.attributes?.device_class === 'doorbell'); }
