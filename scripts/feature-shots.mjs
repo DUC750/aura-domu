@@ -32,7 +32,7 @@ function checkChangelog() {
   const keys = new Set(shots.map(shot => shot.key));
   const missing = [];
   for (const line of newest.split('\n')) {
-    const m = /^- EN: \*\*(.+?)\*\*/.exec(line);
+    const m = /^- (?:EN: )?\*\*(.+?)\*\*/.exec(line);
     if (!m) continue;
     const num = /#(\d+)/.exec(m[1]);
     const title = m[1].replace(/\s*\(#\d+(?:,\s*#\d+)*\)/g, '').replace(/[\s:]+$/, '');
