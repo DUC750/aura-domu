@@ -1650,6 +1650,8 @@
     "Przywróć pełne okresy": "Restore full periods",
     "Zużycie na karcie Energia": "Usage on the Energy card",
     "Odbiorniki na diagramie": "Consumers in the diagram",
+    "Diagram przepływu energii": "Energy flow diagram",
+    "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "The drawing below the header of the Energy tab. The same values are on the tiles.",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Power sensors of devices, for example a PV heating rod, as separate branches of the home. The diagram fits 4, more are shown as tiles only.",
     "w tym tygodniu": "this week",
     "w tym miesiącu": "this month",
