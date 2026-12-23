@@ -1586,6 +1586,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .aura-dialog:has(.pop-map){width:min(560px,calc(100vw / var(--aura-zoom,1) - 30px))}
 .pop-cam{position:relative;aspect-ratio:16/9;margin:14px 0 16px;border-radius:16px;overflow:hidden;background:#000;box-shadow:var(--sunken-sm)}
 .pop-cam iframe,.pop-cam img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
+.cam-moves{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px;margin-bottom:14px}.cam-moves>span{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-width:0}.cam-moves .round{width:44px;height:44px;flex:none}.cam-moves svg{width:20px;height:20px}.cam-moves [aria-disabled=true]{opacity:.5}.cam-moves [data-val=left] svg{transform:rotate(-90deg)}.cam-moves [data-val=right] svg{transform:rotate(90deg)}
 .pop-cam-wait{position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:10px;background:rgba(0,0,0,.62);color:#fff;font-size:12px}
 .pop-cam:has([data-playing]) .pop-cam-wait{display:none}
 /* only while the player really shows a live picture (data-playing), never over a snapshot */
@@ -2418,7 +2419,7 @@ const EN = {
   'Pokaż: {n}':'Show: {n}',
   'Ukryj: {n}':'Hide: {n}',
   'Piętro':'Floor',
-  'Pokoje i piętra':'Rooms and floors','Pokaż obecność w pokojach':'Show room presence','Pokaż sceny na stronach pokoi':'Show scenes on room pages','Tylko obecność':'Presence only',
+  'Pokoje i piętra':'Rooms and floors','Pokaż obecność w pokojach':'Show room presence','Pokaż sceny na stronach pokoi':'Show scenes on room pages','Ruch kamery':'Move the camera','Pozycja startowa':'Home position','Przybliż':'Zoom in','Oddal':'Zoom out','Tylko obecność':'Presence only',
   'Wskaźnik na kafelku pokoju':'Room tile indicator',
   'Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.':'Set the room order and hide rooms or whole floors you don’t need. Saved to your HA account.',
   'Ukryj żarówki z grup świateł':'Hide bulbs that belong to light groups',
@@ -2560,7 +2561,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-06b6cd4c10cfac3c.json","checksum":"06b6cd4c10cfac3c2d1c6916c61d3836c6e941810cf7ff06a0563563505d3b6d"},{"code":"cs","name":"Čeština","filename":"language-cs-980030d350fc94e3.json","checksum":"980030d350fc94e32892ecf080d15c357b5171f6d9e3e0ec0357fba473a4988b"},{"code":"da","name":"Dansk","filename":"language-da-7f8f6429eb1f63fc.json","checksum":"7f8f6429eb1f63fcbdcff8d84b17dad55b985c74c67c0897eb7054f26bd299be"},{"code":"de","name":"Deutsch","filename":"language-de-f0bbb93333104596.json","checksum":"f0bbb933331045962a8845b4d769bf3749510cd75e28a91926015907a4c05fc6"},{"code":"el","name":"Ελληνικά","filename":"language-el-1f609c2d583af81b.json","checksum":"1f609c2d583af81bc0c2c025ca03f9d780189e75c04645a8c1278589ddd633ed"},{"code":"es","name":"Español","filename":"language-es-1e34b3737e04a5e8.json","checksum":"1e34b3737e04a5e82e3db867f059d24b838e921ef01e9ae5f4b3743b7e590c79"},{"code":"fr","name":"Français","filename":"language-fr-5b8ac41d195655fa.json","checksum":"5b8ac41d195655fa20588ec0aaa15b19facb357d2f2596014a8875c0834d03e1"},{"code":"hu","name":"Magyar","filename":"language-hu-651ddba8ce077684.json","checksum":"651ddba8ce077684e4ea65c582b79db59a4698d533653a9acfaba77d217fc899"},{"code":"it","name":"Italiano","filename":"language-it-fdea004f31ae6e85.json","checksum":"fdea004f31ae6e85fe42337d2295f1cf6217eb9374028f4e798abe909b3ded43"},{"code":"nl","name":"Nederlands","filename":"language-nl-57c995289ff616fa.json","checksum":"57c995289ff616fac0854c631d6ed469058b574fee0c1f16864f9cdcb494541c"},{"code":"pt","name":"Português","filename":"language-pt-4bf9119e949b813b.json","checksum":"4bf9119e949b813bdd4d7946f148e637d2281a262e0a71ef57a17f643c1a5bf1"},{"code":"ro","name":"Română","filename":"language-ro-762c8f0ed7265592.json","checksum":"762c8f0ed7265592f4600251bbf2549ae053ad5ee924d5d1dca53851f337d3b8"},{"code":"ru","name":"Русский","filename":"language-ru-1cd23917dabe1b66.json","checksum":"1cd23917dabe1b66de82016fc7ab0f43e639c9cc07d2872d345da051ab09c4d1"},{"code":"sk","name":"Slovenčina","filename":"language-sk-de073f5958c739e1.json","checksum":"de073f5958c739e1204dd144a50316419b0fad9e6e4a2c0b9c932341c2d8d237"},{"code":"sv","name":"Svenska","filename":"language-sv-5fca25cfe2238a1b.json","checksum":"5fca25cfe2238a1b62de9f7445060495a80a1af66258cf17f62a029d0b606f62"},{"code":"th","name":"ไทย","filename":"language-th-79e8eb97b369d7d4.json","checksum":"79e8eb97b369d7d49dbbb335d318986406e22b3f7b82a785317d0fd8561b08a4"},{"code":"uk","name":"Українська","filename":"language-uk-8611ca8cc0b8b76c.json","checksum":"8611ca8cc0b8b76c18ca9ee74bb239ce6764e1f65b30d4bc3fd0362e4ef6c600"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-0d601641538f2d7d.json","checksum":"0d601641538f2d7d311d447dd4f86ec23c6dbc5ae03b3ea92feafdad51d69dde"},{"code":"cs","name":"Čeština","filename":"language-cs-2b7261f8027c2613.json","checksum":"2b7261f8027c2613ffcfa391b2139b4ab77eaed356b48abc9c6958977ab7887d"},{"code":"da","name":"Dansk","filename":"language-da-9edecc5171397dc1.json","checksum":"9edecc5171397dc1d0d4760eaacd27b1799a01afc74b1a62916f9fa8e9c5fe7d"},{"code":"de","name":"Deutsch","filename":"language-de-919267acc0e353e6.json","checksum":"919267acc0e353e603d968c07f5cff18d095cc4c7c5795e2fc656cdcbb3ea428"},{"code":"el","name":"Ελληνικά","filename":"language-el-07c23f6a5ee1981c.json","checksum":"07c23f6a5ee1981c6e2581f5b6a0ecea30e0dd87a576d652bbdffe9c04da6335"},{"code":"es","name":"Español","filename":"language-es-fe01e8e34ca82c35.json","checksum":"fe01e8e34ca82c35046bbbec512c8b556e16de2fd740552359b5d746a328198e"},{"code":"fr","name":"Français","filename":"language-fr-382782c03b39d086.json","checksum":"382782c03b39d086854722ea4f9907d6be8326f1fb4e40c76db9b695998329b7"},{"code":"hu","name":"Magyar","filename":"language-hu-ed3e3760e71a03e5.json","checksum":"ed3e3760e71a03e58e37673374d15a05f9fd9d9018b29cc1e4bbbde65edd0fb0"},{"code":"it","name":"Italiano","filename":"language-it-0cecda31560e96d0.json","checksum":"0cecda31560e96d02411cd06e9ae0b6be3d59747f93bcd0692411c5986b40a94"},{"code":"nl","name":"Nederlands","filename":"language-nl-12dd15b49b80e30c.json","checksum":"12dd15b49b80e30c1526bd4c274ca8d6f5b58f60eea998d9b1264d7b3a226031"},{"code":"pt","name":"Português","filename":"language-pt-75115acecfb670cd.json","checksum":"75115acecfb670cd9133a198f80cb8cea5e827fd75796290a38d65a7e271a0cd"},{"code":"ro","name":"Română","filename":"language-ro-28ef129658892139.json","checksum":"28ef12965889213969cd8855fd49d4281a4323decb4bee80f45f8b0d1de4cf35"},{"code":"ru","name":"Русский","filename":"language-ru-9f8a6d89d45d17d4.json","checksum":"9f8a6d89d45d17d4a5f4665d6285ecf00a568a6a25e13bad5c6a28566ca0a85e"},{"code":"sk","name":"Slovenčina","filename":"language-sk-698347b23d45022a.json","checksum":"698347b23d45022ac94e25b5e0a79f26e61596ebe96d90da16f5705493585f50"},{"code":"sv","name":"Svenska","filename":"language-sv-b5f186e32f6ad393.json","checksum":"b5f186e32f6ad39372cfabf6775c4f27ac0f2f92f6611cd558fcfae5d22dbfa8"},{"code":"th","name":"ไทย","filename":"language-th-06dc9107cac2d6e8.json","checksum":"06dc9107cac2d6e8c1b3c961e9d8f150c1377d2371b527f7f3cdc328a6fbe6c2"},{"code":"uk","name":"Українська","filename":"language-uk-11b0748ec258bc4e.json","checksum":"11b0748ec258bc4ea03c8e7e4d7fc28c9eed451412f0ca43dd87dca7f9d89f0c"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -4443,6 +4444,11 @@ const SPLIT_POWER = {grid_import_power:{label:'Sieć – pobór (moc)',glyph:'py
 const SPLIT_POWER_KEYS = Object.keys(SPLIT_POWER);
 // #40: na diagramie mieści się 4 odbiorników, kolejne są tylko kafelkami
 const LIGHT_SCENES_MAX = 6;
+// #413 #392: buttons that move a camera, as integrations name them (Arlo: "Pan left", "Return home"; Reolink: ptz_left, ptz_stop…).
+// Diagonals, calibration and "set position" are left out on purpose
+const CAM_MOVES = [['left','W lewo','chevUp'],['up','W górę','chevUp'],['stop','Zatrzymaj','stop'],['down','W dół','chevDown'],['right','W prawo','chevUp'],['home','Pozycja startowa','home'],['out','Oddal','minus'],['in','Przybliż','plus']];
+const CAM_MOVE_RE = /(?:^|_)(?:(?:ptz|pan|tilt|move|turn)_(left|right|up|down|stop|home)|zoom_(in|out)|(return_home|go_home|go_to_home|home_position|guard_go_to))$/;
+const camMoveOf = text => { const m = CAM_MOVE_RE.exec(fold(text || '').replace(/[^a-z0-9]+/g,'_').replace(/_\d+$/,'')); return m ? m[1] || m[2] || 'home' : null; };
 const FLOW_DEVICES_MAX = 8, FLOW_DIAGRAM_MAX = 4;
 const ENERGY_KEYS = {grid_power:{label:'Sieć – moc',glyph:'pylon',max:10},solar_power:{label:'Panele – moc',glyph:'sun',max:10},battery_power:{label:'Magazyn – moc',glyph:'bolt',max:10},
   battery_soc:{label:'Magazyn – naładowanie',glyph:'bolt',max:10,soc:true},home_power:{label:'Pobór domu',glyph:'home',max:10,multi:true},
@@ -12038,6 +12044,36 @@ class AuraDomu extends HTMLElement {
       return `<button class="mini${armed ? ' arm' : ''}" data-act="cam-gate" data-cam="${escapeHTML(cam)}" data-id="${escapeHTML(id)}"${cmd && !busy ? '' : ' disabled'}>${glyph}<span>${escapeHTML(text)}</span></button>`;
     }).join('');
   }
+  // buttons of the camera's own device: {left:'button.…', …}; null when the camera cannot move
+  camMoves(cam) {
+    if (this.readOnly(cam)) return null;
+    const reg = this._hass?.entities || {}, devs = new Set(this.camGateIds(cam).map(id=>reg[id]?.device_id).filter(Boolean)), found = {};
+    if (!devs.size) return null;
+    for (const [id,e] of Object.entries(reg)) {
+      if (!id.startsWith('button.') || !devs.has(e?.device_id) || e.hidden) continue;
+      const row = this.row(id), key = row && !row.hidden && !this.readOnly(id) && (camMoveOf(e.translation_key) || camMoveOf(id.slice(7)) || camMoveOf(row.name));
+      if (key) (found[key] ||= []).push(id);
+    }
+    const out = {}, own = `button.${String(cam).split('.')[1]}_`;
+    // a recorder with several cameras in one device: only the button named after this camera
+    for (const [key,ids] of Object.entries(found)) { const id = ids.length === 1 ? ids[0] : ids.find(x=>x.startsWith(own)); if (id) out[key] = id; }
+    return ['left','right','up','down'].filter(k=>out[k]).length >= 2 ? out : null;
+  }
+  camMovesHTML(cam) {
+    const moves = this.camMoves(cam);
+    if (!moves) return '';
+    const busy = this.pending.has(`cam-move:${cam}`), off = this._hass?.connected === false;
+    const button = ([k,label,glyph]) => `<button class="round" data-act="cam-move" data-id="${escapeHTML(cam)}" data-val="${k}" aria-label="${escapeHTML(T(label))}" title="${escapeHTML(T(label))}"${off || !available(this.row(moves[k])) ? ' disabled' : busy && k !== 'stop' ? ' aria-disabled="true"' : ''}>${icon(glyph)}</button>`;
+    // zoom stays together, so on a narrow phone it moves below the arrows as a pair
+    const group = zoom => { const list = CAM_MOVES.filter(([k])=>moves[k] && ['in','out'].includes(k) === zoom); return list.length ? `<span>${list.map(button).join('')}</span>` : ''; };
+    return `<div class="cam-moves" role="group" aria-label="${escapeHTML(T('Ruch kamery'))}">${group(false)}${group(true)}</div>`;
+  }
+  // one step at a time; Stop works at once, also while a step is still being sent
+  async camMove(cam,move) {
+    const id = this.camMoves(cam)?.[move], key = `cam-move${move === 'stop' ? '-stop' : ''}:${cam}`;
+    if (!id || this.pending.has(key) || !available(this.row(id)) || this._hass?.connected === false) return;
+    await this.call(key,'button','press',{entity_id:id},'Urządzenie nie przyjęło polecenia.');
+  }
   fillCamGates() {
     this.shadowRoot?.querySelectorAll?.('.cam-box>.cam-gates').forEach(box=>{
       const html = this.camGateButtons(box.dataset.cam);
@@ -12654,9 +12690,9 @@ class AuraDomu extends HTMLElement {
     };
   }
   cameraParts(row) {
-    const name = this.labelFor(row);
+    const name = this.labelFor(row), gates = this.camGates(row.id).length ? `<div class="cam-gates">${this.camGateButtons(row.id)}</div>` : '', controls = this.camMovesHTML(row.id) + gates;
     return {head:this.popHead('shield','',name,[this.popRoom(row,name),this.stateText(row)].filter(Boolean).join(' · ')),visual:this.popCamera(row),
-      ...(this.camGates(row.id).length ? {controls:`<div class="cam-gates">${this.camGateButtons(row.id)}</div>`} : {}),actions:this.popActions(row)};
+      ...(controls ? {controls} : {}),actions:this.popActions(row)};
   }
   // zamek, brama, drzwi, roleta: rysunek, przyciski z podpisem i ostrzeżeniem przed drugim stuknięciem
   deviceParts(row) {
@@ -20645,6 +20681,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'scene') void this.activateScene(id);
     if (act === 'sec-action-run' && !(ev.detail > 1)) void this.runSecurityAction(id);
     if (act === 'valve' && ['open_valve','close_valve'].includes(button.dataset.cmd)) void this.call(id,'valve',button.dataset.cmd,{entity_id:id},'Urządzenie nie przyjęło polecenia.');
+    if (act === 'cam-move') void this.camMove(id,button.dataset.val);
     if (act === 'cam-gate' && !(ev.detail > 1)) void this.camGateTap(button.dataset.cam,id);
     if (act === 'press') {
       const domain = id.split('.')[0];

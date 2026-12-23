@@ -2,6 +2,7 @@
 
 ## 0.19.107
 
+- **Move the camera (#413, #392):** cameras with movement buttons in Home Assistant, for example Arlo and Reolink, get arrows in the camera window, plus home position, stop and zoom when the camera has them.
 - **Scenes on the room page (#416):** the scenes of a room are now above its lights, up to six and the rest under "Show all". You can turn this off in Settings → Rooms and floors.
 - **Philips Hue scenes are found more reliably (#416):** Aura now also uses the lights of the Hue room, so the scenes show up even when a light has another area, or none, in Home Assistant.
 - Thank you all for your suggestions, translations and reports!
