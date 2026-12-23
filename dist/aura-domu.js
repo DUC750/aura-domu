@@ -1568,6 +1568,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .pop-power svg{width:34px;height:34px}.pop-power[aria-pressed=true]{color:var(--accent);box-shadow:var(--raised),0 0 26px color-mix(in srgb,var(--accent) 30%,transparent)}.pop-power:disabled{opacity:.6}
 .pop-dim{display:grid;gap:8px;font-size:13px;color:var(--muted)}.pop-dim .dim{width:100%;margin:0}
 .pop-dim :is(.ct,.hue){-webkit-appearance:none;appearance:none;width:100%;height:12px;margin:5px 0;border-radius:999px;cursor:pointer}.pop-dim .ct{background:linear-gradient(90deg,#ffa95c,#fff1de,#cfe2ff)}.pop-dim .hue{background:linear-gradient(90deg,#f33,#fb3,#ff3,#3d5,#3cf,#36f,#c3f,#f33)}.pop-dim :is(.ct,.hue)::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid color-mix(in srgb,var(--muted) 60%,transparent);box-shadow:0 1px 4px rgba(0,0,0,.25)}.pop-dim :is(.ct,.hue)::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid color-mix(in srgb,var(--muted) 60%,transparent)}.pop-dim :is(.ct,.hue):disabled{opacity:.5}
+.light-scenes{display:flex;flex-wrap:wrap;gap:8px}.light-scenes>span{flex:0 0 100%;color:var(--muted);font-size:13px}.light-scenes .mini{min-height:40px;max-width:100%}.light-scenes .mini svg{flex:none}
 .light-swatches{display:flex;flex-wrap:wrap;gap:10px}.light-swatches .swatch{width:32px;height:32px;padding:0;border-radius:50%;background:var(--sw);border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);cursor:pointer}.light-swatches .swatch[aria-pressed=true]{outline:2px solid var(--text);outline-offset:2px}
 .pop-spark{position:relative;height:96px;margin:0 0 16px;padding:14px 0 12px;border-radius:16px;background:var(--low);box-shadow:var(--sunken-sm);overflow:hidden}
 .pop-spark svg{display:block;width:100%;height:100%}.pop-spark .line{fill:none;stroke:var(--hot);stroke-width:2;vector-effect:non-scaling-stroke}.pop-spark .area{fill:color-mix(in srgb,var(--hot) 16%,transparent)}
@@ -3479,6 +3480,12 @@ function roomIcon(name) {
   const plain = fold(name);
   return roomIconStyles.find(([matches]) => matches.some(re => re.test(plain)))?.[1] || 'rooms';
 }
+// #416: icons of the scenes in the light window; names of the usual Hue scenes first, then the same rules as the quick actions on Home
+const LIGHT_SCENE_ICONS = [[/zachod|sunset|dusk|zmierzch|abendrot|sonnenuntergang|coucher|tramonto|atardecer/,'sunrise'],[/read|czyt|lese|lectur|lettura|lezen/,'paper'],[/focus|concentr|koncentr|konzentr|work|praca/,'light'],[/energ|bright|jasn|hell|dzien|daylight/,'sun'],[/nightlight|dimm|przyciem|gedimmt/,'moon'],[/relaks|entspann|detente|ontspan|cozy|przytul/,'sofa'],[/tropic|tropik|forest|spring|wiosn|savanna|las(?![a-z])/,'leaf'],[/fire|ogni|candle|swiec|kamin|komin/,'fire'],[/party|imprez/,'sound']];
+function lightSceneIcon(name) {
+  const plain = fold(name);
+  return LIGHT_SCENE_ICONS.find(([match])=>match.test(plain))?.[1] || presetIcon(name);
+}
 function presetIcon(name) {
   const plain = fold(name);
   const styles = [[/rano|poran|morning|wake/,'sunrise'],[/wiecz|evening|relax/,'sofa'],[/film|movie|kino|tv/,'film'],[/noc|night|sleep|spa/,'moon'],[/wyj|away|leave|poza/,'out']];
@@ -4435,6 +4442,7 @@ const SPLIT_POWER = {grid_import_power:{label:'Sieć – pobór (moc)',glyph:'py
   battery_discharge_power:{label:'Magazyn – rozładowanie (moc)',glyph:'bolt',max:10,split:true},battery_charge_power:{label:'Magazyn – ładowanie (moc)',glyph:'bolt',max:10,split:true}};
 const SPLIT_POWER_KEYS = Object.keys(SPLIT_POWER);
 // #40: na diagramie mieści się 4 odbiorników, kolejne są tylko kafelkami
+const LIGHT_SCENES_MAX = 6;
 const FLOW_DEVICES_MAX = 8, FLOW_DIAGRAM_MAX = 4;
 const ENERGY_KEYS = {grid_power:{label:'Sieć – moc',glyph:'pylon',max:10},solar_power:{label:'Panele – moc',glyph:'sun',max:10},battery_power:{label:'Magazyn – moc',glyph:'bolt',max:10},
   battery_soc:{label:'Magazyn – naładowanie',glyph:'bolt',max:10,soc:true},home_power:{label:'Pobór domu',glyph:'home',max:10,multi:true},
@@ -9884,6 +9892,26 @@ class AuraDomu extends HTMLElement {
     }
     return out;
   }
+  // #416: sceny w oknie światła: z tego samego pokoju (tak przypisuje je Hue) albo takie, które zawierają to światło.
+  // Scena jeszcze nieużyta ma stan „unknown”, ale działa, więc odpada tylko „unavailable”
+  lightScenes(row) {
+    const h = this._hass || {}, E = this.prefs().entities, reg = h.entities || {}, devs = h.devices || {};
+    const areaOf = id => { const own = isObj(E[id]) ? E[id].room : null, e = reg[id]; return own != null ? String(own) : e?.area_id || devs[e?.device_id]?.area_id || null; };
+    const area = areaOf(row.id), room = area ? fold(h.areas?.[area]?.name || '') : '';
+    return Object.keys(h.states || {}).filter(id=>id.startsWith('scene.') && h.states[id]?.state !== 'unavailable').filter(id=>{
+      const members = h.states[id].attributes?.entity_id;
+      return area && areaOf(id) === area || Array.isArray(members) && members.includes(row.id);
+    }).map(id=>this.row(id)).filter(r=>r && !r.hidden && !reg[r.id]?.hidden && !(isObj(E[r.id]) && E[r.id].hidden === true) && !this.readOnly(r.id)).map(r=>{
+      const full = this.displayText(this.labelFor(r)), cut = room && fold(full).startsWith(`${room} `) ? full.slice(room.length).trim() : '';
+      return {id:r.id,name:cut || full,glyph:this.uiPrefs().quick_icons?.[r.id] || lightSceneIcon(cut || full)};
+    }).sort((a,b)=>a.name.localeCompare(b.name,this.lang));
+  }
+  lightScenesHTML(row) {
+    const list = this.lightScenes(row);
+    if (!list.length) return '';
+    const more = list.length > LIGHT_SCENES_MAX, all = this.lightScenesAll === row.id, shown = more && !all ? list.slice(0,LIGHT_SCENES_MAX) : list;
+    return `<div class="light-scenes" role="group" aria-label="${escapeHTML(T('Sceny'))}"><span aria-hidden="true">${escapeHTML(T('Sceny'))}</span>${shown.map(s=>`<button class="mini" data-act="scene" data-id="${escapeHTML(s.id)}"${this.pending.has(s.id) ? ' disabled' : ''}>${icon(s.glyph)}${escapeHTML(s.name)}</button>`).join('')}${more ? `<button class="mini" data-act="light-scenes-all" data-id="${escapeHTML(row.id)}" aria-expanded="${all}">${escapeHTML(all ? T('Pokaż mniej') : T('Pokaż wszystkie ({n})',{n:list.length}))}</button>` : ''}</div>`;
+  }
   async lightColor(id,data) {
     const row = this.row(id);
     if (!row || row.domain !== 'light' || this.readOnly(id)) return;
@@ -12687,6 +12715,8 @@ class AuraDomu extends HTMLElement {
     if (d === 'light' && on) controls += this.lightLevelsHTML(row);
     // #376: barwa bieli i kolor tylko dla świateł, które je obsługują (supported_color_modes), i tylko gdy świeci
     if (d === 'light' && on && isOn && !this.readOnly(row.id)) controls += this.lightColorHTML(row);
+    // #416: sceny także przy zgaszonym świetle, bo scena je zapala
+    if (d === 'light' && on && !this.readOnly(row.id)) controls += this.lightScenesHTML(row);
     if (run && on) controls = `<div class="pop-lock-btns"><button class="mini" data-act="scene" data-id="${id}" ${this.pending.has(row.id) ? 'disabled' : ''}>${icon('play')}${escapeHTML(T(d === 'scene' ? 'Włącz' : 'Uruchom'))}</button></div>`;
     const bat = this.deviceBatteryRow(row.id);
     return {
@@ -20595,6 +20625,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'hvac') void this.call(`${id}:set_hvac_mode`,'climate','set_hvac_mode',{entity_id:id,hvac_mode:button.dataset.val},'Termostat nie przyjął zmiany.');
     if (act === 'preset') void this.call(`${id}:set_preset_mode`,'climate','set_preset_mode',{entity_id:id,preset_mode:button.dataset.val},'Termostat nie przyjął zmiany.');
     if (act === 'ac') { const data = {entity_id:id}; if (button.dataset.field) data[button.dataset.field] = button.dataset.val; void this.call(`${id}:${button.dataset.cmd}`,'climate',button.dataset.cmd,data,'Klimatyzacja nie przyjęła polecenia.'); }
+    if (act === 'light-scenes-all') { this.lightScenesAll = this.lightScenesAll === id ? null : id; this.queue(); }
     if (act === 'light-hue') { const h = Number(button.dataset.val); if (LIGHT_SWATCHES.some(([x])=>x === h)) void this.lightColor(id,{hs_color:[h,100]}); }
     if (act === 'light-level') {
       // zgaszone światło z „Pytaj przed przełączeniem” zapala się dopiero po drugim stuknięciu, jak przy przycisku zasilania
