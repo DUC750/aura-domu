@@ -3488,7 +3488,7 @@ function lightSceneIcon(name) {
 }
 function presetIcon(name) {
   const plain = fold(name);
-  const styles = [[/rano|poran|morning|wake/,'sunrise'],[/wiecz|evening|relax/,'sofa'],[/film|movie|kino|tv/,'film'],[/noc|night|sleep|spa/,'moon'],[/wyj|away|leave|poza/,'out']];
+  const styles = [[/rano(?!c)|poran|morning|wake/,'sunrise'],[/wiecz|evening|relax/,'sofa'],[/film|movie|kino|tv/,'film'],[/noc|night|sleep|spa/,'moon'],[/wyj|away|leave|poza/,'out']];
   return styles.find(([match]) => match.test(plain))?.[1] || 'spark';
 }
 

@@ -71,4 +71,7 @@ test('names are escaped and the usual Hue scenes get their icon', () => {
   assert.equal(run("lightSceneIcon('Read')"), 'paper');
   assert.equal(run("lightSceneIcon('Nightlight')"), 'moon');
   assert.equal(run("lightSceneIcon('Abc')"), 'spark');
+  // "Dobranoc" has "rano" (morning) inside, but means good night, also on Home
+  assert.equal(run("presetIcon('Dobranoc')"), 'moon');
+  assert.equal(run("presetIcon('Rano')"), 'sunrise');
 });
