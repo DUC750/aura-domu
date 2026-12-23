@@ -11680,7 +11680,8 @@ class AuraDomu extends HTMLElement {
   startSecurityCamera(tile) { this.securityCamera = this.cameraPlayer(tile,tile.dataset.id); }
   // odtwarzacz Home Assistant (karta picture-entity, obraz na żywo) nad podglądem; widać go dopiero, gdy ruszy obraz.
   // `failed` woła się raz, gdy obraz nie ruszy w czasie `wait` albo strumień się urwie (nie po zwykłym zamknięciu)
-  cameraPlayer(tile,id,{wait = 15000,fit = '',failed = null} = {}) {
+  // `video`: odtwarzacz HA zanim ruszy (i gdy nie ruszy) pokazuje MJPEG i też zgłasza „load”; liczy się tylko obraz z odtwarzacza wideo
+  cameraPlayer(tile,id,{wait = 15000,fit = '',video = false,failed = null} = {}) {
     const host = document.createElement('span');
     host.className = 'security-camera-player';
     host.inert = true;
@@ -11697,10 +11698,20 @@ class AuraDomu extends HTMLElement {
       session.close();
       if (failed) void Promise.resolve().then(failed);
     };
-    const timer = setTimeout(fail,wait);
-    host.addEventListener('load',()=>{
+    let timer = setTimeout(fail,wait), source = null;
+    const from = ev => ev?.composedPath?.()[0] || null;
+    host.addEventListener('load',ev=>{
+      if (video && !['ha-hls-player','ha-web-rtc-player'].includes(from(ev)?.localName)) return;
+      source = from(ev);
       clearTimeout(timer);
       host.dataset.playing = '';
+    });
+    // grający strumień stracił obraz: HA próbuje dalej, a okno znów pokazuje zrzut z podpisem
+    if (video) host.addEventListener('streams',ev=>{
+      if (done || !source || from(ev) !== source || ev.detail?.hasVideo !== false) return;
+      source = null;
+      delete host.dataset.playing;
+      timer = setTimeout(fail,wait);
     });
     host.addEventListener('error',fail);
     host.addEventListener('ll-rebuild',fail);
@@ -12043,7 +12054,7 @@ class AuraDomu extends HTMLElement {
     if (this.popPlayer) { if (this.popPlayer.card) this.popPlayer.card.hass = this._hass; return; }
     const id = box.dataset.player, src = safePic(this.row(id)?.attrs.entity_picture);
     box.innerHTML = `${src ? `<img src="${escapeHTML(src)}" alt="" onerror="this.remove()">` : ''}<small class="pop-cam-wait" role="status">${escapeHTML(T('Łączę z kamerą…'))}</small>`;
-    this.popPlayer = this.cameraPlayer(box,id,{wait:30000,fit:'contain',failed:()=>{
+    this.popPlayer = this.cameraPlayer(box,id,{wait:30000,fit:'contain',video:true,failed:()=>{
       if (this.popPlayer?.tile !== box) return;
       this.popPlayer = null;
       (this.popCamFailed ||= new Set()).add(`player:${id}`);

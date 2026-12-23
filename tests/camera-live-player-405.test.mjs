@@ -17,7 +17,7 @@ function setup() {
     globalThis.hosts = [];
     document.createElement = tag => {
       if (tag === 'hui-picture-entity-card') return {setConfig(config) { this.config = config; }};
-      const on = {}, host = {dataset:{}, isConnected:false, setAttribute(){}, addEventListener(t,f){ on[t] = f; }, emit(t,detail){ on[t]?.({detail}); }, append(card){ this.card = card; }, remove(){ this.isConnected = false; }};
+      const on = {}, host = {dataset:{}, isConnected:false, setAttribute(){}, addEventListener(t,f){ on[t] = f; }, emit(t,detail,from){ on[t]?.({detail, composedPath:() => [from]}); }, append(card){ this.card = card; }, remove(){ this.isConnected = false; }};
       hosts.push(host);
       return host;
     };
@@ -42,6 +42,7 @@ function setup() {
   c.shadowRoot = {activeElement:null, querySelector:s => s.includes('data-player') ? box : null, querySelectorAll:() => []};
   return {c, run, visual:() => visual, box:() => box, hosts:run('hosts'), timers:run('timers')};
 }
+const HLS = {localName:'ha-hls-player'};
 const flush = async () => { for (let i = 0; i < 5; i++) await Promise.resolve(); };
 
 test('an Arlo camera window plays the live picture in the Home Assistant player', () => {
@@ -55,8 +56,34 @@ test('an Arlo camera window plays the live picture in the Home Assistant player'
   assert.equal(config.fit_mode, 'contain');
   assert.match(box().innerHTML, /camera_proxy\/camera\.aarlo_front/);
   assert.match(box().innerHTML, /Connecting to the camera/);
-  hosts[0].emit('load');
+  hosts[0].emit('load', undefined, HLS);
   assert.equal(hosts[0].dataset.playing, '');
+});
+
+test('the MJPEG picture inside the Home Assistant player is not taken for the live one', async () => {
+  const {c, visual, hosts, timers} = setup();
+  c.details(ARLO.id);
+  for (const localName of ['ha-camera-stream', 'ha-mjpeg-player']) hosts[0].emit('load', undefined, {localName});
+  assert.equal(hosts[0].dataset.playing, undefined, 'the last recording stays under the "Connecting" picture');
+  timers.filter(t => t.ms === 30000 && !t.off).forEach(t => t.fn());
+  await flush();
+  assert.match(visual(), /camera_proxy_stream/, 'and the time limit still runs');
+});
+
+test('a live stream that loses its picture shows "Connecting" again and can come back', () => {
+  const {c, hosts, timers} = setup();
+  c.details(ARLO.id);
+  const waiting = () => timers.filter(t => t.ms === 30000 && !t.off).length;
+  hosts[0].emit('load', undefined, HLS);
+  assert.equal(waiting(), 0);
+  hosts[0].emit('streams', {hasVideo:false}, {localName:'ha-web-rtc-player'});
+  assert.equal(hosts[0].dataset.playing, '', 'the other, unused player does not matter');
+  hosts[0].emit('streams', {hasVideo:false}, HLS);
+  assert.equal(hosts[0].dataset.playing, undefined);
+  assert.equal(waiting(), 1);
+  hosts[0].emit('load', undefined, HLS);
+  assert.equal(hosts[0].dataset.playing, '');
+  assert.equal(waiting(), 0);
 });
 
 test('other cameras keep the MJPEG picture', () => {
@@ -82,7 +109,7 @@ test('when the player does not start or breaks, the previous picture comes back,
     const {c, visual, hosts, timers} = setup();
     c.details(ARLO.id);
     if (how === 'timeout') timers.filter(t => t.ms === 30000 && !t.off).forEach(t => t.fn());
-    else { hosts[0].emit('load'); hosts[0].emit('camera-stream-status-changed', {disconnected:true}); }
+    else { hosts[0].emit('load', undefined, HLS); hosts[0].emit('camera-stream-status-changed', {disconnected:true}); }
     await flush();
     assert.equal(hosts[0].isConnected, false, how);
     assert.match(visual(), /camera_proxy_stream\/camera\.aarlo_front/, how);
