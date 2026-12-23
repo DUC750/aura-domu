@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.102
+// Aura domu — karta Home Assistanta · v0.19.103
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.102 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.103 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -14268,7 +14268,7 @@ class AuraDomu extends HTMLElement {
   }
   evChargeSettings() {
     if ((this.config?.energy_page?.ev !== undefined ? this.config.energy_page.ev : this.prefs().energy.ev) === false) return '';
-    const groups = [...this.evChargeTargets()].map(([key,ev])=>`<div class="ev-charge-set"><p class="ev-charge-name">${escapeHTML(this.displayText(ev.name || T(ev.charger || !ev.soc ? 'Ładowarka' : 'Samochód')))}</p><div class="cost-sensors">${Object.entries(EV_CHARGE_PICK).map(([field,[label]])=>`<div class="ui-pref"><p>${escapeHTML(T(label))}</p>${this.pickButton('evcharge','evcharge-pick',`${key}|${field}`)}</div>`).join('')}</div></div>`).join('');
+    const groups = [...this.evChargeTargets()].map(([key,ev])=>`<p class="ev-charge-name">${escapeHTML(this.displayText(ev.name || T(ev.charger || !ev.soc ? 'Ładowarka' : 'Samochód')))}</p><div class="cost-sensors">${Object.entries(EV_CHARGE_PICK).map(([field,[label]])=>`<div class="ui-pref"><p>${escapeHTML(T(label))}</p>${this.pickButton('evcharge','evcharge-pick',`${key}|${field}`)}</div>`).join('')}</div>`).join('');
     if (!groups) return '';
     return `<article class="tile wide-tile" id="ev-charge-settings"><span class="label">${icon('car')}${escapeHTML(T('Statystyki ładowania'))}</span><div class="card-body"><p class="note-line">${escapeHTML(T('Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.'))}</p>${groups}</div></article>`;
   }
@@ -20747,7 +20747,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.102 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.103 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

@@ -680,6 +680,16 @@
       "picker.test.mjs",
       "todo-close-hide-done.test.mjs",
       "release-workflows.test.mjs"
+    ],
+    "0.19.103 Arlo live player #405, charging sensors in Settings #371, Weather and heat pump drawings, pinned workflow tools #398": [
+      "camera-live-player-405.test.mjs",
+      "ev-charge-settings-371.test.mjs",
+      "ev-charge-stats-371.test.mjs",
+      "security-camera-68.test.mjs",
+      "weather-header-scene.test.mjs",
+      "heat-pump-art.test.mjs",
+      "heat-pump.test.mjs",
+      "release-workflows.test.mjs"
     ]
   },
   "translationKeys": [
@@ -911,6 +921,9 @@
     "Ukrywaj kupione",
     "Ukrywaj zrobione",
     "Pokaż kupione",
-    "Pokaż zrobione"
+    "Pokaż zrobione",
+    "Okres statystyk",
+    "Obraz na żywo z odtwarzacza Home Assistant",
+    "Łączę z kamerą…"
   ]
 }

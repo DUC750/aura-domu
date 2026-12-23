@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.19.103
+
+- PL: **Kamery Arlo na żywo (#405):** okno kamery, także po dzwonku, pokazuje obraz na żywo z odtwarzacza Home Assistant zamiast ostatniego nagrania. Dla innych kamer możesz to włączyć w ustawieniach kamery; domyślnie działają jak dotąd.
+- EN: **Arlo cameras live (#405):** the camera window, also after a doorbell press, shows the live picture from the Home Assistant player instead of the last recording. You can turn this on for other cameras in the camera's settings; by default they work as before.
+- PL: **Statystyki ładowania auta (#371):** czujniki energii, kosztu i liczby ładowań wybierzesz teraz w Ustawienia → Energia, osobno dla każdego auta, bez YAML. Dotychczasowy YAML działa dalej.
+- EN: **Car charging statistics (#371):** you can now choose the energy, cost and session sensors in Settings → Energy, separately for each car, without YAML. Existing YAML keeps working.
+- PL: **Nowy rysunek Pogody (PR #404):** stacja pogodowa, duże słońce, księżyc albo chmura, termometr z prawdziwą temperaturą i kompas z kierunkiem wiatru.
+- EN: **New Weather drawing (PR #404):** a weather station, a large sun, moon or cloud, a thermometer with the real temperature and a compass with the wind direction.
+- PL: **Nowy rysunek pompy ciepła (PR #408):** jednostka zewnętrzna, dom z grzejnikiem, COP i temperatura termostatu na zakładce Ogrzewanie.
+- EN: **New heat pump drawing (PR #408):** the outdoor unit, a house with a radiator, COP and the thermostat temperature on the Heating tab.
+- PL: **Bezpieczniejsze budowanie (#398):** narzędzia na GitHubie mają stałe, sprawdzone wersje.
+- EN: **Safer builds (#398):** the tools used on GitHub now have fixed, checked versions.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.102
 
 - PL: **Dzwonek Arlo (#405, PR #411):** naciśnięcie dzwonka z integracji Aarlo („Ding”) otwiera kamerę, także po zmianie nazwy czujnika.
