@@ -21,6 +21,11 @@
     "NW"
   ],
   "strings": {
+    "Okres statystyk": "Statistics period",
+    "Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.": "Ready sensors from Home Assistant for the charging statistics on the Energy tab. Empty fields are hidden. Saved in your HA account.",
+    "Obraz na żywo z odtwarzacza Home Assistant": "Live picture from the Home Assistant player",
+    "Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.": "Turn on when the camera window shows the last recording instead of the live picture. Automatic: Arlo cameras only.",
+    "Łączę z kamerą…": "Connecting to the camera…",
     "Przyciski przy kamerze": "Buttons on the camera",
     "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Open a gate, door or garage while watching the picture. Up to 3 buttons per camera: under the picture and in the live window. For safety you need to tap twice.",
     "Kamera po dzwonku": "Doorbell camera",

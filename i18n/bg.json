@@ -1940,7 +1940,12 @@
     "Jak wszystkie: {r}": "Като всички стаи: {r}",
     "Wirtualne urządzenie: {n}": "Виртуално устройство: {n}",
     "Przyciski przy kamerze": "Бутони при камерата",
-    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Отворете портал, врата или гараж, докато гледате картината. До 3 бутона на камера: под картината и в прозореца на живо. За сигурност трябва да докоснете два пъти."
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Отворете портал, врата или гараж, докато гледате картината. До 3 бутона на камера: под картината и в прозореца на живо. За сигурност трябва да докоснете два пъти.",
+    "Okres statystyk": "Период на статистиката",
+    "Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.": "Готови сензори от Home Assistant за статистиката на зареждането в раздел Енергия. Празните полета са скрити. Запазва се в твоя HA профил.",
+    "Obraz na żywo z odtwarzacza Home Assistant": "Картина на живо от плейъра на Home Assistant",
+    "Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.": "Включи, когато прозорецът на камерата показва последния запис вместо картина на живо. Автоматично: само камери Arlo.",
+    "Łączę z kamerą…": "Свързване с камерата…"
   },
   "demo": {
     "Sufit": "Таван",

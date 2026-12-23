@@ -1940,7 +1940,12 @@
     "Jak wszystkie: {r}": "Όπως όλα: {r}",
     "Wirtualne urządzenie: {n}": "Εικονική συσκευή: {n}",
     "Przyciski przy kamerze": "Κουμπιά στην κάμερα",
-    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Ανοίξτε πύλη, πόρτα ή γκαράζ βλέποντας την εικόνα. Έως 3 κουμπιά ανά κάμερα: κάτω από την εικόνα και στο ζωντανό παράθυρο. Για ασφάλεια πρέπει να πατήσετε δύο φορές."
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Ανοίξτε πύλη, πόρτα ή γκαράζ βλέποντας την εικόνα. Έως 3 κουμπιά ανά κάμερα: κάτω από την εικόνα και στο ζωντανό παράθυρο. Για ασφάλεια πρέπει να πατήσετε δύο φορές.",
+    "Okres statystyk": "Περίοδος στατιστικών",
+    "Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.": "Έτοιμοι αισθητήρες από το Home Assistant για τα στατιστικά φόρτισης στην καρτέλα Ενέργεια. Τα κενά πεδία αποκρύπτονται. Αποθήκευση στον λογαριασμό σας HA.",
+    "Obraz na żywo z odtwarzacza Home Assistant": "Ζωντανή εικόνα από το πρόγραμμα αναπαραγωγής του Home Assistant",
+    "Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.": "Ενεργοποιήστε το όταν το παράθυρο της κάμερας δείχνει την τελευταία εγγραφή αντί για ζωντανή εικόνα. Αυτόματα: μόνο κάμερες Arlo.",
+    "Łączę z kamerą…": "Σύνδεση με την κάμερα…"
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

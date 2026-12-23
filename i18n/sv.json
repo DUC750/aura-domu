@@ -1905,7 +1905,12 @@
     "Jak wszystkie: {r}": "Som alla rum: {r}",
     "Wirtualne urządzenie: {n}": "Virtuell enhet: {n}",
     "Przyciski przy kamerze": "Knappar vid kameran",
-    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Öppna grind, dörr eller garage medan du ser bilden. Högst 3 knappar per kamera: under bilden och i livefönstret. För säkerhets skull måste du trycka två gånger."
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Öppna grind, dörr eller garage medan du ser bilden. Högst 3 knappar per kamera: under bilden och i livefönstret. För säkerhets skull måste du trycka två gånger.",
+    "Okres statystyk": "Statistikperiod",
+    "Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.": "Färdiga sensorer från Home Assistant för laddstatistiken på fliken Energi. Tomma fält döljs. Sparas i ditt HA-konto.",
+    "Obraz na żywo z odtwarzacza Home Assistant": "Livebild från Home Assistants spelare",
+    "Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.": "Slå på när kamerafönstret visar den senaste inspelningen i stället för livebilden. Automatiskt: endast Arlo-kameror.",
+    "Łączę z kamerą…": "Ansluter till kameran…"
   },
   "countries": {
     "Australia": "Australien",

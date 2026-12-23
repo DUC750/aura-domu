@@ -353,6 +353,7 @@ button.state-chip{cursor:pointer;font:inherit;font-size:11px;min-height:28px}
 .energy-key > svg{width:20px;height:20px;margin-top:2px;color:var(--symbol)}
 .energy-key b{display:block;font-weight:550;font-size:13px;margin-bottom:4px}
 .energy-key > div > small{color:var(--muted)}
+.ev-charge-name{margin:14px 0 2px;font-weight:600;font-size:14px}
 .cost-sensors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 12px}
 .energy-cost-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;align-items:end;margin:12px 0}
 .energy-cost-form label{display:grid;gap:5px;min-width:0}
@@ -1549,6 +1550,8 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .aura-dialog:has(.pop-map){width:min(560px,calc(100vw / var(--aura-zoom,1) - 30px))}
 .pop-cam{position:relative;aspect-ratio:16/9;margin:14px 0 16px;border-radius:16px;overflow:hidden;background:#000;box-shadow:var(--sunken-sm)}
 .pop-cam iframe,.pop-cam img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
+.pop-cam-wait{position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:10px;background:rgba(0,0,0,.62);color:#fff;font-size:12px}
+.pop-cam:has([data-playing]) .pop-cam-wait{display:none}
 .pop-cam.off{display:grid;place-items:center;align-content:center;gap:8px;background:var(--low);color:var(--muted);font-size:13px}
 .pop-cam.off svg{width:30px;height:30px;opacity:.7}
 .aura-dialog:has(.pop-cam){width:min(760px,calc(100vw / var(--aura-zoom,1) - 30px))}
@@ -2024,6 +2027,8 @@ const signalScenes = `
 let LANG = 'pl';
 const EN = {
   // #392
+  'Okres statystyk':'Statistics period','Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.':'Ready sensors from Home Assistant for the charging statistics on the Energy tab. Empty fields are hidden. Saved in your HA account.',
+  'Obraz na żywo z odtwarzacza Home Assistant':'Live picture from the Home Assistant player','Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.':'Turn on when the camera window shows the last recording instead of the live picture. Automatic: Arlo cameras only.','Łączę z kamerą…':'Connecting to the camera…',
   'Przyciski przy kamerze':'Buttons on the camera','Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.':'Open a gate, door or garage while watching the picture. Up to 3 buttons per camera: under the picture and in the live window. For safety you need to tap twice.',
   // #388
   'Kamera po dzwonku':'Doorbell camera','Po naciśnięciu dzwonka otwiera się podgląd kamery na żywo, na każdej zakładce. Okno zamyka się samo po 3 minutach.':'When the doorbell is pressed, the live camera view opens on every tab. The window closes by itself after 3 minutes.','Kamera':'Camera','Dodaj godziny':'Add hours','Usuń godziny':'Remove hours','Jak wszystkie: {r}':'Like all rooms: {r}',
@@ -2853,6 +2858,7 @@ const LIGHT_COLOR_MODES = ['hs','xy','rgb','rgbw','rgbww'];
 const LIGHT_SWATCHES = [[0,'Czerwony'],[30,'Pomarańczowy'],[55,'Żółty'],[120,'Zielony'],[220,'Niebieski'],[280,'Fioletowy']];
 const lightLevelList = v => Array.isArray(v) ? [...new Set(v.map(Number).filter(n=>Number.isInteger(n) && n >= 1 && n <= 100))].sort((a,b)=>a - b).slice(0,LIGHT_LEVEL_MAX) : null;
 const PREF_FIELD = {
+  camplayer:v=>typeof v === 'boolean',
   central_heat:v=>typeof v === 'boolean',
   gates:v=>Array.isArray(v) && v.length <= CAM_GATE_MAX && v.every(x=>typeof x === 'string' && CAM_GATE_ID.test(x)) && new Set(v).size === v.length,
   levels:v=>Array.isArray(v) && v.length <= LIGHT_LEVEL_MAX && v.every(n=>Number.isInteger(n) && n >= 1 && n <= 100) && new Set(v).size === v.length,
@@ -3135,13 +3141,23 @@ const personTrackerBatteryValue = (a,strict = false) => {
   const v = Number(raw);
   return Number.isFinite(v) && raw !== '' ? Math.round(v) : null;
 };
+// #371: czujniki statystyk ładowania wybrane w Ustawieniach, osobno dla każdego auta (klucz: czujnik baterii albo mocy)
+const EV_CHARGE_KEY = /^ev_charge:(?:charger|[a-z0-9_]+\.[a-z0-9_]+(?:#[a-z0-9_]+)?)$/;
+const cleanEvCharge = v => {
+  if (!isObj(v)) return undefined;
+  const out = {};
+  for (const k of EV_CHARGE) if (typeof v[k] === 'string' && ENTITY_REF.test(v[k])) out[k] = v[k];
+  if (Object.hasOwn(METER_PERIOD,v.charge_period)) out.charge_period = v.charge_period;
+  return Object.keys(out).length ? out : undefined;
+};
 const PREF_CLEAN = {
-  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','levels','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio','gates']) : undefined,
+  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','levels','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio','gates','camplayer']) : undefined,
   rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','room_notice','pos','hidden']) : undefined,
   cameras:(id,v)=>id.length <= 300 && typeof v === 'string' && /^camera\.[a-z0-9_]+$/.test(v) ? v : undefined,
   energy:(id,v)=>['grid_power','solar_power','battery_power','battery_soc','home_power','usage_energy','flow_devices','invert',...SPLIT_POWER_KEYS].includes(id) ? (refList(v) ? v : undefined)
     : id.startsWith('peak_') && Object.hasOwn(PEAK_KEYS,id.slice(5)) ? (peakRef(v,id.slice(5)) || undefined)
     : id.startsWith('peak_') && Object.hasOwn(PEAK_FIELDS,id.slice(5)) ? (PEAK_FIELDS[id.slice(5)].valid(v) ? v : undefined)
+    : id.startsWith('ev_charge:') ? (EV_CHARGE_KEY.test(id) ? cleanEvCharge(v) : undefined)
     : id === 'ev' ? (v === false ? v : Array.isArray(v) && v.length <= 10 && v.every(x=>isObj(x) && ['soc','power','range','charging'].every(k=>x[k] == null || typeof x[k] === 'string' && ENTITY_REF.test(x[k])) && (x.name == null || typeof x.name === 'string' && x.name.length <= 60)) ? v : undefined)
     : prim(v) ? v : undefined,
   // ustawienia z menu zamiast YAML: domownicy, kalendarze, kosze, czujnik na zewnątrz, pokoje na Domu, szybkie akcje
@@ -3261,6 +3277,7 @@ const NOT_ROOM = /apparent|feels[\s_.]?like|odczuw|gefuhlt|ressenti|(^|[\s_.])de
 // rodzaje coverów: tylko „shade” (roleta, zasłona, żaluzja, okiennica) trafia do zakładki Rolety i „otwórz wszystkie”
 // pola pełnej karty auta (#30) poza podstawowymi soc/power/range/charging
 // #371: statystyki ładowania auta (albo samej ładowarki) z gotowych czujników HA; Aura niczego nie dolicza poza średnim kosztem za kWh
+const EV_CHARGE_PICK = {charge_energy:['Energia ładowania','kwh'],charge_cost:['Koszt ładowania','cost'],charge_sessions:['Liczba ładowań','count'],charge_solar:['Z fotowoltaiki','kwh'],charge_grid:['Z sieci','kwh'],charge_period:['Okres statystyk','period']};
 const EV_CHARGE = ['charge_energy','charge_cost','charge_sessions','charge_solar','charge_grid'];
 const EV_EXTRA = ['charge_limit','time_to_full','energy_added','plugged_in','state','shift_state','speed','location','locked','sentry','inside_temp','outside_temp','climate_on','odometer','software','update','charger_status',...EV_CHARGE];
 // sporty Team Trackera: nazwy w Aurze i kolejność w kreatorze (piłka nożna pierwsza)
@@ -4615,6 +4632,7 @@ class AuraDomu extends HTMLElement {
     const sessionChanged = old?.user?.id !== hass.user?.id || old?.connection !== hass.connection;
     if (sessionChanged || hass.connected === false) {
       this.stopSecurityCameras();
+      this.stopPopPlayer();
       if (this.player?.library) this.closePlayer();
       this.setupQuery = '';
       const input = this.$('.setup-search');
@@ -6442,7 +6460,7 @@ class AuraDomu extends HTMLElement {
         (picker || tile)?.scrollIntoView({block:'start',behavior:'smooth'});
       }
     });
-    this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); if (this.editing?.type === 'devpop') { this.$('.aura-dialog').querySelectorAll('iframe').forEach(f=>f.remove()); this.disarm(); } this.bellCameraEnd(); this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
+    this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); if (this.editing?.type === 'devpop') { this.$('.aura-dialog').querySelectorAll('iframe').forEach(f=>f.remove()); this.stopPopPlayer(); this.disarm(); } this.bellCameraEnd(); this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
     this.$('.aura-dialog').addEventListener('cancel',ev=>{ if (this.editing?.saving) ev.preventDefault(); });
     this.picking = null;
     const pick = this.$('.pick-dialog');
@@ -7114,6 +7132,7 @@ class AuraDomu extends HTMLElement {
       const yaml = (this.config?.energy_page || this.config?.energy || {})[id];
       return {title:T(label),search:opts.length > 12,value:typeof own === 'string' && opts.some(([v])=>v === own) ? own : '',options:[['',typeof yaml === 'string' && yaml ? `${T('Z konfiguracji YAML')} (${yaml})` : T('Brak')],...opts]};
     }
+    if (kind === 'evcharge') return this.evChargeOptions(id);
     if (kind === 'peak') return this.peakPickOptions(id);
     if (kind === 'price') {
       const own = this.prefs().energy.price_chart, auto = this.priceSource({auto:true});
@@ -8534,6 +8553,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'ed-central-heat' && this.row(id)?.domain === 'climate' && ['','yes','no'].includes(val)) {
       this.editEntity(id,o=>{ if (val) o.central_heat = val === 'yes'; else delete o.central_heat; });
     }
+    if (act === 'ed-camplayer' && this.row(id)?.domain === 'camera' && ['','yes','no'].includes(val)) this.setCamPlayer(id,val);
     if (act === 'ed-kind') this.editEntity(id,o=>{ if (val) o.kind = val; else delete o.kind; });
     if (act === 'ed-ro') this.editEntity(id,o=>{ if (o.readonly) delete o.readonly; else o.readonly = true; });
     if (act === 'ed-level-del') this.editEntity(id,o=>{ const cur = Array.isArray(o.levels) ? o.levels : this.lightLevels(this.row(id)); o.levels = cur.filter(n=>n !== Number(val)); });
@@ -8769,7 +8789,8 @@ class AuraDomu extends HTMLElement {
       ${cover && this.coverKindOf(row) === 'shade' && (Number(row.attrs.supported_features) & 4) > 0 ? `<p class="note-line">${T('Przyciski pozycji na kafelku (najwyżej 4)')}</p><div class="modes">${COVER_PRESET_OPTIONS.map(n=>btn('ed-preset',`${n}%`,String(n),this.coverPresets(row.id).includes(n))).join('')}${Array.isArray(own.presets) ? btn('ed-preset',T('Domyślne'),'reset',false) : ''}</div>` : ''}
       ${row.domain === 'light' && this.canDim(row) && !own.readonly ? this.lightLevelEditor(row,own) : ''}
       ${group ? `<p class="note-line">${T('Strumień kamery')}</p><div class="modes">${btn('ed-stream',T('Automatycznie'),'',!stream)}${group.options.map(o=>btn('ed-stream',this.row(o)?.name || o,o,stream === o)).join('')}</div>` : ''}
-      ${row.domain === 'camera' ? `<p class="note-line">${T('Przyciski przy kamerze')}</p>${this.camGatePick(row.id)}` : ''}
+      ${row.domain === 'camera' ? `<p class="note-line">${T('Przyciski przy kamerze')}</p>${this.camGatePick(row.id)}
+        <p class="note-line">${T('Obraz na żywo z odtwarzacza Home Assistant')}</p><div class="modes">${[['',T('Automatycznie'),null],['yes',T('Tak'),true],['no',T('Nie'),false]].map(([v,l,x])=>btn('ed-camplayer',l,v,this.camPlayerOwn(row.id) === x)).join('')}</div><p class="note-line">${T('Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.')}</p>` : ''}
       ${foot(`${this.canControl(row) && toggleDomains.has(row.domain) && !own.readonly ? `<button class="mini" data-act="ed-confirm" aria-pressed="${own.confirm === true}">${icon('check')}${T('Pytaj przed przełączeniem')}</button>` : ''}${this.canControl(row) ? `<button class="mini" data-act="ed-ro" aria-pressed="${own.readonly === true}">${icon('eye')}${T(own.readonly ? 'Pozwól sterować' : 'Tylko podgląd')}</button>` : ''}${this.securityKind(row) ? `<button class="mini" data-act="ed-nosec" aria-pressed="${own.nosec === true}">${icon('shield')}${T(own.nosec ? 'Licz w ocenie Ochrony' : 'Nie licz w ocenie Ochrony')}</button>` : ''}<button class="mini" data-act="ed-hide">${icon('power')}${T(own.hidden || own.hidden !== false && this.wrappedHidden?.has(row.id) ? 'Pokaż w Aura domu' : 'Ukryj w Aura domu')}</button>${row.vehicle || own.vehicle === false ? `<button class="mini" data-act="ed-vehicle">${icon('spark')}${T(row.vehicle ? 'To nie jest samochód' : 'To jest samochód')}</button>` : ''}${changed ? `<button class="mini" data-act="ed-reset">${icon('arrow')}${T('Przywróć automat')}</button>` : ''}<button class="mini" data-act="ed-ha">${icon('settings')}${T('Szczegóły w Home Assistant')}</button>`)}`);
   }
   // własne `rooms` z YAML: pokój bez klucza `sockets` dostaje gniazdka wykryte w obszarze HA o tym samym id (albo nazwie).
@@ -11608,6 +11629,7 @@ class AuraDomu extends HTMLElement {
   stopLiveCameras(popup = false) {
     this.stopSecurityCameras();
     const pop = popup ? this.$('.aura-dialog [data-part="visual"]') : null;
+    if (popup && this.popPlayer) { this.stopPopPlayer(); delete this.signatures['.aura-dialog [data-part="visual"]']; }
     if (pop?.querySelector?.('.pop-cam iframe')) { pop.querySelectorAll('.pop-cam iframe').forEach(frame=>frame.remove()); delete this.signatures['.aura-dialog [data-part="visual"]']; }
   }
   stopSecurityCameras() {
@@ -11652,51 +11674,63 @@ class AuraDomu extends HTMLElement {
     current?.close();
     this.securityCamera = null;
     const tile = [...this.securityCameraTiles].find(([el,visible])=>visible && el.isConnected)?.[0];
-    if (tile) void this.startSecurityCamera(tile);
+    if (tile) this.startSecurityCamera(tile);
   }
 
-  async startSecurityCamera(tile) {
+  startSecurityCamera(tile) { this.securityCamera = this.cameraPlayer(tile,tile.dataset.id); }
+  // odtwarzacz Home Assistant (karta picture-entity, obraz na żywo) nad podglądem; widać go dopiero, gdy ruszy obraz.
+  // `failed` woła się raz, gdy obraz nie ruszy w czasie `wait` albo strumień się urwie (nie po zwykłym zamknięciu)
+  cameraPlayer(tile,id,{wait = 15000,fit = '',failed = null} = {}) {
     const host = document.createElement('span');
     host.className = 'security-camera-player';
     host.inert = true;
     host.setAttribute('aria-hidden','true');
+    let done = false;
     const session = {tile,card:null,close:()=>{
+      done = true;
       clearTimeout(timer);
       host.remove();
       session.card = null;
     }};
-    this.securityCamera = session;
-    const timer = setTimeout(session.close,15000);
+    const fail = ()=>{
+      if (done) return;
+      session.close();
+      if (failed) void Promise.resolve().then(failed);
+    };
+    const timer = setTimeout(fail,wait);
     host.addEventListener('load',()=>{
       clearTimeout(timer);
       host.dataset.playing = '';
     });
-    host.addEventListener('error',session.close);
-    host.addEventListener('ll-rebuild',session.close);
+    host.addEventListener('error',fail);
+    host.addEventListener('ll-rebuild',fail);
     host.addEventListener('camera-stream-status-changed',ev=>{
-      if (ev.detail?.unavailable || ev.detail?.disconnected) session.close();
+      if (ev.detail?.unavailable || ev.detail?.disconnected) fail();
     });
     tile.append(host);
-    try {
-      const tag = 'hui-picture-entity-card';
-      const config = {
-        type:'picture-entity',entity:tile.dataset.id,camera_view:'live',aspect_ratio:'16:9',
-        show_name:false,show_state:false,tap_action:{action:'none'},hold_action:{action:'none'},double_tap_action:{action:'none'}
-      };
-      // The helper triggers Lovelace's lazy import when no other picture card has been opened.
-      if (!customElements.get(tag)) {
-        const helpers = await window.loadCardHelpers?.();
-        if (!host.isConnected || !helpers?.createCardElement) { session.close(); return; }
-        helpers.createCardElement(config);
-        await customElements.whenDefined(tag);
-      }
-      if (!host.isConnected) return;
-      const card = document.createElement(tag);
-      card.setConfig(config);
-      card.hass = this._hass;
-      session.card = card;
-      host.append(card);
-    } catch { session.close(); }
+    void (async()=>{
+      try {
+        const tag = 'hui-picture-entity-card';
+        const config = {
+          type:'picture-entity',entity:id,camera_view:'live',aspect_ratio:'16:9',...(fit ? {fit_mode:fit} : {}),
+          show_name:false,show_state:false,tap_action:{action:'none'},hold_action:{action:'none'},double_tap_action:{action:'none'}
+        };
+        // The helper triggers Lovelace's lazy import when no other picture card has been opened.
+        if (!customElements.get(tag)) {
+          const helpers = await window.loadCardHelpers?.();
+          if (!host.isConnected || !helpers?.createCardElement) { fail(); return; }
+          helpers.createCardElement(config);
+          await customElements.whenDefined(tag);
+        }
+        if (!host.isConnected || done) return;
+        const card = document.createElement(tag);
+        card.setConfig(config);
+        card.hass = this._hass;
+        session.card = card;
+        host.append(card);
+      } catch { fail(); }
+    })();
+    return session;
   }
 
   cameraFrameHTML(src) {
@@ -11981,11 +12015,40 @@ class AuraDomu extends HTMLElement {
   popCamera(row) {
     const src = available(row) ? safePic(row.attrs.entity_picture) : '';
     if (!src) return `<div class="pop-cam off">${icon('shield')}<span>${escapeHTML(T(available(row) ? 'Brak podglądu' : 'Kamera wyłączona'))}</span></div>`;
+    // #405: treść się nie zmienia (bez tokenu i czasu), więc odświeżenie okna nie przerywa odtwarzacza; obsługa w popCamPlayer
+    if (this.camPlayer(row.id) && !document.hidden && !this.saverOn && !this.popCamFailed?.has(`player:${row.id}`)) return `<div class="pop-cam" data-player="${escapeHTML(row.id)}"></div>`;
     if (src.includes('/api/camera_proxy/') && !document.hidden && !this.saverOn && !this.popCamFailed?.has(row.id)) {
       const image = `<img alt="" style="position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000" src="${escapeHTML(src.replace('/api/camera_proxy/','/api/camera_proxy_stream/'))}">`;
       return `<div class="pop-cam"><iframe sandbox="allow-same-origin" tabindex="-1" aria-hidden="true" data-cam="${escapeHTML(row.id)}" srcdoc="${escapeHTML(image)}"></iframe></div>`;
     }
     return `<div class="pop-cam"><img src="${escapeHTML(`${src}${src.includes('?') ? '&' : '?'}t=${Math.floor(Date.now() / 10000)}`)}" alt="" onerror="this.remove()"></div>`;
+  }
+  // #405: Aarlo (kamery Arlo) oddaje w MJPEG ostatnie nagranie, a na żywo pokazuje je tylko odtwarzacz Home Assistant.
+  // Pozostałe kamery zostają przy MJPEG, chyba że w Ustawieniach wybrano inaczej
+  camPlayerOwn(cam) {
+    const E = this.prefs().entities;
+    for (const id of this.camGateIds(cam)) if (typeof E[id]?.camplayer === 'boolean') return E[id].camplayer;
+    return null;
+  }
+  camPlayer(cam) { return this.camPlayerOwn(cam) ?? this._hass?.entities?.[cam]?.platform === 'aarlo'; }
+  setCamPlayer(cam,val) {
+    for (const id of this.camGateIds(cam)) if (id === cam || typeof this.prefs().entities[id]?.camplayer === 'boolean') this.editEntity(id,o=>{ if (id === cam && val) o.camplayer = val === 'yes'; else delete o.camplayer; });
+  }
+  stopPopPlayer() { this.popPlayer?.close(); this.popPlayer = null; }
+  // do startu odtwarzacza widać ostatni zrzut z podpisem; gdy obraz na żywo nie ruszy, wraca zwykły podgląd MJPEG
+  popCamPlayer() {
+    const box = this.shadowRoot?.querySelector?.('.aura-dialog .pop-cam[data-player]') || null;
+    if (this.popPlayer && this.popPlayer.tile !== box) this.stopPopPlayer();
+    if (!box || document.hidden || this.saverOn || this._hass?.connected === false) return;
+    if (this.popPlayer) { if (this.popPlayer.card) this.popPlayer.card.hass = this._hass; return; }
+    const id = box.dataset.player, src = safePic(this.row(id)?.attrs.entity_picture);
+    box.innerHTML = `${src ? `<img src="${escapeHTML(src)}" alt="" onerror="this.remove()">` : ''}<small class="pop-cam-wait" role="status">${escapeHTML(T('Łączę z kamerą…'))}</small>`;
+    this.popPlayer = this.cameraPlayer(box,id,{wait:30000,fit:'contain',failed:()=>{
+      if (this.popPlayer?.tile !== box) return;
+      this.popPlayer = null;
+      (this.popCamFailed ||= new Set()).add(`player:${id}`);
+      if (this.editing?.type === 'devpop' && this.editing.id === id) this.renderEditor();
+    }});
   }
   // strumień, który się nie łączy (błąd obrazu w dokumencie podglądu): zostaje odświeżany zrzut, aż okienko otworzy się na nowo
   popCamWatch() {
@@ -12528,7 +12591,7 @@ class AuraDomu extends HTMLElement {
       const same = [...dlg.querySelectorAll('button:not([disabled])')].find(b=>b.dataset.act === was[0] && b.dataset.cmd === was[1] && b.dataset.val === was[2]);
       (same || dlg.querySelector('[data-part="head"]'))?.focus({preventScroll:true});
     }
-    this.popLag(); this.popCamWatch();
+    this.popLag(); this.popCamPlayer(); this.popCamWatch();
   }
   // #15: kod potrzebny, gdy centrala ma code_format: zawsze przy rozbrajaniu, przy uzbrajaniu chyba że code_arm_required = false
   alarmNeedsCode(row,service) { return Boolean(row?.attrs?.code_format) && (service === 'alarm_disarm' || row.attrs.code_arm_required !== false); }
@@ -14161,8 +14224,56 @@ class AuraDomu extends HTMLElement {
   // samochody elektryczne: `energy_page.ev` (lista {name, soc, power, range, charging}), ustawienia Aura (energy.ev),
   // a domyślnie rozpoznane auta (czujnik baterii %, moc ładowania, zasięg, stan ładowania) i ładowarki znanych integracji.
   // `ev: false` wyłącza. Auto bez czujnika baterii (np. tylko lokalizacja) nie jest pokazywane.
-  evList() {
-    return this.memo('ev',()=>{
+  evList() { return this.memo('ev',()=>this.evWithCharge(this.evSource())); }
+  // #371: klucz wyboru w Ustawieniach; wspólna ładowarka bez czujnika mocy w HA ma stały klucz
+  evChargeKey(ev) { return `ev_charge:${ev.soc || ev.power || 'charger'}`; }
+  evChargeOwn(key) { const v = this.prefs().energy[key]; return isObj(v) ? v : null; }
+  evWithCharge(list) {
+    const cfg = this.config?.energy_page?.ev !== undefined ? this.config.energy_page.ev : this.prefs().energy.ev;
+    if (cfg === false) return list;
+    const out = list.map(ev=>{
+      const own = this.evChargeOwn(this.evChargeKey(ev));
+      if (!own || ev.small) return ev;
+      return {...ev,...own,card:ev.card || EV_CHARGE.some(k=>own[k])};
+    });
+    const own = this.evChargeOwn('ev_charge:charger');
+    if (own && EV_CHARGE.some(k=>own[k]) && !list.some(ev=>this.evChargeKey(ev) === 'ev_charge:charger')) out.push({name:'',soc:null,power:null,range:null,charging:null,charger:true,card:true,statsOnly:true,...own});
+    return out;
+  }
+  // auta i ładowarki do wyboru czujników; bez żadnego (albo z wcześniejszym wyborem) jest też sama ładowarka
+  evChargeTargets() {
+    const list = this.evSource(), out = new Map();
+    for (const ev of list) if (!ev.small && !out.has(this.evChargeKey(ev))) out.set(this.evChargeKey(ev),ev);
+    if (!out.size && !list.length || this.evChargeOwn('ev_charge:charger')) if (!out.has('ev_charge:charger')) out.set('ev_charge:charger',{name:'',charger:true});
+    return out;
+  }
+  evChargeOptions(id) {
+    const cut = id.lastIndexOf('|'), key = id.slice(0,cut), field = id.slice(cut + 1), ev = this.evChargeTargets().get(key), def = Object.hasOwn(EV_CHARGE_PICK,field) ? EV_CHARGE_PICK[field] : null;
+    if (!ev || !def) return null;
+    const [label,type] = def, own = this.evChargeOwn(key)?.[field] || '';
+    let opts;
+    if (type === 'period') opts = Object.entries(METER_PERIOD).map(([k,l])=>[k,T(l)]);
+    else {
+      const rows = type === 'count' ? this.getModel().rows.filter(r=>['sensor','counter','input_number'].includes(r.domain) && !r.hidden && !r.attrs.device_class && (!available(r) || String(r.state).trim() !== '' && Number.isFinite(Number(r.state))))
+        .sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,300) : this.dailyMeterRows(type);
+      opts = this.pickerList(rows,r=>available(r) ? this.stateText(r) : T('Brak odczytu'));
+      if (own && !opts.some(([v])=>v === own)) { const r = this.row(own); opts.unshift([own,r ? this.labelFor(r) : own]); }
+    }
+    const yaml = ev[field], none = yaml ? `${T('Z konfiguracji YAML')} (${type === 'period' && METER_PERIOD[yaml] ? T(METER_PERIOD[yaml]) : yaml})` : T(type === 'period' ? 'Automatycznie' : 'Brak');
+    return {title:T(label),search:opts.length > 12,value:own,back:`[data-pick="evcharge"][data-id="${id}"]`,options:[['',none],...opts],apply:val=>this.setPrefs(p=>{
+      const next = {...(isObj(p.energy[key]) ? p.energy[key] : {})};
+      if (val) next[field] = val; else delete next[field];
+      if (Object.keys(next).length) p.energy[key] = next; else delete p.energy[key];
+    })};
+  }
+  evChargeSettings() {
+    if ((this.config?.energy_page?.ev !== undefined ? this.config.energy_page.ev : this.prefs().energy.ev) === false) return '';
+    const groups = [...this.evChargeTargets()].map(([key,ev])=>`<div class="ev-charge-set"><p class="ev-charge-name">${escapeHTML(this.displayText(ev.name || T(ev.charger || !ev.soc ? 'Ładowarka' : 'Samochód')))}</p><div class="cost-sensors">${Object.entries(EV_CHARGE_PICK).map(([field,[label]])=>`<div class="ui-pref"><p>${escapeHTML(T(label))}</p>${this.pickButton('evcharge','evcharge-pick',`${key}|${field}`)}</div>`).join('')}</div></div>`).join('');
+    if (!groups) return '';
+    return `<article class="tile wide-tile" id="ev-charge-settings"><span class="label">${icon('car')}${escapeHTML(T('Statystyki ładowania'))}</span><div class="card-body"><p class="note-line">${escapeHTML(T('Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.'))}</p>${groups}</div></article>`;
+  }
+  evSource() {
+    return this.memo('evsrc',()=>{
       // pierwszeństwo: `energy_page.ev` w konfiguracji pulpitu (admin, dla wszystkich), potem ustawienia konta, potem automat
       const cfg = this.config?.energy_page?.ev !== undefined ? this.config.energy_page.ev : this.prefs().energy.ev;
       if (cfg === false) return [];
@@ -14184,6 +14295,7 @@ class AuraDomu extends HTMLElement {
         for (const k of ['subtitle','image','tyre_unit']) if (typeof x[k] === 'string' && x[k]) ev[k] = x[k];
         if (typeof x.charge_period === 'string' && x.charge_period.trim()) ev.charge_period = x.charge_period.trim().slice(0,40);
         // pełna karta: `card: true` albo dowolne pole poza podstawowymi; `card: false` zostawia mały kafelek
+        if (x.card === false) ev.small = true;
         ev.card = x.card === false ? false : x.card === true || EV_EXTRA.some(k=>ev[k]) || Boolean(ev.openings?.length || (ev.tyres && Object.keys(ev.tyres).length));
         // Tylko lokalizacja urządzenia mierzącego moc, nigdy auta przypisanego do wspólnej ładowarki.
         const dev = reg[ev.power]?.device_id;
@@ -14265,7 +14377,7 @@ class AuraDomu extends HTMLElement {
     if (this.evVal(ev.plugged_in)?.state === 'off') plugged = false;
     if (plugged === false) charging = false;
     else if (charging == null && power != null) charging = power > 50 ? true : power === 0 ? false : null;
-    return {name:ev.name,card:Boolean(ev.card) && ev.soc != null,charger:Boolean(ev.charger),soc:available(soc) && Number.isFinite(Number(soc.state)) ? Number(soc.state) : null,power,
+    return {name:ev.name,card:Boolean(ev.card) && ev.soc != null || Boolean(ev.statsOnly),charger:Boolean(ev.charger),soc:available(soc) && Number.isFinite(Number(soc.state)) ? Number(soc.state) : null,power,
       range:available(range) && Number.isFinite(Number(range.state)) ? format(range.state,range.attrs.unit_of_measurement || '') : null,charging,plugged};
   }
 
@@ -18775,7 +18887,7 @@ class AuraDomu extends HTMLElement {
     const settingsHTML = `<div class="cards settings-layout">
       ${section('appearance','Wygląd','sun',appearance,state('appearance'))}
       ${section('home','Dom','home',homeSec,state('home'))}
-      ${section('energy','Energia','bolt',`${energyTile}${this.dailyMetersSettings()}${priceTile}${peakTile}${this.pvForecastSettings()}`,state('energy'))}
+      ${section('energy','Energia','bolt',`${energyTile}${this.dailyMetersSettings()}${priceTile}${peakTile}${this.evChargeSettings()}${this.pvForecastSettings()}`,state('energy'))}
       ${section('heating','Ogrzewanie','fire',heatingSec)}
       ${section('devices','Urządzenia','device',devicesSec,state('devices'))}
       ${section('diagnostics','Diagnostyka konfiguracji','settings',diagnostics)}

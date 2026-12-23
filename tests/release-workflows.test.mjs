@@ -12,3 +12,15 @@ test('Screenshots: the release check downloads every file that check-release --a
 test('Validate: dist is checked on push, not on pull requests', () => {
   assert.match(read('validate.yml'), /- name: dist is up to date\n +if: github\.event_name != 'pull_request'\n +run: git diff --exit-code dist\/aura-domu\.js/);
 });
+
+test('#398: workflow actions are pinned to a full commit SHA and tools have exact versions', () => {
+  for (const file of ['screenshots.yml', 'validate.yml']) {
+    const uses = [...read(file).matchAll(/uses: (\S+)/g)].map(m => m[1]);
+    assert.ok(uses.length, file);
+    for (const u of uses) assert.match(u, /^[\w-]+\/[\w-]+@[0-9a-f]{40}$/, u);
+  }
+  const shots = read('screenshots.yml');
+  assert.match(shots, /npm install [^\n]*playwright-core@\d+\.\d+\.\d+ /);
+  assert.match(shots, /pip install [^\n]*--require-hashes -r \.github\/requirements\.txt/);
+  assert.match(readFileSync(new URL('../.github/requirements.txt', import.meta.url), 'utf8'), /^pillow==\d+\.\d+\.\d+ \\\r?\n +--hash=sha256:[0-9a-f]{64}/m);
+});

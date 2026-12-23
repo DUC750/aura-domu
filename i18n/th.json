@@ -1940,7 +1940,12 @@
     "Jak wszystkie: {r}": "เหมือนทุกห้อง: {r}",
     "Wirtualne urządzenie: {n}": "อุปกรณ์เสมือน: {n}",
     "Przyciski przy kamerze": "ปุ่มที่กล้อง",
-    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "เปิดประตูรั้ว ประตู หรือโรงรถขณะดูภาพ ไม่เกิน 3 ปุ่มต่อกล้อง: ใต้ภาพและในหน้าต่างภาพสด เพื่อความปลอดภัยต้องแตะสองครั้ง"
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "เปิดประตูรั้ว ประตู หรือโรงรถขณะดูภาพ ไม่เกิน 3 ปุ่มต่อกล้อง: ใต้ภาพและในหน้าต่างภาพสด เพื่อความปลอดภัยต้องแตะสองครั้ง",
+    "Okres statystyk": "ช่วงเวลาของสถิติ",
+    "Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.": "เซ็นเซอร์สำเร็จจาก Home Assistant สำหรับสถิติการชาร์จในแท็บพลังงาน ช่องที่ว่างจะถูกซ่อน บันทึกในบัญชี HA ของคุณ",
+    "Obraz na żywo z odtwarzacza Home Assistant": "ภาพสดจากเครื่องเล่นของ Home Assistant",
+    "Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.": "เปิดเมื่อหน้าต่างกล้องแสดงการบันทึกล่าสุดแทนภาพสด อัตโนมัติ: เฉพาะกล้อง Arlo",
+    "Łączę z kamerą…": "กำลังเชื่อมต่อกล้อง…"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",
