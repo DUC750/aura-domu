@@ -1931,7 +1931,10 @@ const glyphs = {
   steps:'M8.5 3.5c1.8 0 2.6 2 2.3 4.4-.3 2-1 3.2-2.3 3.2s-2-1.2-2.3-3.2C5.9 5.5 6.7 3.5 8.5 3.5z M6.6 13.5h3.8l-.3 2.6a1.6 1.6 0 0 1-3.2 0z M15.5 8c1.8 0 2.6 2 2.3 4.4-.3 2-1 3.2-2.3 3.2s-2-1.2-2.3-3.2c-.3-2.4.5-4.4 2.3-4.4z M13.6 18h3.8l-.3 1.6a1.6 1.6 0 0 1-3.2 0z',
   coffee:'M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16 M8 3.5c-.8 1 .8 2 0 3m3-3c-.8 1 .8 2 0 3m3-3c-.8 1 .8 2 0 3 M4 21h14',
   calendar:'M4 6.5h16v13.5H4z M4 10.5h16 M8.5 4v4.5m7-4.5v4.5 M8 14h2m3 0h2m-7 3h2',
-  vacuum:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z M7.5 9.5h9 M12 14.5h.01 M12 4v2.5',
+  vacuum:'M21.2 12a9.2 9.2 0 1 1-18.4 0 9.2 9.2 0 0 1 18.4 0z M5.2 9.5a7.6 7.6 0 0 1 13.6 0',
+  washer:'M5.5 2.5h13a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2z M7 6h2 M17.2 14a5.2 5.2 0 1 1-10.4 0 5.2 5.2 0 0 1 10.4 0z', dryer:'M5.5 2.5h13a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2z M15 6h2',
+  dishwasher:'M5.5 2.5h13a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2z M3.5 7.5h17 M11.2 14.5a2.2 4.2 0 1 1-4.4 0 2.2 4.2 0 0 1 4.4 0z',
+  coffeemaker:'M20 21.5H4v-17a2 2 0 0 1 2-2h14v5H8.5v14 M14.5 7.5v2.5',
   home:'M3 11 12 3l9 8v9H3z M9 20v-6h6v6', rooms:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
   light:'M8 16c0-2-3-3-3-7a7 7 0 0 1 14 0c0 4-3 5-3 7 M8 17h8 M9 21h6', thermo:'M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z M12 10v7',
   bolt:'m13 2-9 12h7l-1 8 10-12h-8z', shield:'M12 3 20 6v6c0 5-4 8-8 10-4-2-8-5-8-10V6z M9 12l2 2 4-4',
@@ -3325,7 +3328,12 @@ const setText = (node,value) => {
   if (node.textContent !== text) node.textContent = text;
 };
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
-const icon = key => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[key] || glyphs.device}"/></svg>`;
+// Appliances (#372): the second, coloured line that tells the machines apart at a small size
+const glyphAccent = {
+  washer:'M7 14.5q2.5-2.2 5 0t5 0', dryer:'M8 18.5q-1.8-2 0-4t0-4 M12 18.5q-1.8-2 0-4t0-4 M16 18.5q-1.8-2 0-4t0-4',
+  dishwasher:'M17.2 14.5a2.2 4.2 0 1 1-4.4 0 2.2 4.2 0 0 1 4.4 0z', coffeemaker:'M11.5 13h6v2a3 3 0 0 1-6 0z', vacuum:'M14.5 14a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z'
+};
+const icon = key => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[key] || glyphs.device}"/>${Object.hasOwn(glyphAccent,key) ? `<path style="stroke:var(--hot)" d="${glyphAccent[key]}"/>` : ''}</svg>`;
 function drawing(key,room=false) {
   const design = room ? roomArt[key] : Array.isArray(art[key]) ? art[key] : null;
   const accent = room ? design?.[1] && `<path class="room-glow" d="${design[1]}"/>` : `<circle class="active-mark" cx="${design?.[1] ?? 116}" cy="${design?.[2] ?? 28}" r="${design ? 3 : 2.7}"/>`;
@@ -4209,7 +4217,7 @@ const vacuumStatusLabels = new Map([
   ['charging','Ładowanie'], ['cleaning',stateLabels.cleaning], ['returning',stateLabels.returning],
   ['error',stateLabels.error], ['docked',stateLabels.docked], ['idle',stateLabels.idle], ['paused',stateLabels.paused],
 ]);
-const deviceGlyph = {ventilation:'fan',valve:'water',washer:'wash',dryer:'wash',dishwasher:'wash',coffee:'coffee',oven:'fire',vacuum:'vacuum',purifier:'fan',printer:'device',pet_feeder:'device',litter_box:'device'};
+const deviceGlyph = {ventilation:'fan',valve:'water',washer:'washer',dryer:'dryer',dishwasher:'dishwasher',coffee:'coffeemaker',oven:'fire',vacuum:'vacuum',purifier:'fan',printer:'device',pet_feeder:'device',litter_box:'device'};
 const deviceLabels = {door:'Drzwi',start_time:'Start',duration:'Czas trwania',status:'Stan',stage:'Etap',remaining:'Pozostało',progress:'Postęp',end_time:'Koniec',layer:'Warstwa',total_layers:'Warstw',task:'Zadanie',nozzle:'Dysza',nozzle_target:'Dysza · cel',bed:'Stół',bed_target:'Stół · cel',pm25:'PM2.5',filter:'Filtr',portions:'Porcje',visits:'Wizyty dziś',weight:'Waga kota',uses:'Użycia',last:'Ostatnia porcja',battery:'Bateria',bin_full:'Pojemnik',water_full:'Zbiornik wody',program:'Program',temperature:'Temperatura',entity:'Urządzenie'};
 const deviceActions = {clean:'Czyszczenie',feed:'Nakarm',pause:'Wstrzymaj',resume:'Wznów',stop:'Zatrzymaj',power:'Zasilanie',light:'Światło'};
 const HEADER_MODES = ['auto','full','compact','hidden'];
@@ -10885,7 +10893,7 @@ class AuraDomu extends HTMLElement {
           if (left <= 0) continue;
           doneSoon.push(left);
         }
-        out.push({key,glyph:{coffee:'coffee',oven:'fire'}[d.type] || 'wash',title:T(APPLIANCE_DONE[d.type] || 'Pranie zakończone'),text:[room.name && this.displayText(room.name),this.time(at)].filter(Boolean).join(' · '),at,kind:'done',dismiss:true});
+        out.push({key,glyph:deviceGlyph[d.type] || 'wash',title:T(APPLIANCE_DONE[d.type] || 'Pranie zakończone'),text:[room.name && this.displayText(room.name),this.time(at)].filter(Boolean).join(' · '),at,kind:'done',dismiss:true});
       }
       clearTimeout(this.doneNoticeTimer);
       if (doneSoon.length && this.isConnected) this.doneNoticeTimer = setTimeout(()=>this.queue(),Math.min(...doneSoon) + 1000);
