@@ -2,16 +2,11 @@
 
 ## 0.19.106
 
-- PL: **Sceny w oknie światła (#416):** po otwarciu światła widzisz sceny z jego pokoju, na przykład z Philips Hue, oraz sceny, w których to światło jest ustawione. Działa też przy zgaszonej lampie.
-- EN: **Scenes in the light window (#416):** opening a light now shows the scenes of its room, for example from Philips Hue, and the scenes that include this light. It also works when the light is off.
-- PL: **Napis „Na żywo” w oknie kamery (#413):** pojawia się, gdy odtwarzacz Home Assistant naprawdę pokazuje obraz na żywo.
-- EN: **"Live" label in the camera window (#413):** it appears when the Home Assistant player is really showing live video.
-- PL: **Porządek na wąskich telefonach:** nagłówki sekcji w Domowym komforcie i Bezpieczeństwie mieszczą się na ekranie, a podpisy w nagłówkach zakładek są w jednej linii z wartością pod spodem (PR #415).
-- EN: **Tidier on narrow phones:** section headings in Home comfort and Security fit the screen, and the labels in the tab headers line up with the value below them (PR #415).
-- PL: **Ikona sceny „Dobranoc”:** księżyc zamiast wschodu słońca.
-- EN: **Icon of the Polish "Dobranoc" (Good night) scene:** a moon instead of a sunrise.
-- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
-- EN: Thank you all for your suggestions, translations and reports!
+- **Scenes in the light window (#416):** opening a light now shows the scenes of its room, for example from Philips Hue, and the scenes that include this light. It also works when the light is off.
+- **"Live" label in the camera window (#413):** it appears when the Home Assistant player is really showing live video.
+- **Tidier on narrow phones:** section headings in Home comfort and Security fit the screen, and the labels in the tab headers line up with the value below them (PR #415).
+- **Icon of the Polish "Dobranoc" (Good night) scene:** a moon instead of a sunrise.
+- Thank you all for your suggestions, translations and reports!
 
 ## 0.19.105
 
