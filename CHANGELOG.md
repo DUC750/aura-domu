@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.105
+
+- PL: **Energia na żywo w nagłówku (PR #414):** nagłówek zakładki Energia pokazuje teraz Twój dom z panelami, baterią, samochodem i siecią, z aktualnymi wartościami i kierunkiem przepływu. Rysowane jest tylko to, co masz. Domy bez paneli, baterii, samochodu i mierzonych urządzeń widzą dotychczasowy obrazek.
+- EN: **Live energy in the header (PR #414):** the header of the Energy tab now shows your home with its solar panels, battery, car and grid, with current values and the direction of the flow. Only what you have is drawn. Homes without solar, battery, car or measured devices keep the previous picture.
+- PL: **Diagram przepływu energii można wyłączyć:** Ustawienia → Czujniki energii → Diagram przepływu energii. Domyślnie jest widoczny.
+- EN: **The energy flow diagram can be turned off:** Settings → Energy sensors → Energy flow diagram. It is visible by default.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.104
 
 - PL: **Pogoda na wąskich telefonach:** godzina zachodu słońca i inne wartości nie rozpadają się już na pojedyncze litery. Gdy brakuje miejsca, przechodzą w całości pod nazwę. Ikony w nagłówkach tych kafelków nie są już spłaszczone na większości telefonów.

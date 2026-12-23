@@ -695,6 +695,13 @@
       "weather-narrow-rows.test.mjs",
       "appliance-icons-372.test.mjs",
       "release-workflows.test.mjs"
+    ],
+    "0.19.105 Live Energy header drawing (PR 414), switch for the energy flow diagram": [
+      "energy-header-live.test.mjs",
+      "energy-flow-diagram-off.test.mjs",
+      "energy.test.mjs",
+      "energy-hero.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
