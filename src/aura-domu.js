@@ -1072,6 +1072,52 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .wx-scene .window{fill:transparent;transition:fill .6s}
 .weather-hero[data-night=true] .wx-scene .window{fill:var(--hot);filter:drop-shadow(0 0 6px var(--hot))}
 .wx-scene .smoke{stroke:currentColor;stroke-dasharray:1;animation:smoke 4.5s ease-in-out infinite}
+/* Weather header: same look as the header pictures (solid lit object, crisp outlines, hard-edged shading) */
+.weather-scene{--wx-line:#46536a;--wx-dimc:#a3aebd;--wx-fillc:#eef2f6;--wx-shadec:#c9d3df;--wx-hot1:#fbe0d5;--wx-hot2:#eba78e;--wx-rim:#46536a;--wx-glow:#f0875f;--wx-acc:#e2795a;--wx-water:#6f8fb4;stroke:var(--wx-line);stroke-width:1.9}
+.aura[data-theme=dark] .weather-scene{--wx-line:#e9effa;--wx-dimc:#7f8ba0;--wx-fillc:#222937;--wx-shadec:#131a28;--wx-hot1:#ffa286;--wx-hot2:#fb6c49;--wx-rim:#ffdccf;--wx-glow:#ff6a42;--wx-acc:#ff7d5c;--wx-water:#a9c8f0}
+.weather-hero .weather-scene{overflow:visible!important;color:var(--wx-line)}
+.weather-scene .halo{stroke:none}
+.weather-scene .wx-dim{stroke:var(--wx-dimc);stroke-width:1.5;opacity:.75}
+.weather-scene .wx-link{stroke:var(--wx-dimc);stroke-width:1.6;stroke-dasharray:7 6}
+.weather-scene .wx-node{fill:var(--wx-fillc);stroke:var(--wx-dimc);stroke-width:1.6}
+.weather-scene .wx-ground{stroke:var(--wx-dimc);stroke-width:1.6}
+.weather-scene .wx-ground.front{stroke:color-mix(in srgb,var(--wx-line) 70%,var(--wx-dimc))}
+.weather-scene .wx-hot{fill:url(#wxh-hot);stroke:var(--wx-rim);stroke-width:2.4;filter:drop-shadow(0 0 9px color-mix(in srgb,var(--wx-glow) 60%,transparent))}
+.weather-scene .vane .wx-hot{stroke-width:1.6;filter:none}
+.weather-scene .wx-hot-shade{fill:#7c1f0a;opacity:.14;stroke:none}
+.weather-scene .wx-hot-line{stroke:var(--wx-rim);stroke-width:1.3;opacity:.7}
+.weather-scene .wx-shine{stroke:#fff;stroke-width:3;opacity:.75}
+.weather-scene .wx-rays{stroke:var(--wx-acc);stroke-width:4.5}
+.weather-scene .wx-moon{fill:var(--wx-moonc,#f4f6fb);stroke:var(--wx-line);stroke-width:2.4;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--wx-glow) 45%,transparent))}
+.weather-scene .wx-crater{stroke:none;fill:#8e9bb3;opacity:.38}
+.weather-scene .star{fill:var(--wx-line);stroke:none}
+.weather-scene .wx-body,.weather-scene .wx-fill{fill:var(--wx-fillc)}
+.weather-scene .wx-body{stroke:none}
+.weather-scene .wx-shade,.weather-scene .wx-dark{fill:var(--wx-shadec)}
+.weather-scene .wx-shade{stroke:none}
+.weather-scene .wx-dark{stroke-width:1.3}
+.weather-scene .wx-edge{stroke-width:2.3}
+.weather-scene .wx-inner{stroke-width:1.6;opacity:.55}
+.weather-scene .drift{animation:drift var(--dur,26s) ease-in-out infinite alternate}
+.weather-scene .wx-drop{stroke:var(--wx-water);stroke-width:2.6}
+.weather-scene .wx-snow{fill:none;stroke:var(--wx-line);stroke-width:1.7}
+.weather-scene .wx-hail{fill:var(--wx-fillc);stroke:var(--wx-line);stroke-width:1.6}
+.weather-scene .wx-fog{stroke:var(--wx-line);stroke-width:2.4}
+.weather-scene .wx-gust{stroke:var(--wx-line);stroke-width:2.4}
+.weather-scene .wx-ticks{stroke-width:1.6}
+.weather-scene .wx-hot-arc{stroke:var(--wx-acc);stroke-width:4.5;opacity:.75}
+.weather-scene .wx-needle{stroke:var(--wx-acc);stroke-width:3.4}
+.weather-scene .wx-mercury{stroke:var(--wx-acc);stroke-width:9}
+.weather-scene .wx-num{fill:var(--wx-line);stroke:none;font:600 15px/1 system-ui,sans-serif}
+.weather-scene .wx-dir{font-size:14px}
+.weather-scene .wx-unit{fill:var(--wx-acc)}
+.weather-scene .wx-wind .wx-hot{stroke-width:1.4;filter:none}
+.weather-scene .wx-mark{fill:var(--wx-acc);stroke:none}
+.weather-scene .wx-led{fill:var(--wx-acc);stroke:none;filter:drop-shadow(0 0 5px var(--wx-glow))}
+.weather-scene .vane{transform-box:fill-box;transform-origin:50% 50%;animation:vane 7s ease-in-out infinite alternate}
+.weather-hero:has(.gust) .weather-scene .vane{animation-duration:1.6s}
+@keyframes vane{to{transform:rotate(-7deg)}}
+@media(prefers-reduced-motion:reduce){.weather-scene :is(.drift,.vane,.halo){animation:none}}
 .wx-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
 .wx-stats .tile{min-height:150px;justify-content:flex-start}
 .wx-stats .card-body{justify-content:flex-start}
@@ -3633,6 +3679,76 @@ const windNames = () => LANG === 'pl' ? windDirs : Array.isArray(I18N[LANG]?.win
 const decSep = () => nf(loc()).format(1.5).charAt(1);
 const rnd = i => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
 const cloudPath = 'M-58 24c-14 0-23-10-21-21s13-18 25-16c4-16 20-26 38-24s30 14 32 30c12-4 26 2 30 14s-2 23-17 23z';
+// Weather tab header, in the look of the other header pictures: a big solid sun, moon or cloud, a weather station,
+// a wind compass (`o.wind`, degrees; a barometer from `o.hpa` without it) and a thermometer (`o.temp` in `o.unit`) with the real readings. It follows the weather and day or night.
+// The Horizon screensaver keeps its own landscape (weatherScene below).
+// jednostki ciśnienia encji pogody → hPa (wskazówka barometru w nagłówku)
+const PRESSURE_HPA = {hPa:1,mbar:1,kPa:10,cbar:10,bar:1000,Pa:.01,inHg:33.8639,mmHg:1.33322,psi:68.9476};
+function weatherHeroScene(cond,night,o = {}) {
+  const c = cond || 'cloudy', is = (...k) => k.includes(c), f = n => Number(n.toFixed(1));
+  const rain = is('rainy','pouring','lightning-rainy','snowy-rainy'), snow = is('snowy','snowy-rainy'), hail = is('hail'), storm = is('lightning','lightning-rainy');
+  const fog = is('fog'), wind = is('windy','windy-variant'), clear = is('sunny','clear-night','exceptional'), sky = clear || wind || is('partlycloudy','windy-variant');
+  const polar = (x,y,r,deg) => { const a = deg * Math.PI / 180; return `${f(x + Math.cos(a) * r)} ${f(y + Math.sin(a) * r)}`; };
+  const big = 'M-92 48a38 38 0 0 1-3-76a46 46 0 0 1 63-30a58 58 0 0 1 104 22a45 45 0 0 1 20 84z', mini = 'M-26 12a11 11 0 0 1 0-22a15 15 0 0 1 28-7a12 12 0 0 1 20 9a10 10 0 0 1 4 20z';
+  let s = '';
+  // far background: small clouds and wind swirls
+  s += `<g class="wx-dim">${sky ? '' : `<path d="${mini}" transform="translate(176 74) scale(.7)"/>`}<path d="${mini}" transform="translate(446 ${clear ? 76 : 84}) scale(.8)"/>${wind || rain || snow || hail || fog || storm ? '' : '<path d="M176 232h34c12 0 14-15 4-16M186 241h46c11 0 12 14 3 15"/>'}</g>`;
+  // dashed links between the devices, with nodes
+  s += `<g class="wx-link"><path d="M104 62C120 26 170 12 224 22"/><path d="M388 30c40-16 78-12 104 22"/><path d="M96 318v-8M414 250h44c10 0 14 4 14 14v44"/></g><circle class="wx-node" cx="414" cy="250" r="5"/><circle class="wx-node" cx="228" cy="23" r="4"/>`;
+  // the lit object: sun or moon, big and solid like the shield on Security
+  const [x,y,r] = clear ? [312,164,74] : [262,130,62];
+  if (sky && !night) {
+    s += `<circle class="halo" cx="${x}" cy="${y}" r="${r * 2.1}" fill="url(#wxh-glow)"/><g class="wx-rays">${Array.from({length:12},(_,i)=>`<path d="M${polar(x,y,r + 15,i * 30)}L${polar(x,y,r + (i % 2 ? 25 : 34),i * 30)}"/>`).join('')}</g>
+      <circle class="wx-hot" cx="${x}" cy="${y}" r="${r}"/><path class="wx-hot-shade" d="M${x} ${y - r + 9}a${r - 9} ${r - 9} 0 0 1 0 ${2 * r - 18}z"/><circle class="wx-hot-line" cx="${x}" cy="${y}" r="${r - 9}"/><path class="wx-shine" d="M${polar(x,y,r - 20,205)}A${r - 20} ${r - 20} 0 0 1 ${polar(x,y,r - 20,250)}"/>`;
+  }
+  if (sky && night) {
+    const moon = `M${f(x + r * .38)} ${f(y - r * .92)}A${r} ${r} 0 1 0 ${f(x + r * .92)} ${f(y + r * .38)}A${f(r * .8)} ${f(r * .8)} 0 0 1 ${f(x + r * .38)} ${f(y - r * .92)}z`;
+    s += `<circle class="halo" cx="${x}" cy="${y}" r="${r * 2}" fill="url(#wxh-glow)"/>${Array.from({length:12},(_,i)=>`<circle class="star" cx="${f(130 + rnd(i) * 330)}" cy="${f(14 + rnd(i + 40) * 170)}" r="${f(1.1 + rnd(i + 80) * 1.3)}" style="--dl:${(-rnd(i + 9) * 3).toFixed(2)}s"/>`).join('')}
+      <path class="wx-moon" d="${moon}"/><g class="wx-crater"><circle cx="${f(x - r * .52)}" cy="${f(y - r * .1)}" r="${f(r * .13)}"/><circle cx="${f(x - r * .2)}" cy="${f(y + r * .5)}" r="${f(r * .17)}"/><circle cx="${f(x - r * .62)}" cy="${f(y + r * .32)}" r="${f(r * .07)}"/></g>`;
+  }
+  // the big cloud: solid, with a hard-edged shadow side; without sun or moon it gets the glow behind it, like the Settings gear
+  const falling = rain || snow || hail || storm, [cx,cy,k] = sky ? [342,186,.92] : [314,falling || fog ? 130 : 156,1.02];
+  if (!clear) {
+    if (!sky) s += `<circle class="halo" cx="${cx}" cy="${cy + 6}" r="150" fill="url(#wxh-glow)" opacity="${storm ? .95 : .7}"/>`;
+    if (rain) { const n = is('pouring') ? 60 : 34, t = is('pouring') ? .6 : 1; s += Array.from({length:n},(_,i)=>`<path class="drop wx-drop" style="--t:${t}s;--dl:${(-rnd(i + 7) * t).toFixed(2)}s" d="M${f(212 + (i + rnd(i) * .7) * 196 / n)} ${f(188 + rnd(i + 99) * 40)}l-5 15"/>`).join(''); }
+    if (snow) s += Array.from({length:20},(_,i)=>{ const t = 5 + rnd(i) * 4, q = f(4.5 + rnd(i + 5) * 3.5), h = f(q * .87), d = f(q * .5); return `<path class="flake wx-snow" style="--t:${t.toFixed(2)}s;--dl:${(-rnd(i + 3) * t).toFixed(2)}s" d="M${f(212 + (i + rnd(i + 21) * .7) * 10)} ${f(196 + rnd(i + 61) * 40)}m0-${q}v${f(q * 2)}m-${h}-${f(q * 1.5)}l${f(h * 2)} ${q}m0-${q}l-${f(h * 2)} ${q}"/>`; }).join('');
+    if (hail) s += Array.from({length:18},(_,i)=>{ const t = 1.2 + rnd(i) * .5; return `<circle class="flake wx-hail" style="--t:${t.toFixed(2)}s;--dl:${(-rnd(i + 3) * t).toFixed(2)}s" cx="${f(214 + (i + rnd(i) * .7) * 10.8)}" cy="${f(196 + rnd(i + 61) * 40)}" r="${f(2.6 + rnd(i + 5) * 1.6)}"/>`; }).join('');
+    s += `<g class="drift" style="--dur:26s;--dx:10px"><g transform="translate(${cx} ${cy}) scale(${k})"><path class="wx-shade" d="${big}"/><g class="wx-body" clip-path="url(#wxh-cloud)"><path d="${big}" transform="translate(-15 -12)"/><circle cx="60" cy="-28" r="34"/></g><path class="wx-edge" d="${big}"/><path class="wx-inner" d="M-78-14a32 32 0 0 1 24-12M-16-52a42 42 0 0 1 48-10"/></g></g>`;
+    if (storm) s += `<rect class="flash" x="-60" y="-60" width="760" height="520"/><circle class="halo" cx="302" cy="232" r="80" fill="url(#wxh-glow)"/><path class="wx-hot wx-bolt" d="M312 166l-38 62h27l-18 56 60-76h-30l22-42z"/>`;
+    if (fog) s += [204,224,244,264].map((yy,i)=>`<path class="fogline wx-fog" style="--dur:${8 + i * 2}s;--dx:${i % 2 ? -20 : 20}px" d="M${178 + (i % 2) * 22} ${yy}q30-10 60 0t60 0t60 0t${i % 2 ? 40 : 60} 0"/>`).join('');
+  }
+  if (wind) s += [[158,196,142],[146,226,178],[172,256,114]].map(([gx,gy,w],i)=>`<path class="gust wx-gust" pathLength="1" style="--dl:${i * .55}s" d="M${gx} ${gy}h${w}c24 0 30-30 9-32s-22 18-7 21"/>`).join('');
+  // hills behind the devices
+  s += `<path class="wx-ground" d="M6 304c70-22 128-14 190 4s118 28 190 8 138-30 248-6"/>`;
+  // weather station: cup anemometer, wind vane, radiation shield with plates, control box
+  s += `<g class="wx-dev"><path class="wx-fill" d="M92 116h8v236h-8z"/>
+    <g class="vane"><path d="M62 112h66"/><path class="wx-fill" d="M62 112l-16-13v26z"/><path class="wx-hot" d="M124 104l16 8-16 8z"/></g><circle class="wx-fill" cx="96" cy="112" r="6"/>
+    <path d="M96 106V88M60 82h72"/><path class="wx-fill" d="M62 70a12 12 0 0 0 0 24z"/><path class="wx-fill" d="M130 70a12 12 0 0 1 0 24z"/><circle class="wx-fill" cx="96" cy="81" r="10"/><circle class="wx-dark" cx="96" cy="81" r="4"/>
+    ${[0,1,2,3,4].map(i=>`<path class="wx-fill" d="M70 ${164 + i * 13}q26-9 52 0l5 7q-31 8-62 0z"/><path class="wx-dark" d="M106 ${161.4 + i * 13}q9 .6 16 2.6l5 7q-10 2.7-21 3.4z"/>`).join('')}<path class="wx-fill" d="M76 160q20-16 40 0z"/>
+    <rect class="wx-fill" x="70" y="250" width="52" height="62" rx="6"/><path class="wx-dark" d="M110 250h6a6 6 0 0 1 6 6v50a6 6 0 0 1-6 6h-6z"/><rect class="wx-dark" x="77" y="258" width="27" height="17" rx="3"/><path d="M78 285h24M78 293h16"/></g><circle class="wx-led" cx="100" cy="302" r="3.6"/>`;
+  // round dial: a wind compass (the needle points where the wind blows to, like on the Wind tile; the degrees say where it
+  // comes from). Without a wind direction it is a barometer, 960–1060 hPa, with the needle in the middle when that is unknown too
+  const gx = 540, gy = 88, dial = `<circle class="wx-dark" cx="${gx + 5}" cy="${gy + 5}" r="58"/><circle class="wx-fill" cx="${gx}" cy="${gy}" r="58"/><circle cx="${gx}" cy="${gy}" r="50"/>`;
+  if (Number.isFinite(o.wind)) {
+    const w = ((o.wind % 360) + 360) % 360, own = [0,2,4,6].map(i=>String(windNames()[i])), names = own.every(n=>n.length <= 2) ? own : ['N','E','S','W']; // whole words (pl, th) don't fit on the dial
+    s += `<g class="wx-dev">${dial}<path class="wx-ticks" d="${Array.from({length:24},(_,i)=>i % 6 ? `M${polar(gx,gy,i % 3 ? 43 : 40,i * 15)}L${polar(gx,gy,46,i * 15)}` : '').join('')}"/>
+      ${names.map((n,i)=>`<text class="wx-num wx-dir" x="${gx + [0,37,0,-37][i]}" y="${gy + 5 + [-37,0,37,0][i]}" text-anchor="middle">${escapeHTML(n)}</text>`).join('')}
+      <g class="wx-wind" style="transform:rotate(${f(w + 180)}deg);transform-origin:${gx}px ${gy}px"><path class="wx-hot" d="M${gx} ${gy - 27}l8 27h-16z"/><path class="wx-dark" d="M${gx} ${gy + 27}l8-27h-16z"/></g><circle class="wx-fill" cx="${gx}" cy="${gy}" r="4"/></g><text class="wx-num" x="${gx}" y="${gy + 82}" text-anchor="middle">${Math.round(w) % 360}°</text>`;
+  } else {
+    const na = 135 + (Number.isFinite(o.hpa) ? Math.min(1,Math.max(0,(o.hpa - 960) / 100)) : .5) * 270;
+    s += `<g class="wx-dev">${dial}<path class="wx-ticks" d="${Array.from({length:19},(_,i)=>`M${polar(gx,gy,i % 3 ? 39 : 35,135 + i * 15)}L${polar(gx,gy,43,135 + i * 15)}`).join('')}"/><path class="wx-hot-arc" d="M${polar(gx,gy,28,315)}A28 28 0 0 1 ${polar(gx,gy,28,405)}"/>
+      <path class="wx-needle" d="M${polar(gx,gy,9,na + 180)}L${polar(gx,gy,33,na)}"/><circle class="wx-fill" cx="${gx}" cy="${gy}" r="6"/></g>`;
+  }
+  // thermometer: the column follows the real temperature on a scale in the unit of the weather entity (°C or °F)
+  const fahr = /F/.test(o.unit || ''), [lo,hi,marks] = fahr ? [0,100,[100,75,50,25]] : [-20,40,[40,20,0]], ty = v => f(296 - (v - lo) / (hi - lo) * 78);
+  const top = Number.isFinite(o.temp) ? ty(Math.min(hi,Math.max(lo + (hi - lo) * .04,o.temp))) : ty((lo + hi) / 2);
+  s += `<circle class="halo" cx="548" cy="316" r="62" fill="url(#wxh-glow)"/><g class="wx-dev"><path class="wx-fill" d="M534 292v-80a14 14 0 0 1 28 0v80a27 27 0 1 1-28 0z"/><path class="wx-ticks" d="${marks.map((v,i)=>`M570 ${ty(v)}h13${i ? `M570 ${f((ty(v) + ty(marks[i - 1])) / 2)}h7` : ''}`).join('')}"/></g>
+    ${marks.map(v=>`<text class="wx-num" x="589" y="${f(ty(v) + 5)}">${v}</text>`).join('')}<text class="wx-num wx-unit" x="589" y="${f(ty(hi) - 14)}">${fahr ? '°F' : '°C'}</text>
+    <path class="wx-mercury" d="M548 ${top}V310"/><circle class="wx-hot" cx="548" cy="315" r="16"/><path class="wx-shine" d="M539 312a10 10 0 0 1 6-7"/>${Number.isFinite(o.temp) ? `<path class="wx-mark" d="M531 ${top}l-10-6v12z"/>` : ''}`;
+  // front hills
+  s += `<path class="wx-ground front" d="M40 356c84-26 150-14 226 4s146 18 212-4 96-14 140-4"/><path class="wx-ground" d="M210 382c70-12 130-2 190 2s90-2 124-10"/>`;
+  return `<svg class="wx-scene illustration weather-scene" viewBox="0 0 640 400" preserveAspectRatio="xMaxYMax meet" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><defs><clipPath id="wxh-cloud"><path d="${big}"/></clipPath><linearGradient id="wxh-hot" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="var(--wx-hot1)"/><stop offset="1" stop-color="var(--wx-hot2)"/></linearGradient><radialGradient id="wxh-glow"><stop offset="0" stop-color="var(--wx-glow)" stop-opacity=".62"/><stop offset=".45" stop-color="var(--wx-glow)" stop-opacity=".34"/><stop offset=".75" stop-color="var(--wx-glow)" stop-opacity=".09"/><stop offset="1" stop-color="var(--wx-glow)" stop-opacity="0"/></radialGradient></defs>${s}</svg>`;
+}
 function weatherScene(cond,night,temp) {
   const c = cond || 'cloudy', is = (...k) => k.includes(c);
   const rain = is('rainy','pouring','lightning-rainy','snowy-rainy'), snow = is('snowy','snowy-rainy'), hail = is('hail'), storm = is('lightning','lightning-rainy');
@@ -17084,9 +17200,9 @@ class AuraDomu extends HTMLElement {
     const chip = (g,t) => `<span class="state-chip">${icon(g)}${escapeHTML(t)}</span>`;
     const date = dtf(loc(),{weekday:'long',day:'numeric',month:'long',timeZone:tz}).format(new Date());
     this.$('#weather-intro').textContent = `${label}, ${format(a.temperature,unit)}${a.wind_speed != null ? ` · ${T('wiatr')} ${format(a.wind_speed,windUnit)}${dir ? ` ${T('z kierunku {d}',{d:dir})}` : ''}` : ''}`;
-    const hero = `<div class="weather-hero sizeable-hero" data-night="${night}"><div class="wx-copy"><span class="date">${escapeHTML(date)}</span><span class="wx-temp">${deg(a.temperature)}</span><span class="wx-cond">${escapeHTML(label)}</span>${fromHour ? `<small class="note-line">${escapeHTML(`${T('wg prognozy na tę godzinę')}${Number(hourNow.precipitation) > 0 ? ` · ${format(hourNow.precipitation,rainUnit)}` : ''}`)}</small>` : ''}
+    const hero = `<div class="weather-hero illustrated-hero sizeable-hero" data-scene="weather" data-night="${night}"><div class="wx-copy"><span class="date">${escapeHTML(date)}</span><span class="wx-temp">${deg(a.temperature)}</span><span class="wx-cond">${escapeHTML(label)}</span>${fromHour ? `<small class="note-line">${escapeHTML(`${T('wg prognozy na tę godzinę')}${Number(hourNow.precipitation) > 0 ? ` · ${format(hourNow.precipitation,rainUnit)}` : ''}`)}</small>` : ''}
       <div class="chips">${today ? chip('thermo',`${deg(today.temperature)} / ${deg(today.templow)}`) : ''}${a.humidity != null ? chip('water',`${format(a.humidity)}%`) : ''}${a.wind_speed != null ? chip('wind',`${format(a.wind_speed,windUnit)}`) : ''}</div></div>
-      ${weatherScene(cond,night,convertTemp(Number(a.temperature),unit,'°C'))}</div>`;
+      ${weatherHeroScene(cond,night,{temp:a.temperature == null ? NaN : Number(a.temperature),unit,wind:a.wind_bearing == null || a.wind_bearing === '' ? NaN : Number(a.wind_bearing),hpa:a.pressure == null ? NaN : Number(a.pressure) * (PRESSURE_HPA[a.pressure_unit] || 1)})}</div>`;
     const row = (k,v) => `<div><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`;
     // `extra` (the wind compass) sits at the end of the label row, so it can't run into the big value on a narrow phone tile
     const tile = (g,title,value,rows,extra = '') => `<article class="tile"><span class="label${extra ? ' with-extra' : ''}">${icon(g)}${escapeHTML(T(title))}${extra}</span><div class="card-body"><span class="big-value">${escapeHTML(value)}</span>${rows ? `<div class="device-rows">${rows}</div>` : ''}</div></article>`;
