@@ -24,3 +24,9 @@ test('#398: workflow actions are pinned to a full commit SHA and tools have exac
   assert.match(shots, /pip install [^\n]*--require-hashes -r \.github\/requirements\.txt/);
   assert.match(readFileSync(new URL('../.github/requirements.txt', import.meta.url), 'utf8'), /^pillow==\d+\.\d+\.\d+ \\\r?\n +--hash=sha256:[0-9a-f]{64}/m);
 });
+
+test('one-line workflow values hold no ": " or " #" that breaks or cuts the YAML', () => {
+  for (const file of ['screenshots.yml', 'validate.yml']) {
+    for (const [, key, value] of read(file).matchAll(/^ *(?:- )?(run|name|if): (?![|>'"])(.+)$/gm)) assert.doesNotMatch(value, /:(\s|$)| #/, `${file}: ${key}: ${value}`);
+  }
+});
