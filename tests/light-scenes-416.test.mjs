@@ -75,3 +75,33 @@ test('names are escaped and the usual Hue scenes get their icon', () => {
   assert.equal(run("presetIcon('Dobranoc')"), 'moon');
   assert.equal(run("presetIcon('Rano')"), 'sunrise');
 });
+
+// The Hue integration: the light of a room/zone has is_hue_group and the list of its lamps, and shares its device with the scenes
+const hue = (lampArea, group = {}) => {
+  const h = makeHass({language:'en',
+    areas:[{id:'amb', name:'Library Ambient'}, {id:'lib', name:'Library'}],
+    devices:[{id:'zone', area:'amb', name:'Library Ambient'}, {id:'zone2', area:'amb', name:'Other'}],
+    entities:[
+      {id:'light.lamp', name:'Lamp', state:'on', area:lampArea, platform:'hue', attrs:{brightness:128, supported_color_modes:['xy']}},
+      {id:'light.library_ambient', name:'Library Ambient', state:'on', device:'zone', platform:'hue', attrs:{brightness:128, supported_color_modes:['xy'], is_hue_group:true, entity_id:['light.lamp'], ...group}},
+      scene('galaxy', 'Library Ambient Galaxy', {device:'zone', platform:'hue', attrs:{group_name:'Library Ambient', name:'Galaxy'}}),
+      scene('foreign', 'Other Sunset', {device:'zone2', platform:'hue', attrs:{group_name:'Other', name:'Sunset'}}),
+    ]});
+  const c = cardWith(h, {});
+  c.queue = () => {};
+  return c;
+};
+
+test('Hue scenes are found through the Hue room, also when the lamp has another area or none', () => {
+  for (const area of ['lib', undefined]) {
+    const out = controls(hue(area), 'light.lamp');
+    assert.deepEqual(ids(out), ['scene.galaxy']);
+    assert.match(out, /<\/svg>Galaxy<\/button>/);
+  }
+});
+
+test('the light of the Hue room offers its own scenes; a lamp outside the Hue room gets none', () => {
+  assert.ok(ids(controls(hue('lib'), 'light.library_ambient')).includes('scene.galaxy'));
+  assert.deepEqual(ids(controls(hue('lib', {entity_id:['light.other']}), 'light.lamp')), []);
+  assert.deepEqual(ids(controls(hue('lib', {is_hue_group:undefined}), 'light.lamp')), []);
+});

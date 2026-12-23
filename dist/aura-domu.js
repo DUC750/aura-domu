@@ -9897,12 +9897,16 @@ class AuraDomu extends HTMLElement {
   lightScenes(row) {
     const h = this._hass || {}, E = this.prefs().entities, reg = h.entities || {}, devs = h.devices || {};
     const areaOf = id => { const own = isObj(E[id]) ? E[id].room : null, e = reg[id]; return own != null ? String(own) : e?.area_id || devs[e?.device_id]?.area_id || null; };
+    // Hue: the light of a room or zone lists its lamps (entity_id) and shares its device with the scenes,
+    // so the scenes are found also when the lamp has no area or another area in Home Assistant
+    const groups = new Set(Object.keys(h.states || {}).filter(id=>id.startsWith('light.') && h.states[id]?.attributes?.is_hue_group === true
+      && (id === row.id || [].concat(h.states[id].attributes.entity_id || []).includes(row.id))).map(id=>reg[id]?.device_id).filter(Boolean));
     const area = areaOf(row.id), room = area ? fold(h.areas?.[area]?.name || '') : '';
     return Object.keys(h.states || {}).filter(id=>id.startsWith('scene.') && h.states[id]?.state !== 'unavailable').filter(id=>{
       const members = h.states[id].attributes?.entity_id;
-      return area && areaOf(id) === area || Array.isArray(members) && members.includes(row.id);
+      return area && areaOf(id) === area || Array.isArray(members) && members.includes(row.id) || groups.has(reg[id]?.device_id);
     }).map(id=>this.row(id)).filter(r=>r && !r.hidden && !reg[r.id]?.hidden && !(isObj(E[r.id]) && E[r.id].hidden === true) && !this.readOnly(r.id)).map(r=>{
-      const full = this.displayText(this.labelFor(r)), cut = room && fold(full).startsWith(`${room} `) ? full.slice(room.length).trim() : '';
+      const full = this.displayText(this.labelFor(r)), own = fold(r.attrs.group_name || ''), pre = [own,room].find(x=>x && fold(full).startsWith(`${x} `)), cut = pre ? full.slice(pre.length).trim() : '';
       return {id:r.id,name:cut || full,glyph:this.uiPrefs().quick_icons?.[r.id] || lightSceneIcon(cut || full)};
     }).sort((a,b)=>a.name.localeCompare(b.name,this.lang));
   }
