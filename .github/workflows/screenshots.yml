@@ -41,7 +41,7 @@ jobs:
         run: |
           release_dir="$RUNNER_TEMP/aura-release-languages"
           gh release download --repo "$GITHUB_REPOSITORY" --dir "$release_dir" \
-            --pattern 'languages.json' --pattern 'language-*.json' -- "$RELEASE_TAG"
+            --pattern 'languages.json' --pattern 'language-*.json' --pattern 'font-*' -- "$RELEASE_TAG"
           node scripts/check-release.mjs --assets "$release_dir"
 
   screenshots:

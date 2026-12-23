@@ -32,5 +32,7 @@ jobs:
       - run: node scripts/build.mjs
       - name: Logic tests
         run: node --test "tests/**/*.test.mjs"
+      # Pull requests may leave dist out: it is rebuilt at release time.
       - name: dist is up to date
+        if: github.event_name != 'pull_request'
         run: git diff --exit-code dist/aura-domu.js

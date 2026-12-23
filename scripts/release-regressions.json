@@ -673,6 +673,13 @@
     ],
     "0.19.101 gate, door and garage buttons on a camera #392": [
       "camera-gates-392.test.mjs"
+    ],
+    "0.19.102 Arlo ding #405, gear and slider in device windows, icon pickers, Shopping and Tasks window, release workflows": [
+      "doorbell-camera.test.mjs",
+      "device-popup.test.mjs",
+      "picker.test.mjs",
+      "todo-close-hide-done.test.mjs",
+      "release-workflows.test.mjs"
     ]
   },
   "translationKeys": [
@@ -900,6 +907,10 @@
     "Wybierz dni tygodnia.",
     "Ciepło będzie: {r}.",
     "Godziny w Harmonogramie ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.",
-    "Przyciski przy kamerze"
+    "Przyciski przy kamerze",
+    "Ukrywaj kupione",
+    "Ukrywaj zrobione",
+    "Pokaż kupione",
+    "Pokaż zrobione"
   ]
 }
