@@ -889,6 +889,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .block-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .block-head h2{display:flex;align-items:center;gap:9px;font-weight:500;font-size:21px;letter-spacing:-.04em}
 .block-head h2 svg{width:20px;height:20px;color:var(--accent)}
+@media(max-width:600px){.block-head{flex-wrap:wrap}}
 .block-head .count{color:var(--muted);font-size:12px;font-weight:400;letter-spacing:0}
 .entity-extra{display:flex;align-items:center;gap:6px;margin-right:12px;flex:none}
 .entity-extra .round{width:34px;height:34px;font-size:13px}
@@ -1586,6 +1587,10 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .pop-cam iframe,.pop-cam img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
 .pop-cam-wait{position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:10px;background:rgba(0,0,0,.62);color:#fff;font-size:12px}
 .pop-cam:has([data-playing]) .pop-cam-wait{display:none}
+/* only while the player really shows a live picture (data-playing), never over a snapshot */
+.pop-cam-live{display:none;align-items:center;gap:6px;position:absolute;left:10px;top:10px;z-index:1;padding:5px 10px;border-radius:10px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;pointer-events:none}
+.pop-cam-live::before{content:'';width:7px;height:7px;border-radius:50%;background:#ff5a4d}
+.pop-cam:has([data-playing]) .pop-cam-live{display:flex}
 .pop-cam.off{display:grid;place-items:center;align-content:center;gap:8px;background:var(--low);color:var(--muted);font-size:13px}
 .pop-cam.off svg{width:30px;height:30px;opacity:.7}
 .aura-dialog:has(.pop-cam){width:min(760px,calc(100vw / var(--aura-zoom,1) - 30px))}
@@ -12176,7 +12181,7 @@ class AuraDomu extends HTMLElement {
     if (!box || document.hidden || this.saverOn || this._hass?.connected === false) return;
     if (this.popPlayer) { if (this.popPlayer.card) this.popPlayer.card.hass = this._hass; return; }
     const id = box.dataset.player, src = safePic(this.row(id)?.attrs.entity_picture);
-    box.innerHTML = `${src ? `<img src="${escapeHTML(src)}" alt="" onerror="this.remove()">` : ''}<small class="pop-cam-wait" role="status">${escapeHTML(T('Łączę z kamerą…'))}</small>`;
+    box.innerHTML = `${src ? `<img src="${escapeHTML(src)}" alt="" onerror="this.remove()">` : ''}<small class="pop-cam-wait" role="status">${escapeHTML(T('Łączę z kamerą…'))}</small><small class="pop-cam-live" role="status">${escapeHTML(T('Na żywo'))}</small>`;
     this.popPlayer = this.cameraPlayer(box,id,{wait:30000,fit:'contain',video:true,failed:()=>{
       if (this.popPlayer?.tile !== box) return;
       this.popPlayer = null;

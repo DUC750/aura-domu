@@ -86,6 +86,19 @@ test('a live stream that loses its picture shows "Connecting" again and can come
   assert.equal(waiting(), 0);
 });
 
+test('the "Live" chip belongs to the player window and shows only while the player has a picture (#413)', async () => {
+  const {readFileSync} = await import('node:fs');
+  const css = readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  const {c, visual, box} = setup();
+  c.details(ARLO.id);
+  assert.match(box().innerHTML, /class="pop-cam-live"[^>]*>Live</);
+  assert.match(css, /\n\.pop-cam-live\{display:none;/);
+  assert.match(css, /\n\.pop-cam:has\(\[data-playing\]\) \.pop-cam-live\{display:flex\}/);
+  c.closeEditor?.();
+  c.details(OTHER.id);
+  assert.doesNotMatch(visual(), /pop-cam-live/, 'a plain MJPEG picture is not called live');
+});
+
 test('other cameras keep the MJPEG picture', () => {
   const {c, visual, hosts} = setup();
   c.details(OTHER.id);
