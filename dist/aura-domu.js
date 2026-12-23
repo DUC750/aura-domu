@@ -1055,6 +1055,36 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .energy-scene .pulse{display:none;stroke:var(--hot);stroke-width:2.2;stroke-dasharray:5 155;animation:energy-house-flow 2.9s linear infinite}
 .energy-hero:has([data-flow=true]) .pulse{display:inline}
 .aura[data-still] .energy-scene .pulse{display:none}
+/* nagłówek Energii z żywymi wartościami: wygląd obrazków w nagłówkach innych zakładek */
+.en-scene{--en-line:#46536a;--en-dimc:#a3aebd;--en-fillc:#eef2f6;--en-shadec:#c9d3df;--en-hot1:#fbe0d5;--en-hot2:#eba78e;--en-rim:#46536a;--en-glowc:#f0875f;--en-acc:#d9694a;--en-panelc:#c3d0e0;stroke:var(--en-line);stroke-width:1.8;color:var(--en-line)}
+.aura[data-theme=dark] .en-scene{--en-line:#e9effa;--en-dimc:#7f8ba0;--en-fillc:#222937;--en-shadec:#131a28;--en-hot1:#ffa286;--en-hot2:#fb6c49;--en-rim:#ffdccf;--en-glowc:#ff6a42;--en-acc:#ff7d5c;--en-panelc:#1c2c4a}
+.aura .energy-hero:has(.en-scene) :is(.scene-img,.scene-img.scene-light,.scene-img.scene-dark,.energy-scene){display:none}
+.energy-hero .en-scene{overflow:visible!important}#energy-hero-scene{display:contents}@media(max-width:950px){.energy-hero .en-scene{margin-top:12px!important}}
+[data-hero-size="small"] .energy-hero .en-scene{height:clamp(86px,17vw,156px);max-height:156px;align-self:center;padding:4px}[data-hero-size="small"] .en-scene text{display:none}[data-hero-size="hidden"] #energy-hero-scene{display:none}
+.en-scene .en-glow{stroke:none;opacity:0;transition:opacity .6s}.en-scene .en-glow.lit{opacity:1}
+.en-scene .en-fill{fill:var(--en-fillc)}.en-scene .en-dark{fill:var(--en-shadec);stroke-width:1.3}.en-scene .en-edge{stroke-width:2.2}
+.en-scene .en-thin{stroke-width:1.2;opacity:.75}.en-scene .en-panel{fill:var(--en-panelc);stroke-width:2.2}.en-scene .en-glass{fill:var(--en-panelc);stroke-width:1.4}
+.en-scene .en-hot{fill:var(--en-shadec);stroke-width:2.2}.en-scene .en-hot.lit{fill:url(#enh-hot);stroke:var(--en-rim)}
+.en-scene .en-rays{stroke:var(--en-dimc);stroke-width:3.4}.en-scene .en-rays.lit{stroke:var(--en-acc)}
+.en-scene .en-gleam{fill:#fff;stroke:none;opacity:.13}.en-scene .en-mod{stroke-width:1.5}.en-scene .en-cell{stroke-width:.9;opacity:.5}.en-scene .en-shadow{fill:var(--en-line);stroke:none;opacity:.1}.aura[data-theme=dark] .en-scene .en-shadow{fill:#000;opacity:.3}
+.en-scene .en-roof{fill:var(--en-shadec)}.en-scene .en-tile{stroke-width:.9;opacity:.4}.en-scene .en-car{fill:var(--en-fillc);stroke-width:2}.en-scene .en-back{fill:var(--en-shadec)}.en-scene .en-bar{stroke:var(--en-acc);stroke-width:3}.en-scene .en-arch,.en-scene .en-tyre{fill:var(--en-shadec)}.en-scene .en-arch{stroke-width:1.3}.en-scene .en-tyre{stroke-width:2.4}.en-scene .en-rim{fill:var(--en-fillc);stroke-width:1.3}
+.en-scene .en-lamp{fill:var(--en-line);stroke:none}.en-scene .en-tail{fill:var(--en-acc);stroke:none}
+.en-scene .en-ring{stroke:var(--en-dimc);stroke-width:2.6}.en-scene .en-ring.lit{stroke:var(--en-acc)}
+.en-scene .en-tower{stroke:var(--en-line);stroke-width:1;opacity:.75}.en-scene .en-tower.far{opacity:.32}.en-scene .en-tower.leg{stroke-width:2;opacity:1}.en-scene .en-far .en-tower{stroke-width:1.15}.en-scene .en-far .en-tower.leg{stroke-width:2.4}.en-scene .en-far .en-wire{stroke-width:1.5}.en-scene .en-insul{stroke-width:3;stroke-dasharray:.1 4}
+.en-scene .en-level{fill:url(#enh-hot);stroke:none}
+.en-scene .en-bolt{fill:var(--en-fillc);stroke-width:1.6}
+.en-scene .en-hotbolt{fill:var(--en-shadec);stroke-width:1.3}.en-scene .en-hotbolt.lit{fill:url(#enh-hot);stroke:var(--en-rim)}
+.en-scene .en-win{fill:var(--en-shadec)}.en-scene .en-win.lit{fill:url(#enh-hot);stroke:var(--en-rim)}
+.en-scene .en-led{fill:var(--en-dimc);stroke:none}.en-scene .en-led.lit{fill:var(--en-acc)}
+.en-scene .en-cable{stroke-width:3}.en-scene .en-cable.lit{stroke:var(--en-acc)}
+.en-scene .en-wire{stroke:var(--en-dimc);stroke-width:1.2}
+.en-scene .en-ground{stroke:var(--en-dimc);stroke-width:1.5}
+.en-scene .en-cab{stroke:var(--en-dimc);stroke-width:1.6;stroke-dasharray:2 6}
+.en-scene .en-flow{stroke:var(--en-acc);stroke-width:4;stroke-dasharray:.1 17.9;animation:en-flow var(--t,2s) linear infinite}.en-scene .en-flow.back{animation-direction:reverse}
+@keyframes en-flow{to{stroke-dashoffset:-36}}
+.en-scene text{stroke:none;font-family:inherit}.en-scene{font-size:16px}.en-scene .en-val{fill:var(--ink);font-size:1.75em;font-weight:300;letter-spacing:-.03em}.en-scene .en-val.small{font-size:1.4em}.en-scene text.en-soc{fill:var(--ink);font-size:20px;font-weight:650;letter-spacing:-.03em;stroke:var(--en-shadec);stroke-width:3;paint-order:stroke}.en-scene .en-sub{fill:var(--muted);font-size:1em}
+@media(max-width:600px){.en-scene text:is([data-k="battery"],[data-k="battery-s"]){transform:translateX(-24px)}.en-scene text.en-soc{font-size:21px}.en-scene{font-size:24px}.en-scene .en-val{font-size:1.5em}}
+.aura:is([data-still],[data-anim-off]) .en-scene *{animation:none!important}@media(prefers-reduced-motion:reduce){.en-scene .en-flow{animation:none}}
 @keyframes energy-house-flow{to{stroke-dashoffset:-160}}
 @media(prefers-reduced-motion:reduce){.energy-scene .pulse{display:none!important}}
 .wx-scene .sun-core{fill:#f6c27a;stroke:#dc9550}
@@ -4108,6 +4138,79 @@ function sceneImg(key) {
   const light = SCENE_IMG[key], dark = SCENE_IMG_DARK[key];
   return `<img class="wx-scene illustration scene-img scene-light" data-scene-img="${key}" src="${light}" alt="" draggable="false"${attrs(light)}>${dark ? `<img class="wx-scene illustration scene-img scene-dark" src="${dark}" alt="" draggable="false"${attrs(dark)}>` : ''}`;
 }
+// Energy header: the sources of the flow diagram drawn as one home (solar panels sit on its roof) in the look of the other header pictures, each with its live
+// value above it. Structure (sources, directions, pace, battery level) and numbers are apart, so a new number restarts nothing
+// fixed parts drawn once: the panels on the roof and a lattice tower, both from corner points so the perspective is right
+const enMix = (a,b,t) => [a[0] + (b[0] - a[0]) * t,a[1] + (b[1] - a[1]) * t], enP = p => p.map(v=>+v.toFixed(1)).join(' '), enSeg = (a,b) => `M${enP(a)}L${enP(b)}`;
+const enRoofPanels = (() => {
+  const [tl,tr,br,bl] = [[-20,176],[36,157],[86,211],[34,235]], at = (u,v) => enMix(enMix(tl,tr,u),enMix(bl,br,u),v), quad = (u1,v1,u2,v2) => `M${enP(at(u1,v1))}L${enP(at(u2,v1))}L${enP(at(u2,v2))}L${enP(at(u1,v2))}Z`;
+  const out = [];
+  for (let row = 0; row < 2; row++) for (let col = 0; col < 3; col++) {
+    const a = .09 + col * .28, b = a + .265, c = .1 + row * .4, d = c + .38, cells = [];
+    for (let i = 1; i < 3; i++) cells.push(enSeg(at(a + (b - a) * i / 3,c),at(a + (b - a) * i / 3,d)));
+    for (let i = 1; i < 4; i++) cells.push(enSeg(at(a,c + (d - c) * i / 4),at(b,c + (d - c) * i / 4)));
+    out.push(`<path class="en-panel en-mod" d="${quad(a,c,b,d)}"/><path class="en-cell" d="${cells.join('')}"/><path class="en-gleam" d="M${enP(at(a + .03,c))}L${enP(at(a + .11,c))}L${enP(at(a + .06,d))}L${enP(at(a + .01,d))}Z"/>`);
+  }
+  return out.join('');
+})();
+const enPylonArt = (() => {
+  // corners front-left, front-right, back-right, back-left at the ground, the waist and the top
+  const base = [[-34,330],[16,336],[40,318],[-8,313]], waist = [[-7,196],[8,198],[15,192],[1,190]], top = [[-1.5,106],[3,107],[5,105],[1,104]];
+  const ring = t => t < .6 ? base.map((p,i)=>enMix(p,waist[i],t / .6)) : waist.map((p,i)=>enMix(p,top[i],(t - .6) / .4)), rings = [0,.2,.36,.49,.6,.71,.82,.92,1].map(ring);
+  const legs = i => `M${rings.map(r=>enP(r[i])).join('L')}`, brace = (a,b) => rings.slice(1).map((r,k)=>`${enSeg(rings[k][a],r[b])}${enSeg(rings[k][b],r[a])}${enSeg(r[a],r[b])}`).join('');
+  const arm = (t,len) => { const [fl,fr,br,bl] = ring(t), up = ring(t + .07), y = len * .13, l = [fl[0] - len,fl[1] + y], r = [br[0] + len,br[1] - y];
+    return {tips:[l,r],art:`<path class="en-tower" d="${enSeg(fl,l)}${enSeg(bl,l)}${enSeg(up[0],l)}${enSeg(fr,r)}${enSeg(br,r)}${enSeg(up[1],r)}${enSeg(enMix(fl,l,.5),enMix(up[0],l,.5))}${enSeg(enMix(fr,r,.5),enMix(up[1],r,.5))}"/><path class="en-insul" d="${[l,r].map(p=>`M${enP(p)}v11`).join('')}"/>`}; };
+  const arms = [arm(.62,40),arm(.76,50),arm(.9,34)], wires = arms.map(({tips:[l,r]},i)=>`M${enP([l[0],l[1] + 11])}q-24 ${20 - i * 3} -64 ${12 - i * 5}M${enP([r[0],r[1] + 11])}q16 6 40 ${-2 - i * 2}`).join('');
+  return `<path class="en-wire" d="${wires}"/><path class="en-tower far" d="${legs(3)}${brace(3,2)}${brace(0,3)}"/><path class="en-tower" d="${brace(0,1)}${brace(1,2)}"/><path class="en-tower leg" d="${legs(0)}${legs(1)}${legs(2)}"/>${arms.map(a=>a.art).join('')}<path class="en-dark" d="M-40 329l5-3 7 3v5h-12zM10 335l6-3 7 3v5H10zM35 317l5-3 6 3v4H35z"/>`;
+})();
+// the car: its outline pushed back along the depth gives bonnet, windscreen, glass roof, rear window, boot and tail as real surfaces
+const enCarArt = (() => {
+  const from = [[-99,303],[-78,291],[-52,285],[0,266],[57,283],[68,286]], curve = [[1,-6,8,-9.5,21,-12],[8,-2.5,17,-4.5,26,-6],[14,-10,30,-19,52,-19],[24,0,41,7,57,17],[5,1,9,1.5,11,3],[2,6,2,18,-2,31]];
+  const at = (u,z) => { const i = Math.min(5,Math.floor(u)), t = u - i, [x,y] = from[i], c = curve[i], b = [3 * t * (1 - t) ** 2,3 * t * t * (1 - t),t ** 3]; return [x + b[0] * c[0] + b[1] * c[2] + b[2] * c[4] + 27 * z,y + b[0] * c[1] + b[1] * c[3] + b[2] * c[5] - 12 * z]; };
+  const line = (a,b,z) => Array.from({length:9},(_,i)=>enP(at(a + (b - a) * i / 8,z))), strip = (a,b,cls,z = 0,y = 1) => `<path class="${cls}" d="M${[...line(a,b,z),...line(a,b,y).reverse()].join('L')}Z"/>`;
+  const wheel = x => `<path class="en-arch" d="M${x - 18} 321a18 18 0 0 1 36 0z"/><circle class="en-tyre" cx="${x}" cy="316" r="14.5"/><circle class="en-rim" cx="${x}" cy="316" r="10.2"/><path class="en-thin" d="${[0,1,2,3,4].map(i=>{ const a = i * Math.PI * .4 - Math.PI / 2; return `M${x} 316L${enP([x + Math.cos(a) * 9.6,316 + Math.sin(a) * 9.6])}`; }).join('')}"/><circle class="en-dark" cx="${x}" cy="316" r="2"/>`;
+  return `<path class="en-shadow" d="M-98 330H66l34-15H60z"/><path class="en-tyre" d="M74 306h15v6q0 6-5 6h-5q-5 0-5-6z"/>
+    ${strip(.3,2,'en-car')}${strip(2,2.62,'en-glass en-edge',.03,.95)}${strip(2.62,3.4,'en-car')}${strip(2.68,3.34,'en-glass',.12,.88)}${strip(3.4,3.94,'en-glass en-edge',.05,.95)}${strip(3.94,5,'en-car')}${strip(5,6,'en-car en-back')}
+    <path class="en-bar" d="M${enP(at(5.16,.1))}L${enP(at(5.16,.92))}"/><path class="en-thin" d="M${enP(at(5.62,.04))}L${enP(at(5.62,.98))}M${enP(at(.75,.5))}L${enP(at(1.95,.5))}"/>
+    <path class="en-car" d="M-98 318c-3-3-3-10-1-15 1-6 8-9.5 21-12 8-2.5 17-4.5 26-6 14-10 30-19 52-19 24 0 41 7 57 17 5 1 9 1.5 11 3 2 6 2 18-2 29-1 3-3 5-6 5H-91c-4 0-6-1-7-2z"/>
+    <path class="en-glass" d="M-45 286c12-8 26-15.5 45-15.5 19 0 34 6 47 14.5-28 2-60 2.5-92 1z"/><path class="en-gleam" d="M-26 276l9-3-13 13h-11z"/><path class="en-line" d="M3 270.5v16"/><path class="en-thin" d="M31 276.5l3 9"/>
+    <path class="en-thin" d="M-97 304c12-3 20-3 28-3M-50 295c36-4 76-4 116-3M-41 286c-4 9-4 19-1 27H20M3 287v26M35 286c3 7 0 13-5 18M-22 296h10M20 295h10M-94 313h12"/><path class="en-lamp" d="M-96 299c5-5 11-6.5 20-7-3 4.5-9 6.5-20 7z"/><path class="en-tail" d="M54 287c6 0 11 .5 15 1.5l.5 4c-6 0-11-1.5-15.5-5.5z"/><path class="en-fill" d="M-49 285c-5 0-8-2-8-4 3-2 10-1 12 3z"/>${wheel(-68)}${wheel(41)}`;
+})();
+function energyHeroScene(o = {}) {
+  const pv = 'solar' in (o.flows || {}), width = {battery:140,home:pv ? 274 : 212,ev:pv ? 170 : 236,grid:pv && !('ev' in o.flows) ? 230 : 156}, cols = ['battery','home','ev','grid'].filter(k=>k === 'home' || k in (o.flows || {})), sum = cols.reduce((t,k)=>t + width[k],0), W = Math.max(600,sum + 20), n = o.devs || 0, H = n ? 478 : 400;
+  const at = {}; let x0 = (W - sum) / 2;
+  for (const k of cols) { at[k] = Math.round(x0 + width[k] / 2); x0 += width[k]; }
+  const hx = at.home + (pv ? -67 : -17), ex = at.home + (pv ? -27 : 23) - (at.ev || 0), labelX = {...at,battery:at.battery + 27,ev:at.ev + ex + 207,home:at.home + (pv ? -62 : 0),solar:at.home + 100}, labelY = {battery:224,ev:242}, labels = pv ? [...cols,'solar'] : cols;
+  const w = k => o.flows?.[k], on = k => w(k) != null && Math.abs(w(k)) >= 5, lit = k => on(k) ? ' lit' : '';
+  const soc = Number.isFinite(o.soc) ? Math.min(1,Math.max(0,o.soc / 100)) : null, glow = (x,y,r,k) => `<circle class="en-glow${lit(k)}" cx="${x}" cy="${y}" r="${r}" fill="url(#enh-glow)"/>`;
+  const art = {
+    battery:()=>`${glow(24,292,54,'battery')}<g transform="translate(24 330) scale(.82) translate(-10 -330)"><path class="en-dark" d="M38 238l12-7q4-1 4 4v84l-16 11z"/><path class="en-fill" d="M-10 237l12-7h48l-12 7z"/><rect class="en-fill en-edge" x="-18" y="235" width="56" height="95" rx="8"/>
+      <rect class="en-dark" x="3" y="242" width="14" height="6" rx="2"/><rect class="en-dark en-cellbox" x="-12" y="247" width="44" height="60" rx="6"/>${soc == null ? '<path class="en-bolt" d="M12 256l-13 21H8l-5 18 17-24h-8l5-15z"/>' : `<rect class="en-level" x="-9" y="${(304 - 54 * soc).toFixed(1)}" width="38" height="${(54 * soc).toFixed(1)}" rx="3.5"/><text class="en-soc" x="10" y="284" text-anchor="middle" data-k="battery-p"></text>`}
+      <path class="en-thin" d="M-11 315H9M-11 321H2"/><circle class="en-led${lit('battery')}" cx="27" cy="318" r="3"/></g>`,
+    home:()=>`${pv ? `${glow(100,148,58,'solar')}<g class="en-rays${lit('solar')}">${Array.from({length:12},(_,i)=>{ const a = i * Math.PI / 6, p = r => `${(100 + Math.cos(a) * r).toFixed(1)} ${(148 + Math.sin(a) * r).toFixed(1)}`; return `<path d="M${p(26)}L${p(i % 2 ? 31 : 35)}"/>`; }).join('')}</g><circle class="en-hot${lit('solar')}" cx="100" cy="148" r="19"/>` : ''}<g transform="translate(${pv ? -44 : 6} 330) scale(1.15) translate(0 -330)">${glow(-4,250,112,'home')}<path class="en-shadow" d="M26 330l44-15 26 5-52 18z"/><path class="en-dark en-edge" d="M26 330V214l44-16v117z"/><path class="en-fill en-edge" d="M-66 330V238L-20 188 26 238v92z"/>
+      <g transform="translate(${pv ? '-32 -8' : '0 0'})"><path class="en-fill en-edge" d="M36 182v-26l5-3h9l6-2v26l-6 12z"/><path class="en-thin" d="M50 153v22M36 156h13"/></g><path class="en-roof en-edge" d="M-20 176L36 157 86 211 34 235z"/><path class="en-tile" d="M-11.0 185.8L44.3 166.0M-2.0 195.7L52.7 175.0M7.0 205.5L61.0 184.0M16.0 215.3L69.3 193.0M25.0 225.2L77.7 202.0M-8.8 172.2L0.1 181.9M2.4 168.4L11.1 177.9M13.6 164.6L22.2 173.9M24.8 160.8L33.3 170.0M5.6 179.9L14.4 189.5M16.7 175.9L25.3 185.3M27.7 171.9L36.3 181.2M38.8 168.0L47.2 177.1M8.9 191.5L17.8 201.2M19.9 187.4L28.6 196.9M30.8 183.3L39.4 192.6M41.7 179.1L50.2 188.3M23.2 199.1L32.0 208.6M34.0 194.8L42.7 204.2M44.8 190.4L53.3 199.7M55.6 186.2L64.0 195.2M26.7 210.9L35.5 220.5M37.3 206.4L46.1 215.9M48.0 201.9L56.6 211.3M58.7 197.5L67.1 206.6M40.8 218.2L49.6 227.8M51.3 213.6L60.0 223.0M61.9 208.9L70.4 218.2M72.4 204.3L80.8 213.4"/>${pv ? enRoofPanels : ''}<path class="en-fill en-edge" d="M-78 235L-20 176l54 59-7 8-47-52-51 52z"/>
+      <circle class="en-win${lit('home')}" cx="-20" cy="218" r="8"/><path class="en-thin" d="M-20 210v16M-28 218h16"/>
+      <rect class="en-win${lit('home')}" x="-56" y="252" width="34" height="28" rx="2.5"/><path class="en-thin" d="M-39 252v28M-56 266h34M-59 283h40"/><path class="en-dark" d="M-8 330v-66a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v66z"/><path class="en-thin" d="M-3 267h16v18H-3z"/><circle class="en-led lit" cx="13" cy="299" r="2.2"/>
+      <path class="en-win${lit('home')}" d="M35 261l11-4v25l-11 4zM51 255l11-4v25l-11 4z"/></g>${pv ? `<path class="en-cab" d="M72 130Q36 102 0 166"/>${on('solar') ? `<path class="en-flow" style="--t:${tempo(w('solar'))}s" d="M72 130Q36 102 0 166"/>` : ''}` : ''}`,
+    ev:()=>`<g transform="translate(${ex} 0)">${glow(97,280,50,'ev')}<g transform="translate(97 330) scale(.74) translate(-83 -330)"><path class="en-dark" d="M96 222l10-6q6-1 6 6v97l-16 11z"/><path class="en-fill" d="M76 215l11-6h14q7 0 9 6l-13 8z"/><path class="en-fill en-edge" d="M70 330V224q0-10 10-10h6q10 0 10 10v106z"/><rect class="en-dark" x="75" y="221" width="16" height="42" rx="6"/><rect class="en-ring${lit('ev')}" x="78.5" y="225" width="9" height="34" rx="4.5"/><path class="en-thin" d="M76 272h14M62 330h40l18-12"/><circle class="en-dark" cx="83" cy="282" r="5"/></g>
+      <g transform="translate(214 330) scale(-.86 .86) translate(0 -330)">${enCarArt}</g><circle class="en-dark" cx="172" cy="303" r="3"/><path class="en-cable${lit('ev')}" d="M97 294.5c0 31 30 34 44 21 8-8 18-12.5 31-12.5"/></g>`,
+    grid:()=>`<g class="en-far" transform="translate(5 291) scale(.8) translate(0 -330)">${enPylonArt}</g>${glow(0,325,42,'grid')}<path class="en-line" d="M0 280v26"/>
+      <g transform="translate(-1 327) scale(.58) translate(49 -279)"><path class="en-dark" d="M-26 252l9-5v54l-9 6z"/><path class="en-fill" d="M-72 251l9-5h45l-8 5z"/><rect class="en-fill en-edge" x="-74" y="250" width="50" height="58" rx="7"/><rect class="en-dark" x="-67" y="257" width="36" height="16" rx="3"/><path class="en-thin" d="M-60 261v8M-53 261v8M-46 261v8M-39 261v8"/><path class="en-hotbolt${lit('grid')}" d="M-46 278l-9 13h7l-4 11 12-16h-7l4-8z"/></g>`
+  };
+  // cables in the ground: nested, so none crosses another. +1 = towards the house (car: away from it)
+  const tempo = v => Math.max(.7,Math.min(3,3.4 - Math.log10(Math.max(1,Math.abs(v))) * .72)).toFixed(1);
+  const cable = k => { const i = cols.indexOf(k), h = cols.indexOf('home'), far = Math.abs(i - h) > 1, side = i < h ? -1 : 1, y = far ? 366 : 350, hx2 = hx + side * (far ? 16 : 32), d = `M${at[k] + (k === 'ev' ? 97 + ex : k === 'grid' ? 0 : 24)} 331V${y - 8}q0 8 ${-side * 8} 8H${hx2 + side * 8}q${-side * 8} 0 ${-side * 8}-8V331`, v = w(k), back = k === 'ev' ? v > 0 : v < 0;
+    return `<path class="en-cab" d="${d}"/>${on(k) ? `<path class="en-flow${back ? ' back' : ''}" style="--t:${tempo(v)}s" d="${d}"/>` : ''}`; };
+  // measured devices of the diagram: branches of the house on the bottom row
+  const branch = () => { const gap = Math.min(190,(W - 20) / n), xs = Array.from({length:n},(_,i)=>Math.round(Math.max(gap / 2 + 10,Math.min(W - gap / 2 - 10 - (n - 1) * gap,hx - (n - 1) * gap / 2)) + i * gap));
+    return `<path class="en-cab" d="M${hx} 331V392M${Math.min(hx,xs[0])} 392H${Math.max(hx,xs[n - 1])}"/>${xs.map((x,i)=>`<circle class="en-led${lit(`d${i}`)}" cx="${x}" cy="392" r="5"/><text class="en-val small" x="${x}" y="430" text-anchor="middle" data-k="d${i}"></text><text class="en-sub" x="${x}" y="462" text-anchor="middle" data-k="d${i}-s"></text>`).join('')}`; };
+  return `<svg class="wx-scene illustration en-scene" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMaxYMax meet" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="">
+    <defs><linearGradient id="enh-hot" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="var(--en-hot1)"/><stop offset="1" stop-color="var(--en-hot2)"/></linearGradient><radialGradient id="enh-glow"><stop offset="0" stop-color="var(--en-glowc)" stop-opacity=".6"/><stop offset=".45" stop-color="var(--en-glowc)" stop-opacity=".3"/><stop offset=".75" stop-color="var(--en-glowc)" stop-opacity=".08"/><stop offset="1" stop-color="var(--en-glowc)" stop-opacity="0"/></radialGradient></defs>
+    <path class="en-ground" d="M0 318c${W * .12}-26 ${W * .22}-16 ${W * .34} 0s${W * .22} 16 ${W * .34}-2 ${W * .22}-20 ${W * .32}-8"/>
+    ${cols.map(cable).filter((_,i)=>cols[i] !== 'home').join('')}${cols.map(k=>`<g transform="translate(${at[k]} 0)">${art[k]()}</g>`).join('')}
+    ${n ? branch() : `<path class="en-ground" d="M0 390c${W * .14}-14 ${W * .26}-8 ${W * .4} 0s${W * .3} 6 ${W * .6}-8"/>`}
+    ${labels.map(k=>`<text class="en-val" x="${labelX[k]}" y="${(labelY[k] || 79) - (labelY[k] ? 28 : 33)}" text-anchor="middle" data-k="${k}"></text><text class="en-sub" x="${labelX[k]}" y="${labelY[k] || 79}" text-anchor="middle" data-k="${k}-s"></text>`).join('')}</svg>`;
+}
 function illustrateTab(key) {
   if (SCENE_IMG[key]) return sceneImg(key);
   const energy = key === 'energy';
@@ -6360,7 +6463,7 @@ class AuraDomu extends HTMLElement {
       <section id="media" class="inner" hidden data-hero-size="${this.pageHeroSize('media')}">${this.pageHeroHeading('media','Multimedia')}${pageScene('media')}<div id="media-body"></div></section>
       <section id="weather" class="inner" hidden data-hero-size="${this.pageHeroSize('weather')}">${this.pageHeroHeading('weather','Pogoda')}<p class="intro" id="weather-intro"></p><div id="weather-body"></div></section>
       <section id="calendar" class="inner" hidden data-hero-size="${this.pageHeroSize('calendar')}">${this.pageHeroHeading('calendar','Kalendarz')}${pageScene('calendar')}<div id="calendar-body"></div><div id="calendar-bins"></div></section>
-      <section id="energy" class="inner" hidden data-hero-size="${this.pageHeroSize('energy')}">${this.pageHeroHeading('energy','Energia')}<div class="weather-hero illustrated-hero energy-hero sizeable-hero" data-scene="energy"><div class="wx-copy" id="energy-hero-copy"></div>${illustrateTab('energy')}</div><div id="energy-flow" class="flow-wrap" hidden></div><div id="energy-body"></div><div id="energy-cost-settings"></div><div id="energy-cost-results" aria-live="polite"></div></section>
+      <section id="energy" class="inner" hidden data-hero-size="${this.pageHeroSize('energy')}">${this.pageHeroHeading('energy','Energia')}<div class="weather-hero illustrated-hero energy-hero sizeable-hero" data-scene="energy"><div class="wx-copy" id="energy-hero-copy"></div>${illustrateTab('energy')}<div id="energy-hero-scene"></div></div><div id="energy-flow" class="flow-wrap" hidden></div><div id="energy-body"></div><div id="energy-cost-settings"></div><div id="energy-cost-results" aria-live="polite"></div></section>
       <section id="security" class="inner" hidden><div class="page-hero-head"><h1 class="page-title">${T('Ochrona')}</h1><button class="mini cog" data-act="sec-edit" aria-pressed="false" aria-label="${escapeHTML(T('Dostosuj'))}" title="${escapeHTML(T('Dostosuj'))}">${icon('settings')}</button></div><div id="security-body"></div><div id="security-cams"></div><div id="security-rest"></div></section>
       <section id="persons" class="inner" hidden data-hero-size="${this.pageHeroSize('persons')}">${this.pageHeroHeading('persons','Osoby')}${pageScene('persons')}<div id="persons-body"></div></section>
       <section id="bins" class="inner" hidden data-hero-size="${this.pageHeroSize('bins')}">${this.pageHeroHeading('bins','Kosze')}${pageScene('bins')}<div id="bins-body"></div></section>
@@ -14670,6 +14773,27 @@ class AuraDomu extends HTMLElement {
     labels.aria = keys.map(k=>`${k[0] === 'd' && k !== 'home' ? this.displayText(name[k]) : T(name[k])} ${labels[k]}${labels[`${k}-s`] !== T(name[k]) ? ` (${labels[`${k}-s`]})` : ''}`).join(', ');
     return {html,labels};
   }
+  // rysunek w nagłówku: te same źródła i te same liczby co na diagramie; bez diagramu zostaje obrazek zakładki
+  energyHeader(now,labels) {
+    const flows = {};
+    if (now) for (const [k,has] of [['solar',now.src.solar.length],['battery',now.src.battery.length],['home',true],['ev',now.ev !== undefined],['grid',now.src.grid.length]]) if (has) flows[k] = now[k];
+    const devs = now ? (now.devices || []).slice(0,FLOW_DIAGRAM_MAX) : [];
+    devs.forEach((d,i)=>{ flows[`d${i}`] = d.power; });
+    this.setHTML('#energy-hero-scene',now ? energyHeroScene({flows,devs:devs.length,soc:now.soc == null ? NaN : Math.round(Number(now.soc))}) : '');
+    const svg = now && this.$('#energy-hero-scene')?.querySelector?.('svg');
+    if (!svg) return;
+    // procent magazynu jest na samej baterii, a długi podpis zmniejsza się, zamiast wchodzić na sąsiada
+    for (const el of svg.querySelectorAll('[data-k]')) {
+      const key = el.dataset.k, soc = now.soc != null;
+      const t = key === 'battery-p' ? `${Math.round(Number(now.soc))}%` : key === 'battery-s' && soc ? (labels[key] ?? '').split(' · ').slice(1).join(' · ') : labels[key] ?? '';
+      if (el.textContent === t) continue;
+      el.textContent = t;
+      const n = Array.from(t).length, max = key === 'battery-s' ? 11 : 14;
+      if (key === 'battery-p') el.style.fontSize = n > 3 ? '16px' : '';
+      else if (key.endsWith('-s')) el.style.fontSize = n > max ? `${(max / n).toFixed(2)}em` : '';
+    }
+    svg.setAttribute('aria-label',labels.aria);
+  }
   // wpisanie liczb do narysowanego diagramu
   fillDiagram(labels) {
     const svg = this.$('#energy-flow svg');
@@ -15055,6 +15179,7 @@ class AuraDomu extends HTMLElement {
     this.setHTML('#energy-body',head + (body || `<p class="empty">${T(this.config?.energy_page || this.config?.energy ? 'Nie znalazłem w Home Assistant encji wpisanych w „energy_page”.' : 'Dodaj sekcję „energy_page” w konfiguracji karty.')}</p>`));
     // diagram w osobnym miejscu: odświeżenie kafli nie restartuje animacji, a liczby wpisujemy w istniejący rysunek
     this.$('#energy-flow').hidden = !diagram;
+    this.energyHeader(diagram && now,diagram?.labels);
     if (diagram) { this.setHTML('#energy-flow',diagram.html); this.fillDiagram(diagram.labels); }
   }
 
