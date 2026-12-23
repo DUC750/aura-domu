@@ -696,6 +696,9 @@
       "appliance-icons-372.test.mjs",
       "release-workflows.test.mjs"
     ],
+    "0.19.108 cameras moved by scripts, hold and saved positions (392)": [
+      "camera-ptz-scripts-392.test.mjs"
+    ],
     "0.19.107 arrows that move a camera (413, 392)": [
       "camera-move-413.test.mjs"
     ],
@@ -946,6 +949,11 @@
     "Wybierz dni tygodnia.",
     "Ciepło będzie: {r}.",
     "Godziny w Harmonogramie ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.",
+    "Ruch kamery przez skrypty",
+    "Skrypt ruchu",
+    "Skrypt zatrzymania",
+    "Skrypt pozycji",
+    "Zapisane pozycje",
     "Przyciski przy kamerze",
     "Ukrywaj kupione",
     "Ukrywaj zrobione",

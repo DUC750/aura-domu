@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.19.108
+
+- **Move a camera with your own scripts (#392):** for cameras that Home Assistant can only move through scripts, for example Hikvision. Hold an arrow in the camera window to move, let go to stop.
+- **Saved positions (#392):** up to eight buttons in the camera window that send the camera to a saved position.
+- Choose the scripts in Settings → Devices → Move a camera with scripts. No YAML needed.
+- **Tidier Settings on narrow phones:** long names in the pickers no longer reach past the edge of the tile.
+- Thank you all for your suggestions, translations and reports!
+
 ## 0.19.107
 
 - **Move the camera (#413, #392):** cameras with movement buttons in Home Assistant, for example Arlo and Reolink, get arrows in the camera window, plus home position, stop and zoom when the camera has them.

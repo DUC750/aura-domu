@@ -28,7 +28,7 @@ const q = new URLSearchParams(location.search);
 // ?theme=light|dark ustawia motyw tylko dla tej strony (bez zapisu, żeby kilka ramek demo mogło mieć różne motywy)
 const forcedTheme = ['light', 'dark'].includes(q.get('theme')) ? q.get('theme') : null;
 if ((forcedTheme || localStorage.getItem('aura-domu:theme')) === 'dark') document.body.classList.add('dark');
-await import(q.get('src') || '../dist/aura-domu.js?v=0.19.107');
+await import(q.get('src') || '../dist/aura-domu.js?v=0.19.108');
 await import('./mdi-demo.js');
 
 const now = Date.now(), H = 3600e3, D = 864e5;
@@ -111,6 +111,8 @@ sens('sensor.stacja_pm10', 31.2, 'µg/m³', 'pm10', 'PM10');
 sens('sensor.stacja_no2', 22.5, 'µg/m³', 'nitrogen_dioxide', 'NO₂');
 sens('sensor.stacja_o3', 58, 'µg/m³', 'ozone', 'O₃');
 sens('sensor.stacja_so2', 3.6, 'µg/m³', 'sulphur_dioxide', 'SO₂');
+// ?ptz: camera moved by scripts (#392)
+if (q.has('ptz')) for (const [id, name] of [['kamera_ruch', L('Kamera: ruch', 'Camera: move', 'Kamera')], ['kamera_stop', L('Kamera: stop', 'Camera: stop', 'Kamera')], ['kamera_pozycja', L('Kamera: pozycja', 'Camera: position', 'Kamera')]]) put(`script.${id}`, 'off', {friendly_name: name});
 if (q.has('own_tab')) put('script.podlewanie', 'off', {friendly_name: L('Podlej ogród', 'Water the garden')});
 if (q.has('own_tab')) put('sensor.ogrod_wilgotnosc', '41', {friendly_name: L('Wilgotność gleby', 'Soil moisture'), unit_of_measurement: '%', device_class: 'moisture'});
 // --- rolety, brama, zamek, domownicy ---
@@ -146,7 +148,7 @@ put('binary_sensor.burek', 'on', {friendly_name: L('Burek', 'Rex'), device_class
 sens('sensor.ania_heart_rate', 64, 'bpm', null, L('Tętno', 'Heart rate'));
 sens('sensor.ania_oxygen_saturation', 98, '%', null, 'SpO₂');
 sens('sensor.ania_daily_steps', 6240, null, null, L('Kroki', 'Steps'));
-put('camera.wejscie', 'idle', {friendly_name: L('Wejście', 'Entrance'), entity_picture: 'cam-entrance.svg'});
+put('camera.wejscie', 'idle', {friendly_name: L('Wejście', 'Entrance'), entity_picture: q.has('ptz') ? new URL('cam-entrance.svg', location.href).pathname : 'cam-entrance.svg'});
 put('camera.salon', 'idle', {friendly_name: L('Kamera salon', 'Living room camera', 'Salon', 'kamera'), entity_picture: 'cam-living.svg'});
 
 // --- czujniki pokojowe ---
@@ -376,6 +378,7 @@ const moveCover = (id, service, data) => {
 const chipPrefs = {v: 1, ui: {tab_tiles: {home: {add: ['sensor.odjazd']}}}, entities: {'sensor.odjazd': {chips: [{e: 'sensor.opoznienie', zero: true, warn: true}, {e: 'sensor.peron'}]}}};
 const ownTabPrefs = () => ({v: 1, own: {own1: {name: data.garden, icon: 'mdi:flower', hero: 'covers',
   tiles: {add: ['light.kuchnia_led', 'switch.kuchnia_okap', 'cover.salon_taras', 'cover.brama', 'climate.sypialnia_klima', 'scene.wieczor', 'script.podlewanie', 'sensor.stacja_aqi', 'sensor.ogrod_wilgotnosc']}}}});
+const ptzPrefs = {v: 1, entities: {'camera.wejscie': {ptz: {move: 'script.kamera_ruch', stop: 'script.kamera_stop', preset: 'script.kamera_pozycja', count: 3}}}};
 hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', is_admin: true}, connected: true,
   config: {time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone, unit_system: {temperature: '°C'}, version: 'demo'},
   callWS: async msg => {
@@ -394,11 +397,11 @@ hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', i
     return {[msg.entity_ids[0]]: pts};
   },
   callApi: async (method, path) => { const id = String(path).match(/^calendars\/([^?]+)/)?.[1]; return id ? (data.cal[id] || []) : []; },
-  connection: {subscribeMessage: async (cb, msg) => { setTimeout(() => cb(msg.type === 'frontend/subscribe_user_data' ? {value: q.has('own_tab') ? ownTabPrefs() : q.has('chips') ? chipPrefs : undefined} : msg.type === 'persistent_notification/subscribe' ? {type:'current', notifications:{demo:{notification_id:'demo', ...data.notice, created_at:new Date(Date.now() - 5 * 6e4).toISOString()}}} : {forecast: msg.forecast_type === 'hourly' ? data.hourly : data.daily}), 30); return () => {}; }},
+  connection: {subscribeMessage: async (cb, msg) => { setTimeout(() => cb(msg.type === 'frontend/subscribe_user_data' ? {value: q.has('own_tab') ? ownTabPrefs() : q.has('chips') ? chipPrefs : q.has('ptz') ? ptzPrefs : undefined} : msg.type === 'persistent_notification/subscribe' ? {type:'current', notifications:{demo:{notification_id:'demo', ...data.notice, created_at:new Date(Date.now() - 5 * 6e4).toISOString()}}} : {forecast: msg.forecast_type === 'hourly' ? data.hourly : data.daily}), 30); return () => {}; }},
   callService: async (domain, service, data = {}) => {
     const c = {};
     for (const id of ids(data.entity_id)) {
-      const cur = hass.states[id]; if (!cur) continue;
+      const cur = hass.states[id]; if (!cur || domain === 'script') continue;
       if (service === 'turn_on') c[id] = {state: 'on', attributes: data.brightness_pct ? {brightness: Math.round(data.brightness_pct * 2.55)} : {}};
       if (service === 'turn_off') c[id] = {state: 'off'};
       if (service === 'toggle') c[id] = {state: cur.state === 'on' ? 'off' : 'on'};
