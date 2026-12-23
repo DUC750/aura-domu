@@ -9,10 +9,10 @@ function header(state) {
   const c = cardWith(makeHass(),{});
   const texts = {}, svg = {attrs:{},setAttribute(k,v){ this.attrs[k] = v; }};
   let html = null, draws = 0;
-  svg.querySelectorAll = () => [...html.matchAll(/data-k="([^"]+)"/g)].map(m=>texts[m[1]] ??= {dataset:{k:m[1]},style:{},textContent:''});
+  svg.querySelectorAll = () => [...html.matchAll(/data-k="([^"]+)"/g)].map(m=>texts[m[1]] ??= {dataset:{k:m[1]},style:{},textContent:'',getAttribute:()=>'10',set innerHTML(v){ this.markup = v; this.textContent = v.replace(/<[^>]+>/g,''); }});
   c.setHTML = (selector,value) => { if (selector === '#energy-hero-scene' && value !== html) { html = value; draws++; } };
   c.$ = () => ({querySelector:()=>html ? svg : null});
-  const show = s => { const d = c.energyDiagram(s); c.energyHeader(d && s,d?.labels); return {diagram:d,html,draws,aria:svg.attrs['aria-label'],text:k=>texts[k]?.textContent,size:k=>texts[k]?.style.fontSize}; };
+  const show = s => { const d = c.energyDiagram(s); c.energyHeader(d && s,d?.labels); return {diagram:d,html,draws,aria:svg.attrs['aria-label'],text:k=>texts[k]?.textContent,size:k=>texts[k]?.style.fontSize,markup:k=>texts[k]?.markup}; };
   return {...show(state),show};
 }
 
@@ -23,7 +23,9 @@ test('nagłówek Energii pokazuje te same wartości co diagram przepływu', () =
   assert.equal(h.text('battery-s'),'ładowanie');
   assert.equal(h.text('ev-s'),'58% · Samochód');
   assert.equal(h.text('grid-s'),'oddawanie do sieci');
-  assert.match(h.size('grid-s'),/^0\.\d+em$/);
+  // two lines at full size instead of one shrunken line
+  assert.equal((h.markup('grid-s').match(/<tspan/g) || []).length,2);
+  assert.equal(h.size('grid-s'),'');
   assert.equal(h.aria,h.diagram.labels.aria);
 });
 

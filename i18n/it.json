@@ -1778,6 +1778,8 @@
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Valore non valido. L’impostazione precedente è stata mantenuta.",
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Scegli la potenza media o una previsione di HA (W, kW, MW). Per intervalli sfalsati, scegli un sensore di fine intervallo.",
     "Odbiorniki na diagramie": "Utenze nel diagramma",
+    "Diagram przepływu energii": "Diagramma del flusso di energia",
+    "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "Il disegno sotto l'intestazione della scheda Energia. Gli stessi valori sono nei riquadri.",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Sensori di potenza dei dispositivi, ad esempio una resistenza FV, come rami separati della casa. Nel diagramma ne entrano 4, le altre sono solo riquadri.",
     "Urządzenie przestało pracować": "Dispositivo fermo",
     "Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas": "Ad es. una pompa o un congelatore assorbe quasi 0 W più a lungo del tempo scelto",

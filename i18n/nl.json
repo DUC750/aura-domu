@@ -1778,6 +1778,8 @@
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Ongeldige waarde. De vorige instelling blijft behouden.",
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Kies het gemiddelde vermogen of een prognose uit HA (W, kW, MW). Kies bij verschoven intervallen een sensor voor het einde van het interval.",
     "Odbiorniki na diagramie": "Verbruikers in het diagram",
+    "Diagram przepływu energii": "Energiestroomdiagram",
+    "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "De tekening onder de kop van het tabblad Energie. Dezelfde waarden staan op de tegels.",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Vermogenssensoren van apparaten, bijvoorbeeld een PV-verwarmingselement, als aparte takken van het huis. In het diagram passen er 4, de rest verschijnt alleen als tegels.",
     "Urządzenie przestało pracować": "Apparaat gestopt",
     "Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas": "Bijv. een pomp of vriezer verbruikt langer dan de gekozen tijd bijna 0 W",

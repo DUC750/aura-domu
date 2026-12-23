@@ -1778,6 +1778,8 @@
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Valor inválido. A definição anterior foi mantida.",
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Escolha a potência média ou uma previsão do HA (W, kW, MW). Para intervalos desfasados, escolha um sensor de fim de intervalo.",
     "Odbiorniki na diagramie": "Consumidores no diagrama",
+    "Diagram przepływu energii": "Diagrama do fluxo de energia",
+    "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "O desenho por baixo do cabeçalho do separador Energia. Os mesmos valores estão nos mosaicos.",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Sensores de potência de dispositivos, por exemplo uma resistência solar, como ramos separados da casa. No diagrama cabem 4, os restantes aparecem só como mosaicos.",
     "Urządzenie przestało pracować": "Dispositivo parado",
     "Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas": "Por ex., uma bomba ou um congelador consome quase 0 W por mais tempo do que o escolhido",

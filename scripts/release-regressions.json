@@ -929,6 +929,8 @@
     "Pokaż zrobione",
     "Okres statystyk",
     "Obraz na żywo z odtwarzacza Home Assistant",
-    "Łączę z kamerą…"
+    "Łączę z kamerą…",
+    "Diagram przepływu energii",
+    "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach."
   ]
 }

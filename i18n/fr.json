@@ -1778,6 +1778,8 @@
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Valeur incorrecte. Le réglage précédent est conservé.",
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Choisissez la puissance moyenne ou une prévision de HA (W, kW, MW). Pour les intervalles décalés, choisissez un capteur de fin d’intervalle.",
     "Odbiorniki na diagramie": "Consommateurs dans le diagramme",
+    "Diagram przepływu energii": "Schéma des flux d'énergie",
+    "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "Le dessin sous l'en-tête de l'onglet Énergie. Les mêmes valeurs figurent sur les tuiles.",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Capteurs de puissance d’appareils, par exemple une résistance solaire, comme branches séparées de la maison. Le diagramme en affiche 4, les autres seulement en tuiles.",
     "Urządzenie przestało pracować": "Appareil arrêté",
     "Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas": "Par ex. une pompe ou un congélateur consomme presque 0 W plus longtemps que la durée choisie",

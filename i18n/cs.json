@@ -1782,6 +1782,8 @@
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Neplatná hodnota. Předchozí nastavení zůstává v platnosti.",
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Vyberte průměrný výkon nebo předpověď z HA (W, kW, MW). Pro posunuté intervaly vyberte senzor konce intervalu.",
     "Odbiorniki na diagramie": "Spotřebiče v diagramu",
+    "Diagram przepływu energii": "Diagram toku energie",
+    "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "Kresba pod záhlavím karty Energie. Stejné hodnoty jsou na dlaždicích.",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Čidla výkonu zařízení, například topné tyče z FV, jako samostatné větve domu. Do diagramu se vejdou 4, další jsou jen jako dlaždice.",
     "Urządzenie przestało pracować": "Zařízení přestalo pracovat",
     "Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas": "Např. čerpadlo nebo mraznička odebírá téměř 0 W déle, než je zvolený čas",

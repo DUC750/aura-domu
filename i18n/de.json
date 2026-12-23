@@ -1778,6 +1778,8 @@
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Ungültiger Wert. Die bisherige Einstellung bleibt erhalten.",
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Wähle die mittlere Leistung oder eine Prognose aus HA (W, kW, MW). Bei versetzten Intervallen wähle einen Sensor für das Intervallende.",
     "Odbiorniki na diagramie": "Verbraucher im Diagramm",
+    "Diagram przepływu energii": "Energieflussdiagramm",
+    "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "Die Zeichnung unter der Kopfzeile des Reiters Energie. Dieselben Werte stehen auf den Kacheln.",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Leistungssensoren von Geräten, zum Beispiel ein PV-Heizstab, als eigene Zweige des Hauses. Im Diagramm haben 4 Platz, weitere erscheinen nur als Kacheln.",
     "Urządzenie przestało pracować": "Gerät läuft nicht mehr",
     "Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas": "Z. B. eine Pumpe oder ein Gefrierschrank zieht länger als die gewählte Zeit fast 0 W",

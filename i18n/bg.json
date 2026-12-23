@@ -1621,6 +1621,8 @@
     "Przywróć pełne okresy": "Върни пълните периоди",
     "Zużycie na karcie Energia": "Потребление на картата Енергия",
     "Odbiorniki na diagramie": "Потребители в диаграмата",
+    "Diagram przepływu energii": "Диаграма на енергийния поток",
+    "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "Рисунката под заглавието на раздела Енергия. Същите стойности са и на плочките.",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Сензори за мощност на устройства, например PV нагревател, като отделни клонове на дома. В диаграмата се побират 4, повече се показват само като плочки.",
     "w tym tygodniu": "тази седмица",
     "w tym miesiącu": "този месец",

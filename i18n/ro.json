@@ -1779,6 +1779,8 @@
     "Nieprawidłowa wartość. Zachowano poprzednie ustawienie.": "Valoare nevalidă. S-a păstrat setarea anterioară.",
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Alege puterea medie sau o prognoză din HA (W, kW, MW). Pentru intervale decalate, alege un senzor pentru sfârșitul intervalului.",
     "Odbiorniki na diagramie": "Consumatori în diagramă",
+    "Diagram przepływu energii": "Diagrama fluxului de energie",
+    "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "Desenul de sub antetul filei Energie. Aceleași valori sunt pe plăci.",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Senzori de putere ai dispozitivelor, de exemplu o rezistență fotovoltaică, ca ramuri separate ale casei. În diagramă încap 4, restul apar doar ca plăci.",
     "Urządzenie przestało pracować": "Dispozitiv oprit",
     "Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas": "De ex. o pompă sau un congelator consumă aproape 0 W mai mult decât timpul ales",
