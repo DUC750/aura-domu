@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.20.1
+
+- **Hiding and removing tiles:** the hint in Customise now says that you can tap a tile to change, hide or remove it.
+- **Easier to read:** stronger colours for the last results in Sport, the amount of rain in Weather and the small date lines. Finished F1 sessions and options that are switched off are no longer faded to half.
+- **Easier to tap:** larger player names and type labels in Media, and a taller area for the brightness slider.
+- **Polish wording:** the Rooms header now reads "5 świateł wł.".
+- Thank you all for your suggestions, translations and reports!
+
 ## 0.20.0
 
 - **Move tiles by dragging (PR #420):** tap the gear on a page and drag a tile by its handle. You can also tap a tile and move, hide or change it with the buttons in the bar at the bottom.

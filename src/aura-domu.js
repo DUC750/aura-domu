@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.20.0
+// Aura domu — karta Home Assistanta · v0.20.1
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.20.0 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.20.1 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -174,7 +174,7 @@ button svg{flex:none}
 .stage::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 75% 53%,var(--signal-glow),transparent 54%)}
 .stage-copy{position:relative;z-index:2;padding:34px 0 68px 41px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0}
 .stage-copy.is-event{animation:rise .45s ease both}
-.date{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:9px}
+.date{font-size:11px;color:color-mix(in srgb,var(--muted) 76%,var(--ink));letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:9px}
 .stage .date::before{content:'';width:21px;height:1px;background:var(--signal);box-shadow:0 0 12px var(--signal)}
 .clock{font-size:clamp(65px,9.3vw,109px);font-weight:300;letter-spacing:-.09em;line-height:1.04;font-variant-numeric:tabular-nums;margin:5px 0 4px}
 .stage-copy.is-event .clock{display:none}
@@ -662,7 +662,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 
 .media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .media-card:has(.media-open){cursor:pointer}
-.media-text .media-open{display:flex;align-items:center;gap:6px;text-align:start}
+.media-text .media-open{display:flex;min-height:32px;align-items:center;gap:6px;text-align:start}
 .media-open svg{width:15px;flex:none;color:var(--accent)}
 .media-player{isolation:isolate;color:var(--ink);background:var(--base);border:1px solid var(--edge);border-radius:28px;padding:24px;width:min(760px,94vw);max-width:94vw;max-height:94dvh;box-shadow:0 22px 70px #0004;overscroll-behavior:contain;overflow:auto;overflow-wrap:anywhere}
 .media-player::backdrop{background:#12192775;backdrop-filter:blur(1.6px)}
@@ -762,7 +762,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .media-text{flex:1 1 150px;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:start}
 .media-text .entity-name{max-width:100%;overflow-wrap:anywhere}
 .media-text .entity-state{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.media-kind{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px;padding:3px 9px;border-radius:999px;font-size:11px;color:var(--muted);background:var(--concave);box-shadow:var(--sunken-sm)}
+.media-kind{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:6px;padding:0 12px;line-height:32px;border-radius:999px;font-size:11.5px;color:var(--muted);background:var(--concave);box-shadow:var(--sunken-sm)}
 .media-kind b{font-weight:500;color:var(--ink)}
 .media-pin{flex:none;margin-left:auto}
 .media-pin[aria-pressed=true]{color:var(--accent);background:var(--concave);border-color:transparent;box-shadow:var(--sunken-sm)}
@@ -937,7 +937,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .entity.has-dim,.entity.has-levels{flex-wrap:wrap}
 .light-levels{display:flex;flex-wrap:wrap;gap:6px;flex:1 0 calc(100% - 28px);min-width:0;box-sizing:border-box;margin:0 14px 12px}.dim+.light-levels{margin-top:-4px}.light-levels .mini{flex:1 1 0;justify-content:center;min-width:0;padding-inline:6px}.light-levels .mini.on{color:var(--accent)}.light-levels .mini.arm{outline:2px dashed var(--accent);outline-offset:2px}
 .pop-controls .light-levels{flex:none;width:100%;margin:0}.level-form{display:flex;gap:8px;margin-top:8px}.level-form .ed-input{flex:1 1 auto;min-width:0;max-width:160px}
-.dim{flex:1 0 calc(100% - 28px);min-width:0;box-sizing:border-box;margin:0 14px 12px;accent-color:var(--hot);height:22px}
+.dim{flex:1 0 calc(100% - 28px);min-width:0;box-sizing:border-box;margin:0 14px 6px;accent-color:var(--hot);height:32px}
 .entity[data-warn=true]{background:linear-gradient(90deg,color-mix(in srgb,var(--bad) 16%,transparent),transparent 60%),var(--convex)}
 .entity[data-warn=true] .entity-state{color:var(--bad);font-weight:500}
 .entity[data-warn=true] .entity-icon{color:var(--bad)}
@@ -1220,7 +1220,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .hour time{font-size:11px;color:var(--muted)}
 .hour svg{width:22px;height:22px;color:var(--accent)}
 .hour b{font-weight:500;font-size:16px;letter-spacing:-.03em}
-.hour small{font-size:10px;color:var(--aqua);min-height:1.2em}
+.hour small{font-size:10px;color:color-mix(in srgb,var(--aqua) 62%,var(--ink));min-height:1.2em}
 .hour.now{background:var(--concave);box-shadow:var(--sunken-sm);border-color:transparent}
 .days{display:grid;gap:10px}
 .day-item{display:grid;gap:8px}
@@ -1240,11 +1240,11 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .day-hour time{font-size:11px;color:var(--muted)}
 .day-hour svg{width:18px;height:18px;color:var(--accent)}
 .day-hour b{font-size:13.5px;font-weight:550}
-.day-hour small{font-size:10px;color:var(--aqua);min-height:1.1em}
+.day-hour small{font-size:10px;color:color-mix(in srgb,var(--aqua) 62%,var(--ink));min-height:1.1em}
 .day > b{font-weight:550}
 .day svg{width:22px;height:22px;color:var(--accent)}
 .day .muted{color:var(--muted);font-size:12px}
-.day .rain{color:var(--aqua);font-size:12px}
+.day .rain{color:color-mix(in srgb,var(--aqua) 62%,var(--ink));font-size:12px}
 .day .lo{color:var(--muted);text-align:right}
 .range{height:6px;border-radius:6px;background:color-mix(in srgb,var(--muted) 18%,transparent);position:relative}
 .range i{position:absolute;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#7aa7e0,#e9a56b,#e9643f)}
@@ -1292,8 +1292,8 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .fb-pair-mid{font-size:clamp(24px,3vw,32px);font-weight:500;letter-spacing:-.04em;white-space:nowrap}
 .fb-form{display:flex;gap:8px;width:100%}.fb-form div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:14px;padding:10px 0;background:var(--concave);box-shadow:var(--sunken-sm)}
 .fb-form b{font-size:15px;font-weight:600}.fb-form small{font-size:12px;color:var(--muted)}
-.fb-form .w{background:linear-gradient(160deg,color-mix(in srgb,var(--good) 20%,transparent),transparent 85%),var(--concave)}.fb-form .w b{color:var(--good)}
-.fb-form .l{background:linear-gradient(160deg,color-mix(in srgb,var(--bad) 18%,transparent),transparent 85%),var(--concave)}.fb-form .l b{color:var(--hot)}
+.fb-form .w{background:linear-gradient(160deg,color-mix(in srgb,var(--good) 20%,transparent),transparent 85%),var(--concave)}.fb-form .w b{color:color-mix(in srgb,var(--good) 72%,var(--ink))}
+.fb-form .l{background:linear-gradient(160deg,color-mix(in srgb,var(--bad) 18%,transparent),transparent 85%),var(--concave)}.fb-form .l b{color:color-mix(in srgb,var(--bad) 84%,var(--ink))}
 .fb-form .d b{color:var(--muted)}
 .fb-table{display:grid;width:100%}
 .fb-row{display:grid;grid-template-columns:20px 28px minmax(0,1fr) minmax(50px,1.4fr) 28px 34px;align-items:center;gap:10px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--muted) 14%,transparent);font-size:14px}
@@ -1367,7 +1367,6 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .mini.arm{outline:2px dashed var(--accent);outline-offset:2px}
 .tab-toggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:100%}
 .tab-toggles .toggle{margin-right:0;width:38px;height:38px}
-.tab-toggles .f1-row.done{opacity:.6}
 @media(max-width:700px){.tab-toggles{grid-template-columns:minmax(0,1fr)}}
 .f1-grid .tile{justify-content:flex-start;min-height:0}
 .f1-grid .card-body{justify-content:flex-start;gap:7px}
@@ -1377,7 +1376,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .f1-row b{display:block;font-size:13px;font-weight:550}
 .f1-row small{display:block;color:var(--muted);font-size:11.5px}
 .f1-row .t{text-align:right;font-variant-numeric:tabular-nums;font-weight:550;font-size:13px}
-.f1-row.done{opacity:.5}
+.f1-row.done{box-shadow:none;background:transparent}.f1-row.done :is(b,.t){color:var(--muted);font-weight:450}.f1-row.done > svg{opacity:.55}
 .f1-row.next{background:linear-gradient(90deg,var(--wash),transparent 70%),var(--convex)}
 .f1-row.next svg,.f1-row.now svg{color:var(--accent)}
 .f1-row.now{box-shadow:var(--raised-xs),inset 0 0 0 1px var(--hot)}
@@ -1871,7 +1870,6 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
   .aura[data-page-cols='5'] .inner:not(#settings) .cards .value{font-size:clamp(22px,2.3vw,30px)}
 }
 .card-list{display:grid;gap:9px;width:100%}
-.card-list .f1-row.done b{opacity:.6}
 .card-list .round{width:38px;height:38px;font-size:13px}
 .card-list .round:disabled{opacity:.35}
 .tab-toggles .round{width:38px;height:38px;font-size:13px;flex:none}
@@ -3758,11 +3756,11 @@ const lightsOnLabel = n => (pluralRules ||= new Intl.PluralRules(loc())).select(
   ? (LANG === 'pl' ? `${n} wł.` : T('{n} światło wł.',{n}))
   : T('{n} wł.',{n});
 // #377: nagłówek Pokoi „N włączonych świateł”: osobna forma dla 1 (np. „1 light on”, rum. „1 lumină aprinsă”),
-// po polsku 2–4 „wł. światła”, a po rumuńsku od 20 z „de” („20 de lumini aprinse”), jak w plN
+// po polsku liczba i rzeczownik przed „wł.” („5 świateł wł.”), a po rumuńsku od 20 z „de” („20 de lumini aprinse”), jak w plN
 const lightsOnRoomsLabel = n => {
   const form = (pluralRules ||= new Intl.PluralRules(loc())).select(n);
+  if (LANG === 'pl') return `${plN(n,'światło','światła','świateł')} wł.`;
   if (form === 'one') return T('{n} wł. światło',{n});
-  if (LANG === 'pl' && form === 'few') return `${n} wł. światła`;
   const de = I18N[LANG]?.plural === 'ro' && n >= 20 && (n % 100 === 0 || n % 100 >= 20);
   return T('{n} wł. świateł',{n:de ? `${n} de` : n});
 };
@@ -21741,7 +21739,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.20.0 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.20.1 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];
