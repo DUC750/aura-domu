@@ -15779,9 +15779,15 @@ class AuraDomu extends HTMLElement {
   }
   // północ dnia (0 = dziś, 1 = jutro) w strefie czasowej HA, jako znacznik czasu
   dayStart(offset = 0) {
-    const key = this.dayKey(Date.now() + offset * 864e5), [y,m,d] = key.split('-').map(Number);
-    let t = Date.UTC(y,m - 1,d);
-    for (let i = 0; i < 3; i++) { const p = this.dayKey(t), h = Number(dtf('en-GB',{hour:'numeric',minute:'numeric',hourCycle:'h23',timeZone:this._hass?.config?.time_zone}).format(t).replace(':','.')); t -= (p === key ? h : h - 24) * 3600e3; }
+    const [y,m,d] = this.dayKey(Date.now()).split('-').map(Number);
+    const target = Date.UTC(y,m - 1,d + offset);
+    let t = target;
+    for (let i = 0; i < 3; i++) {
+      const [year,month,day] = this.dayKey(t).split('-').map(Number);
+      const local = Date.UTC(year,month - 1,day,0,this.minuteOfDay(t));
+      if (local === target) break;
+      t += target - local;
+    }
     return t;
   }
   // encja z cenami: wybrana w Ustawieniach, „off” = bez wykresu, a domyślnie pierwsza z rozpoznanych
@@ -15819,7 +15825,13 @@ class AuraDomu extends HTMLElement {
     const hours = src ? this.priceHours(this.priceSlots(src),0).filter(h=>h.v != null) : [];
     if (hours.length) {
       const nf = this.priceFormat(src), lo = hours.reduce((a,b)=>b.v < a.v ? b : a), hi = hours.reduce((a,b)=>b.v > a.v ? b : a);
-      return {min:nf(lo.v),minAt:lo.t,max:nf(hi.v),maxAt:hi.t,avg:nf(hours.reduce((n,h)=>n + h.v,0) / hours.length)};
+      let total = 0, duration = 0;
+      for (const h of hours) {
+        const weight = (h.e - h.t) / 3600e3;
+        total += h.v * weight;
+        duration += weight;
+      }
+      return {min:nf(lo.v),minAt:lo.t,max:nf(hi.v),maxAt:hi.t,avg:nf(total / duration)};
     }
     const a = price?.attrs || {}, num = k => a[k] != null && a[k] !== '' && Number.isFinite(Number(a[k])) ? Number(a[k]) : null;
     const min = num('min_price'), max = num('max_price'), avg = num('average_price') ?? num('avg_price');
