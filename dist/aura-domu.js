@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.108
+// Aura domu — karta Home Assistanta · v0.19.109
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.108 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.109 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -113,7 +113,7 @@ button svg{flex:none}
 /* ---------- materiał: jedna paleta, jedno światło ---------- */
 .aura{
   --base:#e8ebef;--high:#f6f8fa;--low:#e2e6eb;--edge:#ffffffb2;--glint:#ffffffba;--lift:#ffffffd9;--drop:#21314935;--inset:#26384e24;--tint:#f5cdb7;
-  --ink:#20252a;--muted:#59636b;--symbol:#8e989b;--accent:#9d4935;--hot:#e68768;--wash:#fbe6dc;--aqua:#4f8a78;--good:#2f7f55;--warn:#a2670f;--bad:#b33c35;--wx-sun:#dc9550;--wx-bolt:#c99430;
+  --ink:#20252a;--muted:#59636b;--symbol:#8e989b;--accent:#9d4935;--hot:#e68768;--wash:#fbe6dc;--aqua:#4f8a78;--art-line:#4d505a;--good:#2f7f55;--warn:#a2670f;--bad:#b33c35;--wx-sun:#dc9550;--wx-bolt:#c99430;
   --convex:linear-gradient(145deg,var(--high),var(--low));--concave:linear-gradient(145deg,var(--low),var(--high));
   --raised:-7px -7px 15px var(--lift),8px 10px 18px var(--drop),inset 0 1px 0 var(--edge);
   --raised-sm:-4px -4px 9px var(--lift),5px 6px 12px var(--drop),inset 0 1px 0 var(--edge);
@@ -123,7 +123,7 @@ button svg{flex:none}
   color-scheme:light;zoom:var(--aura-zoom,1);min-height:calc(100vh / var(--aura-zoom,1));background:var(--base);color:var(--ink);padding:0 max(20px,calc((100% - 1192px)/2)) 48px;transition:background .4s,color .4s}
 .aura[data-theme=dark]{color-scheme:dark;
   --base:#15181e;--high:#242932;--low:#191d24;--edge:#ffffff13;--glint:#ffffff1c;--lift:#ffffff0c;--drop:#0009;--inset:#0008;--tint:#7d4638;
-  --ink:#eef0f2;--muted:#a8b1b5;--symbol:#7b878d;--accent:#f6ab8e;--hot:#f29a7c;--wash:#412e2c;--aqua:#a1c6b8;--good:#6fcf9b;--warn:#e9b45a;--bad:#ff9a90;--wx-sun:#e3a25e;--wx-bolt:#d9a43d}
+  --ink:#eef0f2;--muted:#a8b1b5;--symbol:#7b878d;--accent:#f6ab8e;--hot:#f29a7c;--wash:#412e2c;--aqua:#a1c6b8;--art-line:#c3c7d1;--good:#6fcf9b;--warn:#e9b45a;--bad:#ff9a90;--wx-sun:#e3a25e;--wx-bolt:#d9a43d}
 .tile,.entity,.quiet,.theme,.state-chip,.preset,.round,.mini,.toggle,.activity button,.arrow,.label svg,.entity-icon{background:var(--convex);border:1px solid var(--edge)}
 .tile{box-shadow:var(--raised)}
 .entity,.activity button{box-shadow:var(--raised-sm)}
@@ -529,7 +529,8 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .room-banner{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;background:var(--concave);box-shadow:var(--sunken);min-height:136px;padding:20px 200px 20px 24px;margin:12px 0 16px}
 .room-banner .page-title{margin:6px 0 8px}
 .room-banner p{color:var(--muted);font-size:13px}
-.room-banner .tile-art{width:184px;height:136px;right:12px;opacity:.7;color:var(--aqua);mask-image:none}
+.room-banner .tile-art{width:184px;height:136px;right:12px;opacity:.85;color:var(--art-line);stroke-width:1.2;mask-image:none}
+.room-banner .architect{stroke-width:.8}
 .room-banner .drawing{stroke-dasharray:1;animation:ink .85s ease both}
 .room-banner .room-glow,.room-banner .active-mark{display:none}
 .filters{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0}
@@ -1105,6 +1106,13 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .wx-scene .window{fill:transparent;transition:fill .6s}
 .weather-hero[data-night=true] .wx-scene .window{fill:var(--hot);filter:drop-shadow(0 0 6px var(--hot))}
 .wx-scene .smoke{stroke:currentColor;stroke-dasharray:1;animation:smoke 4.5s ease-in-out infinite}
+/* Blinds header (coversScene): colours of the Weather, Energy and heat pump drawings */
+.cv-scene{--cv-line:#46536a;--cv-dimc:#a3aebd;--cv-fillc:#eef2f6;--cv-farc:#dfe6ee;--cv-shadec:#c9d3df;--cv-hot1:#fbe0d5;--cv-hot2:#eba78e;--cv-rim:#46536a;--cv-glowc:#f0875f;--cv-acc:#e2795a;stroke:var(--cv-line);stroke-width:1.7}
+.aura[data-theme=dark] .cv-scene{--cv-line:#e9effa;--cv-dimc:#7f8ba0;--cv-fillc:#222937;--cv-farc:#1b2230;--cv-shadec:#131a28;--cv-hot1:#ffa286;--cv-hot2:#fb6c49;--cv-rim:#ffdccf;--cv-glowc:#ff6a42;--cv-acc:#ff7d5c}
+.weather-hero .cv-scene{overflow:visible!important}
+.cv-scene .cv-fill{fill:var(--cv-fillc)}.cv-scene .cv-far{fill:var(--cv-farc)}.cv-scene .cv-dark{fill:var(--cv-shadec);stroke-width:1.3}.cv-scene :is(.cv-glass,.cv-shade){fill:var(--cv-shadec);stroke:none}
+.cv-scene .cv-thin{stroke-width:1.3}.cv-scene .cv-faint{stroke-width:1.2;opacity:.6}.cv-scene .cv-dim{stroke:var(--cv-dimc);stroke-width:1.5;opacity:.8}.cv-scene .cv-floor{stroke:color-mix(in srgb,var(--cv-line) 70%,var(--cv-dimc));stroke-width:1.6}
+.cv-scene .cv-hot{fill:url(#cvh-hot);stroke:var(--cv-rim)}.cv-scene .cv-knob{stroke-width:1.3}.cv-scene .cv-glow{fill:url(#cvh-glow);stroke:none}.cv-scene .cv-beam{fill:var(--cv-glowc);stroke:none;opacity:.16}.cv-scene .cv-acc{stroke:var(--cv-acc)}.cv-scene .cv-led{fill:var(--cv-acc);stroke:none}
 /* Weather header: same look as the header pictures (solid lit object, crisp outlines, hard-edged shading) */
 .weather-scene{--wx-line:#46536a;--wx-dimc:#a3aebd;--wx-fillc:#eef2f6;--wx-shadec:#c9d3df;--wx-hot1:#fbe0d5;--wx-hot2:#eba78e;--wx-rim:#46536a;--wx-glow:#f0875f;--wx-acc:#e2795a;--wx-water:#6f8fb4;stroke:var(--wx-line);stroke-width:1.9}
 .aura[data-theme=dark] .weather-scene{--wx-line:#e9effa;--wx-dimc:#7f8ba0;--wx-fillc:#222937;--wx-shadec:#131a28;--wx-hot1:#ffa286;--wx-hot2:#fb6c49;--wx-rim:#ffdccf;--wx-glow:#ff6a42;--wx-acc:#ff7d5c;--wx-water:#a9c8f0}
@@ -1225,6 +1233,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .fb-team{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;text-align:center;min-width:0;max-width:100%;overflow-wrap:break-word;hyphens:auto}
 .fb-mid{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;align-self:center}.fb-mid small{color:var(--muted);font-size:13px}
 .fb-big{font-size:clamp(32px,4.6vw,48px);font-weight:500;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fb-big.fb-long{font-size:clamp(22px,3vw,32px);white-space:normal;text-wrap:balance}.fb-pair-mid .fb-long{display:block;font-size:20px;letter-spacing:-.02em;white-space:normal;text-wrap:balance}.fb-pair:has(.fb-long){grid-template-columns:repeat(2,minmax(0,1fr))}.fb-pair:has(.fb-long) .fb-pair-mid{grid-row:2;grid-column:1/-1;justify-self:center;text-align:center}
 .fb-cd{margin-top:0}.fb-cd b{font-weight:550}
 .fb-shield{flex:none;color:var(--hot);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--hot) 38%,transparent))}
 .fb-shield .in{stroke-width:.9;opacity:.55}
@@ -1669,7 +1678,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
   .presets{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:10px -13px 0;padding:6px 13px 12px;scrollbar-width:none}.presets::-webkit-scrollbar{display:none}.preset{flex:none}.preset{padding:8px 12px 8px 10px;font-size:12.5px;border-radius:14px}.preset svg{width:15px;height:15px}
   .overview,.rooms{gap:12px}.tile{border-radius:19px;padding:12px 12px 14px}.overview .tile{min-height:178px}.label{font-size:12px}.label svg{width:24px;height:24px;padding:4px}.arrow{top:9px;right:9px;width:24px;height:24px}.arrow svg{width:11px;height:11px}
   .dial{width:84px;height:72px;margin:0}.dial .mid{inset:21px 0 auto}.dial .mid b{font-size:19px}.dial .mid span{font-size:9px}.round{width:30px;height:30px;font-size:15px}.climate-row{gap:0}
-  .section-head h2{font-size:24px}.room{min-height:104px}.bulb{top:6px;right:6px;width:42px;height:42px}.bulb::after{content:'';position:absolute;inset:-1px;border-radius:50%}.stage[data-awake=true] .close-x{display:grid}.room .label{max-width:calc(100% - 46px)}.room .tile-art{width:76px;height:54px}.entity-grid{grid-template-columns:1fr}.room-banner{padding:14px 110px 14px 16px}.room-banner .tile-art{width:125px;height:100px;right:0}
+  .section-head h2{font-size:24px}.room{min-height:104px}.bulb{top:6px;right:6px;width:42px;height:42px}.bulb::after{content:'';position:absolute;inset:-1px;border-radius:50%}.stage[data-awake=true] .close-x{display:grid}.room .label{max-width:calc(100% - 46px)}.room .tile-art{width:76px;height:54px}.entity-grid{grid-template-columns:1fr}.room-banner{padding:14px 110px 14px 16px}.room-banner .tile-art{width:125px;height:100px;right:0;stroke-width:1.5}
   .notice{gap:8px;padding:9px 10px 9px 12px;max-width:100%;box-sizing:border-box}.notice-ico{width:30px;height:30px;border-radius:10px}.notice-txt b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.notice .mini{min-height:30px;padding:0 10px;font-size:12px}
   #settings .tile :is(.tab-toggles,.card-list) .f1-row{gap:6px;padding:9px 10px}#settings .tile :is(.tab-toggles,.card-list) .f1-row :is(.round,.toggle){width:32px;height:32px;font-size:12px}}
 /* ---------- Dom na niskich, szerokich ekranach (tablet na ścianie) ---------- */
@@ -4110,10 +4119,9 @@ const FONT_FILES = [
 const fontCSS = () => [300,400,450,500,600].flatMap(w=>FONT_FILES.map(([url,range])=>
   `@font-face{font-family:'Inter Tight';font-style:normal;font-weight:${w};font-display:swap;src:url(${JSON.stringify(url)}) format('woff2');unicode-range:${range}}`)).join('\n');
 const SCENE_IMG = {
-  covers:headerImage('header-b8d8dd4eb0caa305.webp'),
   media:headerImage('header-754bd462f19a9f4b.webp'),
   settings:headerImage('header-3d4ca0a095f3aed4.webp'),
-  rooms:headerImage('header-d5c33a67c039ac56.webp'),
+  rooms:headerImage('header-c9e7ba88a20dd9df.webp'),
   climate:headerImage('header-6429522faa5a4058.webp'),
   heating:headerImage('header-32081855a86702ce.webp'),
   calendar:headerImage('header-e919ef67f87c6bad.webp'),
@@ -4121,14 +4129,13 @@ const SCENE_IMG = {
   security:headerImage('header-10220ba0d9454d6e.webp'),
   persons:headerImage('header-bac57d0e00a55ff4.webp'),
   bins:headerImage('header-752590b2d33cc42e.webp'),
-  football:headerImage('header-ff2e712c13be90d6.webp'),
+  football:headerImage('header-bec18ffe186f3e34.webp'),
 };
 // osobne rysunki do ciemnego motywu (od autora); tło dociśnięte do czerni znika przy mieszaniu „screen”
 const SCENE_IMG_DARK = {
-  covers:headerImage('header-d6daa60edad1102e.webp'),
   media:headerImage('header-073a42d818d8ca06.webp'),
-  settings:headerImage('header-62c4e5c84618601f.webp'),
-  rooms:headerImage('header-48f93e9af8059bc2.webp'),
+  settings:headerImage('header-690257c7d800bdf7.webp'),
+  rooms:headerImage('header-637e8dc1dd96b6ae.webp'),
   climate:headerImage('header-6ef137d86a7a5bbd.webp'),
   heating:headerImage('header-62e890b9a3d6b045.webp'),
   calendar:headerImage('header-ae87034b198bc549.webp'),
@@ -4136,7 +4143,7 @@ const SCENE_IMG_DARK = {
   security:headerImage('header-47293c0500791148.webp'),
   persons:headerImage('header-5eb4330c8da2a502.webp'),
   bins:headerImage('header-0a9c6ff17500ff0d.webp'),
-  football:headerImage('header-399ccc74b768855a.webp'),
+  football:headerImage('header-ee9104f150add1ca.webp'),
 };
 // zakładka Sport: rysunek kafelka meczu dla każdego sportu (piłka nożna używa SCENE_IMG.football); sport bez rysunku dostaje 'sport-generic'
 Object.assign(SCENE_IMG,{
@@ -4254,7 +4261,41 @@ function energyHeroScene(o = {}) {
     ${n ? branch() : `<path class="en-ground" d="M0 390c${W * .14}-14 ${W * .26}-8 ${W * .4} 0s${W * .3} 6 ${W * .6}-8"/>`}
     ${labels.map(k=>`<text class="en-val" x="${labelX[k]}" y="${(labelY[k] || 79) - (labelY[k] ? 28 : 33)}" text-anchor="middle" data-k="${k}"></text><text class="en-sub" x="${labelX[k]}" y="${labelY[k] || 79}" text-anchor="middle" data-k="${k}-s"></text>`).join('')}</svg>`;
 }
+// Blinds header: the corner of a room with three tall windows, seen at an angle. Every point goes through one projection, so the perspective is always right:
+// s = metres along the window wall from the corner, y = height, t = metres from the wall into the room (below 0: behind the wall face)
+const coversScene = (() => {
+  const cos = Math.cos(Math.PI / 5), sin = Math.sin(Math.PI / 5);
+  const at = ([s,y,t = 0]) => { const x = -1.7 + s * cos - t * sin, z = 8 - s * sin - t * cos; return [+(301 + 710 * x / z).toFixed(1),+(190 - 710 * (y - 1.35) / z).toFixed(1)]; };
+  const line = (...pts) => `M${pts.map(p=>at(p).join(' ')).join('L')}`;
+  const path = (cls,d) => `<path class="${cls}" d="${d}"/>`, face = (cls,...pts) => path(cls,`${line(...pts)}Z`), dot = (cls,p,r) => { const [x,y] = at(p); return `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}"/>`; };
+  const wall = (cls,s1,s2,y1,y2,t = 0) => face(cls,[s1,y1,t],[s2,y1,t],[s2,y2,t],[s1,y2,t]);
+  // a box on the wall: front, right side and (above eye level) the underside
+  const box = (s1,s2,y1,y2,t) => wall('cv-fill',s1,s2,y1,y2,t) + face('cv-dark',[s2,y1],[s2,y1,t],[s2,y2,t],[s2,y2]) + (y1 > 1.35 ? face('cv-dark',[s1,y1],[s2,y1],[s2,y1,t],[s1,y1,t]) : '');
+  const hill = (cls,s1,s2,f) => face(cls,...Array.from({length:15},(_,i)=>{ const s = s1 + (s2 - s1) * i / 14; return [s,f(s),-.1]; }),[s2,0,-.1],[s1,0,-.1]);
+  const windowArt = (id,s1,s2,closed,sun) => {
+    const a = s1 + .09, b = s2 - .09, low = .19, top = 2.2, end = top - (top - low) * closed, mid = (a + b) / 2 + .02, [gx,gy] = at([b + .045,1.1,.06]);
+    let slats = '';
+    for (let y = top - .075; y > end + .03; y -= .075) slats += line([a,y,.02],[b,y,.02]);
+    return `<clipPath id="cvh-w${id}"><path d="${line([a,low],[b,low],[b,top],[a,top])}Z"/></clipPath>${wall('cv-fill',s1,s2,.1,2.25)}
+    <g clip-path="url(#cvh-w${id})">${wall('cv-glass',a,b,low,top)}${sun ? dot('cv-glow',[mid,.93,-.1],86) + dot('cv-hot',[mid,.93,-.1],21) : ''}${hill('cv-far',a - .2,b + .2,s=>.62 + .13 * Math.sin(s * 2.1 + .4))}${hill('cv-fill',a - .2,b + .2,s=>.42 + .09 * Math.sin(s * 1.7 + 2.4))}
+    ${face('cv-fill',[a,low],[a,low,-.1],[a,top,-.1],[a,top])}${face('cv-fill',[a,low],[b,low],[b,low,-.1],[a,low,-.1])}${sun ? '' : path('cv-faint',line([a + .35,end - .25,-.1],[a + .55,end - .08,-.1]) + line([a + .35,end - .42,-.1],[a + .72,end - .1,-.1]))}</g>
+    ${wall('',a,b,low,top)}${wall('cv-fill',a,b,end,top,.02)}${path('cv-thin',slats)}${path('cv-faint',line([a + .2,top,.02],[a + .2,end,.02]) + line([b - .2,top,.02],[b - .2,end,.02]))}
+    ${box(a - .02,b + .02,end - .05,end + .01,.05)}${box(s1 - .03,s2 + .03,top,top + .2,.17)}${path('cv-thin',line([b + .045,top,.06],[b + .045,1.15,.06]))}<rect class="cv-hot cv-knob" x="${gx - 3}" y="${gy - 6}" width="6" height="14" rx="3"/>`;
+  };
+  const key = (s,y) => [s,y,.05], leaf = angle => `<g transform="rotate(${angle[0]} 0 -26) translate(0 -26)"><path class="cv-fill" d="M0 0C${-angle[1] * .3} ${-angle[1] * .3} ${-angle[1] * .3} ${-angle[1] * .7} 0 ${-angle[1]}C${angle[1] * .3} ${-angle[1] * .7} ${angle[1] * .3} ${-angle[1] * .3} 0 0Z"/><path class="cv-faint" d="M0 0V${-angle[1] * .75}"/></g>`;
+  return `<svg class="wx-scene illustration cv-scene" viewBox="0 0 640 400" preserveAspectRatio="xMaxYMax meet" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="cvh-hot" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="var(--cv-hot1)"/><stop offset="1" stop-color="var(--cv-hot2)"/></linearGradient><radialGradient id="cvh-glow"><stop offset="0" stop-color="var(--cv-glowc)" stop-opacity=".6"/><stop offset=".45" stop-color="var(--cv-glowc)" stop-opacity=".3"/><stop offset=".75" stop-color="var(--cv-glowc)" stop-opacity=".08"/><stop offset="1" stop-color="var(--cv-glowc)" stop-opacity="0"/></radialGradient></defs>
+    <circle class="cv-glow" cx="490" cy="250" r="150"/>
+    ${path('cv-dim',line([0,0],[0,2.62]) + line([0,2.62],[5.05,2.62]) + line([0,2.62],[0,2.62,1.7]) + line([0,.09],[.33,.09]) + line([0,.09],[0,.09,1.7]) + line([.6,0,.45],[4.6,0,.45]) + line([.1,0,.95],[3.2,0,.95]))}
+    ${path('cv-floor',line([0,0],[5.05,0]) + line([0,0],[0,0,1.7]))}${face('cv-beam',[3.2,0,.02],[4.3,0,.02],[3.75,0,.72],[2.65,0,.72])}${face('cv-beam',[1.85,0,.02],[2.8,0,.02],[2.35,0,.6],[1.4,0,.6])}
+    ${windowArt(1,.35,1.6,.68)}${windowArt(2,1.72,2.97,.47)}${windowArt(3,3.09,4.4,.24,true)}
+    ${dot('cv-glow',key(4.76,1.25),52)}${box(4.6,4.92,.98,1.52,.05)}${path('cv-acc',line(key(4.69,1.36),key(4.76,1.43),key(4.83,1.36)))}${path('cv-thin',line(key(4.68,1.27),key(4.84,1.27)))}${path('',line(key(4.69,1.19),key(4.76,1.12),key(4.83,1.19)))}${dot('cv-led',key(4.76,1.04),2.5)}
+    <path class="cv-dim" d="M22 170q22-12 44 0t44 0M40 194q18-10 36 0t36 0"/>
+    <g transform="translate(107 277)"><path d="M-18 7l-7 42M18 7l7 42M0 9v36M-21 29h42"/><path class="cv-dark" d="M-27 0v5q0 6 27 6t27-6v-5z"/><ellipse class="cv-fill" rx="27" ry="6"/><g transform="scale(.72)">${[[-52,46],[52,46],[-24,58],[26,58],[0,66]].map(leaf).join('')}<path class="cv-fill" d="M-19-30h38l-5 30h-28z"/><path class="cv-shade" d="M8-29h10l-5 28h-9z"/><path d="M-19-30h38l-5 30h-28z"/></g></g>
+  </svg>`;
+})();
 function illustrateTab(key) {
+  if (key === 'covers') return coversScene;
   if (SCENE_IMG[key]) return sceneImg(key);
   const energy = key === 'energy';
   const {light:[x,y,r],art} = energy ? {light:[429,123,135],art:powerIllustration()} : tabIllustrations[key];
@@ -16277,9 +16318,9 @@ class AuraDomu extends HTMLElement {
   // krótki stan drużyny w pasku „moje drużyny”
   sportTeamWhen(row) {
     const m = this.fbMatch(row), spoil = this.fbSpoil();
-    if (m.st === 'IN') return spoil || m.ts == null ? T('Na żywo') : `${m.ts}:${m.os}`;
+    if (m.st === 'IN') return spoil || m.ts == null ? T('Na żywo') : this.fbScore(m);
     if (m.st === 'PRE' && m.t) return `${this.fbDay(m.t)} ${this.time(m.t)}`;
-    if (m.st === 'POST') return spoil || m.ts == null ? T('Mecz zakończony') : `${m.ts}:${m.os}`;
+    if (m.st === 'POST') return spoil || m.ts == null ? T('Mecz zakończony') : this.fbScore(m);
     if (m.st === 'BYE') return T('Wolne');
     return '';
   }
@@ -16306,8 +16347,11 @@ class AuraDomu extends HTMLElement {
     return {name,abbr,logo:safePic(a[`${who}_logo`])};
   }
   fbMatch(row) {
-    const a = row?.attrs || {}, t = Date.parse(a.date), num = v => v === '' || v == null || !Number.isFinite(Number(v)) ? null : Number(v);
-    return {st:String(row?.state || '').toUpperCase(),t:Number.isFinite(t) ? t : null,team:this.fbSide(a,'team'),opp:this.fbSide(a,'opponent'),ts:num(a.team_score),os:num(a.opponent_score),
+    // #418: krykiet podaje wynik tekstem („108/2 (41 ov)”) i taki zostaje; strona, która jeszcze nie grała, dostaje „–”
+    const a = row?.attrs || {}, t = Date.parse(a.date), score = v => v === '' || v == null ? null : Number.isFinite(Number(v)) ? Number(v) : typeof v === 'string' && /\d/.test(v) ? v.trim() : null;
+    let ts = score(a.team_score), os = score(a.opponent_score);
+    if (typeof ts === 'string') os ??= '–'; else if (typeof os === 'string') ts ??= '–';
+    return {st:String(row?.state || '').toUpperCase(),t:Number.isFinite(t) ? t : null,team:this.fbSide(a,'team'),opp:this.fbSide(a,'opponent'),ts,os,win:a.team_winner === true ? 'w' : a.opponent_winner === true ? 'l' : '',
       clock:typeof a.clock === 'string' ? a.clock : '',venue:String(a.venue || ''),home:a.team_homeaway,league:String(a.league || ''),leagueName:String(a.league_name || a.league || '')};
   }
   // tarcza Aury: kontur w kolorze Aury ze skrótem drużyny (herby klubów są znakami towarowymi, więc ich nie rysujemy);
@@ -16318,7 +16362,15 @@ class AuraDomu extends HTMLElement {
     return `<svg class="fb-shield" viewBox="0 0 40 46" width="${size}" aria-hidden="true"><path d="M20 3 36 8v14c0 11-8 17-16 21C12 39 4 33 4 22V8z"/><path class="in" d="M20 7.5 32 11.3v10.4c0 7.8-5.6 12.5-12 15.6-6.4-3.1-12-7.8-12-15.6V11.3z"/>${size >= 30 ? '<path class="in" d="M9 17h22"/>' : ''}<text x="20" y="${size >= 30 ? 29 : 28}" text-anchor="middle">${abbr}</text></svg>`;
   }
   fbSpoil() { return this.footballPrefs().spoil === true; }
-  fbResult(ts,os) { return ts == null || os == null ? '' : ts > os ? 'w' : ts < os ? 'l' : 'd'; }
+  // wynik tekstowy bez nawiasu („108/2”) i sam nawias („41 ov”)
+  fbRuns(v) { return typeof v === 'string' ? v.replace(/\s*\([^)]*\)/g,'').trim() || v : String(v ?? 0); }
+  fbOvers(v) { return typeof v === 'string' ? [...v.matchAll(/\(([^)]*)\)/g)].map(x=>x[1].trim()).filter(Boolean).join(', ') : ''; }
+  fbTextScore(m) { return typeof m.ts === 'string' || typeof m.os === 'string'; }
+  // zwykły tekst: przed wstawieniem do HTML trzeba escapeHTML
+  fbScore(m,sep = ':') { return `${this.fbRuns(m.ts)}${this.fbTextScore(m) ? ' – ' : sep}${this.fbRuns(m.os)}`; }
+  // wynik tekstowy nie da się porównać jak liczby: wygraną podaje wtedy tylko czujnik (team_winner)
+  fbOutcome(m) { return this.fbTextScore(m) ? m.win || '' : this.fbResult(m.ts,m.os); }
+  fbResult(ts,os) { return ts == null || os == null || typeof ts === 'string' || typeof os === 'string' ? '' : ts > os ? 'w' : ts < os ? 'l' : 'd'; }
   // ostatnie mecze ulubionej drużyny z historii HA (stan POST z wynikiem), odświeżane co godzinę
   async loadFootballHistory(id) {
     if (!this._hass?.callWS || this.fbHistBusy || this.fbHistFor === id && Date.now() - this.fbHistAt < 36e5) return;
@@ -16408,7 +16460,7 @@ class AuraDomu extends HTMLElement {
     const row = this.tabVisible('football') ? this.sportHomeTeam() : null;
     if (!row) return null;
     const m = this.fbMatch(row), vs = `${m.team.abbr} – ${m.opp.abbr}`;
-    if (m.st === 'IN') return `${T('Na żywo')} · ${vs}${this.fbSpoil() || m.ts == null ? '' : ` ${m.ts}:${m.os}`}${m.clock ? ` · ${m.clock}` : ''}`;
+    if (m.st === 'IN') return `${T('Na żywo')} · ${vs}${this.fbSpoil() || m.ts == null ? '' : ` ${this.fbScore(m)}`}${m.clock ? ` · ${m.clock}` : ''}`;
     if (m.st === 'PRE' && m.t && m.t - Date.now() < 864e5 && m.t > Date.now()) return `${vs} · ${this.time(m.t)}`;
     return null;
   }
@@ -16534,7 +16586,7 @@ class AuraDomu extends HTMLElement {
   footballHomeCard(row = this.sportHomeTeam()) {
     if (!row) return '';
     const m = this.fbMatch(row), live = m.st === 'IN';
-    const value = live ? (this.fbSpoil() || m.ts == null ? T('Na żywo') : `${m.ts} – ${m.os}`) : `${m.team.abbr} – ${m.opp.abbr}`;
+    const value = live ? (this.fbSpoil() || m.ts == null ? T('Na żywo') : this.fbScore(m,' – ')) : `${m.team.abbr} – ${m.opp.abbr}`;
     const note = live ? `${m.team.abbr} – ${m.opp.abbr}${m.clock ? ` · ${m.clock}` : ''}` : m.st === 'PRE' && m.t ? `${this.f1Day(m.t)} · ${this.time(m.t)}` : m.st === 'POST' ? T('Mecz zakończony') : T('Brak zaplanowanego meczu');
     // piłka nożna: bramka i piłka; inne sporty: tablica wyników i symbol sportu zamiast piłki nożnej (#83)
     const soccer = this.fbSoccer(row);
@@ -16558,11 +16610,12 @@ class AuraDomu extends HTMLElement {
     const team = (s,size) => `<div class="fb-team">${this.fbCrest(s,size)}<span>${escapeHTML(s.name)}</span></div>`;
     // duża karta: najbliższy mecz (godzina i odliczanie), wynik na żywo albo koniec meczu; stadion po prawej
     const [left,right] = m.home === 'away' ? [m.opp,m.team] : [m.team,m.opp];
-    const [ls,rs] = m.home === 'away' ? [m.os,m.ts] : [m.ts,m.os];
+    const [ls,rs] = m.home === 'away' ? [m.os,m.ts] : [m.ts,m.os], overs = [ls,rs].map(v=>this.fbOvers(v)).filter(Boolean).join(' – ');
+    const score = `<b class="fb-big${this.fbTextScore(m) ? ' fb-long' : ''}">${escapeHTML(this.fbScore({ts:ls,os:rs},' – '))}</b>${overs ? `<small class="fb-overs">${escapeHTML(overs)}</small>` : ''}`;
     let label = T('Najbliższy mecz'), mid, extra = '', badge = '', cdSig = '';
-    if (live) { badge = `<span class="f1-badge"><i></i>${escapeHTML(T('Na żywo'))}${m.clock ? ` · ${escapeHTML(m.clock)}` : ''}</span>`; label = T('Mecz trwa'); mid = spoil ? `<small>${T('wynik ukryty')}</small><b class="fb-big">–</b>` : `<small>${T('Na żywo')}</small><b class="fb-big">${ls ?? 0} – ${rs ?? 0}</b>`; }
+    if (live) { badge = `<span class="f1-badge"><i></i>${escapeHTML(T('Na żywo'))}${m.clock ? ` · ${escapeHTML(m.clock)}` : ''}</span>`; label = T('Mecz trwa'); mid = spoil ? `<small>${T('wynik ukryty')}</small><b class="fb-big">–</b>` : `<small>${T('Na żywo')}</small>${score}`; }
     else if (m.st === 'PRE' && m.t) { mid = `<small>${escapeHTML(this.fbDay(m.t))}</small><b class="fb-big">${escapeHTML(this.time(m.t))}</b>`; extra = this.fbCountdown(m.t); cdSig = `fb-cd:${m.t}:${m.t - Date.now() >= 864e5 ? 1 : 0}`; }
-    else if (m.st === 'POST') { label = T('Mecz zakończony'); mid = spoil || ls == null ? '<b class="fb-big">–</b>' : `<small>${escapeHTML(this.fbDay(m.t || Date.now()))}</small><b class="fb-big">${ls} – ${rs}</b>`; }
+    else if (m.st === 'POST') { label = T('Mecz zakończony'); mid = spoil || ls == null ? '<b class="fb-big">–</b>' : `<small>${escapeHTML(this.fbDay(m.t || Date.now()))}</small>${score}`; }
     else { label = T('Brak zaplanowanego meczu'); mid = '<b class="fb-big">–</b>'; }
     const vs = m.opp.name ? `<div class="fb-vs">${team(left,64)}<div class="fb-mid">${mid}</div>${team(right,64)}</div>` : `<div class="fb-vs one">${team(m.team,64)}</div>`;
     const sub = [m.venue,m.home === 'home' ? T('u siebie') : m.home === 'away' ? T('na wyjeździe') : ''].filter(Boolean).join(' · ');
@@ -16577,7 +16630,7 @@ class AuraDomu extends HTMLElement {
     const lastM = lastM0 ? {...lastM0,opp:{...lastM0.opp,abbr:table.some(x=>fold(x.name) === fold(lastM0.opp.name)) ? abbrOf(lastM0.opp.name) : lastM0.opp.abbr}} : null;
     const pair = (a,b,mid) => `<div class="fb-pair">${team(a,46)}<b class="fb-pair-mid">${mid}</b>${team(b,46)}</div>`;
     const last = lastM ? tile('bullets',T('Ostatni wynik'),this.f1DayShort(lastM.t),spoil ? muted('Wynik ukryty, bo tryb bez spoilerów jest włączony.')
-      : (()=>{ const [a,b,x,y] = lastM.home === 'away' ? [lastM.opp,lastM.team,lastM.os,lastM.ts] : [lastM.team,lastM.opp,lastM.ts,lastM.os]; return pair(a,b,`${x} – ${y}`); })()) : '';
+      : (()=>{ const [a,b,x,y] = lastM.home === 'away' ? [lastM.opp,lastM.team,lastM.os,lastM.ts] : [lastM.team,lastM.opp,lastM.ts,lastM.os]; const s = escapeHTML(this.fbScore({ts:x,os:y},' – ')); return pair(a,b,this.fbTextScore(lastM) ? `<span class="fb-long">${s}</span>` : s); })()) : '';
     const fx = soccer ? this.footballFixtures(row) : [], later = fx.filter(x=>!m.t || x.t > m.t + 3 * 36e5);
     const nextM = later[0];
     const next = nextM ? tile('calendar',T('Kolejny mecz'),this.f1DayShort(nextM.t),(()=>{ const o = {name:nextM.opp,abbr:nextM.abbr || abbrOf(nextM.opp)}; return nextM.home ? pair(m.team,o,'–') : pair(o,m.team,'–'); })()) : '';
@@ -16590,9 +16643,9 @@ class AuraDomu extends HTMLElement {
         ${table.length > 3 ? `<div class="device-actions"><button class="mini" data-act="fb-table">${T(this.fbTableAll ? 'Pokaż mniej' : 'Cała tabela')}</button></div>` : ''}`,'wide');
     }
     // ostatnie mecze ulubionej drużyny i terminarz
-    const res = x => this.fbResult(x.ts,x.os);
+    const res = x => this.fbOutcome(x);
     const form = hist.length ? tile('chart',T('Ostatnie mecze – {n}',{n:m.team.name}),'',spoil ? muted('Wyniki ukryte, bo tryb bez spoilerów jest włączony.')
-      : `<div class="fb-form">${hist.slice(0,5).map(x=>`<div class="${res(x)}"><b>${T({w:'W',d:'R',l:'P'}[res(x)] || '–')}</b><small>${x.ts}–${x.os}</small></div>`).join('')}</div>`) : '';
+      : `<div class="fb-form">${hist.slice(0,5).map(x=>`<div class="${res(x)}"><b>${T({w:'W',d:'R',l:'P'}[res(x)] || '–')}</b><small>${escapeHTML(this.fbScore(x,'–'))}</small></div>`).join('')}</div>`) : '';
     const fixtures = fx.length ? tile('ball',T('Terminarz'),T('następne {n}',{n:fx.length}),fx.map(x=>`<div class="fb-fix"><small>${escapeHTML(this.f1DayShort(x.t))}</small>${this.fbCrest({name:x.opp,abbr:x.abbr || abbrOf(x.opp)},26)}<span>${escapeHTML(x.opp)}</span><span class="fb-where" title="${escapeHTML(T(x.home ? 'u siebie' : 'na wyjeździe'))}" aria-label="${escapeHTML(T(x.home ? 'u siebie' : 'na wyjeździe'))}">${icon(x.home ? 'home' : 'plane')}</span></div>`).join('')) : '';
     // na żywo: informacje z wpisu sportu (np. NFL: akcja i piłka, MLB: auty i bazy); bez spoilerów ukryte
     const facts = live && !spoil ? this.sportLive(row) : [];
@@ -21202,7 +21255,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.108 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.109 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

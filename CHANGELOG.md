@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.19.109
+
+- **New Blinds header:** the picture is redrawn as a room seen at an angle, with sharp, thin lines on every screen, in the light and dark theme.
+- **Clearer pictures:** the Rooms and Football headers have slightly stronger lines, and the Settings gear is no longer solid white in the dark theme.
+- **Room pages:** the drawing now has the same grey line as the rest of Aura instead of green.
+- **Cricket scores (#418):** the Sport tab shows scores as Team Tracker sends them, for example "108/2 – 384", with the overs underneath. A team that has not batted yet gets a dash instead of 0.
+- Thank you all for your suggestions, translations and reports!
+
 ## 0.19.108
 
 - **Move a camera with your own scripts (#392):** for cameras that Home Assistant can only move through scripts, for example Hikvision. Hold an arrow in the camera window to move, let go to stop.
