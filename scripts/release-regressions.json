@@ -724,6 +724,9 @@
     ],
     "0.19.109 cricket scores as text (#418)": [
       "cricket-score-418.test.mjs"
+    ],
+    "0.19.109 pickers list every entity (#419)": [
+      "picker-large-home-419.test.mjs"
     ]
   },
   "translationKeys": [

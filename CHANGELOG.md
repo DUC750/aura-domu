@@ -6,6 +6,7 @@
 - **Clearer pictures:** the Rooms and Football headers have slightly stronger lines, and the Settings gear is no longer solid white in the dark theme.
 - **Room pages:** the drawing now has the same grey line as the rest of Aura instead of green.
 - **Cricket scores (#418):** the Sport tab shows scores as Team Tracker sends them, for example "108/2 – 384", with the overs underneath. A team that has not batted yet gets a dash instead of 0.
+- **Large homes (#419):** when you add a tile or a chip, the list now shows every entity. Before, homes with more than 1500 entities lost the last ones in the alphabet, even in the search.
 - Thank you all for your suggestions, translations and reports!
 
 ## 0.19.108

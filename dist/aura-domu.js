@@ -7255,7 +7255,7 @@ class AuraDomu extends HTMLElement {
     }
     if (kind === 'chip') {
       const taken = new Set([id,...(this.tilePresentation(id)?.chips || []).map(c=>c.e)]);
-      const rows = this.getModel().rows.filter(r=>!taken.has(r.id)).sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,1500);
+      const rows = this.getModel().rows.filter(r=>!taken.has(r.id)).sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b)));
       return {title:T('Dodaj chip'),value:'',search:true,options:this.pickerList(rows,r=>[available(r) ? this.stateText(r) : '',r.id].filter(Boolean).join(' · '))};
     }
     if (kind === 'devicon') {
@@ -7270,8 +7270,8 @@ class AuraDomu extends HTMLElement {
       const U = this.uiPrefs(), rows = this.getModel().rows.filter(r=>!r.hidden), byName = (a,b)=>collator.compare(this.labelFor(a),this.labelFor(b));
       const save = list => id === 'home_rooms' ? this.setHomeRoomPrefs(list) : this.setPrefs(q=>{ if (list.length) q.ui[id] = list; else delete q.ui[id]; });
       const multi = (title,options,max = 30) => ({title:T(title),multi:true,selected:(id === 'home_rooms' ? this.homeRoomPrefs() : strList(U[id])).filter(v=>options.some(([o])=>o === v)),options,max,save});
-      // duże instalacje: dużo pozycji (wyszukiwarka w oknie wyboru), żeby np. pomocnik na „W” nie wypadł z listy
-      const ents = test => rows.filter(test).sort(byName).slice(0,1500);
+      // bez limitu: lista ucięta po nazwie gubiła w dużych domach encje z końca alfabetu, także w wyszukiwarce (#419)
+      const ents = test => rows.filter(test).sort(byName);
       const entLabelOf = e => { const r = this.row(e); return r ? this.labelFor(r) : e; };
       if (id.startsWith('binicon:') || id.startsWith('bincol:')) {
         const key = id.slice(id.indexOf(':') + 1), b = this.binKindsList().find(x=>(x.pkey || x.key) === key), own = isObj(U.bin_kinds?.[key]) ? U.bin_kinds[key] : {};
@@ -7394,7 +7394,7 @@ class AuraDomu extends HTMLElement {
       const taken = new Set(this.tabCustom(id).add);
       if (id === 'climate') for (const key of this.climateFans().keys()) taken.add(key);
       const rows = this.getModel().rows.filter(r=>!r.hidden && !taken.has(r.id))
-        .sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,1500);
+        .sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b)));
       const opts = this.pickerList(rows,r=>[r.roomName && r.roomName !== T('Bez pokoju') ? this.displayText(r.roomName) : '',r.id].filter(Boolean).join(' · '));
       // #391: wirtualne urządzenia na zakładkach wbudowanych (własne zakładki i wspólny Dom mają własną listę kafelków)
       if (this.virtualTileTab(id)) opts.unshift(...this.virtualTileList().filter(([key])=>!taken.has(key)).map(([key,def])=>[key,T('Wirtualne urządzenie: {n}',{n:def.name})]));
