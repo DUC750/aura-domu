@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.20.0
+
+- **Move tiles by dragging (PR #420):** tap the gear on a page and drag a tile by its handle. You can also tap a tile and move, hide or change it with the buttons in the bar at the bottom.
+- **Undo, redo and Cancel (PR #420):** nothing in the layout is saved until you tap "Done". "Cancel" brings back the layout from before. If you close the page halfway, your changes are still there when you come back on the same device.
+- **Camera on the full screen (PR #421):** tap the picture in the camera window to fill the screen; tap again, or use × or Esc, to go back. The live picture does not reconnect and the sound button stays. On a phone, turn it sideways for the largest picture. The arrows for moving a camera stay in the window.
+- **Good to know:** where the browser has no full screen of its own, for example on an iPhone, the picture fills the Aura window instead.
+- Thank you all for your suggestions, translations and reports!
+
 ## 0.19.110
 
 - **Virtual devices on your own tabs (#419):** "Add tile" on a tab you made now offers your virtual devices too. They look the same as on the room page and can be moved between your own headers.
