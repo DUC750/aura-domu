@@ -1607,6 +1607,20 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .pop-cam-sound svg{width:20px;height:20px}
 .pop-cam-sound:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .pop-cam:has([data-playing][data-audio]) .pop-cam-sound{display:grid}
+/* the whole picture is the button (a tap opens full screen, the next one closes it); the icon only shows that it can be done */
+.pop-cam-full{position:absolute;inset:0;z-index:1;display:flex;justify-content:flex-end;align-items:flex-start;padding:10px;border:0;border-radius:inherit;background:none;color:#fff;cursor:zoom-in}
+.pop-cam-full span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.62)}
+.pop-cam-full svg{width:20px;height:20px}
+.pop-cam-full:focus-visible{outline:none}.pop-cam-full:focus-visible span{outline:2px solid #fff;outline-offset:2px}
+/* full screen only changes the size of what is already there, so the stream keeps playing */
+.aura-dialog[data-camfull] [data-part=visual]{position:fixed;inset:0;z-index:3;background:#000;container-type:size}
+.aura-dialog[data-camfull] .pop-cam{position:absolute;inset:0;margin:0;border-radius:0;aspect-ratio:auto;box-shadow:none}
+/* the Home Assistant player is always 16:9: the largest such box that fits, in the middle */
+.aura-dialog[data-camfull] .security-camera-player{inset:50% auto auto 50%;width:min(100cqw,100cqh * 16 / 9);aspect-ratio:16/9;transform:translate(-50%,-50%)}
+.aura-dialog[data-camfull] .pop-cam-full{padding:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 14px 14px;cursor:zoom-out}
+.aura-dialog[data-camfull] .pop-cam-sound{right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px))}
+.aura-dialog[data-camfull] .pop-cam-live{left:max(14px,env(safe-area-inset-left,0px));top:max(14px,env(safe-area-inset-top,0px))}
+.aura-dialog[data-camfull] .pop-cam-wait{left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px))}
 .pop-cam.off{display:grid;place-items:center;align-content:center;gap:8px;background:var(--low);color:var(--muted);font-size:13px}
 .pop-cam.off svg{width:30px;height:30px;opacity:.7}
 .aura-dialog:has(.pop-cam){width:min(760px,calc(100vw / var(--aura-zoom,1) - 30px))}
@@ -2014,7 +2028,7 @@ const glyphs = {
   storm:'M5 13a4 4 0 1 1 1-8 6 6 0 0 1 11 2 3 3 0 0 1 0 6z M12 14l-2 4h4l-2 4', fog:'M4 8h16M3 12h18M5 16h14M7 20h10', wind:'M3 8h11a3 3 0 1 0-3-3 M3 12h16a3 3 0 1 1-3 3 M3 16h8',
   partly:'M8 3v1.5M3.5 5.5l1 1M2 10h1.5 M12.5 9.5A4 4 0 0 0 5 11.5 M9 20a4 4 0 1 1 1-8 5 5 0 0 1 9 2 3 3 0 0 1 0 6z', clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M12 7v5l3 2',
   check:'M5 12.5l4.5 4.5L19 7.5',
-  cross:'M6 6l12 12M18 6 6 18',
+  cross:'M6 6l12 12M18 6 6 18',expand:'M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5',
   film:'M4 5h16v14H4z M8 5v14m8-14v14 M4 9h4m8 0h4M4 15h4m8 0h4', out:'M14 4h5v16h-5 M10 8l-4 4 4 4 M6 12h10',
 };
 const art = {
@@ -2087,6 +2101,7 @@ const EN = {
   // #392
   'Okres statystyk':'Statistics period','Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.':'Ready sensors from Home Assistant for the charging statistics on the Energy tab. Empty fields are hidden. Saved in your HA account.',
   'Obraz na żywo z odtwarzacza Home Assistant':'Live picture from the Home Assistant player','Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.':'Turn on when the camera window shows the last recording instead of the live picture. Automatic: Arlo cameras only.','Łączę z kamerą…':'Connecting to the camera…',
+  'Pokaż na pełnym ekranie':'Show full screen','Zamknij pełny ekran':'Close full screen',
   // #413
   'Włącz dźwięk kamery':'Turn on camera sound','Wycisz kamerę':'Mute camera','Dźwięk kamery też działa tylko z tym odtwarzaczem.':'Camera sound also works only with this player.',
   'Ruch kamery przez skrypty':'Move a camera with scripts','Dla kamer, które ruszają się tylko przez skrypty Home Assistanta. Strzałki i zapisane pozycje pojawią się w oknie kamery.':'For cameras that only move through Home Assistant scripts. The arrows and saved positions appear in the camera window.',
@@ -2584,7 +2599,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-99f6ec5282b5b78e.json","checksum":"99f6ec5282b5b78e75ecfdd8bb19114e8a4e078d43e4b1ac9c14dc85b82dc742"},{"code":"cs","name":"Čeština","filename":"language-cs-924da34733af9b5b.json","checksum":"924da34733af9b5b4248e7c7ed421176b2b3c4572a38b2691ac75b0959946c2b"},{"code":"da","name":"Dansk","filename":"language-da-49c587ad14cb8762.json","checksum":"49c587ad14cb876261c148a6c40f7468c40996cf4e43cfca8c7879dd7dfb5ee5"},{"code":"de","name":"Deutsch","filename":"language-de-b29cf8169b5b7d22.json","checksum":"b29cf8169b5b7d2245e5c4cdf446f1894b987fdf7a66474b994ed0c52b7dbe68"},{"code":"el","name":"Ελληνικά","filename":"language-el-48c264ea936a9865.json","checksum":"48c264ea936a986539495f45d42142b9ddb3060b6d1496bb991c574d94c1e4ea"},{"code":"es","name":"Español","filename":"language-es-f44a3cfcfcb03d2d.json","checksum":"f44a3cfcfcb03d2dab07043f98b0187f4393f4e8bb89d840f8ee339377188d62"},{"code":"fr","name":"Français","filename":"language-fr-46797a3a5f88f9b1.json","checksum":"46797a3a5f88f9b1376681404b0c056cc23e5b71ca475936a31b34c041604280"},{"code":"hu","name":"Magyar","filename":"language-hu-eebbeb030498465d.json","checksum":"eebbeb030498465d964d03abf072d685c2e078a51ab7bb7a27879bb0d0833c3c"},{"code":"it","name":"Italiano","filename":"language-it-7058708fdefe4016.json","checksum":"7058708fdefe40165e048dcdec521fe2be94a0295f31b0bba8eaa21b66cb1e2c"},{"code":"nl","name":"Nederlands","filename":"language-nl-6affe7d6c3feb1f0.json","checksum":"6affe7d6c3feb1f0eb38762f9e167a5adfaedc49c169cf50f35354a32dbc2de9"},{"code":"pt","name":"Português","filename":"language-pt-518aaf018a4ed02d.json","checksum":"518aaf018a4ed02da37d02d9d999f7cf94d57d03922e09e2c96cfe5508a62ffc"},{"code":"ro","name":"Română","filename":"language-ro-69a4e42e0bdefbbe.json","checksum":"69a4e42e0bdefbbec4ed28d163853bab2f46d44aca468dc4f486b245956f91b6"},{"code":"ru","name":"Русский","filename":"language-ru-6c82eeddad36b099.json","checksum":"6c82eeddad36b099710607d6c957b877f3eaa66ab2880e685121365656c5cdc1"},{"code":"sk","name":"Slovenčina","filename":"language-sk-add882ff604c9625.json","checksum":"add882ff604c96254de6e12ff4cca226520f88fb485400a8437fb65bd0f06bb1"},{"code":"sv","name":"Svenska","filename":"language-sv-5d987d8f59ad8886.json","checksum":"5d987d8f59ad888662605566c6c3f89f633d6a1f440f55dc16f31527685e331e"},{"code":"th","name":"ไทย","filename":"language-th-87ec2de3f2e917dc.json","checksum":"87ec2de3f2e917dced12a9f8d21275ee20e61387044c79aedffa615b07d8c4e8"},{"code":"uk","name":"Українська","filename":"language-uk-ba2cdcbb8b453014.json","checksum":"ba2cdcbb8b453014a2c88d59228af446f5fb9276068cc2002f8b63fd5abc08cd"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-c7bfb9430283cd21.json","checksum":"c7bfb9430283cd212af4dacb7ef5365207490e7458d195d558405e8e64913e46"},{"code":"cs","name":"Čeština","filename":"language-cs-f64b3113769640e9.json","checksum":"f64b3113769640e952acb21f1faffd6719fe9cf2d0f92bf7cc455b71fffc2346"},{"code":"da","name":"Dansk","filename":"language-da-0294de7559e7984b.json","checksum":"0294de7559e7984b678bf15aa6b9e920c797503ab77f0413bf9694d91388ac4e"},{"code":"de","name":"Deutsch","filename":"language-de-ef4e3b97e9749591.json","checksum":"ef4e3b97e974959159ffe1d2da071d0d247192a02dd3f7bb4b7414be895e934b"},{"code":"el","name":"Ελληνικά","filename":"language-el-d8fdd693dec017e9.json","checksum":"d8fdd693dec017e9d639323ab65a6702bd6bd45475b9b4e20749f27e0c40ca14"},{"code":"es","name":"Español","filename":"language-es-f987c0b979bad050.json","checksum":"f987c0b979bad050947e455fb8e9e969f030fbf29cbc4dd0f366dca7651b45d7"},{"code":"fr","name":"Français","filename":"language-fr-f24ff697c6e25011.json","checksum":"f24ff697c6e250111b2022dfe9340ac683d8c6ed0a74472cd10a0c054bf00c3b"},{"code":"hu","name":"Magyar","filename":"language-hu-38a28691c9d7cd3f.json","checksum":"38a28691c9d7cd3fa8876c043ae3020447373908ce91d4f1a123a89e53d668cb"},{"code":"it","name":"Italiano","filename":"language-it-b042c9e9619015f0.json","checksum":"b042c9e9619015f01d18a33f034cbbcf243578fc285a1e78976e25b22e603452"},{"code":"nl","name":"Nederlands","filename":"language-nl-61d2ba931ea1e179.json","checksum":"61d2ba931ea1e179f7e79a58a14131808d37663c11dd41b16cf884fd452bce5d"},{"code":"pt","name":"Português","filename":"language-pt-37ce7088313e4530.json","checksum":"37ce7088313e45304e6a0233bb904e8a2881bf898e722b985e392f16d89cd2c6"},{"code":"ro","name":"Română","filename":"language-ro-a44142acfd955b15.json","checksum":"a44142acfd955b15a5b9cf6e7ca42260749d566f74202fdd23490208eec4666d"},{"code":"ru","name":"Русский","filename":"language-ru-823519764a0d0ad8.json","checksum":"823519764a0d0ad869dc13f6ae821e613619883bf3cae3d20b99640e474a57ac"},{"code":"sk","name":"Slovenčina","filename":"language-sk-8a7dba739769563d.json","checksum":"8a7dba739769563dc49d5ed9c7ca6ffcf87eeff8e5c5cf1e6e443ce20ea3a2fc"},{"code":"sv","name":"Svenska","filename":"language-sv-5e6cd25c8b16f4b5.json","checksum":"5e6cd25c8b16f4b5c8fa756faa2d63b628064e4abb4f6dadaa218498321f9002"},{"code":"th","name":"ไทย","filename":"language-th-f7e49370bc0b0e80.json","checksum":"f7e49370bc0b0e805103c430f1852b7685fc2a1351e08551c80d610fedf24fe6"},{"code":"uk","name":"Українська","filename":"language-uk-bbd39a63375db35e.json","checksum":"bbd39a63375db35e9ce7d6e4181d75f3d1cab751e9e1a1bd23022f428f368f95"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -4802,6 +4817,8 @@ const money = (row) => {
 const HASS_RENDER_INTERVAL = 500;
 const HASS_ACTION_GRACE = 2000;
 
+// przycisk na obrazie kamery w okienku; treść stała, bo zmiana rysowałaby podgląd od nowa (podpis i ikona: popCamFull)
+const CAM_FULL_BTN = '<button type="button" class="pop-cam-full" data-act="cam-full"></button>';
 class AuraDomu extends HTMLElement {
   constructor() {
     super();
@@ -6344,7 +6361,7 @@ class AuraDomu extends HTMLElement {
     clearInterval(this.saverClock);
     // nie przy edycji pulpitu, w ukrytej karcie, przy alarmie na ekranie ani przy kamerze po dzwonku (zatrzymałby obraz na żywo)
     if (on && (!el || !this.isConnected || document.hidden || this.haEditing() || this.ui.event?.priority || this.bellCameraOpen())) { this.saverOn = false; this.saverKey = null; this.armSaver(); return; }
-    if (on) { this.stopLiveCameras(true); this.stopHomeCameras(); }
+    if (on) { this.stopLiveCameras(true); this.stopHomeCameras(); this.setCamFull(false); }
     else if (this.saverOn && ['security','home'].includes(this.ui.page)) this.queue();
     this.saverOn = Boolean(on);
     if (!on) this.saverKey = null;
@@ -6681,8 +6698,14 @@ class AuraDomu extends HTMLElement {
         (picker || tile)?.scrollIntoView({block:'start',behavior:'smooth'});
       }
     });
-    this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); this.camHoldEnd(); if (this.editing?.type === 'devpop') { this.$('.aura-dialog').querySelectorAll('iframe').forEach(f=>f.remove()); this.stopPopPlayer(); this.disarm(); } this.bellCameraEnd(); this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
-    this.$('.aura-dialog').addEventListener('cancel',ev=>{ if (this.editing?.saving) ev.preventDefault(); });
+    this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); this.camHoldEnd(); if (this.editing?.type === 'devpop') { this.setCamFull(false); this.$('.aura-dialog').querySelectorAll('iframe').forEach(f=>f.remove()); this.stopPopPlayer(); this.disarm(); } this.bellCameraEnd(); this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
+    this.$('.aura-dialog').addEventListener('cancel',ev=>{
+      if (this.editing?.saving) ev.preventDefault();
+      // Esc / wstecz przy kamerze na pełnym ekranie zamyka tylko pełny ekran, okienko zostaje
+      else if (this.camFull) { ev.preventDefault(); this.setCamFull(false); }
+    });
+    // wyjście z pełnego ekranu przeglądarki (Esc, gest) zamyka też widok pełnoekranowy kamery
+    for (const type of ['fullscreenchange','webkitfullscreenchange']) this.$('.aura-dialog').addEventListener(type,()=>{ if (this.camFull && !this.camFullscreenPart()) this.setCamFull(false); });
     this.picking = null;
     const pick = this.$('.pick-dialog');
     // po zamknięciu fokus wraca na przycisk, który otworzył okienko (nie każda przeglądarka robi to po dotknięciu)
@@ -12522,9 +12545,9 @@ class AuraDomu extends HTMLElement {
     if (this.camPlayer(row.id) && !document.hidden && !this.saverOn && !this.popCamFailed?.has(`player:${row.id}`)) return `<div class="pop-cam" data-player="${escapeHTML(row.id)}"></div>`;
     if (src.includes('/api/camera_proxy/') && !document.hidden && !this.saverOn && !this.popCamFailed?.has(row.id)) {
       const image = `<img alt="" style="position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000" src="${escapeHTML(src.replace('/api/camera_proxy/','/api/camera_proxy_stream/'))}">`;
-      return `<div class="pop-cam"><iframe sandbox="allow-same-origin" tabindex="-1" aria-hidden="true" data-cam="${escapeHTML(row.id)}" srcdoc="${escapeHTML(image)}"></iframe></div>`;
+      return `<div class="pop-cam"><iframe sandbox="allow-same-origin" tabindex="-1" aria-hidden="true" data-cam="${escapeHTML(row.id)}" srcdoc="${escapeHTML(image)}"></iframe>${CAM_FULL_BTN}</div>`;
     }
-    return `<div class="pop-cam"><img src="${escapeHTML(`${src}${src.includes('?') ? '&' : '?'}t=${Math.floor(Date.now() / 10000)}`)}" alt="" onerror="this.remove()"></div>`;
+    return `<div class="pop-cam"><img src="${escapeHTML(`${src}${src.includes('?') ? '&' : '?'}t=${Math.floor(Date.now() / 10000)}`)}" alt="" onerror="this.remove()">${CAM_FULL_BTN}</div>`;
   }
   // #405: Aarlo (kamery Arlo) oddaje w MJPEG ostatnie nagranie, a na żywo pokazuje je tylko odtwarzacz Home Assistant.
   // Pozostałe kamery zostają przy MJPEG, chyba że w Ustawieniach wybrano inaczej
@@ -12545,7 +12568,7 @@ class AuraDomu extends HTMLElement {
     if (!box || document.hidden || this.saverOn || this._hass?.connected === false) return;
     if (this.popPlayer) { if (this.popPlayer.card) this.popPlayer.card.hass = this._hass; return; }
     const id = box.dataset.player, src = safePic(this.row(id)?.attrs.entity_picture);
-    box.innerHTML = `${src ? `<img src="${escapeHTML(src)}" alt="" onerror="this.remove()">` : ''}<small class="pop-cam-wait" role="status">${escapeHTML(T('Łączę z kamerą…'))}</small><small class="pop-cam-live" role="status">${escapeHTML(T('Na żywo'))}</small><button type="button" class="pop-cam-sound" data-act="cam-sound"></button>`;
+    box.innerHTML = `${src ? `<img src="${escapeHTML(src)}" alt="" onerror="this.remove()">` : ''}<small class="pop-cam-wait" role="status">${escapeHTML(T('Łączę z kamerą…'))}</small><small class="pop-cam-live" role="status">${escapeHTML(T('Na żywo'))}</small>${CAM_FULL_BTN}<button type="button" class="pop-cam-sound" data-act="cam-sound"></button>`;
     this.popCamSound(box,false);
     this.popPlayer = this.cameraPlayer(box,id,{wait:30000,fit:'contain',video:true,heard:()=>this.popCamSound(box,this.popPlayer?.sound === true),failed:()=>{
       if (this.popPlayer?.tile !== box) return;
@@ -12560,6 +12583,40 @@ class AuraDomu extends HTMLElement {
     if (!b) return;
     b.innerHTML = icon(on ? 'sound' : 'silent');
     b.title = T(on ? 'Wycisz kamerę' : 'Włącz dźwięk kamery');
+    b.setAttribute('aria-label',b.title);
+  }
+  // pełny ekran kamery: tylko atrybut na okienku (CSS), nic nie jest rysowane od nowa ani przenoszone, więc strumień gra dalej.
+  // Prawdziwy pełny ekran przeglądarki to dodatek: aplikacja HA na iPhonie go nie ma, wtedy obraz wypełnia okno aplikacji
+  setCamFull(on) {
+    const dlg = this.$('.aura-dialog'), part = dlg?.querySelector?.('[data-part="visual"]');
+    on = Boolean(on && part?.querySelector('.pop-cam-full'));
+    if (on === Boolean(this.camFull)) return;
+    this.camFull = on;
+    this.popCamFull();
+    if (!on) { this.exitCamFullscreen(); return; }
+    if (document.fullscreenElement || document.webkitFullscreenElement) return;
+    const ask = part.requestFullscreen || part.webkitRequestFullscreen;
+    // zamknięte, zanim przeglądarka zdążyła otworzyć: od razu wychodzi
+    try { Promise.resolve(ask?.call(part)).then(()=>{ if (!this.camFull) this.exitCamFullscreen(); },()=>{}); } catch { /* zostaje samo CSS */ }
+  }
+  camFullscreenPart() {
+    const el = this.shadowRoot?.fullscreenElement || this.shadowRoot?.webkitFullscreenElement;
+    return el?.matches?.('.aura-dialog [data-part="visual"]') ? el : null;
+  }
+  exitCamFullscreen() {
+    if (!this.camFullscreenPart()) return;
+    try { Promise.resolve((document.exitFullscreen || document.webkitExitFullscreen)?.call(document)).catch(()=>{}); } catch { /* już zamknięty */ }
+  }
+  // po każdym rysowaniu okienka: podpis i ikona przycisku; bez obrazu (kamera wyłączona) pełny ekran się zamyka
+  popCamFull() {
+    const dlg = this.$('.aura-dialog'), b = dlg?.querySelector?.('.pop-cam-full');
+    if (this.camFull && !b) { this.setCamFull(false); return; }
+    if (!dlg?.toggleAttribute) return;
+    dlg.toggleAttribute('data-camfull',Boolean(this.camFull));
+    for (const el of dlg.children) el.inert = Boolean(this.camFull && el.dataset.part !== 'visual');
+    if (!b) return;
+    b.innerHTML = `<span>${icon(this.camFull ? 'cross' : 'expand')}</span>`;
+    b.title = T(this.camFull ? 'Zamknij pełny ekran' : 'Pokaż na pełnym ekranie');
     b.setAttribute('aria-label',b.title);
   }
   // strumień, który się nie łączy (błąd obrazu w dokumencie podglądu): zostaje odświeżany zrzut, aż okienko otworzy się na nowo
@@ -13105,7 +13162,7 @@ class AuraDomu extends HTMLElement {
       const same = [...dlg.querySelectorAll('button:not([disabled])')].find(b=>b.dataset.act === was[0] && b.dataset.cmd === was[1] && b.dataset.val === was[2]);
       (same || dlg.querySelector('[data-part="head"]'))?.focus({preventScroll:true});
     }
-    this.popLag(); this.popCamPlayer(); this.popCamWatch();
+    this.popLag(); this.popCamPlayer(); this.popCamWatch(); this.popCamFull();
   }
   // #15: kod potrzebny, gdy centrala ma code_format: zawsze przy rozbrajaniu, przy uzbrajaniu chyba że code_arm_required = false
   alarmNeedsCode(row,service) { return Boolean(row?.attrs?.code_format) && (service === 'alarm_disarm' || row.attrs.code_arm_required !== false); }
@@ -20978,6 +21035,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'sec-action-run' && !(ev.detail > 1)) void this.runSecurityAction(id);
     if (act === 'valve' && ['open_valve','close_valve'].includes(button.dataset.cmd)) void this.call(id,'valve',button.dataset.cmd,{entity_id:id},'Urządzenie nie przyjęło polecenia.');
     // bez await przed zmianą: przeglądarka (iPhone) pozwala na dźwięk tylko w samym stuknięciu
+    if (act === 'cam-full') { this.setCamFull(!this.camFull); return; }
     if (act === 'cam-sound') { this.popPlayer?.setSound(!this.popPlayer.sound); return; }
     if (act === 'cam-move') void this.camMove(id,button.dataset.val);
     if (act === 'cam-preset') void this.camPreset(id,Number(button.dataset.val));

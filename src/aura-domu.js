@@ -1607,6 +1607,20 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .pop-cam-sound svg{width:20px;height:20px}
 .pop-cam-sound:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .pop-cam:has([data-playing][data-audio]) .pop-cam-sound{display:grid}
+/* the whole picture is the button (a tap opens full screen, the next one closes it); the icon only shows that it can be done */
+.pop-cam-full{position:absolute;inset:0;z-index:1;display:flex;justify-content:flex-end;align-items:flex-start;padding:10px;border:0;border-radius:inherit;background:none;color:#fff;cursor:zoom-in}
+.pop-cam-full span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.62)}
+.pop-cam-full svg{width:20px;height:20px}
+.pop-cam-full:focus-visible{outline:none}.pop-cam-full:focus-visible span{outline:2px solid #fff;outline-offset:2px}
+/* full screen only changes the size of what is already there, so the stream keeps playing */
+.aura-dialog[data-camfull] [data-part=visual]{position:fixed;inset:0;z-index:3;background:#000;container-type:size}
+.aura-dialog[data-camfull] .pop-cam{position:absolute;inset:0;margin:0;border-radius:0;aspect-ratio:auto;box-shadow:none}
+/* the Home Assistant player is always 16:9: the largest such box that fits, in the middle */
+.aura-dialog[data-camfull] .security-camera-player{inset:50% auto auto 50%;width:min(100cqw,100cqh * 16 / 9);aspect-ratio:16/9;transform:translate(-50%,-50%)}
+.aura-dialog[data-camfull] .pop-cam-full{padding:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 14px 14px;cursor:zoom-out}
+.aura-dialog[data-camfull] .pop-cam-sound{right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px))}
+.aura-dialog[data-camfull] .pop-cam-live{left:max(14px,env(safe-area-inset-left,0px));top:max(14px,env(safe-area-inset-top,0px))}
+.aura-dialog[data-camfull] .pop-cam-wait{left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px))}
 .pop-cam.off{display:grid;place-items:center;align-content:center;gap:8px;background:var(--low);color:var(--muted);font-size:13px}
 .pop-cam.off svg{width:30px;height:30px;opacity:.7}
 .aura-dialog:has(.pop-cam){width:min(760px,calc(100vw / var(--aura-zoom,1) - 30px))}
@@ -2014,7 +2028,7 @@ const glyphs = {
   storm:'M5 13a4 4 0 1 1 1-8 6 6 0 0 1 11 2 3 3 0 0 1 0 6z M12 14l-2 4h4l-2 4', fog:'M4 8h16M3 12h18M5 16h14M7 20h10', wind:'M3 8h11a3 3 0 1 0-3-3 M3 12h16a3 3 0 1 1-3 3 M3 16h8',
   partly:'M8 3v1.5M3.5 5.5l1 1M2 10h1.5 M12.5 9.5A4 4 0 0 0 5 11.5 M9 20a4 4 0 1 1 1-8 5 5 0 0 1 9 2 3 3 0 0 1 0 6z', clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M12 7v5l3 2',
   check:'M5 12.5l4.5 4.5L19 7.5',
-  cross:'M6 6l12 12M18 6 6 18',
+  cross:'M6 6l12 12M18 6 6 18',expand:'M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5',
   film:'M4 5h16v14H4z M8 5v14m8-14v14 M4 9h4m8 0h4M4 15h4m8 0h4', out:'M14 4h5v16h-5 M10 8l-4 4 4 4 M6 12h10',
 };
 const art = {
@@ -2087,6 +2101,7 @@ const EN = {
   // #392
   'Okres statystyk':'Statistics period','Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.':'Ready sensors from Home Assistant for the charging statistics on the Energy tab. Empty fields are hidden. Saved in your HA account.',
   'Obraz na żywo z odtwarzacza Home Assistant':'Live picture from the Home Assistant player','Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.':'Turn on when the camera window shows the last recording instead of the live picture. Automatic: Arlo cameras only.','Łączę z kamerą…':'Connecting to the camera…',
+  'Pokaż na pełnym ekranie':'Show full screen','Zamknij pełny ekran':'Close full screen',
   // #413
   'Włącz dźwięk kamery':'Turn on camera sound','Wycisz kamerę':'Mute camera','Dźwięk kamery też działa tylko z tym odtwarzaczem.':'Camera sound also works only with this player.',
   'Ruch kamery przez skrypty':'Move a camera with scripts','Dla kamer, które ruszają się tylko przez skrypty Home Assistanta. Strzałki i zapisane pozycje pojawią się w oknie kamery.':'For cameras that only move through Home Assistant scripts. The arrows and saved positions appear in the camera window.',
@@ -4801,6 +4816,8 @@ const money = (row) => {
 const HASS_RENDER_INTERVAL = 500;
 const HASS_ACTION_GRACE = 2000;
 
+// przycisk na obrazie kamery w okienku; treść stała, bo zmiana rysowałaby podgląd od nowa (podpis i ikona: popCamFull)
+const CAM_FULL_BTN = '<button type="button" class="pop-cam-full" data-act="cam-full"></button>';
 class AuraDomu extends HTMLElement {
   constructor() {
     super();
@@ -6343,7 +6360,7 @@ class AuraDomu extends HTMLElement {
     clearInterval(this.saverClock);
     // nie przy edycji pulpitu, w ukrytej karcie, przy alarmie na ekranie ani przy kamerze po dzwonku (zatrzymałby obraz na żywo)
     if (on && (!el || !this.isConnected || document.hidden || this.haEditing() || this.ui.event?.priority || this.bellCameraOpen())) { this.saverOn = false; this.saverKey = null; this.armSaver(); return; }
-    if (on) { this.stopLiveCameras(true); this.stopHomeCameras(); }
+    if (on) { this.stopLiveCameras(true); this.stopHomeCameras(); this.setCamFull(false); }
     else if (this.saverOn && ['security','home'].includes(this.ui.page)) this.queue();
     this.saverOn = Boolean(on);
     if (!on) this.saverKey = null;
@@ -6680,8 +6697,14 @@ class AuraDomu extends HTMLElement {
         (picker || tile)?.scrollIntoView({block:'start',behavior:'smooth'});
       }
     });
-    this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); this.camHoldEnd(); if (this.editing?.type === 'devpop') { this.$('.aura-dialog').querySelectorAll('iframe').forEach(f=>f.remove()); this.stopPopPlayer(); this.disarm(); } this.bellCameraEnd(); this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
-    this.$('.aura-dialog').addEventListener('cancel',ev=>{ if (this.editing?.saving) ev.preventDefault(); });
+    this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); this.camHoldEnd(); if (this.editing?.type === 'devpop') { this.setCamFull(false); this.$('.aura-dialog').querySelectorAll('iframe').forEach(f=>f.remove()); this.stopPopPlayer(); this.disarm(); } this.bellCameraEnd(); this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
+    this.$('.aura-dialog').addEventListener('cancel',ev=>{
+      if (this.editing?.saving) ev.preventDefault();
+      // Esc / wstecz przy kamerze na pełnym ekranie zamyka tylko pełny ekran, okienko zostaje
+      else if (this.camFull) { ev.preventDefault(); this.setCamFull(false); }
+    });
+    // wyjście z pełnego ekranu przeglądarki (Esc, gest) zamyka też widok pełnoekranowy kamery
+    for (const type of ['fullscreenchange','webkitfullscreenchange']) this.$('.aura-dialog').addEventListener(type,()=>{ if (this.camFull && !this.camFullscreenPart()) this.setCamFull(false); });
     this.picking = null;
     const pick = this.$('.pick-dialog');
     // po zamknięciu fokus wraca na przycisk, który otworzył okienko (nie każda przeglądarka robi to po dotknięciu)
@@ -12521,9 +12544,9 @@ class AuraDomu extends HTMLElement {
     if (this.camPlayer(row.id) && !document.hidden && !this.saverOn && !this.popCamFailed?.has(`player:${row.id}`)) return `<div class="pop-cam" data-player="${escapeHTML(row.id)}"></div>`;
     if (src.includes('/api/camera_proxy/') && !document.hidden && !this.saverOn && !this.popCamFailed?.has(row.id)) {
       const image = `<img alt="" style="position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000" src="${escapeHTML(src.replace('/api/camera_proxy/','/api/camera_proxy_stream/'))}">`;
-      return `<div class="pop-cam"><iframe sandbox="allow-same-origin" tabindex="-1" aria-hidden="true" data-cam="${escapeHTML(row.id)}" srcdoc="${escapeHTML(image)}"></iframe></div>`;
+      return `<div class="pop-cam"><iframe sandbox="allow-same-origin" tabindex="-1" aria-hidden="true" data-cam="${escapeHTML(row.id)}" srcdoc="${escapeHTML(image)}"></iframe>${CAM_FULL_BTN}</div>`;
     }
-    return `<div class="pop-cam"><img src="${escapeHTML(`${src}${src.includes('?') ? '&' : '?'}t=${Math.floor(Date.now() / 10000)}`)}" alt="" onerror="this.remove()"></div>`;
+    return `<div class="pop-cam"><img src="${escapeHTML(`${src}${src.includes('?') ? '&' : '?'}t=${Math.floor(Date.now() / 10000)}`)}" alt="" onerror="this.remove()">${CAM_FULL_BTN}</div>`;
   }
   // #405: Aarlo (kamery Arlo) oddaje w MJPEG ostatnie nagranie, a na żywo pokazuje je tylko odtwarzacz Home Assistant.
   // Pozostałe kamery zostają przy MJPEG, chyba że w Ustawieniach wybrano inaczej
@@ -12544,7 +12567,7 @@ class AuraDomu extends HTMLElement {
     if (!box || document.hidden || this.saverOn || this._hass?.connected === false) return;
     if (this.popPlayer) { if (this.popPlayer.card) this.popPlayer.card.hass = this._hass; return; }
     const id = box.dataset.player, src = safePic(this.row(id)?.attrs.entity_picture);
-    box.innerHTML = `${src ? `<img src="${escapeHTML(src)}" alt="" onerror="this.remove()">` : ''}<small class="pop-cam-wait" role="status">${escapeHTML(T('Łączę z kamerą…'))}</small><small class="pop-cam-live" role="status">${escapeHTML(T('Na żywo'))}</small><button type="button" class="pop-cam-sound" data-act="cam-sound"></button>`;
+    box.innerHTML = `${src ? `<img src="${escapeHTML(src)}" alt="" onerror="this.remove()">` : ''}<small class="pop-cam-wait" role="status">${escapeHTML(T('Łączę z kamerą…'))}</small><small class="pop-cam-live" role="status">${escapeHTML(T('Na żywo'))}</small>${CAM_FULL_BTN}<button type="button" class="pop-cam-sound" data-act="cam-sound"></button>`;
     this.popCamSound(box,false);
     this.popPlayer = this.cameraPlayer(box,id,{wait:30000,fit:'contain',video:true,heard:()=>this.popCamSound(box,this.popPlayer?.sound === true),failed:()=>{
       if (this.popPlayer?.tile !== box) return;
@@ -12559,6 +12582,40 @@ class AuraDomu extends HTMLElement {
     if (!b) return;
     b.innerHTML = icon(on ? 'sound' : 'silent');
     b.title = T(on ? 'Wycisz kamerę' : 'Włącz dźwięk kamery');
+    b.setAttribute('aria-label',b.title);
+  }
+  // pełny ekran kamery: tylko atrybut na okienku (CSS), nic nie jest rysowane od nowa ani przenoszone, więc strumień gra dalej.
+  // Prawdziwy pełny ekran przeglądarki to dodatek: aplikacja HA na iPhonie go nie ma, wtedy obraz wypełnia okno aplikacji
+  setCamFull(on) {
+    const dlg = this.$('.aura-dialog'), part = dlg?.querySelector?.('[data-part="visual"]');
+    on = Boolean(on && part?.querySelector('.pop-cam-full'));
+    if (on === Boolean(this.camFull)) return;
+    this.camFull = on;
+    this.popCamFull();
+    if (!on) { this.exitCamFullscreen(); return; }
+    if (document.fullscreenElement || document.webkitFullscreenElement) return;
+    const ask = part.requestFullscreen || part.webkitRequestFullscreen;
+    // zamknięte, zanim przeglądarka zdążyła otworzyć: od razu wychodzi
+    try { Promise.resolve(ask?.call(part)).then(()=>{ if (!this.camFull) this.exitCamFullscreen(); },()=>{}); } catch { /* zostaje samo CSS */ }
+  }
+  camFullscreenPart() {
+    const el = this.shadowRoot?.fullscreenElement || this.shadowRoot?.webkitFullscreenElement;
+    return el?.matches?.('.aura-dialog [data-part="visual"]') ? el : null;
+  }
+  exitCamFullscreen() {
+    if (!this.camFullscreenPart()) return;
+    try { Promise.resolve((document.exitFullscreen || document.webkitExitFullscreen)?.call(document)).catch(()=>{}); } catch { /* już zamknięty */ }
+  }
+  // po każdym rysowaniu okienka: podpis i ikona przycisku; bez obrazu (kamera wyłączona) pełny ekran się zamyka
+  popCamFull() {
+    const dlg = this.$('.aura-dialog'), b = dlg?.querySelector?.('.pop-cam-full');
+    if (this.camFull && !b) { this.setCamFull(false); return; }
+    if (!dlg?.toggleAttribute) return;
+    dlg.toggleAttribute('data-camfull',Boolean(this.camFull));
+    for (const el of dlg.children) el.inert = Boolean(this.camFull && el.dataset.part !== 'visual');
+    if (!b) return;
+    b.innerHTML = `<span>${icon(this.camFull ? 'cross' : 'expand')}</span>`;
+    b.title = T(this.camFull ? 'Zamknij pełny ekran' : 'Pokaż na pełnym ekranie');
     b.setAttribute('aria-label',b.title);
   }
   // strumień, który się nie łączy (błąd obrazu w dokumencie podglądu): zostaje odświeżany zrzut, aż okienko otworzy się na nowo
@@ -13104,7 +13161,7 @@ class AuraDomu extends HTMLElement {
       const same = [...dlg.querySelectorAll('button:not([disabled])')].find(b=>b.dataset.act === was[0] && b.dataset.cmd === was[1] && b.dataset.val === was[2]);
       (same || dlg.querySelector('[data-part="head"]'))?.focus({preventScroll:true});
     }
-    this.popLag(); this.popCamPlayer(); this.popCamWatch();
+    this.popLag(); this.popCamPlayer(); this.popCamWatch(); this.popCamFull();
   }
   // #15: kod potrzebny, gdy centrala ma code_format: zawsze przy rozbrajaniu, przy uzbrajaniu chyba że code_arm_required = false
   alarmNeedsCode(row,service) { return Boolean(row?.attrs?.code_format) && (service === 'alarm_disarm' || row.attrs.code_arm_required !== false); }
@@ -20977,6 +21034,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'sec-action-run' && !(ev.detail > 1)) void this.runSecurityAction(id);
     if (act === 'valve' && ['open_valve','close_valve'].includes(button.dataset.cmd)) void this.call(id,'valve',button.dataset.cmd,{entity_id:id},'Urządzenie nie przyjęło polecenia.');
     // bez await przed zmianą: przeglądarka (iPhone) pozwala na dźwięk tylko w samym stuknięciu
+    if (act === 'cam-full') { this.setCamFull(!this.camFull); return; }
     if (act === 'cam-sound') { this.popPlayer?.setSound(!this.popPlayer.sound); return; }
     if (act === 'cam-move') void this.camMove(id,button.dataset.val);
     if (act === 'cam-preset') void this.camPreset(id,Number(button.dataset.val));

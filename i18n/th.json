@@ -1972,6 +1972,8 @@
     "Obraz na żywo z odtwarzacza Home Assistant": "ภาพสดจากเครื่องเล่นของ Home Assistant",
     "Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.": "เปิดเมื่อหน้าต่างกล้องแสดงการบันทึกล่าสุดแทนภาพสด อัตโนมัติ: เฉพาะกล้อง Arlo",
     "Łączę z kamerą…": "กำลังเชื่อมต่อกล้อง…",
+    "Pokaż na pełnym ekranie": "แสดงเต็มหน้าจอ",
+    "Zamknij pełny ekran": "ปิดเต็มหน้าจอ",
     "Włącz dźwięk kamery": "เปิดเสียงกล้อง",
     "Wycisz kamerę": "ปิดเสียงกล้อง",
     "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "เสียงของกล้องก็ใช้ได้เฉพาะกับเครื่องเล่นนี้เท่านั้น"
