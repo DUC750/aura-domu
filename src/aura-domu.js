@@ -1233,6 +1233,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .fb-team{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;text-align:center;min-width:0;max-width:100%;overflow-wrap:break-word;hyphens:auto}
 .fb-mid{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;align-self:center}.fb-mid small{color:var(--muted);font-size:13px}
 .fb-big{font-size:clamp(32px,4.6vw,48px);font-weight:500;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fb-big.fb-long{font-size:clamp(22px,3vw,32px);white-space:normal;text-wrap:balance}.fb-pair-mid .fb-long{display:block;font-size:20px;letter-spacing:-.02em;white-space:normal;text-wrap:balance}.fb-pair:has(.fb-long){grid-template-columns:repeat(2,minmax(0,1fr))}.fb-pair:has(.fb-long) .fb-pair-mid{grid-row:2;grid-column:1/-1;justify-self:center;text-align:center}
 .fb-cd{margin-top:0}.fb-cd b{font-weight:550}
 .fb-shield{flex:none;color:var(--hot);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--hot) 38%,transparent))}
 .fb-shield .in{stroke-width:.9;opacity:.55}
@@ -16316,9 +16317,9 @@ class AuraDomu extends HTMLElement {
   // krótki stan drużyny w pasku „moje drużyny”
   sportTeamWhen(row) {
     const m = this.fbMatch(row), spoil = this.fbSpoil();
-    if (m.st === 'IN') return spoil || m.ts == null ? T('Na żywo') : `${m.ts}:${m.os}`;
+    if (m.st === 'IN') return spoil || m.ts == null ? T('Na żywo') : this.fbScore(m);
     if (m.st === 'PRE' && m.t) return `${this.fbDay(m.t)} ${this.time(m.t)}`;
-    if (m.st === 'POST') return spoil || m.ts == null ? T('Mecz zakończony') : `${m.ts}:${m.os}`;
+    if (m.st === 'POST') return spoil || m.ts == null ? T('Mecz zakończony') : this.fbScore(m);
     if (m.st === 'BYE') return T('Wolne');
     return '';
   }
@@ -16345,8 +16346,11 @@ class AuraDomu extends HTMLElement {
     return {name,abbr,logo:safePic(a[`${who}_logo`])};
   }
   fbMatch(row) {
-    const a = row?.attrs || {}, t = Date.parse(a.date), num = v => v === '' || v == null || !Number.isFinite(Number(v)) ? null : Number(v);
-    return {st:String(row?.state || '').toUpperCase(),t:Number.isFinite(t) ? t : null,team:this.fbSide(a,'team'),opp:this.fbSide(a,'opponent'),ts:num(a.team_score),os:num(a.opponent_score),
+    // #418: krykiet podaje wynik tekstem („108/2 (41 ov)”) i taki zostaje; strona, która jeszcze nie grała, dostaje „–”
+    const a = row?.attrs || {}, t = Date.parse(a.date), score = v => v === '' || v == null ? null : Number.isFinite(Number(v)) ? Number(v) : typeof v === 'string' && /\d/.test(v) ? v.trim() : null;
+    let ts = score(a.team_score), os = score(a.opponent_score);
+    if (typeof ts === 'string') os ??= '–'; else if (typeof os === 'string') ts ??= '–';
+    return {st:String(row?.state || '').toUpperCase(),t:Number.isFinite(t) ? t : null,team:this.fbSide(a,'team'),opp:this.fbSide(a,'opponent'),ts,os,win:a.team_winner === true ? 'w' : a.opponent_winner === true ? 'l' : '',
       clock:typeof a.clock === 'string' ? a.clock : '',venue:String(a.venue || ''),home:a.team_homeaway,league:String(a.league || ''),leagueName:String(a.league_name || a.league || '')};
   }
   // tarcza Aury: kontur w kolorze Aury ze skrótem drużyny (herby klubów są znakami towarowymi, więc ich nie rysujemy);
@@ -16357,7 +16361,15 @@ class AuraDomu extends HTMLElement {
     return `<svg class="fb-shield" viewBox="0 0 40 46" width="${size}" aria-hidden="true"><path d="M20 3 36 8v14c0 11-8 17-16 21C12 39 4 33 4 22V8z"/><path class="in" d="M20 7.5 32 11.3v10.4c0 7.8-5.6 12.5-12 15.6-6.4-3.1-12-7.8-12-15.6V11.3z"/>${size >= 30 ? '<path class="in" d="M9 17h22"/>' : ''}<text x="20" y="${size >= 30 ? 29 : 28}" text-anchor="middle">${abbr}</text></svg>`;
   }
   fbSpoil() { return this.footballPrefs().spoil === true; }
-  fbResult(ts,os) { return ts == null || os == null ? '' : ts > os ? 'w' : ts < os ? 'l' : 'd'; }
+  // wynik tekstowy bez nawiasu („108/2”) i sam nawias („41 ov”)
+  fbRuns(v) { return typeof v === 'string' ? v.replace(/\s*\([^)]*\)/g,'').trim() || v : String(v ?? 0); }
+  fbOvers(v) { return typeof v === 'string' ? [...v.matchAll(/\(([^)]*)\)/g)].map(x=>x[1].trim()).filter(Boolean).join(', ') : ''; }
+  fbTextScore(m) { return typeof m.ts === 'string' || typeof m.os === 'string'; }
+  // zwykły tekst: przed wstawieniem do HTML trzeba escapeHTML
+  fbScore(m,sep = ':') { return `${this.fbRuns(m.ts)}${this.fbTextScore(m) ? ' – ' : sep}${this.fbRuns(m.os)}`; }
+  // wynik tekstowy nie da się porównać jak liczby: wygraną podaje wtedy tylko czujnik (team_winner)
+  fbOutcome(m) { return this.fbTextScore(m) ? m.win || '' : this.fbResult(m.ts,m.os); }
+  fbResult(ts,os) { return ts == null || os == null || typeof ts === 'string' || typeof os === 'string' ? '' : ts > os ? 'w' : ts < os ? 'l' : 'd'; }
   // ostatnie mecze ulubionej drużyny z historii HA (stan POST z wynikiem), odświeżane co godzinę
   async loadFootballHistory(id) {
     if (!this._hass?.callWS || this.fbHistBusy || this.fbHistFor === id && Date.now() - this.fbHistAt < 36e5) return;
@@ -16447,7 +16459,7 @@ class AuraDomu extends HTMLElement {
     const row = this.tabVisible('football') ? this.sportHomeTeam() : null;
     if (!row) return null;
     const m = this.fbMatch(row), vs = `${m.team.abbr} – ${m.opp.abbr}`;
-    if (m.st === 'IN') return `${T('Na żywo')} · ${vs}${this.fbSpoil() || m.ts == null ? '' : ` ${m.ts}:${m.os}`}${m.clock ? ` · ${m.clock}` : ''}`;
+    if (m.st === 'IN') return `${T('Na żywo')} · ${vs}${this.fbSpoil() || m.ts == null ? '' : ` ${this.fbScore(m)}`}${m.clock ? ` · ${m.clock}` : ''}`;
     if (m.st === 'PRE' && m.t && m.t - Date.now() < 864e5 && m.t > Date.now()) return `${vs} · ${this.time(m.t)}`;
     return null;
   }
@@ -16573,7 +16585,7 @@ class AuraDomu extends HTMLElement {
   footballHomeCard(row = this.sportHomeTeam()) {
     if (!row) return '';
     const m = this.fbMatch(row), live = m.st === 'IN';
-    const value = live ? (this.fbSpoil() || m.ts == null ? T('Na żywo') : `${m.ts} – ${m.os}`) : `${m.team.abbr} – ${m.opp.abbr}`;
+    const value = live ? (this.fbSpoil() || m.ts == null ? T('Na żywo') : this.fbScore(m,' – ')) : `${m.team.abbr} – ${m.opp.abbr}`;
     const note = live ? `${m.team.abbr} – ${m.opp.abbr}${m.clock ? ` · ${m.clock}` : ''}` : m.st === 'PRE' && m.t ? `${this.f1Day(m.t)} · ${this.time(m.t)}` : m.st === 'POST' ? T('Mecz zakończony') : T('Brak zaplanowanego meczu');
     // piłka nożna: bramka i piłka; inne sporty: tablica wyników i symbol sportu zamiast piłki nożnej (#83)
     const soccer = this.fbSoccer(row);
@@ -16597,11 +16609,12 @@ class AuraDomu extends HTMLElement {
     const team = (s,size) => `<div class="fb-team">${this.fbCrest(s,size)}<span>${escapeHTML(s.name)}</span></div>`;
     // duża karta: najbliższy mecz (godzina i odliczanie), wynik na żywo albo koniec meczu; stadion po prawej
     const [left,right] = m.home === 'away' ? [m.opp,m.team] : [m.team,m.opp];
-    const [ls,rs] = m.home === 'away' ? [m.os,m.ts] : [m.ts,m.os];
+    const [ls,rs] = m.home === 'away' ? [m.os,m.ts] : [m.ts,m.os], overs = [ls,rs].map(v=>this.fbOvers(v)).filter(Boolean).join(' – ');
+    const score = `<b class="fb-big${this.fbTextScore(m) ? ' fb-long' : ''}">${escapeHTML(this.fbScore({ts:ls,os:rs},' – '))}</b>${overs ? `<small class="fb-overs">${escapeHTML(overs)}</small>` : ''}`;
     let label = T('Najbliższy mecz'), mid, extra = '', badge = '', cdSig = '';
-    if (live) { badge = `<span class="f1-badge"><i></i>${escapeHTML(T('Na żywo'))}${m.clock ? ` · ${escapeHTML(m.clock)}` : ''}</span>`; label = T('Mecz trwa'); mid = spoil ? `<small>${T('wynik ukryty')}</small><b class="fb-big">–</b>` : `<small>${T('Na żywo')}</small><b class="fb-big">${ls ?? 0} – ${rs ?? 0}</b>`; }
+    if (live) { badge = `<span class="f1-badge"><i></i>${escapeHTML(T('Na żywo'))}${m.clock ? ` · ${escapeHTML(m.clock)}` : ''}</span>`; label = T('Mecz trwa'); mid = spoil ? `<small>${T('wynik ukryty')}</small><b class="fb-big">–</b>` : `<small>${T('Na żywo')}</small>${score}`; }
     else if (m.st === 'PRE' && m.t) { mid = `<small>${escapeHTML(this.fbDay(m.t))}</small><b class="fb-big">${escapeHTML(this.time(m.t))}</b>`; extra = this.fbCountdown(m.t); cdSig = `fb-cd:${m.t}:${m.t - Date.now() >= 864e5 ? 1 : 0}`; }
-    else if (m.st === 'POST') { label = T('Mecz zakończony'); mid = spoil || ls == null ? '<b class="fb-big">–</b>' : `<small>${escapeHTML(this.fbDay(m.t || Date.now()))}</small><b class="fb-big">${ls} – ${rs}</b>`; }
+    else if (m.st === 'POST') { label = T('Mecz zakończony'); mid = spoil || ls == null ? '<b class="fb-big">–</b>' : `<small>${escapeHTML(this.fbDay(m.t || Date.now()))}</small>${score}`; }
     else { label = T('Brak zaplanowanego meczu'); mid = '<b class="fb-big">–</b>'; }
     const vs = m.opp.name ? `<div class="fb-vs">${team(left,64)}<div class="fb-mid">${mid}</div>${team(right,64)}</div>` : `<div class="fb-vs one">${team(m.team,64)}</div>`;
     const sub = [m.venue,m.home === 'home' ? T('u siebie') : m.home === 'away' ? T('na wyjeździe') : ''].filter(Boolean).join(' · ');
@@ -16616,7 +16629,7 @@ class AuraDomu extends HTMLElement {
     const lastM = lastM0 ? {...lastM0,opp:{...lastM0.opp,abbr:table.some(x=>fold(x.name) === fold(lastM0.opp.name)) ? abbrOf(lastM0.opp.name) : lastM0.opp.abbr}} : null;
     const pair = (a,b,mid) => `<div class="fb-pair">${team(a,46)}<b class="fb-pair-mid">${mid}</b>${team(b,46)}</div>`;
     const last = lastM ? tile('bullets',T('Ostatni wynik'),this.f1DayShort(lastM.t),spoil ? muted('Wynik ukryty, bo tryb bez spoilerów jest włączony.')
-      : (()=>{ const [a,b,x,y] = lastM.home === 'away' ? [lastM.opp,lastM.team,lastM.os,lastM.ts] : [lastM.team,lastM.opp,lastM.ts,lastM.os]; return pair(a,b,`${x} – ${y}`); })()) : '';
+      : (()=>{ const [a,b,x,y] = lastM.home === 'away' ? [lastM.opp,lastM.team,lastM.os,lastM.ts] : [lastM.team,lastM.opp,lastM.ts,lastM.os]; const s = escapeHTML(this.fbScore({ts:x,os:y},' – ')); return pair(a,b,this.fbTextScore(lastM) ? `<span class="fb-long">${s}</span>` : s); })()) : '';
     const fx = soccer ? this.footballFixtures(row) : [], later = fx.filter(x=>!m.t || x.t > m.t + 3 * 36e5);
     const nextM = later[0];
     const next = nextM ? tile('calendar',T('Kolejny mecz'),this.f1DayShort(nextM.t),(()=>{ const o = {name:nextM.opp,abbr:nextM.abbr || abbrOf(nextM.opp)}; return nextM.home ? pair(m.team,o,'–') : pair(o,m.team,'–'); })()) : '';
@@ -16629,9 +16642,9 @@ class AuraDomu extends HTMLElement {
         ${table.length > 3 ? `<div class="device-actions"><button class="mini" data-act="fb-table">${T(this.fbTableAll ? 'Pokaż mniej' : 'Cała tabela')}</button></div>` : ''}`,'wide');
     }
     // ostatnie mecze ulubionej drużyny i terminarz
-    const res = x => this.fbResult(x.ts,x.os);
+    const res = x => this.fbOutcome(x);
     const form = hist.length ? tile('chart',T('Ostatnie mecze – {n}',{n:m.team.name}),'',spoil ? muted('Wyniki ukryte, bo tryb bez spoilerów jest włączony.')
-      : `<div class="fb-form">${hist.slice(0,5).map(x=>`<div class="${res(x)}"><b>${T({w:'W',d:'R',l:'P'}[res(x)] || '–')}</b><small>${x.ts}–${x.os}</small></div>`).join('')}</div>`) : '';
+      : `<div class="fb-form">${hist.slice(0,5).map(x=>`<div class="${res(x)}"><b>${T({w:'W',d:'R',l:'P'}[res(x)] || '–')}</b><small>${escapeHTML(this.fbScore(x,'–'))}</small></div>`).join('')}</div>`) : '';
     const fixtures = fx.length ? tile('ball',T('Terminarz'),T('następne {n}',{n:fx.length}),fx.map(x=>`<div class="fb-fix"><small>${escapeHTML(this.f1DayShort(x.t))}</small>${this.fbCrest({name:x.opp,abbr:x.abbr || abbrOf(x.opp)},26)}<span>${escapeHTML(x.opp)}</span><span class="fb-where" title="${escapeHTML(T(x.home ? 'u siebie' : 'na wyjeździe'))}" aria-label="${escapeHTML(T(x.home ? 'u siebie' : 'na wyjeździe'))}">${icon(x.home ? 'home' : 'plane')}</span></div>`).join('')) : '';
     // na żywo: informacje z wpisu sportu (np. NFL: akcja i piłka, MLB: auty i bazy); bez spoilerów ukryte
     const facts = live && !spoil ? this.sportLive(row) : [];

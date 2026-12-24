@@ -721,6 +721,9 @@
     "0.19.109 room page line and Blinds header drawing": [
       "room-page-art.test.mjs",
       "covers-header-art.test.mjs"
+    ],
+    "0.19.109 cricket scores as text (#418)": [
+      "cricket-score-418.test.mjs"
     ]
   },
   "translationKeys": [
