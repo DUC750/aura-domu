@@ -1602,6 +1602,11 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .pop-cam-live{display:none;align-items:center;gap:6px;position:absolute;left:10px;top:10px;z-index:1;padding:5px 10px;border-radius:10px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;pointer-events:none}
 .pop-cam-live::before{content:'';width:7px;height:7px;border-radius:50%;background:#ff5a4d}
 .pop-cam:has([data-playing]) .pop-cam-live{display:flex}
+/* only when the playing stream has sound; always starts muted */
+.pop-cam-sound{display:none;place-items:center;position:absolute;right:10px;bottom:10px;z-index:2;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.62);color:#fff}
+.pop-cam-sound svg{width:20px;height:20px}
+.pop-cam-sound:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pop-cam:has([data-playing][data-audio]) .pop-cam-sound{display:grid}
 .pop-cam.off{display:grid;place-items:center;align-content:center;gap:8px;background:var(--low);color:var(--muted);font-size:13px}
 .pop-cam.off svg{width:30px;height:30px;opacity:.7}
 .aura-dialog:has(.pop-cam){width:min(760px,calc(100vw / var(--aura-zoom,1) - 30px))}
@@ -2082,6 +2087,8 @@ const EN = {
   // #392
   'Okres statystyk':'Statistics period','Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.':'Ready sensors from Home Assistant for the charging statistics on the Energy tab. Empty fields are hidden. Saved in your HA account.',
   'Obraz na żywo z odtwarzacza Home Assistant':'Live picture from the Home Assistant player','Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.':'Turn on when the camera window shows the last recording instead of the live picture. Automatic: Arlo cameras only.','Łączę z kamerą…':'Connecting to the camera…',
+  // #413
+  'Włącz dźwięk kamery':'Turn on camera sound','Wycisz kamerę':'Mute camera','Dźwięk kamery też działa tylko z tym odtwarzaczem.':'Camera sound also works only with this player.',
   'Ruch kamery przez skrypty':'Move a camera with scripts','Dla kamer, które ruszają się tylko przez skrypty Home Assistanta. Strzałki i zapisane pozycje pojawią się w oknie kamery.':'For cameras that only move through Home Assistant scripts. The arrows and saved positions appear in the camera window.',
   'Nie ma jeszcze skryptów. Utwórz je w Home Assistant: Ustawienia → Automatyzacje i sceny → Skrypty.':'There are no scripts yet. Create them in Home Assistant: Settings → Automations & scenes → Scripts.',
   'Jeden skrypt':'One script','Osobny dla każdego kierunku':'One for each direction','Skrypt ruchu':'Movement script','Prędkość ruchu':'Movement speed','Ruch wolny':'Slow','Ruch średni':'Medium','Ruch szybki':'Fast',
@@ -2955,7 +2962,7 @@ const ownHeroOk = v => v === 'none' || OWN_HEROES.includes(v) || typeof v === 's
 const OWN_HERO_TEXT_MODES = {auto:'Automatycznie',custom:'Własny tekst',none:'Bez tekstu'};
 const ownHeroTextModeOk = v => typeof v === 'string' && Object.hasOwn(OWN_HERO_TEXT_MODES,v);
 const OWN_HERO_TEXT_MAX = 80;
-const OWN_GROUPS = [['lights','Światła','light'],['switches','Przełączniki','power'],['fans','Wentylatory','fan'],['covers','Rolety i bramy','blinds'],['climate','','thermo'],['media','Multimedia','film'],['scenes','Sceny i skrypty','play'],['sensors','Czujniki','sensor'],['cameras','Kamery','shield'],['other','Inne','device']];
+const OWN_GROUPS = [['lights','Światła','light'],['switches','Przełączniki','power'],['fans','Wentylatory','fan'],['covers','Rolety i bramy','blinds'],['climate','','thermo'],['media','Multimedia','film'],['scenes','Sceny i skrypty','play'],['sensors','Czujniki','sensor'],['cameras','Kamery','shield'],['devices','Urządzenia','device'],['other','Inne','device']];
 const TAB_CUSTOM_KEYS = ['home','rooms','climate','covers','heating','media','weather','calendar','energy','security','persons','bins','f1','football',...OWN_TABS];
 const SECTION_TABS = ['rooms','climate','covers','media','security'];
 const MAX_SECTION_KEYS = 120;
@@ -5482,8 +5489,15 @@ class AuraDomu extends HTMLElement {
     if (row.domain === 'camera') return 'cameras';
     return 'other';
   }
+  // wirtualne urządzenie na własnej zakładce: osobna grupa z szerokimi kartami, jak w pokoju
+  ownTileGroupOf(id) { return this.virtualTileId(id) ? 'devices' : this.ownTileGroup(this.row(id)); }
+  // usunięte wirtualne urządzenie znika z zakładki; encje bez odczytu chowa tylko wspólny układ
+  ownTileShown(id,shared = this.sharedArea('customTabs')) {
+    const vid = this.virtualTileId(id);
+    return vid ? Boolean(this.virtualTileDef(vid)) : !shared || this.ownTileReadable(id);
+  }
   ownTileLabel(tab,id,row = this.row(id)) {
-    if (!row) return id;
+    if (!row) return this.virtualTileDef(this.virtualTileId(id))?.name || id;
     const shared = this.sharedArea('customTabs');
     if (!shared) return this.labelFor(row);
     const name = shared[tab]?.presentation?.[id]?.name || this.sharedArea('entities')?.[id]?.name;
@@ -5495,6 +5509,8 @@ class AuraDomu extends HTMLElement {
       !this.sharedArea('people')?.hidden?.includes(id);
   }
   ownEntityTile(id,tab = this.ui.page) {
+    const vid = this.virtualTileId(id), def = vid && this.virtualTileDef(vid);
+    if (def) return this.deviceCard({...def,[VIRTUAL_DEVICE]:vid});
     // #240: chipy ustawione w edycji kafelka pod wartością, jak na kafelkach dodanych gdzie indziej
     const row = this.row(id), shared = this.sharedArea('customTabs');
     const item = shared ? {entity:id,name:this.ownTileLabel(tab,id,row),chips:this.chipsHTML(
@@ -5530,11 +5546,11 @@ class AuraDomu extends HTMLElement {
     this.setHTML(`#${key}-hero`,heroHTML);
     const groups = new Map(OWN_GROUPS.map(([g])=>[g,[]]));
     const itemsByKey = new Map(), hidden = [];
-    const readable = shared ? tc.add.filter(id=>this.ownTileReadable(id)) : tc.add;
+    const readable = tc.add.filter(id=>this.ownTileShown(id,shared));
     for (const id of readable) {
       if (shared && tc.hide.includes(`ent:${id}`)) {
         if (editing) hidden.push({key:`ent:${id}`,label:this.ownTileLabel(key,id)});
-      } else groups.get(this.ownTileGroup(this.row(id))).push(id);
+      } else groups.get(this.ownTileGroupOf(id)).push(id);
     }
     // #191: with own headers the tab is one ordered list split by the headers, else tiles are grouped by type
     const layout = tc.sep.length || tc.special ? this.ownLayout(key) : [];
@@ -5556,7 +5572,7 @@ class AuraDomu extends HTMLElement {
     if (!tc.sep.length) for (const [g,title,glyph] of OWN_GROUPS) {
       const list = groups.get(g);
       if (!list.length) continue;
-      const wrap = g === 'climate' ? 'cards' : g === 'cameras' ? 'cams' : 'entity-grid';
+      const wrap = g === 'climate' || g === 'devices' ? 'cards' : g === 'cameras' ? 'cams' : 'entity-grid';
       const items = list.map(id=>({key:`ent:${id}`,label:this.ownTileLabel(key,id),html:this.ownEntityTile(id,key),custom:true}));
       const gr = this.tabGridItems(key,items,`${wrap}${editing ? ' own-editing' : ''}`,{editing});
       body += this.block(g === 'climate' ? this.climateTitle(list.map(entity=>({entity}))) : title,glyph,gr.html);
@@ -5565,7 +5581,9 @@ class AuraDomu extends HTMLElement {
       const grid = this.tabGridItems(key,[...itemsByKey.values()],editing ? 'cards own-editing' : 'cards',{editing});
       body += this.block('Dodatkowe kafelki','spark',grid.html);
     }
-    if (!readable.length && !itemsByKey.size && !editing) body = this.canEditOwnTabs()
+    // magazyn wirtualnych urządzeń jeszcze się wczytuje: bez mignięcia napisem o pustej zakładce
+    const waiting = this.virtualStorageStatus === 'loading' && tc.add.some(id=>this.virtualTileId(id));
+    if (!readable.length && !itemsByKey.size && !editing && !waiting) body = this.canEditOwnTabs()
       ? `<div class="own-empty"><p class="empty">${escapeHTML(T('Ta zakładka jest jeszcze pusta. Dodaj kafelki z dowolnych urządzeń, scen albo czujników z Home Assistant.'))}</p><div class="device-actions"><button class="mini" data-act="tab-add" data-val="${key}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button></div></div>`
       : `<p class="empty">${escapeHTML(T('Ustawia administrator pulpitu'))}</p>`;
     this.setHTML(`#${key}-body`,body);
@@ -5793,7 +5811,7 @@ class AuraDomu extends HTMLElement {
   // Before the first header the tiles keep the order the tab showed (grouped by type).
   ownLayout(tab) {
     const tc = this.tabCustom(tab), pos = new Map(tc.order.map((k,i)=>[k,i]));
-    const typeOf = id => OWN_GROUPS.findIndex(([g])=>g === this.ownTileGroup(this.row(id)));
+    const typeOf = id => OWN_GROUPS.findIndex(([g])=>g === this.ownTileGroupOf(id));
     const items = [...tc.add.map(id=>({k:`ent:${id}`,t:typeOf(id)})),...Object.keys(tc.special || {}).map(id=>({k:`tile:${id}`,t:OWN_GROUPS.length}))];
     if (tc.sep.length) return this.tileGroups(tc,items.map(x=>x.k));
     items.sort((a,b)=>a.t - b.t || (pos.get(a.k) ?? 9999) - (pos.get(b.k) ?? 9999));
@@ -5857,7 +5875,7 @@ class AuraDomu extends HTMLElement {
       const shared = this.sharedArea('customTabs');
       const slots = list.flatMap((k,j)=>{
         const visible = keys ? keys.has(k) && !hide.includes(k) : k.startsWith('tile:') ? !hide.includes(k) && specialTileType(tc.special[k.slice(5)].type) :
-          !shared || !hide.includes(k) && this.ownTileReadable(k.slice(4));
+          !(shared && hide.includes(k)) && this.ownTileShown(k.slice(4),shared);
         return visible ? [j] : [];
       });
       const at = slots.indexOf(i);
@@ -5900,7 +5918,7 @@ class AuraDomu extends HTMLElement {
     const hiddenSeps = [...hidden];
     const shared = this.sharedArea('customTabs');
     for (const g of groups) g.keys = g.keys.filter(k=>gridClass ? items.has(k) : k.startsWith('tile:') ? items.has(k) :
-      !shared || !tc.hide.includes(k) && this.ownTileReadable(k.slice(4)));
+      !(shared && tc.hide.includes(k)) && this.ownTileShown(k.slice(4),shared));
     const vis = groups.filter((g,i)=>{
       if (i && tc.hide.includes(`sep:${g.sep.id}`)) { hiddenSeps.push({key:`sep:${g.sep.id}`,label:g.sep.name}); return false; }
       return true;
@@ -5917,8 +5935,8 @@ class AuraDomu extends HTMLElement {
       if (!g.keys.length && (!g.sep || !editing)) return;
       const runs = [];
       for (const k of g.keys) {
-        const grp = !gridClass && !items.has(k) && this.ownTileGroup(this.row(k.slice(4)));
-        const wrap = gridClass || (items.has(k) || grp === 'climate' ? 'cards' : grp === 'cameras' ? 'cams' : 'entity-grid');
+        const grp = !gridClass && !items.has(k) && this.ownTileGroupOf(k.slice(4));
+        const wrap = gridClass || (items.has(k) || grp === 'climate' || grp === 'devices' ? 'cards' : grp === 'cameras' ? 'cams' : 'entity-grid');
         if (runs.at(-1)?.wrap === wrap) runs.at(-1).keys.push(k); else runs.push({wrap,keys:[k]});
       }
       const grid = runs.map(r=>`<div class="${r.wrap}${editing ? ' own-editing' : ''}">${r.keys.map(tile).join('')}</div>`).join('')
@@ -5964,8 +5982,12 @@ class AuraDomu extends HTMLElement {
       <button class="round" data-act="tab-tile-row-down" data-tab="${t}" data-val="${k}" data-order="${grp}" aria-label="${dnLbl}" ${index === total - 1 ? 'disabled' : ''}>▼</button>` : ''}`;
     const sharedEntity = item.custom && OWN_TABS.includes(tab) && this.sharedArea('customTabs');
     const removeLabel = escapeHTML(T('Usuń: {n}',{n:item.label}));
+    // wirtualne urządzenie nie jest encją, więc zamiast chipów ma swój edytor (tylko administrator)
+    const vid = item.custom && item.key.startsWith('ent:') ? this.virtualTileId(item.key.slice(4)) : '';
+    const settings = vid ? this.canManageVirtual() ? `
+      <button class="mini" data-act="virtual-edit" data-val="${escapeHTML(vid)}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Edytuj: {n}',{n:item.label}))}">${icon('settings')}${escapeHTML(T('Edytuj'))}</button>` : '' : null;
     return `<div class="tile-edit-item${cls}">${item.html}<div class="tile-edit-bar"><span>${escapeHTML(item.label)}</span>
-      ${arrows}${item.action ? `<button class="mini" data-act="sec-action-edit" data-id="${escapeHTML(item.key.slice(4))}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Edytuj: {n}',{n:item.label}))}">${icon('settings')}${escapeHTML(T('Edytuj'))}</button>` : item.custom && item.key.startsWith('ent:') ? `
+      ${arrows}${item.action ? `<button class="mini" data-act="sec-action-edit" data-id="${escapeHTML(item.key.slice(4))}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Edytuj: {n}',{n:item.label}))}">${icon('settings')}${escapeHTML(T('Edytuj'))}</button>` : settings != null ? settings : item.custom && item.key.startsWith('ent:') ? `
       <button class="mini" data-act="edit" data-id="${escapeHTML(item.key.slice(4))}"${OWN_TABS.includes(tab) ? ` data-tab="${t}"` : ''} aria-haspopup="dialog" aria-label="${escapeHTML(T('Chipy: {n}',{n:item.label}))}">${icon('settings')}${escapeHTML(T('Chipy'))}</button>` : ''}${moveTo ? `
       <button class="mini" data-act="own-sep-moveto" data-tab="${t}" data-val="${k}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Przenieś: {n}',{n:item.label}))}">${escapeHTML(T('Przenieś do…'))}</button>` : ''}
       ${item.special && item.editable ? `<button class="mini" data-act="special-edit" data-tab="${t}" data-val="${k}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Edytuj: {n}',{n:item.label}))}">${escapeHTML(T('Edytuj'))}</button>` : ''}
@@ -7395,7 +7417,7 @@ class AuraDomu extends HTMLElement {
       const rows = this.getModel().rows.filter(r=>!r.hidden && !taken.has(r.id))
         .sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b)));
       const opts = this.pickerList(rows,r=>[r.roomName && r.roomName !== T('Bez pokoju') ? this.displayText(r.roomName) : '',r.id].filter(Boolean).join(' · '));
-      // #391: wirtualne urządzenia na zakładkach wbudowanych (własne zakładki i wspólny Dom mają własną listę kafelków)
+      // #391, #419: wirtualne urządzenia na zakładkach wbudowanych i własnych (wspólny Dom ma własną listę kafelków)
       if (this.virtualTileTab(id)) opts.unshift(...this.virtualTileList().filter(([key])=>!taken.has(key)).map(([key,def])=>[key,T('Wirtualne urządzenie: {n}',{n:def.name})]));
       if (SPECIAL_TILE_CREATION_ENABLED && this.specialPageMatches(id) && (!OWN_TABS.includes(id) || this.ownTabs()[id])) {
         const types = specialTileTypes().filter(def=>def.editor && (OWN_TABS.includes(id) || def.anyTab) && (!def.editor.available || def.editor.available(this)));
@@ -8993,7 +9015,7 @@ class AuraDomu extends HTMLElement {
       ${row.domain === 'light' && this.canDim(row) && !own.readonly ? this.lightLevelEditor(row,own) : ''}
       ${group ? `<p class="note-line">${T('Strumień kamery')}</p><div class="modes">${btn('ed-stream',T('Automatycznie'),'',!stream)}${group.options.map(o=>btn('ed-stream',this.row(o)?.name || o,o,stream === o)).join('')}</div>` : ''}
       ${row.domain === 'camera' ? `<p class="note-line">${T('Przyciski przy kamerze')}</p>${this.camGatePick(row.id)}
-        <p class="note-line">${T('Obraz na żywo z odtwarzacza Home Assistant')}</p><div class="modes">${[['',T('Automatycznie'),null],['yes',T('Tak'),true],['no',T('Nie'),false]].map(([v,l,x])=>btn('ed-camplayer',l,v,this.camPlayerOwn(row.id) === x)).join('')}</div><p class="note-line">${T('Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.')}</p>` : ''}
+        <p class="note-line">${T('Obraz na żywo z odtwarzacza Home Assistant')}</p><div class="modes">${[['',T('Automatycznie'),null],['yes',T('Tak'),true],['no',T('Nie'),false]].map(([v,l,x])=>btn('ed-camplayer',l,v,this.camPlayerOwn(row.id) === x)).join('')}</div><p class="note-line">${T('Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.')} ${T('Dźwięk kamery też działa tylko z tym odtwarzaczem.')}</p>` : ''}
       ${foot(`${this.canControl(row) && toggleDomains.has(row.domain) && !own.readonly ? `<button class="mini" data-act="ed-confirm" aria-pressed="${own.confirm === true}">${icon('check')}${T('Pytaj przed przełączeniem')}</button>` : ''}${this.canControl(row) ? `<button class="mini" data-act="ed-ro" aria-pressed="${own.readonly === true}">${icon('eye')}${T(own.readonly ? 'Pozwól sterować' : 'Tylko podgląd')}</button>` : ''}${this.securityKind(row) ? `<button class="mini" data-act="ed-nosec" aria-pressed="${own.nosec === true}">${icon('shield')}${T(own.nosec ? 'Licz w ocenie Ochrony' : 'Nie licz w ocenie Ochrony')}</button>` : ''}<button class="mini" data-act="ed-hide">${icon('power')}${T(own.hidden || own.hidden !== false && this.wrappedHidden?.has(row.id) ? 'Pokaż w Aura domu' : 'Ukryj w Aura domu')}</button>${row.vehicle || own.vehicle === false ? `<button class="mini" data-act="ed-vehicle">${icon('spark')}${T(row.vehicle ? 'To nie jest samochód' : 'To jest samochód')}</button>` : ''}${changed ? `<button class="mini" data-act="ed-reset">${icon('arrow')}${T('Przywróć automat')}</button>` : ''}<button class="mini" data-act="ed-ha">${icon('settings')}${T('Szczegóły w Home Assistant')}</button>`)}`);
   }
   // własne `rooms` z YAML: pokój bez klucza `sockets` dostaje gniazdka wykryte w obszarze HA o tym samym id (albo nazwie).
@@ -9039,7 +9061,7 @@ class AuraDomu extends HTMLElement {
   virtualTileId(key) { const id = typeof key === 'string' && key.startsWith(VIRTUAL_TILE) ? `virtual:${key.slice(VIRTUAL_TILE.length)}` : ''; return virtualIdOk(id) ? id : ''; }
   virtualTileDef(vid) { return !Array.isArray(this.config?.rooms) && this.virtualStorageKey === this.virtualDashboardKey() ? this.virtualDefinitions?.[vid] || null : null; }
   virtualTileList() { return Object.keys(this.virtualDefinitions || {}).map(vid=>[`${VIRTUAL_TILE}${vid.slice(8)}`,this.virtualTileDef(vid)]).filter(([,def])=>def).sort((a,b)=>collator.compare(a[1].name,b[1].name)); }
-  virtualTileTab(tab) { return TAB_CUSTOM_KEYS.includes(tab) && !OWN_TABS.includes(tab) && !(tab === 'home' && this.sharedArea('home')); }
+  virtualTileTab(tab) { return TAB_CUSTOM_KEYS.includes(tab) && (!OWN_TABS.includes(tab) || Boolean(this.ownTabs()[tab])) && !(tab === 'home' && this.sharedArea('home')); }
   canManageVirtual() {
     return Boolean(this.virtualDashboardKey() && this.virtualStorageKey === this.virtualDashboardKey() &&
       this.virtualStorageStatus === 'ready' && this._hass?.user?.is_admin === true && this._hass.connected !== false &&
@@ -11928,15 +11950,35 @@ class AuraDomu extends HTMLElement {
   // odtwarzacz Home Assistant (karta picture-entity, obraz na żywo) nad podglądem; widać go dopiero, gdy ruszy obraz.
   // `failed` woła się raz, gdy obraz nie ruszy w czasie `wait` albo strumień się urwie (nie po zwykłym zamknięciu)
   // `video`: odtwarzacz HA zanim ruszy (i gdy nie ruszy) pokazuje MJPEG i też zgłasza „load”; liczy się tylko obraz z odtwarzacza wideo
-  cameraPlayer(tile,id,{wait = 15000,fit = '',video = false,failed = null} = {}) {
+  // dźwięk (#413): zawsze startuje wyciszony (inaczej przeglądarka nie puści obrazu), włącza go `setSound` po stuknięciu.
+  // `data-audio` = odtwarzacz zgłosił ścieżkę dźwięku; `heard` woła się po każdej zmianie wyciszenia
+  cameraPlayer(tile,id,{wait = 15000,fit = '',video = false,failed = null,heard = null} = {}) {
     const host = document.createElement('span');
     host.className = 'security-camera-player';
     host.inert = true;
     host.setAttribute('aria-hidden','true');
     let done = false;
-    const session = {tile,card:null,close:()=>{
+    const mute = (player,off) => {
+      const el = player?.shadowRoot?.querySelector?.('video');
+      if (el) { player.muted = off; el.muted = off; }
+      return el || null;
+    };
+    const session = {tile,card:null,sound:false,setSound:on=>{
+      const player = source;
+      if (done || !player) return;
+      const el = mute(player,!on);
+      session.sound = Boolean(on && el);
+      // przeglądarka może nie pozwolić na dźwięk i zatrzymać obraz: wtedy wraca obraz bez dźwięku
+      if (session.sound && el.paused) Promise.resolve(el.play?.()).catch(()=>{
+        if (done || source !== player) return;
+        session.setSound(false);
+        Promise.resolve(el.play?.()).catch(()=>{});
+      });
+      heard?.();
+    },close:()=>{
       done = true;
       clearTimeout(timer);
+      mute(source,true);
       host.remove();
       session.card = null;
     }};
@@ -11946,18 +11988,25 @@ class AuraDomu extends HTMLElement {
       if (failed) void Promise.resolve().then(failed);
     };
     let timer = setTimeout(fail,wait), source = null;
-    const from = ev => ev?.composedPath?.()[0] || null;
+    const from = ev => ev?.composedPath?.()[0] || null, audio = new Map();
+    const showAudio = () => { if (source && audio.get(source)) host.dataset.audio = ''; else delete host.dataset.audio; };
     host.addEventListener('load',ev=>{
       if (video && !['ha-hls-player','ha-web-rtc-player'].includes(from(ev)?.localName)) return;
-      source = from(ev);
+      const player = from(ev);
+      // Home Assistant przechodzi z HLS na WebRTC w trakcie: włączony dźwięk przechodzi na nowy odtwarzacz
+      if (source && source !== player) mute(source,true);
+      source = player;
       clearTimeout(timer);
       host.dataset.playing = '';
+      if (video) { showAudio(); if (session.sound) session.setSound(true); }
     });
     // grający strumień stracił obraz: HA próbuje dalej, a okno znów pokazuje zrzut z podpisem
     if (video) host.addEventListener('streams',ev=>{
+      if (!done) { audio.set(from(ev),ev.detail?.hasAudio === true); showAudio(); }
       if (done || !source || from(ev) !== source || ev.detail?.hasVideo !== false) return;
       source = null;
       delete host.dataset.playing;
+      showAudio();
       timer = setTimeout(fail,wait);
     });
     host.addEventListener('error',fail);
@@ -12495,13 +12544,22 @@ class AuraDomu extends HTMLElement {
     if (!box || document.hidden || this.saverOn || this._hass?.connected === false) return;
     if (this.popPlayer) { if (this.popPlayer.card) this.popPlayer.card.hass = this._hass; return; }
     const id = box.dataset.player, src = safePic(this.row(id)?.attrs.entity_picture);
-    box.innerHTML = `${src ? `<img src="${escapeHTML(src)}" alt="" onerror="this.remove()">` : ''}<small class="pop-cam-wait" role="status">${escapeHTML(T('Łączę z kamerą…'))}</small><small class="pop-cam-live" role="status">${escapeHTML(T('Na żywo'))}</small>`;
-    this.popPlayer = this.cameraPlayer(box,id,{wait:30000,fit:'contain',video:true,failed:()=>{
+    box.innerHTML = `${src ? `<img src="${escapeHTML(src)}" alt="" onerror="this.remove()">` : ''}<small class="pop-cam-wait" role="status">${escapeHTML(T('Łączę z kamerą…'))}</small><small class="pop-cam-live" role="status">${escapeHTML(T('Na żywo'))}</small><button type="button" class="pop-cam-sound" data-act="cam-sound"></button>`;
+    this.popCamSound(box,false);
+    this.popPlayer = this.cameraPlayer(box,id,{wait:30000,fit:'contain',video:true,heard:()=>this.popCamSound(box,this.popPlayer?.sound === true),failed:()=>{
       if (this.popPlayer?.tile !== box) return;
       this.popPlayer = null;
       (this.popCamFailed ||= new Set()).add(`player:${id}`);
       if (this.editing?.type === 'devpop' && this.editing.id === id) this.renderEditor();
     }});
+  }
+  // przycisk dźwięku w oknie kamery: widać go tylko, gdy obraz gra i kamera nadaje dźwięk (CSS)
+  popCamSound(box,on) {
+    const b = box?.querySelector?.('.pop-cam-sound');
+    if (!b) return;
+    b.innerHTML = icon(on ? 'sound' : 'silent');
+    b.title = T(on ? 'Wycisz kamerę' : 'Włącz dźwięk kamery');
+    b.setAttribute('aria-label',b.title);
   }
   // strumień, który się nie łączy (błąd obrazu w dokumencie podglądu): zostaje odświeżany zrzut, aż okienko otworzy się na nowo
   popCamWatch() {
@@ -20918,6 +20976,8 @@ class AuraDomu extends HTMLElement {
     if (act === 'scene') void this.activateScene(id);
     if (act === 'sec-action-run' && !(ev.detail > 1)) void this.runSecurityAction(id);
     if (act === 'valve' && ['open_valve','close_valve'].includes(button.dataset.cmd)) void this.call(id,'valve',button.dataset.cmd,{entity_id:id},'Urządzenie nie przyjęło polecenia.');
+    // bez await przed zmianą: przeglądarka (iPhone) pozwala na dźwięk tylko w samym stuknięciu
+    if (act === 'cam-sound') { this.popPlayer?.setSound(!this.popPlayer.sound); return; }
     if (act === 'cam-move') void this.camMove(id,button.dataset.val);
     if (act === 'cam-preset') void this.camPreset(id,Number(button.dataset.val));
     if (act === 'ptz-cam') { this.ptzCam = id; this.queue(); }

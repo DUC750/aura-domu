@@ -1971,7 +1971,10 @@
     "Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.": "Fertige Sensoren aus Home Assistant für die Ladestatistik auf dem Tab Energie. Leere Felder werden ausgeblendet. Gespeichert in deinem HA-Konto.",
     "Obraz na żywo z odtwarzacza Home Assistant": "Live-Bild aus dem Home-Assistant-Player",
     "Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.": "Einschalten, wenn das Kamerafenster die letzte Aufnahme statt des Live-Bilds zeigt. Automatisch: nur Arlo-Kameras.",
-    "Łączę z kamerą…": "Verbindung zur Kamera…"
+    "Łączę z kamerą…": "Verbindung zur Kamera…",
+    "Włącz dźwięk kamery": "Kameraton einschalten",
+    "Wycisz kamerę": "Kamera stummschalten",
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Auch der Kameraton funktioniert nur mit diesem Player."
   },
   "demo": {
     "Sufit": "Deckenlicht",

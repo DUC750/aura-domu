@@ -79,7 +79,7 @@ test('#391: saved tile keys pass the stored settings check; bad keys and other d
   assert.equal(c.pickOptions('tab_add', 'energy').options.some(([k]) => k.startsWith('virtual.')), false);
 });
 
-test('#391: not offered on own tabs, shared Home or with own YAML rooms (they have their own tile lists)', () => {
+test('#391: not offered on own tabs that do not exist, shared Home or with own YAML rooms (they have their own tile lists)', () => {
   const c = card();
   assert.equal(c.virtualTileTab('home'), true);
   assert.equal(c.virtualTileTab('energy'), true);
@@ -89,4 +89,68 @@ test('#391: not offered on own tabs, shared Home or with own YAML rooms (they ha
   assert.equal(c.virtualTileTab('home'), false);
   const yaml = card({config:{rooms:[{id:'garden', name:'Garden'}]}});
   assert.equal(yaml.virtualTileList().length, 0);
+});
+
+// own tabs (#419): the same cards on a tab the user made
+function ownCard(tiles = {}, opt) {
+  const c = card(opt);
+  c.setPrefs(q => { q.own.own1 = {name:'Pool', icon:'spark', tiles:{add:[KA, 'sensor.pv_today', KB], ...tiles}}; });
+  const html = {};
+  c.setHTML = (sel, v) => { html[sel] = v; };
+  c.$ = () => null;
+  c.renderPageScene = () => {};
+  c.ui.page = 'own1';
+  return {c, body:() => { c.renderOwnTab('own1'); return html['#own1-body']; }};
+}
+
+test('own tab: "Add tile" lists virtual devices and saves the chosen one in the tab', () => {
+  const {c, body} = ownCard({add:['sensor.ph']});
+  assert.equal(c.virtualTileTab('own1'), true);
+  assert.equal(c.virtualTileTab('own2'), false, 'a tab that does not exist');
+  add(c, 'own1', KA);
+  assert.deepEqual(plain(c.ownTabs().own1.tiles.add), ['sensor.ph', KA]);
+  assert.deepEqual(plain(c.pickOptions('tab_add', 'own1').options).filter(([k]) => k.startsWith('virtual.')).map(([k]) => k), [KB]);
+  assert.match(body(), /Pool[\s\S]*7\.2/);
+});
+
+test('own tab: virtual devices are full cards in their own group; a deleted one disappears', () => {
+  const {c, body} = ownCard();
+  const html = body();
+  assert.ok(html.includes(c.ownEntityTile(KA, 'own1')) && html.includes(c.ownEntityTile(KB, 'own1')));
+  assert.equal(c.ownEntityTile(KA, 'own1'), c.resolveTabGroup('own1', [], {includeAdd:true}).visible.find(it => it.key === `ent:${KA}`).html);
+  assert.match(html, /Devices<\/h2>[\s\S]*<div class="cards">/);
+  assert.doesNotMatch(html, /virtual\.[ab]/);
+  c.receiveVirtualDevices({v:1, devices:{[A]:{name:'Pool', room:'garden', icon:'water', status:'', rows:[{entity:'sensor.ph', label:'pH'}]}}});
+  assert.doesNotMatch(body(), /Solar|virtual\.b/);
+  assert.match(body(), /Pool/);
+});
+
+test('own tab with headers: virtual devices move between groups and a deleted one does not block the arrows', () => {
+  const {c, body} = ownCard({sep:[{id:'s1', name:'Water'}], order:[`ent:${KA}`, `ent:${KB}`, 'ent:sensor.pv_today', 'sep:s1']});
+  c.tabEdit = 'own1';
+  assert.match(body(), /Pool[\s\S]*Water/);
+  assert.equal(c.ownSepEdit('own1', 'move-to', `ent:${KA}`, 's1'), true);
+  assert.deepEqual(plain(c.ownTabs().own1.tiles.order), [`ent:${KB}`, 'ent:sensor.pv_today', 'sep:s1', `ent:${KA}`]);
+  c.receiveVirtualDevices({v:1, devices:{[A]:{name:'Pool', room:'garden', icon:'water', status:'', rows:[]}}});
+  assert.equal(c.ownSepEdit('own1', 'next', 'ent:sensor.pv_today'), true);
+  assert.deepEqual(plain(c.ownTabs().own1.tiles.order), [`ent:${KB}`, 'sep:s1', 'ent:sensor.pv_today', `ent:${KA}`]);
+});
+
+test('Customise: a virtual tile has "Edit" for the administrator instead of chips, on own and built-in tabs', () => {
+  const {c, body} = ownCard({add:[KA]});
+  c.tabEdit = 'own1';
+  c.canManageVirtual = () => false;
+  assert.doesNotMatch(body(), new RegExp(`data-id="${KA}"|virtual-edit`));
+  c.canManageVirtual = () => true;
+  assert.match(body(), new RegExp(`data-act="virtual-edit" data-val="${A}"`));
+  add(c, 'energy', KB);
+  assert.match(c.tabExtraBlock('energy', true), new RegExp(`data-act="virtual-edit" data-val="${B}"`));
+});
+
+test('own tab: no "empty tab" message while the virtual devices are still loading', () => {
+  const {c, body} = ownCard({add:[KA]}, {devices:false});
+  c.virtualStorageStatus = 'loading';
+  assert.doesNotMatch(body(), /own-empty/);
+  c.virtualStorageStatus = 'ready';
+  assert.match(body(), /own-empty/);
 });

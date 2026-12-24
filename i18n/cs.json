@@ -1975,7 +1975,10 @@
     "Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.": "Hotové senzory z Home Assistantu pro statistiky nabíjení na kartě Energie. Prázdná pole jsou skrytá. Uloženo ve vašem účtu HA.",
     "Obraz na żywo z odtwarzacza Home Assistant": "Živý obraz z přehrávače Home Assistant",
     "Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.": "Zapněte, když okno kamery ukazuje poslední záznam místo živého obrazu. Automaticky: pouze kamery Arlo.",
-    "Łączę z kamerą…": "Připojování ke kameře…"
+    "Łączę z kamerą…": "Připojování ke kameře…",
+    "Włącz dźwięk kamery": "Zapnout zvuk kamery",
+    "Wycisz kamerę": "Ztlumit kameru",
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Také zvuk kamery funguje jen s tímto přehrávačem."
   },
   "demo": {
     "Sufit": "Stropní světlo",

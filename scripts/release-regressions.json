@@ -727,6 +727,15 @@
     ],
     "0.19.109 pickers list every entity (#419)": [
       "picker-large-home-419.test.mjs"
+    ],
+    "0.19.110 virtual devices on own tabs (#419)": [
+      "virtual-tiles-391.test.mjs",
+      "own-tabs-79.test.mjs",
+      "own-tab-headers-191.test.mjs"
+    ],
+    "0.19.110 camera sound (#413)": [
+      "camera-sound-413.test.mjs",
+      "camera-live-player-405.test.mjs"
     ]
   },
   "translationKeys": [
@@ -972,6 +981,8 @@
     "Okres statystyk",
     "Obraz na żywo z odtwarzacza Home Assistant",
     "Łączę z kamerą…",
+    "Włącz dźwięk kamery",
+    "Wycisz kamerę",
     "Diagram przepływu energii",
     "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach."
   ]

@@ -1971,7 +1971,10 @@
     "Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.": "Kant-en-klare sensoren uit Home Assistant voor de laadstatistieken op het tabblad Energie. Lege velden worden verborgen. Opgeslagen in je HA-account.",
     "Obraz na żywo z odtwarzacza Home Assistant": "Livebeeld van de Home Assistant-speler",
     "Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.": "Zet aan als het cameravenster de laatste opname toont in plaats van livebeeld. Automatisch: alleen Arlo-camera’s.",
-    "Łączę z kamerą…": "Verbinden met de camera…"
+    "Łączę z kamerą…": "Verbinden met de camera…",
+    "Włącz dźwięk kamery": "Camerageluid inschakelen",
+    "Wycisz kamerę": "Camera dempen",
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Ook het camerageluid werkt alleen met deze speler."
   },
   "demo": {
     "Sufit": "Plafondlamp",

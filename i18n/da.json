@@ -1971,7 +1971,10 @@
     "Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.": "Færdige sensorer fra Home Assistant til ladestatistikken på fanen Energi. Tomme felter skjules. Gemt på din HA-konto.",
     "Obraz na żywo z odtwarzacza Home Assistant": "Livebillede fra Home Assistants afspiller",
     "Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.": "Slå til, når kameravinduet viser den seneste optagelse i stedet for livebilledet. Automatisk: kun Arlo-kameraer.",
-    "Łączę z kamerą…": "Opretter forbindelse til kameraet…"
+    "Łączę z kamerą…": "Opretter forbindelse til kameraet…",
+    "Włącz dźwięk kamery": "Slå kameraets lyd til",
+    "Wycisz kamerę": "Slå kameraets lyd fra",
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Kameraets lyd virker også kun med denne afspiller."
   },
   "demo": {
     "Sufit": "Loftlys",
