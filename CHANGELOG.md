@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.19.110
+
+- **Virtual devices on your own tabs (#419):** "Add tile" on a tab you made now offers your virtual devices too. They look the same as on the room page and can be moved between your own headers.
+- **Edit a virtual device from its tile:** in Customise, administrators now get an "Edit" button on it, on your own tabs and on the built-in ones.
+- **Camera sound (#413):** when a camera sends sound, the camera window shows a speaker button on the live picture. The camera always opens muted; tap to turn the sound on or off.
+- **When the speaker button appears:** sound works only with the Home Assistant player. Arlo cameras use it automatically. For other cameras, turn on "Live picture from the Home Assistant player" in the camera's settings in Aura. Cameras that stream over WebRTC also need Home Assistant 2026.12 or newer. Two-way talk is not included.
+- Thank you all for your suggestions, translations and reports!
+
 ## 0.19.109
 
 - **New Blinds header:** the picture is redrawn as a room seen at an angle, with sharp, thin lines on every screen, in the light and dark theme.
