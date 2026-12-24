@@ -91,7 +91,7 @@ test('Ochrona: kamery przed domownikami, domownicy domyślnie ukryci przy widocz
   c.editSec('sec-toggle', 'cameras'); c.renderSecurity();
   assert.equal(html['#security-cams'], '', 'ukryte kamery: pusto, bez obrazu');
   c.secEdit = true; c.renderSecurity();
-  assert.match(html['#security-body'], /data-act="sec-toggle" data-val="people" aria-pressed="false"/);
+  assert.match(html['#security-body'], /data-act="sec-toggle" data-val="people" aria-label="Pokaż sekcję/);
   // gdy zakładka Osoby jest ukryta (persons: false), sekcja Domownicy w Ochronie jest domyślnie widoczna
   const d = security();
   d.c.config.persons = false;

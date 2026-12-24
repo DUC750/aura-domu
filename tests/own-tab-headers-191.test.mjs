@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cardWith} from './harness.mjs';
+import {cardWith, withTileTools} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
 const plain = v => JSON.parse(JSON.stringify(v));
@@ -14,6 +14,7 @@ function setup() {
       {id:'light.lampa', name:'Lampa', state:'on'},
     ],
   }), {});
+  withTileTools(c);
   c.queue = () => {};
   const html = {};
   c.setHTML = (sel, v) => { html[sel] = v; };

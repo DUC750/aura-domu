@@ -105,8 +105,8 @@ test('empty tab: hint and Add tile button, no reset button in Customise mode', (
   addTab(c, 'own2', {icon:'spark'}, ['switch.pump']);
   c.tabEdit = 'own2';
   const edit = body(c, 'own2');
-  assert.match(edit, /tile-edit-bar/);
-  assert.match(edit, /data-act="tab-tile-hide" data-tab="own2" data-val="ent:switch\.pump"/);
+  assert.match(edit, /tile-edit-item/);
+  assert.match(edit, /data-act="tile-pick" data-tab="own2" data-val="ent:switch\.pump"/);
   assert.doesNotMatch(edit, /data-act="tab-reset"/);
 });
 

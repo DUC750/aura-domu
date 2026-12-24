@@ -120,12 +120,11 @@ test('without shopping-named lists, the Shopping card leaves out the lists chose
   assert.deepEqual(plain(c.todoLists()), ['todo.games']);
 });
 
-test('Settings: the Tasks row offers a list picker right away, and the picker lists every todo list', () => {
+test('Settings: Task lists say that none is chosen, and the picker lists every todo list', () => {
   const {c, html: put} = setup();
   const m = c.getModel();
   c.renderSettingsBlocks(m.rooms, m.rows);
   const html = Object.values(put).join('\n');
-  assert.match(html, /<b>Tasks<\/b><small>Choose lists to show the card<\/small><\/div><button class="mini" data-act="pick" data-pick="ui" data-id="task_lists"/);
   assert.match(html, /<p>Task lists<\/p><p class="note-line">None chosen. The Tasks card will not show.<\/p>/);
   const opts = c.pickOptions('ui', 'task_lists');
   assert.deepEqual(plain(opts.options.map(([v]) => v)).sort(), ['todo.chores', 'todo.games', 'todo.shopping_list']);

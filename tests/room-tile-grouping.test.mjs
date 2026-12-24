@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cardWith} from './harness.mjs';
+import {cardWith, withTileTools} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
 const lights = ['entity:light.ceiling','entity:light.desk','entity:light.wall'];
@@ -14,6 +14,7 @@ function setup() {
     {id:'sensor.temp',name:'Temperature',area:'living',state:'22',attrs:{device_class:'temperature',unit_of_measurement:'°C'}},
   ]}));
   const html = {}, body = {contains:()=>true};
+  withTileTools(c);
   c.ui.page = 'room';
   c.ui.area = 'living';
   c.editMode = true;

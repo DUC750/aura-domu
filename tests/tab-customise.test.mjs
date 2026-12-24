@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cardWith, loadCard} from './harness.mjs';
+import {cardWith as plainCard, loadCard, withTileTools} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
+const cardWith = (...args) => withTileTools(plainCard(...args));
 const plain = v => JSON.parse(JSON.stringify(v));
 const home = () => makeHass({
   areas:[{id:'salon', name:'Salon'}, {id:'sypialnia', name:'Sypialnia'}],
@@ -38,7 +39,7 @@ test('Dom „Dostosuj”: ukrywanie, przywracanie i kolejność kart zapisane w 
   c.tabEdit = 'home';
   const editHtml = c.overview(m.rows, m.rooms);
   assert.match(editHtml, /tile-edit-item/);
-  assert.match(editHtml, /data-act="tab-tile-hide" data-tab="home" data-val="lights"/);
+  assert.match(editHtml, /data-act="tile-pick" data-tab="home" data-val="lights"/);
 
   c.editTabTile('home', 'hide', 'lights');
   assert.deepEqual(plain(c.uiPrefs().tab_tiles.home.hide), ['lights']);
@@ -188,8 +189,8 @@ test('Klimat „Dostosuj”: ukrywanie pokoju i termostatu, kolejność, dodanie
   c.tabEdit = 'climate';
   c.renderClimate(m.rooms);
   assert.match(html['#climate-body'], /data-act="tab-add" data-val="climate"/);
-  assert.match(html['#climate-body'], /data-act="tab-tile-hide" data-tab="climate" data-val="room:salon"/);
-  assert.match(html['#climate-body'], /data-act="tab-tile-hide" data-tab="climate" data-val="clim:climate\.salon"/);
+  assert.match(html['#climate-body'], /data-act="tile-pick" data-tab="climate" data-val="room:salon"/);
+  assert.match(html['#climate-body'], /data-act="tile-pick" data-tab="climate" data-val="clim:climate\.salon"/);
 
   c.editTabTile('climate', 'hide', 'room:salon');
   c.editTabTile('climate', 'add', 'sensor.ogrod_wilg');
@@ -238,42 +239,35 @@ test('ikonka trybika przy obrazku przełącza jednocześnie rozmiar obrazka i ed
   assert.doesNotMatch(c.pageHeroHeading('climate', 'Domowy komfort'), />Dostosuj</);
   assert.doesNotMatch(c.pageHeroHeading('climate', 'Domowy komfort'), /data-act="tab-edit"/);
 
-  const sec = {id:'climate'};
-  const details = {open:false, closest: sel => sel === '[data-hero-size]' ? sec : null};
-  const summary = {dataset:{act:'hero-tools'}, parentElement:details, focus(){}};
-  summary.closest = sel => sel === 'summary[data-act="hero-tools"]' ? summary : null;
-
-  c.ui.page = 'climate';
-  let prevented = false;
-  c.click({target:summary, preventDefault(){ prevented = true; }, stopPropagation(){}});
-  assert.equal(prevented, true);
-  assert.equal(details.open, true);
-  assert.equal(c.tabEdit, 'climate');
-
-  // wybór rozmiaru obrazka zostawia otwarte menu i edycję na zakładce z kafelkami
-  const sizeBtn = {
-    dataset:{act:'page-hero-size', mode:'small'},
-    closest: sel => sel === 'button' ? sizeBtn : sel === '[data-hero-size]' ? sec : sel === 'details' ? details : null,
+  const press = dataset => {
+    const sec = {id:c.ui.page}, btn = {dataset,closest:sel=>sel === 'button' ? btn : sel === '[data-hero-size]' ? sec : null};
+    c.click({target:btn, preventDefault(){}, stopPropagation(){}});
   };
-  c.click({target:sizeBtn, preventDefault(){}, stopPropagation(){}});
-  assert.equal(c.pageHeroSize('climate'), 'small');
-  assert.equal(details.open, true);
+  c.ui.page = 'climate';
+  assert.doesNotMatch(c.pageHeroHeading('climate', 'Domowy komfort'), /page-hero-size/);
+  press({act:'hero-tools', val:'climate'});
   assert.equal(c.tabEdit, 'climate');
+  assert.match(c.tabEditTools('climate'), /class="seg"[\s\S]*data-act="page-hero-size" data-mode="large" aria-pressed="true"/);
+
+  // wybór rozmiaru obrazka zostawia otwartą edycję na zakładce z kafelkami
+  press({act:'page-hero-size', mode:'small'});
+  assert.equal(c.pageHeroSize('climate'), 'small');
+  assert.equal(c.tabEdit, 'climate');
+  assert.match(c.tabEditTools('climate'), /data-act="page-hero-size" data-mode="small" aria-pressed="true"/);
 
   // ponowne kliknięcie trybika wyłącza edycję
-  c.click({target:summary, preventDefault(){}, stopPropagation(){}});
-  assert.equal(details.open, false);
+  press({act:'hero-tools', val:'climate'});
   assert.equal(c.tabEdit, null);
 
-  // w Ustawieniach kliknięcie rozmiaru zamyka menu
-  const setSec = {id:'settings'};
-  const setDetails = {open:true, querySelector: () => ({focus(){}}), closest: sel => sel === '[data-hero-size]' ? setSec : null};
-  const setSizeBtn = {
-    dataset:{act:'page-hero-size', mode:'small'},
-    closest: sel => sel === 'button' ? setSizeBtn : sel === '[data-hero-size]' ? setSec : sel === 'details' ? setDetails : null,
-  };
-  c.click({target:setSizeBtn, preventDefault(){}, stopPropagation(){}});
-  assert.equal(setDetails.open, false);
+  // w Ustawieniach trybik pokazuje i chowa tylko wybór rozmiaru, bez edycji
+  c.ui.page = 'settings';
+  press({act:'hero-tools', val:'settings'});
+  assert.equal(c.settingsHero, true);
+  press({act:'page-hero-size', mode:'small'});
+  assert.equal(c.pageHeroSize('settings'), 'small');
+  press({act:'hero-tools', val:'settings'});
+  assert.equal(c.settingsHero, false);
+  assert.equal(c.tabEdit, null);
 });
 
 test('Domowy komfort ma piktogramy na kafelkach pokoi, a Rolety mają pasujący obrazek i poprawny SVG', () => {
@@ -356,7 +350,7 @@ test('tryb „Dostosuj” obejmuje wszystkie kafelki/bloki: pompa ciepła, EV, p
   c.tabEdit = 'heating';
   c.renderHeating();
   for (const key of ['heat:modes', 'heat:runtime', 'heat:pump', 'heat:plan']) {
-    assert.match(html['#heating-body'], new RegExp(`data-act="tab-tile-hide" data-tab="heating" data-val="${key}"`), key);
+    assert.match(html['#heating-body'], new RegExp(`data-act="tile-pick" data-tab="heating" data-val="${key}"`), key);
   }
   c.editTabTile('heating', 'hide', 'heat:pump');
   c.renderHeating();
@@ -367,7 +361,7 @@ test('tryb „Dostosuj” obejmuje wszystkie kafelki/bloki: pompa ciepła, EV, p
   c.tabEdit = 'energy';
   c.renderEnergy(m.rows);
   for (const key of ['ev:sensor.auto_soc', 'eng:peak', 'flow:home', 'flow:grid', 'flow:solar', 'flow:dev:sensor.ohmpilot_moc', 'edev:sensor.pralka_dzis']) {
-    assert.match(html['#energy-body'], new RegExp(`data-act="tab-tile-hide" data-tab="energy" data-val="${key.replace('.', '\\.')}"`), key);
+    assert.match(html['#energy-body'], new RegExp(`data-act="tile-pick" data-tab="energy" data-val="${key.replace('.', '\\.')}"`), key);
   }
   // #40: kafelek odbiornika z diagramu da się schować i przywrócić; dodatkowy odczyt (extra) na kafelku urządzenia
   assert.match(html['#energy-body'], /class="tile flow-dev active"/);
@@ -392,7 +386,7 @@ test('tryb „Dostosuj” obejmuje wszystkie kafelki/bloki: pompa ciepła, EV, p
   assert.doesNotMatch(html['#energy-body'], /class="tile wide-tile ev-card"/);
   assert.match(html['#energy-body'], /data-act="tab-tile-show" data-tab="energy" data-val="ev:sensor\.auto_soc"/);
   // #94: panel „Ustawienia kosztów energii” da się schować i przywrócić z listy ukrytych kafelków
-  assert.match(html['#energy-cost-settings'], /data-act="tab-tile-hide" data-tab="energy" data-val="eng:costsettings"/);
+  assert.match(html['#energy-cost-settings'], /data-act="tile-pick" data-tab="energy" data-val="eng:costsettings"/);
   c.editTabTile('energy', 'hide', 'eng:costsettings');
   c.renderEnergy(m.rows);
   assert.equal(html['#energy-cost-settings'], '');
@@ -408,7 +402,7 @@ test('tryb „Dostosuj” obejmuje wszystkie kafelki/bloki: pompa ciepła, EV, p
   c.tabEdit = 'weather';
   c.renderWeather();
   for (const key of ['wx:air', 'wx:pollen', 'wx:hourly', 'wx:daily']) {
-    assert.match(html['#weather-body'], new RegExp(`data-act="tab-tile-hide" data-tab="weather" data-val="${key}"`), key);
+    assert.match(html['#weather-body'], new RegExp(`data-act="tile-pick" data-tab="weather" data-val="${key}"`), key);
   }
   assert.match(html['#weather-body'], /data-act="tab-tile-up" data-tab="weather" data-val="wx:pollen"[^>]*>▲/);
   assert.match(html['#weather-body'], /data-act="tab-tile-row-up" data-tab="weather" data-val="wx:wind"[^>]*>▲/);
@@ -418,7 +412,7 @@ test('tryb „Dostosuj” obejmuje wszystkie kafelki/bloki: pompa ciepła, EV, p
   // Osoby: zwierzęta również mają kontrolki edycji
   c.tabEdit = 'persons';
   c.renderPersons();
-  assert.match(html['#persons-body'], /data-act="tab-tile-hide" data-tab="persons" data-val="pet:device_tracker\.mruczek"/);
+  assert.match(html['#persons-body'], /data-act="tile-pick" data-tab="persons" data-val="pet:device_tracker\.mruczek"/);
 
   // Ruch pionowy w siatce wielokolumnowej (step = liczba kolumn)
   c.editTabTile('home', 'down', 'a', ['a', 'b', 'c', 'd', 'e', 'f'], 3);
@@ -451,23 +445,16 @@ test('Własna zakładka „Dostosuj”: rozmiar obrazka z trybiku oraz ruch pozi
 
   // Trybik nagłówka otwiera jednocześnie wybór rozmiaru obrazka i tryb edycji kafelków
   assert.match(c.pageHeroHeading('own1', 'Własna zakładka'), /data-act="hero-tools"/);
-  assert.match(c.pageHeroHeading('own1', 'Własna zakładka'), /data-act="page-hero-size" data-mode="small"/);
-  const sec = {id:'own1'};
-  const details = {open:false, closest: sel => sel === '[data-hero-size]' ? sec : null};
-  const summary = {dataset:{act:'hero-tools'}, parentElement:details, focus(){}};
-  summary.closest = sel => sel === 'summary[data-act="hero-tools"]' ? summary : null;
-  c.ui.page = 'own1';
-  c.click({target:summary, preventDefault(){}, stopPropagation(){}});
-  assert.equal(details.open, true);
-  assert.equal(c.tabEdit, 'own1');
-
-  const sizeBtn = {
-    dataset:{act:'page-hero-size', mode:'small'},
-    closest: sel => sel === 'button' ? sizeBtn : sel === '[data-hero-size]' ? sec : sel === 'details' ? details : null,
+  const press = dataset => {
+    const sec = {id:'own1'}, btn = {dataset,closest:sel=>sel === 'button' ? btn : sel === '[data-hero-size]' ? sec : null};
+    c.click({target:btn, preventDefault(){}, stopPropagation(){}});
   };
-  c.click({target:sizeBtn, preventDefault(){}, stopPropagation(){}});
+  c.ui.page = 'own1';
+  press({act:'hero-tools', val:'own1'});
+  assert.equal(c.tabEdit, 'own1');
+  assert.match(c.tabEditTools('own1'), /data-act="page-hero-size" data-mode="small"/);
+  press({act:'page-hero-size', mode:'small'});
   assert.equal(c.pageHeroSize('own1'), 'small');
-  assert.equal(details.open, true);
   assert.equal(c.tabEdit, 'own1');
 
   // Kafelki przechodzą przez tabGridItems + wrapEditableTile: ◀ ▶, ▲ ▼ oraz Usuń
@@ -478,7 +465,7 @@ test('Własna zakładka „Dostosuj”: rozmiar obrazka z trybiku oraz ruch pozi
   assert.match(out, /data-act="tab-tile-down" data-tab="own1" data-val="ent:switch\.ogrod_1"[^>]*>▶/);
   assert.match(out, /data-act="tab-tile-row-up" data-tab="own1" data-val="ent:switch\.ogrod_1"[^>]*>▲/);
   assert.match(out, /data-act="tab-tile-row-down" data-tab="own1" data-val="ent:switch\.ogrod_1"[^>]*>▼/);
-  assert.match(out, /data-act="tab-tile-hide" data-tab="own1" data-val="ent:switch\.ogrod_1"/);
+  assert.match(out, /data-act="tile-pick" data-tab="own1" data-val="ent:switch\.ogrod_1"/);
 
   // Ruch pionowy (step = 2) i usuwanie zapisują się w own.own1.tiles
   const grp = ['ent:switch.ogrod_1', 'ent:switch.ogrod_2', 'ent:switch.ogrod_3', 'ent:switch.ogrod_4'];
@@ -526,7 +513,7 @@ test('Energia „Dostosuj”: kafelek „Woda dziś” (eng:water_stats) wspiera
   assert.match(out, /data-act="tab-tile-down" data-tab="energy" data-val="eng:water_stats"[^>]*>▶/);
   assert.match(out, /data-act="tab-tile-row-up" data-tab="energy" data-val="eng:water_stats"[^>]*>▲/);
   assert.match(out, /data-act="tab-tile-row-down" data-tab="energy" data-val="eng:water_stats"[^>]*>▼/);
-  assert.match(out, /data-act="tab-tile-hide" data-tab="energy" data-val="eng:water_stats"/);
+  assert.match(out, /data-act="tile-pick" data-tab="energy" data-val="eng:water_stats"/);
 
   // Przesunięcie poziome (◀) i pionowe (▲, step = 2)
   const grp = ['eng:el_today', 'eng:gas_stats', 'eng:water_stats'];
@@ -540,12 +527,12 @@ test('Energia „Dostosuj”: kafelek „Woda dziś” (eng:water_stats) wspiera
   // Ukrywanie i przywracanie kafelka „Woda dziś”
   c.editTabTile('energy', 'hide', 'eng:water_stats');
   c.renderEnergy(m.rows);
-  assert.doesNotMatch(html['#energy-body'], /data-act="tab-tile-hide" data-tab="energy" data-val="eng:water_stats"/);
+  assert.doesNotMatch(html['#energy-body'], /data-act="tile-pick" data-tab="energy" data-val="eng:water_stats"/);
   assert.match(html['#energy-body'], /data-act="tab-tile-show" data-tab="energy" data-val="eng:water_stats"/);
 
   c.editTabTile('energy', 'show', 'eng:water_stats');
   c.renderEnergy(m.rows);
-  assert.match(html['#energy-body'], /data-act="tab-tile-hide" data-tab="energy" data-val="eng:water_stats"/);
+  assert.match(html['#energy-body'], /data-act="tile-pick" data-tab="energy" data-val="eng:water_stats"/);
 });
 
 test('#145: floor order is local to Rooms, preserves YAML and appends new floors', () => {
@@ -755,7 +742,7 @@ test('Dom „Dostosuj”: całą sekcję Pokoje można ukryć i przywrócić (ho
 
   c.tabEdit = 'home';
   c.render();
-  assert.match(html['#home-rooms-sec'], /data-act="tab-tile-hide" data-tab="home" data-val="home:rooms"/);
+  assert.match(html['#home-rooms-sec'], /data-act="tile-pick" data-tab="home" data-val="home:rooms"/);
   // jeden blok w grupie: bez wyszarzonych ▲ ▼
   assert.doesNotMatch(html['#home-rooms-sec'], /tab-tile-(up|down)/);
   c.editTabTile('home', 'hide', 'home:rooms');
@@ -822,7 +809,7 @@ test('#197: Ochrona „Dostosuj”: kamery z ◀ ▶ / ▲ ▼, zapis kolejnośc
   const cams = html['#security-cams'];
   assert.match(cams, /data-act="tab-tile-up" data-tab="security" data-val="cam:camera\.doorbell"[^>]*>◀/);
   assert.match(cams, /data-act="tab-tile-row-up" data-tab="security" data-val="cam:camera\.doorbell"/);
-  assert.match(cams, /data-act="tab-tile-hide" data-tab="security" data-val="cam:camera\.garden"/);
+  assert.match(cams, /data-act="tile-pick" data-tab="security" data-val="cam:camera\.garden"/);
   const keys = ['cam:camera.front','cam:camera.garden','cam:camera.doorbell'];
   c.editTabTile('security', 'up', 'cam:camera.doorbell', keys, 2);
   assert.deepEqual(plain(c.tabCustom('security').order), ['cam:camera.doorbell','cam:camera.garden','cam:camera.front']);
@@ -887,7 +874,7 @@ test('#200: Dom: po ukryciu wszystkich kafelków „Teraz” sekcja z trybikiem 
 });
 
 test('#166: Pokój „Dostosuj”: wirtualne urządzenia z ◀ ▶, ukrywaniem i przywracaniem', () => {
-  const {AuraDomu, location} = loadCard(), c = new AuraDomu();
+  const {AuraDomu, location} = loadCard(), c = withTileTools(new AuraDomu());
   location.pathname = '/aura-domu/dom';
   Object.defineProperty(c, 'isConnected', {value:true});
   c.config = {};
@@ -911,7 +898,7 @@ test('#166: Pokój „Dostosuj”: wirtualne urządzenia z ◀ ▶, ukrywaniem i
   c.editMode = true;
   const body = render();
   assert.match(body, new RegExp(`data-act="tab-tile-down" data-tab="room:garden" data-val="${a}"[^>]*>▶`));
-  assert.match(body, new RegExp(`data-act="tab-tile-hide" data-tab="room:garden" data-val="${b}"`));
+  assert.match(body, new RegExp(`data-act="tile-pick" data-tab="room:garden" data-val="${b}"`));
   c.editTabTile('room:garden', 'down', a, [a, b], 1);
   c.editMode = false;
   assert.deepEqual(order(), ['Tablets','Pool']);
@@ -938,7 +925,7 @@ test('#211: Dom „Dostosuj”: karta „Kalendarz: miesiąc” na pełną szero
   const html = c.overview(m.rows, m.rooms);
   assert.equal(monthLoads, 1);
   assert.match(html, /tile-edit-item wide[^>]*>[\s\S]*?cal-month-card/);
-  assert.match(html, /data-act="tab-tile-hide" data-tab="home" data-val="calendar_month"/);
+  assert.match(html, /data-act="tile-pick" data-tab="home" data-val="calendar_month"/);
   assert.match(html, /data-act="tab-tile-up" data-tab="home" data-val="calendar_month"/);
   const keys = [...html.matchAll(/data-act="tab-tile-up"[^>]*data-val="([^"]+)"/g)].map(x => x[1]);
   const i = keys.indexOf('calendar_month');
@@ -969,7 +956,7 @@ test('Dom „Dostosuj”: kafelek Wczoraj można pokazać, przesunąć i ukryć 
   c.editTabTile('home', 'show', 'yesterday');
   const html = c.overview(m.rows, m.rooms);
   assert.match(html, /data-card="yesterday"/);
-  assert.match(html, /data-act="tab-tile-hide" data-tab="home" data-val="yesterday"/);
+  assert.match(html, /data-act="tile-pick" data-tab="home" data-val="yesterday"/);
   const keys = [...html.matchAll(/data-act="tab-tile-up"[^>]*data-val="([^"]+)"/g)].map(x => x[1]);
   const i = keys.indexOf('yesterday');
   assert.ok(i > 0);
@@ -998,7 +985,7 @@ test('#189 pkt 2: Ochrona „Dostosuj” obejmuje sekcję Dzisiejszy ruch z kame
   c.renderSecurity();
   const secHtml = out['#security-body'] + out['#security-rest'];
   assert.match(secHtml, /data-act="sec-toggle" data-val="motion_today"/);
-  assert.match(secHtml, /data-act="sec-up" data-val="motion_today"/);
+  assert.match(secHtml, /data-act="section-up" data-val="motion_today"/);
   const secBtn = (act, val) => ({dataset:{act, val}, closest: sel => sel === 'button' ? {dataset:{act, val}} : null});
   c.click({target:secBtn('sec-toggle', 'motion_today'), preventDefault(){}, stopPropagation(){}});
   c.renderSecurity();

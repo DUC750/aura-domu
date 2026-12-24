@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cardWith, loadCard} from './harness.mjs';
+import {cardWith, loadCard, withTileTools} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
 test('Sport: kolejne renderFootball w odliczaniu PRE nie przebudowuje #football-body (logo nie skacze)', () => {
@@ -82,6 +82,7 @@ test('#350: kafelek-link do innego pulpitu HA działa na zakładce Ogrzewanie z 
   c.applyLang();
   c.queue = c.toast = ()=>{};
   c.$ = ()=>null;
+  withTileTools(c);
   c.ui.page = 'heating';
   c.tabEdit = 'heating';
   const res = c.editSpecialTile('heating', 'add', null, {

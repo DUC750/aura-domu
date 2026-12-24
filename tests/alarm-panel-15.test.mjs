@@ -136,7 +136,8 @@ test('#15: brak centrali = brak sekcji; sekcja jest w „Dostosuj” (ukryj, str
   c.secEdit = true;
   const all = render();
   assert.match(all, /data-act="sec-toggle" data-val="alarm"/);
-  assert.match(all, /data-act="sec-down" data-val="alarm"/);
+  // the only section has nothing to swap places with
+  assert.doesNotMatch(all, /data-act="section-down"/);
   c.editSec('sec-toggle', 'alarm');
   c.secEdit = false;
   assert.doesNotMatch(render(), /data-sec="alarm"/);

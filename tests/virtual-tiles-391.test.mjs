@@ -139,12 +139,19 @@ test('own tab with headers: virtual devices move between groups and a deleted on
 test('Customise: a virtual tile has "Edit" for the administrator instead of chips, on own and built-in tabs', () => {
   const {c, body} = ownCard({add:[KA]});
   c.tabEdit = 'own1';
+  // the tools of a tile stand in the bar of the picked tile
+  c.picked = {tab:'own1',key:`ent:${KA}`};
   c.canManageVirtual = () => false;
-  assert.doesNotMatch(body(), new RegExp(`data-id="${KA}"|virtual-edit`));
+  body();
+  assert.match(c.pickedTools, /tab-tile-hide/);
+  assert.doesNotMatch(c.pickedTools, new RegExp(`data-id="${KA}"|virtual-edit|tab-tile-swap`));
   c.canManageVirtual = () => true;
-  assert.match(body(), new RegExp(`data-act="virtual-edit" data-val="${A}"`));
+  body();
+  assert.match(c.pickedTools, new RegExp(`data-act="virtual-edit" data-val="${A}"`));
   add(c, 'energy', KB);
-  assert.match(c.tabExtraBlock('energy', true), new RegExp(`data-act="virtual-edit" data-val="${B}"`));
+  c.picked = {tab:'energy',key:`ent:${KB}`};
+  c.tabExtraBlock('energy', true);
+  assert.match(c.pickedTools, new RegExp(`data-act="virtual-edit" data-val="${B}"`));
 });
 
 test('own tab: no "empty tab" message while the virtual devices are still loading', () => {

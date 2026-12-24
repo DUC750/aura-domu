@@ -54,3 +54,10 @@ export function cardWith(hass, config = {}, options) {
   card.applyLang();
   return card;
 }
+
+// The actions of a tile sit in the bar at the bottom once it is picked. This shows them for every tile at once.
+export function withTileTools(card) {
+  const wrap = card.wrapEditableTile;
+  card.wrapEditableTile = (...args) => wrap.apply(card,args) + card.tileTools(...args);
+  return card;
+}

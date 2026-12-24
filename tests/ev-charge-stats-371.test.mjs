@@ -69,6 +69,6 @@ test('an entry without a car battery (shared wallbox) is labelled as a charger, 
   c.tabEdit = 'energy';
   c.ui.page = 'energy';
   c.renderEnergy(c.getModel().rows);
-  assert.match(h['#energy-body'], /data-act="tab-tile-hide" data-tab="energy" data-val="ev:charger:sensor\.car_charge_energy"/);
-  assert.match(h['#energy-body'], /data-act="tab-tile-hide" data-tab="energy" data-val="ev:sensor\.car_battery_level"/);
+  assert.match(h['#energy-body'], /data-act="tile-pick" data-tab="energy" data-val="ev:charger:sensor\.car_charge_energy"/);
+  assert.match(h['#energy-body'], /data-act="tile-pick" data-tab="energy" data-val="ev:sensor\.car_battery_level"/);
 });

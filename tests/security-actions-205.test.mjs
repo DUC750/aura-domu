@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {setTimeout as delay} from 'node:timers/promises';
-import {cardWith} from './harness.mjs';
+import {cardWith, withTileTools} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
 const helper = 'input_button.request';
@@ -18,7 +18,7 @@ const setup = (config = {}, rows = entities) => {
   const hass = makeHass({entities:rows,language:'en'});
   const calls = [], toasts = [];
   hass.callService = async (...args) => { calls.push(args); };
-  const card = cardWith(hass,config);
+  const card = withTileTools(cardWith(hass,config));
   card.idleDelay = () => 1;
   card.queue = () => {};
   card.toast = msg => toasts.push(msg);

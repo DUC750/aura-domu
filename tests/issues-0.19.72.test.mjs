@@ -76,7 +76,7 @@ test('#291: second station block can be hidden and moved from the gear (wx:air2)
   c.setPrefs(q=>{ q.ui.air_station2 = 'gios1'; });
   c.tabEdit = 'weather';
   c.renderWeather();
-  assert.match(html['#weather-body'] || '', /data-act="tab-tile-hide" data-tab="weather" data-val="wx:air2"/);
+  assert.match(html['#weather-body'] || '', /data-act="tile-pick" data-tab="weather" data-val="wx:air2"/);
   assert.match(html['#weather-body'], /class="air-stations"/);
   assert.equal((html['#weather-body'].match(/<\/svg>Jakość powietrza<\/h2>/g) || []).length, 1);
   assert.match(html['#weather-body'], /<span>InPost Air Leśnica<\/span>/);

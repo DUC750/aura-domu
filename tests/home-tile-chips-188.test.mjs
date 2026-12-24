@@ -1,7 +1,7 @@
 // #188: dodatkowe chipy innych encji na kafelkach dodanych w „Dostosuj” (np. opóźnienie obok najbliższego odjazdu)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cardWith} from './harness.mjs';
+import {cardWith, withTileTools} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
 const plain = v => JSON.parse(JSON.stringify(v));
@@ -13,7 +13,7 @@ const setup = () => {
     {id:'sensor.offline', name:'Offline', state:'unavailable'},
     {id:'light.salon', name:'Lampa', state:'on'},
   ]});
-  const c = cardWith(hass, {});
+  const c = withTileTools(cardWith(hass, {}));
   c.queue = () => {};
   const html = {};
   c.setHTML = (k, v) => { html[k] = v; };
@@ -82,7 +82,7 @@ test('#188: „Dostosuj” Domu: dodany kafelek ma przycisk „Chipy” obok str
   const item = visible.find(x => x.key === 'ent:sensor.next_departure');
   const out = c.wrapEditableTile('home', item, 0, 1, [item.key]);
   assert.match(out, /data-act="edit" data-id="sensor\.next_departure"[^>]*>[\s\S]*Chipy/);
-  assert.match(out, /data-act="tab-tile-hide" data-tab="home" data-val="ent:sensor\.next_departure"/);
+  assert.match(out, /data-act="tile-pick" data-tab="home" data-val="ent:sensor\.next_departure"/);
   // wbudowane kafelki nie dostają przycisku
   const own = c.wrapEditableTile('home', {key:'lights', label:'Światła', html:'<article class="tile"></article>', on:true}, 0, 1, ['lights']);
   assert.doesNotMatch(own, /Chipy/);
