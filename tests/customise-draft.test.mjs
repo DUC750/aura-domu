@@ -1,5 +1,6 @@
 // Customise on Home: draft, undo, conflict between two devices and changes waiting for a connection.
 import test from 'node:test';
+import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {cardWith,loadCard} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
@@ -205,4 +206,14 @@ test('Customise: a new tab made while another page is edited belongs to the acco
   c.tabEdit = null; c.ui.page = 'home';
   assert.equal(c.ownTabs(true).own1?.name,'New');
   clearTimeout(c.prefsTimer);
+});
+test('A notice closed while Home is edited stays closed after Cancel, the layout does not',async()=>{
+  const ha = fakeHA(), card = device(ha); await tick(10);
+  card.edit(); card.place('security','lights'); card.dismissNotice('battery:x');
+  assert.equal(card.keys()[0],'security'); assert.equal(card.activeDraft().undo.length,1,'closing a notice is no step of the layout');
+  card.closeDraft(); await settle(card);
+  assert.deepEqual(plain(ha.value.ui.notice_seen),['battery:x']); assert.equal(order(ha),undefined);
+});
+test('The bar of a draft is not covered by the room list',()=>{
+  assert.match(fs.readFileSync(new URL('../src/aura-domu.js',import.meta.url),'utf8'),/\.aura:has\(#draft-slot:not\(:empty\)\) \.room-strip\{position:static\}/);
 });

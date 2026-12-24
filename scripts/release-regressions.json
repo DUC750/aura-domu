@@ -736,6 +736,12 @@
     "0.19.110 camera sound (#413)": [
       "camera-sound-413.test.mjs",
       "camera-live-player-405.test.mjs"
+    ],
+    "0.19.111 editing a page by dragging tiles (PR 420)": [
+      "customise-draft.test.mjs",
+      "customise-bar.test.mjs",
+      "tab-customise.test.mjs",
+      "heating-rooms.test.mjs"
     ]
   },
   "translationKeys": [

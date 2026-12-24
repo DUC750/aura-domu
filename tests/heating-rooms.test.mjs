@@ -901,3 +901,15 @@ test('#393: krótkie nazwy dni mieszczą się na przyciskach w każdym języku',
     for (const n of names) assert.ok(n && n.length <= 5, `${lang}: ${n}`);
   }
 });
+
+test('Heating plan: a thermostat added while the page is customised is not undone by Cancel (#396)', async () => {
+  const {c, api} = await savedPlan();
+  c.queue = () => {}; c.ui.page = 'heating'; c.tabEdit = 'heating'; c.openDraft('heating');
+  moreRooms(c); await c.hpSync();
+  assert.equal(api.length, 1);
+  assert.equal(c.activeDraft().changes.size, 0, 'what is already in HA is not part of the draft');
+  c.closeDraft();
+  c.hpSynced = null; await c.hpSync();
+  assert.equal(c.hpSyncNote, ''); assert.equal(api.length, 1);
+  clearTimeout(c.prefsTimer);
+});

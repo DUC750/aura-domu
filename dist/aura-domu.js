@@ -898,6 +898,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .tile-edit-item[data-drop=column-before]::after{left:-9px}.tile-edit-item[data-drop=column-after]::after{right:-9px}
 .tile-edit-item[data-drop=row-before]::after{top:-9px}.tile-edit-item[data-drop=row-after]::after{bottom:-9px}
 #draft-slot:empty{display:none}
+.aura:has(#draft-slot:not(:empty)) .room-strip{position:static}
 #draft-slot{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:4;margin:16px 0 0}
 .draft-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border-radius:16px;background:var(--base);box-shadow:var(--raised)}
 .draft-bar p{flex:1 1 180px;margin:0;font-size:13px}
@@ -11377,7 +11378,7 @@ class AuraDomu extends HTMLElement {
       void this.call(`notice:${key}`,'persistent_notification','dismiss',{notification_id:id},'Nie udało się usunąć komunikatu.');
       return;
     }
-    this.setPrefs(q=>{ q.ui.notice_seen = [...strList(q.ui.notice_seen).filter(k=>k !== key),key].slice(-40); });
+    this.setPrefs(q=>{ q.ui.notice_seen = [...strList(q.ui.notice_seen).filter(k=>k !== key),key].slice(-40); },false,true);
   }
   // #199: „Wyczyść wszystkie” przy co najmniej 2 komunikatach z ×; pierwsze stuknięcie uzbraja (5 s), drugie czyści
   noticeDismissKeys(list) { return (Array.isArray(list) ? list : []).filter(n=>n?.dismiss).map(n=>typeof n.dismiss === 'string' ? n.dismiss : n.key); }
@@ -11392,7 +11393,7 @@ class AuraDomu extends HTMLElement {
     if (!keys.length) return;
     const own = keys.filter(k=>!k.startsWith('ha:'));
     for (const k of keys) if (k.startsWith('ha:')) this.dismissNotice(k);
-    if (own.length) this.setPrefs(q=>{ const set = new Set(own); q.ui.notice_seen = [...strList(q.ui.notice_seen).filter(k=>!set.has(k)),...own].slice(-Math.max(40,own.length)); });
+    if (own.length) this.setPrefs(q=>{ const set = new Set(own); q.ui.notice_seen = [...strList(q.ui.notice_seen).filter(k=>!set.has(k)),...own].slice(-Math.max(40,own.length)); },false,true);
     this.toast(T('Wyczyszczono komunikaty: {n}',{n:keys.length}));
   }
   noticeList(rows) {
@@ -18817,7 +18818,7 @@ class AuraDomu extends HTMLElement {
       this.setPrefs(p=>{
         p.rooms['@heatplan'] = {...plan,ids:this.hpSig(groups),fp};
         for (const r of rooms) { const k = this.hpKey(r.id); if (map.has(r.id)) p.rooms[k] = map.get(r.id); else delete p.rooms[k]; }
-      });
+      },false,true);
       this.hpDraft = null; this.hpBusy = false; this.hpSyncNote = ''; this.hpSynced = null; this.hpLooked = ''; this.hpFound = null; this.hpForeign = false;
       this.$('.aura-dialog')?.close?.();
       this.toast(T(left ? 'Plan zapisany, ale w Home Assistant został zbędny Harmonogram pokoju.' : 'Plan ogrzewania zapisany'));
@@ -18841,7 +18842,7 @@ class AuraDomu extends HTMLElement {
       this.toast(T('Nie udało się usunąć planu w Home Assistant.'));
       return;
     }
-    this.setPrefs(p=>{ delete p.rooms['@heatplan']; for (const k of Object.keys(p.rooms)) if (k.startsWith('@hp:')) delete p.rooms[k]; });
+    this.setPrefs(p=>{ delete p.rooms['@heatplan']; for (const k of Object.keys(p.rooms)) if (k.startsWith('@hp:')) delete p.rooms[k]; },false,true);
     this.hpDraft = null; this.hpBusy = false; this.hpSyncNote = ''; this.hpSynced = null; this.hpLooked = ''; this.hpFound = null; this.hpForeign = false;
     this.$('.aura-dialog')?.close?.();
     this.toast(T('Plan ogrzewania usunięty'));
@@ -18864,7 +18865,7 @@ class AuraDomu extends HTMLElement {
         const fp = same ? this.hpPrint(cur) : await this.hpWrite(cfg);
         this.hpSyncNote = '';
         if (stale()) { this.hpSynced = null; return; }
-        this.setPrefs(p=>{ p.rooms['@heatplan'] = {...this.hpPrefs(),ids:sig,fp}; });
+        this.setPrefs(p=>{ p.rooms['@heatplan'] = {...this.hpPrefs(),ids:sig,fp}; },false,true);
       }
     } catch { this.hpSyncNote = 'failed'; }
     this.queue();
@@ -20420,6 +20421,7 @@ class AuraDomu extends HTMLElement {
     return d.view;
   }
   // zmiana ustawień użytkownika: od razu w karcie i w przeglądarce, do HA z krótkim opóźnieniem (seria kliknięć = jeden zapis)
+  // direct: not part of a page layout (closed notices, the heating plan already written to HA), so Cancel must not undo it
   setPrefs(change,replace = false,direct = false) {
     const store = this.ensureStore();
     const draft = !replace && !direct && this.activeDraft(), before = draft ? this.layoutUser() : store.user;
