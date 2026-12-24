@@ -742,6 +742,9 @@
       "customise-bar.test.mjs",
       "tab-customise.test.mjs",
       "heating-rooms.test.mjs"
+    ],
+    "0.19.111 camera picture on the full screen (PR 421)": [
+      "camera-fullscreen.test.mjs"
     ]
   },
   "translationKeys": [

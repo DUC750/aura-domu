@@ -1981,6 +1981,8 @@
     "Obraz na żywo z odtwarzacza Home Assistant": "Imagen en directo del reproductor de Home Assistant",
     "Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.": "Actívalo si la ventana de la cámara muestra la última grabación en lugar de la imagen en directo. Automático: solo cámaras Arlo.",
     "Łączę z kamerą…": "Conectando con la cámara…",
+    "Pokaż na pełnym ekranie": "Ver en pantalla completa",
+    "Zamknij pełny ekran": "Cerrar pantalla completa",
     "Włącz dźwięk kamery": "Activar el sonido de la cámara",
     "Wycisz kamerę": "Silenciar la cámara",
     "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "El sonido de la cámara también funciona solo con este reproductor."

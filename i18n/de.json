@@ -1981,6 +1981,8 @@
     "Obraz na żywo z odtwarzacza Home Assistant": "Live-Bild aus dem Home-Assistant-Player",
     "Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.": "Einschalten, wenn das Kamerafenster die letzte Aufnahme statt des Live-Bilds zeigt. Automatisch: nur Arlo-Kameras.",
     "Łączę z kamerą…": "Verbindung zur Kamera…",
+    "Pokaż na pełnym ekranie": "Im Vollbild anzeigen",
+    "Zamknij pełny ekran": "Vollbild schließen",
     "Włącz dźwięk kamery": "Kameraton einschalten",
     "Wycisz kamerę": "Kamera stummschalten",
     "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Auch der Kameraton funktioniert nur mit diesem Player."
