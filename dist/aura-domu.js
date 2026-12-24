@@ -1211,6 +1211,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media(max-width:730px){.label .compass{width:34px;height:34px;margin:-5px 0 -5px auto}}
 .compass .needle{fill:var(--hot);stroke:none;transform-origin:26px 26px;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
 .hours{overflow-x:auto;padding:2px 3px 14px;scrollbar-width:thin}
+.hours:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .hours-track{position:relative}
 .temp-curve{display:block;height:64px;overflow:visible}
 .temp-curve .line{fill:none;stroke:var(--hot);stroke-width:1.8;stroke-linecap:round}
@@ -2408,6 +2409,8 @@ const EN = {
   'Nieobsługiwana lub uszkodzona kopia wspólnego pulpitu.':'The shared dashboard backup is unsupported or damaged.',
   'Nie udało się zapisać pliku.':'Could not save the file.',
   'Anuluj':'Cancel',
+  'Konflikt ustawień konta. Przenoszenie przerwane. Sprawdź ustawienia.':'Account settings conflict. Transfer stopped. Check your settings.',
+  'Przenieś stare ustawienia':'Transfer old settings','Czy te stare ustawienia należą do Ciebie? Przenieść je na to konto?':'Are these old settings yours? Transfer them to this account?',
   'Kopia ustawień':'Copy as text','Zapisz jako plik':'Save as file','Wczytaj z pliku':'Restore from file','Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.':'Home Assistant backups (Settings → System → Backups) include these settings too, so automatic HA backups protect them with no extra setup.','Kopie zapasowe HA':'HA backups','Zapisano plik z kopią ustawień.':'Settings backup file saved.','Nie udało się zapisać pliku. Użyj „Kopia ustawień”.':'Could not save the file. Use “Copy as text”.','Nie udało się odczytać pliku.':'Could not read the file.','Wczytaj kopię':'Restore from text','Wklej kopię ustawień':'Paste the settings backup','Wczytaj':'Restore','Skopiowano kopię ustawień do schowka':'Settings backup copied to the clipboard',
   'To nie jest kopia ustawień Aura domu.':'This is not an Aura domu settings backup.','Ustawienia wczytane.':'Settings restored.','Nie udało się zapisać ustawień w Home Assistant. Zostały w tej przeglądarce.':'Could not save settings to Home Assistant. They are kept in this browser.',
   'Przeglądarka nie pozwala na schowek. Zaznacz tekst poniżej i skopiuj ręcznie.':'The browser blocks the clipboard. Select the text below and copy it manually.',
@@ -2628,7 +2631,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-f1d36e3f21b61651.json","checksum":"f1d36e3f21b61651dacfdbbb4931f9683f474286b5f8846ed567ebe1f3f4fe2b"},{"code":"cs","name":"Čeština","filename":"language-cs-9c399daf8e86ccfd.json","checksum":"9c399daf8e86ccfda06771affe779d29337a5b76529919bcf0ee49bd265f0bc3"},{"code":"da","name":"Dansk","filename":"language-da-6f3dcc7b468a7ac4.json","checksum":"6f3dcc7b468a7ac4ca9d8eb358fabc9ed02acae4a6a93fe43e504b74d16cd3ba"},{"code":"de","name":"Deutsch","filename":"language-de-2c5e7c0da261f0d3.json","checksum":"2c5e7c0da261f0d3c65ae1793a22dbb0acaa5d3df969c5c2946faa2feffcdc09"},{"code":"el","name":"Ελληνικά","filename":"language-el-f5dbd97ea4fbe060.json","checksum":"f5dbd97ea4fbe0607d1adc25a00c48189fcee7be61b65a0979c4a53eeaac013f"},{"code":"es","name":"Español","filename":"language-es-92b81170a534aaef.json","checksum":"92b81170a534aaef2cda8895464f3a14e34443d17a0456216dd1751c9a36775e"},{"code":"fr","name":"Français","filename":"language-fr-0733814b6e8deaf7.json","checksum":"0733814b6e8deaf72fea2f5588881ac131116eb0d1eabb5412f9aa82167e561f"},{"code":"hu","name":"Magyar","filename":"language-hu-390f07b706d22bdb.json","checksum":"390f07b706d22bdba9b65e8c497a06e5156f990289e1d92ad571db1e3c6cc907"},{"code":"it","name":"Italiano","filename":"language-it-d838244ff9d1eb6a.json","checksum":"d838244ff9d1eb6ad69391a5256524c79aef87d7693192fb0c9b1691ddd4842d"},{"code":"nl","name":"Nederlands","filename":"language-nl-c6fd1490fd71b2da.json","checksum":"c6fd1490fd71b2da81dea850440fff20bd2ff9e200da798c36316ae0c6d2ea85"},{"code":"pt","name":"Português","filename":"language-pt-b7da5b703e50d18c.json","checksum":"b7da5b703e50d18c24ab09a5ed5e7b4612509736e551dc7e7e095696a6629523"},{"code":"ro","name":"Română","filename":"language-ro-091e0096dfaa9d05.json","checksum":"091e0096dfaa9d054afad7f3b60f5189d55b5554d90c31cd5e113a9bb0071e8d"},{"code":"ru","name":"Русский","filename":"language-ru-e178d2f7b2c664f4.json","checksum":"e178d2f7b2c664f4333e32fe55f05cd89ef75f1bde6927ccd7aa47c8d4ecfe76"},{"code":"sk","name":"Slovenčina","filename":"language-sk-0d13a09ef77c61dc.json","checksum":"0d13a09ef77c61dc17232189fae8e02db14644d5ecdbe104745e9736d9382d55"},{"code":"sv","name":"Svenska","filename":"language-sv-61bfd1a8f03a3ad4.json","checksum":"61bfd1a8f03a3ad4d50cd027cf98ecb91378b89f8a38c6c94611b9a1514b9f71"},{"code":"th","name":"ไทย","filename":"language-th-0121f964d49676dc.json","checksum":"0121f964d49676dc2e9004b7e25f6cf8ba1ad5391326f03d6912261af42f3e4a"},{"code":"uk","name":"Українська","filename":"language-uk-925cf168d96cd983.json","checksum":"925cf168d96cd98336ead460bf67439243032171d6b82b6b29b5d96a3cae8a1e"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-c43a81148d53bded.json","checksum":"c43a81148d53bded99dd788ead493927ca916e1648f774c062b80c3278752e72"},{"code":"cs","name":"Čeština","filename":"language-cs-98a73920197c0ee1.json","checksum":"98a73920197c0ee1146ea5b84f9999fc7f55c6ce203230bf10c7c0104560ab6e"},{"code":"da","name":"Dansk","filename":"language-da-4c352f0a9f6a84bc.json","checksum":"4c352f0a9f6a84bc54f5a9c08aa97d6d125815162c59dd3056b66ea8fbbcc9df"},{"code":"de","name":"Deutsch","filename":"language-de-918c38bd0c54373c.json","checksum":"918c38bd0c54373c531ac99740fbb202b48b6fdf11e76cc4319e85fc151f304f"},{"code":"el","name":"Ελληνικά","filename":"language-el-f795a08b7d73b2b4.json","checksum":"f795a08b7d73b2b4231a4e92c6e7b1831b065752af9272f973516872344ae089"},{"code":"es","name":"Español","filename":"language-es-eaa50c5e6d30eb57.json","checksum":"eaa50c5e6d30eb57bf330015c9f79dce4df462a38a7bcd6f81eeca096d3f99e4"},{"code":"fr","name":"Français","filename":"language-fr-8f4eb32d482a1386.json","checksum":"8f4eb32d482a1386930163d6831ca6bf796e90512efb8c03501c25ec4dff8831"},{"code":"hu","name":"Magyar","filename":"language-hu-24d35239c256341e.json","checksum":"24d35239c256341e016334ccc1079d428cfec5aed3cb0b4b3c86f13ccb9ce10b"},{"code":"it","name":"Italiano","filename":"language-it-372cb19122b9ca5f.json","checksum":"372cb19122b9ca5faffe5cff793ab59e1bcce594ec59fbfc4d6f410b87bec0eb"},{"code":"nl","name":"Nederlands","filename":"language-nl-8d236a9d542a6a7a.json","checksum":"8d236a9d542a6a7a1aea5da6069ed87e0875f2c16ee53d9cdf6cc05a516c999e"},{"code":"pt","name":"Português","filename":"language-pt-e1f27700b28a851c.json","checksum":"e1f27700b28a851c29adc21f3e1905a6d72f074506fa2446c5595af581d03309"},{"code":"ro","name":"Română","filename":"language-ro-38a07d9f659ce560.json","checksum":"38a07d9f659ce560674d88306b51bc2aad70daa8a5d38c8bd9188d55e001d0a7"},{"code":"ru","name":"Русский","filename":"language-ru-dc066bb0cd0bf64f.json","checksum":"dc066bb0cd0bf64fc41b17eb477f2dbc5dedd7128573c64cce354dca56e6e96b"},{"code":"sk","name":"Slovenčina","filename":"language-sk-762084be4f2446fb.json","checksum":"762084be4f2446fb1ead46a3294e47545f73222a3d651c86f2e14fd067557d31"},{"code":"sv","name":"Svenska","filename":"language-sv-3f2ff5783250494e.json","checksum":"3f2ff5783250494e997a75f19f73d85d145c2d703c3ac8f068d5934a71b065a4"},{"code":"th","name":"ไทย","filename":"language-th-e34f32280d3c92c0.json","checksum":"e34f32280d3c92c0bb7ba6768cd0f2bc1245d513297df76e198921090dd2f94d"},{"code":"uk","name":"Українська","filename":"language-uk-6e04814499775a12.json","checksum":"6e04814499775a12efdc207df33264519d784c8c4e7881b93f452af3f291d6be"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -7197,6 +7200,19 @@ class AuraDomu extends HTMLElement {
     if (key) restored = [...container.querySelectorAll('[data-id]')].find(el => el.dataset.id === key && el.dataset.act === focus.dataset.act && el.dataset.step === focus.dataset.step && el.dataset.ring === focus.dataset.ring);
     else if (act) restored = [...container.querySelectorAll('[data-act]')].find(el => el.dataset.act === act && el.dataset.val === val && el.dataset.mode === focus.dataset.mode && el.dataset.tab === focus.dataset.tab);
     if (restored?.disabled && typeof act === 'string' && act.startsWith('tab-tile-')) restored = restored.closest('.tile-edit-bar')?.querySelector('button:not([disabled])') || null;
+    if (selector === '#draft-slot') {
+      if (restored?.disabled && (act === 'draft-undo' || act === 'draft-redo')) {
+        const other = act === 'draft-undo' ? 'draft-redo' : 'draft-undo';
+        restored = container.querySelector(`[data-act="${other}"]:not(:disabled)`);
+      }
+      if (!restored && ['draft-done','draft-cancel','draft-mine'].includes(act) && !this.editScope()) {
+        const page = this.ui.page;
+        restored = this.$(page === 'home' ? '#home [data-act="tab-edit"]' :
+          page === 'room' ? '.room-banner [data-act="edit-mode"]' :
+          page === 'security' ? '#security [data-act="sec-edit"]' :
+          `[data-act="hero-tools"][data-val="${page}"]`);
+      }
+    }
     restored?.focus?.({preventScroll:true});
     this.restoreScrollPositions(scrollBoxes);
   }
@@ -17061,7 +17077,7 @@ class AuraDomu extends HTMLElement {
     const res = x => this.fbOutcome(x);
     const form = hist.length ? tile('chart',T('Ostatnie mecze – {n}',{n:m.team.name}),'',spoil ? muted('Wyniki ukryte, bo tryb bez spoilerów jest włączony.')
       : `<div class="fb-form">${hist.slice(0,5).map(x=>`<div class="${res(x)}"><b>${T({w:'W',d:'R',l:'P'}[res(x)] || '–')}</b><small>${escapeHTML(this.fbScore(x,'–'))}</small></div>`).join('')}</div>`) : '';
-    const fixtures = fx.length ? tile('ball',T('Terminarz'),T('następne {n}',{n:fx.length}),fx.map(x=>`<div class="fb-fix"><small>${escapeHTML(this.f1DayShort(x.t))}</small>${this.fbCrest({name:x.opp,abbr:x.abbr || abbrOf(x.opp)},26)}<span>${escapeHTML(x.opp)}</span><span class="fb-where" title="${escapeHTML(T(x.home ? 'u siebie' : 'na wyjeździe'))}" aria-label="${escapeHTML(T(x.home ? 'u siebie' : 'na wyjeździe'))}">${icon(x.home ? 'home' : 'plane')}</span></div>`).join('')) : '';
+    const fixtures = fx.length ? tile('ball',T('Terminarz'),T('następne {n}',{n:fx.length}),fx.map(x=>`<div class="fb-fix"><small>${escapeHTML(this.f1DayShort(x.t))}</small>${this.fbCrest({name:x.opp,abbr:x.abbr || abbrOf(x.opp)},26)}<span>${escapeHTML(x.opp)}</span><span class="fb-where" title="${escapeHTML(T(x.home ? 'u siebie' : 'na wyjeździe'))}" role="img" aria-label="${escapeHTML(T(x.home ? 'u siebie' : 'na wyjeździe'))}">${icon(x.home ? 'home' : 'plane')}</span></div>`).join('')) : '';
     // na żywo: informacje z wpisu sportu (np. NFL: akcja i piłka, MLB: auty i bazy); bez spoilerów ukryte
     const facts = live && !spoil ? this.sportLive(row) : [];
     const liveTile = facts.length ? tile('play',T('Na żywo'),m.clock,`<div class="fb-facts">${facts.map(([k,v])=>`<div class="fb-fix fb-fact"><small>${escapeHTML(k)}</small><span>${escapeHTML(v)}</span></div>`).join('')}</div>`,'wide') : '';
@@ -18306,7 +18322,7 @@ class AuraDomu extends HTMLElement {
       const pts = temps.map((t,i)=>[i * step + 37,52 - (t - min) / span * 40]);
       const d = pts.map(([x,y],i)=>`${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
       const fmt = dtf(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:tz});
-      hours = `<div class="hours"><div class="hours-track" style="width:${hourly.length * step - 10}px"><svg class="temp-curve" width="${hourly.length * step - 10}" viewBox="0 0 ${hourly.length * step - 10} 64"><path class="line" d="${d}"/>${pts.map(([x,y])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6"/>`).join('')}</svg>
+      hours = `<div class="hours" role="region" tabindex="0" aria-label="${escapeHTML(T('Najbliższe godziny'))}"><div class="hours-track" style="width:${hourly.length * step - 10}px"><svg class="temp-curve" width="${hourly.length * step - 10}" viewBox="0 0 ${hourly.length * step - 10} 64"><path class="line" d="${d}"/>${pts.map(([x,y])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6"/>`).join('')}</svg>
         <div class="hour-row">${hourly.map((h,i)=>`<div class="hour${i === 0 ? ' now' : ''}"><time>${i === 0 ? T('Teraz') : fmt.format(new Date(h.datetime))}</time>${icon(weatherGlyph[h.condition] || 'weather')}<b>${deg(h.temperature)}</b><small>${Number(h.precipitation) > 0 ? format(h.precipitation,rainUnit) : Number(h.precipitation_probability) > 0 ? `${format(h.precipitation_probability)}%` : ''}</small></div>`).join('')}</div></div></div>`;
     }
     let days = '';
@@ -19752,6 +19768,8 @@ class AuraDomu extends HTMLElement {
       <p class="note-line">${T('Aktualizacja Aura domu zachowuje ustawienia z tej karty i konfigurację YAML pulpitu. Nadpisuje tylko plik aura-domu.js, więc nie zmieniaj go ręcznie.')}</p>
       <p class="note-line">${T('Zapisuj i przywracaj też ustawienia tego ekranu. Nie są synchronizowane z kontem HA.')}</p>
       <div class="modes">${['on','off'].map(k=>`<button class="preset" data-act="prefs-screen" data-mode="${k}" aria-pressed="${(this.backupScreen !== false) === (k === 'on')}">${T(k === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>
+      ${store.legacyConflict ? `<p class="note-line" role="alert">${escapeHTML(T('Konflikt ustawień konta. Przenoszenie przerwane. Sprawdź ustawienia.'))}</p>` : ''}
+      ${this.legacyCopy() ? `<button class="mini" data-act="prefs-claim">${T('Przenieś stare ustawienia')}</button>` : ''}
       <div class="device-actions"><button class="mini" data-act="prefs-export" aria-pressed="${this.prefsPanel === 'export'}">${icon('arrow')}${T('Kopia ustawień')}</button><button class="mini" data-act="prefs-import" aria-pressed="${this.prefsPanel === 'import'}">${icon('arrow')}${T('Wczytaj kopię')}</button><button class="mini" data-act="prefs-download">${icon('arrow')}${T('Zapisz jako plik')}</button><button class="mini" data-act="prefs-file">${icon('arrow')}${T('Wczytaj z pliku')}</button><input type="file" class="prefs-file-in" accept=".json,application/json" hidden>${this.prefsUndo ? `<button class="mini" data-act="prefs-undo">${icon('arrow')}${T('Cofnij wczytanie')}</button>` : ''}</div>
       <p class="note-line">${T('Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.')}</p>
       ${this._hass?.user?.is_admin ? `<div class="device-actions"><button class="mini" data-act="ha-backup">${icon('settings')}${T('Kopie zapasowe HA')}</button></div>` : ''}
@@ -20276,10 +20294,44 @@ class AuraDomu extends HTMLElement {
   localPrefs() {
     try {
       const own = localStorage.getItem(`${this.localKey()}:prefs`);
-      // przeniesienie kopii z poprzedniej wersji (klucz bez konta)
-      if (own == null && this._hass?.user?.id) { const old = localStorage.getItem(`${this.prefsKey()}:prefs`); if (old != null) { localStorage.removeItem(`${this.prefsKey()}:prefs`); return normPrefs(JSON.parse(old)); } }
       return normPrefs(JSON.parse(own || 'null'));
     } catch { return normPrefs(null); }
+  }
+  legacyCopy() {
+    const store = this.store;
+    if (!this._hass?.user?.id || store?.legacyConflict || !store?.emptyAccount || this.storeFor !== this.localKey() ||
+        this.prefsSaving || this.prefsTimer || this.prefsDirty?.size || prefsCount(store.user)) return null;
+    try {
+      const key = this.prefsKey()+':prefs', owner = localStorage.getItem(key+':claim');
+      if (owner && owner !== this.localKey()) return null;
+      const raw = localStorage.getItem(key);
+      if (!raw || raw.length > 512e3) return null;
+      const value = normPrefs(JSON.parse(raw));
+      return prefsCount(value) ? {key,raw,value} : null;
+    } catch { return null; }
+  }
+  async claimLegacy() {
+    const copy = this.legacyCopy(), who = this.localKey(), store = this.store;
+    if (!copy || !window.confirm(T('Czy te stare ustawienia należą do Ciebie? Przenieść je na to konto?'))) return;
+    const claim = async()=>{
+      if (this.store !== store || who !== this.localKey() || this.legacyCopy()?.raw !== copy.raw) return;
+      await this.savePrefs(copy);
+    };
+    if (navigator.locks) return navigator.locks.request(copy.key,claim);
+    // Bez Web Locks ograniczamy równoczesne próby. Po zamknięciu karty blokada wygasa.
+    const pending = copy.key+':pending', now = Date.now();
+    const ticket = now+':'+Math.random();
+    try {
+      const started = Number(localStorage.getItem(pending)?.split(':')[0]);
+      if (started > now - 60000 && started <= now) return;
+      localStorage.setItem(pending,ticket);
+      copy.pending = pending;
+      copy.ticket = ticket;
+    } catch { return; }
+    try { await claim(); }
+    finally {
+      try { if (localStorage.getItem(pending) === ticket) localStorage.removeItem(pending); } catch {}
+    }
   }
   // niezapisane zmiany (sekcja + klucz) też w przeglądarce: po przeładowaniu strony trafią do HA
   mirrorPrefs() {
@@ -20310,6 +20362,7 @@ class AuraDomu extends HTMLElement {
     clearTimeout(this.prefsVerifyTimer); this.prefsVerifyTimer = null;
     this.prefsGen = (this.prefsGen || 0) + 1;
     this.prefsSaving = false; this.prefsFailed = false; this.prefsReplace = false;
+    this.legacyTransfer = null;
     this.prefsInflight = new Map(); this.prefsIncoming = undefined; this.prefsLastWrite = null; this.prefsAttempt = 0;
   }
   deviceId() { return this.device ||= Math.random().toString(36).slice(2,10); }
@@ -20447,6 +20500,12 @@ class AuraDomu extends HTMLElement {
     }
     const store = this.ensureStore();
     if (scope === 'user') {
+      store.emptyAccount = value === null;
+      // A subscription can deliver another device's changes and then echo our write.
+      // Keep the conflict separately from the last notification.
+      if (this.legacyTransfer && isObj(value) && !samePref(value,this.legacyTransfer.sent)) {
+        this.rememberLegacyConflict(this.legacyTransfer,value);
+      }
       // własny zapis czeka albo trwa: nie nadpisujemy go teraz, ale zapamiętujemy ostatnią wersję z HA — HA rozsyła zmianę
       // subskrybentom przed potwierdzeniem zapisu, więc nadpisanie przez drugie urządzenie może przyjść właśnie teraz
       if (this.prefsTimer || this.prefsSaving) { this.prefsIncoming = value; return; }
@@ -20536,7 +20595,18 @@ class AuraDomu extends HTMLElement {
     }
     return dirty;
   }
-  async savePrefs() {
+  rememberLegacyConflict(claim,value) {
+    claim.conflict = value;
+    try {
+      const key = this.localKey()+':legacy-conflict';
+      if (!claim.backedUp) {
+        const raw = JSON.stringify(value);
+        localStorage.setItem(key,raw);
+        claim.backedUp = localStorage.getItem(key) === raw;
+      }
+    } catch {} // Keep the live copy even when the browser is out of space.
+  }
+  async savePrefs(claim = null) {
     clearTimeout(this.prefsTimer); this.prefsTimer = null;
     const store = this.ensureStore();
     if (!this._hass?.callWS) { store.status = 'local'; return; }
@@ -20553,10 +20623,21 @@ class AuraDomu extends HTMLElement {
     try {
       // odczyt aktualnej wersji z HA; błąd odczytu przerywa zapis (nie nadpisujemy HA całą lokalną kopią)
       this.prefsIncoming = undefined;
+      if (claim) this.legacyTransfer = claim;
       const remote = (await hass.callWS({type:'frontend/get_user_data',key}))?.value;
       if (stale()) return;
       const snapshot = this.prefsIncoming;
       const latest = isObj(snapshot) && (!isObj(remote) || Number(snapshot._rev || 0) > Number(remote._rev || 0)) ? snapshot : remote;
+      if (claim) {
+        if (isObj(latest)) this.rememberLegacyConflict(claim,latest);
+        if (claim.conflict || remote !== null || snapshot != null || !store.emptyAccount || this.prefsDirty.size ||
+            prefsCount(store.user) || hass.connection !== this._hass.connection ||
+            (claim.pending && localStorage.getItem(claim.pending) !== claim.ticket) ||
+            localStorage.getItem(claim.key) !== claim.raw) return;
+        const reservation = claim.key+':claim', owner = localStorage.getItem(reservation);
+        if (owner && owner !== who) return;
+        localStorage.setItem(reservation,who);
+      }
       const current = normPrefs(latest);
       const conflicts = [];
       const backup = dirty.get('own-backup');
@@ -20587,15 +20668,48 @@ class AuraDomu extends HTMLElement {
         this.toast(T('Wspólna konfiguracja się zmieniła. Szkic nie został zapisany.'));
         return;
       }
-      let value = valueBeforeWrite;
+      let value = claim ? claim.value : valueBeforeWrite;
       const rev = (Number(latest?._rev) || 0) + 1;
       // historia zapisów: każdy zapis ma identyfikator i dopisuje go do listy ostatnich 20 z wersji, na której powstał.
       // Zapis jest „widziany” przez późniejszą wersję tylko wtedy, gdy jego identyfikator jest w jej historii
       const id = `${this.deviceId()}.${rev}.${Math.random().toString(36).slice(2,6)}`;
       const log = (Array.isArray(latest?._log) ? latest._log : []).filter(x=>typeof x === 'string').slice(-19);
       value = {...value,_rev:rev,_by:this.deviceId(),_log:[...log,id]};
+      if (claim) claim.sent = value;
       await hass.callWS({type:'frontend/set_user_data',key,value});
       if (stale()) return;
+      if (claim) {
+        const verified = (await hass.callWS({type:'frontend/get_user_data',key}))?.value;
+        if (stale()) return;
+        if (!samePref(verified,value)) {
+          if (!isObj(verified)) throw new Error();
+          this.rememberLegacyConflict(claim,verified);
+        }
+        if (claim.conflict) {
+          // HA has no compare-and-set. Only compensate an exact readback of our own
+          // transfer, once. Never replay the old settings over a newer account.
+          if (samePref(verified,value) && hass.connection === this._hass.connection) {
+            const conflict = claim.conflict;
+            const check = (await hass.callWS({type:'frontend/get_user_data',key}))?.value;
+            if (stale()) return;
+            if (samePref(check,value) && claim.conflict === conflict && hass.connection === this._hass.connection) {
+              await hass.callWS({type:'frontend/set_user_data',key,value:conflict});
+              if (stale()) return;
+              const final = (await hass.callWS({type:'frontend/get_user_data',key}))?.value;
+              if (stale()) return;
+              if (isObj(final) && !samePref(final,value)) claim.conflict = final;
+            } else if (isObj(check) && !samePref(check,value)) claim.conflict = check;
+          }
+          return;
+        }
+        store.emptyAccount = false;
+        if (localStorage.getItem(claim.key) === claim.raw && localStorage.getItem(claim.key+':claim') === who) {
+          localStorage.setItem(who+':legacy-backup',claim.raw);
+          if (localStorage.getItem(who+':legacy-backup') !== claim.raw) throw new Error();
+          localStorage.removeItem(claim.key);
+          localStorage.removeItem(claim.key+':claim');
+        }
+      }
       this.prefsLastWrite = {rev,id,dirty:replace ? new Map() : dirty,at:Date.now(),attempt:this.prefsAttempt || 0};
       this.prefsAttempt = 0;
       this.prefsFailed = false;
@@ -20627,7 +20741,24 @@ class AuraDomu extends HTMLElement {
       store.status = 'local';
       this.toast(T('Nie udało się zapisać ustawień w Home Assistant. Zostały w tej przeglądarce.'));
     } finally {
-      if (!stale()) this.prefsSaving = false;
+      if (!stale()) {
+        this.prefsSaving = false;
+        this.legacyTransfer = null;
+        if (claim?.conflict) {
+          store.emptyAccount = false;
+          store.legacyConflict = true;
+          store.status = 'local';
+          store.user = this.applyDirty(normPrefs(claim.conflict),this.prefsDirty);
+          this.prefsCache = null;
+          this.prefsIncoming = undefined;
+          this.prefsInflight = new Map();
+          this.mirrorPrefs();
+          this.applyLang();
+          this.invalidate();
+          this.queue();
+          this.toast(T('Konflikt ustawień konta. Przenoszenie przerwane. Sprawdź ustawienia.'));
+        }
+      }
       if (!stale() && this.prefsDirty.size && !this.prefsTimer && !this.prefsFailed) this.prefsTimer = setTimeout(()=>void this.savePrefs(),600);
     }
     this.queue();
@@ -20865,6 +20996,12 @@ class AuraDomu extends HTMLElement {
   }
 
   keydown(ev) {
+    if ((ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') && ev.target?.matches?.('.hours') &&
+        !ev.altKey && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && !ev.defaultPrevented) {
+      ev.preventDefault();
+      ev.target.scrollLeft += ev.key === 'ArrowRight' ? 64 : -64;
+      return;
+    }
     if (ev.key !== 'Enter' && ev.key !== ' ') return;
     const tile = ev.target?.closest?.('.tile-link[data-act="menu-link"]');
     if (!tile || ev.target.closest?.('button')) return;
@@ -21055,6 +21192,7 @@ class AuraDomu extends HTMLElement {
     }
     if (act === 'prefs-import') { this.prefsPanel = this.prefsPanel === 'import' ? null : 'import'; this.queue(); }
     if (act === 'prefs-apply') this.importPrefs(this.$('.prefs-in')?.value);
+    if (act === 'prefs-claim') { void this.claimLegacy(); return; }
     if (act === 'prefs-download') this.downloadPrefs();
     if (act === 'prefs-file') this.$('.prefs-file-in')?.click();
     if (act === 'ha-backup') this.openHaPage('/config/backup');

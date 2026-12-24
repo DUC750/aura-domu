@@ -7,7 +7,7 @@ const url = new URL('../demo/index.html', import.meta.url);
 const html = readFileSync(url, 'utf8');
 const source = html.slice(html.indexOf('const now ='), html.indexOf('const el = document.createElement'));
 const {build, demoLabels} = runInNewContext(source + '\n({build, demoLabels})', {
-  window: {}, q: new URLSearchParams('heat_pump&own_notices&split_power&alarms&bins_today&boiler_control'),
+  URL, location:{href:'https://example.test/nested/demo/'}, window: {}, q: new URLSearchParams('heat_pump&own_notices&split_power&alarms&bins_today&boiler_control'),
   fetch: async path => ({json: () => JSON.parse(readFileSync(new URL(path, url), 'utf8'))}),
 });
 
@@ -16,6 +16,8 @@ test('demo translates German scenes, rooms and power without changing entity IDs
   assert.deepEqual(['scene.wieczor', 'scene.dobranoc', 'scene.wyjscie', 'sensor.dom_moc'].map(id => S[id].attributes.friendly_name),
     ['Abend', 'Gute Nacht', 'Abwesend', 'Stromverbrauch']);
   assert.equal(config.rooms[0].name, 'Wohnzimmer');
+  assert.equal(S['camera.wejscie'].attributes.entity_picture,'/nested/demo/cam-entrance.svg');
+  assert.equal(S['camera.salon'].attributes.entity_picture,'/nested/demo/cam-living.svg');
   assert.equal(config.rooms[3].name, 'Kinderzimmer');
 });
 
@@ -88,4 +90,14 @@ test('a language round trip between polling ticks restores the remounted header'
   if (requests[1]) requests[1](await demoLabels('de'));
   await next;
   assert.equal(button()?.textContent,'DE');
+});
+
+test('demo theme can start without browser storage',()=>{
+  const theme = html.slice(html.indexOf('const q ='),html.indexOf('await import('));
+  for (const search of ['', '?theme=dark', '?theme=light']) {
+    const classes = [];
+    runInNewContext(theme,{URLSearchParams,location:{search},document:{body:{classList:{add:x=>classes.push(x)}}},
+      localStorage:{getItem(){throw Error('disabled');}}});
+    assert.deepEqual(classes,search === '?theme=dark' ? ['dark'] : []);
+  }
 });

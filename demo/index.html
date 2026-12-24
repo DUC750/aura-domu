@@ -27,7 +27,9 @@
 const q = new URLSearchParams(location.search);
 // ?theme=light|dark ustawia motyw tylko dla tej strony (bez zapisu, żeby kilka ramek demo mogło mieć różne motywy)
 const forcedTheme = ['light', 'dark'].includes(q.get('theme')) ? q.get('theme') : null;
-if ((forcedTheme || localStorage.getItem('aura-domu:theme')) === 'dark') document.body.classList.add('dark');
+let theme = forcedTheme;
+if (!theme) try { theme = localStorage.getItem('aura-domu:theme'); } catch {}
+if (theme === 'dark') document.body.classList.add('dark');
 await import(q.get('src') || '../dist/aura-domu.js?v=0.20.1');
 await import('./mdi-demo.js');
 
@@ -148,8 +150,8 @@ put('binary_sensor.burek', 'on', {friendly_name: L('Burek', 'Rex'), device_class
 sens('sensor.ania_heart_rate', 64, 'bpm', null, L('Tętno', 'Heart rate'));
 sens('sensor.ania_oxygen_saturation', 98, '%', null, 'SpO₂');
 sens('sensor.ania_daily_steps', 6240, null, null, L('Kroki', 'Steps'));
-put('camera.wejscie', 'idle', {friendly_name: L('Wejście', 'Entrance'), entity_picture: q.has('ptz') ? new URL('cam-entrance.svg', location.href).pathname : 'cam-entrance.svg'});
-put('camera.salon', 'idle', {friendly_name: L('Kamera salon', 'Living room camera', 'Salon', 'kamera'), entity_picture: 'cam-living.svg'});
+put('camera.wejscie', 'idle', {friendly_name: L('Wejście', 'Entrance'), entity_picture: new URL('cam-entrance.svg', location.href).pathname});
+put('camera.salon', 'idle', {friendly_name: L('Kamera salon', 'Living room camera', 'Salon', 'kamera'), entity_picture: new URL('cam-living.svg', location.href).pathname});
 
 // --- czujniki pokojowe ---
 sens('sensor.salon_temperatura', 21.6, '°C', 'temperature', L('Salon temperatura', 'Living room temperature', 'Salon', 'Temperatura'));
