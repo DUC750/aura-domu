@@ -717,6 +717,9 @@
       "energy.test.mjs",
       "energy-hero.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.109 grey line on room pages": [
+      "room-page-art.test.mjs"
     ]
   },
   "translationKeys": [
