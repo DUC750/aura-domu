@@ -1106,6 +1106,13 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .wx-scene .window{fill:transparent;transition:fill .6s}
 .weather-hero[data-night=true] .wx-scene .window{fill:var(--hot);filter:drop-shadow(0 0 6px var(--hot))}
 .wx-scene .smoke{stroke:currentColor;stroke-dasharray:1;animation:smoke 4.5s ease-in-out infinite}
+/* Blinds header (coversScene): colours of the Weather, Energy and heat pump drawings */
+.cv-scene{--cv-line:#46536a;--cv-dimc:#a3aebd;--cv-fillc:#eef2f6;--cv-farc:#dfe6ee;--cv-shadec:#c9d3df;--cv-hot1:#fbe0d5;--cv-hot2:#eba78e;--cv-rim:#46536a;--cv-glowc:#f0875f;--cv-acc:#e2795a;stroke:var(--cv-line);stroke-width:1.7}
+.aura[data-theme=dark] .cv-scene{--cv-line:#e9effa;--cv-dimc:#7f8ba0;--cv-fillc:#222937;--cv-farc:#1b2230;--cv-shadec:#131a28;--cv-hot1:#ffa286;--cv-hot2:#fb6c49;--cv-rim:#ffdccf;--cv-glowc:#ff6a42;--cv-acc:#ff7d5c}
+.weather-hero .cv-scene{overflow:visible!important}
+.cv-scene .cv-fill{fill:var(--cv-fillc)}.cv-scene .cv-far{fill:var(--cv-farc)}.cv-scene .cv-dark{fill:var(--cv-shadec);stroke-width:1.3}.cv-scene :is(.cv-glass,.cv-shade){fill:var(--cv-shadec);stroke:none}
+.cv-scene .cv-thin{stroke-width:1.3}.cv-scene .cv-faint{stroke-width:1.2;opacity:.6}.cv-scene .cv-dim{stroke:var(--cv-dimc);stroke-width:1.5;opacity:.8}.cv-scene .cv-floor{stroke:color-mix(in srgb,var(--cv-line) 70%,var(--cv-dimc));stroke-width:1.6}
+.cv-scene .cv-hot{fill:url(#cvh-hot);stroke:var(--cv-rim)}.cv-scene .cv-knob{stroke-width:1.3}.cv-scene .cv-glow{fill:url(#cvh-glow);stroke:none}.cv-scene .cv-beam{fill:var(--cv-glowc);stroke:none;opacity:.16}.cv-scene .cv-acc{stroke:var(--cv-acc)}.cv-scene .cv-led{fill:var(--cv-acc);stroke:none}
 /* Weather header: same look as the header pictures (solid lit object, crisp outlines, hard-edged shading) */
 .weather-scene{--wx-line:#46536a;--wx-dimc:#a3aebd;--wx-fillc:#eef2f6;--wx-shadec:#c9d3df;--wx-hot1:#fbe0d5;--wx-hot2:#eba78e;--wx-rim:#46536a;--wx-glow:#f0875f;--wx-acc:#e2795a;--wx-water:#6f8fb4;stroke:var(--wx-line);stroke-width:1.9}
 .aura[data-theme=dark] .weather-scene{--wx-line:#e9effa;--wx-dimc:#7f8ba0;--wx-fillc:#222937;--wx-shadec:#131a28;--wx-hot1:#ffa286;--wx-hot2:#fb6c49;--wx-rim:#ffdccf;--wx-glow:#ff6a42;--wx-acc:#ff7d5c;--wx-water:#a9c8f0}
@@ -4110,7 +4117,6 @@ const FONT_FILES = [
 const fontCSS = () => [300,400,450,500,600].flatMap(w=>FONT_FILES.map(([url,range])=>
   `@font-face{font-family:'Inter Tight';font-style:normal;font-weight:${w};font-display:swap;src:url(${JSON.stringify(url)}) format('woff2');unicode-range:${range}}`)).join('\n');
 const SCENE_IMG = {
-  covers:headerImage('covers.webp'),
   media:headerImage('media.webp'),
   settings:headerImage('settings.webp'),
   rooms:headerImage('rooms.webp'),
@@ -4125,7 +4131,6 @@ const SCENE_IMG = {
 };
 // osobne rysunki do ciemnego motywu (od autora); tło dociśnięte do czerni znika przy mieszaniu „screen”
 const SCENE_IMG_DARK = {
-  covers:headerImage('covers-dark.webp'),
   media:headerImage('media-dark.webp'),
   settings:headerImage('settings-dark.webp'),
   rooms:headerImage('rooms-dark.webp'),
@@ -4254,7 +4259,41 @@ function energyHeroScene(o = {}) {
     ${n ? branch() : `<path class="en-ground" d="M0 390c${W * .14}-14 ${W * .26}-8 ${W * .4} 0s${W * .3} 6 ${W * .6}-8"/>`}
     ${labels.map(k=>`<text class="en-val" x="${labelX[k]}" y="${(labelY[k] || 79) - (labelY[k] ? 28 : 33)}" text-anchor="middle" data-k="${k}"></text><text class="en-sub" x="${labelX[k]}" y="${labelY[k] || 79}" text-anchor="middle" data-k="${k}-s"></text>`).join('')}</svg>`;
 }
+// Blinds header: the corner of a room with three tall windows, seen at an angle. Every point goes through one projection, so the perspective is always right:
+// s = metres along the window wall from the corner, y = height, t = metres from the wall into the room (below 0: behind the wall face)
+const coversScene = (() => {
+  const cos = Math.cos(Math.PI / 5), sin = Math.sin(Math.PI / 5);
+  const at = ([s,y,t = 0]) => { const x = -1.7 + s * cos - t * sin, z = 8 - s * sin - t * cos; return [+(301 + 710 * x / z).toFixed(1),+(190 - 710 * (y - 1.35) / z).toFixed(1)]; };
+  const line = (...pts) => `M${pts.map(p=>at(p).join(' ')).join('L')}`;
+  const path = (cls,d) => `<path class="${cls}" d="${d}"/>`, face = (cls,...pts) => path(cls,`${line(...pts)}Z`), dot = (cls,p,r) => { const [x,y] = at(p); return `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}"/>`; };
+  const wall = (cls,s1,s2,y1,y2,t = 0) => face(cls,[s1,y1,t],[s2,y1,t],[s2,y2,t],[s1,y2,t]);
+  // a box on the wall: front, right side and (above eye level) the underside
+  const box = (s1,s2,y1,y2,t) => wall('cv-fill',s1,s2,y1,y2,t) + face('cv-dark',[s2,y1],[s2,y1,t],[s2,y2,t],[s2,y2]) + (y1 > 1.35 ? face('cv-dark',[s1,y1],[s2,y1],[s2,y1,t],[s1,y1,t]) : '');
+  const hill = (cls,s1,s2,f) => face(cls,...Array.from({length:15},(_,i)=>{ const s = s1 + (s2 - s1) * i / 14; return [s,f(s),-.1]; }),[s2,0,-.1],[s1,0,-.1]);
+  const windowArt = (id,s1,s2,closed,sun) => {
+    const a = s1 + .09, b = s2 - .09, low = .19, top = 2.2, end = top - (top - low) * closed, mid = (a + b) / 2 + .02, [gx,gy] = at([b + .045,1.1,.06]);
+    let slats = '';
+    for (let y = top - .075; y > end + .03; y -= .075) slats += line([a,y,.02],[b,y,.02]);
+    return `<clipPath id="cvh-w${id}"><path d="${line([a,low],[b,low],[b,top],[a,top])}Z"/></clipPath>${wall('cv-fill',s1,s2,.1,2.25)}
+    <g clip-path="url(#cvh-w${id})">${wall('cv-glass',a,b,low,top)}${sun ? dot('cv-glow',[mid,.93,-.1],86) + dot('cv-hot',[mid,.93,-.1],21) : ''}${hill('cv-far',a - .2,b + .2,s=>.62 + .13 * Math.sin(s * 2.1 + .4))}${hill('cv-fill',a - .2,b + .2,s=>.42 + .09 * Math.sin(s * 1.7 + 2.4))}
+    ${face('cv-fill',[a,low],[a,low,-.1],[a,top,-.1],[a,top])}${face('cv-fill',[a,low],[b,low],[b,low,-.1],[a,low,-.1])}${sun ? '' : path('cv-faint',line([a + .35,end - .25,-.1],[a + .55,end - .08,-.1]) + line([a + .35,end - .42,-.1],[a + .72,end - .1,-.1]))}</g>
+    ${wall('',a,b,low,top)}${wall('cv-fill',a,b,end,top,.02)}${path('cv-thin',slats)}${path('cv-faint',line([a + .2,top,.02],[a + .2,end,.02]) + line([b - .2,top,.02],[b - .2,end,.02]))}
+    ${box(a - .02,b + .02,end - .05,end + .01,.05)}${box(s1 - .03,s2 + .03,top,top + .2,.17)}${path('cv-thin',line([b + .045,top,.06],[b + .045,1.15,.06]))}<rect class="cv-hot cv-knob" x="${gx - 3}" y="${gy - 6}" width="6" height="14" rx="3"/>`;
+  };
+  const key = (s,y) => [s,y,.05], leaf = angle => `<g transform="rotate(${angle[0]} 0 -26) translate(0 -26)"><path class="cv-fill" d="M0 0C${-angle[1] * .3} ${-angle[1] * .3} ${-angle[1] * .3} ${-angle[1] * .7} 0 ${-angle[1]}C${angle[1] * .3} ${-angle[1] * .7} ${angle[1] * .3} ${-angle[1] * .3} 0 0Z"/><path class="cv-faint" d="M0 0V${-angle[1] * .75}"/></g>`;
+  return `<svg class="wx-scene illustration cv-scene" viewBox="0 0 640 400" preserveAspectRatio="xMaxYMax meet" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="cvh-hot" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="var(--cv-hot1)"/><stop offset="1" stop-color="var(--cv-hot2)"/></linearGradient><radialGradient id="cvh-glow"><stop offset="0" stop-color="var(--cv-glowc)" stop-opacity=".6"/><stop offset=".45" stop-color="var(--cv-glowc)" stop-opacity=".3"/><stop offset=".75" stop-color="var(--cv-glowc)" stop-opacity=".08"/><stop offset="1" stop-color="var(--cv-glowc)" stop-opacity="0"/></radialGradient></defs>
+    <circle class="cv-glow" cx="490" cy="250" r="150"/>
+    ${path('cv-dim',line([0,0],[0,2.62]) + line([0,2.62],[5.05,2.62]) + line([0,2.62],[0,2.62,1.7]) + line([0,.09],[.33,.09]) + line([0,.09],[0,.09,1.7]) + line([.6,0,.45],[4.6,0,.45]) + line([.1,0,.95],[3.2,0,.95]))}
+    ${path('cv-floor',line([0,0],[5.05,0]) + line([0,0],[0,0,1.7]))}${face('cv-beam',[3.2,0,.02],[4.3,0,.02],[3.75,0,.72],[2.65,0,.72])}${face('cv-beam',[1.85,0,.02],[2.8,0,.02],[2.35,0,.6],[1.4,0,.6])}
+    ${windowArt(1,.35,1.6,.68)}${windowArt(2,1.72,2.97,.47)}${windowArt(3,3.09,4.4,.24,true)}
+    ${dot('cv-glow',key(4.76,1.25),52)}${box(4.6,4.92,.98,1.52,.05)}${path('cv-acc',line(key(4.69,1.36),key(4.76,1.43),key(4.83,1.36)))}${path('cv-thin',line(key(4.68,1.27),key(4.84,1.27)))}${path('',line(key(4.69,1.19),key(4.76,1.12),key(4.83,1.19)))}${dot('cv-led',key(4.76,1.04),2.5)}
+    <path class="cv-dim" d="M22 170q22-12 44 0t44 0M40 194q18-10 36 0t36 0"/>
+    <g transform="translate(107 277)"><path d="M-18 7l-7 42M18 7l7 42M0 9v36M-21 29h42"/><path class="cv-dark" d="M-27 0v5q0 6 27 6t27-6v-5z"/><ellipse class="cv-fill" rx="27" ry="6"/><g transform="scale(.72)">${[[-52,46],[52,46],[-24,58],[26,58],[0,66]].map(leaf).join('')}<path class="cv-fill" d="M-19-30h38l-5 30h-28z"/><path class="cv-shade" d="M8-29h10l-5 28h-9z"/><path d="M-19-30h38l-5 30h-28z"/></g></g>
+  </svg>`;
+})();
 function illustrateTab(key) {
+  if (key === 'covers') return coversScene;
   if (SCENE_IMG[key]) return sceneImg(key);
   const energy = key === 'energy';
   const {light:[x,y,r],art} = energy ? {light:[429,123,135],art:powerIllustration()} : tabIllustrations[key];
