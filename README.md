@@ -251,7 +251,7 @@ All users of the same dashboard share the definitions. Admins can edit, remove, 
 
 If Aura gets a device wrong, open **Customise** in its room, or find it in **Settings → Devices in Aura**. You can change its name, category and room, or hide it. This does not change anything in Home Assistant. The changes are saved to your HA user account and apply on all your devices.
 
-**Edit a page.** Tap the gear on any page. Drag a tile by its handle, or tap it to move, hide or change it in the bar at the bottom. Undo, redo and **Cancel** work until you tap **Done**, and nothing is saved before that.
+**Edit a page.** Tap the gear on any page. Drag a tile by its handle, or tap it to move, hide or change it in the bar at the bottom. Undo, redo and **Cancel** work until you tap **Done**, and your layout is not saved before that. The size of the picture at the top is a setting of this device and applies right away.
 
 **Section ordering.** Customise lets you move and reset sections independently on Rooms, Covers, Media, Climate and Security. Section order is saved to your HA account without changing Home, individual tile order or YAML. Security section visibility remains specific to each device.
 
