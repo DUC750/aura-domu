@@ -39,7 +39,7 @@ test('Customise: a tap picks a tile, the bar shows its actions, a second tap let
   const {c, html} = setup('home');
   c.openDraft('home'); c.tabEdit = 'home';
   assert.doesNotMatch(home(c), /tab-tile-hide|tab-tile-up/);
-  assert.match(c.draftBar(), /Tap a tile to change it/);
+  assert.match(c.draftBar(), /Tap a tile to change, hide or remove it/);
   tap(c, 'home', 'climate');
   assert.match(home(c), /data-picked/);
   c.renderDraftBar();

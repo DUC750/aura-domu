@@ -2454,7 +2454,7 @@ const EN = {
   'Pokaż tylko słabe':'Show only low',
   'Wszystkie baterie są naładowane.':'All batteries are fine.',
   'Sekcje ochrony':'Security sections',
-  'Stuknij kafelek, aby go zmienić, albo przeciągnij go za uchwyt.':'Tap a tile to change it, or drag it by its handle.','Wybierz kafelek: {n}':'Select tile: {n}','Ukryte sekcje':'Hidden sections','Ukryte sekcje (tylko to urządzenie)':'Hidden sections (this device only)','Przywróć kolejność sekcji':'Reset section order','Przywróć układ kafelków':'Reset tile layout',
+  'Stuknij kafelek, aby go zmienić, ukryć lub usunąć. Przeciągnij za uchwyt, aby go przesunąć.':'Tap a tile to change, hide or remove it. Drag the handle to move it.','Wybierz kafelek: {n}':'Select tile: {n}','Ukryte sekcje':'Hidden sections','Ukryte sekcje (tylko to urządzenie)':'Hidden sections (this device only)','Przywróć kolejność sekcji':'Reset section order','Przywróć układ kafelków':'Reset tile layout',
   'Kamery na żywo':'Live cameras',
   'Obraz na żywo zużywa więcej danych. Działa tylko, gdy ta zakładka jest otwarta.':'Live video uses more data. It only runs while this tab is open.',
   'Ukryj sekcję: {n}':'Hide section: {n}',
@@ -5573,7 +5573,7 @@ class AuraDomu extends HTMLElement {
     const scope = this.editScope(), d = this.layoutDrafts?.get(this.pageScope());
     const btn = (act,text,val = '')=>`<button class="mini" data-act="${act}"${val ? ` data-val="${escapeHTML(val)}"` : ''}>${escapeHTML(T(text))}</button>`;
     const bar = body=>`<div class="draft-bar" role="group" aria-label="${escapeHTML(T('Dostosuj'))}">${body}</div>`;
-    const tile = `<div class="draft-tile">${this.pickedTools || `<p>${escapeHTML(T('Stuknij kafelek, aby go zmienić, albo przeciągnij go za uchwyt.'))}</p>`}</div>`;
+    const tile = `<div class="draft-tile">${this.pickedTools || `<p>${escapeHTML(T('Stuknij kafelek, aby go zmienić, ukryć lub usunąć. Przeciągnij za uchwyt, aby go przesunąć.'))}</p>`}</div>`;
     // the shared area of an administrator is a preview without a draft: the same bar, only without undo
     if (!d || this.scopeShared(d.scope)) return scope ? bar(`${tile}<span class="draft-space"></span>${scope.startsWith('room:') ? btn('edit-mode','Zakończ') : scope === 'security' ? btn('sec-edit','Zakończ') : btn('hero-tools','Zakończ',scope)}`) : '';
     if (d.conflict) return bar(`<p role="status">${escapeHTML(T('Ten układ zmieniono też na innym urządzeniu.'))}</p>${btn('draft-mine','Zastosuj moje zmiany')}${btn('draft-cancel','Zachowaj tamte zmiany')}`);

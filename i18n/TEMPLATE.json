@@ -1520,7 +1520,7 @@
     "Pokaż tylko słabe": "Show only low",
     "Wszystkie baterie są naładowane.": "All batteries are fine.",
     "Sekcje ochrony": "Security sections",
-    "Stuknij kafelek, aby go zmienić, albo przeciągnij go za uchwyt.": "Tap a tile to change it, or drag it by its handle.",
+    "Stuknij kafelek, aby go zmienić, ukryć lub usunąć. Przeciągnij za uchwyt, aby go przesunąć.": "Tap a tile to change, hide or remove it. Drag the handle to move it.",
     "Wybierz kafelek: {n}": "Select tile: {n}",
     "Ukryte sekcje": "Hidden sections",
     "Ukryte sekcje (tylko to urządzenie)": "Hidden sections (this device only)",
