@@ -646,3 +646,39 @@ test('a disconnect after sending a restored snapshot stops verification without 
   assert.equal(messages[1].value.enabled,false);
   assert.deepEqual(messages[1].value.sections,snapshot(beta).sections);
 });
+
+test('virtual devices on a shared custom tab: accepted, shown, hidden with the tab layout, gone when deleted (#419)',async ()=>{
+  const {card,readings} = setup();
+  const reading = card.startSharedDashboardPrefs();
+  readings[0].finish();
+  await reading;
+  const hex = 'a'.repeat(32), id = 'virtual.' + hex, markup = {};
+  card.applyLang();
+  card.renderPageScene = () => {};
+  card.setHTML = (target,html)=>{ markup[target] = html; };
+  card.$ = () => null;
+  card.toast = () => {};
+  card.virtualStorageKey = card.virtualDashboardKey();
+  const devices = list => card.receiveVirtualDevices({v:1,devices:list});
+  devices({['virtual:' + hex]:{name:'Pool box',room:'office',icon:'water',status:'',rows:[{entity:'sensor.ph',label:'pH'}]}});
+  const show = tiles => {
+    const shared = snapshot(alpha);
+    shared.sections.customTabs.own1.tiles = tiles;
+    readings[0].receive({value:shared});
+    assert.equal(card.sharedDashboardState().status,'ready');
+    card.renderOwnTab('own1');
+    return markup['#own1-body'];
+  };
+  assert.match(show({add:[id]}),/Pool box/);
+  assert.match(show({add:[id],sep:[{id:'s1',name:'Water'}],order:['sep:s1','ent:' + id]}),/Water[\s\S]*Pool box/);
+  assert.doesNotMatch(show({add:[id],hide:['ent:' + id]}),/Pool box/);
+  assert.doesNotMatch(show({add:[id]}),/tile-edit-bar|virtual-edit/,'a regular user cannot edit it');
+  card.canEditOwnTabs = () => true;
+  show({add:[id],hide:['ent:' + id]});
+  card.tabEdit = 'own1'; // a new snapshot closes Customise, so it is opened after it
+  card.renderOwnTab('own1');
+  assert.match(markup['#own1-body'],/Pool box/,'the administrator can bring it back');
+  card.tabEdit = null;
+  devices({});
+  assert.doesNotMatch(show({add:[id]}),/Pool box|virtual\./);
+});
