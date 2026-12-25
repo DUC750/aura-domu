@@ -82,8 +82,8 @@ test('tabela i terminarz z innej encji; bez nich podpowiedź', () => {
   assert.equal((body.match(/class="fb-row(?: me)?"/g) || []).length, 3);
   assert.match(body, /fb-row head/);
   assert.match(body, /fb-row me/);
-  assert.match(body, /Kingsbridge<\/span><span class="fb-where" title="u siebie"/);
-  assert.match(body, /Ashford<\/span><span class="fb-where" title="na wyjeździe"/);
+  assert.match(body, /Kingsbridge<\/span><span class="fb-where" title="u siebie" role="img" aria-label="u siebie"/);
+  assert.match(body, /Ashford<\/span><span class="fb-where" title="na wyjeździe" role="img" aria-label="na wyjeździe"/);
   assert.match(body, /Kolejny mecz/);
   assert.doesNotMatch(body.replace(/src="data:[^"]*"/g,''), /Old/);
   const bare = card([team('PRE')]);
