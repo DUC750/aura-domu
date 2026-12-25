@@ -4995,6 +4995,7 @@ class AuraDomu extends HTMLElement {
       if (row.domain === 'climate' && a !== attrs && !sameMembers(underlyingClimates(a,id),underlyingClimates(attrs,id))) return false;
       for (const k of ['device_class','supported_features','unit_of_measurement','state_class']) if (a[k] !== attrs[k]) return false;
       if (String(a.hvac_modes || '') !== String(attrs.hvac_modes || '')) return false;
+      if (String(a.preset_modes || '') !== String(attrs.preset_modes || '')) return false;
       if ((a.device_class === 'temperature' || a.device_class === 'humidity') && row.domain === 'sensor' && roomRange(row.state,a) !== roomRange(s.state,attrs)) return false;
       if (settingsUpdate && !settingsUpdate.relevant && !this.isQuietSettingsReading(row,s,attrs)) settingsUpdate.relevant = true;
       row.state = s.state;
@@ -11133,20 +11134,26 @@ class AuraDomu extends HTMLElement {
     return `<span class="value">${Number.isFinite(current) ? format(current,'°') : '—'}</span><small>${escapeHTML([this.labelFor(row),midText,action].filter(Boolean).join(' · '))}</small>`;
   }
 
+  // bieżące atrybuty encji: kafelki nie mogą zostać przy starych przyciskach po zmianie listy trybów/presetów
+  liveAttrs(row) {
+    const live = row && this._hass?.states?.[row.id]?.attributes;
+    return isObj(live) ? live : row?.attrs || {};
+  }
   // tryby zwykłego termostatu (nie klimatyzacji): przyciski z `hvac_modes`, np. Wył. / Grzanie / Auto
   hvacModes(row) {
-    const modes = Array.isArray(row?.attrs.hvac_modes) ? [...new Set(row.attrs.hvac_modes.filter(m=>typeof m === 'string' && /^[a-z0-9_]{1,24}$/.test(m)))].slice(0,6) : [];
+    const a = this.liveAttrs(row);
+    const modes = Array.isArray(a.hvac_modes) ? [...new Set(a.hvac_modes.filter(m=>typeof m === 'string' && /^[a-z0-9_]{1,24}$/.test(m)))].slice(0,6) : [];
     if (!available(row) || modes.length < 2 || this.readOnly(row.id)) return '';
     const id = escapeHTML(row.id), busy = this.pending.has(`${row.id}:set_hvac_mode`);
     return `<div class="modes hvac-modes">${modes.map(m=>`<button class="preset" data-act="hvac" data-val="${escapeHTML(m)}" data-id="${id}" aria-pressed="${row.state === m}" ${busy || row.state === m ? 'disabled' : ''}>${icon(m === 'off' ? 'power' : acModeGlyph[m] || 'thermo')}${escapeHTML(stateLabels[m] ? stl(m) : cap(m.replace(/_/g,' ')))}</button>`).join('')}</div>`;
   }
   // presety zwykłego termostatu (#93, np. Versatile Thermostat: Komfort / Eco / Turbo / Przeciwmrozowy)
   presetModes(row) {
-    const sf = Number(row?.attrs.supported_features) || 0;
-    if (sf && !(sf & 16)) return '';
-    const modes = Array.isArray(row?.attrs.preset_modes) ? [...new Set(row.attrs.preset_modes.filter(m=>typeof m === 'string' && m.trim().length > 0 && m.length <= 32))].slice(0,8) : [];
+    const a = this.liveAttrs(row), raw = a.supported_features, sf = Number(raw) || 0;
+    if (raw != null && raw !== '' && !(sf & 16)) return '';
+    const modes = Array.isArray(a.preset_modes) ? [...new Set(a.preset_modes.filter(m=>typeof m === 'string' && m.trim().length > 0 && m.length <= 32))].slice(0,8) : [];
     if (!available(row) || modes.length < 2 || this.readOnly(row.id)) return '';
-    const id = escapeHTML(row.id), cur = row.attrs.preset_mode, busy = this.pending.has(`${row.id}:set_preset_mode`);
+    const id = escapeHTML(row.id), cur = a.preset_mode, busy = this.pending.has(`${row.id}:set_preset_mode`);
     return `<div class="modes preset-modes">${modes.map(pm=>{
       const k = pm.toLowerCase(), known = thermoPresetLabels[k] || acValueLabels[k], label = known ? T(known) : cap(pm.replace(/_/g,' '));
       return `<button class="preset" data-act="preset" data-val="${escapeHTML(pm)}" data-id="${id}" aria-pressed="${cur === pm}" ${busy || cur === pm ? 'disabled' : ''}>${icon(presetGlyph[k] || 'spark')}${escapeHTML(label)}</button>`;
