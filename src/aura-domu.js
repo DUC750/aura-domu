@@ -1726,6 +1726,9 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 @media(max-width:950px){.entity-grid,.overview,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.connection{display:none}.nav button{padding-inline:11px}}
 @media(max-width:480px){.cards{grid-template-columns:1fr}.cards.blind-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.blind-cards .blind{padding:12px}.blind-cards .blind-art{max-width:118px}.blind-cards .blind-well{height:60px;margin:-4px 7px 0;border-radius:0 0 10px 10px}.blind-cards .blind-casing{height:9px}.blind-cards .blind-sill{height:5px}.blind-cards .value{font-size:17px}.blind-cards .blind-ctl{flex-wrap:wrap;justify-content:space-between;gap:6px}.blind-cards .cover-pos{flex:1 1 100%}.blind-cards .blind-ctl .round{width:36px;height:36px}.nav{overflow-x:auto;scrollbar-width:none}.nav button{flex:none!important}}
 @media(max-width:730px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}.activity{grid-template-columns:1fr}.stage{min-height:300px}.orb-zone{min-height:298px}.stage-copy{padding-left:24px}.stage-foot{left:24px}.clock{font-size:clamp(54px,12vw,78px)}}
+/* #426: very narrow card (two columns on a small phone): − and + go under the dial, so nothing is cut off and the numbers stay readable */
+@media(max-width:480px){.card-body:has(> .climate-row){container-type:inline-size}}
+@container (max-width:128px){.climate-row{display:grid;grid-template-columns:auto auto;justify-content:space-evenly;row-gap:6px}.climate-row .dial{grid-column:1/-1;grid-row:1;justify-self:center}}
 @media(max-width:480px){
   .aura{padding-inline:13px}.top{flex-wrap:wrap;gap:0;padding:10px 0 6px;min-height:0;margin-bottom:12px}.top-right{order:1}.nav,.nav-rail{order:2;width:100%;margin-top:8px}.nav button{flex:1;padding-inline:8px}
   .stage{border-radius:22px;grid-template-columns:1fr 112px;min-height:0}.orb-zone{min-height:132px;margin-right:4px}.stage-copy{padding:14px 0 14px 15px}.clock{font-size:44px;margin:2px 0 1px}.stage-foot{display:none!important}.orbit{opacity:.45}.date{font-size:9px;gap:5px;letter-spacing:.07em}.stage .date::before{width:10px}
@@ -2267,7 +2270,7 @@ const EN = {
   'Encja niewidoczna dla tego konta':'Entity not visible to this account',
   'Niepasujący typ lub jednostka':'Incompatible type or unit',
   // menu i ekran główny
-  'Widoki dashboardu':'Dashboard views','Dom':'Home','Pokoje':'Rooms','Klimat':'Climate','Ogrzewanie':'Heating','Pogoda':'Weather','Energia':'Energy','Ochrona':'Security','Kosze':'Bins','Ustawienia':'Settings','Formuła 1':'Formula 1',
+  'Widoki dashboardu':'Dashboard views','Dom':'Home','Dom jako budynek':'Home','Pokoje':'Rooms','Klimat':'Climate','Ogrzewanie':'Heating','Pogoda':'Weather','Energia':'Energy','Ochrona':'Security','Kosze':'Bins','Ustawienia':'Settings','Formuła 1':'Formula 1',
   'Status domu':'Home status','Aktualny czas':'Current time','Pokaż zdarzenie lub stan domu':'Show event or home status','Pobór prądu':'Power draw','Zamknij podgląd':'Close preview','Zamknij podgląd zdarzenia':'Close event preview',
   'Sceny':'Scenes','Teraz':'Now','Wszystkie pokoje':'All rooms','Ostatnie zdarzenia':'Recent events','Przełącz pokój':'Switch room','Zamknij':'Close',
   'Spokojnej nocy':'Good night','Dzień dobry':'Good morning','Miłego popołudnia':'Good afternoon','Dobry wieczór':'Good evening','Bez pokoju':'No room',
@@ -2718,6 +2721,8 @@ const T = (text, vars) => {
   if (vars) out = String(out).replace(/\{(\w+)\}/g,(m,k)=>k in vars ? String(vars[k]) : m);
   return out;
 };
+// #430: dom jako budynek (przepływ energii). „Dom” to też nazwa ekranu głównego, a np. hiszpański ma na to dwa różne słowa
+const houseText = () => LANG === 'pl' ? 'Dom' : T('Dom jako budynek');
 const loc = () => I18N[LANG]?.locale || LANG_LOCALE[LANG] || 'en-GB';
 const setLang = lang => { if (lang === LANG) return; LANG = lang; pluralRules = null; number = nf(loc(),{maximumFractionDigits:1}); rateNumber = nf(loc(),{maximumFractionDigits:4}); };
 const labels = {light:'Światła',switch:'Przełączniki',climate:'Termostaty i klima',sensor:'Czujniki',binary_sensor:'Czujniki dwustanowe',weather:'Pogoda',media_player:'Multimedia',cover:'Rolety i bramy',fan:'Wentylatory',vacuum:'Odkurzacze',camera:'Kamery',lock:'Zamki',alarm_control_panel:'Alarmy',automation:'Automatyzacje',script:'Skrypty',scene:'Sceny',person:'Osoby',device_tracker:'Lokalizacja',update:'Aktualizacje',button:'Przyciski',event:'Zdarzenia',input_boolean:'Przełączniki pomocnicze',number:'Pola liczbowe',select:'Listy wyboru',humidifier:'Nawilżacze',water_heater:'Podgrzewacze wody',calendar:'Kalendarze',timer:'Minutniki',sun:'Słońce',counter:'Liczniki'};
@@ -15513,8 +15518,8 @@ class AuraDomu extends HTMLElement {
       ${house}${keys.filter(k=>art[k]).map(k=>art[k]()).join('')}${keys.filter(k=>pos[k]).map(node).join('')}</g>
       <rect class="chip" x="266" y="234" width="108" height="42" rx="21"/>
       ${keys.map(k=>{ const [x,y,anchor] = labelAt[k], small = k === 'home' || pos[k]; return `<text class="lb${small ? ' small' : ''}" x="${x}" y="${y}" text-anchor="${anchor}" data-k="${k}"></text><text class="sub" x="${x}" y="${y + (small ? 14 : 17)}" text-anchor="${anchor}" data-k="${k}-s"></text>`; }).join('')}</svg>`;
-    const name = {grid:'Sieć',home:'Dom',solar:'Fotowoltaika',battery:'Magazyn energii',ev:'Samochód'};
-    const sub = {grid:now.grid == null || Math.abs(now.grid) < 5 ? T('Sieć') : T(now.grid > 0 ? 'pobór z sieci' : 'oddawanie do sieci'),home:T('Dom'),solar:T('Fotowoltaika'),
+    const name = {grid:'Sieć',home:houseText(),solar:'Fotowoltaika',battery:'Magazyn energii',ev:'Samochód'};
+    const sub = {grid:now.grid == null || Math.abs(now.grid) < 5 ? T('Sieć') : T(now.grid > 0 ? 'pobór z sieci' : 'oddawanie do sieci'),home:houseText(),solar:T('Fotowoltaika'),
       battery:now.soc != null ? `${format(now.soc)}% · ${T(now.battery == null || Math.abs(now.battery) < 5 ? 'Magazyn energii' : now.battery > 0 ? 'rozładowanie' : 'ładowanie')}` : T('Magazyn energii'),
       ev:(()=>{ const e = now.evCar; return e?.soc != null ? `${format(e.soc)}% · ${T(e.charging ? 'ładuje' : 'Samochód')}` : T('Samochód'); })()};
     const cut = t => { const a = Array.from(t); return a.length > 14 ? `${a.slice(0,13).join('')}…` : t; };
@@ -15572,7 +15577,7 @@ class AuraDomu extends HTMLElement {
     const out = [];
     // ustawiony czujnik domu bez odczytu: kafelek z „—”, a nie znikający albo z fikcyjnym 0 W
     const hasHome = now.home != null || day.home != null || Boolean(src.home?.power);
-    if (hasHome) out.push({key:'flow:home',label:T('Dom'),html:tile('home','Dom',fmtW(now.home),[day.home !== undefined && ['Dziś',kwh(day.home)]],now.home > 0)});
+    if (hasHome) out.push({key:'flow:home',label:houseText(),html:tile('home',houseText(),fmtW(now.home),[day.home !== undefined && ['Dziś',kwh(day.home)]],now.home > 0)});
     if (src.grid.length) out.push({key:'flow:grid',label:T('Sieć'),html:tile('pylon','Sieć',now.grid == null ? '—' : fmtW(Math.abs(now.grid)),[
       now.grid != null && now.grid !== 0 && ['Teraz',T(now.grid > 0 ? 'pobór z sieci' : 'oddawanie do sieci')],
       day.gridIn !== undefined && ['Pobrano dziś',kwh(day.gridIn)],day.gridOut !== undefined && ['Oddano dziś',kwh(day.gridOut)]],now.grid > 0)});
