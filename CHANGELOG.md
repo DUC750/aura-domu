@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.20.3
+
+- **12-hour clock:** the time on Home and on the screensaver now stays on one line. Only a.m./p.m. is smaller.
+- **Cameras you can move (#392):** the camera window now uses the live player on its own when the camera has a stream in Home Assistant, so the picture is smoother while you move it. You can still choose Yes or No in the camera's settings.
+- **Heating on Home (PR #432):** hidden thermostats no longer make Home say that rooms ask for heat.
+- **Heat pump (PR #433):** an efficiency in % is no longer proposed as COP, unless its name says COP. You can still choose it in Settings.
+- Thank you all for your suggestions and reports!
+
 ## 0.20.2
 
 - **Thermostat on narrow phones (#426, PR #429):** the + button is no longer cut off. The dial gets smaller on narrow cards, and on very narrow ones − and + move under the dial.

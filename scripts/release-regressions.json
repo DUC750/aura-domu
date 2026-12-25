@@ -745,6 +745,13 @@
     ],
     "0.20.0 camera picture on the full screen (PR 421)": [
       "camera-fullscreen.test.mjs"
+    ],
+    "0.20.3 clock on one line, cameras you can move, hidden thermostats, COP (392, PR 432 433)": [
+      "clock-day-period.test.mjs",
+      "camera-ptz-scripts-392.test.mjs",
+      "camera-move-413.test.mjs",
+      "central-heating.test.mjs",
+      "heat-pump-detect.test.mjs"
     ]
   },
   "translationKeys": [
