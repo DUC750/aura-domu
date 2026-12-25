@@ -14,6 +14,7 @@
 import {createRequire} from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
+import {headerPicturesReady} from './header-pictures.mjs';
 
 // steps: ['click', selector] | ['wait', ms] | ['scroll', selector] (element in the middle of the page)
 //        | ['top', selector] (element just below the top bar)
@@ -80,6 +81,11 @@ for (const lang of (process.env.SHOT_LANGS ? process.env.SHOT_LANGS.split(',') :
           break;
         }
         await page.waitForTimeout(250);
+      }
+      const problem = ok ? await page.evaluate(`(${headerPicturesReady})(false)`) : '';
+      if (problem) {
+        ok = false;
+        console.error(`skipped ${shot.key} (${lang}, ${theme}): ${problem}`);
       }
       if (ok) {
         const file = path.resolve('site-shots', lang, `new-${shot.key}${theme === 'dark' ? '-dark' : ''}.png`);

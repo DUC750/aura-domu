@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths:
       - scripts/feature-shots.mjs
+      - scripts/header-pictures.mjs
       - scripts/screenshots.mjs
 
 permissions:
