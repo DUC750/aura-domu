@@ -142,3 +142,16 @@ test('Settings: only scripts can be chosen, the choice survives a backup, bad va
   c.setPrefs(q => { q.entities[CAM] = {ptz:{move:'light.lamp'}}; });
   assert.deepEqual(plain(c.camPtz(CAM)), {});
 });
+
+test('a camera you can move uses the live player on its own when it has a stream; the choice in Settings still wins', () => {
+  const stream = c => { c._hass.states[CAM].attributes.supported_features = 2; c.getModel?.(); return c; };
+  assert.equal(setup().camPlayer(CAM), false, 'no stream in Home Assistant: the ordinary picture stays');
+  assert.equal(stream(setup(null)).camPlayer(CAM), false, 'a camera that cannot move stays as before');
+  const c = stream(setup());
+  assert.equal(c.camPlayer(CAM), true);
+  assert.match(c.popCamera(c.row(CAM)), /data-player="camera\.gate"/);
+  c.setCamPlayer(CAM, 'no');
+  assert.equal(c.camPlayer(CAM), false);
+  c.setCamPlayer(CAM, '');
+  assert.equal(c.camPlayer(CAM), true);
+});

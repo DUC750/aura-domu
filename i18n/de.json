@@ -1983,7 +1983,7 @@
     "Okres statystyk": "Zeitraum der Statistik",
     "Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.": "Fertige Sensoren aus Home Assistant für die Ladestatistik auf dem Tab Energie. Leere Felder werden ausgeblendet. Gespeichert in deinem HA-Konto.",
     "Obraz na żywo z odtwarzacza Home Assistant": "Live-Bild aus dem Home-Assistant-Player",
-    "Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.": "Einschalten, wenn das Kamerafenster die letzte Aufnahme statt des Live-Bilds zeigt. Automatisch: nur Arlo-Kameras.",
+    "Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: kamery Arlo i kamery, którymi można poruszać.": "Einschalten, wenn das Kamerafenster die letzte Aufnahme statt des Live-Bilds zeigt. Automatisch: Arlo-Kameras und Kameras, die sich bewegen lassen.",
     "Łączę z kamerą…": "Verbindung zur Kamera…",
     "Pokaż na pełnym ekranie": "Im Vollbild anzeigen",
     "Zamknij pełny ekran": "Vollbild schließen",

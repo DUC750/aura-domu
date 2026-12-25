@@ -2133,7 +2133,7 @@ let LANG = 'pl';
 const EN = {
   // #392
   'Okres statystyk':'Statistics period','Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.':'Ready sensors from Home Assistant for the charging statistics on the Energy tab. Empty fields are hidden. Saved in your HA account.',
-  'Obraz na żywo z odtwarzacza Home Assistant':'Live picture from the Home Assistant player','Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.':'Turn on when the camera window shows the last recording instead of the live picture. Automatic: Arlo cameras only.','Łączę z kamerą…':'Connecting to the camera…',
+  'Obraz na żywo z odtwarzacza Home Assistant':'Live picture from the Home Assistant player','Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: kamery Arlo i kamery, którymi można poruszać.':'Turn on when the camera window shows the last recording instead of the live picture. Automatic: Arlo cameras and cameras you can move.','Łączę z kamerą…':'Connecting to the camera…',
   'Pokaż na pełnym ekranie':'Show full screen','Zamknij pełny ekran':'Close full screen',
   // #413
   'Włącz dźwięk kamery':'Turn on camera sound','Wycisz kamerę':'Mute camera','Dźwięk kamery też działa tylko z tym odtwarzaczem.':'Camera sound also works only with this player.',
@@ -9356,7 +9356,7 @@ class AuraDomu extends HTMLElement {
       ${row.domain === 'light' && this.canDim(row) && !own.readonly ? this.lightLevelEditor(row,own) : ''}
       ${group ? `<p class="note-line">${T('Strumień kamery')}</p><div class="modes">${btn('ed-stream',T('Automatycznie'),'',!stream)}${group.options.map(o=>btn('ed-stream',this.row(o)?.name || o,o,stream === o)).join('')}</div>` : ''}
       ${row.domain === 'camera' ? `<p class="note-line">${T('Przyciski przy kamerze')}</p>${this.camGatePick(row.id)}
-        <p class="note-line">${T('Obraz na żywo z odtwarzacza Home Assistant')}</p><div class="modes">${[['',T('Automatycznie'),null],['yes',T('Tak'),true],['no',T('Nie'),false]].map(([v,l,x])=>btn('ed-camplayer',l,v,this.camPlayerOwn(row.id) === x)).join('')}</div><p class="note-line">${T('Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.')} ${T('Dźwięk kamery też działa tylko z tym odtwarzaczem.')}</p>` : ''}
+        <p class="note-line">${T('Obraz na żywo z odtwarzacza Home Assistant')}</p><div class="modes">${[['',T('Automatycznie'),null],['yes',T('Tak'),true],['no',T('Nie'),false]].map(([v,l,x])=>btn('ed-camplayer',l,v,this.camPlayerOwn(row.id) === x)).join('')}</div><p class="note-line">${T('Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: kamery Arlo i kamery, którymi można poruszać.')} ${T('Dźwięk kamery też działa tylko z tym odtwarzaczem.')}</p>` : ''}
       ${foot(`${this.canControl(row) && toggleDomains.has(row.domain) && !own.readonly ? `<button class="mini" data-act="ed-confirm" aria-pressed="${own.confirm === true}">${icon('check')}${T('Pytaj przed przełączeniem')}</button>` : ''}${this.canControl(row) ? `<button class="mini" data-act="ed-ro" aria-pressed="${own.readonly === true}">${icon('eye')}${T(own.readonly ? 'Pozwól sterować' : 'Tylko podgląd')}</button>` : ''}${this.securityKind(row) ? `<button class="mini" data-act="ed-nosec" aria-pressed="${own.nosec === true}">${icon('shield')}${T(own.nosec ? 'Licz w ocenie Ochrony' : 'Nie licz w ocenie Ochrony')}</button>` : ''}<button class="mini" data-act="ed-hide">${icon('power')}${T(own.hidden || own.hidden !== false && this.wrappedHidden?.has(row.id) ? 'Pokaż w Aura domu' : 'Ukryj w Aura domu')}</button>${row.vehicle || own.vehicle === false ? `<button class="mini" data-act="ed-vehicle">${icon('spark')}${T(row.vehicle ? 'To nie jest samochód' : 'To jest samochód')}</button>` : ''}${changed ? `<button class="mini" data-act="ed-reset">${icon('arrow')}${T('Przywróć automat')}</button>` : ''}<button class="mini" data-act="ed-ha">${icon('settings')}${T('Szczegóły w Home Assistant')}</button>`)}`);
   }
   // własne `rooms` z YAML: pokój bez klucza `sockets` dostaje gniazdka wykryte w obszarze HA o tym samym id (albo nazwie).
@@ -12888,7 +12888,11 @@ class AuraDomu extends HTMLElement {
     for (const id of this.camGateIds(cam)) if (typeof E[id]?.camplayer === 'boolean') return E[id].camplayer;
     return null;
   }
-  camPlayer(cam) { return this.camPlayerOwn(cam) ?? this._hass?.entities?.[cam]?.platform === 'aarlo'; }
+  // #392: kamera, którą można poruszać, potrzebuje płynnego obrazu, a MJPEG bywa odświeżany co kilka sekund (bit 2 = strumień w HA)
+  camPlayer(cam) {
+    return this.camPlayerOwn(cam) ?? (this._hass?.entities?.[cam]?.platform === 'aarlo'
+      || Boolean(Number(this.row(cam)?.attrs.supported_features) & 2 && (this.camScripts(cam) || this.camMoves(cam))));
+  }
   setCamPlayer(cam,val) {
     for (const id of this.camGateIds(cam)) if (id === cam || typeof this.prefs().entities[id]?.camplayer === 'boolean') this.editEntity(id,o=>{ if (id === cam && val) o.camplayer = val === 'yes'; else delete o.camplayer; });
   }

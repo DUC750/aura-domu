@@ -83,3 +83,10 @@ test('button names are read safely', () => {
   for (const [text, want] of [['Pan left', 'left'], ['cam_ptz_up_2', 'up'], ['Return home', 'home'], ['PTZ left up', null], ['Restart', null], ['Volume up', null], ['guard_set', null], ['', null]])
     assert.equal(run(`camMoveOf(${JSON.stringify(text)})`), want, text);
 });
+
+test('a camera with movement buttons and a stream uses the live player on its own', () => {
+  const withStream = h => { h.states[CAM].attributes.supported_features = 2; };
+  assert.equal(setup(arlo, {}, withStream).camPlayer(CAM), true);
+  assert.equal(setup([], {}, withStream).camPlayer(CAM), false);
+  assert.equal(setup().camPlayer(CAM), false);
+});
