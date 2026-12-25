@@ -19249,6 +19249,8 @@ class AuraDomu extends HTMLElement {
       else if (role === 'energy_today') hits = pool.filter(r=>{ const t = this.heatPumpText(r); return HP_NAME.test(t) && !HP_AUX.test(t) && this.heatPumpFits(r,'energy') && HP_TODAY.test(t) && !hpHeatWord(t); });
       else if (role === 'heat_today') hits = pool.filter(r=>{ const t = this.heatPumpText(r); return this.heatPumpFits(r,'energy') && HP_TODAY.test(t) && hpHeatWord(t) && !HP_AUX_HEAT.test(t); });
       else hits = pool.filter(r=>this.heatPumpFits(r,kind === 'water' ? 'temp' : kind) && this.heatPumpRoleMatch(r,role));
+      // a value in % is proposed as COP only when the name says so: "efficiency" in % can be a heat exchanger. Settings still offer it
+      if (role === 'cop') hits = hits.filter(r=>r.attrs?.unit_of_measurement !== '%' || /(^|[^a-z])(s?cop|jaz|spf)([^a-z]|$)/.test(this.heatPumpText(r)));
       if (kind === 'flag' && hits.length > 1) { const b = hits.filter(r=>r.domain === 'binary_sensor'); if (b.length === 1) return b[0].id; }
       for (const re of HP_PREFER[role] || []) { if (hits.length < 2) break; const p = hits.filter(r=>re.test(this.heatPumpText(r))); if (p.length) hits = p; }
       return hits.length === 1 ? hits[0].id : null;
