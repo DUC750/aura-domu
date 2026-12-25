@@ -400,8 +400,8 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .tag{font-size:11px;padding:3px 9px;border-radius:999px;background:var(--wash);color:var(--accent)}
 .mini{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border-radius:13px;font-size:12px;font-weight:500;color:var(--ink)}
 .mini svg{width:14px;height:14px}
-.climate-row{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%}
-.dial{position:relative;width:138px;height:116px;margin:-4px 0;flex:none}
+.climate-row{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;min-width:0}
+.dial{position:relative;width:138px;aspect-ratio:118/100;height:auto;margin:-4px 0;flex:0 1 auto;min-width:0}
 .cost-reset{margin-top:12px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--muted) 14%,transparent)}.cost-since{color:var(--accent)!important}
 .cost-stat{display:grid;gap:6px;margin:6px 0}.cost-stat > span{font-size:13px;color:var(--muted)}.cost-stat .preset{padding:6px 10px;font-size:12px;min-height:34px}
 .hvac-modes{margin-top:10px;gap:6px}.hvac-modes .preset{padding:6px 10px;font-size:12px;min-height:34px}.hvac-modes .preset:disabled[aria-pressed=true]{opacity:1}
@@ -409,7 +409,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .dial .trk{stroke:color-mix(in srgb,var(--muted) 24%,transparent)}
 .dial .val{transition:stroke-dashoffset .6s cubic-bezier(.3,1.2,.5,1)}
 .dial .knob{fill:var(--high);stroke:var(--hot);stroke-width:2;transform-box:view-box;transform-origin:59px 59px;transition:transform .5s cubic-bezier(.3,1.3,.5,1);filter:drop-shadow(0 2px 3px var(--drop))}
-.dial .mid{position:absolute;inset:36px 0 auto;text-align:center;line-height:1.15}
+.dial .mid{position:absolute;inset:31% 0 auto;text-align:center;line-height:1.15}
 .dial .mid b{display:block;font-size:30px;font-weight:420;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
 .dial .mid span{font-size:11.5px;color:var(--muted)}
 .round{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:18px;line-height:1;color:var(--ink);flex:none}
@@ -1734,7 +1734,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
   .orb{width:64px}.orbit,.orbit-halo{width:150px}.orb-caption{display:none}.orb-contact{top:76%;width:52px;height:10px}.scene{inset:6% -6%}.stage[data-awake=true] .orb{--orb-x:-60%;--orb-y:55%;--orb-size:.4}.stage-copy.is-event .headline{font-size:22px;margin-top:6px}
   .presets{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:10px -13px 0;padding:6px 13px 12px;scrollbar-width:none}.presets::-webkit-scrollbar{display:none}.preset{flex:none}.preset{padding:8px 12px 8px 10px;font-size:12.5px;border-radius:14px}.preset svg{width:15px;height:15px}
   .overview,.rooms{gap:12px}.tile{border-radius:19px;padding:12px 12px 14px}.overview .tile{min-height:178px}.label{font-size:12px}.label svg{width:24px;height:24px;padding:4px}.arrow{top:9px;right:9px;width:24px;height:24px}.arrow svg{width:11px;height:11px}
-  .dial{width:84px;height:72px;margin:0}.dial .mid{inset:21px 0 auto}.dial .mid b{font-size:19px}.dial .mid span{font-size:9px}.round{width:30px;height:30px;font-size:15px}.climate-row{gap:0}
+  .dial{width:84px;height:auto;margin:0}.dial .mid{inset:29% 0 auto}.dial .mid b{font-size:19px}.dial .mid span{font-size:9px}.round{width:30px;height:30px;font-size:15px}.climate-row{gap:2px}
   .block-head{flex-wrap:wrap}.block-head .mini{max-width:100%;white-space:normal;text-align:start}.section-head h2{font-size:24px}.room{min-height:104px}.bulb{top:6px;right:6px;width:42px;height:42px}.bulb::after{content:'';position:absolute;inset:-1px;border-radius:50%}.stage[data-awake=true] .close-x{display:grid}.room .label{max-width:calc(100% - 46px)}.room .tile-art{width:76px;height:54px}.entity-grid{grid-template-columns:1fr}.room-banner{padding:14px 110px 14px 16px}.room-banner .tile-art{width:125px;height:100px;right:0;stroke-width:1.5}
   .notice{gap:8px;padding:9px 10px 9px 12px;max-width:100%;box-sizing:border-box}.notice-ico{width:30px;height:30px;border-radius:10px}.notice-txt b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.notice .mini{min-height:30px;padding:0 10px;font-size:12px}
   #settings .tile :is(.tab-toggles,.card-list) .f1-row{gap:6px;padding:9px 10px}#settings .tile :is(.tab-toggles,.card-list) .f1-row :is(.round,.toggle){width:32px;height:32px;font-size:12px}}
@@ -1843,8 +1843,8 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
   .aura:not([data-header=full]) .overview .tile{min-height:170px;padding:13px 15px 14px}
 }
 .aura[data-row5] .overview[data-n='5']{grid-template-columns:repeat(5,minmax(0,1fr))}
-.aura[data-row5] .overview[data-n='5'] .dial{width:104px;height:88px;margin:-2px 0}
-.aura[data-row5] .overview[data-n='5'] .dial .mid{inset:27px 0 auto}
+.aura[data-row5] .overview[data-n='5'] .dial{width:104px;height:auto;margin:-2px 0}
+.aura[data-row5] .overview[data-n='5'] .dial .mid{inset:31% 0 auto}
 .aura[data-row5] .overview[data-n='5'] .dial .mid b{font-size:23px}
 .aura[data-row5] .overview[data-n='5'] .round{width:32px;height:32px}
 .aura[data-row5] .overview[data-n='5'] .value{font-size:clamp(22px,2.3vw,30px)}
@@ -1855,16 +1855,16 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
   .aura[data-home-cols='3'] #home :is(.overview,.rooms){grid-template-columns:repeat(3,minmax(0,1fr))}
   .aura[data-home-cols='4'] #home :is(.overview,.rooms){grid-template-columns:repeat(4,minmax(0,1fr))}
   .aura[data-home-cols='5'] #home :is(.overview,.rooms){grid-template-columns:repeat(5,minmax(0,1fr))}
-  .aura[data-home-cols='5'] .overview .dial{width:104px;height:88px;margin:-2px 0}
-  .aura[data-home-cols='5'] .overview .dial .mid{inset:27px 0 auto}
+  .aura[data-home-cols='5'] .overview .dial{width:104px;height:auto;margin:-2px 0}
+  .aura[data-home-cols='5'] .overview .dial .mid{inset:31% 0 auto}
   .aura[data-home-cols='5'] .overview .dial .mid b{font-size:23px}
   .aura[data-home-cols='5'] .overview .round{width:32px;height:32px}
   .aura[data-home-cols='5'] .overview .value{font-size:clamp(22px,2.3vw,30px)}
   .aura[data-page-cols='3'] .inner:not(#settings) :is(.rooms,.entity-grid,.cards,.media-grid){grid-template-columns:repeat(3,minmax(0,1fr))}
   .aura[data-page-cols='4'] .inner:not(#settings) :is(.rooms,.entity-grid,.cards,.media-grid){grid-template-columns:repeat(4,minmax(0,1fr))}
   .aura[data-page-cols='5'] .inner:not(#settings) :is(.rooms,.entity-grid,.cards,.media-grid){grid-template-columns:repeat(5,minmax(0,1fr))}
-  .aura[data-page-cols='5'] .inner:not(#settings) .cards .dial{width:104px;height:88px;margin:-2px 0}
-  .aura[data-page-cols='5'] .inner:not(#settings) .cards .dial .mid{inset:27px 0 auto}
+  .aura[data-page-cols='5'] .inner:not(#settings) .cards .dial{width:104px;height:auto;margin:-2px 0}
+  .aura[data-page-cols='5'] .inner:not(#settings) .cards .dial .mid{inset:31% 0 auto}
   .aura[data-page-cols='5'] .inner:not(#settings) .cards .dial .mid b{font-size:23px}
   .aura[data-page-cols='5'] .inner:not(#settings) .cards .round{width:32px;height:32px}
   .aura[data-page-cols='5'] .inner:not(#settings) .cards .value{font-size:clamp(22px,2.3vw,30px)}
