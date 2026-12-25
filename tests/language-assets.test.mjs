@@ -57,6 +57,57 @@ test('missing or invalid language assets leave English active', async () => {
   }
 });
 
+// #434: the page was open during an update, so its language file is gone
+function otherVersion(change = ()=>{}) {
+  const lang = JSON.parse(readFileSync(new URL('i18n/'+manifest.find(entry=>entry.code === 'de').filename,dist)));
+  change(lang);
+  const text = JSON.stringify(lang);
+  return createHash('sha256').update(text).digest('hex')+'\n'+text;
+}
+
+test('a missing language file falls back to the copy stored by another version', async () => {
+  const stored = otherVersion(lang=>{ lang.strings['Język'] = 'Sprache (0.19)'; });
+  const {card,calls,storage} = start('de',{storage:new Map([['aura-domu:language:de',stored]]),missing:true});
+  await card.languageTask;
+  assert.equal(calls.length,1);
+  assert.equal(card.lang,'de');
+  assert.equal(card.languageError,'');
+  const settings = card.renderLanguageSettings();
+  assert.match(settings,/Sprache \(0\.19\)/);
+  assert(Array.from(card.pickOptions('lang').options,([code])=>code).includes('de'));
+  assert.equal(storage.get('aura-domu:language:de'),stored);
+  // the file of this version is not installed, and the next start asks for it again
+  assert(!storage.has('aura-domu:language-installed:de'));
+  const next = start('de',{storage});
+  await next.card.languageTask;
+  assert.equal(next.calls.length,1);
+  assert.doesNotMatch(next.card.renderLanguageSettings(),/Sprache \(0\.19\)/);
+});
+
+test('texts missing in the copy of another version appear in English', async () => {
+  const stored = otherVersion(lang=>{ delete lang.strings['Język']; });
+  const {card} = start('de',{storage:new Map([['aura-domu:language:de',stored]]),missing:true});
+  await card.languageTask;
+  assert.equal(card.lang,'de');
+  assert.match(card.renderLanguageSettings(),/set-label">Language</);
+});
+
+test('a damaged copy of another version is not used', async () => {
+  const stored = otherVersion().replace('Deutsch','Deutsch ');
+  const {card} = start('de',{storage:new Map([['aura-domu:language:de',stored]]),missing:true});
+  await card.languageTask;
+  assert.equal(card.lang,'en');
+  assert.equal(card.languageError,'Deutsch');
+});
+
+test('installing a language still reports a failed download when another version is stored', async () => {
+  const {card,storage} = start('en',{storage:new Map([['aura-domu:language:de',otherVersion()]]),missing:true});
+  await card.manageLanguage('language-install','de');
+  assert.equal(card.languageError,'Deutsch');
+  assert.equal(card.lang,'en');
+  assert(!storage.has('aura-domu:language-installed:de'));
+});
+
 test('the language picker lists only installed languages after Automatic', async () => {
   const {card,calls} = start('en');
   const options = () => Array.from(card.pickOptions('lang').options,([code])=>code);

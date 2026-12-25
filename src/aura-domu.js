@@ -2681,6 +2681,7 @@ function cachedLanguage(entry) {
     return value?.startsWith(entry.checksum+'\n') ? value.slice(entry.checksum.length+1) : null;
   } catch { return null; }
 }
+const languageIntegrity = checksum => 'sha256-'+btoa(String.fromCharCode(...checksum.match(/../g).map(hex=>parseInt(hex,16))));
 async function verifiedLanguage(text,entry,integrity) {
   if (globalThis.crypto?.subtle) {
     const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
@@ -2696,8 +2697,7 @@ async function verifiedLanguage(text,entry,integrity) {
 }
 function loadLanguage(entry) {
   if (languageDownloads.has(entry.code)) return languageDownloads.get(entry.code);
-  const bytes = entry.checksum.match(/../g).map(hex=>parseInt(hex,16));
-  const integrity = 'sha256-'+btoa(String.fromCharCode(...bytes));
+  const integrity = languageIntegrity(entry.checksum);
   const task = (async () => {
     const cached = cachedLanguage(entry);
     if (cached !== null) {
@@ -2719,6 +2719,13 @@ function loadLanguage(entry) {
   })().finally(()=>languageDownloads.delete(entry.code));
   languageDownloads.set(entry.code,task);
   return task;
+}
+// #434: an update removes the language file of a page that is still open. The copy stored by another Aura version
+// still works: it is checked against its own checksum, and T() shows texts missing in it in English.
+async function otherVersionLanguage(entry) {
+  const [,checksum,text] = localStorage.getItem(languageCacheKey(entry.code))?.match(/^([0-9a-f]{64})\n([^]*)$/) || [];
+  if (!checksum) throw new Error('No stored language');
+  return verifiedLanguage(text,entry,languageIntegrity(checksum));
 }
 const T = (text, vars) => {
   const own = LANG !== 'pl' && LANG !== 'en' ? I18N[LANG]?.strings : null;
@@ -5071,7 +5078,7 @@ class AuraDomu extends HTMLElement {
       return;
     }
     if (!this.lang) this.showLanguage('en');
-    this.languageTask = loadLanguage(entry).then(dictionary=>{
+    this.languageTask = loadLanguage(entry).catch(()=>otherVersionLanguage(entry)).then(dictionary=>{
       I18N[lang] = dictionary;
       if (this.requestedLang === lang) this.showLanguage(lang);
     },()=>{
@@ -7580,7 +7587,7 @@ class AuraDomu extends HTMLElement {
       return {title:this.labelFor(sel),value:list.includes(sel.state) ? sel.state : '',options:[...(list.includes(sel.state) ? [] : [['',T('Wybierz')]]),...list.map(o=>[o,this.programLabel(sel,o)])]};
     }
     if (kind === 'lang') {
-      const installed = LANGUAGE_CATALOG?.filter(languageInstalled).map(entry=>entry.code) || langCodes();
+      const installed = LANGUAGE_CATALOG?.filter(entry=>entry.code === this.lang || languageInstalled(entry)).map(entry=>entry.code) || langCodes();
       const pref = this.langPref();
       const value = installed.includes(pref) ? pref : pref === 'auto' ? 'auto' : 'en';
       return {title:T('Język'),value,clearCurrent:pref !== value,options:[['auto',T('Jak w Home Assistant')],...installed.map(code=>[code,langName(code)])]};
