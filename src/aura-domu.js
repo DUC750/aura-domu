@@ -10760,8 +10760,9 @@ class AuraDomu extends HTMLElement {
   overview(rows,rooms,energyCardUpdate) {
     const lights = rows.filter(row => this.isLight(row));
     const lightsOn = lights.filter(row=>row.state === 'on');
-    const climate = rows.filter(row=>row.domain === 'climate' && !row.hrv && available(row) && !row.vehicle && this.prefs().entities[row.id]?.central_heat !== false);
     const climateRow = this.mainClimate();
+    // hidden thermostats (also TRVs behind a Versatile/Better Thermostat) must not report heat on Home
+    const climate = rows.filter(row=>row.domain === 'climate' && (!row.hidden || row === climateRow) && !row.hrv && available(row) && !row.vehicle && this.prefs().entities[row.id]?.central_heat !== false);
     const energy = this.powerRow(rows);
     const flow = this.energyNow();
     const flowHome = !energy && flow?.home != null ? flow.home : null;
