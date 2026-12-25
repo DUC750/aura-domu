@@ -44,8 +44,30 @@ test('the clock is written only when the minute changes', () => {
   assert.match(clock.html, /^09:50<small>/);
 });
 
+test('screensaver: a.m./p.m. is small in every style with a clock, also after an update', () => {
+  for (const style of ['clock', 'station', 'horizon', 'oled']) {
+    const {c, run} = clockAt('ro','12');
+    const time = {innerHTML:''}, box = {style:{}};
+    let html = '';
+    const el = {hidden:false, dataset:{}, style:{setProperty(){}}, get innerHTML() { return html; }, set innerHTML(v) { html = v; },
+      querySelector: sel => !html ? null : sel === '.saver-time' ? time : /^\.saver-(aura|station|hz-top|oled)$/.test(sel) ? box : null};
+    c.$ = sel => sel === '.saver' ? el : null;
+    c.saverStyle = () => style;
+    c.drawSaver();
+    const plain = html.replace(/<span class="saver-colon">:<\/span>/,':');
+    assert.match(plain, /<time class="saver-time">09:49<small>\sa\.m\.<\/small><\/time>/, style);
+    c.drawSaver();
+    assert.equal(time.innerHTML, '', `${style}: the same minute is not written again`);
+    run(`clockNow = '2026-12-25T09:50:00Z'`);
+    c.drawSaver();
+    assert.match(time.innerHTML.replace(/<span class="saver-colon">:<\/span>/,':'), /^09:50<small>\sa\.m\.<\/small>$/, style);
+  }
+});
+
 test('styles: the clock stays on one line and a.m./p.m. is smaller', () => {
   const css = fs.readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
   assert.match(css, /\n\.clock\{white-space:nowrap;/);
+  assert.match(css, /\n\.saver-time\{display:block;white-space:nowrap;/);
+  assert.match(css, /\n\.saver-time small\{font-size:\.36em;/);
   assert.match(css, /\n\.clock small\{font-size:\.36em;/);
 });
