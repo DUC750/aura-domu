@@ -176,7 +176,8 @@ button svg{flex:none}
 .stage-copy.is-event{animation:rise .45s ease both}
 .date{font-size:11px;color:color-mix(in srgb,var(--muted) 76%,var(--ink));letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:9px}
 .stage .date::before{content:'';width:21px;height:1px;background:var(--signal);box-shadow:0 0 12px var(--signal)}
-.clock{font-size:clamp(65px,9.3vw,109px);font-weight:300;letter-spacing:-.09em;line-height:1.04;font-variant-numeric:tabular-nums;margin:5px 0 4px}
+.clock{white-space:nowrap;font-size:clamp(65px,9.3vw,109px);font-weight:300;letter-spacing:-.09em;line-height:1.04;font-variant-numeric:tabular-nums;margin:5px 0 4px}
+.clock small{font-size:.36em;font-weight:400;letter-spacing:0}
 .stage-copy.is-event .clock{display:none}
 .headline{font-size:clamp(27px,4vw,50px);font-weight:420;letter-spacing:-.06em;line-height:1.1;max-width:17ch;overflow-wrap:anywhere}
 .stage-copy:not(.is-event) .headline{font-size:clamp(23px,3vw,33px);letter-spacing:-.04em}
@@ -3480,6 +3481,9 @@ const setText = (node,value) => {
   const text = String(value ?? '');
   if (node.textContent !== text) node.textContent = text;
 };
+// the big clock on Home: a.m./p.m. is small, so the time stays on one line on a phone
+const clockHTML = parts => parts.map(p=>p.type === 'dayPeriod' ? `<small>${escapeHTML(p.value)}</small>` : escapeHTML(p.value)).join('')
+  .replace(/(\s+)<small>/,'<small>$1').replace(/<\/small>(\s+)/,'$1</small>');
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
 // Appliances (#372): the second, coloured line that tells the machines apart at a small size
 const glyphAccent = {
@@ -7253,7 +7257,10 @@ class AuraDomu extends HTMLElement {
         if (node.textContent !== left) node.textContent = left;
       }
     }
-    setText(this.$('.clock'),dtf(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12() ?? false,timeZone}).format(now));
+    const clock = this.$('.clock'), clockParts = dtf(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12() ?? false,timeZone}).formatToParts(now);
+    const clockText = clockParts.map(p=>p.value).join('');
+    if (!clockParts.some(p=>p.type === 'dayPeriod')) setText(clock,clockText);
+    else if (clock.textContent !== clockText) clock.innerHTML = clockHTML(clockParts);
     if (!this.ui.event) setText(this.$('.date'),dtf(loc(),{weekday:'long',day:'numeric',month:'long',timeZone}).format(now));
   }
 

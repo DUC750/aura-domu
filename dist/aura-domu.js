@@ -176,7 +176,8 @@ button svg{flex:none}
 .stage-copy.is-event{animation:rise .45s ease both}
 .date{font-size:11px;color:color-mix(in srgb,var(--muted) 76%,var(--ink));letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:9px}
 .stage .date::before{content:'';width:21px;height:1px;background:var(--signal);box-shadow:0 0 12px var(--signal)}
-.clock{font-size:clamp(65px,9.3vw,109px);font-weight:300;letter-spacing:-.09em;line-height:1.04;font-variant-numeric:tabular-nums;margin:5px 0 4px}
+.clock{white-space:nowrap;font-size:clamp(65px,9.3vw,109px);font-weight:300;letter-spacing:-.09em;line-height:1.04;font-variant-numeric:tabular-nums;margin:5px 0 4px}
+.clock small{font-size:.36em;font-weight:400;letter-spacing:0}
 .stage-copy.is-event .clock{display:none}
 .headline{font-size:clamp(27px,4vw,50px);font-weight:420;letter-spacing:-.06em;line-height:1.1;max-width:17ch;overflow-wrap:anywhere}
 .stage-copy:not(.is-event) .headline{font-size:clamp(23px,3vw,33px);letter-spacing:-.04em}
@@ -3481,6 +3482,9 @@ const setText = (node,value) => {
   const text = String(value ?? '');
   if (node.textContent !== text) node.textContent = text;
 };
+// the big clock on Home: a.m./p.m. is small, so the time stays on one line on a phone
+const clockHTML = parts => parts.map(p=>p.type === 'dayPeriod' ? `<small>${escapeHTML(p.value)}</small>` : escapeHTML(p.value)).join('')
+  .replace(/(\s+)<small>/,'<small>$1').replace(/<\/small>(\s+)/,'$1</small>');
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
 // Appliances (#372): the second, coloured line that tells the machines apart at a small size
 const glyphAccent = {
@@ -7254,7 +7258,10 @@ class AuraDomu extends HTMLElement {
         if (node.textContent !== left) node.textContent = left;
       }
     }
-    setText(this.$('.clock'),dtf(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12() ?? false,timeZone}).format(now));
+    const clock = this.$('.clock'), clockParts = dtf(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12() ?? false,timeZone}).formatToParts(now);
+    const clockText = clockParts.map(p=>p.value).join('');
+    if (!clockParts.some(p=>p.type === 'dayPeriod')) setText(clock,clockText);
+    else if (clock.textContent !== clockText) clock.innerHTML = clockHTML(clockParts);
     if (!this.ui.event) setText(this.$('.date'),dtf(loc(),{weekday:'long',day:'numeric',month:'long',timeZone}).format(now));
   }
 
@@ -10761,8 +10768,9 @@ class AuraDomu extends HTMLElement {
   overview(rows,rooms,energyCardUpdate) {
     const lights = rows.filter(row => this.isLight(row));
     const lightsOn = lights.filter(row=>row.state === 'on');
-    const climate = rows.filter(row=>row.domain === 'climate' && !row.hrv && available(row) && !row.vehicle && this.prefs().entities[row.id]?.central_heat !== false);
     const climateRow = this.mainClimate();
+    // hidden thermostats (also TRVs behind a Versatile/Better Thermostat) must not report heat on Home
+    const climate = rows.filter(row=>row.domain === 'climate' && (!row.hidden || row === climateRow) && !row.hrv && available(row) && !row.vehicle && this.prefs().entities[row.id]?.central_heat !== false);
     const energy = this.powerRow(rows);
     const flow = this.energyNow();
     const flowHome = !energy && flow?.home != null ? flow.home : null;
@@ -19250,6 +19258,8 @@ class AuraDomu extends HTMLElement {
       else if (role === 'energy_today') hits = pool.filter(r=>{ const t = this.heatPumpText(r); return HP_NAME.test(t) && !HP_AUX.test(t) && this.heatPumpFits(r,'energy') && HP_TODAY.test(t) && !hpHeatWord(t); });
       else if (role === 'heat_today') hits = pool.filter(r=>{ const t = this.heatPumpText(r); return this.heatPumpFits(r,'energy') && HP_TODAY.test(t) && hpHeatWord(t) && !HP_AUX_HEAT.test(t); });
       else hits = pool.filter(r=>this.heatPumpFits(r,kind === 'water' ? 'temp' : kind) && this.heatPumpRoleMatch(r,role));
+      // a value in % is proposed as COP only when the name says so: "efficiency" in % can be a heat exchanger. Settings still offer it
+      if (role === 'cop') hits = hits.filter(r=>r.attrs?.unit_of_measurement !== '%' || /(^|[^a-z])(s?cop|jaz|spf)([^a-z]|$)/.test(this.heatPumpText(r)));
       if (kind === 'flag' && hits.length > 1) { const b = hits.filter(r=>r.domain === 'binary_sensor'); if (b.length === 1) return b[0].id; }
       for (const re of HP_PREFER[role] || []) { if (hits.length < 2) break; const p = hits.filter(r=>re.test(this.heatPumpText(r))); if (p.length) hits = p; }
       return hits.length === 1 ? hits[0].id : null;
