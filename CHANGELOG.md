@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.20.2
+
+- **Thermostat on narrow phones (#426, PR #429):** the + button is no longer cut off. The dial gets smaller on narrow cards, and on very narrow ones − and + move under the dial.
+- **Heating buttons (PR #428):** preset buttons always follow what the thermostat reports, and they are hidden when it says that it has no presets.
+- **Average electricity price (PR #423):** the daily average is now exact on days when the clocks change, in every time zone.
+- **Settings from older versions (PR #424):** settings that an old Aura version left in the browser are no longer moved to an account on their own. If your account has no Aura settings yet, you can transfer them with a button in Settings. If the account changes in the meantime, Aura stops and tells you.
+- **Keyboard (PR #424):** the focus stays on the page after Cancel and Done in Customise, and the hourly forecast can be scrolled with the arrow keys.
+- **Energy tab (#430):** the house has its own word in Spanish, French and Bulgarian instead of the name of the Home tab.
+- Thank you all for your suggestions, translations and reports!
+
 ## 0.20.1
 
 - **Hiding and removing tiles:** the hint in Customise now says that you can tap a tile to change, hide or remove it.

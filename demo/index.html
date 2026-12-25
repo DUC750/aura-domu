@@ -30,7 +30,7 @@ const forcedTheme = ['light', 'dark'].includes(q.get('theme')) ? q.get('theme') 
 let theme = forcedTheme;
 if (!theme) try { theme = localStorage.getItem('aura-domu:theme'); } catch {}
 if (theme === 'dark') document.body.classList.add('dark');
-await import(q.get('src') || '../dist/aura-domu.js?v=0.20.1');
+await import(q.get('src') || '../dist/aura-domu.js?v=0.20.2');
 await import('./mdi-demo.js');
 
 const now = Date.now(), H = 3600e3, D = 864e5;
