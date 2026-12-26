@@ -381,9 +381,13 @@ const chipPrefs = {v: 1, ui: {tab_tiles: {home: {add: ['sensor.odjazd']}}}, enti
 const ownTabPrefs = () => ({v: 1, own: {own1: {name: data.garden, icon: 'mdi:flower', hero: 'covers',
   tiles: {add: ['light.kuchnia_led', 'switch.kuchnia_okap', 'cover.salon_taras', 'cover.brama', 'climate.sypialnia_klima', 'scene.wieczor', 'script.podlewanie', 'sensor.stacja_aqi', 'sensor.ogrod_wilgotnosc']}}}});
 const ptzPrefs = {v: 1, entities: {'camera.wejscie': {ptz: {move: 'script.kamera_ruch', stop: 'script.kamera_stop', preset: 'script.kamera_pozycja', count: 3}}}};
+// ?account: Settings are kept like on a Home Assistant account (until the browser tab is closed), so a reload can be checked
+const account = q.has('account') ? {get: () => JSON.parse(sessionStorage.getItem('aura-demo-account') || 'null') || undefined, set: v => sessionStorage.setItem('aura-demo-account', JSON.stringify(v))} : null;
 hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', is_admin: true}, connected: true,
   config: {time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone, unit_system: {temperature: '°C'}, version: 'demo'},
   callWS: async msg => {
+    if (account && msg.type === 'frontend/get_user_data') return {value: account.get()};
+    if (account && msg.type === 'frontend/set_user_data') { account.set(msg.value); return {}; }
     if (msg.type === 'energy/get_prefs') return {device_consumption: [], energy_sources: [
       {type: 'grid', stat_energy_from: 'sensor.prad_dzis', stat_energy_to: 'sensor.oddane_dzis', stat_rate: 'sensor.siec_moc', cost_adjustment_day: 0},
       {type: 'solar', stat_energy_from: 'sensor.pv_dzis', stat_rate: 'sensor.pv_moc'},
@@ -399,7 +403,7 @@ hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', i
     return {[msg.entity_ids[0]]: pts};
   },
   callApi: async (method, path) => { const id = String(path).match(/^calendars\/([^?]+)/)?.[1]; return id ? (data.cal[id] || []) : []; },
-  connection: {subscribeMessage: async (cb, msg) => { setTimeout(() => cb(msg.type === 'frontend/subscribe_user_data' ? {value: q.has('own_tab') ? ownTabPrefs() : q.has('chips') ? chipPrefs : q.has('ptz') ? ptzPrefs : undefined} : msg.type === 'persistent_notification/subscribe' ? {type:'current', notifications:{demo:{notification_id:'demo', ...data.notice, created_at:new Date(Date.now() - 5 * 6e4).toISOString()}}} : {forecast: msg.forecast_type === 'hourly' ? data.hourly : data.daily}), 30); return () => {}; }},
+  connection: {subscribeMessage: async (cb, msg) => { setTimeout(() => cb(msg.type === 'frontend/subscribe_user_data' ? {value: account ? account.get() : q.has('own_tab') ? ownTabPrefs() : q.has('chips') ? chipPrefs : q.has('ptz') ? ptzPrefs : undefined} : msg.type === 'persistent_notification/subscribe' ? {type:'current', notifications:{demo:{notification_id:'demo', ...data.notice, created_at:new Date(Date.now() - 5 * 6e4).toISOString()}}} : {forecast: msg.forecast_type === 'hourly' ? data.hourly : data.daily}), 30); return () => {}; }},
   callService: async (domain, service, data = {}) => {
     const c = {};
     for (const id of ids(data.entity_id)) {

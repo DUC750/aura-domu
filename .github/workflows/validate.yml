@@ -36,3 +36,28 @@ jobs:
       - name: dist is up to date
         if: github.event_name != 'pull_request'
         run: git diff --exit-code dist/aura-domu.js
+
+  clicks:
+    name: Clicks in the demo (${{ matrix.screen }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        screen: [phone, tablet, desktop]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: node scripts/build.mjs
+      - run: npm install --no-save --no-audit --no-fund playwright-core@1.66.1
+      - name: Click through the demo
+        run: node scripts/check-clicks.mjs --screens ${{ matrix.screen }} --chrome "$(command -v google-chrome)"
+      - name: Keep the pictures of problems
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: clicks-${{ matrix.screen }}
+          path: docs/clicks/
+          if-no-files-found: ignore
