@@ -853,6 +853,31 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .todo-text{display:grid;gap:2px;min-width:0;text-align:left}.todo-due{font-size:11.5px;color:var(--muted)}.todo-due.today{color:var(--accent)}.todo-due.late{color:var(--bad)}.tile small.task-late{color:var(--bad)}
 .aura-dialog .todo-head{position:sticky;top:-20px;z-index:3;margin:-20px -20px 0;padding:20px 62px 8px 20px;background:var(--convex);border-radius:22px 22px 0 0}.aura-dialog .todo-head h2{margin:0;overflow-wrap:anywhere}.aura-dialog .todo-head .pop-x{top:12px;right:12px}
 .todo-form{margin:12px 0 4px}.aura-dialog .modes+.todo-form{margin-top:10px}
+.srv-bars{display:grid;gap:7px;width:100%;margin-top:4px;position:relative;z-index:1;container-type:inline-size}.srv-bar{margin-right:104px}.card:has(.srv-bars.many) .tile-art{display:none}
+.srv-bar{display:grid;grid-template-columns:minmax(34px,auto) minmax(0,1fr) 42px;align-items:center;gap:9px;font-size:12px;color:var(--muted)}
+.srv-bar b{font-weight:600;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.srv-track{display:block;height:5px;border-radius:5px;background:color-mix(in srgb,var(--muted) 20%,transparent);overflow:hidden}
+.srv-track i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--hot) 65%,transparent),var(--hot))}
+.srv-track[data-hot=true] i{background:#d8392f}.srv-track[data-hot=true]+b{color:var(--bad)}
+.srv-line{display:grid;grid-template-columns:9px minmax(0,1fr) auto;align-items:center;gap:9px;font-size:13px;color:var(--ink)}
+.srv-line span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srv-line b{font-size:12px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.srv-dot{width:9px;height:9px;border-radius:50%;background:var(--muted);opacity:.5}.srv-dot[data-up=true]{background:var(--good);opacity:1}.srv-dot[data-up=false]{background:var(--bad);opacity:1}.guest .srv-dot[data-up=false]{background:none;box-shadow:inset 0 0 0 1.5px var(--muted)}
+@container (max-width:270px){.srv-bar{margin-right:0;grid-template-columns:minmax(30px,auto) minmax(0,1fr) 36px;gap:7px}.srv-line{grid-template-columns:9px minmax(0,1fr);gap:1px 8px}.srv-line b{grid-column:2;font-size:11.5px}}
+@media(max-width:600px){.card[data-card=server] .tile-art{display:none}}
+.srv-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.srv-head .state-chip{font-size:12.5px;padding:6px 11px}
+.srv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));gap:10px}
+.srv-box{display:grid;align-content:start;gap:7px;min-width:0;padding:13px 14px;border-radius:16px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs);text-align:left;font:inherit;color:var(--ink)}
+.srv-box small{color:var(--muted);font-size:12px;overflow-wrap:anywhere}.srv-box strong{font-size:23px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums}.srv-box[data-hot=true] strong{color:var(--bad)}
+button.srv-box:active,button.srv-row:active{box-shadow:var(--sunken-sm)}
+.srv-sec{margin:18px 0 8px;font-size:13px;font-weight:600;color:var(--muted)}
+.srv-list{display:grid;gap:7px}
+.srv-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(50px,1fr) 52px;align-items:center;gap:11px;width:100%;min-height:44px;padding:8px 13px;border-radius:14px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs);text-align:left;font:inherit;font-size:14px;color:var(--ink)}
+.srv-row>span:first-child{min-width:0;overflow-wrap:anywhere}.srv-row b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.srv-row.guest{grid-template-columns:9px minmax(0,1fr) auto}.srv-row.guest small{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;text-align:right}.srv-row.plain{grid-template-columns:minmax(0,1fr) auto}
+.srv-set{width:100%;box-sizing:border-box;border-top:1px solid color-mix(in srgb,var(--muted) 14%,transparent);padding:12px 0}.srv-set>.f1-row{margin-bottom:8px}
+.srv-set .cost-sensors{gap:10px 14px;margin-top:12px}
+.srv-set .own-path{flex-wrap:wrap}.srv-set .own-path input{flex:1 1 180px;max-width:320px}
 .bat-line{display:flex;align-items:center;gap:10px}
 .bat-line>svg{width:20px;height:20px;flex:none;color:var(--bad)}
 .bat-line[data-warn=false]>svg{color:var(--good)}
@@ -2083,6 +2108,7 @@ const glyphs = {
   storm:'M5 13a4 4 0 1 1 1-8 6 6 0 0 1 11 2 3 3 0 0 1 0 6z M12 14l-2 4h4l-2 4', fog:'M4 8h16M3 12h18M5 16h14M7 20h10', wind:'M3 8h11a3 3 0 1 0-3-3 M3 12h16a3 3 0 1 1-3 3 M3 16h8',
   partly:'M8 3v1.5M3.5 5.5l1 1M2 10h1.5 M12.5 9.5A4 4 0 0 0 5 11.5 M9 20a4 4 0 1 1 1-8 5 5 0 0 1 9 2 3 3 0 0 1 0 6z', clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M12 7v5l3 2',
   check:'M5 12.5l4.5 4.5L19 7.5', gift:'M4 9h16v4H4z M5.5 13v7.5h13V13 M12 9v11.5 M12 9C7 9 7 4 9.5 4S12 9 12 9c0 0 0-5 2.5-5S17 9 12 9',
+  server:'M4 4.5h16v6H4z M4 13.5h16v6H4z M7.5 7.5h.01 M7.5 16.5h.01 M11 7.5h5.5 M11 16.5h5.5',
   kids:'M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M3 19.5a5.5 5.5 0 0 1 11 0 M16.5 12.5a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6z M16.5 15a4.5 4.5 0 0 1 4.5 4.5',
   cross:'M6 6l12 12M18 6 6 18',expand:'M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5',
   film:'M4 5h16v14H4z M8 5v14m8-14v14 M4 9h4m8 0h4M4 15h4m8 0h4', out:'M14 4h5v16h-5 M10 8l-4 4 4 4 M6 12h10',
@@ -2102,6 +2128,8 @@ const art = {
   shop:'M62 36h40l6 42H56z M72 36v-5a10 10 0 0 1 20 0v5 M68 50h4m6 0h14 M68 58h4m6 0h10 M68 66h4m6 0h12 M48 81h96',
   // podkładka z listą zadań, pierwsze odhaczone (kafelek Zadania na Domu)
   tasks:'M58 14h38v64H58z M69 14v-5h16v5z M64 26h7v7h-7z M65.5 29.5l2 2 3.5-4 M76 30h14 M64 42h7v7h-7z M76 46h11 M64 58h7v7h-7z M76 62h14 M40 81h96',
+  // two rack units with lights (Server card on Home)
+  server:'M52 12h62v18H52z M52 34h62v18H52z M52 56h62v18H52z M59 21h.5m5 0h.5 M59 43h.5m5 0h.5 M59 65h.5m5 0h.5 M82 18v6m6-6v6m6-6v6m6-6v6m6-6v6 M82 40v6m6-6v6m6-6v6m6-6v6m6-6v6 M82 62v6m6-6v6m6-6v6m6-6v6m6-6v6 M58 74v7m50-7v7 M40 81h96',
   // piłka przed bramką z siatką (kafelek Piłki na Domu)
   ball:'M66 78V24h74v54 M66 24l10 8h54l10-8 M76 32v46 M130 32v46 M89 32v46 M103 32v46 M117 32v46 M76 45h54 M76 58h54 M76 70h54'
     + ' M24 64a14 14 0 1 0 28 0a14 14 0 1 0-28 0 M38 58l5 4-2 6h-6l-2-6z M38 58v-8 M43 62l7-3 M41 68l4 6 M35 68l-4 6 M33 62l-7-3 M8 81h136',
@@ -2235,6 +2263,7 @@ const EN = {
   'Dodaj nagłówek':'Add header','Nazwa nagłówka':'Header name','Usuń nagłówek':'Remove header','Ukryj nagłówek':'Hide header','Pokaż nagłówek':'Show header','Przenieś do…':'Move to…','Przenieś: {n}':'Move: {n}','Bez nagłówka':'No header','np. Otwarte':'e.g. Open','Podaj nazwę nagłówka':'Enter a header name',
   'Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.':'Empty group. Move tiles here with the arrows or with "Move to…".','Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.':'A header splits the tiles of this tab into groups. Saved to your HA account.',
   'Nazwa zakładki':'Tab name','Zmień nazwę':'Rename','Zmień nazwę: {n}':'Rename: {n}','Zapis: Twoje konto HA, wszystkie urządzenia. Puste pole przywraca nazwę domyślną.':'Saved to your HA account, all devices. An empty field restores the default name.',
+  'Serwer':'Server','Serwery':'Servers','Procesor':'Processor','Pamięć RAM':'Memory','Dyski':'Storage','Dysk':'Disk','Dysk systemowy':'System disk','Temperatury':'Temperatures','Czas pracy':'Uptime','Działające maszyny wirtualne':'Virtual machines running','Działające kontenery':'Containers running','Lista maszyn':'List of machines','Maszyny':'Machines','Kontenery':'Containers','Maszyny i kontenery':'Machines and containers','Działa':'Running','Nie działa':'Not running','Zatrzymana':'Stopped','Nie działa: {n}':'Not running: {n}','Wszystkie działają':'All running','serwer':'server','serwery':'servers','serwerów':'servers','{a} z {b}':'{a} of {b}','CPU':'CPU','RAM':'RAM','Znaleziony sam':'Found automatically','Znaleziony sam, z Twoimi zmianami':'Found automatically, with your changes','Dodany ręcznie':'Added by you','Czujniki i nazwa':'Sensors and name','Przywróć automatyczne czujniki':'Restore automatic sensors','Pokazuj na Domu':'Show on Home','Dodaj serwer':'Add server','Nie wybrano':'None chosen','Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.':'Processor, memory, storage, temperatures and machines in one card on Home. Aura only shows the readings, it never starts or stops anything. It finds servers from the Proxmox VE, System Monitor and Glances integrations by itself. Add others by choosing their sensors.',
   'Zadania':'Tasks','Listy zadań':'Task lists','Nie wybrano. Karta Zadania się nie pokaże.':'None chosen. The Tasks card will not show.','Wybierz listy, aby karta się pojawiła':'Choose lists to show the card','zadanie':'task','zadania':'tasks','zadań':'tasks','Wszystko zrobione':'All done','{n} po terminie':'{n} overdue','{n} na dziś':'{n} due today','Po terminie':'Overdue','Zrobione':'Done','Wyczyść zrobione':'Clear done',
   'Zakupy':'Shopping','Pokazuj kupione':'Show bought','Ukrywaj kupione':'Hide bought','Pokazuj zrobione':'Show done','Ukrywaj zrobione':'Hide done','Pokaż kupione':'Show bought','Pokaż zrobione':'Show done','Listy zakupów':'Shopping lists','Wszystkie listy z Home Assistant':'All lists from Home Assistant','Wybierz listy':'Choose lists','Wszystko kupione':'All bought','{n} listy':'{n} lists','Dopisz…':'Add…','Lista jest pusta.':'The list is empty.','Kupione':'Bought','Wyczyść kupione':'Clear bought','Nie udało się zmienić listy.':'Could not change the list.','rzecz':'item','rzeczy':'items',
   'Powitanie':'Greeting','pora dnia i imię':'time of day and name','Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.':'For example an HA template sensor that greets people by name. Useful on a tablet with a technical account.',
@@ -2838,7 +2867,7 @@ const acValueLabels = {auto:'Auto',low:'Niski',medium:'Średni',high:'Wysoki','m
 // presety termostatu (#93, Versatile Thermostat): „boost” to Boost, a „none” wyłącza preset (tryb ręczny), więc nie „Turbo” / „Normalny” jak w klimatyzacji
 const thermoPresetLabels = {boost:'Boost',none:'Ręcznie'};
 const presetGlyph = {none:'clock',eco:'moon',comfort:'sun',boost:'fire',frost:'snow',away:'out',sleep:'moon',home:'home',activity:'spark'};
-const groups = {lights:{label:'Światła',glyph:'light'},covers:{label:'Rolety',glyph:'blinds'}, climate:{label:'Klimat',glyph:'thermo'}, energy:{label:'Energia',glyph:'bolt'}, security:{label:'Ochrona',glyph:'shield'}, bins:{label:'Kosze',glyph:'bin'}, football:{label:'Piłka nożna',glyph:'ball'}, shopping:{label:'Zakupy',glyph:'bullets'}, tasks:{label:'Zadania',glyph:'check'}, calendar:{label:'Kalendarz',glyph:'calendar'}};
+const groups = {lights:{label:'Światła',glyph:'light'},covers:{label:'Rolety',glyph:'blinds'}, climate:{label:'Klimat',glyph:'thermo'}, energy:{label:'Energia',glyph:'bolt'}, security:{label:'Ochrona',glyph:'shield'}, bins:{label:'Kosze',glyph:'bin'}, football:{label:'Piłka nożna',glyph:'ball'}, shopping:{label:'Zakupy',glyph:'bullets'}, tasks:{label:'Zadania',glyph:'check'}, server:{label:'Serwer',glyph:'server'}, calendar:{label:'Kalendarz',glyph:'calendar'}};
 const securityClasses = new Set(['door','window','opening','garage_door','lock','moisture','smoke','gas','carbon_monoxide','safety','tamper','motion','occupancy']);
 // słowa wykryć kamery (UniFi Protect, Reolink, Nest, Frigate, Dahua): takie encje nie są naciśnięciem dzwonka
 const DOORBELL_NOT = ['snooze','debug','motion','person','people','human','vehicle','car','animal','pet','dog','cat','package','parcel','face','license','licence','plate','smart','sound','audio','noise','speaking','speech','baby','cry','crossline','intrusion','linger','loitering','fence','object','occupancy','presence','detection','detected','detect','glass','ruch','osoba','osoby','pojazd','samochod','zwierze','paczka','dzwiek'];
@@ -3343,6 +3372,7 @@ const PREF_CLEAN = {
     : id === 'cal_hide' ? (typeof v === 'string' && v.length <= 200 ? v : undefined)
     : id === 'kids_hide' ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && x && x.length <= 64) ? [...new Set(v)] : undefined)
     : ['kids_on','bins_in_events','room_presence','room_presence_motion','room_scenes'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
+    : id === 'servers' ? cleanServers(v)
     : id === 'ma_user' ? (maUserOk(v) ? v : undefined)
     : id === 'heat_pump' ? (['on','off'].includes(v) ? v : undefined)
     : id.startsWith('heat_pump_') ? (HP_KEYS.includes(id.slice(10)) && typeof v === 'string' && (v === 'none' || ENTITY_REF.test(v) && !v.includes('#')) ? v : undefined)
@@ -4778,7 +4808,37 @@ const SEC_SECTIONS = {actions:['play','Akcje'],alarm:['shield','Centrala alarmow
 const KID_COLORS = ['#a2566f','#3f6f9e','#2f7f6a','#7a5aa6','#95601f','#3c7886'];
 const KID_PERIODS = {morning:'Rano',afternoon:'Po południu',evening:'Wieczorem',night:'Noc'};
 const CAL_COLORS = ['#e68768','#5b8def','#3fae7a','#b07ad6','#d4a13a','#4fb3bf'];
-const HOME_CARDS = {lights:['light','Światła'],climate:['thermo','Klimat'],energy:['bolt','Energia'],yesterday:['bolt','Wczoraj'],security:['shield','Ochrona'],covers:['blinds','Rolety'],calendar:['calendar','Kalendarz'],calendar_month:['calendar','Kalendarz: miesiąc'],football:['ball','Piłka nożna'],bins:['bin','Kosze'],shopping:['bullets','Zakupy'],tasks:['check','Zadania']};
+const HOME_CARDS = {lights:['light','Światła'],climate:['thermo','Klimat'],energy:['bolt','Energia'],yesterday:['bolt','Wczoraj'],security:['shield','Ochrona'],covers:['blinds','Rolety'],calendar:['calendar','Kalendarz'],calendar_month:['calendar','Kalendarz: miesiąc'],football:['ball','Piłka nożna'],bins:['bin','Kosze'],shopping:['bullets','Zakupy'],tasks:['check','Zadania'],server:['server','Serwer']};
+// Server card (#445): what one server can show. `many` takes a list of sensors.
+const SERVER_ROLES = {status:{label:'Stan'},cpu:{label:'Procesor'},ram:{label:'Pamięć RAM'},disk:{label:'Dyski',many:true},temp:{label:'Temperatury',many:true},
+  up:{label:'Czas pracy'},vms:{label:'Działające maszyny wirtualne'},lxc:{label:'Działające kontenery'},guests:{label:'Lista maszyn',many:true}};
+const SERVER_MAX = 8, SERVER_LIST_MAX = 30, SERVER_HOT = 90;
+// Translation keys of the readings, by integration. Only these are filled in without asking:
+// Proxmox VE (built in and the HACS one, which used the same domain before 7.0), System Monitor and Glances.
+const SERVER_PROXMOX = {host:['node_cpu','node_status','qemu_on','lxc_on','load_1m'],status:['node_status','status'],cpu:['node_cpu','cpu_used'],ram:['node_memory_percentage','memory_used_perc'],
+  used:['node_memory','memory_used'],total:['node_max_memory','memory_total'],disk:['disk_used_perc','storage_used_percentage','zfs_used_perc'],up:['uptime'],vms:['qemu_on'],lxc:['lxc_on'],
+  gcpu:['vm_cpu','container_cpu','cpu_used'],gram:['vm_memory_percentage','container_memory_percentage','memory_used_perc']};
+const SERVER_KEYS = {
+  proxmoxve:SERVER_PROXMOX, proxmoxve_custom:SERVER_PROXMOX,
+  systemmonitor:{host:['processor_use','memory_use_percent','disk_use_percent','load_1m'],cpu:['processor_use'],ram:['memory_use_percent'],used:['memory_use'],disk:['disk_use_percent'],up:['last_boot']},
+  glances:{host:['cpu_usage','memory_usage','disk_usage','processor_load'],cpu:['cpu_usage'],ram:['memory_usage'],used:['memory_use'],disk:['disk_usage'],up:['uptime'],lxc:['container_active']},
+};
+const SERVER_KEY = /^(?:d:[a-z0-9_-]{1,64}|own[1-9])$/i;
+const cleanServers = v => {
+  if (!isObj(v)) return undefined;
+  const ref = x => typeof x === 'string' && ENTITY_REF.test(x) && !x.includes('#'), out = {};
+  for (const [key,s] of Object.entries(v).slice(0,30)) {
+    if (!SERVER_KEY.test(key) || !isObj(s)) continue;
+    const o = {};
+    if (typeof s.name === 'string' && s.name.trim()) o.name = s.name.trim().slice(0,40);
+    if (s.hidden === true) o.hidden = true;
+    for (const [role,{many}] of Object.entries(SERVER_ROLES)) {
+      if (many ? Array.isArray(s[role]) : s[role] === 'none' || ref(s[role])) o[role] = many ? [...new Set(s[role].filter(ref))].slice(0,SERVER_LIST_MAX) : s[role];
+    }
+    if (Object.keys(o).length || key.startsWith('own')) out[key] = o;
+  }
+  return Object.keys(out).length ? out : undefined;
+};
 const deviceSkip = new Set(['type','name','switches','problems','camera','image','style','program','start','remote_start']);
 const deviceListField = (key,value) => key === 'switches' || key === 'problems' || key === 'rows' && Array.isArray(value);
 const costNumber = value => (typeof value === 'number' || typeof value === 'string' && value.trim()) && Number.isFinite(Number(value)) ? Number(value) : null;
@@ -5384,7 +5444,7 @@ class AuraDomu extends HTMLElement {
   }
   homeCards(personal = false) {
     const known = Object.keys(HOME_CARDS), prefs = this.cardPrefs(personal);
-    const base = Array.isArray(this.config?.overview) ? this.config.overview.filter(k=>known.includes(k)) : known.filter(k=>!['yesterday','bins','football','calendar','calendar_month'].includes(k));
+    const base = Array.isArray(this.config?.overview) ? this.config.overview.filter(k=>known.includes(k)) : known.filter(k=>!['yesterday','bins','football','calendar','calendar_month','server'].includes(k));
     const order = [...new Set([...prefs.order.filter(k=>known.includes(k)),...base,...known])];
     return order.map(key=>({key,on:Object.prototype.hasOwnProperty.call(prefs.on,key) && typeof prefs.on[key] === 'boolean' ? prefs.on[key] : base.includes(key)}));
   }
@@ -7088,6 +7148,7 @@ class AuraDomu extends HTMLElement {
     });
     this.root.addEventListener('submit', ev => {
       if (ev.target.matches?.('.ma-user-form')) { ev.preventDefault(); void this.pickMaUser(ev.target.querySelector('.ma-user-name')?.value); return; }
+      if (ev.target.matches?.('.server-name-form')) { ev.preventDefault(); this.serverRename(ev.target.dataset.val,ev.target.querySelector('input')?.value); return; }
       if (!ev.target.matches('.energy-cost-form')) return;
       ev.preventDefault();
       this.saveEnergyCostConfig(new FormData(ev.target));
@@ -7719,6 +7780,7 @@ class AuraDomu extends HTMLElement {
         ,r=>[r.roomName && this.displayText(r.roomName),available(r) ? fmtW(this.watts(r.id)) : T('Brak odczytu')].filter(Boolean).join(' · ')));
       if (id === 'todo_lists') return multi('Listy zakupów',this.pickerList(ents(r=>r.domain === 'todo')),10);
       if (id === 'task_lists') return multi('Listy zadań',this.pickerList(ents(r=>r.domain === 'todo')),10);
+      if (id.startsWith('server|')) return this.serverPickOptions(id);
       if (id === 'quick') return multi('Szybkie akcje',this.pickerList(ents(r=>QUICK_DOMAINS.includes(r.domain) && !this.readOnly(r.id)),r=>this.displayText(r.roomName)),12);
       if (id === 'home_rooms') return multi('Pokoje na Domu',(this.allRooms || []).map(r=>[String(r.id),String(this.displayText(r.name || r.id))]),60);
       if (id === 'weather_entity') return {title:T('Źródło pogody'),value:U.weather_entity || '',options:[['',T('Automatycznie')],
@@ -9303,6 +9365,7 @@ class AuraDomu extends HTMLElement {
     if (ed.type === 'virtual-device' || ed.type === 'virtual-backup') { this.renderVirtualEditor(ed,foot); return; }
     if (ed.type === 'teamtracker') { this.setHTML('.aura-dialog',this.ttDialog()); return; }
     if (ed.type === 'todo') { this.setHTML('.aura-dialog',this.todoDialog()); return; }
+    if (ed.type === 'server') { this.setHTML('.aura-dialog',this.serverDialog()); return; }
     if (ed.type === 'heatplan') { this.setHTML('.aura-dialog',this.hpDialog()); return; }
     if (ed.type === 'alarmpad') { this.setHTML('.aura-dialog',this.alarmPadDialog()); return; }
     if (ed.type === 'devpop') { this.renderPopup(); return; }
@@ -11071,7 +11134,7 @@ class AuraDomu extends HTMLElement {
       return this.card('covers',shadesOpen > 0,coversBody,drawing('blinds'),true);
     };
     const footballTeam = this.tabVisible('football') && this.sportHomeTeam();
-    const todoLists = this.todoLists(), taskLists = this.taskLists();
+    const todoLists = this.todoLists(), taskLists = this.taskLists(), servers = this.serverList();
     const eCfg = this.config?.energy_page || {}, yPlan = this.energyCostPlan(eCfg);
     if (baseCards.some(x=>x.key === 'yesterday' && x.on) && yPlan.enabled) void this.loadEnergyCosts(yPlan);
     const yesterdayData = this.yesterdayHomeData(rows);
@@ -11086,6 +11149,7 @@ class AuraDomu extends HTMLElement {
       football:footballTeam && (()=>this.footballHomeCard(footballTeam)),
       shopping:todoLists.length && (()=>this.todoHomeCard(todoLists)),
       tasks:taskLists.length && (()=>this.taskHomeCard(taskLists)),
+      server:servers.length && (()=>this.serverHomeCard(servers)),
       calendar:calendarEvents.length && (()=>this.calendarHomeCard(calendarEvents)),
       calendar_month:calendarVisible && this.calIds().length && (()=>this.calendarMonthCard()),
     };
@@ -17208,6 +17272,212 @@ class AuraDomu extends HTMLElement {
     await this.call(`todo:${id}`,'todo',service,{entity_id:id,...data},'Nie udało się zmienić listy.');
     void this.loadTodo(id);
   }
+  /* ---------- Server card (#445): read-only, off by default; several servers ---------- */
+  // servers known without asking: one device of a supported integration = one server
+  serverAuto() {
+    return this.memo('serverAuto',()=>{
+      const H = this._hass || {}, R = H.entities || {}, D = H.devices || {}, S = H.states || {}, byDev = new Map();
+      for (const [id,e] of Object.entries(R)) {
+        if (!e?.device_id || !SERVER_KEYS[e.platform] || !S[id] || e.hidden || e.hidden_by || e.disabled_by || !/^(sensor|binary_sensor)\./.test(id)) continue;
+        if (!byDev.has(e.device_id)) byDev.set(e.device_id,[]);
+        byDev.get(e.device_id).push({id,key:String(e.translation_key || ''),dc:S[id].attributes?.device_class || '',platform:e.platform,sensor:id.startsWith('sensor.')});
+      }
+      const model = dev => fold(D[dev]?.model), isGuest = dev => /^(qemu|vm|lxc|container)$/.test(model(dev)), out = [];
+      for (const [dev,list] of byDev) {
+        const K = SERVER_KEYS[list[0].platform];
+        if (isGuest(dev) || !list.some(x=>x.sensor && K.host.includes(x.key))) continue;
+        const kids = [...byDev.keys()].filter(d=>D[d]?.via_device_id === dev), guests = kids.filter(isGuest), parts = [...list,...kids.filter(d=>!isGuest(d)).flatMap(d=>byDev.get(d))];
+        const one = role => { for (const k of K[role] || []) { const x = list.find(e=>e.key === k && (e.sensor || role === 'status')); if (x) return x.id; } return ''; };
+        const text = d => this.serverDevName(d);
+        out.push({key:`d:${dev}`,name:text(dev),status:one('status'),cpu:one('cpu'),ram:one('ram'),used:one('used'),total:one('total'),
+          up:one('up') || list.find(x=>x.sensor && x.dc === 'uptime')?.id || '',vms:one('vms'),lxc:one('lxc'),
+          disk:parts.filter(x=>x.sensor && K.disk.includes(x.key)).map(x=>x.id),temp:parts.filter(x=>x.sensor && x.dc === 'temperature').map(x=>x.id),
+          guests:guests.sort((a,b)=>collator.compare(text(a),text(b))).map(d=>(byDev.get(d).find(x=>!x.sensor && x.key === 'status') || byDev.get(d).find(x=>['status_raw','vm_status','container_status'].includes(x.key)))?.id).filter(Boolean)});
+      }
+      return out.sort((a,b)=>collator.compare(a.name,b.name));
+    });
+  }
+  serverDevName(dev) { const d = this._hass?.devices?.[dev]; return String(d?.name_by_user || d?.name || '').trim(); }
+  serverPrefs() { const v = this.uiPrefs().servers; return isObj(v) ? v : {}; }
+  // automatic servers with the user's corrections, then servers added by hand; Settings also need the hidden ones
+  serverList(all = false) {
+    const P = this.serverPrefs(), autos = this.serverAuto();
+    const make = (key,auto) => {
+      const own = isObj(P[key]) ? P[key] : {}, s = {key,auto,own,name:own.name || auto?.name || T('Serwer'),hidden:own.hidden === true};
+      for (const [role,{many}] of Object.entries(SERVER_ROLES)) s[role] = many ? Array.isArray(own[role]) ? own[role] : auto?.[role] || [] : own[role] === 'none' ? '' : own[role] || auto?.[role] || '';
+      s.used = own.ram ? '' : auto?.used || ''; s.total = own.ram ? '' : auto?.total || '';
+      return s;
+    };
+    const list = [...autos.map(a=>make(a.key,a)),...Object.keys(P).filter(k=>k.startsWith('own')).sort().map(k=>make(k,null))].slice(0,SERVER_MAX);
+    return all ? list : list.filter(s=>!s.hidden && Object.entries(SERVER_ROLES).some(([role,{many}])=>many ? s[role].length : s[role]));
+  }
+  // a reading in percent; null when there is none, so the card shows "—" and never a guess
+  serverPct(id) {
+    const r = id && this.row(id);
+    if (!available(r) || String(r.state).trim() === '' || String(r.attrs.unit_of_measurement || '').trim() !== '%') return null;
+    const v = Number(r.state);
+    return Number.isFinite(v) ? Math.max(0,Math.min(100,v)) : null;
+  }
+  serverBytes(id) {
+    const r = id && this.row(id), v = available(r) && String(r.state).trim() !== '' ? Number(r.state) : NaN;
+    const m = /^([kmgt]?)(i?)b$/i.exec(String(r?.attrs?.unit_of_measurement || '').trim());
+    return m && Number.isFinite(v) && v >= 0 ? v * (m[2] ? 1024 : 1000) ** ' kmgt'.indexOf(m[1].toLowerCase() || ' ') : null;
+  }
+  serverRam(s) {
+    const used = this.serverBytes(s.used), total = this.serverBytes(s.total), direct = this.serverPct(s.ram);
+    const pct = direct ?? (!s.own.ram && used != null && total ? Math.min(100,used / total * 100) : null);
+    const gb = v => format(Math.round(v / 1024 ** 3 * 10) / 10);
+    return {pct,note:used != null && total ? T('{a} z {b}',{a:gb(used),b:`${gb(total)} GiB`}) : used != null ? `${gb(used)} GiB` : ''};
+  }
+  // true: running, false: stopped, null: unknown
+  serverUp(id) {
+    const r = id && this.row(id), v = available(r) ? fold(r.state) : '';
+    return ['on','online','running','up','active','connected','home'].includes(v) ? true : ['off','offline','stopped','not_running','shutdown','down','inactive','disconnected','not_home','paused','suspended'].includes(v) ? false : null;
+  }
+  serverUptime(s) {
+    const r = s.up && this.row(s.up), v = available(r) ? String(r.state).trim() : '';
+    if (!v || this.serverUp(s.status) === false) return '';
+    let min = NaN;
+    if (Number.isFinite(Number(v))) {
+      const u = fold(r.attrs.unit_of_measurement);
+      min = Number(v) * (/^(s|sec|seconds?)$/.test(u) ? 1 / 60 : /^(min|minutes?)$/.test(u) ? 1 : /^(h|hours?)$/.test(u) ? 60 : /^(d|days?)$/.test(u) ? 1440 : NaN);
+    } else min = (Date.now() - Date.parse(v)) / 6e4;
+    if (!Number.isFinite(min) || min < 0) return '';
+    const days = Math.floor(min / 1440);
+    return days ? plN(days,'dzień','dni','dni') : durationHM(Math.floor(min));
+  }
+  serverCount(id) { const r = id && this.row(id), v = available(r) && String(r.state).trim() !== '' ? Number(r.state) : NaN; return Number.isFinite(v) && v >= 0 ? v : null; }
+  // highest reading of a list, with its row
+  serverTop(ids,read) { return ids.map(id=>({id,v:read(id)})).filter(x=>x.v != null).sort((a,b)=>b.v - a.v)[0] || null; }
+  serverTemp(id) { const r = this.row(id), v = available(r) && String(r.state).trim() !== '' ? Number(r.state) : NaN; return Number.isFinite(v) ? v : null; }
+  serverGuests(s) {
+    const R = this._hass?.entities || {};
+    return s.guests.map(id=>{
+      const e = R[id], K = SERVER_KEYS[e?.platform], dev = e?.device_id, row = this.row(id);
+      const find = keys => K?.gcpu && dev ? this.serverPct(Object.keys(R).find(x=>R[x].device_id === dev && x.startsWith('sensor.') && keys.includes(R[x].translation_key))) : null;
+      const up = this.serverUp(id);
+      return {id,up,name:(K && this.serverDevName(dev)) || (row ? this.labelFor(row) : id),cpu:up ? find(K?.gcpu || []) : null,ram:up ? find(K?.gram || []) : null};
+    });
+  }
+  serverMachines(s) {
+    const vms = this.serverCount(s.vms), lxc = this.serverCount(s.lxc);
+    if (vms != null || lxc != null) return [vms != null && `${T('Maszyny')}: ${vms}`,lxc != null && `${T('Kontenery')}: ${lxc}`].filter(Boolean).join(' · ');
+    const up = s.guests.map(id=>this.serverUp(id));
+    return up.length ? `${T('Maszyny')}: ${up.includes(null) ? '—' : T('{a} z {b}',{a:up.filter(Boolean).length,b:up.length})}` : '';
+  }
+  serverPctText(v) { return v == null ? '—' : `${Math.round(v)}%`; }
+  serverTrack(v) { return `<span class="srv-track" data-hot="${v != null && v >= SERVER_HOT}" aria-hidden="true"><i style="width:${v == null ? 0 : v.toFixed(1)}%"></i></span>`; }
+  serverHomeCard(list = this.serverList()) {
+    if (!list.length) return '';
+    const ups = list.map(s=>this.serverUp(s.status)), down = ups.filter(v=>v === false).length;
+    if (list.length === 1) {
+      const s = list[0], cpu = this.serverPct(s.cpu), ram = this.serverRam(s).pct, disk = this.serverTop(s.disk,id=>this.serverPct(id)), temp = this.serverTop(s.temp,id=>this.serverTemp(id));
+      const value = ups[0] === false ? T('Nie działa') : ups[0] ? T('Działa') : cpu != null ? `${T('CPU')} ${this.serverPctText(cpu)}` : '—';
+      const note = [s.name,temp && `${format(Math.round(temp.v),this.row(temp.id).attrs.unit_of_measurement || '°')}`,this.serverUptime(s)].filter(Boolean).join(' · ');
+      const bars = [(s.cpu) && ['CPU',cpu],(s.ram || s.used && s.total) && ['RAM',ram],s.disk.length && ['Dysk',disk?.v ?? null]].filter(Boolean);
+      return this.card('server',down > 0,`<span class="value">${escapeHTML(value)}</span><small>${escapeHTML(note)}</small><div class="srv-bars">${bars.map(([l,v])=>`<div class="srv-bar"><span>${escapeHTML(T(l))}</span>${this.serverTrack(v)}<b>${this.serverPctText(v)}</b></div>`).join('')}</div>`,drawing('server'),true);
+    }
+    const known = ups.filter(v=>v != null).length;
+    const value = down ? T('Nie działa: {n}',{n:down}) : known === list.length ? T('Wszystkie działają') : plN(list.length,'serwer','serwery','serwerów');
+    const lines = list.slice(0,4).map((s,i)=>`<div class="srv-line"><i class="srv-dot" data-up="${ups[i] ?? ''}"></i><span>${escapeHTML(s.name)}</span><b>${ups[i] === false ? escapeHTML(T('Nie działa')) : `CPU ${this.serverPctText(this.serverPct(s.cpu))} · RAM ${this.serverPctText(this.serverRam(s).pct)}`}</b></div>`).join('');
+    return this.card('server',down > 0,`<span class="value">${escapeHTML(value)}</span><div class="srv-bars many">${lines}</div>${list.length > 4 ? `<small>${escapeHTML(T('i {n} więcej',{n:list.length - 4}))}</small>` : ''}`,drawing('server'),true);
+  }
+  openServers() { if (this.serverList().length) this.openEditor({type:'server'}); }
+  serverDialog() {
+    const list = this.serverList(), s = list.find(x=>x.key === this.serverNow) || list[0];
+    const head = title => `<div class="todo-head"><h2 tabindex="-1" autofocus>${escapeHTML(title)}</h2><button class="round pop-x" data-act="ed-close" aria-label="${escapeHTML(T('Zamknij'))}" title="${escapeHTML(T('Zamknij'))}">${icon('cross')}</button></div>`;
+    if (!s) return head(T('Serwer'));
+    const tabs = list.length > 1 ? `<div class="modes">${list.map(x=>`<button class="preset" data-act="server-tab" data-val="${escapeHTML(x.key)}" aria-pressed="${x === s}"><i class="srv-dot" data-up="${this.serverUp(x.status) ?? ''}"></i>${escapeHTML(x.name)}</button>`).join('')}</div>` : '';
+    const up = this.serverUp(s.status), statusRow = s.status && this.row(s.status), upText = this.serverUptime(s), chip = (g,t) => `<span class="state-chip">${icon(g)}${escapeHTML(t)}</span>`;
+    const machines = this.serverMachines(s);
+    const chips = [s.status && `<span class="state-chip"><i class="srv-dot" data-up="${up ?? ''}"></i>${escapeHTML(up ? T('Działa') : up === false ? T('Nie działa') : available(statusRow) ? this.stateText(statusRow) : T('Brak odczytu'))}</span>`,
+      s.up && chip('clock',`${T('Czas pracy')}: ${upText || '—'}`),machines && chip('rooms',machines)].filter(Boolean).join('');
+    const box = (id,label,value,pct,note = '') => { const real = id && this.row(id); return `<${real ? `button data-act="server-open" data-id="${escapeHTML(id)}"` : 'div'} class="srv-box" data-hot="${pct != null && pct >= SERVER_HOT}"><small>${escapeHTML(label)}</small><strong>${escapeHTML(value)}</strong>${pct === undefined ? '' : this.serverTrack(pct)}${note ? `<small>${escapeHTML(note)}</small>` : ''}</${real ? 'button' : 'div'}>`; };
+    const cpu = this.serverPct(s.cpu), ram = this.serverRam(s), degree = id => { const v = this.serverTemp(id); return v == null ? '—' : format(Math.round(v * 10) / 10,this.row(id).attrs.unit_of_measurement || '°'); };
+    const boxes = [s.cpu && box(s.cpu,T('Procesor'),this.serverPctText(cpu),cpu),(s.ram || s.used && s.total) && box(s.ram || s.used,T('Pamięć RAM'),this.serverPctText(ram.pct),ram.pct,ram.note),
+      s.temp.length === 1 && box(s.temp[0],T('Temperatura'),degree(s.temp[0]))].filter(Boolean).join('');
+    const names = ids => { const rows = ids.map(id=>this.row(id)).filter(Boolean), m = this.pickerNames(rows); return id => this.serverPartName(id,s) || m.get(id) || id; };
+    const diskName = names(s.disk), tempName = names(s.temp);
+    const disks = s.disk.map(id=>{ const v = this.serverPct(id); return `<button class="srv-row" data-act="server-open" data-id="${escapeHTML(id)}"><span>${escapeHTML(diskName(id))}</span>${this.serverTrack(v)}<b>${this.serverPctText(v)}</b></button>`; }).join('');
+    const temps = s.temp.length > 1 ? s.temp.map(id=>`<button class="srv-row plain" data-act="server-open" data-id="${escapeHTML(id)}"><span>${escapeHTML(tempName(id))}</span><b>${escapeHTML(degree(id))}</b></button>`).join('') : '';
+    const guests = this.serverGuests(s).map(g=>`<button class="srv-row guest" data-act="server-open" data-id="${escapeHTML(g.id)}"><i class="srv-dot" data-up="${g.up ?? ''}"></i><span>${escapeHTML(g.name)}</span><small>${escapeHTML(g.up == null ? '—' : g.up ? [g.cpu != null && `CPU ${this.serverPctText(g.cpu)}`,g.ram != null && `RAM ${this.serverPctText(g.ram)}`].filter(Boolean).join(' · ') || T('Działa') : T('Zatrzymana'))}</small></button>`).join('');
+    const sec = (title,body) => body ? `<p class="srv-sec">${escapeHTML(T(title))}</p><div class="srv-list">${body}</div>` : '';
+    return `${head(list.length > 1 ? T('Serwery') : s.name)}${tabs}${chips ? `<div class="srv-head">${chips}</div>` : ''}${boxes ? `<div class="srv-grid">${boxes}</div>` : ''}${sec('Dyski',disks)}${sec('Temperatury',temps)}${sec('Maszyny i kontenery',guests)}`;
+  }
+  // a disk or a probe on its own device is best called by that device; on the server itself by the name of the sensor
+  serverPartName(id,s) {
+    const e = this._hass?.entities?.[id], dev = e?.device_id;
+    if (!SERVER_KEYS[e?.platform] || !dev) return '';
+    if (`d:${dev}` !== s.key) return this.serverDevName(dev);
+    const own = this.prefs().entities[id]?.name;
+    if (typeof own === 'string' && own.trim()) return own.trim();
+    if (e.translation_key === 'disk_used_perc') return T('Dysk systemowy');
+    const full = String(this._hass?.states?.[id]?.attributes?.friendly_name || ''), base = this.serverDevName(dev);
+    return base && full.startsWith(`${base} `) ? full.slice(base.length + 1) : full;
+  }
+  /* Settings → Home: every sensor of every server can be chosen or corrected */
+  serverTile() {
+    const list = this.serverList(true), on = this.homeCards().find(c=>c.key === 'server')?.on === true, free = this.serverFreeKey() && list.length < SERVER_MAX;
+    const opened = this.serverOpen ||= new Set(), P = this.serverPrefs();
+    const rows = list.map(s=>{
+      const key = escapeHTML(s.key), name = escapeHTML(s.name), fixed = Object.keys(SERVER_ROLES).some(r=>s.own[r] !== undefined);
+      const pick = (role,{label,many}) => {
+        const id = `server|${s.key}|${role}`;
+        return `<div class="ui-pref"><p>${escapeHTML(T(label))}</p>${many ? `<button class="mini" data-act="pick" data-pick="ui" data-id="${escapeHTML(id)}" aria-haspopup="dialog">${escapeHTML(s[role].length ? `${T('Wybrane')}: ${s[role].length}` : `+ ${T('Dodaj')}`)}</button>` : this.pickButton('ui','server-pick',id)}</div>`;
+      };
+      return `<div class="srv-set"><div class="f1-row${s.hidden ? ' done' : ''}">${icon('server')}<div><b>${name}</b><small>${escapeHTML(T(s.auto ? fixed ? 'Znaleziony sam, z Twoimi zmianami' : 'Znaleziony sam' : 'Dodany ręcznie'))}</small></div>
+        ${s.auto ? `<button class="toggle" data-act="server-hide" data-val="${key}" aria-pressed="${!s.hidden}" aria-label="${escapeHTML(T(s.hidden ? 'Pokaż: {n}' : 'Ukryj: {n}',{n:s.name}))}">${icon('power')}</button>` : `<button class="round" data-act="server-del" data-val="${key}" aria-label="${escapeHTML(T('Usuń: {n}',{n:s.name}))}">×</button>`}</div>
+        ${s.hidden ? '' : `<button class="mini" data-act="server-fold" data-val="${key}" aria-expanded="${opened.has(s.key)}">${escapeHTML(T(opened.has(s.key) ? 'Zwiń' : 'Czujniki i nazwa'))}</button>
+        ${opened.has(s.key) ? `<form class="own-path server-name-form" data-val="${key}"><input class="ed-input" value="${name}" maxlength="40" autocomplete="off" aria-label="${escapeHTML(T('Nazwa'))}"><button type="submit" class="mini">${escapeHTML(T('Zapisz'))}</button></form>
+        <div class="cost-sensors">${Object.entries(SERVER_ROLES).map(([role,def])=>pick(role,def)).join('')}</div>${s.auto && isObj(P[s.key]) && fixed ? `<div class="device-actions"><button class="mini" data-act="server-reset" data-val="${key}">${escapeHTML(T('Przywróć automatyczne czujniki'))}</button></div>` : ''}` : ''}`}</div>`;
+    }).join('');
+    return `<article class="tile wide-tile" id="server-settings"><span class="label">${icon('server')}${escapeHTML(T('Serwery'))}</span><div class="card-body"><p class="note-line">${escapeHTML(T('Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.'))}</p>
+      <div class="modes">${[[true,'Pokazuj na Domu'],[false,'Nie pokazuj']].map(([v,l])=>`<button class="preset" data-act="server-card" data-val="${v}" aria-pressed="${on === v}">${escapeHTML(T(l))}</button>`).join('')}</div>
+      ${rows}<div class="device-actions"><button class="mini" data-act="server-add" ${free ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj serwer'))}</button></div></div></article>`;
+  }
+  serverFreeKey() { const P = this.serverPrefs(); return Array.from({length:9},(_,i)=>`own${i + 1}`).find(k=>!P[k]) || ''; }
+  editServer(key,change) {
+    if (!SERVER_KEY.test(key)) return;
+    this.setPrefs(q=>{
+      const all = {...(isObj(q.ui.servers) ? q.ui.servers : {})}, next = {...(isObj(all[key]) ? all[key] : {})};
+      if (change(next) === null || !Object.keys(next).length && !key.startsWith('own')) delete all[key]; else all[key] = next;
+      if (Object.keys(all).length) q.ui.servers = all; else delete q.ui.servers;
+    });
+  }
+  serverRename(key,value) { const name = String(value || '').trim().slice(0,40); this.editServer(key,s=>{ if (name && name !== this.serverAuto().find(a=>a.key === key)?.name) s.name = name; else delete s.name; }); }
+  serverAction(act,button) {
+    const key = button.dataset.val, opened = this.serverOpen ||= new Set();
+    if (act === 'server-card') { if (String(this.homeCards().find(c=>c.key === 'server')?.on === true) !== key) this.editCards('card-toggle','server'); }
+    else if (act === 'server-fold') { if (!opened.delete(key)) opened.add(key); this.queue(); }
+    else if (act === 'server-hide') this.editServer(key,s=>{ if (s.hidden) delete s.hidden; else s.hidden = true; });
+    else if (act === 'server-del') { opened.delete(key); this.editServer(key,()=>null); }
+    else if (act === 'server-reset') this.editServer(key,s=>{ for (const role of Object.keys(SERVER_ROLES)) delete s[role]; });
+    else if (act === 'server-add') { const k = this.serverFreeKey(); if (k) { opened.add(k); this.editServer(k,()=>{}); } }
+    else return false;
+    return true;
+  }
+  serverFits(r,role) {
+    const u = String(r.attrs.unit_of_measurement || '').trim(), dc = r.attrs.device_class || '', num = r.domain === 'sensor' && Number.isFinite(Number(r.state));
+    if (role === 'status' || role === 'guests') return ['binary_sensor','switch','input_boolean'].includes(r.domain) || r.domain === 'sensor' && !u && (!num || !available(r)) && !['timestamp','uptime','date'].includes(dc);
+    if (r.domain !== 'sensor') return false;
+    if (role === 'temp') return dc === 'temperature' || /^°[CF]$/.test(u);
+    if (role === 'up') return ['timestamp','uptime','duration'].includes(dc) || /^(s|min|h|d)$/.test(u);
+    if (role === 'vms' || role === 'lxc') return !u && !dc && (num || !available(r));
+    return u === '%' && !['battery','humidity','moisture'].includes(dc);
+  }
+  serverPickOptions(id) {
+    const [,key,role] = id.split('|'), def = Object.hasOwn(SERVER_ROLES,role) ? SERVER_ROLES[role] : null, s = def && this.serverList(true).find(x=>x.key === key);
+    if (!s) return null;
+    const R = this._hass?.entities || {}, near = r => SERVER_KEYS[R[r.id]?.platform] ? 1 : 0, value = r => available(r) ? this.stateText(r) : T('Brak odczytu');
+    const chosen = new Set(def.many ? s[role] : [s[role]]);
+    const rows = this.getModel().rows.filter(r=>chosen.has(r.id) || !r.hidden && this.serverFits(r,role)).sort((a,b)=>chosen.has(b.id) - chosen.has(a.id) || near(b) - near(a) || collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,400);
+    const options = this.pickerList(rows,value,false), title = `${s.name}: ${T(def.label)}`;
+    if (def.many) return {title,multi:true,options,selected:s[role].filter(x=>rows.some(r=>r.id === x)),max:SERVER_LIST_MAX,save:ids=>this.editServer(key,o=>{ o[role] = ids; })};
+    const own = s.own[role], auto = s.auto?.[role] && this.row(s.auto[role]);
+    return {title,value:own === 'none' ? 'none' : typeof own === 'string' && rows.some(r=>r.id === own) ? own : '',
+      options:[['',auto ? `${T('Automatycznie')} (${this.pickerNames([auto]).get(auto.id)})` : T('Nie wybrano')],...options.filter(([v])=>v !== auto?.id),...(auto ? [['none',T('Nie pokazuj')]] : [])],
+      apply:v=>this.editServer(key,o=>{ if (v) o[role] = v; else delete o[role]; })};
+  }
   footballHomeCard(row = this.sportHomeTeam()) {
     if (!row) return '';
     const m = this.fbMatch(row), live = m.st === 'IN';
@@ -19937,7 +20207,7 @@ class AuraDomu extends HTMLElement {
     const homeList = this.homeCards(), noCovers = !this.coverSummary(), noBins = !this.tabAvailable('bins');
     const homeRows = homeList.map(({key,on},i)=>{
       const [glyph] = HOME_CARDS[key], label = this.cardLabel(key), name = escapeHTML(label);
-      const empty = (key === 'lights' && !this.getModel().rows.some(row=>this.isLight(row))) || (key === 'covers' && noCovers) || (key === 'bins' && noBins) || (key === 'shopping' && !this.todoLists().length) || (key === 'tasks' && !this.taskLists().length) || (['calendar','calendar_month'].includes(key) && !this.calIds().length) || (key === 'yesterday' && !this.yesterdayHomeData(this.getModel().rows));
+      const empty = (key === 'lights' && !this.getModel().rows.some(row=>this.isLight(row))) || (key === 'covers' && noCovers) || (key === 'bins' && noBins) || (key === 'shopping' && !this.todoLists().length) || (key === 'tasks' && !this.taskLists().length) || (key === 'server' && !this.serverList().length) || (['calendar','calendar_month'].includes(key) && !this.calIds().length) || (key === 'yesterday' && !this.yesterdayHomeData(this.getModel().rows));
       const note = key === 'tasks' && empty ? T('Wybierz listy, aby karta się pojawiła') : empty ? T('Brak danych, karta się nie pokaże') : ['bins','calendar','calendar_month'].includes(key) && this.hiddenTabs().includes(key === 'calendar_month' ? 'calendar' : key) ? T('Pokaż zakładkę {n}',{n:this.tabLabel(key === 'calendar_month' ? 'calendar' : key)}) : '';
       const btn = (act,text,sign,off) => `<button class="round" data-act="${act}" data-val="${key}" aria-label="${escapeHTML(T(text,{n:label}))}" ${off ? 'disabled' : ''}>${sign}</button>`;
       // karta Zadania pokazuje tylko wybrane listy: wybór od razu w tym wierszu, także zanim karta pierwszy raz się pojawi
@@ -20140,7 +20410,7 @@ class AuraDomu extends HTMLElement {
       ${line('Przytrzymaj kulę',T('Przytrzymaj kulę, żeby porozmawiać z asystentem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.'),`<div class="modes">${[['off',T('Wyłączone')],['preferred',T('Asystent domyślny')],...pipes.map(p=>[p.id,p.name])].map(([v,l])=>`<button class="preset" data-act="orb-assist" data-val="${escapeHTML(v)}" aria-pressed="${assistVal === v}">${escapeHTML(l)}</button>`).join('')}</div>`)}
       ${assistVal === 'off' ? '' : line('Jak odpowiada',T('Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.'),`<div class="modes">${[['orb',T('Kula')],['ha',T('Okno Home Assistanta')]].map(([v,l])=>`<button class="preset" data-act="orb-assist-view" data-val="${v}" aria-pressed="${(this.uiPrefs().orb_assist_view === 'ha' ? 'ha' : 'orb') === v}">${escapeHTML(l)}</button>`).join('')}</div><p class="note-line${globalThis.isSecureContext === false ? ' warn' : ''}"${this.uiPrefs().orb_assist_view === 'ha' ? ' hidden' : ''}>${escapeHTML(T('Mikrofon w kuli wymaga bezpiecznego adresu (HTTPS). Bez niego otworzy się okno Assist z HA.'))}</p>`)}
       ${assistVal === 'off' || this.uiPrefs().orb_assist_view === 'ha' ? '' : this.voiceSettings()}</div></article>`;
-    const homeSec = `${homeTile}${assistTile}${noticeTile}${homeData}${peopleTile}${calsTile}${binsTile}${weatherTile}${roomTile}${this.homeTypeTile()}`;
+    const homeSec = `${homeTile}${assistTile}${noticeTile}${homeData}${peopleTile}${calsTile}${binsTile}${weatherTile}${roomTile}${this.serverTile()}${this.homeTypeTile()}`;
     const heatingSec = `${this.heatSourceTile()}${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}`;
     const addSecurityAction = this.tabAvailable('security') ? '' : this.securityActionAddButton();
     const devicesSec = `${devs}${this.bellCameraTile()}${this.camGateTile()}${this.camPtzTile()}${this.maUserTile()}${addSecurityAction ? tile('shield','Ochrona',`<div class="device-actions">${addSecurityAction}</div>`) : ''}${this.sportTile()}`;
@@ -21651,6 +21921,11 @@ class AuraDomu extends HTMLElement {
     if (act === 'pick-set') this.choosePicked(button.dataset.val,button);
     if (act === 'pick-save') this.savePowerSelection();
     if (act === 'pick-close') this.closePicker();
+    // a chart opened from the Server window goes back to it
+    if (act === 'ed-close' && this.editing?.back === 'server') { this.openServers(); this.$('.aura-dialog').scrollTop = this.serverScroll || 0; return; }
+    if (act === 'server-open') { const id = button.dataset.id; this.serverScroll = this.$('.aura-dialog').scrollTop; if (this.devicePopup(this.row(id))) this.openEditor({type:'devpop',id,back:'server'}); else this.details(id); return; }
+    if (act === 'server-tab') { this.serverNow = button.dataset.val; this.renderEditor(); return; }
+    if (act?.startsWith('server-') && this.serverAction(act,button)) return;
     if (act === 'ed-close' && !this.editing?.saving) this.$('.aura-dialog').close();
     if (act === 'virtual-new') { this.openVirtualEditor('',button.dataset.val); return; }
     if (act === 'virtual-edit') { this.openVirtualEditor(button.dataset.val); return; }
@@ -21981,7 +22256,7 @@ class AuraDomu extends HTMLElement {
     await this.call(`${id}:${cmd}`,'lock',cmd,{entity_id:id},'Zamek nie przyjął polecenia.');
   }
 
-  openGroup(group) { if (group === 'shopping' || group === 'tasks') { this.openTodo(group); return; } this.navigate(this.cardTab(group) || 'home'); }
+  openGroup(group) { if (group === 'server') { this.openServers(); return; } if (group === 'shopping' || group === 'tasks') { this.openTodo(group); return; } this.navigate(this.cardTab(group) || 'home'); }
   // zakładka, którą otwiera karta na ekranie Dom
   cardTab(group) { return {lights:'rooms',climate:!this.tabVisible('climate') && this.tabVisible('heating') ? 'heating' : 'climate',energy:'energy',yesterday:'energy',security:'security',covers:'covers',bins:'bins',football:'football',calendar:'calendar'}[group] || null; }
   // nazwa karty na ekranie Dom = nazwa zakładki, którą karta otwiera (także własna nazwa z Ustawień); Światła, Wczoraj i Zakupy mają swoją

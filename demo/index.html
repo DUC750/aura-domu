@@ -314,6 +314,7 @@ put('sensor.moje_komunikaty', '2', {friendly_name: L('Moje komunikaty', 'My noti
 put('sensor.f1_weather', '27', {circuit_locality: 'Yas Island', race_temperature: 27, race_weather_code: 1, race_precipitation_probability: 0, race_wind_speed: 4.2});
 
 const config = {
+  ...(q.has('server') ? {overview: ['lights', 'climate', 'energy', 'security', 'covers', 'server']} : {}),
   type: 'custom:aura-domu', demo: true, language: q.get('lang') || 'auto', nav: q.get('nav') || 'top', title: 'Aura domu', weather_entity: 'weather.home', climate_entity: 'climate.salon', power_entity: 'sensor.dom_moc',
   scenes: [{entity: 'scene.wieczor', name: L('Wieczór', 'Evening')}, {entity: 'scene.film', name: L('Film', 'Movie')}, {entity: 'scene.dobranoc', name: L('Dobranoc', 'Good night')}, {entity: 'scene.wyjscie', name: L('Wyjście', 'Away', 'Poza domem')}],
   rooms: [
@@ -369,7 +370,7 @@ const notice = {
   message: lang === 'en' ? 'We found a Zigbee **window sensor**. [Set it up](/config/integrations).'
     : `${L('Wykryto czujnik okna Zigbee.', 'Zigbee window sensor detected.')} [${L('Skonfiguruj', 'Set it up')}](/config/integrations).`,
 };
-return {S, config, hourly, daily, cal, notice, garden: L('Ogród i taras', 'Garden and patio')};
+return {S: {...S, ...window.serverDemo}, config, hourly, daily, cal, notice, garden: L('Ogród i taras', 'Garden and patio')};
 }
 
 const el = document.createElement('aura-domu');
@@ -424,7 +425,49 @@ const kidsDemo = (service, d) => {
 const ptzPrefs = {v: 1, entities: {'camera.wejscie': {ptz: {move: 'script.kamera_ruch', stop: 'script.kamera_stop', preset: 'script.kamera_pozycja', count: 3}}}};
 // ?account: Settings are kept like on a Home Assistant account (until the browser tab is closed), so a reload can be checked
 const account = q.has('account') ? {get: () => JSON.parse(sessionStorage.getItem('aura-demo-account') || 'null') || undefined, set: v => sessionStorage.setItem('aura-demo-account', JSON.stringify(v))} : null;
-hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', is_admin: true}, connected: true,
+// ?server: a server with virtual machines for the Server card (?server=2: three servers, one of them off). Invented data.
+const serverReg = {entities: {}, devices: {}}, serverStates = window.serverDemo = {};
+if (q.has('server')) {
+  const L = (pl, en) => (q.get('lang') || navigator.language).startsWith('pl') ? pl : en;
+  const dev = (id, name, model, via = null) => { serverReg.devices[id] = {id, name, name_by_user: null, model, area_id: null, via_device_id: via}; };
+  const ent = (id, device, platform, translation_key, state, name, attributes = {}) => {
+    serverReg.entities[id] = {entity_id: id, device_id: device, platform, translation_key, entity_category: 'diagnostic', hidden: false, area_id: null};
+    serverStates[id] = {entity_id: id, state: String(state), last_changed: iso(now - 9e5), last_updated: iso(now - 9e5), attributes: {friendly_name: `${serverReg.devices[device].name} ${name}`, ...attributes}};
+  };
+  const pct = {unit_of_measurement: '%', state_class: 'measurement'}, gib = {unit_of_measurement: 'GiB', device_class: 'data_size'}, deg = {unit_of_measurement: '°C', device_class: 'temperature'};
+  const node = (id, name, {on = true, cpu, ram, disk, temp, days, guests = [], stores = []}) => {
+    const P = 'proxmoxve_custom', s = `sensor.${id}`, off = v => on ? v : 'unavailable';
+    dev(id, name, 'Demo CPU');
+    ent(`${s}_status`, id, P, 'node_status', on ? 'online' : 'offline', 'Status');
+    ent(`${s}_cpu`, id, P, 'cpu_used', off(cpu), 'CPU used', pct);
+    ent(`${s}_ram`, id, P, 'memory_used_perc', off(ram), 'Memory used percentage', pct);
+    ent(`${s}_ram_used`, id, P, 'memory_used', off((ram * .32).toFixed(1)), 'Memory used', gib);
+    ent(`${s}_ram_total`, id, P, 'memory_total', off(32), 'Memory total', gib);
+    ent(`${s}_disk`, id, P, 'disk_used_perc', off(disk), 'Disk used percentage', pct);
+    ent(`${s}_temp`, id, P, null, off(temp), L('Procesor', 'Processor'), deg);
+    ent(`${s}_boot`, id, P, 'uptime', off(iso(now - days * D - 4 * H)), 'Last boot', {device_class: 'timestamp'});
+    ent(`${s}_vms`, id, P, 'qemu_on', off(guests.filter(g => g[2] && !g[3]).length), 'Virtual machines running');
+    ent(`${s}_lxc`, id, P, 'lxc_on', off(guests.filter(g => g[2] && g[3]).length), 'Containers running');
+    for (const [key, label, used] of stores) { dev(`${id}_${key}`, label, 'Storage', id); ent(`sensor.${id}_${key}_used`, `${id}_${key}`, P, 'disk_used_perc', used, 'Disk used percentage', pct); }
+    if (on) { dev(`${id}_ssd`, 'SSD Demo 1 TB', 'SSD', id); ent(`sensor.${id}_ssd_temp`, `${id}_ssd`, P, 'temperature', temp - 9, 'Temperature', deg); }
+    for (const [key, label, run, lxc, c, r] of guests) {
+      const g = `${id}_${key}`;
+      dev(g, label, lxc ? 'LXC' : 'QEMU', id);
+      ent(`binary_sensor.${g}_status`, g, P, 'status', run ? 'on' : 'off', 'Status', {device_class: 'running'});
+      ent(`sensor.${g}_cpu`, g, P, 'cpu_used', run ? c : 0, 'CPU used', pct);
+      ent(`sensor.${g}_ram`, g, P, 'memory_used_perc', run ? r : 0, 'Memory used percentage', pct);
+    }
+  };
+  node('serwer', L('Serwer w szafie', 'Rack server'), {cpu: 23.4, ram: 61.2, disk: 47.8, temp: 52, days: 18, stores: [['kopie', L('Kopie zapasowe', 'Backups'), 91.6], ['dane', L('Dane', 'Data'), 64.1]],
+    guests: [['ha', 'Home Assistant', true, false, 6.2, 48], ['pliki', L('Pliki', 'Files'), true, false, 3.1, 37], ['test', 'Test', false, false, 0, 0], ['media', 'Media', true, true, 11.8, 55], ['dns', 'DNS', true, true, .4, 12]]});
+  if (q.get('server') === '2') {
+    dev('nas', 'NAS', 'Glances');
+    ent('sensor.nas_cpu', 'nas', 'glances', 'cpu_usage', 9, 'CPU usage', pct); ent('sensor.nas_ram', 'nas', 'glances', 'memory_usage', 38, 'Memory usage', pct);
+    ent('sensor.nas_disk', 'nas', 'glances', 'disk_usage', 72, '/data disk usage', pct); ent('sensor.nas_uptime', 'nas', 'glances', 'uptime', iso(now - 5.4 * H), 'Uptime', {device_class: 'timestamp'});
+    node('zapas', L('Serwer zapasowy', 'Spare server'), {on: false, cpu: 0, ram: 0, disk: 0, temp: 0, days: 0});
+  }
+}
+hass = {states: {}, entities: serverReg.entities, devices: serverReg.devices, areas: {}, user: {name: 'Ania', is_admin: true}, connected: true,
   config: {time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone, unit_system: {temperature: '°C'}, version: 'demo'},
   callWS: async msg => {
     if (account && msg.type === 'frontend/get_user_data') return {value: account.get()};
