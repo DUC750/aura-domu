@@ -2029,7 +2029,10 @@
     "Pokazuj na Domu": "Visa på Hem",
     "Dodaj serwer": "Lägg till server",
     "Nie wybrano": "Inget valt",
-    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Processor, minne, lagring, temperaturer och maskiner i ett kort på Hem. Aura visar bara värdena och startar eller stoppar aldrig något. Servrar från integrationerna Proxmox VE, System Monitor och Glances hittas automatiskt. Andra lägger du till genom att välja deras sensorer."
+    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Processor, minne, lagring, temperaturer och maskiner i ett kort på Hem. Aura visar bara värdena och startar eller stoppar aldrig något. Servrar från integrationerna Proxmox VE, System Monitor och Glances hittas automatiskt. Andra lägger du till genom att välja deras sensorer.",
+    "Szerokość": "Bredd",
+    "Szerokość: {n}": "Bredd: {n}",
+    "Szerokość w kolumnach: {n}": "Bredd i kolumner: {n}"
   },
   "countries": {
     "Australia": "Australien",

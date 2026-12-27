@@ -2064,7 +2064,10 @@
     "Pokazuj na Domu": "Tonen op Thuis",
     "Dodaj serwer": "Server toevoegen",
     "Nie wybrano": "Niets gekozen",
-    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Processor, geheugen, opslag, temperaturen en machines in één kaart op Thuis. Aura toont alleen de waarden en start of stopt nooit iets. Servers uit de integraties Proxmox VE, System Monitor en Glances vindt Aura zelf. Andere voeg je toe door hun sensoren te kiezen."
+    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Processor, geheugen, opslag, temperaturen en machines in één kaart op Thuis. Aura toont alleen de waarden en start of stopt nooit iets. Servers uit de integraties Proxmox VE, System Monitor en Glances vindt Aura zelf. Andere voeg je toe door hun sensoren te kiezen.",
+    "Szerokość": "Breedte",
+    "Szerokość: {n}": "Breedte: {n}",
+    "Szerokość w kolumnach: {n}": "Breedte in kolommen: {n}"
   },
   "demo": {
     "Sufit": "Plafondlamp",

@@ -2064,7 +2064,10 @@
     "Pokazuj na Domu": "Mostra in Casa",
     "Dodaj serwer": "Aggiungi server",
     "Nie wybrano": "Nessuna scelta",
-    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Processore, memoria, archiviazione, temperature e macchine in un’unica scheda in Casa. Aura mostra solo i dati, non avvia né ferma nulla. Trova da sola i server delle integrazioni Proxmox VE, System Monitor e Glances. Aggiungi gli altri scegliendo i loro sensori."
+    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Processore, memoria, archiviazione, temperature e macchine in un’unica scheda in Casa. Aura mostra solo i dati, non avvia né ferma nulla. Trova da sola i server delle integrazioni Proxmox VE, System Monitor e Glances. Aggiungi gli altri scegliendo i loro sensori.",
+    "Szerokość": "Larghezza",
+    "Szerokość: {n}": "Larghezza: {n}",
+    "Szerokość w kolumnach: {n}": "Larghezza in colonne: {n}"
   },
   "demo": {
     "Sufit": "Plafoniera",

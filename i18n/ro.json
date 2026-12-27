@@ -2065,7 +2065,10 @@
     "Pokazuj na Domu": "Arată pe Acasă",
     "Dodaj serwer": "Adaugă server",
     "Nie wybrano": "Nimic ales",
-    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Procesor, memorie, stocare, temperaturi și mașini într-un singur card pe Acasă. Aura doar arată valorile, nu pornește și nu oprește nimic. Găsește singură serverele din integrările Proxmox VE, System Monitor și Glances. Pe celelalte le adaugi alegând senzorii lor."
+    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Procesor, memorie, stocare, temperaturi și mașini într-un singur card pe Acasă. Aura doar arată valorile, nu pornește și nu oprește nimic. Găsește singură serverele din integrările Proxmox VE, System Monitor și Glances. Pe celelalte le adaugi alegând senzorii lor.",
+    "Szerokość": "Lățime",
+    "Szerokość: {n}": "Lățime: {n}",
+    "Szerokość w kolumnach: {n}": "Lățime în coloane: {n}"
   },
   "demo": {
     "Sufit": "Plafonieră",

@@ -2064,7 +2064,10 @@
     "Pokazuj na Domu": "Vis på Hjem",
     "Dodaj serwer": "Tilføj server",
     "Nie wybrano": "Intet valgt",
-    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Processor, hukommelse, lagring, temperaturer og maskiner i ét kort på Hjem. Aura viser kun værdierne og starter eller stopper aldrig noget. Servere fra integrationerne Proxmox VE, System Monitor og Glances findes automatisk. Andre tilføjer du ved at vælge deres sensorer."
+    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Processor, hukommelse, lagring, temperaturer og maskiner i ét kort på Hjem. Aura viser kun værdierne og starter eller stopper aldrig noget. Servere fra integrationerne Proxmox VE, System Monitor og Glances findes automatisk. Andre tilføjer du ved at vælge deres sensorer.",
+    "Szerokość": "Bredde",
+    "Szerokość: {n}": "Bredde: {n}",
+    "Szerokość w kolumnach: {n}": "Bredde i kolonner: {n}"
   },
   "demo": {
     "Sufit": "Loftlys",

@@ -2064,7 +2064,10 @@
     "Pokazuj na Domu": "Показвай в Начало",
     "Dodaj serwer": "Добави сървър",
     "Nie wybrano": "Няма избрано",
-    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Процесор, памет, дискове, температури и машини в една карта в Начало. Aura само показва стойностите, нищо не стартира и не спира. Сама намира сървърите от интеграциите Proxmox VE, System Monitor и Glances. Другите добавяш, като избереш сензорите им."
+    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Процесор, памет, дискове, температури и машини в една карта в Начало. Aura само показва стойностите, нищо не стартира и не спира. Сама намира сървърите от интеграциите Proxmox VE, System Monitor и Glances. Другите добавяш, като избереш сензорите им.",
+    "Szerokość": "Ширина",
+    "Szerokość: {n}": "Ширина: {n}",
+    "Szerokość w kolumnach: {n}": "Ширина в колони: {n}"
   },
   "demo": {
     "Sufit": "Таван",

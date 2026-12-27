@@ -2068,7 +2068,10 @@
     "Pokazuj na Domu": "Zobrazit na Domově",
     "Dodaj serwer": "Přidat server",
     "Nie wybrano": "Nic nevybráno",
-    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Procesor, paměť, disky, teploty a stroje v jedné kartě na Domově. Aura hodnoty jen zobrazuje, nic nespouští ani nezastavuje. Servery z integrací Proxmox VE, System Monitor a Glances najde sama. Ostatní přidáte výběrem jejich senzorů."
+    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Procesor, paměť, disky, teploty a stroje v jedné kartě na Domově. Aura hodnoty jen zobrazuje, nic nespouští ani nezastavuje. Servery z integrací Proxmox VE, System Monitor a Glances najde sama. Ostatní přidáte výběrem jejich senzorů.",
+    "Szerokość": "Šířka",
+    "Szerokość: {n}": "Šířka: {n}",
+    "Szerokość w kolumnach: {n}": "Šířka ve sloupcích: {n}"
   },
   "demo": {
     "Sufit": "Stropní světlo",

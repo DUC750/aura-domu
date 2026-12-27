@@ -2064,7 +2064,10 @@
     "Pokazuj na Domu": "Megjelenítés az Otthon lapon",
     "Dodaj serwer": "Szerver hozzáadása",
     "Nie wybrano": "Nincs kiválasztva",
-    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Processzor, memória, tárhely, hőmérsékletek és gépek egyetlen kártyán az Otthon lapon. Az Aura csak megjeleníti az adatokat, semmit sem indít el vagy állít le. A Proxmox VE, a System Monitor és a Glances integráció szervereit magától megtalálja. Másokat az érzékelőik kiválasztásával adhatsz hozzá."
+    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Processzor, memória, tárhely, hőmérsékletek és gépek egyetlen kártyán az Otthon lapon. Az Aura csak megjeleníti az adatokat, semmit sem indít el vagy állít le. A Proxmox VE, a System Monitor és a Glances integráció szervereit magától megtalálja. Másokat az érzékelőik kiválasztásával adhatsz hozzá.",
+    "Szerokość": "Szélesség",
+    "Szerokość: {n}": "Szélesség: {n}",
+    "Szerokość w kolumnach: {n}": "Szélesség oszlopokban: {n}"
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

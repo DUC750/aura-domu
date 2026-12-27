@@ -2064,7 +2064,10 @@
     "Pokazuj na Domu": "แสดงบนหน้าบ้าน",
     "Dodaj serwer": "เพิ่มเซิร์ฟเวอร์",
     "Nie wybrano": "ยังไม่ได้เลือก",
-    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "โปรเซสเซอร์ หน่วยความจำ พื้นที่จัดเก็บ อุณหภูมิ และเครื่องต่าง ๆ ในการ์ดเดียวบนหน้าบ้าน Aura แสดงค่าเท่านั้น ไม่เริ่มหรือหยุดสิ่งใด และค้นหาเซิร์ฟเวอร์จากการเชื่อมต่อ Proxmox VE, System Monitor และ Glances ได้เอง เพิ่มเซิร์ฟเวอร์อื่นได้โดยเลือกเซ็นเซอร์"
+    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "โปรเซสเซอร์ หน่วยความจำ พื้นที่จัดเก็บ อุณหภูมิ และเครื่องต่าง ๆ ในการ์ดเดียวบนหน้าบ้าน Aura แสดงค่าเท่านั้น ไม่เริ่มหรือหยุดสิ่งใด และค้นหาเซิร์ฟเวอร์จากการเชื่อมต่อ Proxmox VE, System Monitor และ Glances ได้เอง เพิ่มเซิร์ฟเวอร์อื่นได้โดยเลือกเซ็นเซอร์",
+    "Szerokość": "ความกว้าง",
+    "Szerokość: {n}": "ความกว้าง: {n}",
+    "Szerokość w kolumnach: {n}": "ความกว้างเป็นคอลัมน์: {n}"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

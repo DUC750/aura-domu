@@ -2064,7 +2064,10 @@
     "Pokazuj na Domu": "Εμφάνιση στο Σπίτι",
     "Dodaj serwer": "Προσθήκη διακομιστή",
     "Nie wybrano": "Δεν επιλέχθηκε",
-    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Επεξεργαστής, μνήμη, δίσκοι, θερμοκρασίες και μηχανές σε μία κάρτα στο Σπίτι. Το Aura μόνο δείχνει τις τιμές, δεν ξεκινά ούτε σταματά τίποτα. Βρίσκει μόνο του διακομιστές από τις ενσωματώσεις Proxmox VE, System Monitor και Glances. Άλλους προσθέτεις επιλέγοντας τους αισθητήρες τους."
+    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Επεξεργαστής, μνήμη, δίσκοι, θερμοκρασίες και μηχανές σε μία κάρτα στο Σπίτι. Το Aura μόνο δείχνει τις τιμές, δεν ξεκινά ούτε σταματά τίποτα. Βρίσκει μόνο του διακομιστές από τις ενσωματώσεις Proxmox VE, System Monitor και Glances. Άλλους προσθέτεις επιλέγοντας τους αισθητήρες τους.",
+    "Szerokość": "Πλάτος",
+    "Szerokość: {n}": "Πλάτος: {n}",
+    "Szerokość w kolumnach: {n}": "Πλάτος σε στήλες: {n}"
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

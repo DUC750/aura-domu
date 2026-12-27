@@ -21,6 +21,9 @@
     "NW"
   ],
   "strings": {
+    "Szerokość": "Width",
+    "Szerokość: {n}": "Width: {n}",
+    "Szerokość w kolumnach: {n}": "Width in columns: {n}",
     "Okres statystyk": "Statistics period",
     "Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.": "Ready sensors from Home Assistant for the charging statistics on the Energy tab. Empty fields are hidden. Saved in your HA account.",
     "Obraz na żywo z odtwarzacza Home Assistant": "Live picture from the Home Assistant player",

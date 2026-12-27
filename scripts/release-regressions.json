@@ -767,6 +767,9 @@
     ],
     "0.21.1 Server card on Home (445)": [
       "server-card.test.mjs"
+    ],
+    "0.21.1 tile width on Home": [
+      "tile-width.test.mjs"
     ]
   },
   "translationKeys": [
@@ -1081,6 +1084,9 @@
     "Pokazuj na Domu",
     "Dodaj serwer",
     "Nie wybrano",
-    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki."
+    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.",
+    "Szerokość",
+    "Szerokość: {n}",
+    "Szerokość w kolumnach: {n}"
   ]
 }
