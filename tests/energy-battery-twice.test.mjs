@@ -50,3 +50,25 @@ test('no extra row or hint with one battery or without an own sensor', () => {
   assert.doesNotMatch(row(make([battery(1, 'sensor.other')], {battery_power:['sensor.bat']})), hint);
   assert.doesNotMatch(row(make([battery(1, 'sensor.bat'), battery(2, 'sensor.other')], {})), hint);
 });
+
+test('"Don’t count" leaves a second sensor of the same battery out of the live values only', () => {
+  // two different sensors of one battery: the own one and the one from the dashboard
+  const both = [battery(1, 'sensor.x'), battery(2, 'sensor.other')];
+  const c = make(both, {battery_power:['sensor.bat'], skip:['sensor.other']});
+  assert.equal(make(both, {battery_power:['sensor.bat']}).energyNow().battery, 1200);
+  assert.equal(c.energyNow().battery, 1000);
+  assert.equal(c.energyNow().home, 2330);
+  // the kWh counters of that entry stay
+  assert.equal(c.energySources().battery[1].discharge, 'sensor.out2');
+  const html = row(c);
+  assert.match(html, /not counted/);
+  assert.match(html, /data-act="energy-skip" data-id="sensor\.other"[^>]*>Count</);
+  assert.match(row(make(both, {battery_power:['sensor.bat']})), /data-act="energy-skip" data-id="sensor\.other"[^>]*>Don’t count</);
+});
+
+test('an unavailable sensor that is not counted does not hide the rest; without an own sensor nothing is left out', () => {
+  const gone = [battery(1, 'sensor.x'), battery(2, 'sensor.missing')];
+  assert.equal(make(gone, {battery_power:['sensor.bat'], skip:['sensor.missing']}).energyNow().home, 2330);
+  assert.equal(make([battery(1, 'sensor.other')], {skip:['sensor.other']}).energyNow().battery, 200);
+  assert.equal(make([battery(1, 'sensor.x')], {battery_power:['sensor.bat'], skip:['sensor.bat']}).energyNow().battery, 1000);
+});

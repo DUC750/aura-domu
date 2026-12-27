@@ -105,6 +105,8 @@ A **Tasks** card on Home for your Home Assistant to-do lists (Local To-do, Googl
 ### Calendar
 Upcoming events from your Home Assistant calendars (Google, CalDAV, local…) for the next 14 days, grouped by day: all-day and multi-day events, time and place, a colour per calendar and a *now* marker. Today's next event also appears on the Home screen. For a list of the next events on Home, turn on **Calendar** under **Settings → Home screen cards** (or add `calendar` to the YAML `overview` list); it uses the same calendars as the tab (**Settings → Home and household → Choose calendars**). Every `calendar.*` entity is used automatically (except the bin schedule) — or pick them with `calendar`.
 
+**Kids and stars (beta).** An optional third view with today's tasks, stars and rewards for each child. Install the free [TaskMate](https://github.com/tempus2016/taskmate) integration from HACS and add kids, tasks and rewards there, then turn the view on in **Settings → Calendars → Kids and stars**. A child taps **Done**, a parent taps **Approve**. Sign a shared tablet in to a regular account, because administrators can approve.
+
 ### Energy, Security, Bins
 
 **Security actions.** Open **Security → Customise → Add action** to select a Home Assistant `input_button` or `button`. If Security is unavailable, start with **Settings → Devices → Security**. In Customise, use **Edit** to set a display name, choose an icon, or require a second press. Use the tile arrows to reorder actions. **Start** sends a single press request to Home Assistant. The tile does not report the resulting device state.
@@ -204,7 +206,7 @@ Marketplace and HACS install the header illustrations alongside the module. Aura
 
 ### Manual
 1. Download `aura-domu.js` from the [latest release](../../releases/latest) to `/config/www/aura-domu.js`.
-2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/aura-domu.js?v=0.20.7`, type **JavaScript module**.
+2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/aura-domu.js?v=0.21.0`, type **JavaScript module**.
 3. For the built-in header illustrations, download all `header-*.webp` assets from the same release into `/config/www/img/`. The module also works on its own and shows a placeholder in place of each missing header illustration.
 4. For the Inter Tight font, download all `font-*` assets from the same release into `/config/www/fonts/`. Without them Aura uses your device’s system font.
 5. Change `?v=` after every update — browsers cache `/local` files for up to 31 days.
@@ -463,7 +465,7 @@ Open the gear beside a tab title to choose **Large**, **Small** or **Hidden**. T
 
 **Your settings survive updates.** Aura settings (saved to your HA account or this screen) and your dashboard YAML stay. Keep customisations in YAML or Settings.
 
-With Marketplace (formerly HACS), update Aura Domu there and refresh the dashboard. For a manual installation replace the module file and update its resource URL to `/local/aura-domu.js?v=0.20.7`. If you installed the header illustrations, copy the assets from the new release into `/config/www/img/`. Do the same with the `font-*` files and `/config/www/fonts/`. Keep the existing dashboard YAML and browser settings.
+With Marketplace (formerly HACS), update Aura Domu there and refresh the dashboard. For a manual installation replace the module file and update its resource URL to `/local/aura-domu.js?v=0.21.0`. If you installed the header illustrations, copy the assets from the new release into `/config/www/img/`. Do the same with the `font-*` files and `/config/www/fonts/`. Keep the existing dashboard YAML and browser settings.
 
 ### Room (`rooms[]`)
 | Option | Description |

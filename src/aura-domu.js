@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.20.7
+// Aura domu — karta Home Assistanta · v0.21.0
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.20.7 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.21.0 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -365,6 +365,7 @@ button.state-chip{cursor:pointer;font:inherit;font-size:11px;min-height:28px}
 .energy-pick{display:flex;align-items:center;gap:8px;font-size:13px;padding:3px 0}
 .energy-pick > span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
 .energy-pick small{display:block;color:var(--muted)}
+.energy-pick.more{flex-wrap:wrap}.energy-pick.more > span{flex:1 1 calc(100% - 44px)}.energy-pick.more .mini{flex:none;max-width:100%;overflow:visible;white-space:nowrap}
 .energy-pick .round{width:32px;height:32px;font-size:14px}
 .energy-pick .round[aria-pressed=true]{color:var(--accent)}
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
@@ -2495,7 +2496,7 @@ const EN = {
   'Usuń: {n}':'Remove: {n}',
   'Odwróć kierunek: {n}':'Flip direction: {n}',
   'z panelu Energia HA':'from the HA Energy dashboard',
-  'Aura dolicza też źródła z panelu Energia HA. Jeśli to samo urządzenie jest tu dwa razy, usuń je z jednego z tych miejsc.':'Aura also adds the sources from the HA Energy dashboard. If the same device is here twice, remove it from one of the two places.',
+  'Aura dolicza też źródła z panelu Energia HA. Jeśli to samo urządzenie jest tu dwa razy, stuknij „Nie licz”.':'Aura also adds the sources from the HA Energy dashboard. If the same device is here twice, tap “Don’t count”.','Nie licz':'Don’t count','Licz':'Count','nie liczone':'not counted',
   'Wybierz czujnik':'Choose a sensor',
   'Brak pasujących czujników':'No matching sensors',
   'Wybierz czujniki mocy, gdy panel Energia w HA ich nie ma. Możesz dodać kilka instalacji PV i magazynów. Zapis: Twoje konto HA.':'Choose power sensors when the HA Energy dashboard doesn’t have them. You can add several solar systems and batteries. Saved to your HA account.',
@@ -2621,7 +2622,7 @@ const EN = {
   'Najprościej: wskaż czujniki kosztu z Home Assistant, np. koszt miesiąca z opustem albo prognozę rachunku. Zapis: Twoje konto HA.':'Easiest: choose cost sensors from Home Assistant, for example the month’s cost with a discount or a bill forecast. Saved to your HA account.','Bez czujników Aura liczy koszt sama: z ceny za kWh albo ze statystyk Home Assistant.':'Without sensors, Aura works out the cost itself: from the price per kWh or from Home Assistant statistics.','Prognoza rachunku':'Bill forecast','Liczone przez Aurę':'Worked out by Aura','Waluta (puste = z Home Assistant)':'Currency (empty = from Home Assistant)',
   'Aktualna cena':'Current price','Najniższa cena':'Lowest price','Najwyższa cena':'Highest price','Średnia cena':'Average price',
   'Czujnik mocy':'Power sensor',
-  'Dzieci':'Kids','Dzieci i gwiazdki':'Kids and stars','Dzieci w tym widoku':'Kids in this view',
+  'Dzieci':'Kids','Dzieci i gwiazdki (beta)':'Kids and stars (beta)','Dzieci w tym widoku':'Kids in this view',
   'Trzeci widok w Kalendarzu: zadania na dziś, gwiazdki i nagrody. Dzieci, zadania i nagrody dodaje się w TaskMate.':'A third view in Calendar: tasks for today, stars and rewards. Kids, tasks and rewards are added in TaskMate.',
   'Potrzebny jest bezpłatny dodatek TaskMate z HACS. W nim dodaje się dzieci, zadania i nagrody.':'This needs the free TaskMate integration from HACS. Kids, tasks and rewards are added there.',
   'Zatwierdza administrator Home Assistant albo rodzic wybrany w TaskMate. Wspólny tablet zaloguj na zwykłe konto.':'A Home Assistant administrator or a parent chosen in TaskMate approves. Sign a shared tablet in to a regular account.',
@@ -3325,7 +3326,7 @@ const PREF_CLEAN = {
   entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','levels','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio','gates','ptz','camplayer']) : undefined,
   rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','room_notice','pos','hidden']) : undefined,
   cameras:(id,v)=>id.length <= 300 && typeof v === 'string' && /^camera\.[a-z0-9_]+$/.test(v) ? v : undefined,
-  energy:(id,v)=>['grid_power','solar_power','battery_power','battery_soc','home_power','usage_energy','flow_devices','invert',...SPLIT_POWER_KEYS].includes(id) ? (refList(v) ? v : undefined)
+  energy:(id,v)=>['grid_power','solar_power','battery_power','battery_soc','home_power','usage_energy','flow_devices','invert','skip',...SPLIT_POWER_KEYS].includes(id) ? (refList(v) ? v : undefined)
     : id.startsWith('peak_') && Object.hasOwn(PEAK_KEYS,id.slice(5)) ? (peakRef(v,id.slice(5)) || undefined)
     : id.startsWith('peak_') && Object.hasOwn(PEAK_FIELDS,id.slice(5)) ? (PEAK_FIELDS[id.slice(5)].valid(v) ? v : undefined)
     : id.startsWith('ev_charge:') ? (EV_CHARGE_KEY.test(id) ? cleanEvCharge(v) : undefined)
@@ -14719,6 +14720,10 @@ class AuraDomu extends HTMLElement {
       const flip = new Set([...ids(this.config?.energy_page?.invert),...ids(this.prefs().energy.invert)]);
       // zużycie domu z `power_entity` zostaje bez zmian, pozostałe źródła odwracamy zawsze
       for (const p of [...out.grid,...out.solar,...out.battery,out.homeFrom === 'power' ? null : out.home].map(x=>x?.power)) if (p?.rate && flip.has(p.rate)) { p.inv = !p.inv; }
+      // „Nie licz”: źródło z panelu Energia obok własnego czujnika tego samego urządzenia; pomijamy tylko moc na żywo, liczniki kWh zostają
+      const skip = new Set(ids(this.prefs().energy.skip));
+      for (const [list,picked] of [[out.grid,ids(own.grid_power)],[out.solar,ids(own.solar_power)],[out.battery,bpw]])
+        if (picked.length) for (const {power:p} of list) if (p?.rate && skip.has(p.rate) && !picked.includes(p.rate)) p.skip = true;
       return out.grid.length || out.solar.length || out.battery.length || out.home || out.selectedPower ? out : null;
     });
   }
@@ -15442,7 +15447,7 @@ class AuraDomu extends HTMLElement {
     // Tariffs can share live sensors. Count each once, keeping conflicting directions unknown.
     const gridRates = new Map();
     for (const {power} of src.grid) {
-      if (!power) continue;
+      if (!power || power.skip) continue;
       const rates = power.from ? [{rate:power.from},{rate:power.to,inv:true}] : [power];
       for (const p of rates) {
         const prev = gridRates.get(p.rate);
@@ -15455,13 +15460,13 @@ class AuraDomu extends HTMLElement {
     // (tylko gdy inne źródło PV ma czujnik mocy; samo PV bez czujnika dalej znaczy „brak pełnych danych”)
     const retired = x => !x.power && x.stat && !this._hass?.states?.[x.stat] && src.solar.some(y=>y.power);
     // ten sam czujnik w kilku źródłach (np. wybrany w Ustawieniach i w drugim wpisie panelu Energia) liczy się raz
-    const once = list => { const seen = new Set(); return list.filter(({power:p})=>{ const k = p?.from ? `${p.from}|${p.to}` : p?.rate; if (!k) return true; if (seen.has(k)) return false; seen.add(k); return true; }); };
+    const once = list => { const seen = new Set(); return list.filter(({power:p})=>{ if (p?.skip) return false; const k = p?.from ? `${p.from}|${p.to}` : p?.rate; if (!k) return true; if (seen.has(k)) return false; seen.add(k); return true; }); };
     const solarSources = once(src.solar.filter(x=>!retired(x)));
     const solarAll = solarSources.map(x=>this.powerOf(x.power)), solar = total(solarAll);
-    const batteries = src.battery.map(b=>{ const soc = this.row(b.soc); return {power:this.powerOf(b.power),soc:available(soc) && Number.isFinite(Number(soc.state)) ? Number(soc.state) : null,capacity:b.capacity ?? (Number(this.row(b.capEntity)?.state) > 0 ? Number(this.row(b.capEntity).state) : null),name:soc ? this.labelFor(soc) : ''}; });
+    const batteries = src.battery.map(b=>{ const soc = this.row(b.soc); return {skip:Boolean(b.power?.skip),power:this.powerOf(b.power),soc:available(soc) && Number.isFinite(Number(soc.state)) ? Number(soc.state) : null,capacity:b.capacity ?? (Number(this.row(b.capEntity)?.state) > 0 ? Number(this.row(b.capEntity).state) : null),name:soc ? this.labelFor(soc) : ''}; });
     const battery = total(once(src.battery).map(b=>this.powerOf(b.power)));
     let home = src.home?.power ? this.powerOf(src.home.power) : undefined;
-    if (home === undefined && grid != null && !batteries.some(b=>b.power == null)) {
+    if (home === undefined && grid != null && !batteries.some(b=>!b.skip && b.power == null)) {
       if (!solarAll.some(v=>v == null)) home = grid + (solar || 0) + (battery || 0);
       else {
         // Wybrany falownik może wyłączać się w nocy. Zero służy tylko do bilansu domu, nie zastępuje odczytu PV.
@@ -15490,7 +15495,7 @@ class AuraDomu extends HTMLElement {
     // odwrotnie: znane zużycie domu (np. Huawei EMMA) bez czujnika mocy sieci — sieć tylko wtedy, gdy znamy też PV i magazyn
     let gridNow = grid;
     // tylko przy falowniku (PV albo magazyn): bez nich suma gniazdek nie jest poborem z sieci, więc sieć zostaje „—”
-    if (grid === undefined && src.grid.length && home != null && (src.solar.length || src.battery.length) && !solarAll.some(v=>v == null) && !batteries.some(b=>b.power == null)) gridNow = home - (solar || 0) - (battery || 0);
+    if (grid === undefined && src.grid.length && home != null && (src.solar.length || src.battery.length) && !solarAll.some(v=>v == null) && !batteries.some(b=>!b.skip && b.power == null)) gridNow = home - (solar || 0) - (battery || 0);
     const withSoc = batteries.filter(b=>b.soc != null);
     // jak w panelu Energia HA: średnia z magazynów, które podają stan naładowania, ważona pojemnością;
     // magazyn bez pojemności liczy się ze średnią pojemnością pozostałych (albo 1, gdy żaden jej nie ma)
@@ -18148,7 +18153,7 @@ class AuraDomu extends HTMLElement {
   kidsPref(line) {
     const src = this.kidSource(), on = this.uiPrefs().kids_on === true, people = this.kidPeople(src), off = strList(this.uiPrefs().kids_hide);
     const flag = `<div class="modes">${[[true,'Włączone'],[false,'Wyłączone']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="kids_on" data-val="${v}" aria-pressed="${on === v}">${T(l)}</button>`).join('')}</div>`;
-    return line('Dzieci i gwiazdki',T(src ? 'Trzeci widok w Kalendarzu: zadania na dziś, gwiazdki i nagrody. Dzieci, zadania i nagrody dodaje się w TaskMate.' : 'Potrzebny jest bezpłatny dodatek TaskMate z HACS. W nim dodaje się dzieci, zadania i nagrody.'),flag)
+    return line('Dzieci i gwiazdki (beta)',T(src ? 'Trzeci widok w Kalendarzu: zadania na dziś, gwiazdki i nagrody. Dzieci, zadania i nagrody dodaje się w TaskMate.' : 'Potrzebny jest bezpłatny dodatek TaskMate z HACS. W nim dodaje się dzieci, zadania i nagrody.'),flag)
       + (on && people.length ? line('Dzieci w tym widoku',T('Zatwierdza administrator Home Assistant albo rodzic wybrany w TaskMate. Wspólny tablet zaloguj na zwykłe konto.'),
         `<div class="modes">${people.map(k=>`<button class="preset" data-act="kid-show" data-id="${escapeHTML(k.id)}" aria-pressed="${!off.includes(k.id)}">${escapeHTML(k.name)}</button>`).join('')}</div>`) : '');
   }
@@ -20032,16 +20037,16 @@ class AuraDomu extends HTMLElement {
     const energyRows = ENERGY_ORDER.map(key=>[key,ENERGY_KEYS[key]]).filter(([,def])=>!def.split || splitOpen).map(([key,def])=>{
       const own = strList(E[key]);
       // własny czujnik zastępuje źródło o tym samym numerze; dalsze źródła z panelu Energia HA nadal się liczą, więc też je widać
-      const more = own.length && ['grid_power','solar_power','battery_power'].includes(key) ? [...new Set(fromHA[key].slice(own.length).filter(id=>id && !own.includes(id)))] : [];
+      const skipped = new Set(strList(E.skip)), more = own.length && ['grid_power','solar_power','battery_power'].includes(key) ? [...new Set(fromHA[key].slice(own.length).filter(id=>id && !own.includes(id)))] : [];
       const list = own.length ? [...own,...more] : fromHA[key].filter(Boolean);
       const items = list.map(id=>{
         const r = this.row(id), name = escapeHTML(r ? this.labelFor(r) : id), val = !available(r) ? T('Brak odczytu') : def.soc ? `${format(r.state)}%` : def.kwh ? this.meterText(r) : def.noflip ? fmtW(this.watts(id)) : fmtW(this.powerOf({rate:id,inv:!def.split && flipped.has(id)}));
-        return `<span class="energy-pick"><span>${name}<small>${escapeHTML(val)}${own.includes(id) || !own.length && detected.has(id) ? '' : ` · ${escapeHTML(T(def.kwh ? 'automatycznie' : 'z panelu Energia HA'))}`}</small></span>${def.soc || def.kwh || def.split || def.noflip ? '' : `<button class="round" data-act="energy-flip" data-id="${escapeHTML(id)}" aria-pressed="${flipped.has(id)}" aria-label="${escapeHTML(T('Odwróć kierunek: {n}',{n:r ? this.labelFor(r) : id}))}">⇅</button>`}${own.includes(id) ? `<button class="round" data-act="energy-del" data-key="${key}" data-id="${escapeHTML(id)}" aria-label="${escapeHTML(T('Usuń: {n}',{n:r ? this.labelFor(r) : id}))}">×</button>` : ''}</span>`;
+        return `<span class="energy-pick${more.includes(id) ? ' more' : ''}"><span>${name}<small>${escapeHTML(val)}${own.includes(id) || !own.length && detected.has(id) ? '' : ` · ${escapeHTML(T(def.kwh ? 'automatycznie' : 'z panelu Energia HA'))}`}${more.includes(id) && skipped.has(id) ? ` · ${escapeHTML(T('nie liczone'))}` : ''}</small></span>${def.soc || def.kwh || def.split || def.noflip ? '' : `<button class="round" data-act="energy-flip" data-id="${escapeHTML(id)}" aria-pressed="${flipped.has(id)}" aria-label="${escapeHTML(T('Odwróć kierunek: {n}',{n:r ? this.labelFor(r) : id}))}">⇅</button>`}${own.includes(id) ? `<button class="round" data-act="energy-del" data-key="${key}" data-id="${escapeHTML(id)}" aria-label="${escapeHTML(T('Usuń: {n}',{n:r ? this.labelFor(r) : id}))}">×</button>` : ''}${more.includes(id) ? `<button class="mini" data-act="energy-skip" data-id="${escapeHTML(id)}" aria-label="${escapeHTML(`${T(skipped.has(id) ? 'Licz' : 'Nie licz')}: ${r ? this.labelFor(r) : id}`)}">${escapeHTML(T(skipped.has(id) ? 'Licz' : 'Nie licz'))}</button>` : ''}</span>`;
       }).join('');
       const sum = def.kwh ? this.usageEnergy() : null;
       // zużycie domu wskazane na czujnik sieci: przy panelach albo magazynie to dwie różne liczby
       const gridTwin = key === 'home_power' && (src.solar.length || src.battery.length) && list.some(id=>src.grid.some(g=>[g.power?.rate,g.power?.from,g.power?.to].includes(id)));
-      const note = more.length ? `<small>${escapeHTML(T('Aura dolicza też źródła z panelu Energia HA. Jeśli to samo urządzenie jest tu dwa razy, usuń je z jednego z tych miejsc.'))}</small>` : gridTwin ? `<small class="warn">${escapeHTML(T('To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.'))}</small>` : def.kwh ? `<small>${escapeHTML(sum ? `${T('Razem')}: ${[format(sum.kwh,'kWh'),sum.label].filter(Boolean).join(' · ')}${sum.skipped ? ` · ${T('pominięte (inny okres albo podwójne liczenie): {n}',{n:sum.skipped})}` : ''}` : own.length ? T('Brak odczytu') : T('Bez wyboru Aura szuka liczników miesięcznych (np. z taryfami) i je sumuje.'))}</small>` : def.note ? `<small>${escapeHTML(T(def.note))}</small>` : '';
+      const note = more.length ? `<small>${escapeHTML(T('Aura dolicza też źródła z panelu Energia HA. Jeśli to samo urządzenie jest tu dwa razy, stuknij „Nie licz”.'))}</small>` : gridTwin ? `<small class="warn">${escapeHTML(T('To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.'))}</small>` : def.kwh ? `<small>${escapeHTML(sum ? `${T('Razem')}: ${[format(sum.kwh,'kWh'),sum.label].filter(Boolean).join(' · ')}${sum.skipped ? ` · ${T('pominięte (inny okres albo podwójne liczenie): {n}',{n:sum.skipped})}` : ''}` : own.length ? T('Brak odczytu') : T('Bez wyboru Aura szuka liczników miesięcznych (np. z taryfami) i je sumuje.'))}</small>` : def.note ? `<small>${escapeHTML(T(def.note))}</small>` : '';
       return `<div class="energy-key">${icon(def.glyph)}<div><b>${escapeHTML(T(def.label))}</b>${items || `<small>—</small>`}${note}</div>${def.multi || own.length < def.max ? `<button class="mini" data-act="energy-add" data-key="${key}" aria-haspopup="dialog">${def.multi && own.length ? T('Edytuj') : `+ ${T('Dodaj')}`}</button>` : ''}</div>`;
     }).join('');
     const rateOptions = this.rateOptionsHTML();
@@ -21856,6 +21861,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'energy-split') { this.energySplit = !this.energySplit; this.queue(); }
     if (act === 'energy-del') { const key = button.dataset.key, eid = button.dataset.id; this.setPrefs(p=>{ const rest = strList(p.energy[key]).filter(x=>x !== eid); if (rest.length) p.energy[key] = rest; else delete p.energy[key]; }); }
     if (act === 'pv-forecast') { this.setPrefs(p=>{ if (p.energy.forecast === false) delete p.energy.forecast; else p.energy.forecast = false; }); }
+    if (act === 'energy-skip') { const eid = button.dataset.id; this.setPrefs(p=>{ const now = strList(p.energy.skip), next = now.includes(eid) ? now.filter(x=>x !== eid) : [...now,eid].slice(-10); if (next.length) p.energy.skip = next; else delete p.energy.skip; }); }
     if (act === 'energy-flip') { const eid = button.dataset.id; this.setPrefs(p=>{ const now = strList(p.energy.invert), on = now.includes(eid); const next = on ? now.filter(x=>x !== eid) : [...now,eid].slice(-10); if (next.length) p.energy.invert = next; else delete p.energy.invert; }); }
     if (act === 'orb' && this.voice) { this.voiceStop(); return; }
     if (act === 'voice-stop') { this.voiceStop(); return; }
@@ -22218,7 +22224,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.20.7 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.21.0 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

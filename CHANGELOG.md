@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.21.0
+
+- **Kids and stars (beta):** a new, optional third view in Calendar with today's tasks, stars and rewards for each child. A child taps Done, a parent approves, and when there are enough stars the child can claim a reward. It needs the free TaskMate integration from HACS, where you add kids, tasks and rewards. Turn it on in Settings → Calendars → Kids and stars. It is off by default. Tasks that need a photo, a note, an amount or a timer are still done in TaskMate. This is the first version, so please try it and tell us what works and what does not.
+- **Sign a shared tablet in to a regular account:** only a Home Assistant administrator or a parent chosen in TaskMate can approve, so on an administrator's tablet a child could approve their own tasks.
+- **Don't count:** when Aura adds a second battery, solar or grid sensor from the Home Assistant Energy dashboard next to your own, you can now leave it out of the live values with one tap in Settings → Energy sensors.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.20.7
 
 - **Battery and solar power counted twice:** when the same power sensor was chosen in Aura Settings and also belonged to another battery or solar entry of the Home Assistant Energy dashboard, Aura added it twice. After changing the direction the two values could cancel out and the battery showed 0 W. The same sensor now counts once.

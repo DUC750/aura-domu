@@ -761,6 +761,9 @@
       "music-assistant-account-440.test.mjs",
       "football.test.mjs",
       "weather-hours-scroll-442.test.mjs"
+    ],
+    "0.21.0 Kids view with TaskMate": [
+      "kids-stars.test.mjs"
     ]
   },
   "translationKeys": [
@@ -1010,10 +1013,10 @@
     "Wycisz kamerę",
     "Diagram przepływu energii",
     "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.",
-    "Aura dolicza też źródła z panelu Energia HA. Jeśli to samo urządzenie jest tu dwa razy, usuń je z jednego z tych miejsc.",
+    "Aura dolicza też źródła z panelu Energia HA. Jeśli to samo urządzenie jest tu dwa razy, stuknij „Nie licz”.",
     "To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.",
     "Dzieci",
-    "Dzieci i gwiazdki",
+    "Dzieci i gwiazdki (beta)",
     "Dzieci w tym widoku",
     "Trzeci widok w Kalendarzu: zadania na dziś, gwiazdki i nagrody. Dzieci, zadania i nagrody dodaje się w TaskMate.",
     "Potrzebny jest bezpłatny dodatek TaskMate z HACS. W nim dodaje się dzieci, zadania i nagrody.",
@@ -1035,6 +1038,9 @@
     "Zatwierdź",
     "Jeszcze nie",
     "Zdjęcie jest w TaskMate",
-    "TaskMate nie przyjął polecenia."
+    "TaskMate nie przyjął polecenia.",
+    "Nie licz",
+    "Licz",
+    "nie liczone"
   ]
 }
