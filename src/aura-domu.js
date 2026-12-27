@@ -853,6 +853,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .todo-text{display:grid;gap:2px;min-width:0;text-align:left}.todo-due{font-size:11.5px;color:var(--muted)}.todo-due.today{color:var(--accent)}.todo-due.late{color:var(--bad)}.tile small.task-late{color:var(--bad)}
 .aura-dialog .todo-head{position:sticky;top:-20px;z-index:3;margin:-20px -20px 0;padding:20px 62px 8px 20px;background:var(--convex);border-radius:22px 22px 0 0}.aura-dialog .todo-head h2{margin:0;overflow-wrap:anywhere}.aura-dialog .todo-head .pop-x{top:12px;right:12px}
 .todo-form{margin:12px 0 4px}.aura-dialog .modes+.todo-form{margin-top:10px}
+.lights-search{margin:12px 0 14px;font-size:16px;min-height:44px}.lights-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;min-height:44px}.lights-list .entity-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
 .cam-switch{position:relative;width:100%;min-width:0;align-self:start;border-radius:19px}
 .cam-step{position:absolute;top:0;bottom:44px;width:52px;z-index:2;display:grid;place-items:center;padding:0;border:0;background:none;color:#fff;cursor:pointer}
 .cam-step[data-val='-1']{left:0}.cam-step[data-val='1']{right:0}
@@ -2200,6 +2201,7 @@ const signalScenes = `
 /* ---------- język: polski (teksty w kodzie) albo angielski (słownik EN, klucz = polski tekst) ---------- */
 let LANG = 'pl';
 const EN = {
+  'Szukaj światła lub pokoju…':'Search for a light or room…','Kafelek „Światła” na Domu':'Lights tile on Home','Co się otwiera po stuknięciu kafelka.':'What opens when you tap the tile.','Zakładka Pokoje':'Rooms tab','Okno ze wszystkimi światłami':'Window with all lights',
   'Kamery w kafelku na Domu':'Cameras in the Home tile','Jeden kafelek pokazuje kamery po kolei, zmieniasz je strzałkami. Kafelek „Kamery” włączysz w kartach na Domu.':'One tile shows the cameras one at a time, you change them with arrows. Turn on the “Cameras” tile in the Home cards.','Teraz: wszystkie kamery.':'Now: all cameras.','Wybierz kamery':'Choose cameras','Poprzednia kamera':'Previous camera','Następna kamera':'Next camera',
   'Szerokość':'Width', 'Szerokość: {n}':'Width: {n}', 'Szerokość w kolumnach: {n}':'Width in columns: {n}',
   // #392
@@ -7099,6 +7101,7 @@ class AuraDomu extends HTMLElement {
         return;
       }
       if (ev.target.matches('.own-icon-search')) { this.filterOwnIcons(); return; } if (ev.target.matches('.cover-pos')) ev.target.style.setProperty('--pos',ev.target.value); if (ev.target.matches('.dev-search')) { this.devQuery = ev.target.value; this.renderDevList(); } else if (ev.target.matches('.set-search')) { this.setQuery = ev.target.value; this.applySettingsSearch(); }
+      else if (ev.target.matches('.lights-search')) { this.lightQuery = ev.target.value; this.renderLights(); }
       else if (ev.target.matches('.setup-search')) { this.setupQuery = ev.target.value; this.renderSetupDiagnostics(); }
       if (ev.target.matches('.virtual-fields input') && this.editing?.type === 'virtual-device') {
         this.captureVirtualDraft();
@@ -9400,6 +9403,7 @@ class AuraDomu extends HTMLElement {
     if (ed.type === 'virtual-device' || ed.type === 'virtual-backup') { this.renderVirtualEditor(ed,foot); return; }
     if (ed.type === 'teamtracker') { this.setHTML('.aura-dialog',this.ttDialog()); return; }
     if (ed.type === 'todo') { this.setHTML('.aura-dialog',this.todoDialog()); return; }
+    if (ed.type === 'lights') { this.renderLights(); return; }
     if (ed.type === 'server') { this.setHTML('.aura-dialog',this.serverDialog()); return; }
     if (ed.type === 'heatplan') { this.setHTML('.aura-dialog',this.hpDialog()); return; }
     if (ed.type === 'alarmpad') { this.setHTML('.aura-dialog',this.alarmPadDialog()); return; }
@@ -17438,6 +17442,28 @@ class AuraDomu extends HTMLElement {
     const lines = list.slice(0,4).map((s,i)=>`<div class="srv-line"><i class="srv-dot" data-up="${ups[i] ?? ''}"></i><span>${escapeHTML(s.name)}</span><b>${ups[i] === false ? escapeHTML(T('Nie działa')) : `CPU ${this.serverPctText(this.serverPct(s.cpu))} · RAM ${this.serverPctText(this.serverRam(s).pct)}`}</b></div>`).join('');
     return this.card('server',down > 0,`<span class="value">${escapeHTML(value)}</span><div class="srv-bars many">${lines}</div>${list.length > 4 ? `<small>${escapeHTML(T('i {n} więcej',{n:list.length - 4}))}</small>` : ''}`,drawing('server'),true);
   }
+  // all lights of the home in one window, by room, with a search field (Settings: what the Lights tile opens)
+  renderLights() {
+    const close = escapeHTML(T('Zamknij')), search = escapeHTML(T('Szukaj światła lub pokoju…'));
+    // the frame with the search field is drawn once, so typing is not interrupted by a new state
+    this.setHTML('.aura-dialog',`<div class="todo-head"><h2 class="srv-title" tabindex="-1" autofocus>${escapeHTML(T('Światła'))}</h2><button class="round pop-x" data-act="ed-close" aria-label="${close}" title="${close}">${icon('cross')}</button></div>
+      <input class="ed-input lights-search" type="search" value="${escapeHTML(this.lightQuery || '')}" placeholder="${search}" aria-label="${search}" autocomplete="off" spellcheck="false"><div class="lights-list"></div>`,'lights-window');
+    const box = this.$('.lights-list');
+    if (box && !box.firstChild) delete this.signatures['.lights-list'];
+    this.setHTML('.lights-list',this.lightsListHTML());
+  }
+  lightsListHTML() {
+    const lights = this.getModel().rows.filter(row=>this.isLight(row) && !row.hidden), on = lights.filter(row=>row.state === 'on').length;
+    const none = T('Bez pokoju'), roomOf = row => this.displayText(row.roomName || none), words = fold(this.lightQuery).split(/\s+/).filter(Boolean);
+    const found = lights.filter(row=>{ const text = fold(`${this.labelFor(row)} ${roomOf(row)}`); return words.every(w=>text.includes(w)); });
+    const rooms = new Map();
+    for (const row of found) { const key = row.roomName || none; if (!rooms.has(key)) rooms.set(key,[]); rooms.get(key).push(row); }
+    const list = [...rooms].sort(([a],[b])=>(a === none) - (b === none) || collator.compare(this.displayText(a),this.displayText(b)));
+    // the button turns off every light of the home, so it is not shown next to a filtered list
+    const all = on && !words.length ? `<button class="mini" data-act="all-off" ${this.pending.has('all-off') ? 'disabled' : ''}>${icon('power')}${escapeHTML(T('Zgaś wszystkie'))}</button>` : '';
+    return `<div class="lights-top"><span class="state-chip">${icon('light')}${escapeHTML(lights.some(available) ? lightsOnLabel(on) : T('Brak odczytu'))}</span>${all}</div>${
+      list.map(([name,rows])=>`<p class="srv-sec">${escapeHTML(this.displayText(name))}</p><div class="entity-grid">${rows.sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b))).map(row=>this.lampTile({entity:row.id})).join('')}</div>`).join('') || `<p class="note-line">${escapeHTML(T('Brak wyników.'))}</p>`}`;
+  }
   openServers() { if (this.serverList().length) this.openEditor({type:'server'}); }
   serverDialog() {
     const list = this.serverList(), s = list.find(x=>x.key === this.serverNow) || list[0];
@@ -20291,6 +20317,7 @@ class AuraDomu extends HTMLElement {
     const doneFlag = (key,show,hide) => `<div class="modes">${[[false,show],[true,hide]].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="${key}" data-val="${v}" aria-pressed="${(U[key] === true) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`;
     const homeData = `<article class="tile wide-tile"><span class="label">${icon('home')}${T('Dom i domownicy')}</span><div class="card-body"><p class="note-line">${T('Zamiast YAML. Zapis: Twoje konto HA, wszystkie urządzenia.')}</p>
       ${line('Szybkie akcje',T('Przyciski pod kulą na Domu: sceny, skrypty, światła, przełączniki. Nazwę zmienisz w oknie urządzenia.'),`<div class="card-list">${ordered('quick',entLabel)}</div>${pickBtn('quick',strList(U.quick).length ? T('Edytuj') : `+ ${T('Dodaj')}`)}`)}
+      ${this.getModel().rows.some(row=>this.isLight(row)) ? line('Kafelek „Światła” na Domu',T('Co się otwiera po stuknięciu kafelka.'),doneFlag('lights_window','Zakładka Pokoje','Okno ze wszystkimi światłami')) : ''}
       ${this.allCams().length ? line('Kamery w kafelku na Domu',T('Jeden kafelek pokazuje kamery po kolei, zmieniasz je strzałkami. Kafelek „Kamery” włączysz w kartach na Domu.') + (strList(U.home_cams).length ? '' : ` ${T('Teraz: wszystkie kamery.')}`),pickBtn('home_cams',strList(U.home_cams).length ? T('Edytuj') : T('Wybierz kamery'))) : ''}
       ${line('Pokoje na Domu',strList(U.home_rooms).length ? '' : T('Teraz: wszystkie pokoje. Zakładka Pokoje zawsze pokazuje wszystkie.'),`<div class="card-list">${ordered('home_rooms',roomLabel)}</div>${pickBtn('home_rooms',strList(U.home_rooms).length ? T('Edytuj') : T('Wybierz pokoje'))}`)}
       ${line('Listy zakupów',names(strList(U.todo_lists),entLabel,'Wszystkie listy z Home Assistant'),`${pickBtn('todo_lists',T('Wybierz listy'))}${doneFlag('shopping_hide_done','Pokazuj kupione','Ukrywaj kupione')}`)}
@@ -21980,6 +22007,8 @@ class AuraDomu extends HTMLElement {
     if (act === 'pick-save') this.savePowerSelection();
     if (act === 'pick-close') this.closePicker();
     // a chart opened from the Server window goes back to it
+    if (act === 'ed-close' && this.editing?.back === 'lights') { this.openEditor({type:'lights'}); this.$('.aura-dialog').scrollTop = this.lightsScroll || 0; return; }
+    if (act === 'details' && this.editing?.type === 'lights') { const id = button.dataset.id; this.lightsScroll = this.$('.aura-dialog').scrollTop; if (this.devicePopup(this.row(id))) this.openEditor({type:'devpop',id,back:'lights'}); else this.details(id); return; }
     if (act === 'ed-close' && this.editing?.back === 'server') { this.openServers(); this.$('.aura-dialog').scrollTop = this.serverScroll || 0; return; }
     if (act === 'server-open') { const id = button.dataset.id; this.serverScroll = this.$('.aura-dialog').scrollTop; if (this.devicePopup(this.row(id))) this.openEditor({type:'devpop',id,back:'server'}); else this.details(id); return; }
     if (act === 'server-tab') { this.serverNow = button.dataset.val; this.renderEditor(); return; }
@@ -22094,7 +22123,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'solar-night') this.setPrefs(q=>{ if (button.dataset.val === 'true') q.energy.solar_zero_at_night = true; else delete q.energy.solar_zero_at_night; });
     if (act === 'orb-assist-view' && ['orb','ha'].includes(button.dataset.val)) { const v = button.dataset.val; this.setPrefs(q=>{ if (v === 'orb') delete q.ui.orb_assist_view; else q.ui.orb_assist_view = v; }); return; }
     if (act === 'orb-assist' && typeof button.dataset.val === 'string') { const v = button.dataset.val; this.setPrefs(q=>{ if (v === 'off') delete q.ui.orb_assist; else q.ui.orb_assist = v.slice(0,120); }); return; }
-    if (act === 'ui-flag' && ['kids_on','persons_address','persons_map','bins_tab','bins_in_events','pets_hidden','pollen_web','home_weather_details','shopping_hide_done','tasks_hide_done'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
+    if (act === 'ui-flag' && ['kids_on','persons_address','persons_map','bins_tab','bins_in_events','pets_hidden','pollen_web','home_weather_details','shopping_hide_done','tasks_hide_done','lights_window'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
     if ((act === 'ui-move' || act === 'ui-del') && button.dataset.key === 'home_rooms') {
       const list = [...this.homeRoomPrefs()], i = list.indexOf(button.dataset.val), j = i + Number(button.dataset.dir || 0);
       if (i < 0) return;
@@ -22315,7 +22344,7 @@ class AuraDomu extends HTMLElement {
     await this.call(`${id}:${cmd}`,'lock',cmd,{entity_id:id},'Zamek nie przyjął polecenia.');
   }
 
-  openGroup(group) { if (group === 'server') { this.openServers(); return; } if (group === 'shopping' || group === 'tasks') { this.openTodo(group); return; } this.navigate(this.cardTab(group) || 'home'); }
+  openGroup(group) { if (group === 'lights' && this.uiPrefs().lights_window === true && this.getModel().rows.some(row=>this.isLight(row))) { this.lightQuery = ''; this.openEditor({type:'lights'}); return; } if (group === 'server') { this.openServers(); return; } if (group === 'shopping' || group === 'tasks') { this.openTodo(group); return; } this.navigate(this.cardTab(group) || 'home'); }
   // zakładka, którą otwiera karta na ekranie Dom
   cardTab(group) { return {lights:'rooms',climate:!this.tabVisible('climate') && this.tabVisible('heating') ? 'heating' : 'climate',energy:'energy',yesterday:'energy',security:'security',covers:'covers',bins:'bins',football:'football',calendar:'calendar'}[group] || null; }
   // nazwa karty na ekranie Dom = nazwa zakładki, którą karta otwiera (także własna nazwa z Ustawień); Światła, Wczoraj i Zakupy mają swoją
