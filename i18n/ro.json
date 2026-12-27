@@ -1807,6 +1807,7 @@
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Alege puterea medie sau o prognoză din HA (W, kW, MW). Pentru intervale decalate, alege un senzor pentru sfârșitul intervalului.",
     "Odbiorniki na diagramie": "Consumatori în diagramă",
     "Diagram przepływu energii": "Diagrama fluxului de energie",
+    "To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.": "Este același senzor ca pentru rețea. Cu panouri sau baterie, consumul casei este atunci greșit. Elimină-l și Aura îl va calcula singură.",
     "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "Desenul de sub antetul filei Energie. Aceleași valori sunt pe plăci.",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Senzori de putere ai dispozitivelor, de exemplu o rezistență fotovoltaică, ca ramuri separate ale casei. În diagramă încap 4, restul apar doar ca plăci.",
     "Urządzenie przestało pracować": "Dispozitiv oprit",

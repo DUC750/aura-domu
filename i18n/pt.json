@@ -1806,6 +1806,7 @@
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Escolha a potência média ou uma previsão do HA (W, kW, MW). Para intervalos desfasados, escolha um sensor de fim de intervalo.",
     "Odbiorniki na diagramie": "Consumidores no diagrama",
     "Diagram przepływu energii": "Diagrama do fluxo de energia",
+    "To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.": "É o mesmo sensor da rede. Com painéis ou bateria, o consumo da casa fica errado. Remova-o e a Aura calcula-o sozinha.",
     "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "O desenho por baixo do cabeçalho do separador Energia. Os mesmos valores estão nos mosaicos.",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Sensores de potência de dispositivos, por exemplo uma resistência solar, como ramos separados da casa. No diagrama cabem 4, os restantes aparecem só como mosaicos.",
     "Urządzenie przestało pracować": "Dispositivo parado",

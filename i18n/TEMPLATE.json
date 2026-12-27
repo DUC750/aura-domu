@@ -1693,6 +1693,7 @@
     "Zużycie na karcie Energia": "Usage on the Energy card",
     "Odbiorniki na diagramie": "Consumers in the diagram",
     "Diagram przepływu energii": "Energy flow diagram",
+    "To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.": "This is the same sensor as the grid. With solar panels or a battery the home use is then wrong. Remove it and Aura works it out itself.",
     "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "The drawing below the header of the Energy tab. The same values are on the tiles.",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Power sensors of devices, for example a PV heating rod, as separate branches of the home. The diagram fits 4, more are shown as tiles only.",
     "w tym tygodniu": "this week",

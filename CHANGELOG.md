@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.20.6
+
+- **One live picture on the Energy tab:** the header already shows the same live values, so the second picture (the energy flow diagram) is now off by default. Turn it on in Settings → Energy sensors → Energy flow diagram. It also shows by itself when the header is small or hidden. If you turned it on or off before, your choice stays.
+- **Hint for home use:** when the home use sensor is the same as the grid sensor and you have solar panels or a battery, Settings → Energy sensors now tells you, because the home use is then wrong. Remove it and Aura works it out itself.
+- **Calmer colours:** the live pictures of Energy, Blinds, Weather and the heat pump now use the same line and accent colours as the rest of Aura.
+- **Older browsers and tablets:** Aura no longer stops when the browser does not know a newer time limit function or when its storage is blocked. The settings backup works in that case too.
+- **Your own car picture:** the address of the picture is now checked in the drawing as well.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.20.5
 
 - **Favourites of your Music Assistant account (#440):** enter your Music Assistant username in Settings → Devices → Music Assistant account, and the media library shows the favourites of that account. Aura checks the name first and tells you when Music Assistant does not know it. Without a choice the list stays as before.

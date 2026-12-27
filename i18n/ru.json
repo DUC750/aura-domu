@@ -1809,6 +1809,7 @@
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Выберите среднюю мощность или прогноз из HA (Вт, кВт, МВт). Для интервалов со смещением выберите датчик времени окончания интервала.",
     "Odbiorniki na diagramie": "Потребители на схеме",
     "Diagram przepływu energii": "Схема потоков энергии",
+    "To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.": "Это тот же датчик, что и для сети. С панелями или аккумулятором потребление дома тогда неверное. Удалите его, и Aura рассчитает его сама.",
     "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "Рисунок под заголовком вкладки «Энергия». Те же значения есть на плитках.",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Датчики мощности устройств, например ТЭН от солнечных панелей, как отдельные ветви дома. На схеме помещается 4, остальные показаны только плитками.",
     "Urządzenie przestało pracować": "Устройство остановилось",

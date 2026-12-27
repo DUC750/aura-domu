@@ -1009,6 +1009,7 @@
     "Włącz dźwięk kamery",
     "Wycisz kamerę",
     "Diagram przepływu energii",
-    "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach."
+    "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.",
+    "To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama."
   ]
 }

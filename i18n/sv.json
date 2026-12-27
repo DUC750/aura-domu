@@ -1771,6 +1771,7 @@
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Välj medeleffekt eller en prognos från HA (W, kW, MW). För förskjutna intervall väljer du en sensor för intervallets sluttid.",
     "Odbiorniki na diagramie": "Förbrukare i diagrammet",
     "Diagram przepływu energii": "Energiflödesdiagram",
+    "To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.": "Det är samma sensor som för elnätet. Med solceller eller batteri blir husets förbrukning då fel. Ta bort den så räknar Aura ut det själv.",
     "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "Teckningen under rubriken på fliken Energi. Samma värden finns på brickorna.",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Effektsensorer för enheter, till exempel en solcellsdriven elpatron, som egna grenar av hemmet. Diagrammet rymmer 4, fler visas bara som rutor.",
     "Urządzenie przestało pracować": "Enheten har stannat",
