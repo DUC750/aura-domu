@@ -764,6 +764,9 @@
     ],
     "0.21.0 Kids view with TaskMate": [
       "kids-stars.test.mjs"
+    ],
+    "0.21.1 Server card on Home (445)": [
+      "server-card.test.mjs"
     ]
   },
   "translationKeys": [
@@ -1043,6 +1046,41 @@
     "Licz",
     "nie liczone",
     "Aura liczy: dom = sieć + panele + magazyn, chyba że wybierzesz własny czujnik poboru domu. Wybrane tu czujniki mają pierwszeństwo przed panelem Energia HA.",
-    "Mikrofon w kuli wymaga bezpiecznego adresu (HTTPS). Bez niego otworzy się okno Assist z HA."
+    "Mikrofon w kuli wymaga bezpiecznego adresu (HTTPS). Bez niego otworzy się okno Assist z HA.",
+    "Serwer",
+    "Serwery",
+    "Procesor",
+    "Pamięć RAM",
+    "Dyski",
+    "Dysk",
+    "Dysk systemowy",
+    "Temperatury",
+    "Czas pracy",
+    "Działające maszyny wirtualne",
+    "Działające kontenery",
+    "Lista maszyn",
+    "Maszyny",
+    "Kontenery",
+    "Maszyny i kontenery",
+    "Działa",
+    "Nie działa",
+    "Zatrzymana",
+    "Nie działa: {n}",
+    "Wszystkie działają",
+    "serwer",
+    "serwery",
+    "serwerów",
+    "{a} z {b}",
+    "CPU",
+    "RAM",
+    "Znaleziony sam",
+    "Znaleziony sam, z Twoimi zmianami",
+    "Dodany ręcznie",
+    "Czujniki i nazwa",
+    "Przywróć automatyczne czujniki",
+    "Pokazuj na Domu",
+    "Dodaj serwer",
+    "Nie wybrano",
+    "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki."
   ]
 }
