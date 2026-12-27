@@ -103,6 +103,24 @@ const cal = {
     {summary: L('Przegląd projektu', 'Project review'), start: {dateTime: atT(3, 14)}, end: {dateTime: atT(3, 15, 30)}},
   ],
 };
+// ?kids: sensors of the TaskMate integration for the Kids view in Calendar (?kids=empty: turned on, no kids yet)
+if (q.has('kids')) {
+  const none = q.get('kids') === 'empty', kid = (id, name, points, streak) => ({id, name, points, spendable_balance: points, current_streak: streak, chore_order: []});
+  const chore = (id, name, icon, time_category, who, more = {}) => ({id, name, icon, points: 1, time_category, assigned_to: [who], assignment_mode: 'everyone', schedule_mode: 'specific_days', enabled: true, ...more});
+  const did = (completion_id, chore_id, child_id, approved) => ({completion_id, chore_id, child_id, approved, points: 1, bonus_subtask_id: '', completed_at: iso(now - 25 * 60e3)});
+  const homework = L('Odrobić lekcje', 'Do homework');
+  put('sensor.taskmate_overview', none ? 0 : 2, {friendly_name: 'TaskMate Overview', total_children: none ? 0 : 2, points_name: 'Stars', parent_user_ids: [], today_day_of_week: '', time_periods: ['morning', 'afternoon', 'evening'].map(id => ({id, label: ''})),
+    children: none ? [] : [kid('z', 'Zosia', 7, 3), kid('k', 'Kuba', 10, 5)]});
+  put('sensor.taskmate_chores', 7, {friendly_name: 'TaskMate Chores', chores: [
+    chore('bed', L('Pościelić łóżko', 'Make the bed'), 'mdi:bed-king', 'morning', 'z'), chore('teeth', L('Umyć zęby', 'Brush teeth'), 'mdi:water', 'morning', 'z'),
+    chore('homework', homework, 'mdi:book-open-variant', 'afternoon', 'z'), chore('toys', L('Sprzątnąć zabawki', 'Tidy up toys'), 'mdi:toy-brick', 'evening', 'z'),
+    chore('cat', L('Nakarmić kota', 'Feed the cat'), 'mdi:cat', 'morning', 'k'), chore('read', L('Poczytać 15 minut', 'Read for 15 minutes'), 'mdi:book-open-variant', 'afternoon', 'k'), chore('teeth2', L('Umyć zęby', 'Brush teeth'), 'mdi:water', 'evening', 'k')],
+    todays_completions: [did('c1', 'bed', 'z', true), did('c2', 'teeth', 'z', true), did('c3', 'homework', 'z', false), did('c4', 'cat', 'k', true)]});
+  put('sensor.taskmate_rewards', 2, {friendly_name: 'TaskMate Rewards', pending_reward_claims: [], rewards: [
+    {id: 'cinema', name: L('Wyjście do kina', 'Trip to the cinema'), cost: 10, icon: 'mdi:television', assigned_to: ['z'], is_available: true},
+    {id: 'games', name: L('Wieczór z grami', 'Games night'), cost: 10, icon: 'mdi:gamepad-variant', assigned_to: ['k'], is_available: true}]});
+  put('sensor.taskmate_pending_approvals', 1, {friendly_name: 'TaskMate Approvals', reward_claims: [], chore_completions: [{completion_id: 'c3', chore_id: 'homework', chore_name: homework, child_id: 'z', points: 1, completed_at: iso(now - 25 * 60e3)}]});
+}
 put('media_player.salon_tv', 'playing', {friendly_name: L('Telewizor', 'TV'), media_title: L('Formuła 1 · kwalifikacje', 'Formula 1 · qualifying', 'F1', 'Kwalifikacje'), supported_features: 152463});
 put('media_player.kuchnia_glosnik', 'paused', {friendly_name: L('Głośnik', 'Speaker'), media_title: L('Poranne radio', 'Morning radio'), supported_features: 152463});
 
@@ -380,6 +398,29 @@ const moveCover = (id, service, data) => {
 const chipPrefs = {v: 1, ui: {tab_tiles: {home: {add: ['sensor.odjazd']}}}, entities: {'sensor.odjazd': {chips: [{e: 'sensor.opoznienie', zero: true, warn: true}, {e: 'sensor.peron'}]}}};
 const ownTabPrefs = () => ({v: 1, own: {own1: {name: data.garden, icon: 'mdi:flower', hero: 'covers',
   tiles: {add: ['light.kuchnia_led', 'switch.kuchnia_okap', 'cover.salon_taras', 'cover.brama', 'climate.sypialnia_klima', 'scene.wieczor', 'script.podlewanie', 'sensor.stacja_aqi', 'sensor.ogrod_wilgotnosc']}}}});
+// what TaskMate does with a tap, in short: a task or a reward waits, a parent approves or sends it back
+const kidsDemo = (service, d) => {
+  const at = id => structuredClone(hass.states[`sensor.taskmate_${id}`].attributes), chores = at('chores'), rewards = at('rewards'), pending = at('pending_approvals'), main = at('overview');
+  const child = id => main.children.find(c => c.id === id), stars = (id, n) => { const c = child(id); c.points += n; c.spendable_balance += n; };
+  if (service === 'complete_chore') {
+    const c = chores.chores.find(x => x.id === d.chore_id), row = {completion_id: `n${Date.now()}`, chore_id: c.id, child_id: d.child_id, points: 1, completed_at: new Date().toISOString()};
+    chores.todays_completions.push({...row, approved: false, bonus_subtask_id: ''}); pending.chore_completions.push({...row, chore_name: c.name});
+  }
+  if (service === 'approve_chore') { const c = chores.todays_completions.find(x => x.completion_id === d.completion_id); c.approved = true; stars(c.child_id, 1); }
+  if (service === 'reject_chore') chores.todays_completions = chores.todays_completions.filter(x => x.completion_id !== d.completion_id);
+  if (service.endsWith('_chore') && d.completion_id) pending.chore_completions = pending.chore_completions.filter(x => x.completion_id !== d.completion_id);
+  if (service === 'claim_reward') {
+    const r = rewards.rewards.find(x => x.id === d.reward_id), row = {claim_id: `r${Date.now()}`, reward_id: r.id, reward_name: r.name, reward_icon: r.icon, child_id: d.child_id, cost: r.cost, claimed_at: new Date().toISOString()};
+    rewards.pending_reward_claims.push(row); pending.reward_claims.push(row); child(d.child_id).spendable_balance -= r.cost;
+  }
+  if (d.claim_id) {
+    const r = pending.reward_claims.find(x => x.claim_id === d.claim_id), c = child(r.child_id);
+    if (service === 'approve_reward') c.points -= r.cost; else c.spendable_balance += r.cost;
+    pending.reward_claims = pending.reward_claims.filter(x => x !== r); rewards.pending_reward_claims = rewards.pending_reward_claims.filter(x => x.claim_id !== d.claim_id);
+  }
+  setTimeout(() => update({'sensor.taskmate_overview': {attributes: main}, 'sensor.taskmate_chores': {attributes: chores}, 'sensor.taskmate_rewards': {attributes: rewards},
+    'sensor.taskmate_pending_approvals': {state: String(pending.chore_completions.length + pending.reward_claims.length), attributes: pending}}), 250);
+};
 const ptzPrefs = {v: 1, entities: {'camera.wejscie': {ptz: {move: 'script.kamera_ruch', stop: 'script.kamera_stop', preset: 'script.kamera_pozycja', count: 3}}}};
 // ?account: Settings are kept like on a Home Assistant account (until the browser tab is closed), so a reload can be checked
 const account = q.has('account') ? {get: () => JSON.parse(sessionStorage.getItem('aura-demo-account') || 'null') || undefined, set: v => sessionStorage.setItem('aura-demo-account', JSON.stringify(v))} : null;
@@ -403,8 +444,9 @@ hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', i
     return {[msg.entity_ids[0]]: pts};
   },
   callApi: async (method, path) => { const id = String(path).match(/^calendars\/([^?]+)/)?.[1]; return id ? (data.cal[id] || []) : []; },
-  connection: {subscribeMessage: async (cb, msg) => { setTimeout(() => cb(msg.type === 'frontend/subscribe_user_data' ? {value: account ? account.get() : q.has('own_tab') ? ownTabPrefs() : q.has('chips') ? chipPrefs : q.has('ptz') ? ptzPrefs : undefined} : msg.type === 'persistent_notification/subscribe' ? {type:'current', notifications:{demo:{notification_id:'demo', ...data.notice, created_at:new Date(Date.now() - 5 * 6e4).toISOString()}}} : {forecast: msg.forecast_type === 'hourly' ? data.hourly : data.daily}), 30); return () => {}; }},
+  connection: {subscribeMessage: async (cb, msg) => { setTimeout(() => cb(msg.type === 'frontend/subscribe_user_data' ? {value: account ? account.get() : q.has('own_tab') ? ownTabPrefs() : q.has('chips') ? chipPrefs : q.has('ptz') ? ptzPrefs : q.has('kids') ? {v: 1, ui: {kids_on: true}} : undefined} : msg.type === 'persistent_notification/subscribe' ? {type:'current', notifications:{demo:{notification_id:'demo', ...data.notice, created_at:new Date(Date.now() - 5 * 6e4).toISOString()}}} : {forecast: msg.forecast_type === 'hourly' ? data.hourly : data.daily}), 30); return () => {}; }},
   callService: async (domain, service, data = {}) => {
+    if (domain === 'taskmate') return kidsDemo(service, data);
     const c = {};
     for (const id of ids(data.entity_id)) {
       const cur = hass.states[id]; if (!cur || domain === 'script') continue;

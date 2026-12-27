@@ -2000,7 +2000,31 @@
     "Zamknij pełny ekran": "Κλείσιμο πλήρους οθόνης",
     "Włącz dźwięk kamery": "Ενεργοποίηση ήχου κάμερας",
     "Wycisz kamerę": "Σίγαση κάμερας",
-    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Και ο ήχος της κάμερας λειτουργεί μόνο με αυτό το πρόγραμμα αναπαραγωγής."
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Και ο ήχος της κάμερας λειτουργεί μόνο με αυτό το πρόγραμμα αναπαραγωγής.",
+    "Dzieci": "Παιδιά",
+    "Dzieci i gwiazdki": "Παιδιά και αστέρια",
+    "Dzieci w tym widoku": "Παιδιά σε αυτή την προβολή",
+    "Trzeci widok w Kalendarzu: zadania na dziś, gwiazdki i nagrody. Dzieci, zadania i nagrody dodaje się w TaskMate.": "Τρίτη προβολή στο Ημερολόγιο: σημερινές εργασίες, αστέρια και ανταμοιβές. Τα παιδιά, οι εργασίες και οι ανταμοιβές προστίθενται στο TaskMate.",
+    "Potrzebny jest bezpłatny dodatek TaskMate z HACS. W nim dodaje się dzieci, zadania i nagrody.": "Χρειάζεται η δωρεάν ενσωμάτωση TaskMate από το HACS. Εκεί προστίθενται παιδιά, εργασίες και ανταμοιβές.",
+    "Zatwierdza administrator Home Assistant albo rodzic wybrany w TaskMate. Wspólny tablet zaloguj na zwykłe konto.": "Εγκρίνει διαχειριστής του Home Assistant ή γονέας που έχει επιλεγεί στο TaskMate. Συνδέστε το κοινό tablet με απλό λογαριασμό.",
+    "Dodaj dzieci w TaskMate, a pojawią się tutaj.": "Προσθέστε παιδιά στο TaskMate και θα εμφανιστούν εδώ.",
+    "Wszystkie dzieci są ukryte w Ustawieniach.": "Όλα τα παιδιά είναι κρυμμένα στις Ρυθμίσεις.",
+    "{n} z {m} zadań na dziś": "{n} από {m} εργασίες για σήμερα",
+    "Brak zadań na dziś": "Καμία εργασία για σήμερα",
+    "Rano": "Πρωί",
+    "Po południu": "Απόγευμα",
+    "Wieczorem": "Βράδυ",
+    "Nagroda": "Ανταμοιβή",
+    "Nagroda czeka!": "Η ανταμοιβή περιμένει!",
+    "Odbierz": "Πάρ’ το",
+    "jeszcze {n}": "ακόμη {n}",
+    "Czeka na rodzica": "Περιμένει γονέα",
+    "Zrób w TaskMate": "Κάν’ το στο TaskMate",
+    "Dla rodzica": "Για γονείς",
+    "Zatwierdź": "Έγκριση",
+    "Jeszcze nie": "Όχι ακόμη",
+    "Zdjęcie jest w TaskMate": "Η φωτογραφία είναι στο TaskMate",
+    "TaskMate nie przyjął polecenia.": "Το TaskMate δεν δέχτηκε την εντολή."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",
@@ -2078,6 +2102,14 @@
     "Piętro": "Πρώτος όροφος",
     "Za 2 godziny": "Σε 2 ώρες",
     "Podanie na 12 jardów": "Πάσα 12 γιάρδων",
-    "Trzecia próba, 4 jardy na linii PHB 38": "3η προσπάθεια, 4 γιάρδες στη γραμμή PHB 38"
+    "Trzecia próba, 4 jardy na linii PHB 38": "3η προσπάθεια, 4 γιάρδες στη γραμμή PHB 38",
+    "Pościelić łóżko": "Στρώσιμο κρεβατιού",
+    "Umyć zęby": "Πλύσιμο δοντιών",
+    "Odrobić lekcje": "Σχολική μελέτη",
+    "Sprzątnąć zabawki": "Μάζεμα παιχνιδιών",
+    "Nakarmić kota": "Τάισμα γάτας",
+    "Poczytać 15 minut": "Διάβασμα 15 λεπτά",
+    "Wyjście do kina": "Βόλτα στο σινεμά",
+    "Wieczór z grami": "Βραδιά παιχνιδιών"
   }
 }

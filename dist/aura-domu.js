@@ -1459,6 +1459,19 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .bin-row b{display:block;font-weight:550;font-size:13.5px}
 .bin-row small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .cal-view{margin:0 0 14px}.cal-month{display:grid;gap:12px;width:100%;min-width:0}.cal-month-head{display:flex;align-items:center;gap:10px}.cal-month-title{margin:0;flex:1;text-align:center;font-size:17px;font-weight:600;letter-spacing:-.01em}.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal-wd{text-align:center;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding-bottom:2px;overflow:hidden;text-overflow:clip;white-space:nowrap}.cal-cell{display:grid;justify-items:center;align-content:start;gap:4px;min-width:0;min-height:52px;padding:5px 1px 6px;border:0;border-radius:14px;background:none;color:inherit;font:inherit;cursor:pointer}.cal-cell b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:15px;font-weight:500}.cal-cell.out{opacity:.42}.cal-cell.today b{background:var(--accent);color:#fff}.cal-cell[aria-pressed=true]{background:var(--concave);box-shadow:var(--sunken-sm)}.cal-cell-dots{display:flex;align-items:center;gap:3px;min-height:7px}.cal-cell-dots .cal-dot{width:6px;height:6px;box-shadow:none}.cal-cell-dots small{font-size:10px;line-height:1;color:var(--muted)}.cal-day{border-top:1px solid var(--edge);padding-top:12px}.cal-day-title{margin:0 0 6px;font-weight:600}.overview>.cal-month-card,.tile-edit-item:has(.cal-month-card){grid-column:1 / -1}.overview .cal-month-card .card-body{width:100%}@media(min-width:760px){.cal-cell{min-height:64px}.cal-cell b{font-size:16px}}@media(max-width:420px){.cal-grid{gap:2px}.cal-cell{min-height:44px;border-radius:11px}.cal-cell b{width:24px;height:24px;font-size:14px}.cal-wd{font-size:10.5px;letter-spacing:0}}
+.kids{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
+.kid{--kc:color-mix(in srgb,var(--k) 62%,var(--ink));display:grid;gap:14px;padding:20px;border-radius:26px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-sm);min-width:0}
+.kid h3,.kid p{margin:0}.kid b{font-weight:600;color:var(--ink);overflow-wrap:anywhere}.kid small{display:block;margin:0;color:var(--muted);font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.kid-head{display:flex;align-items:center;gap:13px}.kid-head>div{flex:1;min-width:0}.kid-head h3{font-size:21px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.kid-face{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--k);color:#fff;font-size:22px;font-weight:600}.kid-face img{width:100%;height:100%;object-fit:cover}.kid-face.small{width:40px;height:40px;font-size:17px}
+.kid-points{display:flex;align-items:center;gap:6px;flex:none;font-size:26px;font-weight:600}.kid-star{display:inline-grid;color:var(--symbol);opacity:.55}.kid-star svg{width:100%;height:auto;max-width:27px}.kid-star.on{color:var(--wx-sun);opacity:1}.kid-star.on svg path{fill:currentColor}.kid-points .kid-star{width:26px}
+.kid-goal{padding:10px 12px;border-radius:17px;background:var(--concave);box-shadow:var(--sunken-sm)}.kid-stars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,27px);justify-content:space-around;gap:3px}
+.kid-bar{height:12px;border-radius:9px;background:color-mix(in srgb,var(--symbol) 25%,transparent);overflow:hidden}.kid-bar i{display:block;height:100%;border-radius:inherit;background:var(--wx-sun)}
+.kid-row{display:flex;align-items:center;gap:11px;min-height:60px;min-width:0}.kid-row>div{flex:1;min-width:0}.kid-row b{display:block;font-size:15.5px;line-height:1.25}.kid-ico{display:grid;place-items:center;flex:none;width:24px;color:var(--kc)}.kid-ico svg{width:22px;height:22px}.kid-ico ha-icon{--mdc-icon-size:22px;display:flex}.kid-ico img{width:24px;height:24px;object-fit:contain}
+.kid-tasks{display:grid;gap:9px}.kid-tasks .kid-row{padding:7px 9px 7px 13px;border-radius:17px;border:1px solid var(--edge);box-shadow:var(--raised-xs)}.kid-tasks .kid-row.done{box-shadow:none;border-color:color-mix(in srgb,var(--good) 32%,transparent)}.kid-row.done .kid-ico,.kid-state.ok{color:var(--good)}
+.kid-state{display:flex;align-items:center;gap:6px;flex:none;max-width:42%;font-size:13px;line-height:1.25;color:var(--muted);text-align:right}.kid-state svg{width:18px;height:18px;flex:none}.kid-state.ok{font-size:15px;font-weight:600}
+.kid-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;min-height:46px;max-width:55%;padding:6px 15px;border-radius:15px;background:#2f7f55;color:#fff;font-size:14.5px;font-weight:600;line-height:1.15}.kid-btn svg{width:18px;height:18px;flex:none}.kid-btn:disabled{opacity:.55}.kid-btn.soft{background:var(--convex);color:var(--ink);border:1px solid var(--edge);box-shadow:var(--raised-xs)}
+.kid-parent{margin-top:18px}.kid-parent h3{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:600}.kid-parent h3 svg{width:20px;height:20px}.kid-parent .kid-row{flex-wrap:wrap}.kid-parent .kid-row>div{flex:1 1 150px}.kid-parent .kid-row>.kid-acts{display:flex;flex:0 1 auto;gap:9px;margin-left:auto}.kid-acts .kid-btn{max-width:none}@media(max-width:360px){.kid{padding:16px 14px}.kid-tasks .kid-row{gap:8px;padding-left:9px}.kid-tasks .kid-btn{padding:6px 11px;font-size:13.5px}.kid-tasks .kid-btn svg,.kid-tasks .wait .kid-state svg{display:none}}
 .cal-time{display:grid;justify-items:end;min-width:52px;flex:none}.cal-time b{font-size:15px;font-weight:500;letter-spacing:-.02em}.cal-time small{margin:0}.cal-dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 20%,transparent)}.bin-row .when{font-size:12.5px;font-weight:550;color:var(--accent);white-space:nowrap}
 .bin-date{display:grid;place-items:center;width:46px;flex:none;line-height:1.05}
 .bin-date b{font-size:21px;font-weight:450;letter-spacing:-.04em}
@@ -2067,7 +2080,8 @@ const glyphs = {
   rain:'M5 13a4 4 0 1 1 1-8 6 6 0 0 1 11 2 3 3 0 0 1 0 6z M8 16l-1 4m5-4-1 4m5-4-1 4', snow:'M5 13a4 4 0 1 1 1-8 6 6 0 0 1 11 2 3 3 0 0 1 0 6z M8 17.5h.01M12 19.5h.01M16 17.5h.01M10 21.5h.01M14 21.5h.01',
   storm:'M5 13a4 4 0 1 1 1-8 6 6 0 0 1 11 2 3 3 0 0 1 0 6z M12 14l-2 4h4l-2 4', fog:'M4 8h16M3 12h18M5 16h14M7 20h10', wind:'M3 8h11a3 3 0 1 0-3-3 M3 12h16a3 3 0 1 1-3 3 M3 16h8',
   partly:'M8 3v1.5M3.5 5.5l1 1M2 10h1.5 M12.5 9.5A4 4 0 0 0 5 11.5 M9 20a4 4 0 1 1 1-8 5 5 0 0 1 9 2 3 3 0 0 1 0 6z', clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M12 7v5l3 2',
-  check:'M5 12.5l4.5 4.5L19 7.5',
+  check:'M5 12.5l4.5 4.5L19 7.5', gift:'M4 9h16v4H4z M5.5 13v7.5h13V13 M12 9v11.5 M12 9C7 9 7 4 9.5 4S12 9 12 9c0 0 0-5 2.5-5S17 9 12 9',
+  kids:'M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M3 19.5a5.5 5.5 0 0 1 11 0 M16.5 12.5a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6z M16.5 15a4.5 4.5 0 0 1 4.5 4.5',
   cross:'M6 6l12 12M18 6 6 18',expand:'M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5',
   film:'M4 5h16v14H4z M8 5v14m8-14v14 M4 9h4m8 0h4M4 15h4m8 0h4', out:'M14 4h5v16h-5 M10 8l-4 4 4 4 M6 12h10',
 };
@@ -2607,6 +2621,14 @@ const EN = {
   'Najprościej: wskaż czujniki kosztu z Home Assistant, np. koszt miesiąca z opustem albo prognozę rachunku. Zapis: Twoje konto HA.':'Easiest: choose cost sensors from Home Assistant, for example the month’s cost with a discount or a bill forecast. Saved to your HA account.','Bez czujników Aura liczy koszt sama: z ceny za kWh albo ze statystyk Home Assistant.':'Without sensors, Aura works out the cost itself: from the price per kWh or from Home Assistant statistics.','Prognoza rachunku':'Bill forecast','Liczone przez Aurę':'Worked out by Aura','Waluta (puste = z Home Assistant)':'Currency (empty = from Home Assistant)',
   'Aktualna cena':'Current price','Najniższa cena':'Lowest price','Najwyższa cena':'Highest price','Średnia cena':'Average price',
   'Czujnik mocy':'Power sensor',
+  'Dzieci':'Kids','Dzieci i gwiazdki':'Kids and stars','Dzieci w tym widoku':'Kids in this view',
+  'Trzeci widok w Kalendarzu: zadania na dziś, gwiazdki i nagrody. Dzieci, zadania i nagrody dodaje się w TaskMate.':'A third view in Calendar: tasks for today, stars and rewards. Kids, tasks and rewards are added in TaskMate.',
+  'Potrzebny jest bezpłatny dodatek TaskMate z HACS. W nim dodaje się dzieci, zadania i nagrody.':'This needs the free TaskMate integration from HACS. Kids, tasks and rewards are added there.',
+  'Zatwierdza administrator Home Assistant albo rodzic wybrany w TaskMate. Wspólny tablet zaloguj na zwykłe konto.':'A Home Assistant administrator or a parent chosen in TaskMate approves. Sign a shared tablet in to a regular account.',
+  'Dodaj dzieci w TaskMate, a pojawią się tutaj.':'Add kids in TaskMate and they will appear here.','Wszystkie dzieci są ukryte w Ustawieniach.':'All kids are hidden in Settings.',
+  '{n} z {m} zadań na dziś':'{n} of {m} tasks for today','Brak zadań na dziś':'No tasks for today','Rano':'Morning','Po południu':'Afternoon','Wieczorem':'Evening',
+  'Nagroda':'Reward','Nagroda czeka!':'Reward ready!','Odbierz':'Claim','jeszcze {n}':'{n} to go','Czeka na rodzica':'Waiting for a parent','Zrób w TaskMate':'Do it in TaskMate',
+  'Dla rodzica':'For parents','Zatwierdź':'Approve','Jeszcze nie':'Not yet','Zdjęcie jest w TaskMate':'The photo is in TaskMate','TaskMate nie przyjął polecenia.':'TaskMate did not accept the command.',
   'Zegar':'Clock','24 h':'24 h','12 h (AM/PM)':'12 h (AM/PM)',
   'Czujnik':'Sensor','Zamek':'Lock','Ogień':'Fire','Gotowanie':'Cooking','Kąpiel':'Bath','Pranie':'Laundry',
   'Pełny ekran (bez paska i menu Home Assistanta)':'Full screen (no Home Assistant header or sidebar)','Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.':'The Home Assistant menu comes back with “Show HA menu” in the Dashboard tile.','Wygaszacz ekranu':'Screensaver','Wyłączony':'Off','{n} s':'{n} s','{n} min':'{n} min','Kula i orbita':'Orb and rings','Stacja i pogoda':'Station and weather','Horyzont':'Horizon','Minimalny':'Minimal','Czarny ekran':'Black screen','Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.':'After this time without touch, a clock or a black screen appears. Tap to return. The doorbell and alarms close it too.','Pokaż teraz':'Show now','Stuknij, aby wrócić':'Tap to return',
@@ -2646,7 +2668,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-873634fce1c3d89b.json","checksum":"873634fce1c3d89b938039442ec432ab7a76d18cf6d98f29f22b6413a868edf9"},{"code":"cs","name":"Čeština","filename":"language-cs-77cc3e23631236c9.json","checksum":"77cc3e23631236c94c1429e2e981294674a1e32f631fc259194249bb5192044f"},{"code":"da","name":"Dansk","filename":"language-da-7902b797f6e153d9.json","checksum":"7902b797f6e153d9079ef75878d45fe631a716573ba6c3b0e53834f6bba9dc5f"},{"code":"de","name":"Deutsch","filename":"language-de-8c62d4f8ac3d366b.json","checksum":"8c62d4f8ac3d366b86ea304459e222d1a3ae6fabb45e63e9a153a4eca47e3741"},{"code":"el","name":"Ελληνικά","filename":"language-el-443fc7a120e832c7.json","checksum":"443fc7a120e832c75d10906eb19542c43525f0338621dc6f515f7120f230f877"},{"code":"es","name":"Español","filename":"language-es-6f79904a0d161c9e.json","checksum":"6f79904a0d161c9e482bd59359a1a58b4c7370b7cbd3304d65cd74f59612b77f"},{"code":"fr","name":"Français","filename":"language-fr-fff65c86d97bc606.json","checksum":"fff65c86d97bc606394ab1bb40b2b8b6d46869df68a1b24d3733330f20d6b471"},{"code":"hu","name":"Magyar","filename":"language-hu-04a408eecd04ab25.json","checksum":"04a408eecd04ab255f372db9dd8c0fa0db2a4c6865c536a8598d440b52e3dcc1"},{"code":"it","name":"Italiano","filename":"language-it-6effe44799f00f73.json","checksum":"6effe44799f00f734254d695efd2b540dd481b3eeb1444eda7c138902eb9e776"},{"code":"nl","name":"Nederlands","filename":"language-nl-ac80d21dbc5eb1c1.json","checksum":"ac80d21dbc5eb1c18138bdbffae5d2d7b2cf8cc66ab619f29b9ca44d0b0991cc"},{"code":"pt","name":"Português","filename":"language-pt-6919e1b09877e8da.json","checksum":"6919e1b09877e8da02e9f90174afed8eb855edb86c53b71a4c6299501cca8637"},{"code":"ro","name":"Română","filename":"language-ro-3726502b04f79ec8.json","checksum":"3726502b04f79ec87b1860b092cf02c8a49ab6c091d21b956f323dc8d8a820cb"},{"code":"ru","name":"Русский","filename":"language-ru-854bb6196f79e1fb.json","checksum":"854bb6196f79e1fb1e9dff6c306238f5aab81c3b1edf6fdf207a9f1599c7a98d"},{"code":"sk","name":"Slovenčina","filename":"language-sk-1fd431d65d171d04.json","checksum":"1fd431d65d171d045a9888f473a014cdb85b88e6d99c27147e2d6a17dee14cc0"},{"code":"sv","name":"Svenska","filename":"language-sv-55354ea262b8c73e.json","checksum":"55354ea262b8c73e934e2053e0c921b644abd9e70ab28026d4283e87dfe53213"},{"code":"th","name":"ไทย","filename":"language-th-07fb3d177cb8f46e.json","checksum":"07fb3d177cb8f46e50871a6442e2f25c38de05ecd3386a2f479db36b99225cf5"},{"code":"uk","name":"Українська","filename":"language-uk-a409f82e41072fd5.json","checksum":"a409f82e41072fd52171889d55d16f4b251a670ddf33935aee67f6fdfb728123"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-98c667fb4a28117c.json","checksum":"98c667fb4a28117caa4fc62b7a0d2367a94535c46ecfa5b49ca0e7f93d71a5f6"},{"code":"cs","name":"Čeština","filename":"language-cs-3e6cce5c7b6cd2c4.json","checksum":"3e6cce5c7b6cd2c41e46718ffb9b85792957ea3ebe6a1d808c804f25fd461a2e"},{"code":"da","name":"Dansk","filename":"language-da-7eddf890f75813eb.json","checksum":"7eddf890f75813eb943da38dfabf9f4533068ae9d1f154d5b02881cf90f03511"},{"code":"de","name":"Deutsch","filename":"language-de-eb1e2b8a2d23c3b7.json","checksum":"eb1e2b8a2d23c3b7b3df13bb883aa0009af5c6d4b60454ba74716a7294b13f9d"},{"code":"el","name":"Ελληνικά","filename":"language-el-c672637934d8fb01.json","checksum":"c672637934d8fb0108f79bc50400238c98427f7ab1616254430bb848c935f62f"},{"code":"es","name":"Español","filename":"language-es-a389c61c48ae7f3c.json","checksum":"a389c61c48ae7f3c6662e06b80f7b101b073c86ed4b6f7d8a060c851f51be7e2"},{"code":"fr","name":"Français","filename":"language-fr-f1e50783ade72820.json","checksum":"f1e50783ade72820b11e96654c4fd8ab43e04362ce6d898957deaf033becaa73"},{"code":"hu","name":"Magyar","filename":"language-hu-4f745935b5b61772.json","checksum":"4f745935b5b617727d2d948698c1af53d3d336ff3101bc932a9274259f060288"},{"code":"it","name":"Italiano","filename":"language-it-855ab662aeff8159.json","checksum":"855ab662aeff8159825be6afcc0650f7f3763dd0750573414cb7dbd406a57044"},{"code":"nl","name":"Nederlands","filename":"language-nl-eded008ed3a56bea.json","checksum":"eded008ed3a56bea235ba63c5cf592a021e49d7e93314c57815025ca54acabb3"},{"code":"pt","name":"Português","filename":"language-pt-8f8df2c69ec914bf.json","checksum":"8f8df2c69ec914bf12c582fba47360c9ea06e4565456483f9713de148071b960"},{"code":"ro","name":"Română","filename":"language-ro-7741901d58de231d.json","checksum":"7741901d58de231da7d5e35da7014a0cc0bb3ee289179ce69f34cc688d777245"},{"code":"ru","name":"Русский","filename":"language-ru-2c695d05afa2cab9.json","checksum":"2c695d05afa2cab9ace9650cf9f894af07486544b8012aace1c6f2a46b54984d"},{"code":"sk","name":"Slovenčina","filename":"language-sk-38c92b616e6bfcef.json","checksum":"38c92b616e6bfcef00f1747d609bfdbab0364b648e12fe115cede5b76d7b93a3"},{"code":"sv","name":"Svenska","filename":"language-sv-629805c50db0e54a.json","checksum":"629805c50db0e54ab52ac53e9fe5419979ed44d25d1b74cfb21480d07cd112ac"},{"code":"th","name":"ไทย","filename":"language-th-1c9b8b8f76686b0e.json","checksum":"1c9b8b8f76686b0e800c46ba140321600fd937f124db966506ecf71fc320f5e3"},{"code":"uk","name":"Українська","filename":"language-uk-39c34e5bdbb5fe44.json","checksum":"39c34e5bdbb5fe44adfd2da6a35cece3a933c0874ab4c3ffbd572d75e702a248"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3317,7 +3339,8 @@ const PREF_CLEAN = {
     : ['bins_calendar','outdoor_temp','energy_tile','greeting_entity','weather_entity','orb_status_entity'].includes(id) ? (typeof v === 'string' && ENTITY_REF.test(v) ? v : undefined)
     : id === 'quick_icons' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,g])=>ENTITY_REF.test(k) && QUICK_ICONS.some(([x])=>x === g)) ? v : undefined)
     : id === 'cal_hide' ? (typeof v === 'string' && v.length <= 200 ? v : undefined)
-    : ['bins_in_events','room_presence','room_presence_motion','room_scenes'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
+    : id === 'kids_hide' ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && x && x.length <= 64) ? [...new Set(v)] : undefined)
+    : ['kids_on','bins_in_events','room_presence','room_presence_motion','room_scenes'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
     : id === 'ma_user' ? (maUserOk(v) ? v : undefined)
     : id === 'heat_pump' ? (['on','off'].includes(v) ? v : undefined)
     : id.startsWith('heat_pump_') ? (HP_KEYS.includes(id.slice(10)) && typeof v === 'string' && (v === 'none' || ENTITY_REF.test(v) && !v.includes('#')) ? v : undefined)
@@ -4750,6 +4773,8 @@ const QUICK_GLYPH = {light:'light',switch:'power',input_boolean:'power',fan:'fan
 const ALARM_MODES = [['armed_home','alarm_arm_home',1,'home','W domu'],['armed_away','alarm_arm_away',2,'lock','Poza domem'],['armed_night','alarm_arm_night',4,'moon','Noc'],['armed_vacation','alarm_arm_vacation',32,'sun','Urlop'],['armed_custom_bypass','alarm_arm_custom_bypass',16,'shield','Własny']];
 const SEC_LISTS = ['windows','motion','leaks','co','batteries','locks','cameras'];
 const SEC_SECTIONS = {actions:['play','Akcje'],alarm:['shield','Centrala alarmowa'],guard:['shield','Tryb ochrony'],cameras:['shield','Kamery'],locks:['lock','Zamki i bramy'],windows:['door','Okna'],leaks:['water','Wycieki i czad'],motion:['sensor','Ruch i obecność'],people:['person','Domownicy'],batteries:['bolt','Baterie czujników'],motion_today:['sensor','Dzisiejszy ruch z kamer']};
+const KID_COLORS = ['#a2566f','#3f6f9e','#2f7f6a','#7a5aa6','#95601f','#3c7886'];
+const KID_PERIODS = {morning:'Rano',afternoon:'Po południu',evening:'Wieczorem',night:'Noc'};
 const CAL_COLORS = ['#e68768','#5b8def','#3fae7a','#b07ad6','#d4a13a','#4fb3bf'];
 const HOME_CARDS = {lights:['light','Światła'],climate:['thermo','Klimat'],energy:['bolt','Energia'],yesterday:['bolt','Wczoraj'],security:['shield','Ochrona'],covers:['blinds','Rolety'],calendar:['calendar','Kalendarz'],calendar_month:['calendar','Kalendarz: miesiąc'],football:['ball','Piłka nożna'],bins:['bin','Kosze'],shopping:['bullets','Zakupy'],tasks:['check','Zadania']};
 const deviceSkip = new Set(['type','name','switches','problems','camera','image','style','program','start','remote_start']);
@@ -4776,7 +4801,7 @@ const screenOptions = {
   header:HEADER_MODES, scale:SCALES.map(String), 'home-cols':HOME_COLS, 'page-cols':HOME_COLS, 'now-compact':['on','off'], clock:['12','24'],
   roommenu:['on','off'], kiosk:['on','off'], saver:['off',...SAVER_TIMES.map(String)], 'saver-style':[...SAVER_STYLES,'aura'],
   'saver-calendar':['on','off'], 'saver-bins':['on','off'],
-  sechero:Object.keys(heroSizes), camlive:['on','off'], 'calendar-details-hidden':['true','false'], 'calendar-view':['list','month'],
+  sechero:Object.keys(heroSizes), camlive:['on','off'], 'calendar-details-hidden':['true','false'], 'calendar-view':['list','month','kids'],
   ...Object.fromEntries(resizableHeroTabs.map(k=>['hero-size:'+k,Object.keys(heroSizes)])),
 };
 const screenList = (v,ok) => Array.isArray(v) && v.every(ok) && new Set(v).size === v.length;
@@ -11686,7 +11711,7 @@ class AuraDomu extends HTMLElement {
       case 'covers': return this.shadeRows().length > 0;
       case 'media': return this.mediaRows().some(m=>!m.hidden);
       case 'weather': return Boolean(this.weatherRow());
-      case 'calendar': return this.calIds().length > 0;
+      case 'calendar': return this.calIds().length > 0 || this.kidsOn();
       case 'bins': return Boolean(this.binSource());
       case 'f1': return Boolean(this.row(this.f1E().next));
       case 'football': return this.footballTeams().length > 0;
@@ -17882,10 +17907,11 @@ class AuraDomu extends HTMLElement {
   // List / Month on this device, like "hide details"
   calView() {
     if (this.calViewMode == null) {
-      try { this.calViewMode = localStorage.getItem('aura-domu:calendar-view') === 'month' ? 'month' : 'list'; }
-      catch { this.calViewMode = 'list'; }
+      try { this.calViewMode = localStorage.getItem('aura-domu:calendar-view'); } catch {}
+      if (!['month','kids'].includes(this.calViewMode)) this.calViewMode = 'list';
     }
-    return this.calViewMode;
+    if (this.kidsOn()) return this.calIds().length ? this.calViewMode : 'kids';
+    return this.calViewMode === 'kids' ? 'list' : this.calViewMode;
   }
   // first day of the week: HA profile (Settings → Language & region), "language" = the card language; 1 = Monday … 7 = Sunday
   calWeekStart() {
@@ -18006,6 +18032,128 @@ class AuraDomu extends HTMLElement {
     return this.calendarDetailsHidden;
   }
 
+  /* ---------- Kids: tasks, stars and rewards (third Calendar view, off by default) ---------- */
+  // TaskMate is the only place that knows its sensors and services: kidSource() reads them, kidAct() writes.
+  // Everything below works on the neutral shape {kids:[{id,name,tasks,ready,goal}],approvals}.
+  kidSource() {
+    const id = this.memo('kidSource',()=>this.getModel().rows.find(r=>{
+      const a = r.attrs || {}, platform = this._hass?.entities?.[r.id]?.platform;
+      return r.domain === 'sensor' && (!platform || platform === 'taskmate') && Array.isArray(a.children) && 'total_children' in a && 'points_name' in a;
+    })?.id || '');
+    const S = this._hass?.states || {}, main = S[id]?.attributes;
+    if (!main || !Array.isArray(main.children)) return null;
+    const part = key => S[main.companion_entities?.[key] || `sensor.taskmate_${key}`]?.attributes || {};
+    return {main,chores:part('chores'),can:part('chore_availability').chore_availability || {},rewards:part('rewards'),pending:part('pending_approvals')};
+  }
+  kidsOn() { return this.uiPrefs().kids_on === true && Boolean(this.kidSource()); }
+  kidPeople(src = this.kidSource()) {
+    return (src?.main.children || []).filter(c=>isObj(c) && c.id && !c.is_adult).map((c,i)=>({raw:c,id:String(c.id),name:String(c.name || '—'),
+      color:/^#[0-9a-f]{6}$/i.test(c.color || '') ? c.color : KID_COLORS[i % KID_COLORS.length],photo:/^\/(?!\/)/.test(c.avatar_image || '') ? c.avatar_image : ''}));
+  }
+  // may this account approve? TaskMate checks it again on its side
+  kidParent(src) { const u = this._hass?.user; return Boolean(u && (u.is_admin || strList(src.main.parent_user_ids).includes(u.id))); }
+  kidTasks(kid,src) {
+    const c = kid.raw, today = src.main.today_day_of_week, list = v => Array.isArray(v) ? v : [];
+    const doneToday = list(src.chores.todays_completions).filter(x=>isObj(x) && !x.bonus_subtask_id);
+    const order = new Map(list(c.chore_order).map((id,i)=>[String(id),i])), periods = list(src.main.time_periods).filter(isObj);
+    const when = key => { const p = periods.find(x=>x.id === key); return p?.label || (KID_PERIODS[key] ? T(KID_PERIODS[key]) : ''); };
+    return list(src.chores.chores).filter(isObj).map((ch,i)=>{
+      const all = doneToday.filter(x=>x.chore_id === ch.id), own = all.filter(x=>String(x.child_id) === kid.id || x.child_id === '__parent__' && (!x.for_child_id || x.for_child_id === kid.id));
+      const shared = (ch.assignment_mode || 'everyone') !== 'everyone', limit = list(ch.times).length || Number(ch.daily_limit) || 1, used = shared ? all.length : own.length;
+      const assigned = strList(ch.assigned_to), week = Number(ch.weekly_target) || 0;
+      const due = ch.enabled !== false && !c.sick_today && !c.away_today && ch.occ_today !== false && src.can[ch.id]?.[kid.id] !== false &&
+        (!assigned.length || assigned.includes(kid.id)) && (ch.occ_today === true || !list(ch.due_days).length || !today || ch.due_days.includes(today)) &&
+        (!week || (Number(c.weekly_chore_progress?.[ch.id]) || 0) < week);
+      const open = due && used < limit;
+      if (!open && !own.length) return null;
+      // a photo, a note, an amount, a timer, steps, set times or a team need TaskMate's own screen
+      const special = Boolean(ch.require_photo || ch.open_ended || ch.quantity_unit || ch.task_type === 'timed' || list(ch.steps).length || list(ch.times).length || ch.team);
+      const pos = periods.findIndex(p=>p.id === ch.time_category);
+      return {id:String(ch.id),name:String(ch.name || '—'),icon:ch.icon || '',points:Number(ch.effective_points ?? ch.points) || 0,when:when(ch.time_category),special,count:own.length,limit,
+        state:open ? 'open' : own.some(x=>!x.approved) ? 'wait' : 'done',got:own.reduce((n,x)=>n + (Number(x.points) || 0),0),
+        sort:[order.get(String(ch.id)) ?? 1e6,pos < 0 ? 99 : pos,i]};
+    }).filter(Boolean).sort((a,b)=>a.sort[0] - b.sort[0] || a.sort[1] - b.sort[1] || a.sort[2] - b.sort[2]);
+  }
+  kidRewards(kid,src) {
+    const have = Number(kid.raw.spendable_balance ?? kid.raw.points) || 0, list = v => Array.isArray(v) ? v : [];
+    const waiting = list(src.rewards.pending_reward_claims).filter(x=>String(x.child_id) === kid.id).map(x=>({id:String(x.reward_id),name:String(x.reward_name || '—'),icon:x.reward_icon || ''}));
+    const all = list(src.rewards.rewards).filter(r=>isObj(r) && r.is_available !== false && !r.is_jackpot && !r.mystery && !r.limit_reached?.[kid.id] &&
+      !(Number(r.pool_allocations?.[kid.id]) > 0) && (!strList(r.assigned_to).length || strList(r.assigned_to).includes(kid.id)) && !waiting.some(w=>w.id === String(r.id)))
+      .map(r=>({id:String(r.id),name:String(r.name || '—'),icon:r.icon || '',cost:Number(r.calculated_costs?.[kid.id] ?? r.cost) || 0})).filter(r=>r.cost > 0).sort((a,b)=>a.cost - b.cost);
+    return {have,waiting,ready:all.filter(r=>r.cost <= have).reverse().slice(0,3),goal:all.find(r=>r.cost > have) || null};
+  }
+  kidList(src = this.kidSource()) {
+    if (!src) return [];
+    const off = strList(this.uiPrefs().kids_hide);
+    return this.kidPeople(src).filter(k=>!off.includes(k.id)).map(k=>({...k,points:Number(k.raw.points) || 0,tasks:this.kidTasks(k,src),...this.kidRewards(k,src)}));
+  }
+  kidApprovals(src) {
+    if (!this.kidParent(src)) return [];
+    const list = v => (Array.isArray(v) ? v : []).filter(isObj), at = v => Date.parse(v) || 0;
+    return [...list(src.pending.chore_completions).map(x=>({kind:'chore',id:x.completion_id,kid:String(x.child_id),name:x.chore_name,points:x.points,at:at(x.completed_at),note:x.note || '',photo:Boolean(x.photo_url)})),
+      ...list(src.pending.reward_claims).map(x=>({kind:'reward',id:x.claim_id,kid:String(x.child_id),name:x.reward_name,points:-x.cost,at:at(x.claimed_at),note:''}))]
+      .filter(x=>typeof x.id === 'string' && x.id).sort((a,b)=>a.at - b.at);
+  }
+  kidFace(kid,small = false) {
+    return `<span class="kid-face${small ? ' small' : ''}" style="--k:${kid.color}" aria-hidden="true">${kid.photo ? `<img src="${escapeHTML(kid.photo)}" alt="">` : escapeHTML([...kid.name][0].toUpperCase())}</span>`;
+  }
+  kidBusy(key) { return this.pending.has(key) || (this.kidSent?.get(key) || 0) > Date.now(); }
+  kidsHTML() {
+    const src = this.kidSource(), kids = this.kidList(src);
+    if (!kids.length) return `<p class="empty">${T(this.kidPeople(src).length ? 'Wszystkie dzieci są ukryte w Ustawieniach.' : 'Dodaj dzieci w TaskMate, a pojawią się tutaj.')}</p>`;
+    const star = on => `<span class="kid-star${on ? ' on' : ''}" aria-hidden="true">${icon('star')}</span>`;
+    const glyph = (v,own) => `<span class="kid-ico" aria-hidden="true">${/^mdi:/.test(v) ? ownIcon(v) : icon(own)}</span>`;
+    const wait = `<span class="kid-state">${icon('clock')}${escapeHTML(T('Czeka na rodzica'))}</span>`;
+    const btn = (act,key,data,text,name,g = 'check',cls = '') => `<button class="kid-btn${cls}" data-act="${act}" ${Object.entries(data).map(([k,v])=>`data-${k}="${escapeHTML(String(v))}"`).join(' ')} aria-label="${escapeHTML(`${T(text)}: ${name}`)}" ${this.kidBusy(key) ? 'disabled' : ''}>${g ? icon(g) : ''}${escapeHTML(T(text))}</button>`;
+    const cards = kids.map(k=>{
+      const done = k.tasks.filter(t=>t.state === 'done').length, goal = k.goal || k.ready[0];
+      const have = goal ? Math.max(0,Math.min(k.have,goal.cost)) : 0;
+      const meter = !goal ? '' : `<div class="kid-goal" role="img" aria-label="${escapeHTML(`${goal.name}: ${have} / ${goal.cost}`)}">${goal.cost <= 10 && Number.isInteger(goal.cost)
+        ? `<div class="kid-stars">${Array.from({length:goal.cost},(_,i)=>star(i < have)).join('')}</div>` : `<div class="kid-bar"><i style="width:${Math.round(have / goal.cost * 100)}%"></i></div>`}</div>`;
+      const reward = (r,title,end) => `<div class="kid-row">${glyph(r.icon,'gift')}<div><small>${escapeHTML(T(title))}</small><b>${escapeHTML(r.name)}</b></div>${end}</div>`;
+      const rewards = [...k.waiting.map(r=>reward(r,'Nagroda',wait)),
+        ...k.ready.map(r=>reward(r,'Nagroda czeka!',btn('kid-claim',`kid:${k.id}:r:${r.id}`,{id:r.id,kid:k.id},'Odbierz',`${r.name}, ${k.name}`,''))),
+        ...(k.goal ? [reward(k.goal,'Nagroda',`<span class="kid-state">${escapeHTML(T('jeszcze {n}',{n:k.goal.cost - k.have}))}</span>`)] : [])].join('');
+      const tasks = k.tasks.map(t=>{
+        const key = `kid:${k.id}:t:${t.id}:${t.count}`, sub = [t.when,t.limit > 1 ? `${t.count}/${t.limit}` : '',t.points ? `+${t.points} ★` : ''].filter(Boolean).join(' · ');
+        const end = t.state === 'done' ? `<span class="kid-state ok">${icon('check')}${t.got ? `+${t.got}` : escapeHTML(T('Zrobione'))}</span>` : t.state === 'wait' ? wait
+          : t.special ? `<span class="kid-state">${escapeHTML(T('Zrób w TaskMate'))}</span>` : btn('kid-done',key,{id:t.id,kid:k.id,key},'Zrobione',`${t.name}, ${k.name}`);
+        return `<div class="kid-row ${t.state}">${glyph(t.icon,'star')}<div><b>${escapeHTML(t.name)}</b>${sub ? `<small>${escapeHTML(sub)}</small>` : ''}</div>${end}</div>`;
+      }).join('');
+      return `<article class="kid" style="--k:${k.color}"><header class="kid-head">${this.kidFace(k)}<div><h3>${escapeHTML(k.name)}</h3><small>${escapeHTML(k.tasks.length ? T('{n} z {m} zadań na dziś',{n:done,m:k.tasks.length}) : T('Brak zadań na dziś'))}</small></div><span class="kid-points">${star(true)}${k.points}</span></header>
+        ${meter}${rewards}${tasks ? `<div class="kid-tasks">${tasks}</div>` : ''}</article>`;
+    }).join('');
+    const ask = this.kidApprovals(src).map(x=>({...x,who:kids.find(k=>k.id === x.kid)})).filter(x=>x.who);
+    const rows = ask.map(x=>{
+      const sub = [x.who.name,x.at ? this.time(x.at) : '',x.points ? `${x.points > 0 ? '+' : '−'}${Math.abs(x.points)} ★` : '',x.note,x.photo ? T('Zdjęcie jest w TaskMate') : ''].filter(Boolean).join(' · ');
+      const key = `kid:ask:${x.id}`, data = {id:x.id,kind:x.kind}, name = `${x.name}, ${x.who.name}`;
+      return `<div class="kid-row">${this.kidFace(x.who,true)}<div><b>${escapeHTML(x.name || '—')}</b><small>${escapeHTML(sub)}</small></div><div class="kid-acts">${btn('kid-no',key,data,'Jeszcze nie',name,'',' soft')}${btn('kid-ok',key,data,'Zatwierdź',name)}</div></div>`;
+    }).join('');
+    return `<div class="kids">${cards}</div>${rows ? `<section class="kid kid-parent" style="--k:var(--accent)"><h3>${icon('check')}${escapeHTML(T('Dla rodzica'))} · ${ask.length}</h3>${rows}</section>` : ''}`;
+  }
+  async kidAct(act,d) {
+    const call = {
+      'kid-done':()=>[d.key,'complete_chore',{chore_id:d.id,child_id:d.kid}],
+      'kid-claim':()=>[`kid:${d.kid}:r:${d.id}`,'claim_reward',{reward_id:d.id,child_id:d.kid}],
+      'kid-ok':()=>[`kid:ask:${d.id}`,...(d.kind === 'reward' ? ['approve_reward',{claim_id:d.id}] : ['approve_chore',{completion_id:d.id}])],
+      'kid-no':()=>[`kid:ask:${d.id}`,...(d.kind === 'reward' ? ['reject_reward',{claim_id:d.id}] : ['reject_chore',{completion_id:d.id}])],
+    }[act]?.();
+    if (!call || !d.id || this.kidBusy(call[0])) return;
+    const [key,service,data] = call;
+    if (!await this.call(key,'taskmate',service,data,'TaskMate nie przyjął polecenia.')) return;
+    // the sensors answer a moment later: keep the button off, so a second tap cannot send the same thing twice
+    (this.kidSent ||= new Map()).set(key,Date.now() + 4000);
+    this.queue();
+    setTimeout(()=>{ this.kidSent.delete(key); this.queue(); },4100);
+  }
+  kidsPref(line) {
+    const src = this.kidSource(), on = this.uiPrefs().kids_on === true, people = this.kidPeople(src), off = strList(this.uiPrefs().kids_hide);
+    const flag = `<div class="modes">${[[true,'Włączone'],[false,'Wyłączone']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="kids_on" data-val="${v}" aria-pressed="${on === v}">${T(l)}</button>`).join('')}</div>`;
+    return line('Dzieci i gwiazdki',T(src ? 'Trzeci widok w Kalendarzu: zadania na dziś, gwiazdki i nagrody. Dzieci, zadania i nagrody dodaje się w TaskMate.' : 'Potrzebny jest bezpłatny dodatek TaskMate z HACS. W nim dodaje się dzieci, zadania i nagrody.'),flag)
+      + (on && people.length ? line('Dzieci w tym widoku',T('Zatwierdza administrator Home Assistant albo rodzic wybrany w TaskMate. Wspólny tablet zaloguj na zwykłe konto.'),
+        `<div class="modes">${people.map(k=>`<button class="preset" data-act="kid-show" data-id="${escapeHTML(k.id)}" aria-pressed="${!off.includes(k.id)}">${escapeHTML(k.name)}</button>`).join('')}</div>`) : '');
+  }
+
   renderCalendar() {
     const hidden = this.hideCalendarDetails(), editing = this.tabEdit === 'calendar';
     const head = editing ? this.tabEditTools('calendar') : '';
@@ -18013,13 +18161,21 @@ class AuraDomu extends HTMLElement {
     const list = this.calEventsSorted(), days = this.calDays();
     // #211: List / Month; the month grid loads its own range, the 14/60-day list stays as it was
     const month = this.calView() === 'month' && this.calIds().length > 0;
-    const toggle = this.calIds().length ? `<div class="modes cal-view" role="group" aria-label="${escapeHTML(T('Widok kalendarza'))}">${[['list','Lista','bullets'],['month','Miesiąc','calendar']]
+    const toggle = this.calIds().length ? `<div class="modes cal-view" role="group" aria-label="${escapeHTML(T('Widok kalendarza'))}">${[['list','Lista','bullets'],['month','Miesiąc','calendar'],...(this.kidsOn() ? [['kids','Dzieci','kids']] : [])]
       .map(([v,l,g])=>`<button class="preset" data-act="cal-view" data-val="${v}" aria-pressed="${this.calView() === v}">${icon(g)}${escapeHTML(T(l))}</button>`).join('')}</div>` : '';
-    const monthBody = () => `${head}${toggle}<article class="tile wide-tile cal-month-tile"><div class="card-body">${this.calMonthHTML()}</div></article>${extra}`;
+    const kids = this.calView() === 'kids';
+    const monthBody = () => kids ? `${head}${toggle}${this.kidsHTML()}${extra}` : `${head}${toggle}<article class="tile wide-tile cal-month-tile"><div class="card-body">${this.calMonthHTML()}</div></article>${extra}`;
+    // the Kids view without any calendar in HA: the picture shows today's tasks
+    if (kids && !this.calIds().length) {
+      const all = this.kidList().flatMap(k=>k.tasks), done = all.filter(t=>t.state === 'done').length;
+      this.renderPageScene('calendar','Dzieci',all.length ? T('{n} z {m} zadań na dziś',{n:done,m:all.length}) : T('Brak zadań na dziś'));
+      this.setHTML('#calendar-body',monthBody());
+      return;
+    }
     if (!list) {
       const loading = T('Wczytuję kalendarz.');
       this.renderPageScene('calendar','Następne wydarzenie',loading);
-      this.setHTML('#calendar-body',month ? monthBody() : `${head}${toggle}<p class="empty">${loading}</p>${extra}`);
+      this.setHTML('#calendar-body',month || kids ? monthBody() : `${head}${toggle}<p class="empty">${loading}</p>${extra}`);
       return;
     }
     const total = this.calIds().length, failed = this.calFailed || 0;
@@ -18030,7 +18186,7 @@ class AuraDomu extends HTMLElement {
     const eventCount = list.length ? T('{x} w najbliższych {d} dniach',{x:plN(list.length,'wydarzenie','wydarzenia','wydarzeń'),d:days}) : '';
     this.renderPageScene('calendar','Następne wydarzenie',first ? (first.allDay ? date : this.time(first.t)) : T(failed && failed === total ? 'Brak odczytu' : 'Brak kolejnych wydarzeń'),
       first?.summary || '',[['calendar',first && !first.allDay ? date : ''],['calendar',eventCount],['clock',warn]],Boolean(first));
-    if (month) { this.setHTML('#calendar-body',monthBody()); return; }
+    if (month || kids) { this.setHTML('#calendar-body',monthBody()); return; }
     if (!list.length) { this.setHTML('#calendar-body',`${head}${toggle}<p class="empty">${failed === total ? T('Brak odczytu kalendarza z Home Assistant.') : T('Brak wydarzeń w najbliższych {d} dniach.',{d:days})}</p>${extra}`); return; }
     const by = new Map();
     list.forEach(ev=>{ if (!by.has(ev.k)) by.set(ev.k,[]); by.get(ev.k).push(ev); });
@@ -19824,6 +19980,7 @@ class AuraDomu extends HTMLElement {
     const calsTile = `<article class="tile wide-tile"><span class="label">${icon('calendar')}${T('Kalendarze')}</span><div class="card-body">
       ${line('Kalendarze',names(strList(U.calendars),entLabel,'Wszystkie kalendarze'),pickBtn('calendars',T('Wybierz kalendarze')))}
       ${this.config?.calendar !== false && this.binSource()?.calendars.length ? line('Odbiory odpadów wśród wydarzeń','',`<div class="modes">${[[true,'Włączone'],[false,'Wyłączone']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="bins_in_events" data-val="${v}" aria-pressed="${(U.bins_in_events === true) === v}">${T(l)}</button>`).join('')}</div>`) : ''}
+      ${this.kidsPref(line)}
       ${line('Ukryj wydarzenia ze słowami',T('Np. urodziny, spotkanie. Oddziel przecinkami. Wydarzenie z którymkolwiek słowem w nazwie nie pokaże się w Aurze.'),`<div class="ui-words"><input class="ed-input cal-hide" value="${escapeHTML(U.cal_hide || '')}" maxlength="200" aria-label="${escapeHTML(T('Ukryj wydarzenia ze słowami'))}"><button class="mini" data-act="cal-hide-save">${T('Zapisz')}</button></div>`)}</div></article>`;
     const binsTile = `<article class="tile wide-tile"><span class="label">${icon('bin')}${T('Kosze')}</span><div class="card-body">
       ${this.tabVisible('bins') && this.tabVisible('calendar') ? line('Gdzie pokazać kosze',T('Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.'),`<div class="modes">${[[false,'W zakładce Kalendarz'],[true,'Osobna zakładka']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="bins_tab" data-val="${v}" aria-pressed="${!this.binsInCalendar() === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`) : ''}
@@ -21249,11 +21406,12 @@ class AuraDomu extends HTMLElement {
       return;
     }
     if (act === 'cal-view') {
-      this.calViewMode = button.dataset.val === 'month' ? 'month' : 'list';
+      this.calViewMode = ['month','kids'].includes(button.dataset.val) ? button.dataset.val : 'list';
       try { localStorage.setItem('aura-domu:calendar-view',this.calViewMode); } catch {}
       this.queue();
       return;
     }
+    if (['kid-done','kid-claim','kid-ok','kid-no'].includes(act)) { void this.kidAct(act,button.dataset); return; }
     if (act === 'cal-month') { this.calShift(Number(button.dataset.val) || 0); return; }
     if (act === 'cal-day') {
       if (/^\d{4}-\d{2}-\d{2}$/.test(button.dataset.val || '')) { this.calSel = button.dataset.val; this.queue(); }
@@ -21566,6 +21724,11 @@ class AuraDomu extends HTMLElement {
       });
       return;
     }
+    if (act === 'kid-show') this.setPrefs(q=>{
+      const off = new Set(strList(q.ui.kids_hide)), kid = button.dataset.id;
+      if (!off.delete(kid)) off.add(kid);
+      if (off.size) q.ui.kids_hide = [...off]; else delete q.ui.kids_hide;
+    });
     if (act === 'cal-hide-save') { const v = String(this.$('.cal-hide')?.value || '').trim().slice(0,200); this.setPrefs(q=>{ if (v) q.ui.cal_hide = v; else delete q.ui.cal_hide; }); this.toast(T('Zapisano')); }
     if (act === 'notice-off' && button.dataset.val) this.dismissNotice(button.dataset.val);
     if (act === 'notice-clear') {
@@ -21592,7 +21755,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'solar-night') this.setPrefs(q=>{ if (button.dataset.val === 'true') q.energy.solar_zero_at_night = true; else delete q.energy.solar_zero_at_night; });
     if (act === 'orb-assist-view' && ['orb','ha'].includes(button.dataset.val)) { const v = button.dataset.val; this.setPrefs(q=>{ if (v === 'orb') delete q.ui.orb_assist_view; else q.ui.orb_assist_view = v; }); return; }
     if (act === 'orb-assist' && typeof button.dataset.val === 'string') { const v = button.dataset.val; this.setPrefs(q=>{ if (v === 'off') delete q.ui.orb_assist; else q.ui.orb_assist = v.slice(0,120); }); return; }
-    if (act === 'ui-flag' && ['persons_address','persons_map','bins_tab','bins_in_events','pets_hidden','pollen_web','home_weather_details','shopping_hide_done','tasks_hide_done'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
+    if (act === 'ui-flag' && ['kids_on','persons_address','persons_map','bins_tab','bins_in_events','pets_hidden','pollen_web','home_weather_details','shopping_hide_done','tasks_hide_done'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
     if ((act === 'ui-move' || act === 'ui-del') && button.dataset.key === 'home_rooms') {
       const list = [...this.homeRoomPrefs()], i = list.indexOf(button.dataset.val), j = i + Number(button.dataset.dir || 0);
       if (i < 0) return;

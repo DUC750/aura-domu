@@ -2000,7 +2000,31 @@
     "Zamknij pełny ekran": "Fermer le plein écran",
     "Włącz dźwięk kamery": "Activer le son de la caméra",
     "Wycisz kamerę": "Couper le son de la caméra",
-    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Le son de la caméra ne fonctionne lui aussi qu’avec ce lecteur."
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Le son de la caméra ne fonctionne lui aussi qu’avec ce lecteur.",
+    "Dzieci": "Enfants",
+    "Dzieci i gwiazdki": "Enfants et étoiles",
+    "Dzieci w tym widoku": "Enfants dans cette vue",
+    "Trzeci widok w Kalendarzu: zadania na dziś, gwiazdki i nagrody. Dzieci, zadania i nagrody dodaje się w TaskMate.": "Une troisième vue du Calendrier : tâches du jour, étoiles et récompenses. Les enfants, les tâches et les récompenses s’ajoutent dans TaskMate.",
+    "Potrzebny jest bezpłatny dodatek TaskMate z HACS. W nim dodaje się dzieci, zadania i nagrody.": "Il faut l’intégration gratuite TaskMate de HACS. C’est là que s’ajoutent les enfants, les tâches et les récompenses.",
+    "Zatwierdza administrator Home Assistant albo rodzic wybrany w TaskMate. Wspólny tablet zaloguj na zwykłe konto.": "Un administrateur Home Assistant ou un parent choisi dans TaskMate valide. Connectez une tablette partagée avec un compte ordinaire.",
+    "Dodaj dzieci w TaskMate, a pojawią się tutaj.": "Ajoutez des enfants dans TaskMate et ils apparaîtront ici.",
+    "Wszystkie dzieci są ukryte w Ustawieniach.": "Tous les enfants sont masqués dans les Paramètres.",
+    "{n} z {m} zadań na dziś": "{n} sur {m} tâches pour aujourd’hui",
+    "Brak zadań na dziś": "Aucune tâche pour aujourd’hui",
+    "Rano": "Matin",
+    "Po południu": "Après-midi",
+    "Wieczorem": "Soir",
+    "Nagroda": "Récompense",
+    "Nagroda czeka!": "Récompense prête !",
+    "Odbierz": "Obtenir",
+    "jeszcze {n}": "encore {n}",
+    "Czeka na rodzica": "En attente d’un parent",
+    "Zrób w TaskMate": "À faire dans TaskMate",
+    "Dla rodzica": "Pour les parents",
+    "Zatwierdź": "Valider",
+    "Jeszcze nie": "Pas encore",
+    "Zdjęcie jest w TaskMate": "La photo est dans TaskMate",
+    "TaskMate nie przyjął polecenia.": "TaskMate n’a pas accepté la commande."
   },
   "demo": {
     "Sufit": "Plafonnier",
@@ -2078,6 +2102,14 @@
     "Piętro": "Premier étage",
     "Za 2 godziny": "Dans 2 heures",
     "Podanie na 12 jardów": "Passe de 12 yards",
-    "Trzecia próba, 4 jardy na linii PHB 38": "3e tentative, 4 yards sur les 38 de PHB"
+    "Trzecia próba, 4 jardy na linii PHB 38": "3e tentative, 4 yards sur les 38 de PHB",
+    "Pościelić łóżko": "Faire le lit",
+    "Umyć zęby": "Se brosser les dents",
+    "Odrobić lekcje": "Faire les devoirs",
+    "Sprzątnąć zabawki": "Ranger les jouets",
+    "Nakarmić kota": "Nourrir le chat",
+    "Poczytać 15 minut": "Lire 15 minutes",
+    "Wyjście do kina": "Sortie au cinéma",
+    "Wieczór z grami": "Soirée jeux"
   }
 }

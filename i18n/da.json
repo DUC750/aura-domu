@@ -2000,7 +2000,31 @@
     "Zamknij pełny ekran": "Luk fuld skærm",
     "Włącz dźwięk kamery": "Slå kameraets lyd til",
     "Wycisz kamerę": "Slå kameraets lyd fra",
-    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Kameraets lyd virker også kun med denne afspiller."
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Kameraets lyd virker også kun med denne afspiller.",
+    "Dzieci": "Børn",
+    "Dzieci i gwiazdki": "Børn og stjerner",
+    "Dzieci w tym widoku": "Børn i denne visning",
+    "Trzeci widok w Kalendarzu: zadania na dziś, gwiazdki i nagrody. Dzieci, zadania i nagrody dodaje się w TaskMate.": "En tredje visning i Kalender: dagens opgaver, stjerner og belønninger. Børn, opgaver og belønninger tilføjes i TaskMate.",
+    "Potrzebny jest bezpłatny dodatek TaskMate z HACS. W nim dodaje się dzieci, zadania i nagrody.": "Det kræver den gratis integration TaskMate fra HACS. Der tilføjes børn, opgaver og belønninger.",
+    "Zatwierdza administrator Home Assistant albo rodzic wybrany w TaskMate. Wspólny tablet zaloguj na zwykłe konto.": "En Home Assistant-administrator eller en forælder valgt i TaskMate godkender. Log en fælles tablet ind med en almindelig konto.",
+    "Dodaj dzieci w TaskMate, a pojawią się tutaj.": "Tilføj børn i TaskMate, så vises de her.",
+    "Wszystkie dzieci są ukryte w Ustawieniach.": "Alle børn er skjult i Indstillinger.",
+    "{n} z {m} zadań na dziś": "{n} af {m} opgaver i dag",
+    "Brak zadań na dziś": "Ingen opgaver i dag",
+    "Rano": "Morgen",
+    "Po południu": "Eftermiddag",
+    "Wieczorem": "Aften",
+    "Nagroda": "Belønning",
+    "Nagroda czeka!": "Belønning klar!",
+    "Odbierz": "Hent",
+    "jeszcze {n}": "{n} endnu",
+    "Czeka na rodzica": "Venter på en forælder",
+    "Zrób w TaskMate": "Gør det i TaskMate",
+    "Dla rodzica": "Til forældre",
+    "Zatwierdź": "Godkend",
+    "Jeszcze nie": "Ikke endnu",
+    "Zdjęcie jest w TaskMate": "Billedet er i TaskMate",
+    "TaskMate nie przyjął polecenia.": "TaskMate accepterede ikke kommandoen."
   },
   "demo": {
     "Sufit": "Loftlys",
@@ -2078,6 +2102,14 @@
     "Piętro": "Første sal",
     "Za 2 godziny": "Om 2 timer",
     "Podanie na 12 jardów": "Aflevering på 12 yards",
-    "Trzecia próba, 4 jardy na linii PHB 38": "3. forsøg, 4 yards ved PHB 38"
+    "Trzecia próba, 4 jardy na linii PHB 38": "3. forsøg, 4 yards ved PHB 38",
+    "Pościelić łóżko": "Red sengen",
+    "Umyć zęby": "Børst tænder",
+    "Odrobić lekcje": "Lav lektier",
+    "Sprzątnąć zabawki": "Ryd legetøj op",
+    "Nakarmić kota": "Giv katten mad",
+    "Poczytać 15 minut": "Læs i 15 minutter",
+    "Wyjście do kina": "Tur i biografen",
+    "Wieczór z grami": "Spilleaften"
   }
 }

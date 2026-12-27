@@ -2000,7 +2000,31 @@
     "Zamknij pełny ekran": "Teljes képernyő bezárása",
     "Włącz dźwięk kamery": "Kamera hangjának bekapcsolása",
     "Wycisz kamerę": "Kamera némítása",
-    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "A kamera hangja is csak ezzel a lejátszóval működik."
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "A kamera hangja is csak ezzel a lejátszóval működik.",
+    "Dzieci": "Gyerekek",
+    "Dzieci i gwiazdki": "Gyerekek és csillagok",
+    "Dzieci w tym widoku": "Gyerekek ebben a nézetben",
+    "Trzeci widok w Kalendarzu: zadania na dziś, gwiazdki i nagrody. Dzieci, zadania i nagrody dodaje się w TaskMate.": "Harmadik nézet a Naptárban: mai feladatok, csillagok és jutalmak. A gyerekeket, feladatokat és jutalmakat a TaskMate-ben lehet felvenni.",
+    "Potrzebny jest bezpłatny dodatek TaskMate z HACS. W nim dodaje się dzieci, zadania i nagrody.": "Ehhez az ingyenes TaskMate integráció kell a HACS-ból. Ott lehet felvenni a gyerekeket, feladatokat és jutalmakat.",
+    "Zatwierdza administrator Home Assistant albo rodzic wybrany w TaskMate. Wspólny tablet zaloguj na zwykłe konto.": "A Home Assistant rendszergazdája vagy a TaskMate-ben kiválasztott szülő hagyja jóvá. A közös táblagépen normál fiókkal jelentkezz be.",
+    "Dodaj dzieci w TaskMate, a pojawią się tutaj.": "Vegyél fel gyerekeket a TaskMate-ben, és itt megjelennek.",
+    "Wszystkie dzieci są ukryte w Ustawieniach.": "Minden gyerek el van rejtve a Beállításokban.",
+    "{n} z {m} zadań na dziś": "{n} / {m} feladat mára",
+    "Brak zadań na dziś": "Mára nincs feladat",
+    "Rano": "Reggel",
+    "Po południu": "Délután",
+    "Wieczorem": "Este",
+    "Nagroda": "Jutalom",
+    "Nagroda czeka!": "Vár a jutalom!",
+    "Odbierz": "Átveszem",
+    "jeszcze {n}": "még {n}",
+    "Czeka na rodzica": "Szülőre vár",
+    "Zrób w TaskMate": "Csináld a TaskMate-ben",
+    "Dla rodzica": "Szülőknek",
+    "Zatwierdź": "Jóváhagyás",
+    "Jeszcze nie": "Még nem",
+    "Zdjęcie jest w TaskMate": "A fotó a TaskMate-ben van",
+    "TaskMate nie przyjął polecenia.": "A TaskMate nem fogadta el a parancsot."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",
@@ -2078,6 +2102,14 @@
     "Piętro": "Emelet",
     "Za 2 godziny": "2 óra múlva",
     "Podanie na 12 jardów": "12 yardos passz",
-    "Trzecia próba, 4 jardy na linii PHB 38": "3. kísérlet, 4 yard a PHB 38-as vonalán"
+    "Trzecia próba, 4 jardy na linii PHB 38": "3. kísérlet, 4 yard a PHB 38-as vonalán",
+    "Pościelić łóżko": "Beágyazás",
+    "Umyć zęby": "Fogmosás",
+    "Odrobić lekcje": "Házi feladat",
+    "Sprzątnąć zabawki": "Játékok elpakolása",
+    "Nakarmić kota": "A macska etetése",
+    "Poczytać 15 minut": "15 perc olvasás",
+    "Wyjście do kina": "Mozilátogatás",
+    "Wieczór z grami": "Játékest"
   }
 }

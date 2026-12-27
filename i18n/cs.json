@@ -2004,7 +2004,31 @@
     "Zamknij pełny ekran": "Zavřít celou obrazovku",
     "Włącz dźwięk kamery": "Zapnout zvuk kamery",
     "Wycisz kamerę": "Ztlumit kameru",
-    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Také zvuk kamery funguje jen s tímto přehrávačem."
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Také zvuk kamery funguje jen s tímto přehrávačem.",
+    "Dzieci": "Děti",
+    "Dzieci i gwiazdki": "Děti a hvězdičky",
+    "Dzieci w tym widoku": "Děti v tomto zobrazení",
+    "Trzeci widok w Kalendarzu: zadania na dziś, gwiazdki i nagrody. Dzieci, zadania i nagrody dodaje się w TaskMate.": "Třetí zobrazení v Kalendáři: úkoly na dnešek, hvězdičky a odměny. Děti, úkoly a odměny se přidávají v TaskMate.",
+    "Potrzebny jest bezpłatny dodatek TaskMate z HACS. W nim dodaje się dzieci, zadania i nagrody.": "Je potřeba bezplatná integrace TaskMate z HACS. V ní se přidávají děti, úkoly a odměny.",
+    "Zatwierdza administrator Home Assistant albo rodzic wybrany w TaskMate. Wspólny tablet zaloguj na zwykłe konto.": "Schvaluje správce Home Assistantu nebo rodič vybraný v TaskMate. Společný tablet přihlaste k běžnému účtu.",
+    "Dodaj dzieci w TaskMate, a pojawią się tutaj.": "Přidejte děti v TaskMate a objeví se tady.",
+    "Wszystkie dzieci są ukryte w Ustawieniach.": "Všechny děti jsou v Nastavení skryté.",
+    "{n} z {m} zadań na dziś": "{n} z {m} úkolů na dnešek",
+    "Brak zadań na dziś": "Žádné úkoly na dnešek",
+    "Rano": "Ráno",
+    "Po południu": "Odpoledne",
+    "Wieczorem": "Večer",
+    "Nagroda": "Odměna",
+    "Nagroda czeka!": "Odměna čeká!",
+    "Odbierz": "Vyzvednout",
+    "jeszcze {n}": "ještě {n}",
+    "Czeka na rodzica": "Čeká na rodiče",
+    "Zrób w TaskMate": "Udělej v TaskMate",
+    "Dla rodzica": "Pro rodiče",
+    "Zatwierdź": "Schválit",
+    "Jeszcze nie": "Ještě ne",
+    "Zdjęcie jest w TaskMate": "Fotka je v TaskMate",
+    "TaskMate nie przyjął polecenia.": "TaskMate příkaz nepřijal."
   },
   "demo": {
     "Sufit": "Stropní světlo",
@@ -2082,6 +2106,14 @@
     "Piętro": "První patro",
     "Za 2 godziny": "Za 2 hodiny",
     "Podanie na 12 jardów": "Přihrávka na 12 yardů",
-    "Trzecia próba, 4 jardy na linii PHB 38": "3. pokus, 4 yardy na PHB 38"
+    "Trzecia próba, 4 jardy na linii PHB 38": "3. pokus, 4 yardy na PHB 38",
+    "Pościelić łóżko": "Ustlat postel",
+    "Umyć zęby": "Vyčistit zuby",
+    "Odrobić lekcje": "Udělat úkoly",
+    "Sprzątnąć zabawki": "Uklidit hračky",
+    "Nakarmić kota": "Nakrmit kočku",
+    "Poczytać 15 minut": "Číst 15 minut",
+    "Wyjście do kina": "Návštěva kina",
+    "Wieczór z grami": "Večer s hrami"
   }
 }

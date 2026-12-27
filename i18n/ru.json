@@ -2003,7 +2003,31 @@
     "Zamknij pełny ekran": "Закрыть полный экран",
     "Włącz dźwięk kamery": "Включить звук камеры",
     "Wycisz kamerę": "Выключить звук камеры",
-    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Звук камеры тоже работает только с этим плеером."
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Звук камеры тоже работает только с этим плеером.",
+    "Dzieci": "Дети",
+    "Dzieci i gwiazdki": "Дети и звёздочки",
+    "Dzieci w tym widoku": "Дети в этом виде",
+    "Trzeci widok w Kalendarzu: zadania na dziś, gwiazdki i nagrody. Dzieci, zadania i nagrody dodaje się w TaskMate.": "Третий вид в Календаре: задачи на сегодня, звёздочки и награды. Дети, задачи и награды добавляются в TaskMate.",
+    "Potrzebny jest bezpłatny dodatek TaskMate z HACS. W nim dodaje się dzieci, zadania i nagrody.": "Нужна бесплатная интеграция TaskMate из HACS. В ней добавляются дети, задачи и награды.",
+    "Zatwierdza administrator Home Assistant albo rodzic wybrany w TaskMate. Wspólny tablet zaloguj na zwykłe konto.": "Подтверждает администратор Home Assistant или родитель, выбранный в TaskMate. На общем планшете войдите в обычную учётную запись.",
+    "Dodaj dzieci w TaskMate, a pojawią się tutaj.": "Добавьте детей в TaskMate, и они появятся здесь.",
+    "Wszystkie dzieci są ukryte w Ustawieniach.": "Все дети скрыты в Настройках.",
+    "{n} z {m} zadań na dziś": "{n} из {m} задач на сегодня",
+    "Brak zadań na dziś": "Нет задач на сегодня",
+    "Rano": "Утром",
+    "Po południu": "Днём",
+    "Wieczorem": "Вечером",
+    "Nagroda": "Награда",
+    "Nagroda czeka!": "Награда ждёт!",
+    "Odbierz": "Получить",
+    "jeszcze {n}": "ещё {n}",
+    "Czeka na rodzica": "Ждёт родителя",
+    "Zrób w TaskMate": "Сделай в TaskMate",
+    "Dla rodzica": "Для родителей",
+    "Zatwierdź": "Подтвердить",
+    "Jeszcze nie": "Ещё нет",
+    "Zdjęcie jest w TaskMate": "Фото в TaskMate",
+    "TaskMate nie przyjął polecenia.": "TaskMate не принял команду."
   },
   "demo": {
     "Sufit": "Потолочный свет",
@@ -2081,6 +2105,14 @@
     "Piętro": "Второй этаж",
     "Za 2 godziny": "Через 2 часа",
     "Podanie na 12 jardów": "Пас на 12 ярдов",
-    "Trzecia próba, 4 jardy na linii PHB 38": "3-я попытка, 4 ярда на отметке PHB 38"
+    "Trzecia próba, 4 jardy na linii PHB 38": "3-я попытка, 4 ярда на отметке PHB 38",
+    "Pościelić łóżko": "Заправить кровать",
+    "Umyć zęby": "Почистить зубы",
+    "Odrobić lekcje": "Сделать уроки",
+    "Sprzątnąć zabawki": "Убрать игрушки",
+    "Nakarmić kota": "Покормить кошку",
+    "Poczytać 15 minut": "Почитать 15 минут",
+    "Wyjście do kina": "Поход в кино",
+    "Wieczór z grami": "Вечер игр"
   }
 }

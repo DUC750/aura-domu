@@ -2000,7 +2000,31 @@
     "Zamknij pełny ekran": "Cerrar pantalla completa",
     "Włącz dźwięk kamery": "Activar el sonido de la cámara",
     "Wycisz kamerę": "Silenciar la cámara",
-    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "El sonido de la cámara también funciona solo con este reproductor."
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "El sonido de la cámara también funciona solo con este reproductor.",
+    "Dzieci": "Niños",
+    "Dzieci i gwiazdki": "Niños y estrellas",
+    "Dzieci w tym widoku": "Niños en esta vista",
+    "Trzeci widok w Kalendarzu: zadania na dziś, gwiazdki i nagrody. Dzieci, zadania i nagrody dodaje się w TaskMate.": "Una tercera vista del Calendario: tareas de hoy, estrellas y premios. Los niños, las tareas y los premios se añaden en TaskMate.",
+    "Potrzebny jest bezpłatny dodatek TaskMate z HACS. W nim dodaje się dzieci, zadania i nagrody.": "Hace falta la integración gratuita TaskMate de HACS. Allí se añaden los niños, las tareas y los premios.",
+    "Zatwierdza administrator Home Assistant albo rodzic wybrany w TaskMate. Wspólny tablet zaloguj na zwykłe konto.": "Aprueba un administrador de Home Assistant o un padre o madre elegido en TaskMate. Inicia sesión en la tableta compartida con una cuenta normal.",
+    "Dodaj dzieci w TaskMate, a pojawią się tutaj.": "Añade niños en TaskMate y aparecerán aquí.",
+    "Wszystkie dzieci są ukryte w Ustawieniach.": "Todos los niños están ocultos en Ajustes.",
+    "{n} z {m} zadań na dziś": "{n} de {m} tareas para hoy",
+    "Brak zadań na dziś": "No hay tareas para hoy",
+    "Rano": "Mañana",
+    "Po południu": "Tarde",
+    "Wieczorem": "Noche",
+    "Nagroda": "Premio",
+    "Nagroda czeka!": "¡Premio listo!",
+    "Odbierz": "Canjear",
+    "jeszcze {n}": "faltan {n}",
+    "Czeka na rodzica": "Esperando a un adulto",
+    "Zrób w TaskMate": "Hazlo en TaskMate",
+    "Dla rodzica": "Para los padres",
+    "Zatwierdź": "Aprobar",
+    "Jeszcze nie": "Todavía no",
+    "Zdjęcie jest w TaskMate": "La foto está en TaskMate",
+    "TaskMate nie przyjął polecenia.": "TaskMate no aceptó la orden."
   },
   "demo": {
     "Sufit": "Luz del techo",
@@ -2078,6 +2102,14 @@
     "Piętro": "Primera planta",
     "Za 2 godziny": "En 2 horas",
     "Podanie na 12 jardów": "Pase de 12 yardas",
-    "Trzecia próba, 4 jardy na linii PHB 38": "3.er intento, 4 yardas en la 38 de PHB"
+    "Trzecia próba, 4 jardy na linii PHB 38": "3.er intento, 4 yardas en la 38 de PHB",
+    "Pościelić łóżko": "Hacer la cama",
+    "Umyć zęby": "Cepillarse los dientes",
+    "Odrobić lekcje": "Hacer los deberes",
+    "Sprzątnąć zabawki": "Recoger los juguetes",
+    "Nakarmić kota": "Dar de comer al gato",
+    "Poczytać 15 minut": "Leer 15 minutos",
+    "Wyjście do kina": "Ir al cine",
+    "Wieczór z grami": "Noche de juegos"
   }
 }

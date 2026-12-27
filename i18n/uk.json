@@ -2004,7 +2004,31 @@
     "Zamknij pełny ekran": "Закрити повний екран",
     "Włącz dźwięk kamery": "Увімкнути звук камери",
     "Wycisz kamerę": "Вимкнути звук камери",
-    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Звук камери також працює лише з цим програвачем."
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Звук камери також працює лише з цим програвачем.",
+    "Dzieci": "Діти",
+    "Dzieci i gwiazdki": "Діти та зірочки",
+    "Dzieci w tym widoku": "Діти в цьому вигляді",
+    "Trzeci widok w Kalendarzu: zadania na dziś, gwiazdki i nagrody. Dzieci, zadania i nagrody dodaje się w TaskMate.": "Третій вигляд у Календарі: завдання на сьогодні, зірочки та нагороди. Діти, завдання й нагороди додаються в TaskMate.",
+    "Potrzebny jest bezpłatny dodatek TaskMate z HACS. W nim dodaje się dzieci, zadania i nagrody.": "Потрібна безкоштовна інтеграція TaskMate з HACS. У ній додаються діти, завдання й нагороди.",
+    "Zatwierdza administrator Home Assistant albo rodzic wybrany w TaskMate. Wspólny tablet zaloguj na zwykłe konto.": "Підтверджує адміністратор Home Assistant або батько чи мати, вибрані в TaskMate. На спільному планшеті увійдіть у звичайний обліковий запис.",
+    "Dodaj dzieci w TaskMate, a pojawią się tutaj.": "Додайте дітей у TaskMate, і вони з’являться тут.",
+    "Wszystkie dzieci są ukryte w Ustawieniach.": "Усіх дітей приховано в Налаштуваннях.",
+    "{n} z {m} zadań na dziś": "{n} з {m} завдань на сьогодні",
+    "Brak zadań na dziś": "Немає завдань на сьогодні",
+    "Rano": "Вранці",
+    "Po południu": "Вдень",
+    "Wieczorem": "Увечері",
+    "Nagroda": "Нагорода",
+    "Nagroda czeka!": "Нагорода чекає!",
+    "Odbierz": "Отримати",
+    "jeszcze {n}": "ще {n}",
+    "Czeka na rodzica": "Чекає на батьків",
+    "Zrób w TaskMate": "Зроби в TaskMate",
+    "Dla rodzica": "Для батьків",
+    "Zatwierdź": "Підтвердити",
+    "Jeszcze nie": "Ще ні",
+    "Zdjęcie jest w TaskMate": "Фото в TaskMate",
+    "TaskMate nie przyjął polecenia.": "TaskMate не прийняв команду."
   },
   "demo": {
     "Sufit": "Стельове світло",
@@ -2082,6 +2106,14 @@
     "Piętro": "Другий поверх",
     "Za 2 godziny": "Через 2 години",
     "Podanie na 12 jardów": "Пас на 12 ярдів",
-    "Trzecia próba, 4 jardy na linii PHB 38": "Третя спроба, 4 ярди на позначці PHB 38"
+    "Trzecia próba, 4 jardy na linii PHB 38": "Третя спроба, 4 ярди на позначці PHB 38",
+    "Pościelić łóżko": "Застелити ліжко",
+    "Umyć zęby": "Почистити зуби",
+    "Odrobić lekcje": "Зробити уроки",
+    "Sprzątnąć zabawki": "Прибрати іграшки",
+    "Nakarmić kota": "Погодувати кота",
+    "Poczytać 15 minut": "Почитати 15 хвилин",
+    "Wyjście do kina": "Похід у кіно",
+    "Wieczór z grami": "Вечір ігор"
   }
 }

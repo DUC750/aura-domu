@@ -1965,7 +1965,31 @@
     "Zamknij pełny ekran": "Stäng helskärm",
     "Włącz dźwięk kamery": "Slå på kamerans ljud",
     "Wycisz kamerę": "Stäng av kamerans ljud",
-    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Kamerans ljud fungerar också bara med den här spelaren."
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Kamerans ljud fungerar också bara med den här spelaren.",
+    "Dzieci": "Barn",
+    "Dzieci i gwiazdki": "Barn och stjärnor",
+    "Dzieci w tym widoku": "Barn i den här vyn",
+    "Trzeci widok w Kalendarzu: zadania na dziś, gwiazdki i nagrody. Dzieci, zadania i nagrody dodaje się w TaskMate.": "En tredje vy i Kalender: dagens uppgifter, stjärnor och belöningar. Barn, uppgifter och belöningar läggs till i TaskMate.",
+    "Potrzebny jest bezpłatny dodatek TaskMate z HACS. W nim dodaje się dzieci, zadania i nagrody.": "Det kräver den kostnadsfria integrationen TaskMate från HACS. Där läggs barn, uppgifter och belöningar till.",
+    "Zatwierdza administrator Home Assistant albo rodzic wybrany w TaskMate. Wspólny tablet zaloguj na zwykłe konto.": "En Home Assistant-administratör eller en förälder vald i TaskMate godkänner. Logga in en delad surfplatta med ett vanligt konto.",
+    "Dodaj dzieci w TaskMate, a pojawią się tutaj.": "Lägg till barn i TaskMate så visas de här.",
+    "Wszystkie dzieci są ukryte w Ustawieniach.": "Alla barn är dolda i Inställningar.",
+    "{n} z {m} zadań na dziś": "{n} av {m} uppgifter i dag",
+    "Brak zadań na dziś": "Inga uppgifter i dag",
+    "Rano": "Morgon",
+    "Po południu": "Eftermiddag",
+    "Wieczorem": "Kväll",
+    "Nagroda": "Belöning",
+    "Nagroda czeka!": "Belöning klar!",
+    "Odbierz": "Hämta",
+    "jeszcze {n}": "{n} kvar",
+    "Czeka na rodzica": "Väntar på en förälder",
+    "Zrób w TaskMate": "Gör det i TaskMate",
+    "Dla rodzica": "För föräldrar",
+    "Zatwierdź": "Godkänn",
+    "Jeszcze nie": "Inte än",
+    "Zdjęcie jest w TaskMate": "Bilden finns i TaskMate",
+    "TaskMate nie przyjął polecenia.": "TaskMate tog inte emot kommandot."
   },
   "countries": {
     "Australia": "Australien",
@@ -2078,6 +2102,14 @@
     "Piętro": "Övervåning",
     "Za 2 godziny": "Om 2 timmar",
     "Podanie na 12 jardów": "Passning på 12 yards",
-    "Trzecia próba, 4 jardy na linii PHB 38": "3:e försöket, 4 yards vid PHB 38"
+    "Trzecia próba, 4 jardy na linii PHB 38": "3:e försöket, 4 yards vid PHB 38",
+    "Pościelić łóżko": "Bädda sängen",
+    "Umyć zęby": "Borsta tänderna",
+    "Odrobić lekcje": "Gör läxorna",
+    "Sprzątnąć zabawki": "Plocka undan leksaker",
+    "Nakarmić kota": "Mata katten",
+    "Poczytać 15 minut": "Läs i 15 minuter",
+    "Wyjście do kina": "Biobesök",
+    "Wieczór z grami": "Spelkväll"
   }
 }

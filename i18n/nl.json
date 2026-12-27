@@ -2000,7 +2000,31 @@
     "Zamknij pełny ekran": "Volledig scherm sluiten",
     "Włącz dźwięk kamery": "Camerageluid inschakelen",
     "Wycisz kamerę": "Camera dempen",
-    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Ook het camerageluid werkt alleen met deze speler."
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Ook het camerageluid werkt alleen met deze speler.",
+    "Dzieci": "Kinderen",
+    "Dzieci i gwiazdki": "Kinderen en sterren",
+    "Dzieci w tym widoku": "Kinderen in deze weergave",
+    "Trzeci widok w Kalendarzu: zadania na dziś, gwiazdki i nagrody. Dzieci, zadania i nagrody dodaje się w TaskMate.": "Een derde weergave in Agenda: taken voor vandaag, sterren en beloningen. Kinderen, taken en beloningen voeg je toe in TaskMate.",
+    "Potrzebny jest bezpłatny dodatek TaskMate z HACS. W nim dodaje się dzieci, zadania i nagrody.": "Hiervoor is de gratis integratie TaskMate uit HACS nodig. Daar voeg je kinderen, taken en beloningen toe.",
+    "Zatwierdza administrator Home Assistant albo rodzic wybrany w TaskMate. Wspólny tablet zaloguj na zwykłe konto.": "Een Home Assistant-beheerder of een in TaskMate gekozen ouder keurt goed. Meld een gedeelde tablet aan met een gewoon account.",
+    "Dodaj dzieci w TaskMate, a pojawią się tutaj.": "Voeg kinderen toe in TaskMate, dan verschijnen ze hier.",
+    "Wszystkie dzieci są ukryte w Ustawieniach.": "Alle kinderen zijn verborgen in Instellingen.",
+    "{n} z {m} zadań na dziś": "{n} van {m} taken voor vandaag",
+    "Brak zadań na dziś": "Geen taken voor vandaag",
+    "Rano": "Ochtend",
+    "Po południu": "Middag",
+    "Wieczorem": "Avond",
+    "Nagroda": "Beloning",
+    "Nagroda czeka!": "Beloning klaar!",
+    "Odbierz": "Ophalen",
+    "jeszcze {n}": "nog {n}",
+    "Czeka na rodzica": "Wacht op een ouder",
+    "Zrób w TaskMate": "Doe het in TaskMate",
+    "Dla rodzica": "Voor ouders",
+    "Zatwierdź": "Goedkeuren",
+    "Jeszcze nie": "Nog niet",
+    "Zdjęcie jest w TaskMate": "De foto staat in TaskMate",
+    "TaskMate nie przyjął polecenia.": "TaskMate heeft de opdracht niet geaccepteerd."
   },
   "demo": {
     "Sufit": "Plafondlamp",
@@ -2078,6 +2102,14 @@
     "Piętro": "Eerste verdieping",
     "Za 2 godziny": "Over 2 uur",
     "Podanie na 12 jardów": "Pass van 12 yards",
-    "Trzecia próba, 4 jardy na linii PHB 38": "3e poging, 4 yards op PHB 38"
+    "Trzecia próba, 4 jardy na linii PHB 38": "3e poging, 4 yards op PHB 38",
+    "Pościelić łóżko": "Bed opmaken",
+    "Umyć zęby": "Tanden poetsen",
+    "Odrobić lekcje": "Huiswerk maken",
+    "Sprzątnąć zabawki": "Speelgoed opruimen",
+    "Nakarmić kota": "Kat voeren",
+    "Poczytać 15 minut": "15 minuten lezen",
+    "Wyjście do kina": "Naar de bioscoop",
+    "Wieczór z grami": "Spelletjesavond"
   }
 }

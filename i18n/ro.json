@@ -2001,7 +2001,31 @@
     "Zamknij pełny ekran": "Închide ecranul complet",
     "Włącz dźwięk kamery": "Pornește sunetul camerei",
     "Wycisz kamerę": "Oprește sunetul camerei",
-    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Și sunetul camerei funcționează doar cu acest player."
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Și sunetul camerei funcționează doar cu acest player.",
+    "Dzieci": "Copii",
+    "Dzieci i gwiazdki": "Copii și steluțe",
+    "Dzieci w tym widoku": "Copii în această vizualizare",
+    "Trzeci widok w Kalendarzu: zadania na dziś, gwiazdki i nagrody. Dzieci, zadania i nagrody dodaje się w TaskMate.": "A treia vizualizare din Calendar: sarcinile de azi, steluțe și recompense. Copiii, sarcinile și recompensele se adaugă în TaskMate.",
+    "Potrzebny jest bezpłatny dodatek TaskMate z HACS. W nim dodaje się dzieci, zadania i nagrody.": "Este necesară integrarea gratuită TaskMate din HACS. Acolo se adaugă copiii, sarcinile și recompensele.",
+    "Zatwierdza administrator Home Assistant albo rodzic wybrany w TaskMate. Wspólny tablet zaloguj na zwykłe konto.": "Aprobă un administrator Home Assistant sau un părinte ales în TaskMate. Conectați tableta comună cu un cont obișnuit.",
+    "Dodaj dzieci w TaskMate, a pojawią się tutaj.": "Adăugați copii în TaskMate și vor apărea aici.",
+    "Wszystkie dzieci są ukryte w Ustawieniach.": "Toți copiii sunt ascunși în Setări.",
+    "{n} z {m} zadań na dziś": "{n} din {m} sarcini pentru azi",
+    "Brak zadań na dziś": "Nicio sarcină pentru azi",
+    "Rano": "Dimineața",
+    "Po południu": "După-amiaza",
+    "Wieczorem": "Seara",
+    "Nagroda": "Recompensă",
+    "Nagroda czeka!": "Recompensa te așteaptă!",
+    "Odbierz": "Ia premiul",
+    "jeszcze {n}": "încă {n}",
+    "Czeka na rodzica": "Așteaptă un părinte",
+    "Zrób w TaskMate": "Fă-o în TaskMate",
+    "Dla rodzica": "Pentru părinți",
+    "Zatwierdź": "Aprobă",
+    "Jeszcze nie": "Încă nu",
+    "Zdjęcie jest w TaskMate": "Fotografia este în TaskMate",
+    "TaskMate nie przyjął polecenia.": "TaskMate nu a acceptat comanda."
   },
   "demo": {
     "Sufit": "Plafonieră",
@@ -2079,6 +2103,14 @@
     "Piętro": "Etajul 1",
     "Za 2 godziny": "Peste 2 ore",
     "Podanie na 12 jardów": "Pasă de 12 yarzi",
-    "Trzecia próba, 4 jardy na linii PHB 38": "A treia încercare, 4 yarzi la PHB 38"
+    "Trzecia próba, 4 jardy na linii PHB 38": "A treia încercare, 4 yarzi la PHB 38",
+    "Pościelić łóżko": "Fă patul",
+    "Umyć zęby": "Spală-te pe dinți",
+    "Odrobić lekcje": "Fă temele",
+    "Sprzątnąć zabawki": "Strânge jucăriile",
+    "Nakarmić kota": "Hrănește pisica",
+    "Poczytać 15 minut": "Citește 15 minute",
+    "Wyjście do kina": "Mers la cinema",
+    "Wieczór z grami": "Seară de jocuri"
   }
 }

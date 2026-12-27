@@ -2000,7 +2000,31 @@
     "Zamknij pełny ekran": "Vollbild schließen",
     "Włącz dźwięk kamery": "Kameraton einschalten",
     "Wycisz kamerę": "Kamera stummschalten",
-    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Auch der Kameraton funktioniert nur mit diesem Player."
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Auch der Kameraton funktioniert nur mit diesem Player.",
+    "Dzieci": "Kinder",
+    "Dzieci i gwiazdki": "Kinder und Sterne",
+    "Dzieci w tym widoku": "Kinder in dieser Ansicht",
+    "Trzeci widok w Kalendarzu: zadania na dziś, gwiazdki i nagrody. Dzieci, zadania i nagrody dodaje się w TaskMate.": "Eine dritte Ansicht im Kalender: Aufgaben für heute, Sterne und Belohnungen. Kinder, Aufgaben und Belohnungen werden in TaskMate angelegt.",
+    "Potrzebny jest bezpłatny dodatek TaskMate z HACS. W nim dodaje się dzieci, zadania i nagrody.": "Dafür wird die kostenlose Integration TaskMate aus HACS benötigt. Dort werden Kinder, Aufgaben und Belohnungen angelegt.",
+    "Zatwierdza administrator Home Assistant albo rodzic wybrany w TaskMate. Wspólny tablet zaloguj na zwykłe konto.": "Bestätigen kann ein Home-Assistant-Administrator oder ein in TaskMate gewählter Elternteil. Ein gemeinsames Tablet mit einem normalen Konto anmelden.",
+    "Dodaj dzieci w TaskMate, a pojawią się tutaj.": "Kinder in TaskMate hinzufügen, dann erscheinen sie hier.",
+    "Wszystkie dzieci są ukryte w Ustawieniach.": "Alle Kinder sind in den Einstellungen ausgeblendet.",
+    "{n} z {m} zadań na dziś": "{n} von {m} Aufgaben für heute",
+    "Brak zadań na dziś": "Keine Aufgaben für heute",
+    "Rano": "Morgens",
+    "Po południu": "Nachmittags",
+    "Wieczorem": "Abends",
+    "Nagroda": "Belohnung",
+    "Nagroda czeka!": "Belohnung wartet!",
+    "Odbierz": "Einlösen",
+    "jeszcze {n}": "noch {n}",
+    "Czeka na rodzica": "Wartet auf Eltern",
+    "Zrób w TaskMate": "In TaskMate erledigen",
+    "Dla rodzica": "Für Eltern",
+    "Zatwierdź": "Bestätigen",
+    "Jeszcze nie": "Noch nicht",
+    "Zdjęcie jest w TaskMate": "Das Foto ist in TaskMate",
+    "TaskMate nie przyjął polecenia.": "TaskMate hat den Befehl nicht angenommen."
   },
   "demo": {
     "Sufit": "Deckenlicht",
@@ -2078,6 +2102,14 @@
     "Piętro": "Obergeschoss",
     "Za 2 godziny": "In 2 Stunden",
     "Podanie na 12 jardów": "Pass über 12 Yards",
-    "Trzecia próba, 4 jardy na linii PHB 38": "3. Versuch, 4 Yards an der PHB 38"
+    "Trzecia próba, 4 jardy na linii PHB 38": "3. Versuch, 4 Yards an der PHB 38",
+    "Pościelić łóżko": "Bett machen",
+    "Umyć zęby": "Zähne putzen",
+    "Odrobić lekcje": "Hausaufgaben machen",
+    "Sprzątnąć zabawki": "Spielzeug aufräumen",
+    "Nakarmić kota": "Katze füttern",
+    "Poczytać 15 minut": "15 Minuten lesen",
+    "Wyjście do kina": "Kinobesuch",
+    "Wieczór z grami": "Spieleabend"
   }
 }

@@ -2000,7 +2000,31 @@
     "Zamknij pełny ekran": "Chiudi schermo intero",
     "Włącz dźwięk kamery": "Attiva l’audio della telecamera",
     "Wycisz kamerę": "Disattiva l’audio della telecamera",
-    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Anche l’audio della telecamera funziona solo con questo lettore."
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Anche l’audio della telecamera funziona solo con questo lettore.",
+    "Dzieci": "Bambini",
+    "Dzieci i gwiazdki": "Bambini e stelle",
+    "Dzieci w tym widoku": "Bambini in questa vista",
+    "Trzeci widok w Kalendarzu: zadania na dziś, gwiazdki i nagrody. Dzieci, zadania i nagrody dodaje się w TaskMate.": "Una terza vista del Calendario: compiti di oggi, stelle e premi. Bambini, compiti e premi si aggiungono in TaskMate.",
+    "Potrzebny jest bezpłatny dodatek TaskMate z HACS. W nim dodaje się dzieci, zadania i nagrody.": "Serve l’integrazione gratuita TaskMate da HACS. Lì si aggiungono bambini, compiti e premi.",
+    "Zatwierdza administrator Home Assistant albo rodzic wybrany w TaskMate. Wspólny tablet zaloguj na zwykłe konto.": "Approva un amministratore di Home Assistant o un genitore scelto in TaskMate. Accedi al tablet condiviso con un account normale.",
+    "Dodaj dzieci w TaskMate, a pojawią się tutaj.": "Aggiungi i bambini in TaskMate e appariranno qui.",
+    "Wszystkie dzieci są ukryte w Ustawieniach.": "Tutti i bambini sono nascosti nelle Impostazioni.",
+    "{n} z {m} zadań na dziś": "{n} di {m} compiti per oggi",
+    "Brak zadań na dziś": "Nessun compito per oggi",
+    "Rano": "Mattina",
+    "Po południu": "Pomeriggio",
+    "Wieczorem": "Sera",
+    "Nagroda": "Premio",
+    "Nagroda czeka!": "Premio pronto!",
+    "Odbierz": "Ritira",
+    "jeszcze {n}": "ancora {n}",
+    "Czeka na rodzica": "In attesa di un genitore",
+    "Zrób w TaskMate": "Fallo in TaskMate",
+    "Dla rodzica": "Per i genitori",
+    "Zatwierdź": "Approva",
+    "Jeszcze nie": "Non ancora",
+    "Zdjęcie jest w TaskMate": "La foto è in TaskMate",
+    "TaskMate nie przyjął polecenia.": "TaskMate non ha accettato il comando."
   },
   "demo": {
     "Sufit": "Plafoniera",
@@ -2078,6 +2102,14 @@
     "Piętro": "Primo piano",
     "Za 2 godziny": "Tra 2 ore",
     "Podanie na 12 jardów": "Passaggio da 12 yard",
-    "Trzecia próba, 4 jardy na linii PHB 38": "3° tentativo, 4 yard sulle 38 di PHB"
+    "Trzecia próba, 4 jardy na linii PHB 38": "3° tentativo, 4 yard sulle 38 di PHB",
+    "Pościelić łóżko": "Rifare il letto",
+    "Umyć zęby": "Lavarsi i denti",
+    "Odrobić lekcje": "Fare i compiti",
+    "Sprzątnąć zabawki": "Riordinare i giochi",
+    "Nakarmić kota": "Dare da mangiare al gatto",
+    "Poczytać 15 minut": "Leggere 15 minuti",
+    "Wyjście do kina": "Uscita al cinema",
+    "Wieczór z grami": "Serata giochi"
   }
 }

@@ -2000,7 +2000,31 @@
     "Zamknij pełny ekran": "ปิดเต็มหน้าจอ",
     "Włącz dźwięk kamery": "เปิดเสียงกล้อง",
     "Wycisz kamerę": "ปิดเสียงกล้อง",
-    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "เสียงของกล้องก็ใช้ได้เฉพาะกับเครื่องเล่นนี้เท่านั้น"
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "เสียงของกล้องก็ใช้ได้เฉพาะกับเครื่องเล่นนี้เท่านั้น",
+    "Dzieci": "เด็กๆ",
+    "Dzieci i gwiazdki": "เด็กๆ และดาว",
+    "Dzieci w tym widoku": "เด็กๆ ในมุมมองนี้",
+    "Trzeci widok w Kalendarzu: zadania na dziś, gwiazdki i nagrody. Dzieci, zadania i nagrody dodaje się w TaskMate.": "มุมมองที่สามในปฏิทิน: งานวันนี้ ดาว และรางวัล เพิ่มเด็ก งาน และรางวัลได้ใน TaskMate",
+    "Potrzebny jest bezpłatny dodatek TaskMate z HACS. W nim dodaje się dzieci, zadania i nagrody.": "ต้องใช้อินทิเกรชัน TaskMate ฟรีจาก HACS เพิ่มเด็ก งาน และรางวัลได้ที่นั่น",
+    "Zatwierdza administrator Home Assistant albo rodzic wybrany w TaskMate. Wspólny tablet zaloguj na zwykłe konto.": "ผู้ดูแลระบบ Home Assistant หรือผู้ปกครองที่เลือกใน TaskMate เป็นผู้อนุมัติ ให้ลงชื่อเข้าใช้แท็บเล็ตที่ใช้ร่วมกันด้วยบัญชีทั่วไป",
+    "Dodaj dzieci w TaskMate, a pojawią się tutaj.": "เพิ่มเด็กใน TaskMate แล้วจะแสดงที่นี่",
+    "Wszystkie dzieci są ukryte w Ustawieniach.": "เด็กทุกคนถูกซ่อนไว้ในการตั้งค่า",
+    "{n} z {m} zadań na dziś": "{n} จาก {m} งานของวันนี้",
+    "Brak zadań na dziś": "ไม่มีงานสำหรับวันนี้",
+    "Rano": "ตอนเช้า",
+    "Po południu": "ตอนบ่าย",
+    "Wieczorem": "ตอนเย็น",
+    "Nagroda": "รางวัล",
+    "Nagroda czeka!": "รางวัลพร้อมแล้ว!",
+    "Odbierz": "รับรางวัล",
+    "jeszcze {n}": "อีก {n}",
+    "Czeka na rodzica": "รอผู้ปกครอง",
+    "Zrób w TaskMate": "ทำใน TaskMate",
+    "Dla rodzica": "สำหรับผู้ปกครอง",
+    "Zatwierdź": "อนุมัติ",
+    "Jeszcze nie": "ยังไม่ใช่",
+    "Zdjęcie jest w TaskMate": "รูปอยู่ใน TaskMate",
+    "TaskMate nie przyjął polecenia.": "TaskMate ไม่ยอมรับคำสั่ง"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",
@@ -2078,6 +2102,14 @@
     "Piętro": "ชั้นบน",
     "Za 2 godziny": "อีก 2 ชั่วโมง",
     "Podanie na 12 jardów": "ส่งบอล 12 หลา",
-    "Trzecia próba, 4 jardy na linii PHB 38": "ครั้งที่ 3 อีก 4 หลาที่เส้น PHB 38"
+    "Trzecia próba, 4 jardy na linii PHB 38": "ครั้งที่ 3 อีก 4 หลาที่เส้น PHB 38",
+    "Pościelić łóżko": "เก็บที่นอน",
+    "Umyć zęby": "แปรงฟัน",
+    "Odrobić lekcje": "ทำการบ้าน",
+    "Sprzątnąć zabawki": "เก็บของเล่น",
+    "Nakarmić kota": "ให้อาหารแมว",
+    "Poczytać 15 minut": "อ่านหนังสือ 15 นาที",
+    "Wyjście do kina": "ไปดูหนัง",
+    "Wieczór z grami": "คืนเล่นเกม"
   }
 }

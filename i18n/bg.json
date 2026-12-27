@@ -2000,7 +2000,31 @@
     "Zamknij pełny ekran": "Затвори целия екран",
     "Włącz dźwięk kamery": "Включи звука на камерата",
     "Wycisz kamerę": "Изключи звука на камерата",
-    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Звукът на камерата също работи само с този плейър."
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Звукът на камерата също работи само с този плейър.",
+    "Dzieci": "Деца",
+    "Dzieci i gwiazdki": "Деца и звездички",
+    "Dzieci w tym widoku": "Деца в този изглед",
+    "Trzeci widok w Kalendarzu: zadania na dziś, gwiazdki i nagrody. Dzieci, zadania i nagrody dodaje się w TaskMate.": "Трети изглед в Календар: задачи за днес, звездички и награди. Децата, задачите и наградите се добавят в TaskMate.",
+    "Potrzebny jest bezpłatny dodatek TaskMate z HACS. W nim dodaje się dzieci, zadania i nagrody.": "Нужна е безплатната интеграция TaskMate от HACS. В нея се добавят деца, задачи и награди.",
+    "Zatwierdza administrator Home Assistant albo rodzic wybrany w TaskMate. Wspólny tablet zaloguj na zwykłe konto.": "Одобрява администратор на Home Assistant или родител, избран в TaskMate. Влезте в общия таблет с обикновен акаунт.",
+    "Dodaj dzieci w TaskMate, a pojawią się tutaj.": "Добавете деца в TaskMate и те ще се появят тук.",
+    "Wszystkie dzieci są ukryte w Ustawieniach.": "Всички деца са скрити в Настройки.",
+    "{n} z {m} zadań na dziś": "{n} от {m} задачи за днес",
+    "Brak zadań na dziś": "Няма задачи за днес",
+    "Rano": "Сутрин",
+    "Po południu": "Следобед",
+    "Wieczorem": "Вечер",
+    "Nagroda": "Награда",
+    "Nagroda czeka!": "Наградата чака!",
+    "Odbierz": "Вземи",
+    "jeszcze {n}": "още {n}",
+    "Czeka na rodzica": "Чака родител",
+    "Zrób w TaskMate": "Направи го в TaskMate",
+    "Dla rodzica": "За родителя",
+    "Zatwierdź": "Одобри",
+    "Jeszcze nie": "Още не",
+    "Zdjęcie jest w TaskMate": "Снимката е в TaskMate",
+    "TaskMate nie przyjął polecenia.": "TaskMate не прие командата."
   },
   "demo": {
     "Sufit": "Таван",
@@ -2078,6 +2102,14 @@
     "Piętro": "Етаж",
     "Za 2 godziny": "След 2 часа",
     "Podanie na 12 jardów": "Пас на 12 ярда",
-    "Trzecia próba, 4 jardy na linii PHB 38": "Трета атака, 4 ярда на линията PHB 38"
+    "Trzecia próba, 4 jardy na linii PHB 38": "Трета атака, 4 ярда на линията PHB 38",
+    "Pościelić łóżko": "Оправяне на леглото",
+    "Umyć zęby": "Миене на зъбите",
+    "Odrobić lekcje": "Писане на домашни",
+    "Sprzątnąć zabawki": "Прибиране на играчките",
+    "Nakarmić kota": "Хранене на котката",
+    "Poczytać 15 minut": "Четене 15 минути",
+    "Wyjście do kina": "На кино",
+    "Wieczór z grami": "Вечер с игри"
   }
 }
