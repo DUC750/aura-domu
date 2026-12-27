@@ -1904,6 +1904,13 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .aura[data-now-compact] .overview .tile:not(.wide-tile):not(.cam){min-height:118px;padding:14px 16px;gap:6px}
 .aura[data-now-compact] .overview .tile:not(.wide-tile):not(.cam) .tile-art,.aura[data-now-compact] .overview .tile:not(.wide-tile):not(.cam) :is(.tags,.mini,.device-actions,.bin-dots,.cal-mini,[data-home-energy-part="spark"],[data-home-energy-part="usage"],[data-home-energy-part="battery"],[data-home-energy-part="flow"]){display:none}
 .aura[data-now-compact] .overview .tile:not(.wide-tile):not(.cam) .value{font-size:clamp(22px,2.3vw,28px)}
+/* the width chosen in Customise: 1-4 columns, the whole row where fewer columns fit */
+.aura .overview>[data-w='1'][data-w]{grid-column:span 1}
+.aura .overview>[data-w='2'][data-w]{grid-column:span 2}
+.aura .overview>[data-w='3'][data-w]{grid-column:span 3}
+.aura .overview>[data-w='4'][data-w]{grid-column:span 4}
+@media(min-width:951px){.aura[data-home-cols='3'] .overview>[data-w='4'][data-w]{grid-column:1 / -1}}
+@media(max-width:950px){.aura .overview>:is([data-w='2'],[data-w='3'],[data-w='4'],.ac-tile,.wide-tile,.wide)[data-w]{grid-column:1 / -1}.tile-widths :is([data-w='3'],[data-w='4']):not([aria-pressed=true]){display:none}}
 @media(min-width:951px){
   .aura[data-home-cols='3'] #home :is(.overview,.rooms){grid-template-columns:repeat(3,minmax(0,1fr))}
   .aura[data-home-cols='4'] #home :is(.overview,.rooms){grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -2183,6 +2190,7 @@ const signalScenes = `
 /* ---------- język: polski (teksty w kodzie) albo angielski (słownik EN, klucz = polski tekst) ---------- */
 let LANG = 'pl';
 const EN = {
+  'Szerokość':'Width', 'Szerokość: {n}':'Width: {n}', 'Szerokość w kolumnach: {n}':'Width in columns: {n}',
   // #392
   'Okres statystyk':'Statistics period','Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.':'Ready sensors from Home Assistant for the charging statistics on the Energy tab. Empty fields are hidden. Saved in your HA account.',
   'Obraz na żywo z odtwarzacza Home Assistant':'Live picture from the Home Assistant player','Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: kamery Arlo i kamery, którymi można poruszać.':'Turn on when the camera window shows the last recording instead of the live picture. Automatic: Arlo cameras and cameras you can move.','Łączę z kamerą…':'Connecting to the camera…',
@@ -3262,6 +3270,7 @@ const newSpecialId = tiles => {
   }
   return null;
 };
+const tileWidthOk = v => Number.isInteger(v) && v >= 1 && v <= 4;
 const cleanTabTileEntry = (o,security = false,own = false) => {
   if (!isObj(o)) return undefined;
   const out = {};
@@ -3297,6 +3306,11 @@ const cleanTabTileEntry = (o,security = false,own = false) => {
   }
   if (o.noarea === true) out.noarea = true;
   if (o.noforecast === true) out.noforecast = true;
+  // width of single tiles in columns, {'light': 2}; a tile without an entry keeps its usual width
+  if (isObj(o.size)) {
+    const size = Object.entries(o.size).filter(([k,v])=>itemOk(k) && tileWidthOk(v)).slice(0,80);
+    if (size.length) out.size = Object.fromEntries(size);
+  }
   // #191: own headers on a custom tab, {id:'s1',name}; their place is the `sep:s1` entry in order
   if (Array.isArray(o.sep)) {
     const sep = [];
@@ -4908,7 +4922,7 @@ const sharedLayoutKey = value => typeof value === 'string' && /^[\p{L}\p{N}_.: -
 const sharedTiles = (value,own = false) => {
   const layout = {
     order:v=>sharedList(v,80,sharedLayoutKey), hide:v=>sharedList(v,80,sharedLayoutKey), show:v=>sharedList(v,40,sharedLayoutKey),
-    add:v=>sharedList(v,30,sharedEntityId), noarea:sharedFlag, noforecast:sharedFlag,
+    add:v=>sharedList(v,30,sharedEntityId), noarea:sharedFlag, noforecast:sharedFlag, size:v=>sharedEntries(v,80,(key,width)=>sharedLayoutKey(key) && tileWidthOk(width)),
   };
   if (own) {
     layout.sep = v => Array.isArray(v) && v.length <= 20 && v.every(item=>screenFields(item,{
@@ -5465,7 +5479,7 @@ class AuraDomu extends HTMLElement {
   tabCustom(tab) {
     const home = tab === 'home' && this.sharedArea('home');
     const c = home ? home.tiles : OWN_TABS.includes(tab) ? this.ownTabs()[tab]?.tiles : this.uiPrefs().tab_tiles?.[tab];
-    return {...(c?.special ? {special:c.special} : {}),...(isObj(c?.titles) ? {titles:c.titles} : {}),order:Array.isArray(c?.order) ? [...c.order] : [],hide:Array.isArray(c?.hide) ? [...c.hide] : [],show:Array.isArray(c?.show) ? [...c.show] : [],add:Array.isArray(c?.add) ? [...c.add] : [],noarea:c?.noarea === true,noforecast:c?.noforecast === true,sep:Array.isArray(c?.sep) ? c.sep.filter(x=>isObj(x) && typeof x.id === 'string' && sepNameOk(x.name)) : []};
+    return {...(c?.special ? {special:c.special} : {}),...(isObj(c?.size) ? {size:c.size} : {}),...(isObj(c?.titles) ? {titles:c.titles} : {}),order:Array.isArray(c?.order) ? [...c.order] : [],hide:Array.isArray(c?.hide) ? [...c.hide] : [],show:Array.isArray(c?.show) ? [...c.show] : [],add:Array.isArray(c?.add) ? [...c.add] : [],noarea:c?.noarea === true,noforecast:c?.noforecast === true,sep:Array.isArray(c?.sep) ? c.sep.filter(x=>isObj(x) && typeof x.id === 'string' && sepNameOk(x.name)) : []};
   }
   homeForecastOn() {
     return !this.tabCustom('home').noforecast && this.config?.home_forecast !== false;
@@ -5548,6 +5562,7 @@ class AuraDomu extends HTMLElement {
       const entry = {order:[...(cur.order || [])],hide:[...(cur.hide || [])],show:[...(cur.show || [])],add:[...(cur.add || [])],...(cur.noarea === true ? {noarea:true} : {}),...(cur.noforecast === true ? {noforecast:true} : {}),...(cur.sep ? {sep:cur.sep} : {})};
       if (cur.special) entry.special = cur.special;
       if (cur.titles) entry.titles = {...cur.titles};
+      if (cur.size) entry.size = {...cur.size};
       if (security && cur.actions) entry.actions = {...cur.actions};
       // keys of other groups keep their places in the saved order
       const placeKeys = list => {
@@ -5557,7 +5572,10 @@ class AuraDomu extends HTMLElement {
         while (idx < list.length) merged.push(list[idx++]);
         entry.order = merged;
       };
-      if (act === 'noarea') {
+      if (act === 'size') {
+        const width = Number(actionOptions.width);
+        if (tileWidthOk(width)) entry.size = {...entry.size,[key]:width}; else if (entry.size) delete entry.size[key];
+      } else if (act === 'noarea') {
         if (entry.noarea) delete entry.noarea; else entry.noarea = true;
       } else if (act === 'noforecast') {
         if (entry.noforecast) delete entry.noforecast; else entry.noforecast = true;
@@ -5577,6 +5595,7 @@ class AuraDomu extends HTMLElement {
           const id = key.slice(4);
           entry.add = entry.add.filter(x=>x !== id);
           entry.order = entry.order.filter(x=>x !== key);
+          if (entry.size) delete entry.size[key];
         } else {
           if (!entry.hide.includes(key)) entry.hide.push(key);
           entry.show = entry.show.filter(x=>x !== key);
@@ -5586,6 +5605,7 @@ class AuraDomu extends HTMLElement {
         if (at < 0 || entry.add.includes(to) || !/^[a-z0-9_]+\.[a-z0-9_]+$/.test(to)) return;
         entry.add[at] = to;
         for (const list of [entry.order,entry.hide,entry.show]) if (list.includes(key)) list[list.indexOf(key)] = `ent:${to}`;
+        if (entry.size?.[key]) { entry.size[`ent:${to}`] = entry.size[key]; delete entry.size[key]; }
       } else if (act === 'show') {
         entry.hide = entry.hide.filter(x=>x !== key);
         const defOff = baseHome && baseHome.some(c=>c.key === key && !c.on);
@@ -6378,7 +6398,7 @@ class AuraDomu extends HTMLElement {
   }
   tabEditTools(tab,hiddenItems = []) {
     const resetLabel = tab === 'home' ? T('Przywróć układ kafelków') : OWN_TABS.includes(tab) ? T('Wyczyść zakładkę') : T('Przywróć domyślne');
-    const tc = this.tabCustom(tab), hasCustom = Boolean(tc.order.length || tc.hide.length || tc.show.length || tc.add.length || tc.noarea || tc.noforecast || (tc.titles && Object.keys(tc.titles).length));
+    const tc = this.tabCustom(tab), hasCustom = Boolean(tc.order.length || tc.hide.length || tc.show.length || tc.add.length || tc.noarea || tc.noforecast || tc.size || (tc.titles && Object.keys(tc.titles).length));
     const fcBtn = tab === 'home' && this.config?.home_forecast !== false ? `<button class="mini" data-act="tab-forecast" data-val="home" aria-pressed="${this.homeForecastOn()}">${icon('weather')}${escapeHTML(T('Prognoza na 5 dni'))}</button>` : '';
     return `<div class="edit-tools">${OWN_TABS.includes(tab) && this.sharedArea('customTabs') ? `<p class="edit-hint">${escapeHTML(T('Podgląd tylko w tej sesji. Użyj zwykłych ustawień.'))}</p>` : ''}
       <div class="device-actions"><button class="mini" data-act="tab-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${OWN_TABS.includes(tab) && tc.sep.length < 20 ? `<button class="mini" data-act="own-sep-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj nagłówek'))}</button>` : ''}${fcBtn}${this.sectionReset(tab)}${tc.add.length && !OWN_TABS.includes(tab) ? `<button class="mini" data-act="tab-area" data-val="${escapeHTML(tab)}" aria-pressed="${!tc.noarea}">${icon('rooms')}${escapeHTML(T(tc.noarea ? 'Pokaż nazwy obszarów' : 'Ukryj nazwy obszarów'))}</button>` : ''}${(tc.special || hasCustom && !OWN_TABS.includes(tab)) ? `<button class="mini" data-act="tab-reset" data-val="${escapeHTML(tab)}">${icon('arrow')}${escapeHTML(resetLabel)}</button>` : ''}${this.heroSegment(tab)}</div>
@@ -6392,10 +6412,10 @@ class AuraDomu extends HTMLElement {
     const cls = `${/\bac-tile\b/.test(head) ? ' ac-tile' : ''}${/\b(wide|wide-tile|ev-card)\b/.test(head) || item.wide ? ' wide' : ''}`;
     if (picked) this.pickedTools = this.tileTools(tab,item,index,total,groupKeys,options);
     const label = escapeHTML(T('Wybierz kafelek: {n}',{n:item.label}));
-    return `<div class="tile-edit-item${cls}"${picked ? ' data-picked' : ''}>${item.html}<button class="tile-pick${total > 1 ? ' tile-grip' : ''}" data-act="tile-pick" data-tab="${escapeHTML(tab)}" data-val="${escapeHTML(item.key)}" data-order="${escapeHTML(JSON.stringify(groupKeys))}" aria-pressed="${picked}" aria-label="${label}" title="${label}">${total > 1 ? '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="5" r="1.8"/><circle cx="15" cy="5" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="19" r="1.8"/><circle cx="15" cy="19" r="1.8"/></svg>' : icon('tune')}</button></div>`;
+    return `<div class="tile-edit-item${cls}"${options.width ? ` data-w="${options.width}"` : ''}${picked ? ' data-picked' : ''}>${item.html}<button class="tile-pick${total > 1 ? ' tile-grip' : ''}" data-act="tile-pick" data-tab="${escapeHTML(tab)}" data-val="${escapeHTML(item.key)}" data-order="${escapeHTML(JSON.stringify(groupKeys))}" aria-pressed="${picked}" aria-label="${label}" title="${label}">${total > 1 ? '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="5" r="1.8"/><circle cx="15" cy="5" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="19" r="1.8"/><circle cx="15" cy="19" r="1.8"/></svg>' : icon('tune')}</button></div>`;
   }
   // everything the picked tile can do, shown in the bar at the bottom
-  tileTools(tab,item,index,total,groupKeys,{vertical = false,moveTo = false} = {}) {
+  tileTools(tab,item,index,total,groupKeys,{vertical = false,moveTo = false,sizes = false,width = 0} = {}) {
     const grp = escapeHTML(JSON.stringify(groupKeys)), t = escapeHTML(tab), k = escapeHTML(item.key), own = OWN_TABS.includes(tab);
     const arrow = (act,text,sign,off)=>`<button class="round" data-act="tab-tile-${act}" data-tab="${t}" data-val="${k}" data-order="${grp}" aria-label="${escapeHTML(T(text,{n:item.label}))}" ${off ? 'disabled' : ''}>${sign}</button>`;
     const up = 'Przesuń wyżej: {n}', down = 'Przesuń niżej: {n}', first = index === 0, last = index === total - 1;
@@ -6406,7 +6426,8 @@ class AuraDomu extends HTMLElement {
     const sharedEntity = item.custom && own && this.sharedArea('customTabs'), remove = item.custom && !sharedEntity;
     // a virtual device is no entity: it has its own editor, for administrators
     const vid = item.custom && entity === 'ent:' ? this.virtualTileId(item.key.slice(4)) : '';
-    return `<div class="tile-edit-bar" role="group" aria-label="${escapeHTML(item.label)}"><b>${escapeHTML(item.label)}</b>${arrows}${
+    const widths = sizes ? `<div class="seg tile-widths" role="group" aria-label="${escapeHTML(T('Szerokość: {n}',{n:item.label}))}"><small>${T('Szerokość')}</small>${[0,1,2,3,4].map(w=>`<button data-act="tab-tile-size" ${at} data-w="${w}" aria-pressed="${w === width}"${w ? ` aria-label="${escapeHTML(T('Szerokość w kolumnach: {n}',{n:w}))}"` : ''}>${w || T('Automatycznie')}</button>`).join('')}</div>` : '';
+    return `<div class="tile-edit-bar" role="group" aria-label="${escapeHTML(item.label)}"><b>${escapeHTML(item.label)}</b>${arrows}${widths}${
       item.action ? mini('sec-action-edit',`data-id="${escapeHTML(item.key.slice(4))}"`,'Edytuj','Edytuj: {n}',{glyph:icon('settings')})
       : vid ? this.canManageVirtual() ? mini('virtual-edit',`data-val="${escapeHTML(vid)}"`,'Edytuj','Edytuj: {n}',{glyph:icon('settings')}) : ''
       : item.custom && entity === 'ent:' ? mini('edit',`data-id="${id}"${own ? ` data-tab="${t}"` : ''}`,'Chipy','Chipy: {n}',{glyph:icon('settings')})
@@ -11162,12 +11183,13 @@ class AuraDomu extends HTMLElement {
     this.homeHidden = hidden;
     this.overviewCount = visible.length;
     // #211: a full-width card takes its own row, so it does not count for the number of columns
-    this.overviewNarrow = visible.filter(it=>!/^<article class="tile wide-tile/.test(it.html)).length;
+    const size = this.tabCustom('home').size || {}, widthOf = it => tileWidthOk(size[it.key]) ? size[it.key] : 0;
+    this.overviewNarrow = visible.reduce((n,it)=>n + (widthOf(it) || (/^<article class="tile wide-tile/.test(it.html) ? 0 : 1)),0);
     if (this.tabEdit === 'home') {
       const groupKeys = visible.map(x=>x.key);
-      return visible.map((it,i)=>this.wrapEditableTile('home',it,i,visible.length,groupKeys)).join('');
+      return visible.map((it,i)=>this.wrapEditableTile('home',it,i,visible.length,groupKeys,{sizes:true,width:widthOf(it)})).join('');
     }
-    return visible.map(it=>it.html).join('');
+    return visible.map(it=>widthOf(it) ? it.html.replace(/^\s*<[a-z]+/,m=>`${m} data-w="${widthOf(it)}"`) : it.html).join('');
   }
 
   renderHomeOverview(rows,rooms) {
@@ -20690,7 +20712,7 @@ class AuraDomu extends HTMLElement {
       const cards = this.homeCards(true), tiles = ui.tab_tiles?.home || {};
       const home = {cards:{order:cards.map(c=>c.key),on:Object.fromEntries(cards.map(c=>[c.key,c.on]))},
         rooms:[...new Set(strList(ui.home_rooms).filter(sharedRoomId))],pins:this.mediaPins(true),
-        tiles:Object.fromEntries(Object.entries(tiles).filter(([key])=>['order','hide','show','add','noarea','noforecast'].includes(key)))};
+        tiles:Object.fromEntries(Object.entries(tiles).filter(([key])=>['order','hide','show','add','noarea','noforecast','size'].includes(key)))};
       sections.home = home;
     }
     if (sections.navigation) {
@@ -21875,6 +21897,7 @@ class AuraDomu extends HTMLElement {
       return;
     }
     if (act === 'tab-area' && tabKeyOk(button.dataset.val)) { this.editTabTile(button.dataset.val,'noarea'); return; }
+    if (act === 'tab-tile-size' && button.dataset.tab === 'home') { this.editTabTile('home','size',button.dataset.val,[],1,{width:Number(button.dataset.w)}); return; }
     if (act === 'tab-forecast' && button.dataset.val === 'home') { this.editTabTile('home','noforecast'); return; }
     if (act === 'stage-notices-all') { this.openEditor({type:'notices'}); return; }
     if (act === 'alarm-mode' && id) { void this.alarmMode(id,button.dataset.mode); return; }
