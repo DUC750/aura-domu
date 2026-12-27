@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.20.7
+
+- **Battery and solar power counted twice:** when the same power sensor was chosen in Aura Settings and also belonged to another battery or solar entry of the Home Assistant Energy dashboard, Aura added it twice. After changing the direction the two values could cancel out and the battery showed 0 W. The same sensor now counts once.
+- **All counted sources are visible:** Settings → Energy sensors now also shows the grid, solar and battery sensors that Aura adds from the Home Assistant Energy dashboard next to your own, with their own direction button (⇅).
+- **Direction button (⇅):** it works again for grid, solar and battery sensors when the home sensor is set in YAML with `power_entity` or `energy_page.power`.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.20.6
 
 - **One live picture on the Energy tab:** the header already shows the same live values, so the second picture (the energy flow diagram) is now off by default. Turn it on in Settings → Energy sensors → Energy flow diagram. It also shows by itself when the header is small or hidden. If you turned it on or off before, your choice stays.
