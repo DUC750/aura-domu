@@ -2073,7 +2073,12 @@
     "Teraz: wszystkie kamery.": "Nu: alle kameraer.",
     "Wybierz kamery": "Vælg kameraer",
     "Poprzednia kamera": "Forrige kamera",
-    "Następna kamera": "Næste kamera"
+    "Następna kamera": "Næste kamera",
+    "Szukaj światła lub pokoju…": "Søg efter lys eller rum…",
+    "Kafelek „Światła” na Domu": "Feltet “Lys” på Hjem",
+    "Co się otwiera po stuknięciu kafelka.": "Hvad der åbnes, når du trykker på feltet.",
+    "Zakładka Pokoje": "Fanen Rum",
+    "Okno ze wszystkimi światłami": "Vindue med alle lys"
   },
   "demo": {
     "Sufit": "Loftlys",

@@ -2073,7 +2073,12 @@
     "Teraz: wszystkie kamery.": "Τώρα: όλες οι κάμερες.",
     "Wybierz kamery": "Επιλογή καμερών",
     "Poprzednia kamera": "Προηγούμενη κάμερα",
-    "Następna kamera": "Επόμενη κάμερα"
+    "Następna kamera": "Επόμενη κάμερα",
+    "Szukaj światła lub pokoju…": "Αναζήτηση φωτός ή δωματίου…",
+    "Kafelek „Światła” na Domu": "Πλακίδιο «Φώτα» στο Σπίτι",
+    "Co się otwiera po stuknięciu kafelka.": "Τι ανοίγει όταν πατάς το πλακίδιο.",
+    "Zakładka Pokoje": "Καρτέλα Δωμάτια",
+    "Okno ze wszystkimi światłami": "Παράθυρο με όλα τα φώτα"
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

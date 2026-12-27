@@ -21,6 +21,11 @@
     "NW"
   ],
   "strings": {
+    "Szukaj światła lub pokoju…": "Search for a light or room…",
+    "Kafelek „Światła” na Domu": "Lights tile on Home",
+    "Co się otwiera po stuknięciu kafelka.": "What opens when you tap the tile.",
+    "Zakładka Pokoje": "Rooms tab",
+    "Okno ze wszystkimi światłami": "Window with all lights",
     "Kamery w kafelku na Domu": "Cameras in the Home tile",
     "Jeden kafelek pokazuje kamery po kolei, zmieniasz je strzałkami. Kafelek „Kamery” włączysz w kartach na Domu.": "One tile shows the cameras one at a time, you change them with arrows. Turn on the “Cameras” tile in the Home cards.",
     "Teraz: wszystkie kamery.": "Now: all cameras.",

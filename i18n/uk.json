@@ -2077,7 +2077,12 @@
     "Teraz: wszystkie kamery.": "Зараз: усі камери.",
     "Wybierz kamery": "Вибрати камери",
     "Poprzednia kamera": "Попередня камера",
-    "Następna kamera": "Наступна камера"
+    "Następna kamera": "Наступна камера",
+    "Szukaj światła lub pokoju…": "Знайти світло або кімнату…",
+    "Kafelek „Światła” na Domu": "Плитка «Освітлення» на Домі",
+    "Co się otwiera po stuknięciu kafelka.": "Що відкривається при натисканні на плитку.",
+    "Zakładka Pokoje": "Вкладка «Кімнати»",
+    "Okno ze wszystkimi światłami": "Вікно з усіма світильниками"
   },
   "demo": {
     "Sufit": "Стельове світло",

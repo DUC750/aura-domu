@@ -773,6 +773,9 @@
     ],
     "0.21.1 one Home tile for several cameras": [
       "home-cams.test.mjs"
+    ],
+    "0.21.1 window with all lights": [
+      "lights-window.test.mjs"
     ]
   },
   "translationKeys": [
@@ -1096,6 +1099,11 @@
     "Teraz: wszystkie kamery.",
     "Wybierz kamery",
     "Poprzednia kamera",
-    "Następna kamera"
+    "Następna kamera",
+    "Szukaj światła lub pokoju…",
+    "Kafelek „Światła” na Domu",
+    "Co się otwiera po stuknięciu kafelka.",
+    "Zakładka Pokoje",
+    "Okno ze wszystkimi światłami"
   ]
 }

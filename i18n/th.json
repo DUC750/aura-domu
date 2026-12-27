@@ -2073,7 +2073,12 @@
     "Teraz: wszystkie kamery.": "ตอนนี้: กล้องทั้งหมด",
     "Wybierz kamery": "เลือกกล้อง",
     "Poprzednia kamera": "กล้องก่อนหน้า",
-    "Następna kamera": "กล้องถัดไป"
+    "Następna kamera": "กล้องถัดไป",
+    "Szukaj światła lub pokoju…": "ค้นหาไฟหรือห้อง…",
+    "Kafelek „Światła” na Domu": "การ์ด “ไฟ” บนหน้าบ้าน",
+    "Co się otwiera po stuknięciu kafelka.": "สิ่งที่จะเปิดเมื่อแตะการ์ด",
+    "Zakładka Pokoje": "แท็บ ห้อง",
+    "Okno ze wszystkimi światłami": "หน้าต่างแสดงไฟทั้งหมด"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

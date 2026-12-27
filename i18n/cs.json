@@ -2077,7 +2077,12 @@
     "Teraz: wszystkie kamery.": "Nyní: všechny kamery.",
     "Wybierz kamery": "Vybrat kamery",
     "Poprzednia kamera": "Předchozí kamera",
-    "Następna kamera": "Další kamera"
+    "Następna kamera": "Další kamera",
+    "Szukaj światła lub pokoju…": "Hledat světlo nebo místnost…",
+    "Kafelek „Światła” na Domu": "Dlaždice „Světla“ na Domově",
+    "Co się otwiera po stuknięciu kafelka.": "Co se otevře po klepnutí na dlaždici.",
+    "Zakładka Pokoje": "Záložka Místnosti",
+    "Okno ze wszystkimi światłami": "Okno se všemi světly"
   },
   "demo": {
     "Sufit": "Stropní světlo",

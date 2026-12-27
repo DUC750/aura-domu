@@ -2073,7 +2073,12 @@
     "Teraz: wszystkie kamery.": "Jetzt: alle Kameras.",
     "Wybierz kamery": "Kameras auswählen",
     "Poprzednia kamera": "Vorherige Kamera",
-    "Następna kamera": "Nächste Kamera"
+    "Następna kamera": "Nächste Kamera",
+    "Szukaj światła lub pokoju…": "Licht oder Raum suchen…",
+    "Kafelek „Światła” na Domu": "Kachel „Beleuchtung“ auf Zuhause",
+    "Co się otwiera po stuknięciu kafelka.": "Was sich beim Tippen auf die Kachel öffnet.",
+    "Zakładka Pokoje": "Tab Räume",
+    "Okno ze wszystkimi światłami": "Fenster mit allen Lichtern"
   },
   "demo": {
     "Sufit": "Deckenlicht",

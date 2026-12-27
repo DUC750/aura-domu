@@ -2074,7 +2074,12 @@
     "Teraz: wszystkie kamery.": "Acum: toate camerele.",
     "Wybierz kamery": "Alege camerele",
     "Poprzednia kamera": "Camera anterioară",
-    "Następna kamera": "Camera următoare"
+    "Następna kamera": "Camera următoare",
+    "Szukaj światła lub pokoju…": "Caută o lumină sau o cameră…",
+    "Kafelek „Światła” na Domu": "Caseta „Lumini” de pe Acasă",
+    "Co się otwiera po stuknięciu kafelka.": "Ce se deschide când atingi caseta.",
+    "Zakładka Pokoje": "Fila Camere",
+    "Okno ze wszystkimi światłami": "Fereastră cu toate luminile"
   },
   "demo": {
     "Sufit": "Plafonieră",

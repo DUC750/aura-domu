@@ -2073,7 +2073,12 @@
     "Teraz: wszystkie kamery.": "Most: minden kamera.",
     "Wybierz kamery": "Kamerák kiválasztása",
     "Poprzednia kamera": "Előző kamera",
-    "Następna kamera": "Következő kamera"
+    "Następna kamera": "Következő kamera",
+    "Szukaj światła lub pokoju…": "Lámpa vagy szoba keresése…",
+    "Kafelek „Światła” na Domu": "„Lámpák” csempe az Otthon lapon",
+    "Co się otwiera po stuknięciu kafelka.": "Mi nyíljon meg a csempére koppintva.",
+    "Zakładka Pokoje": "Szobák lap",
+    "Okno ze wszystkimi światłami": "Ablak az összes lámpával"
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",
