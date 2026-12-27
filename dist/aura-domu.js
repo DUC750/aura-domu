@@ -853,6 +853,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .todo-text{display:grid;gap:2px;min-width:0;text-align:left}.todo-due{font-size:11.5px;color:var(--muted)}.todo-due.today{color:var(--accent)}.todo-due.late{color:var(--bad)}.tile small.task-late{color:var(--bad)}
 .aura-dialog .todo-head{position:sticky;top:-20px;z-index:3;margin:-20px -20px 0;padding:20px 62px 8px 20px;background:var(--convex);border-radius:22px 22px 0 0}.aura-dialog .todo-head h2{margin:0;overflow-wrap:anywhere}.aura-dialog .todo-head .pop-x{top:12px;right:12px}
 .todo-form{margin:12px 0 4px}.aura-dialog .modes+.todo-form{margin-top:10px}
+.srv-title:focus{outline:none}
 .srv-bars{display:grid;gap:7px;width:100%;margin-top:4px;position:relative;z-index:1;container-type:inline-size}.srv-bar{margin-right:104px}.card:has(.srv-bars.many) .tile-art{display:none}
 .srv-bar{display:grid;grid-template-columns:minmax(34px,auto) minmax(0,1fr) 42px;align-items:center;gap:9px;font-size:12px;color:var(--muted)}
 .srv-bar b{font-weight:600;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
@@ -17386,7 +17387,7 @@ class AuraDomu extends HTMLElement {
   openServers() { if (this.serverList().length) this.openEditor({type:'server'}); }
   serverDialog() {
     const list = this.serverList(), s = list.find(x=>x.key === this.serverNow) || list[0];
-    const head = title => `<div class="todo-head"><h2 tabindex="-1" autofocus>${escapeHTML(title)}</h2><button class="round pop-x" data-act="ed-close" aria-label="${escapeHTML(T('Zamknij'))}" title="${escapeHTML(T('Zamknij'))}">${icon('cross')}</button></div>`;
+    const head = title => `<div class="todo-head"><h2 class="srv-title" tabindex="-1" autofocus>${escapeHTML(title)}</h2><button class="round pop-x" data-act="ed-close" aria-label="${escapeHTML(T('Zamknij'))}" title="${escapeHTML(T('Zamknij'))}">${icon('cross')}</button></div>`;
     if (!s) return head(T('Serwer'));
     const tabs = list.length > 1 ? `<div class="modes">${list.map(x=>`<button class="preset" data-act="server-tab" data-val="${escapeHTML(x.key)}" aria-pressed="${x === s}"><i class="srv-dot" data-up="${this.serverUp(x.status) ?? ''}"></i>${escapeHTML(x.name)}</button>`).join('')}</div>` : '';
     const up = this.serverUp(s.status), statusRow = s.status && this.row(s.status), upText = this.serverUptime(s), chip = (g,t) => `<span class="state-chip">${icon(g)}${escapeHTML(t)}</span>`;
