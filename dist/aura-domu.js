@@ -15683,8 +15683,9 @@ class AuraDomu extends HTMLElement {
     labels.aria = keys.map(k=>`${k[0] === 'd' && k !== 'home' ? this.displayText(name[k]) : T(name[k])} ${labels[k]}${labels[`${k}-s`] !== T(name[k]) ? ` (${labels[`${k}-s`]})` : ''}`).join(', ');
     return {html,labels};
   }
-  // diagram pod nagłówkiem można wyłączyć: wybór z Ustawień (konto HA) przed YAML `energy_page.flow_diagram: false`
-  flowDiagramOn() { const own = this.prefs().energy?.flow_diagram; return typeof own === 'boolean' ? own : this.config?.energy_page?.flow_diagram !== false; }
+  // diagram pod nagłówkiem powtarza liczby z rysunku w nagłówku: bez wyboru widać go tylko przy małym albo ukrytym nagłówku.
+  // Wybór z Ustawień (konto HA) ma pierwszeństwo przed YAML `energy_page.flow_diagram: true/false`
+  flowDiagramOn() { const pick = [this.prefs().energy?.flow_diagram,this.config?.energy_page?.flow_diagram].find(v=>typeof v === 'boolean'); return pick ?? this.pageHeroSize('energy') !== 'large'; }
   // rysunek w nagłówku: te same źródła i te same liczby co na diagramie; bez diagramu zostaje obrazek zakładki
   energyHeader(now,labels) {
     const flows = {};
@@ -21578,7 +21579,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'bin-today') this.setPrefs(q=>{ q.ui.bins_today_until = button.dataset.val; });
     if (act === 'air-station' && ['air_station','air_station2'].includes(button.dataset.key)) this.setPrefs(q=>{ if (button.dataset.val) q.ui[button.dataset.key] = button.dataset.val; else delete q.ui[button.dataset.key]; });
     if (act === 'cost-lag') this.setPrefs(q=>{ if (button.dataset.val === 'true') q.energy.cost_lag = true; else delete q.energy.cost_lag; });
-    if (act === 'flow-diagram') { const on = button.dataset.val === 'true', yaml = this.config?.energy_page?.flow_diagram !== false; this.setPrefs(q=>{ if (on === yaml) delete q.energy.flow_diagram; else q.energy.flow_diagram = on; }); }
+    if (act === 'flow-diagram') { const on = button.dataset.val === 'true'; this.setPrefs(q=>{ q.energy.flow_diagram = on; }); }
     if (act === 'solar-night') this.setPrefs(q=>{ if (button.dataset.val === 'true') q.energy.solar_zero_at_night = true; else delete q.energy.solar_zero_at_night; });
     if (act === 'orb-assist-view' && ['orb','ha'].includes(button.dataset.val)) { const v = button.dataset.val; this.setPrefs(q=>{ if (v === 'orb') delete q.ui.orb_assist_view; else q.ui.orb_assist_view = v; }); return; }
     if (act === 'orb-assist' && typeof button.dataset.val === 'string') { const v = button.dataset.val; this.setPrefs(q=>{ if (v === 'off') delete q.ui.orb_assist; else q.ui.orb_assist = v.slice(0,120); }); return; }
