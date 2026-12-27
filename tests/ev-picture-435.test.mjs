@@ -71,3 +71,10 @@ test('an own picture has no wheel rims of the drawing and stays visible in the d
   assert.doesNotMatch(c.evCards().split('ev-scene')[1], /class="rim"/);
   assert.match(fs.readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8'), /\[data-theme=dark\] \.ev-scene \.ev-car\.own\{mix-blend-mode:normal\}/);
 });
+
+test('a YAML picture may be a local path or a full address, not //host', () => {
+  const picture = image => hrefs(setup([{name:'Car', soc:'sensor.car_soc', card:true, image}]).c)[0];
+  assert.deepEqual(picture(PIC), ['ev-car own', PIC]);
+  assert.deepEqual(picture('https://example.com/x.png'), ['ev-car own', 'https://example.com/x.png']);
+  for (const image of ['//example.com/x.png', 'javascript:alert(1)', 5]) assert.equal(picture(image)[0], 'ev-car');
+});

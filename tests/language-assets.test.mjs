@@ -9,7 +9,7 @@ import {languages} from '../scripts/i18n.mjs';
 const dist = new URL('../dist/',import.meta.url);
 const manifest = JSON.parse(readFileSync(new URL('languages.json',dist),'utf8'));
 
-function start(language,{storage,missing = false,invalid = false} = {}) {
+function start(language,{storage,missing = false,invalid = false,setup = ''} = {}) {
   const calls = [];
   const harness = loadCard({storage, fetchLanguage:async (url,options)=>{
     calls.push({url: String(url),integrity:options.integrity});
@@ -17,6 +17,7 @@ function start(language,{storage,missing = false,invalid = false} = {}) {
     const bytes = readFileSync(new URL('i18n/'+url.pathname.split('/').pop(),dist));
     return new Response(invalid ? '{}' : bytes);
   }});
+  if (setup) harness.run(setup);
   const card = new harness.AuraDomu();
   card._hass = {...makeHass({}),user:{id:'language-test'},locale:{language}};
   card.queue = () => {};
@@ -171,5 +172,15 @@ test('catalog lists all built-in and external languages with matching content ha
     assert.equal(entry.checksum,createHash('sha256').update(bytes).digest('hex'));
     assert.equal(entry.name,JSON.parse(bytes).name);
     assert(entry.filename.includes(entry.checksum.slice(0,16)));
+  }
+});
+
+test('a language file loads in older browsers without AbortSignal.timeout', async () => {
+  for (const setup of ['AbortSignal = {}','AbortSignal = undefined']) {
+    const {card,calls} = start('de',{setup});
+    await card.languageTask;
+    assert.equal(calls.length,1);
+    assert.equal(card.lang,'de');
+    assert.equal(card.languageError,'');
   }
 });

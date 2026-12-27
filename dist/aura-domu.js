@@ -1105,8 +1105,8 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .energy-hero:has([data-flow=true]) .pulse{display:inline}
 .aura[data-still] .energy-scene .pulse{display:none}
 /* nagłówek Energii z żywymi wartościami: wygląd obrazków w nagłówkach innych zakładek */
-.en-scene{--en-line:#46536a;--en-dimc:#a3aebd;--en-fillc:#eef2f6;--en-shadec:#c9d3df;--en-hot1:#fbe0d5;--en-hot2:#eba78e;--en-rim:#46536a;--en-glowc:#f0875f;--en-acc:#d9694a;--en-panelc:#c3d0e0;stroke:var(--en-line);stroke-width:1.8;color:var(--en-line)}
-.aura[data-theme=dark] .en-scene{--en-line:#e9effa;--en-dimc:#7f8ba0;--en-fillc:#222937;--en-shadec:#131a28;--en-hot1:#ffa286;--en-hot2:#fb6c49;--en-rim:#ffdccf;--en-glowc:#ff6a42;--en-acc:#ff7d5c;--en-panelc:#1c2c4a}
+.en-scene{--en-line:var(--art-line);--en-dimc:#98a0ab;--en-fillc:#f0f2f5;--en-shadec:#cfd5dd;--en-hot1:#fbe0d5;--en-hot2:var(--hot);--en-rim:var(--art-line);--en-glowc:var(--hot);--en-acc:var(--hot);--en-panelc:#c3d0e0;stroke:var(--en-line);stroke-width:1.8;color:var(--en-line)}
+.aura[data-theme=dark] .en-scene{--en-line:var(--art-line);--en-dimc:#7d8592;--en-fillc:#21252e;--en-shadec:#151820;--en-hot1:#f7b69f;--en-hot2:var(--hot);--en-rim:#f8d2c4;--en-glowc:var(--hot);--en-acc:var(--hot);--en-panelc:#1c2c4a}
 .aura .energy-hero:has(.en-scene) :is(.scene-img,.scene-img.scene-light,.scene-img.scene-dark,.energy-scene){display:none}
 .energy-hero .en-scene{overflow:visible!important}#energy-hero-scene{display:contents}@media(max-width:950px){.energy-hero .en-scene{margin-top:12px!important}}
 [data-hero-size="small"] .energy-hero .en-scene{height:clamp(86px,17vw,156px);max-height:156px;align-self:center;padding:4px}[data-hero-size="small"] .en-scene text{display:none}[data-hero-size="hidden"] #energy-hero-scene{display:none}
@@ -1154,15 +1154,15 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .weather-hero[data-night=true] .wx-scene .window{fill:var(--hot);filter:drop-shadow(0 0 6px var(--hot))}
 .wx-scene .smoke{stroke:currentColor;stroke-dasharray:1;animation:smoke 4.5s ease-in-out infinite}
 /* Blinds header (coversScene): colours of the Weather, Energy and heat pump drawings */
-.cv-scene{--cv-line:#46536a;--cv-dimc:#a3aebd;--cv-fillc:#eef2f6;--cv-farc:#dfe6ee;--cv-shadec:#c9d3df;--cv-hot1:#fbe0d5;--cv-hot2:#eba78e;--cv-rim:#46536a;--cv-glowc:#f0875f;--cv-acc:#e2795a;stroke:var(--cv-line);stroke-width:1.7}
-.aura[data-theme=dark] .cv-scene{--cv-line:#e9effa;--cv-dimc:#7f8ba0;--cv-fillc:#222937;--cv-farc:#1b2230;--cv-shadec:#131a28;--cv-hot1:#ffa286;--cv-hot2:#fb6c49;--cv-rim:#ffdccf;--cv-glowc:#ff6a42;--cv-acc:#ff7d5c}
+.cv-scene{--cv-line:var(--art-line);--cv-dimc:#98a0ab;--cv-fillc:#f0f2f5;--cv-farc:#e2e5ea;--cv-shadec:#cfd5dd;--cv-hot1:#fbe0d5;--cv-hot2:var(--hot);--cv-rim:var(--art-line);--cv-glowc:var(--hot);--cv-acc:var(--hot);stroke:var(--cv-line);stroke-width:1.7}
+.aura[data-theme=dark] .cv-scene{--cv-line:var(--art-line);--cv-dimc:#7d8592;--cv-fillc:#21252e;--cv-farc:#1a1e26;--cv-shadec:#151820;--cv-hot1:#f7b69f;--cv-hot2:var(--hot);--cv-rim:#f8d2c4;--cv-glowc:var(--hot);--cv-acc:var(--hot)}
 .weather-hero .cv-scene{overflow:visible!important}
 .cv-scene .cv-fill{fill:var(--cv-fillc)}.cv-scene .cv-far{fill:var(--cv-farc)}.cv-scene .cv-dark{fill:var(--cv-shadec);stroke-width:1.3}.cv-scene :is(.cv-glass,.cv-shade){fill:var(--cv-shadec);stroke:none}
 .cv-scene .cv-thin{stroke-width:1.3}.cv-scene .cv-faint{stroke-width:1.2;opacity:.6}.cv-scene .cv-dim{stroke:var(--cv-dimc);stroke-width:1.5;opacity:.8}.cv-scene .cv-floor{stroke:color-mix(in srgb,var(--cv-line) 70%,var(--cv-dimc));stroke-width:1.6}
 .cv-scene .cv-hot{fill:url(#cvh-hot);stroke:var(--cv-rim)}.cv-scene .cv-knob{stroke-width:1.3}.cv-scene .cv-glow{fill:url(#cvh-glow);stroke:none}.cv-scene .cv-beam{fill:var(--cv-glowc);stroke:none;opacity:.16}.cv-scene .cv-acc{stroke:var(--cv-acc)}.cv-scene .cv-led{fill:var(--cv-acc);stroke:none}
 /* Weather header: same look as the header pictures (solid lit object, crisp outlines, hard-edged shading) */
-.weather-scene{--wx-line:#46536a;--wx-dimc:#a3aebd;--wx-fillc:#eef2f6;--wx-shadec:#c9d3df;--wx-hot1:#fbe0d5;--wx-hot2:#eba78e;--wx-rim:#46536a;--wx-glow:#f0875f;--wx-acc:#e2795a;--wx-water:#6f8fb4;stroke:var(--wx-line);stroke-width:1.9}
-.aura[data-theme=dark] .weather-scene{--wx-line:#e9effa;--wx-dimc:#7f8ba0;--wx-fillc:#222937;--wx-shadec:#131a28;--wx-hot1:#ffa286;--wx-hot2:#fb6c49;--wx-rim:#ffdccf;--wx-glow:#ff6a42;--wx-acc:#ff7d5c;--wx-water:#a9c8f0}
+.weather-scene{--wx-line:var(--art-line);--wx-dimc:#98a0ab;--wx-fillc:#f0f2f5;--wx-shadec:#cfd5dd;--wx-hot1:#fbe0d5;--wx-hot2:var(--hot);--wx-rim:var(--art-line);--wx-glow:var(--hot);--wx-acc:var(--hot);--wx-water:#6f8fb4;stroke:var(--wx-line);stroke-width:1.9}
+.aura[data-theme=dark] .weather-scene{--wx-line:var(--art-line);--wx-dimc:#7d8592;--wx-fillc:#21252e;--wx-shadec:#151820;--wx-hot1:#f7b69f;--wx-hot2:var(--hot);--wx-rim:#f8d2c4;--wx-glow:var(--hot);--wx-acc:var(--hot);--wx-water:#a9c8f0}
 .weather-hero .weather-scene{overflow:visible!important;color:var(--wx-line)}
 .weather-scene .halo{stroke:none}
 .weather-scene .wx-dim{stroke:var(--wx-dimc);stroke-width:1.5;opacity:.75}
@@ -1487,8 +1487,8 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 /* Animacje wyłączone, bezczynność albo ukryta karta: linie stoją w kolorze pracy, bez zatrzymania w połowie kreski */
 .aura:is([data-still],[data-anim-off]) :is(.hp-scene,.hp-art) :is(.hp-airs,.hp-heats){animation:none!important}.aura:is([data-still],[data-anim-off]) :is(.hp-scene,.hp-art) .hp-air{stroke-dasharray:none!important}
 /* nagłówek pompy ciepła: wygląd obrazków w nagłówkach innych zakładek; wentylator i grzejnik świecą na pomarańczowo, gdy grzeje */
-.hp-scene{--wx-line:#46536a;--wx-dimc:#a3aebd;--wx-fillc:#eef2f6;--wx-shadec:#c9d3df;--wx-hot1:#fbe0d5;--wx-hot2:#eba78e;--wx-rim:#46536a;--wx-glow:#f0875f;--wx-acc:#e2795a;--wx-water:#6f8fb4;stroke:var(--wx-line);stroke-width:1.9}
-.aura[data-theme=dark] .hp-scene{--wx-line:#e9effa;--wx-dimc:#7f8ba0;--wx-fillc:#222937;--wx-shadec:#131a28;--wx-hot1:#ffa286;--wx-hot2:#fb6c49;--wx-rim:#ffdccf;--wx-glow:#ff6a42;--wx-acc:#ff7d5c;--wx-water:#a9c8f0}
+.hp-scene{--wx-line:var(--art-line);--wx-dimc:#98a0ab;--wx-fillc:#f0f2f5;--wx-shadec:#cfd5dd;--wx-hot1:#fbe0d5;--wx-hot2:var(--hot);--wx-rim:var(--art-line);--wx-glow:var(--hot);--wx-acc:var(--hot);--wx-water:#6f8fb4;stroke:var(--wx-line);stroke-width:1.9}
+.aura[data-theme=dark] .hp-scene{--wx-line:var(--art-line);--wx-dimc:#7d8592;--wx-fillc:#21252e;--wx-shadec:#151820;--wx-hot1:#f7b69f;--wx-hot2:var(--hot);--wx-rim:#f8d2c4;--wx-glow:var(--hot);--wx-acc:var(--hot);--wx-water:#a9c8f0}
 .weather-hero .hp-scene{overflow:visible!important;color:var(--wx-line)}
 .hp-scene .wx-dim{stroke:var(--wx-dimc);stroke-width:1.5;opacity:.75}
 .hp-scene .wx-link{stroke:var(--wx-dimc);stroke-width:1.6;stroke-dasharray:7 6}
@@ -2717,7 +2717,7 @@ function loadLanguage(entry) {
     const base = new URL(import.meta.url);
     const flat = /^\/(?:hacsfiles|local\/community)\//.test(base.pathname);
     const url = new URL((flat ? './' : './i18n/')+entry.filename,base);
-    const response = await fetch(url,{integrity,cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)});
+    const response = await fetch(url,{integrity,cache:'no-store',redirect:'error',signal:globalThis.AbortSignal?.timeout?.(15000)});
     if (!response.ok) throw new Error('Missing language file');
     const text = await response.text();
     const lang = await verifiedLanguage(text,entry,integrity);
@@ -2733,7 +2733,9 @@ function loadLanguage(entry) {
 // #434: an update removes the language file of a page that is still open. The copy stored by another Aura version
 // still works: it is checked against its own checksum, and T() shows texts missing in it in English.
 async function otherVersionLanguage(entry) {
-  const [,checksum,text] = localStorage.getItem(languageCacheKey(entry.code))?.match(/^([0-9a-f]{64})\n([^]*)$/) || [];
+  let stored = null;
+  try { stored = localStorage.getItem(languageCacheKey(entry.code)); } catch {}
+  const [,checksum,text] = stored?.match(/^([0-9a-f]{64})\n([^]*)$/) || [];
   if (!checksum) throw new Error('No stored language');
   return verifiedLanguage(text,entry,languageIntegrity(checksum));
 }
@@ -15837,7 +15839,7 @@ class AuraDomu extends HTMLElement {
   }
   evScene(ev,info) {
     const cyc = info.driving ? Math.min(1.4,Math.max(.25,40 / Math.max(10,Math.round((info.speed || 30) / 10) * 10))).toFixed(2) : '';
-    const img = typeof ev.image === 'string' && /^(\/|https?:)/.test(ev.image) ? ev.image : EV_CAR;
+    const img = typeof ev.image === 'string' && safePic(ev.image) || EV_CAR;
     return `<svg class="ev-scene" viewBox="80 150 1290 500" data-s="${info.mode}" data-plug="${info.plugged}" data-dir="${info.reverse ? 'rev' : 'fwd'}"${cyc ? ` style="--cycle:${cyc}s"` : ''} aria-hidden="true">
       <ellipse class="glow" cx="680" cy="420" rx="560" ry="230"/>
       <path class="far" d="M90 590h1250 M220 590l-60 60 M1250 590l70 58"/>
@@ -20922,7 +20924,8 @@ class AuraDomu extends HTMLElement {
     this.queue();
   }
   screenValue(k) {
-    let v = localStorage.getItem('aura-domu:'+k);
+    let v;
+    try { v = localStorage.getItem('aura-domu:'+k); } catch { return undefined; }
     if (v !== null && Object.hasOwn(screenObjects,k)) {
       try { v = JSON.parse(v); } catch { return undefined; }
     }
@@ -20931,11 +20934,14 @@ class AuraDomu extends HTMLElement {
   backupText() {
     const user = this.ensureStore().user;
     const screen = {};
-    if (this.backupScreen !== false) for (const k of screenKeys) {
+    let withScreen = this.backupScreen !== false;
+    // blocked browser storage: the settings of this screen are unknown, so the copy does not claim to have them
+    try { localStorage.getItem('aura-domu:'); } catch { withScreen = false; }
+    if (withScreen) for (const k of screenKeys) {
       const value = this.screenValue(k);
       if (value !== undefined) screen[k] = value;
     }
-    const backup = this.backupScreen === false ? user : {...user,screen,screenComplete:true};
+    const backup = withScreen ? {...user,screen,screenComplete:true} : user;
     const pretty = JSON.stringify(backup,null,2);
     return new TextEncoder().encode(pretty).length <= 512e3 ? pretty : JSON.stringify(backup);
   }
