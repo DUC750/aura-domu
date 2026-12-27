@@ -2027,7 +2027,9 @@
     "Zatwierdź": "อนุมัติ",
     "Jeszcze nie": "ยังไม่ใช่",
     "Zdjęcie jest w TaskMate": "รูปอยู่ใน TaskMate",
-    "TaskMate nie przyjął polecenia.": "TaskMate ไม่ยอมรับคำสั่ง"
+    "TaskMate nie przyjął polecenia.": "TaskMate ไม่ยอมรับคำสั่ง",
+    "Aura liczy: dom = sieć + panele + magazyn, chyba że wybierzesz własny czujnik poboru domu. Wybrane tu czujniki mają pierwszeństwo przed panelem Energia HA.": "Aura คำนวณดังนี้: บ้าน = ไฟจากการไฟฟ้า + โซลาร์ + แบตเตอรี่ เว้นแต่คุณเลือกเซ็นเซอร์การใช้ไฟของบ้านเอง เซ็นเซอร์ที่เลือกที่นี่มีลำดับก่อนแดชบอร์ดพลังงานของ HA",
+    "Mikrofon w kuli wymaga bezpiecznego adresu (HTTPS). Bez niego otworzy się okno Assist z HA.": "ไมโครโฟนของลูกแก้วต้องใช้ที่อยู่ที่ปลอดภัย (HTTPS) หากไม่มี หน้าต่าง Assist ของ HA จะเปิดแทน"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

@@ -2027,7 +2027,9 @@
     "Zatwierdź": "Aprobar",
     "Jeszcze nie": "Todavía no",
     "Zdjęcie jest w TaskMate": "La foto está en TaskMate",
-    "TaskMate nie przyjął polecenia.": "TaskMate no aceptó la orden."
+    "TaskMate nie przyjął polecenia.": "TaskMate no aceptó la orden.",
+    "Aura liczy: dom = sieć + panele + magazyn, chyba że wybierzesz własny czujnik poboru domu. Wybrane tu czujniki mają pierwszeństwo przed panelem Energia HA.": "Aura calcula: casa = red + solar + batería, salvo que elijas tu propio sensor de consumo. Los sensores elegidos aquí tienen prioridad sobre el panel Energía de HA.",
+    "Mikrofon w kuli wymaga bezpiecznego adresu (HTTPS). Bez niego otworzy się okno Assist z HA.": "El micrófono de la esfera necesita una dirección segura (HTTPS). Sin ella se abre la ventana de Assist de HA."
   },
   "demo": {
     "Sufit": "Luz del techo",

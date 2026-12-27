@@ -113,6 +113,13 @@ Upcoming events from your Home Assistant calendars (Google, CalDAV, local…) fo
 
 **Energy** — power now, electricity, gas and water, price, per-device usage, and an energy flow diagram with solar generation, grid, battery and EV when the relevant data is available. **Security** — alarm mode, windows, leaks, CO, motion, cameras and sensor batteries (low ones in red). **Bins** — collections from [Waste Collection Schedule](https://github.com/mampfes/hacs_waste_collection_schedule) with drawn bins in their colours, what goes out next and when.
 
+**How Aura works out the Energy tab.** Live power comes from the power sensors of the Home Assistant Energy dashboard. Sensors you choose in **Settings → Energy sensors** come first.
+- **Home = grid + solar + battery**, unless you choose your own home usage sensor. If one of these readings is missing, Aura shows “—” instead of guessing.
+- **Grid:** plus is import, minus is export. **Battery:** plus is discharging, minus is charging. If your sensor counts the other way, tap **⇅** next to it.
+- **Two separate sensors** (import and export, or charging and discharging): use **Separate sensors: import and export**. Aura works out the difference.
+- **The same battery, solar or grid shows twice:** tap **Don’t count** next to the sensor from the Energy dashboard.
+- Below 5 W the drawing stops moving, but the number stays.
+
 | Energy | Security | Bins |
 |---|---|---|
 | ![](docs/screenshots/energy.webp) | ![](docs/screenshots/security.webp) | ![](docs/screenshots/bins.webp) |

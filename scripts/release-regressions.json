@@ -1041,6 +1041,8 @@
     "TaskMate nie przyjął polecenia.",
     "Nie licz",
     "Licz",
-    "nie liczone"
+    "nie liczone",
+    "Aura liczy: dom = sieć + panele + magazyn, chyba że wybierzesz własny czujnik poboru domu. Wybrane tu czujniki mają pierwszeństwo przed panelem Energia HA.",
+    "Mikrofon w kuli wymaga bezpiecznego adresu (HTTPS). Bez niego otworzy się okno Assist z HA."
   ]
 }

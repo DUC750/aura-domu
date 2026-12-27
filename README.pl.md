@@ -112,6 +112,13 @@ Najbliższe wydarzenia z kalendarzy Home Assistanta (Google, CalDAV, lokalny…)
 
 **Energia** — moc teraz, prąd, gaz i woda, cena, zużycie urządzeń oraz diagram przepływu energii z fotowoltaiką, siecią, magazynem i samochodem elektrycznym, gdy dostępne są odpowiednie dane. **Ochrona** — tryb ochrony, okna, wycieki, czad, ruch, kamery i baterie czujników (słabe na czerwono). **Kosze** — odbiory z [Waste Collection Schedule](https://github.com/mampfes/hacs_waste_collection_schedule): rysowane kosze w kolorach, „co wystawić”, kiedy i podpowiedź „wystaw w poniedziałek wieczorem”.
 
+**Jak Aura liczy zakładkę Energia.** Moc na żywo pochodzi z czujników mocy w panelu Energia Home Assistanta. Czujniki wybrane w **Ustawienia → Czujniki energii** mają pierwszeństwo.
+- **Dom = sieć + panele + magazyn**, chyba że wybierzesz własny czujnik poboru domu. Gdy brakuje któregoś odczytu, Aura pokazuje „—”, a nie zgaduje.
+- **Sieć:** plus to pobór, minus to oddawanie. **Magazyn:** plus to rozładowanie, minus to ładowanie. Gdy czujnik liczy odwrotnie, stuknij obok niego **⇅**.
+- **Dwa osobne czujniki** (pobór i oddawanie albo ładowanie i rozładowanie): użyj przycisku **Osobne czujniki: pobór i oddawanie**. Aura policzy różnicę.
+- **Ten sam magazyn, panele albo sieć są dwa razy:** stuknij **Nie licz** przy czujniku z panelu Energia.
+- Poniżej 5 W rysunek przestaje się ruszać, ale liczba zostaje.
+
 | Energia | Ochrona | Kosze |
 |---|---|---|
 | ![](docs/screenshots/energy.webp) | ![](docs/screenshots/security.webp) | ![](docs/screenshots/bins.webp) |

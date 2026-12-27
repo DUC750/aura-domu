@@ -2027,7 +2027,9 @@
     "Zatwierdź": "Έγκριση",
     "Jeszcze nie": "Όχι ακόμη",
     "Zdjęcie jest w TaskMate": "Η φωτογραφία είναι στο TaskMate",
-    "TaskMate nie przyjął polecenia.": "Το TaskMate δεν δέχτηκε την εντολή."
+    "TaskMate nie przyjął polecenia.": "Το TaskMate δεν δέχτηκε την εντολή.",
+    "Aura liczy: dom = sieć + panele + magazyn, chyba że wybierzesz własny czujnik poboru domu. Wybrane tu czujniki mają pierwszeństwo przed panelem Energia HA.": "Το Aura υπολογίζει: σπίτι = δίκτυο + ηλιακά + μπαταρία, εκτός αν επιλέξετε δικό σας αισθητήρα κατανάλωσης. Οι αισθητήρες που επιλέγετε εδώ προηγούνται του πίνακα Ενέργεια του HA.",
+    "Mikrofon w kuli wymaga bezpiecznego adresu (HTTPS). Bez niego otworzy się okno Assist z HA.": "Το μικρόφωνο της σφαίρας χρειάζεται ασφαλή διεύθυνση (HTTPS). Χωρίς αυτή ανοίγει το παράθυρο Assist του HA."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

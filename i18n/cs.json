@@ -2031,7 +2031,9 @@
     "Zatwierdź": "Schválit",
     "Jeszcze nie": "Ještě ne",
     "Zdjęcie jest w TaskMate": "Fotka je v TaskMate",
-    "TaskMate nie przyjął polecenia.": "TaskMate příkaz nepřijal."
+    "TaskMate nie przyjął polecenia.": "TaskMate příkaz nepřijal.",
+    "Aura liczy: dom = sieć + panele + magazyn, chyba że wybierzesz własny czujnik poboru domu. Wybrane tu czujniki mają pierwszeństwo przed panelem Energia HA.": "Aura počítá: dům = síť + solár + baterie, pokud nevyberete vlastní senzor spotřeby domu. Zde vybrané senzory mají přednost před panelem Energie v HA.",
+    "Mikrofon w kuli wymaga bezpiecznego adresu (HTTPS). Bez niego otworzy się okno Assist z HA.": "Mikrofon v kouli vyžaduje zabezpečenou adresu (HTTPS). Bez ní se otevře okno Assist z HA."
   },
   "demo": {
     "Sufit": "Stropní světlo",

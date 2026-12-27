@@ -2028,7 +2028,9 @@
     "Zatwierdź": "Aprobă",
     "Jeszcze nie": "Încă nu",
     "Zdjęcie jest w TaskMate": "Fotografia este în TaskMate",
-    "TaskMate nie przyjął polecenia.": "TaskMate nu a acceptat comanda."
+    "TaskMate nie przyjął polecenia.": "TaskMate nu a acceptat comanda.",
+    "Aura liczy: dom = sieć + panele + magazyn, chyba że wybierzesz własny czujnik poboru domu. Wybrane tu czujniki mają pierwszeństwo przed panelem Energia HA.": "Aura calculează: casă = rețea + solar + baterie, dacă nu alegeți propriul senzor de consum. Senzorii aleși aici au prioritate față de panoul Energie HA.",
+    "Mikrofon w kuli wymaga bezpiecznego adresu (HTTPS). Bez niego otworzy się okno Assist z HA.": "Microfonul sferei are nevoie de o adresă securizată (HTTPS). Fără ea se deschide fereastra Assist din HA."
   },
   "demo": {
     "Sufit": "Plafonieră",

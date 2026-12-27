@@ -2027,7 +2027,9 @@
     "Zatwierdź": "Godkend",
     "Jeszcze nie": "Ikke endnu",
     "Zdjęcie jest w TaskMate": "Billedet er i TaskMate",
-    "TaskMate nie przyjął polecenia.": "TaskMate accepterede ikke kommandoen."
+    "TaskMate nie przyjął polecenia.": "TaskMate accepterede ikke kommandoen.",
+    "Aura liczy: dom = sieć + panele + magazyn, chyba że wybierzesz własny czujnik poboru domu. Wybrane tu czujniki mają pierwszeństwo przed panelem Energia HA.": "Aura regner: hjem = net + sol + batteri, medmindre du vælger din egen sensor for husets forbrug. Sensorer valgt her går forud for HA’s energipanel.",
+    "Mikrofon w kuli wymaga bezpiecznego adresu (HTTPS). Bez niego otworzy się okno Assist z HA.": "Kuglens mikrofon kræver en sikker adresse (HTTPS). Uden den åbner Assist-vinduet fra HA."
   },
   "demo": {
     "Sufit": "Loftlys",

@@ -1992,7 +1992,9 @@
     "Zatwierdź": "Godkänn",
     "Jeszcze nie": "Inte än",
     "Zdjęcie jest w TaskMate": "Bilden finns i TaskMate",
-    "TaskMate nie przyjął polecenia.": "TaskMate tog inte emot kommandot."
+    "TaskMate nie przyjął polecenia.": "TaskMate tog inte emot kommandot.",
+    "Aura liczy: dom = sieć + panele + magazyn, chyba że wybierzesz własny czujnik poboru domu. Wybrane tu czujniki mają pierwszeństwo przed panelem Energia HA.": "Aura räknar: hem = nät + sol + batteri, om du inte väljer en egen sensor för husets förbrukning. Sensorer som väljs här går före HA:s energipanel.",
+    "Mikrofon w kuli wymaga bezpiecznego adresu (HTTPS). Bez niego otworzy się okno Assist z HA.": "Klotets mikrofon kräver en säker adress (HTTPS). Utan den öppnas Assist-fönstret från HA."
   },
   "countries": {
     "Australia": "Australien",

@@ -1550,6 +1550,8 @@
     "Wybierz czujnik": "Choose a sensor",
     "Brak pasujących czujników": "No matching sensors",
     "Wybierz czujniki mocy, gdy panel Energia w HA ich nie ma. Możesz dodać kilka instalacji PV i magazynów. Zapis: Twoje konto HA.": "Choose power sensors when the HA Energy dashboard doesn’t have them. You can add several solar systems and batteries. Saved to your HA account.",
+    "Aura liczy: dom = sieć + panele + magazyn, chyba że wybierzesz własny czujnik poboru domu. Wybrane tu czujniki mają pierwszeństwo przed panelem Energia HA.": "Aura works it out: home = grid + solar + battery, unless you choose your own home usage sensor. Sensors chosen here come before the HA Energy dashboard.",
+    "Mikrofon w kuli wymaga bezpiecznego adresu (HTTPS). Bez niego otworzy się okno Assist z HA.": "The orb microphone needs a secure address (HTTPS). Without it, the Assist window from HA opens.",
     "Magazyn: plus to rozładowanie. Sieć: plus to pobór. Gdy czujnik liczy odwrotnie, stuknij ⇅.": "Battery: plus means discharging. Grid: plus means power from the grid. If a sensor counts the other way, tap ⇅.",
     "Kolejność pokoi": "Room order",
     "Ustaw kolejność pokoi na każdym piętrze. Zapis: Twoje konto HA.": "Set the order of rooms on each floor. Saved to your HA account.",

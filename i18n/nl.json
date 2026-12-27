@@ -2027,7 +2027,9 @@
     "Zatwierdź": "Goedkeuren",
     "Jeszcze nie": "Nog niet",
     "Zdjęcie jest w TaskMate": "De foto staat in TaskMate",
-    "TaskMate nie przyjął polecenia.": "TaskMate heeft de opdracht niet geaccepteerd."
+    "TaskMate nie przyjął polecenia.": "TaskMate heeft de opdracht niet geaccepteerd.",
+    "Aura liczy: dom = sieć + panele + magazyn, chyba że wybierzesz własny czujnik poboru domu. Wybrane tu czujniki mają pierwszeństwo przed panelem Energia HA.": "Aura rekent: huis = net + zon + batterij, tenzij je een eigen sensor voor huisverbruik kiest. Sensoren die je hier kiest gaan voor op het HA-energiedashboard.",
+    "Mikrofon w kuli wymaga bezpiecznego adresu (HTTPS). Bez niego otworzy się okno Assist z HA.": "De microfoon van de bol heeft een veilig adres (HTTPS) nodig. Zonder HTTPS opent het Assist-venster van HA."
   },
   "demo": {
     "Sufit": "Plafondlamp",

@@ -2027,7 +2027,9 @@
     "Zatwierdź": "Jóváhagyás",
     "Jeszcze nie": "Még nem",
     "Zdjęcie jest w TaskMate": "A fotó a TaskMate-ben van",
-    "TaskMate nie przyjął polecenia.": "A TaskMate nem fogadta el a parancsot."
+    "TaskMate nie przyjął polecenia.": "A TaskMate nem fogadta el a parancsot.",
+    "Aura liczy: dom = sieć + panele + magazyn, chyba że wybierzesz własny czujnik poboru domu. Wybrane tu czujniki mają pierwszeństwo przed panelem Energia HA.": "Az Aura így számol: ház = hálózat + napelem + akkumulátor, hacsak nem választasz saját fogyasztásérzékelőt. Az itt választott érzékelők megelőzik a HA Energia irányítópultot.",
+    "Mikrofon w kuli wymaga bezpiecznego adresu (HTTPS). Bez niego otworzy się okno Assist z HA.": "A gömb mikrofonjához biztonságos cím (HTTPS) kell. Enélkül a HA Assist ablaka nyílik meg."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",
