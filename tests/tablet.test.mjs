@@ -29,7 +29,7 @@ test('karty „Teraz”: domyślnie jak w `overview`, pozostałe można włączy
   assert.equal(shown(card().c), 'lights,climate,energy,security,covers,shopping,tasks');
   const {c} = card({overview:['security','lights','nieznana','security']});
   assert.equal(shown(c), 'security,lights');
-  assert.equal(c.homeCards().length, 13);
+  assert.equal(c.homeCards().length, 14);
   c.editCards('card-toggle','energy');
   assert.equal(shown(c), 'security,lights,energy');
 });
@@ -37,7 +37,7 @@ test('karty „Teraz”: domyślnie jak w `overview`, pozostałe można włączy
 test('kolejność i ukrywanie kart zapisują się na tym ekranie, skrajne przesunięcia nic nie robią', () => {
   const {c, storage} = card();
   c.editCards('card-up','lights');
-  c.editCards('card-down','server');
+  c.editCards('card-down','cams');
   c.editCards('card-up','nieznana');
   assert.equal(storage.has('aura-domu:cards'), false);
   c.editCards('card-down','lights');

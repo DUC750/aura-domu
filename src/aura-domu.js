@@ -853,6 +853,16 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .todo-text{display:grid;gap:2px;min-width:0;text-align:left}.todo-due{font-size:11.5px;color:var(--muted)}.todo-due.today{color:var(--accent)}.todo-due.late{color:var(--bad)}.tile small.task-late{color:var(--bad)}
 .aura-dialog .todo-head{position:sticky;top:-20px;z-index:3;margin:-20px -20px 0;padding:20px 62px 8px 20px;background:var(--convex);border-radius:22px 22px 0 0}.aura-dialog .todo-head h2{margin:0;overflow-wrap:anywhere}.aura-dialog .todo-head .pop-x{top:12px;right:12px}
 .todo-form{margin:12px 0 4px}.aura-dialog .modes+.todo-form{margin-top:10px}
+.cam-switch{position:relative;width:100%;min-width:0;align-self:start;border-radius:19px}
+.cam-step{position:absolute;top:0;bottom:44px;width:52px;z-index:2;display:grid;place-items:center;padding:0;border:0;background:none;color:#fff;cursor:pointer}
+.cam-step[data-val='-1']{left:0}.cam-step[data-val='1']{right:0}
+.cam-step span{display:grid;place-items:center;width:36px;height:36px;padding-bottom:3px;border-radius:50%;background:rgba(0,0,0,.55);font-size:24px;line-height:1}
+.cam-step:hover span{background:rgba(0,0,0,.75)}.cam-step:focus-visible{outline:none}.cam-step:focus-visible span{outline:2px solid #fff;outline-offset:2px}
+.cam-count{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:2;padding:3px 9px;border-radius:12px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-variant-numeric:tabular-nums;pointer-events:none}
+.aura .overview .cam-switch .tile.cam{padding:0}
+.tile-edit-item .cam-step{display:none}
+@media(max-width:540px){.overview>:is(.cam-switch,.tile-edit-item:has(>.cam-switch)):not([data-w='1']){grid-column:1 / -1}
+.overview>[data-w='1']:is(.cam-switch,:has(>.cam-switch)){align-self:stretch}.overview>.cam-switch[data-w='1'] .tile.cam{aspect-ratio:auto;height:100%;min-height:150px}.cam-switch[data-w='1'] .cam-step{width:44px}}
 .srv-title:focus{outline:none}
 .srv-bars{display:grid;gap:7px;width:100%;margin-top:4px;position:relative;z-index:1;container-type:inline-size}.srv-bar{margin-right:104px}.card:has(.srv-bars.many) .tile-art{display:none}
 .srv-bar{display:grid;grid-template-columns:minmax(34px,auto) minmax(0,1fr) 42px;align-items:center;gap:9px;font-size:12px;color:var(--muted)}
@@ -2190,6 +2200,7 @@ const signalScenes = `
 /* ---------- język: polski (teksty w kodzie) albo angielski (słownik EN, klucz = polski tekst) ---------- */
 let LANG = 'pl';
 const EN = {
+  'Kamery w kafelku na Domu':'Cameras in the Home tile','Jeden kafelek pokazuje kamery po kolei, zmieniasz je strzałkami. Kafelek „Kamery” włączysz w kartach na Domu.':'One tile shows the cameras one at a time, you change them with arrows. Turn on the “Cameras” tile in the Home cards.','Teraz: wszystkie kamery.':'Now: all cameras.','Wybierz kamery':'Choose cameras','Poprzednia kamera':'Previous camera','Następna kamera':'Next camera',
   'Szerokość':'Width', 'Szerokość: {n}':'Width: {n}', 'Szerokość w kolumnach: {n}':'Width in columns: {n}',
   // #392
   'Okres statystyk':'Statistics period','Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.':'Ready sensors from Home Assistant for the charging statistics on the Energy tab. Empty fields are hidden. Saved in your HA account.',
@@ -3381,6 +3392,7 @@ const PREF_CLEAN = {
   // ustawienia z menu zamiast YAML: domownicy, kalendarze, kosze, czujnik na zewnątrz, pokoje na Domu, szybkie akcje
   ui:(id,v)=>['people','pets','calendars','quick','todo_lists','task_lists','notice_entities','stop_devices'].includes(id) || id === 'bins_calendar' && Array.isArray(v) ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && ENTITY_REF.test(x)) ? v : undefined)
     : id === 'language' ? (v === 'auto' || langCodes().includes(v) ? v : undefined)
+    : id === 'home_cams' ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && /^camera\.[a-z0-9_]+$/.test(x)) ? v : undefined)
     : id === 'home_rooms' ? (Array.isArray(v) && v.length <= 60 && v.every(x=>typeof x === 'string' && x.length <= 64) ? v : undefined)
     : ['bins_calendar','outdoor_temp','energy_tile','greeting_entity','weather_entity','orb_status_entity'].includes(id) ? (typeof v === 'string' && ENTITY_REF.test(v) ? v : undefined)
     : id === 'quick_icons' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,g])=>ENTITY_REF.test(k) && QUICK_ICONS.some(([x])=>x === g)) ? v : undefined)
@@ -4823,7 +4835,7 @@ const SEC_SECTIONS = {actions:['play','Akcje'],alarm:['shield','Centrala alarmow
 const KID_COLORS = ['#a2566f','#3f6f9e','#2f7f6a','#7a5aa6','#95601f','#3c7886'];
 const KID_PERIODS = {morning:'Rano',afternoon:'Po południu',evening:'Wieczorem',night:'Noc'};
 const CAL_COLORS = ['#e68768','#5b8def','#3fae7a','#b07ad6','#d4a13a','#4fb3bf'];
-const HOME_CARDS = {lights:['light','Światła'],climate:['thermo','Klimat'],energy:['bolt','Energia'],yesterday:['bolt','Wczoraj'],security:['shield','Ochrona'],covers:['blinds','Rolety'],calendar:['calendar','Kalendarz'],calendar_month:['calendar','Kalendarz: miesiąc'],football:['ball','Piłka nożna'],bins:['bin','Kosze'],shopping:['bullets','Zakupy'],tasks:['check','Zadania'],server:['server','Serwer']};
+const HOME_CARDS = {lights:['light','Światła'],climate:['thermo','Klimat'],energy:['bolt','Energia'],yesterday:['bolt','Wczoraj'],security:['shield','Ochrona'],covers:['blinds','Rolety'],calendar:['calendar','Kalendarz'],calendar_month:['calendar','Kalendarz: miesiąc'],football:['ball','Piłka nożna'],bins:['bin','Kosze'],shopping:['bullets','Zakupy'],tasks:['check','Zadania'],server:['server','Serwer'],cams:['shield','Kamery']};
 // Server card (#445): what one server can show. `many` takes a list of sensors.
 const SERVER_ROLES = {status:{label:'Stan'},cpu:{label:'Procesor'},ram:{label:'Pamięć RAM'},disk:{label:'Dyski',many:true},temp:{label:'Temperatury',many:true},
   up:{label:'Czas pracy'},vms:{label:'Działające maszyny wirtualne'},lxc:{label:'Działające kontenery'},guests:{label:'Lista maszyn',many:true}};
@@ -5459,7 +5471,7 @@ class AuraDomu extends HTMLElement {
   }
   homeCards(personal = false) {
     const known = Object.keys(HOME_CARDS), prefs = this.cardPrefs(personal);
-    const base = Array.isArray(this.config?.overview) ? this.config.overview.filter(k=>known.includes(k)) : known.filter(k=>!['yesterday','bins','football','calendar','calendar_month','server'].includes(k));
+    const base = Array.isArray(this.config?.overview) ? this.config.overview.filter(k=>known.includes(k)) : known.filter(k=>!['yesterday','bins','football','calendar','calendar_month','server','cams'].includes(k));
     const order = [...new Set([...prefs.order.filter(k=>known.includes(k)),...base,...known])];
     return order.map(key=>({key,on:Object.prototype.hasOwnProperty.call(prefs.on,key) && typeof prefs.on[key] === 'boolean' ? prefs.on[key] : base.includes(key)}));
   }
@@ -7804,6 +7816,7 @@ class AuraDomu extends HTMLElement {
       if (id === 'task_lists') return multi('Listy zadań',this.pickerList(ents(r=>r.domain === 'todo')),10);
       if (id.startsWith('server|')) return this.serverPickOptions(id);
       if (id === 'quick') return multi('Szybkie akcje',this.pickerList(ents(r=>QUICK_DOMAINS.includes(r.domain) && !this.readOnly(r.id)),r=>this.displayText(r.roomName)),12);
+      if (id === 'home_cams') return multi('Kamery w kafelku na Domu',this.allCams().map(row=>[row.id,this.labelFor(row)]));
       if (id === 'home_rooms') return multi('Pokoje na Domu',(this.allRooms || []).map(r=>[String(r.id),String(this.displayText(r.name || r.id))]),60);
       if (id === 'weather_entity') return {title:T('Źródło pogody'),value:U.weather_entity || '',options:[['',T('Automatycznie')],
         ...this.pickerList(ents(r=>r.domain === 'weather'),r=>available(r) ? this.stateText(r) : T('Brak odczytu'))]};
@@ -11156,7 +11169,7 @@ class AuraDomu extends HTMLElement {
       return this.card('covers',shadesOpen > 0,coversBody,drawing('blinds'),true);
     };
     const footballTeam = this.tabVisible('football') && this.sportHomeTeam();
-    const todoLists = this.todoLists(), taskLists = this.taskLists(), servers = this.serverList();
+    const todoLists = this.todoLists(), taskLists = this.taskLists(), servers = this.serverList(), homeCams = this.homeCams();
     const eCfg = this.config?.energy_page || {}, yPlan = this.energyCostPlan(eCfg);
     if (baseCards.some(x=>x.key === 'yesterday' && x.on) && yPlan.enabled) void this.loadEnergyCosts(yPlan);
     const yesterdayData = this.yesterdayHomeData(rows);
@@ -11172,6 +11185,7 @@ class AuraDomu extends HTMLElement {
       shopping:todoLists.length && (()=>this.todoHomeCard(todoLists)),
       tasks:taskLists.length && (()=>this.taskHomeCard(taskLists)),
       server:servers.length && (()=>this.serverHomeCard(servers)),
+      cams:homeCams.length && (()=>this.camsHomeCard(homeCams)),
       calendar:calendarEvents.length && (()=>this.calendarHomeCard(calendarEvents)),
       calendar_month:calendarVisible && this.calIds().length && (()=>this.calendarMonthCard()),
     };
@@ -12645,7 +12659,7 @@ class AuraDomu extends HTMLElement {
     // Keep an unchanged camera button connected while unrelated Home tiles refresh.
     const template = document.createElement('template');
     template.innerHTML = value;
-    const HOME_CAM = '[data-home-camera],.cam-box:has(>[data-home-camera])';
+    const HOME_CAM = '[data-home-camera],.cam-box:has(>[data-home-camera]),.cam-switch:has([data-home-camera])';
     const old = [...container.children].filter(el=>el.matches(HOME_CAM));
     const next = [...template.content.children];
     const wanted = next.filter(el=>el.matches(HOME_CAM));
@@ -12662,6 +12676,25 @@ class AuraDomu extends HTMLElement {
       if (el === wanted[index]) index++;
       else container.insertBefore(el,old[index] || null);
     }
+  }
+  // one Home tile for several cameras, changed with arrows; the picture, its window and gate buttons are the usual ones
+  allCams() { return this.getModel().rows.filter(row=>row.domain === 'camera' && !row.hidden); }
+  homeCams() {
+    const all = this.allCams(), own = strList(this.uiPrefs().home_cams).map(id=>all.find(row=>row.id === id)).filter(Boolean);
+    const off = row => !available(row) || row.state === 'off';
+    return own.length ? own : [...all.filter(row=>!off(row)),...all.filter(off)];
+  }
+  homeCamNow(list) { return list.find(row=>row.id === this.homeCam) || list[0]; }
+  homeCamStep(step) {
+    const list = this.homeCams(), i = list.indexOf(this.homeCamNow(list));
+    if (list.length < 2) return;
+    this.homeCam = list[(i + step + list.length) % list.length].id;
+    this.queue();
+  }
+  camsHomeCard(list) {
+    const row = this.homeCamNow(list), at = list.indexOf(row) + 1;
+    const arrow = (step,sign,label)=>`<button class="cam-step" data-act="home-cam" data-val="${step}" aria-label="${escapeHTML(T(label))}" title="${escapeHTML(T(label))}"><span aria-hidden="true">${sign}</span></button>`;
+    return `<div class="cam-switch">${this.cameraTile({entity:row.id},'',false,'visible')}${list.length > 1 ? `${arrow(-1,'‹','Poprzednia kamera')}${arrow(1,'›','Następna kamera')}<span class="cam-count">${at}/${list.length}</span>` : ''}</div>`;
   }
   cameraTile(item,note = '',alert = false,live = false) {
     const row = this.row(item.entity);
@@ -20258,6 +20291,7 @@ class AuraDomu extends HTMLElement {
     const doneFlag = (key,show,hide) => `<div class="modes">${[[false,show],[true,hide]].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="${key}" data-val="${v}" aria-pressed="${(U[key] === true) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`;
     const homeData = `<article class="tile wide-tile"><span class="label">${icon('home')}${T('Dom i domownicy')}</span><div class="card-body"><p class="note-line">${T('Zamiast YAML. Zapis: Twoje konto HA, wszystkie urządzenia.')}</p>
       ${line('Szybkie akcje',T('Przyciski pod kulą na Domu: sceny, skrypty, światła, przełączniki. Nazwę zmienisz w oknie urządzenia.'),`<div class="card-list">${ordered('quick',entLabel)}</div>${pickBtn('quick',strList(U.quick).length ? T('Edytuj') : `+ ${T('Dodaj')}`)}`)}
+      ${this.allCams().length ? line('Kamery w kafelku na Domu',T('Jeden kafelek pokazuje kamery po kolei, zmieniasz je strzałkami. Kafelek „Kamery” włączysz w kartach na Domu.') + (strList(U.home_cams).length ? '' : ` ${T('Teraz: wszystkie kamery.')}`),pickBtn('home_cams',strList(U.home_cams).length ? T('Edytuj') : T('Wybierz kamery'))) : ''}
       ${line('Pokoje na Domu',strList(U.home_rooms).length ? '' : T('Teraz: wszystkie pokoje. Zakładka Pokoje zawsze pokazuje wszystkie.'),`<div class="card-list">${ordered('home_rooms',roomLabel)}</div>${pickBtn('home_rooms',strList(U.home_rooms).length ? T('Edytuj') : T('Wybierz pokoje'))}`)}
       ${line('Listy zakupów',names(strList(U.todo_lists),entLabel,'Wszystkie listy z Home Assistant'),`${pickBtn('todo_lists',T('Wybierz listy'))}${doneFlag('shopping_hide_done','Pokazuj kupione','Ukrywaj kupione')}`)}
       ${line('Listy zadań',names(strList(U.task_lists),entLabel,'Nie wybrano. Karta Zadania się nie pokaże.'),`${pickBtn('task_lists',T('Wybierz listy'))}${doneFlag('tasks_hide_done','Pokazuj zrobione','Ukrywaj zrobione')}`)}
@@ -22183,6 +22217,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'sec-action-run' && !(ev.detail > 1)) void this.runSecurityAction(id);
     if (act === 'valve' && ['open_valve','close_valve'].includes(button.dataset.cmd)) void this.call(id,'valve',button.dataset.cmd,{entity_id:id},'Urządzenie nie przyjęło polecenia.');
     // bez await przed zmianą: przeglądarka (iPhone) pozwala na dźwięk tylko w samym stuknięciu
+    if (act === 'home-cam') { this.homeCamStep(Number(button.dataset.val) || 1); return; }
     if (act === 'cam-full') { this.setCamFull(!this.camFull); return; }
     if (act === 'cam-sound') { this.popPlayer?.setSound(!this.popPlayer.sound); return; }
     if (act === 'cam-move') void this.camMove(id,button.dataset.val);

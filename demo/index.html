@@ -170,6 +170,8 @@ sens('sensor.ania_oxygen_saturation', 98, '%', null, 'SpO₂');
 sens('sensor.ania_daily_steps', 6240, null, null, L('Kroki', 'Steps'));
 put('camera.wejscie', 'idle', {friendly_name: L('Wejście', 'Entrance'), entity_picture: new URL('cam-entrance.svg', location.href).pathname});
 put('camera.salon', 'idle', {friendly_name: L('Kamera salon', 'Living room camera', 'Salon', 'kamera'), entity_picture: new URL('cam-living.svg', location.href).pathname});
+// ?cams: one Home tile for several cameras, the third one is off
+if (q.has('cams')) put('camera.garaz', 'off', {friendly_name: L('Garaż', 'Garage')});
 
 // --- czujniki pokojowe ---
 sens('sensor.salon_temperatura', 21.6, '°C', 'temperature', L('Salon temperatura', 'Living room temperature', 'Salon', 'Temperatura'));
@@ -314,7 +316,7 @@ put('sensor.moje_komunikaty', '2', {friendly_name: L('Moje komunikaty', 'My noti
 put('sensor.f1_weather', '27', {circuit_locality: 'Yas Island', race_temperature: 27, race_weather_code: 1, race_precipitation_probability: 0, race_wind_speed: 4.2});
 
 const config = {
-  ...(q.has('server') ? {overview: ['lights', 'climate', 'energy', 'security', 'covers', 'server']} : {}),
+  ...(q.has('server') || q.has('cams') ? {overview: ['lights', 'climate', 'energy', 'security', 'covers', ...(q.has('cams') ? ['cams'] : []), ...(q.has('server') ? ['server'] : [])]} : {}),
   type: 'custom:aura-domu', demo: true, language: q.get('lang') || 'auto', nav: q.get('nav') || 'top', title: 'Aura domu', weather_entity: 'weather.home', climate_entity: 'climate.salon', power_entity: 'sensor.dom_moc',
   scenes: [{entity: 'scene.wieczor', name: L('Wieczór', 'Evening')}, {entity: 'scene.film', name: L('Film', 'Movie')}, {entity: 'scene.dobranoc', name: L('Dobranoc', 'Good night')}, {entity: 'scene.wyjscie', name: L('Wyjście', 'Away', 'Poza domem')}],
   rooms: [
