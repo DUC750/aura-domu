@@ -770,6 +770,9 @@
     ],
     "0.21.1 tile width on Home": [
       "tile-width.test.mjs"
+    ],
+    "0.21.1 one Home tile for several cameras": [
+      "home-cams.test.mjs"
     ]
   },
   "translationKeys": [
@@ -1087,6 +1090,12 @@
     "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.",
     "Szerokość",
     "Szerokość: {n}",
-    "Szerokość w kolumnach: {n}"
+    "Szerokość w kolumnach: {n}",
+    "Kamery w kafelku na Domu",
+    "Jeden kafelek pokazuje kamery po kolei, zmieniasz je strzałkami. Kafelek „Kamery” włączysz w kartach na Domu.",
+    "Teraz: wszystkie kamery.",
+    "Wybierz kamery",
+    "Poprzednia kamera",
+    "Następna kamera"
   ]
 }

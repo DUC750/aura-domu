@@ -2067,7 +2067,13 @@
     "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Επεξεργαστής, μνήμη, δίσκοι, θερμοκρασίες και μηχανές σε μία κάρτα στο Σπίτι. Το Aura μόνο δείχνει τις τιμές, δεν ξεκινά ούτε σταματά τίποτα. Βρίσκει μόνο του διακομιστές από τις ενσωματώσεις Proxmox VE, System Monitor και Glances. Άλλους προσθέτεις επιλέγοντας τους αισθητήρες τους.",
     "Szerokość": "Πλάτος",
     "Szerokość: {n}": "Πλάτος: {n}",
-    "Szerokość w kolumnach: {n}": "Πλάτος σε στήλες: {n}"
+    "Szerokość w kolumnach: {n}": "Πλάτος σε στήλες: {n}",
+    "Kamery w kafelku na Domu": "Κάμερες στο πλακίδιο στο Σπίτι",
+    "Jeden kafelek pokazuje kamery po kolei, zmieniasz je strzałkami. Kafelek „Kamery” włączysz w kartach na Domu.": "Ένα πλακίδιο δείχνει τις κάμερες μία μία και τις αλλάζεις με τα βέλη. Το πλακίδιο «Κάμερες» ενεργοποιείται στις κάρτες στο Σπίτι.",
+    "Teraz: wszystkie kamery.": "Τώρα: όλες οι κάμερες.",
+    "Wybierz kamery": "Επιλογή καμερών",
+    "Poprzednia kamera": "Προηγούμενη κάμερα",
+    "Następna kamera": "Επόμενη κάμερα"
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

@@ -2068,7 +2068,13 @@
     "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Procesor, memorie, stocare, temperaturi și mașini într-un singur card pe Acasă. Aura doar arată valorile, nu pornește și nu oprește nimic. Găsește singură serverele din integrările Proxmox VE, System Monitor și Glances. Pe celelalte le adaugi alegând senzorii lor.",
     "Szerokość": "Lățime",
     "Szerokość: {n}": "Lățime: {n}",
-    "Szerokość w kolumnach: {n}": "Lățime în coloane: {n}"
+    "Szerokość w kolumnach: {n}": "Lățime în coloane: {n}",
+    "Kamery w kafelku na Domu": "Camerele din caseta de pe Acasă",
+    "Jeden kafelek pokazuje kamery po kolei, zmieniasz je strzałkami. Kafelek „Kamery” włączysz w kartach na Domu.": "O singură casetă arată camerele pe rând, le schimbi cu săgețile. Activează caseta „Camere video” în cardurile de pe Acasă.",
+    "Teraz: wszystkie kamery.": "Acum: toate camerele.",
+    "Wybierz kamery": "Alege camerele",
+    "Poprzednia kamera": "Camera anterioară",
+    "Następna kamera": "Camera următoare"
   },
   "demo": {
     "Sufit": "Plafonieră",

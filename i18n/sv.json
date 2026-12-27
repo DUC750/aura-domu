@@ -2032,7 +2032,13 @@
     "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Processor, minne, lagring, temperaturer och maskiner i ett kort på Hem. Aura visar bara värdena och startar eller stoppar aldrig något. Servrar från integrationerna Proxmox VE, System Monitor och Glances hittas automatiskt. Andra lägger du till genom att välja deras sensorer.",
     "Szerokość": "Bredd",
     "Szerokość: {n}": "Bredd: {n}",
-    "Szerokość w kolumnach: {n}": "Bredd i kolumner: {n}"
+    "Szerokość w kolumnach: {n}": "Bredd i kolumner: {n}",
+    "Kamery w kafelku na Domu": "Kameror i rutan på Hem",
+    "Jeden kafelek pokazuje kamery po kolei, zmieniasz je strzałkami. Kafelek „Kamery” włączysz w kartach na Domu.": "En ruta visar kamerorna en i taget och du byter med pilarna. Slå på rutan ”Kameror” bland korten på Hem.",
+    "Teraz: wszystkie kamery.": "Nu: alla kameror.",
+    "Wybierz kamery": "Välj kameror",
+    "Poprzednia kamera": "Föregående kamera",
+    "Następna kamera": "Nästa kamera"
   },
   "countries": {
     "Australia": "Australien",

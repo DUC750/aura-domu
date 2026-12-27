@@ -2067,7 +2067,13 @@
     "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Processzor, memória, tárhely, hőmérsékletek és gépek egyetlen kártyán az Otthon lapon. Az Aura csak megjeleníti az adatokat, semmit sem indít el vagy állít le. A Proxmox VE, a System Monitor és a Glances integráció szervereit magától megtalálja. Másokat az érzékelőik kiválasztásával adhatsz hozzá.",
     "Szerokość": "Szélesség",
     "Szerokość: {n}": "Szélesség: {n}",
-    "Szerokość w kolumnach: {n}": "Szélesség oszlopokban: {n}"
+    "Szerokość w kolumnach: {n}": "Szélesség oszlopokban: {n}",
+    "Kamery w kafelku na Domu": "Kamerák az Otthon lap csempéjén",
+    "Jeden kafelek pokazuje kamery po kolei, zmieniasz je strzałkami. Kafelek „Kamery” włączysz w kartach na Domu.": "Egy csempe egyenként mutatja a kamerákat, a nyilakkal válthatsz köztük. A „Kamerák” csempét az Otthon lap kártyáinál kapcsolhatod be.",
+    "Teraz: wszystkie kamery.": "Most: minden kamera.",
+    "Wybierz kamery": "Kamerák kiválasztása",
+    "Poprzednia kamera": "Előző kamera",
+    "Następna kamera": "Következő kamera"
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

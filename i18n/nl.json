@@ -2067,7 +2067,13 @@
     "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Processor, geheugen, opslag, temperaturen en machines in één kaart op Thuis. Aura toont alleen de waarden en start of stopt nooit iets. Servers uit de integraties Proxmox VE, System Monitor en Glances vindt Aura zelf. Andere voeg je toe door hun sensoren te kiezen.",
     "Szerokość": "Breedte",
     "Szerokość: {n}": "Breedte: {n}",
-    "Szerokość w kolumnach: {n}": "Breedte in kolommen: {n}"
+    "Szerokość w kolumnach: {n}": "Breedte in kolommen: {n}",
+    "Kamery w kafelku na Domu": "Camera’s in de tegel op Thuis",
+    "Jeden kafelek pokazuje kamery po kolei, zmieniasz je strzałkami. Kafelek „Kamery” włączysz w kartach na Domu.": "Eén tegel toont de camera’s een voor een, je wisselt met de pijlen. Zet de tegel “Camera's” aan bij de kaarten op Thuis.",
+    "Teraz: wszystkie kamery.": "Nu: alle camera’s.",
+    "Wybierz kamery": "Camera’s kiezen",
+    "Poprzednia kamera": "Vorige camera",
+    "Następna kamera": "Volgende camera"
   },
   "demo": {
     "Sufit": "Plafondlamp",

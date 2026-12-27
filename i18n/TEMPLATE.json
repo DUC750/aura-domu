@@ -21,6 +21,12 @@
     "NW"
   ],
   "strings": {
+    "Kamery w kafelku na Domu": "Cameras in the Home tile",
+    "Jeden kafelek pokazuje kamery po kolei, zmieniasz je strzałkami. Kafelek „Kamery” włączysz w kartach na Domu.": "One tile shows the cameras one at a time, you change them with arrows. Turn on the “Cameras” tile in the Home cards.",
+    "Teraz: wszystkie kamery.": "Now: all cameras.",
+    "Wybierz kamery": "Choose cameras",
+    "Poprzednia kamera": "Previous camera",
+    "Następna kamera": "Next camera",
     "Szerokość": "Width",
     "Szerokość: {n}": "Width: {n}",
     "Szerokość w kolumnach: {n}": "Width in columns: {n}",

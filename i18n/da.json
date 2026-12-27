@@ -2067,7 +2067,13 @@
     "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Processor, hukommelse, lagring, temperaturer og maskiner i ét kort på Hjem. Aura viser kun værdierne og starter eller stopper aldrig noget. Servere fra integrationerne Proxmox VE, System Monitor og Glances findes automatisk. Andre tilføjer du ved at vælge deres sensorer.",
     "Szerokość": "Bredde",
     "Szerokość: {n}": "Bredde: {n}",
-    "Szerokość w kolumnach: {n}": "Bredde i kolonner: {n}"
+    "Szerokość w kolumnach: {n}": "Bredde i kolonner: {n}",
+    "Kamery w kafelku na Domu": "Kameraer i feltet på Hjem",
+    "Jeden kafelek pokazuje kamery po kolei, zmieniasz je strzałkami. Kafelek „Kamery” włączysz w kartach na Domu.": "Ét felt viser kameraerne ét ad gangen, og du skifter med pilene. Slå feltet “Kameraer” til under kortene på Hjem.",
+    "Teraz: wszystkie kamery.": "Nu: alle kameraer.",
+    "Wybierz kamery": "Vælg kameraer",
+    "Poprzednia kamera": "Forrige kamera",
+    "Następna kamera": "Næste kamera"
   },
   "demo": {
     "Sufit": "Loftlys",

@@ -2067,7 +2067,13 @@
     "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "โปรเซสเซอร์ หน่วยความจำ พื้นที่จัดเก็บ อุณหภูมิ และเครื่องต่าง ๆ ในการ์ดเดียวบนหน้าบ้าน Aura แสดงค่าเท่านั้น ไม่เริ่มหรือหยุดสิ่งใด และค้นหาเซิร์ฟเวอร์จากการเชื่อมต่อ Proxmox VE, System Monitor และ Glances ได้เอง เพิ่มเซิร์ฟเวอร์อื่นได้โดยเลือกเซ็นเซอร์",
     "Szerokość": "ความกว้าง",
     "Szerokość: {n}": "ความกว้าง: {n}",
-    "Szerokość w kolumnach: {n}": "ความกว้างเป็นคอลัมน์: {n}"
+    "Szerokość w kolumnach: {n}": "ความกว้างเป็นคอลัมน์: {n}",
+    "Kamery w kafelku na Domu": "กล้องในการ์ดบนหน้าบ้าน",
+    "Jeden kafelek pokazuje kamery po kolei, zmieniasz je strzałkami. Kafelek „Kamery” włączysz w kartach na Domu.": "การ์ดเดียวแสดงกล้องทีละตัว เปลี่ยนด้วยลูกศร เปิดการ์ด “กล้อง” ได้ในส่วนการ์ดบนหน้าบ้าน",
+    "Teraz: wszystkie kamery.": "ตอนนี้: กล้องทั้งหมด",
+    "Wybierz kamery": "เลือกกล้อง",
+    "Poprzednia kamera": "กล้องก่อนหน้า",
+    "Następna kamera": "กล้องถัดไป"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

@@ -2067,7 +2067,13 @@
     "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Procesador, memoria, almacenamiento, temperaturas y máquinas en una sola tarjeta en Inicio. Aura solo muestra los datos, nunca inicia ni detiene nada. Encuentra sola los servidores de las integraciones Proxmox VE, System Monitor y Glances. Añade otros eligiendo sus sensores.",
     "Szerokość": "Ancho",
     "Szerokość: {n}": "Ancho: {n}",
-    "Szerokość w kolumnach: {n}": "Ancho en columnas: {n}"
+    "Szerokość w kolumnach: {n}": "Ancho en columnas: {n}",
+    "Kamery w kafelku na Domu": "Cámaras en la tarjeta de Inicio",
+    "Jeden kafelek pokazuje kamery po kolei, zmieniasz je strzałkami. Kafelek „Kamery” włączysz w kartach na Domu.": "Una sola tarjeta muestra las cámaras de una en una y las cambias con las flechas. Activa la tarjeta «Cámaras» en las tarjetas de Inicio.",
+    "Teraz: wszystkie kamery.": "Ahora: todas las cámaras.",
+    "Wybierz kamery": "Elegir cámaras",
+    "Poprzednia kamera": "Cámara anterior",
+    "Następna kamera": "Cámara siguiente"
   },
   "demo": {
     "Sufit": "Luz del techo",

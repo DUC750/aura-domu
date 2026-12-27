@@ -2071,7 +2071,13 @@
     "Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.": "Procesor, paměť, disky, teploty a stroje v jedné kartě na Domově. Aura hodnoty jen zobrazuje, nic nespouští ani nezastavuje. Servery z integrací Proxmox VE, System Monitor a Glances najde sama. Ostatní přidáte výběrem jejich senzorů.",
     "Szerokość": "Šířka",
     "Szerokość: {n}": "Šířka: {n}",
-    "Szerokość w kolumnach: {n}": "Šířka ve sloupcích: {n}"
+    "Szerokość w kolumnach: {n}": "Šířka ve sloupcích: {n}",
+    "Kamery w kafelku na Domu": "Kamery v dlaždici na Domově",
+    "Jeden kafelek pokazuje kamery po kolei, zmieniasz je strzałkami. Kafelek „Kamery” włączysz w kartach na Domu.": "Jedna dlaždice ukazuje kamery postupně, přepínáte je šipkami. Dlaždici „Kamery“ zapnete v kartách na Domově.",
+    "Teraz: wszystkie kamery.": "Nyní: všechny kamery.",
+    "Wybierz kamery": "Vybrat kamery",
+    "Poprzednia kamera": "Předchozí kamera",
+    "Następna kamera": "Další kamera"
   },
   "demo": {
     "Sufit": "Stropní světlo",
