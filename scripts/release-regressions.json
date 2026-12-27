@@ -1010,6 +1010,7 @@
     "Wycisz kamerę",
     "Diagram przepływu energii",
     "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.",
+    "Aura dolicza też źródła z panelu Energia HA. Jeśli to samo urządzenie jest tu dwa razy, usuń je z jednego z tych miejsc.",
     "To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama."
   ]
 }

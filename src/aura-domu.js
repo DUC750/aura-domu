@@ -2481,6 +2481,7 @@ const EN = {
   'Usuń: {n}':'Remove: {n}',
   'Odwróć kierunek: {n}':'Flip direction: {n}',
   'z panelu Energia HA':'from the HA Energy dashboard',
+  'Aura dolicza też źródła z panelu Energia HA. Jeśli to samo urządzenie jest tu dwa razy, usuń je z jednego z tych miejsc.':'Aura also adds the sources from the HA Energy dashboard. If the same device is here twice, remove it from one of the two places.',
   'Wybierz czujnik':'Choose a sensor',
   'Brak pasujących czujników':'No matching sensors',
   'Wybierz czujniki mocy, gdy panel Energia w HA ich nie ma. Możesz dodać kilka instalacji PV i magazynów. Zapis: Twoje konto HA.':'Choose power sensors when the HA Energy dashboard doesn’t have them. You can add several solar systems and batteries. Saved to your HA account.',
@@ -15428,10 +15429,12 @@ class AuraDomu extends HTMLElement {
     // wycofane PV (#25): bez czujnika mocy, a jego licznik energii już nie istnieje w HA (zostaje tylko dla historii w panelu Energia)
     // (tylko gdy inne źródło PV ma czujnik mocy; samo PV bez czujnika dalej znaczy „brak pełnych danych”)
     const retired = x => !x.power && x.stat && !this._hass?.states?.[x.stat] && src.solar.some(y=>y.power);
-    const solarSources = src.solar.filter(x=>!retired(x));
+    // ten sam czujnik w kilku źródłach (np. wybrany w Ustawieniach i w drugim wpisie panelu Energia) liczy się raz
+    const once = list => { const seen = new Set(); return list.filter(({power:p})=>{ const k = p?.from ? `${p.from}|${p.to}` : p?.rate; if (!k) return true; if (seen.has(k)) return false; seen.add(k); return true; }); };
+    const solarSources = once(src.solar.filter(x=>!retired(x)));
     const solarAll = solarSources.map(x=>this.powerOf(x.power)), solar = total(solarAll);
     const batteries = src.battery.map(b=>{ const soc = this.row(b.soc); return {power:this.powerOf(b.power),soc:available(soc) && Number.isFinite(Number(soc.state)) ? Number(soc.state) : null,capacity:b.capacity ?? (Number(this.row(b.capEntity)?.state) > 0 ? Number(this.row(b.capEntity).state) : null),name:soc ? this.labelFor(soc) : ''}; });
-    const battery = total(batteries.map(b=>b.power));
+    const battery = total(once(src.battery).map(b=>this.powerOf(b.power)));
     let home = src.home?.power ? this.powerOf(src.home.power) : undefined;
     if (home === undefined && grid != null && !batteries.some(b=>b.power == null)) {
       if (!solarAll.some(v=>v == null)) home = grid + (solar || 0) + (battery || 0);
@@ -19870,15 +19873,18 @@ class AuraDomu extends HTMLElement {
     // osobne czujniki (pobór/oddawanie, ładowanie/rozładowanie) tylko, gdy są w użyciu albo po stuknięciu przycisku
     const splitUsed = SPLIT_POWER_KEYS.some(k=>strList(E[k]).length || fromHA[k].some(Boolean)), splitOpen = splitUsed || Boolean(this.energySplit);
     const energyRows = ENERGY_ORDER.map(key=>[key,ENERGY_KEYS[key]]).filter(([,def])=>!def.split || splitOpen).map(([key,def])=>{
-      const own = strList(E[key]), list = own.length ? own : fromHA[key].filter(Boolean);
+      const own = strList(E[key]);
+      // własny czujnik zastępuje źródło o tym samym numerze; dalsze źródła z panelu Energia HA nadal się liczą, więc też je widać
+      const more = own.length && ['grid_power','solar_power','battery_power'].includes(key) ? [...new Set(fromHA[key].slice(own.length).filter(id=>id && !own.includes(id)))] : [];
+      const list = own.length ? [...own,...more] : fromHA[key].filter(Boolean);
       const items = list.map(id=>{
         const r = this.row(id), name = escapeHTML(r ? this.labelFor(r) : id), val = !available(r) ? T('Brak odczytu') : def.soc ? `${format(r.state)}%` : def.kwh ? this.meterText(r) : def.noflip ? fmtW(this.watts(id)) : fmtW(this.powerOf({rate:id,inv:!def.split && flipped.has(id)}));
-        return `<span class="energy-pick"><span>${name}<small>${escapeHTML(val)}${own.length || detected.has(id) ? '' : ` · ${escapeHTML(T(def.kwh ? 'automatycznie' : 'z panelu Energia HA'))}`}</small></span>${def.soc || def.kwh || def.split || def.noflip ? '' : `<button class="round" data-act="energy-flip" data-id="${escapeHTML(id)}" aria-pressed="${flipped.has(id)}" aria-label="${escapeHTML(T('Odwróć kierunek: {n}',{n:r ? this.labelFor(r) : id}))}">⇅</button>`}${own.length ? `<button class="round" data-act="energy-del" data-key="${key}" data-id="${escapeHTML(id)}" aria-label="${escapeHTML(T('Usuń: {n}',{n:r ? this.labelFor(r) : id}))}">×</button>` : ''}</span>`;
+        return `<span class="energy-pick"><span>${name}<small>${escapeHTML(val)}${own.includes(id) || !own.length && detected.has(id) ? '' : ` · ${escapeHTML(T(def.kwh ? 'automatycznie' : 'z panelu Energia HA'))}`}</small></span>${def.soc || def.kwh || def.split || def.noflip ? '' : `<button class="round" data-act="energy-flip" data-id="${escapeHTML(id)}" aria-pressed="${flipped.has(id)}" aria-label="${escapeHTML(T('Odwróć kierunek: {n}',{n:r ? this.labelFor(r) : id}))}">⇅</button>`}${own.includes(id) ? `<button class="round" data-act="energy-del" data-key="${key}" data-id="${escapeHTML(id)}" aria-label="${escapeHTML(T('Usuń: {n}',{n:r ? this.labelFor(r) : id}))}">×</button>` : ''}</span>`;
       }).join('');
       const sum = def.kwh ? this.usageEnergy() : null;
       // zużycie domu wskazane na czujnik sieci: przy panelach albo magazynie to dwie różne liczby
       const gridTwin = key === 'home_power' && (src.solar.length || src.battery.length) && list.some(id=>src.grid.some(g=>[g.power?.rate,g.power?.from,g.power?.to].includes(id)));
-      const note = gridTwin ? `<small class="warn">${escapeHTML(T('To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.'))}</small>` : def.kwh ? `<small>${escapeHTML(sum ? `${T('Razem')}: ${[format(sum.kwh,'kWh'),sum.label].filter(Boolean).join(' · ')}${sum.skipped ? ` · ${T('pominięte (inny okres albo podwójne liczenie): {n}',{n:sum.skipped})}` : ''}` : own.length ? T('Brak odczytu') : T('Bez wyboru Aura szuka liczników miesięcznych (np. z taryfami) i je sumuje.'))}</small>` : def.note ? `<small>${escapeHTML(T(def.note))}</small>` : '';
+      const note = more.length ? `<small>${escapeHTML(T('Aura dolicza też źródła z panelu Energia HA. Jeśli to samo urządzenie jest tu dwa razy, usuń je z jednego z tych miejsc.'))}</small>` : gridTwin ? `<small class="warn">${escapeHTML(T('To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.'))}</small>` : def.kwh ? `<small>${escapeHTML(sum ? `${T('Razem')}: ${[format(sum.kwh,'kWh'),sum.label].filter(Boolean).join(' · ')}${sum.skipped ? ` · ${T('pominięte (inny okres albo podwójne liczenie): {n}',{n:sum.skipped})}` : ''}` : own.length ? T('Brak odczytu') : T('Bez wyboru Aura szuka liczników miesięcznych (np. z taryfami) i je sumuje.'))}</small>` : def.note ? `<small>${escapeHTML(T(def.note))}</small>` : '';
       return `<div class="energy-key">${icon(def.glyph)}<div><b>${escapeHTML(T(def.label))}</b>${items || `<small>—</small>`}${note}</div>${def.multi || own.length < def.max ? `<button class="mini" data-act="energy-add" data-key="${key}" aria-haspopup="dialog">${def.multi && own.length ? T('Edytuj') : `+ ${T('Dodaj')}`}</button>` : ''}</div>`;
     }).join('');
     const rateOptions = this.rateOptionsHTML();

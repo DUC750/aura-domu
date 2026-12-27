@@ -1810,6 +1810,7 @@
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Vyberte priemerný výkon alebo predpoveď z HA (W, kW, MW). Pri posunutých intervaloch vyberte snímač konca intervalu.",
     "Odbiorniki na diagramie": "Spotrebiče v diagrame",
     "Diagram przepływu energii": "Diagram toku energie",
+    "Aura dolicza też źródła z panelu Energia HA. Jeśli to samo urządzenie jest tu dwa razy, usuń je z jednego z tych miejsc.": "Aura pripočítava aj zdroje z panela Energia v HA. Ak je tu rovnaké zariadenie dvakrát, odstráňte ho z jedného z týchto miest.",
     "To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.": "Je to rovnaký senzor ako pre sieť. S panelmi alebo batériou je potom spotreba domu nesprávna. Odstráňte ho a Aura ju vypočíta sama.",
     "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "Kresba pod hlavičkou karty Energia. Rovnaké hodnoty sú na dlaždiciach.",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Snímače výkonu zariadení, napríklad vykurovacej tyče z FV, ako samostatné vetvy domu. Do diagramu sa zmestia 4, ďalšie sú len ako dlaždice.",

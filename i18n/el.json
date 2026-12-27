@@ -1806,6 +1806,7 @@
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Επιλέξτε μέση ισχύ ή πρόβλεψη από το HA (W, kW, MW). Για μετατοπισμένα διαστήματα επιλέξτε αισθητήρα λήξης διαστήματος.",
     "Odbiorniki na diagramie": "Καταναλωτές στο διάγραμμα",
     "Diagram przepływu energii": "Διάγραμμα ροής ενέργειας",
+    "Aura dolicza też źródła z panelu Energia HA. Jeśli to samo urządzenie jest tu dwa razy, usuń je z jednego z tych miejsc.": "Το Aura προσθέτει και τις πηγές από τον πίνακα Ενέργειας του HA. Αν η ίδια συσκευή υπάρχει εδώ δύο φορές, αφαιρέστε την από το ένα σημείο.",
     "To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.": "Είναι ο ίδιος αισθητήρας με του δικτύου. Με φωτοβολταϊκά ή μπαταρία η κατανάλωση του σπιτιού είναι τότε λανθασμένη. Αφαιρέστε τον και το Aura θα την υπολογίσει μόνο του.",
     "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "Το σχέδιο κάτω από την κεφαλίδα της καρτέλας Ενέργεια. Οι ίδιες τιμές υπάρχουν στα πλακίδια.",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Αισθητήρες ισχύος συσκευών, για παράδειγμα θερμαντική αντίσταση φωτοβολταϊκών, ως ξεχωριστοί κλάδοι του σπιτιού. Στο διάγραμμα χωρούν 4, οι υπόλοιποι εμφανίζονται μόνο ως πλακίδια.",

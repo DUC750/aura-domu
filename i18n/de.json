@@ -1806,6 +1806,7 @@
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "Wähle die mittlere Leistung oder eine Prognose aus HA (W, kW, MW). Bei versetzten Intervallen wähle einen Sensor für das Intervallende.",
     "Odbiorniki na diagramie": "Verbraucher im Diagramm",
     "Diagram przepływu energii": "Energieflussdiagramm",
+    "Aura dolicza też źródła z panelu Energia HA. Jeśli to samo urządzenie jest tu dwa razy, usuń je z jednego z tych miejsc.": "Aura zählt auch die Quellen aus dem HA-Energie-Dashboard mit. Steht dasselbe Gerät hier doppelt, entferne es an einer der beiden Stellen.",
     "To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.": "Das ist derselbe Sensor wie beim Netz. Mit Solaranlage oder Speicher stimmt der Hausverbrauch dann nicht. Entferne ihn, dann berechnet Aura ihn selbst.",
     "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "Die Zeichnung unter der Kopfzeile des Reiters Energie. Dieselben Werte stehen auf den Kacheln.",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Leistungssensoren von Geräten, zum Beispiel ein PV-Heizstab, als eigene Zweige des Hauses. Im Diagramm haben 4 Platz, weitere erscheinen nur als Kacheln.",

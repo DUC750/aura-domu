@@ -1806,6 +1806,7 @@
     "Wybierz średnią moc lub prognozę z HA (W, kW, MW). Dla przesuniętych okresów wybierz czujnik końca okresu.": "เลือกกำลังไฟเฉลี่ยหรือค่าคาดการณ์จาก HA (W, kW, MW) หากช่วงเวลาเริ่มไม่ตรงรอบ ให้เลือกเซ็นเซอร์เวลาสิ้นสุดช่วง",
     "Odbiorniki na diagramie": "เครื่องใช้ไฟฟ้าในแผนภาพ",
     "Diagram przepływu energii": "แผนภาพการไหลของพลังงาน",
+    "Aura dolicza też źródła z panelu Energia HA. Jeśli to samo urządzenie jest tu dwa razy, usuń je z jednego z tych miejsc.": "Aura รวมแหล่งพลังงานจากแดชบอร์ดพลังงานของ HA ด้วย หากอุปกรณ์เดียวกันปรากฏที่นี่สองครั้ง ให้ลบออกจากที่ใดที่หนึ่ง",
     "To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.": "นี่คือเซ็นเซอร์เดียวกับของโครงข่ายไฟฟ้า หากมีแผงโซลาร์หรือแบตเตอรี่ ค่าการใช้ไฟของบ้านจะผิด ลบออกแล้ว Aura จะคำนวณให้เอง",
     "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "ภาพวาดใต้ส่วนหัวของแท็บพลังงาน ค่าเดียวกันแสดงอยู่บนการ์ด",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "เซ็นเซอร์กำลังไฟของอุปกรณ์ เช่น ฮีตเตอร์จากโซลาร์เซลล์ แสดงเป็นสาขาแยกของบ้าน แผนภาพแสดงได้ 4 รายการ ที่เหลือแสดงเป็นไทล์เท่านั้น",
