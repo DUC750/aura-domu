@@ -14691,7 +14691,8 @@ class AuraDomu extends HTMLElement {
       if (!out.home?.power && nowId && (out.grid.length || out.solar.length || out.battery.length)) { out.home = {...out.home,power:{rate:nowId}}; out.homeFrom = 'power'; }
       // czujniki liczące odwrotnie (np. Huawei EMMA: plus = ładowanie): `energy_page.invert` i przycisk ⇅ w Ustawieniach
       const flip = new Set([...ids(this.config?.energy_page?.invert),...ids(this.prefs().energy.invert)]);
-      for (const p of [...out.grid,...out.solar,...out.battery,out.home].map(x=>x?.power)) if (p?.rate && flip.has(p.rate) && out.homeFrom !== 'power') { p.inv = !p.inv; }
+      // zużycie domu z `power_entity` zostaje bez zmian, pozostałe źródła odwracamy zawsze
+      for (const p of [...out.grid,...out.solar,...out.battery,out.homeFrom === 'power' ? null : out.home].map(x=>x?.power)) if (p?.rate && flip.has(p.rate)) { p.inv = !p.inv; }
       return out.grid.length || out.solar.length || out.battery.length || out.home || out.selectedPower ? out : null;
     });
   }
