@@ -2096,7 +2096,8 @@
     "Po tym czasie bez dotyku Aura wraca na Dom, także z innego pulpitu otwartego skrótem z menu Aury. Nie przerywa kamery, alarmu ani niezapisanych zmian.": "Tras este tiempo sin tocar la pantalla, Aura vuelve a Inicio, también desde otro panel abierto con un acceso directo del menú de Aura. No interrumpe una cámara, una alarma ni cambios sin guardar.",
     "Miejsce w menu": "Lugar en el menú",
     "Na końcu": "Al final",
-    "Skrót stoi zaraz za wybraną zakładką.": "El acceso directo va justo después de la pestaña elegida."
+    "Skrót stoi zaraz za wybraną zakładką.": "El acceso directo va justo después de la pestaña elegida.",
+    "Wersja Aury": "Versión de Aura"
   },
   "demo": {
     "Sufit": "Luz del techo",

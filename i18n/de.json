@@ -2096,7 +2096,8 @@
     "Po tym czasie bez dotyku Aura wraca na Dom, także z innego pulpitu otwartego skrótem z menu Aury. Nie przerywa kamery, alarmu ani niezapisanych zmian.": "Nach dieser Zeit ohne Berührung kehrt Aura zu „Zuhause“ zurück, auch von einem anderen Dashboard, das über eine Verknüpfung im Aura-Menü geöffnet wurde. Kamera, Alarm und nicht gespeicherte Änderungen werden nicht unterbrochen.",
     "Miejsce w menu": "Platz im Menü",
     "Na końcu": "Am Ende",
-    "Skrót stoi zaraz za wybraną zakładką.": "Die Verknüpfung steht direkt hinter dem gewählten Reiter."
+    "Skrót stoi zaraz za wybraną zakładką.": "Die Verknüpfung steht direkt hinter dem gewählten Reiter.",
+    "Wersja Aury": "Aura-Version"
   },
   "demo": {
     "Sufit": "Deckenlicht",

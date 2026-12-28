@@ -810,6 +810,12 @@
     ],
     "0.24.0 voice answer without sound and deleted assistant": [
       "orb-assist-289.test.mjs"
+    ],
+    "0.25.0 return to Home, place of a menu shortcut, Aura version in Settings": [
+      "idle-return.test.mjs"
+    ],
+    "0.25.0 server temperatures without voltages (445)": [
+      "server-card.test.mjs"
     ]
   },
   "translationKeys": [

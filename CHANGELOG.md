@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.25.0
+
+- **Return to Home:** a wall tablet can go back to Home by itself after 1, 2, 5 or 10 minutes without a touch. It also comes back from another Home Assistant page, such as Music Assistant, when you opened it with a shortcut in the Aura menu. It does not interrupt an alarm, a camera, typing or unsaved changes. Off by default, chosen on each device in Settings → Screen saver and animations.
+- **Place of a shortcut:** choose which menu tab your shortcut stands behind. Before, shortcuts were always at the end.
+- **Server card:** voltages and sensors that are not connected no longer appear as temperatures, and the tile shows the processor temperature. Sensors you chose yourself stay as they are.
+- **Aura version in Settings:** the Home Assistant tile now shows which version of Aura your browser really uses. This helps when an old copy stays after an update.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.24.0
 
 - **Copy your own tab:** in Settings → Menu tabs, a new button next to your own tab makes a copy with its own layout. The copy opens ready for changes and controls the same devices.

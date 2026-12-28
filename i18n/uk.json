@@ -2100,7 +2100,8 @@
     "Po tym czasie bez dotyku Aura wraca na Dom, także z innego pulpitu otwartego skrótem z menu Aury. Nie przerywa kamery, alarmu ani niezapisanych zmian.": "Після цього часу без дотику Aura повертається на вкладку «Дім», також з іншої панелі, відкритої ярликом з меню Aura. Камера, тривога та незбережені зміни не перериваються.",
     "Miejsce w menu": "Місце в меню",
     "Na końcu": "У кінці",
-    "Skrót stoi zaraz za wybraną zakładką.": "Ярлик стоїть одразу після вибраної вкладки."
+    "Skrót stoi zaraz za wybraną zakładką.": "Ярлик стоїть одразу після вибраної вкладки.",
+    "Wersja Aury": "Версія Aura"
   },
   "demo": {
     "Sufit": "Стельове світло",

@@ -2096,7 +2096,8 @@
     "Po tym czasie bez dotyku Aura wraca na Dom, także z innego pulpitu otwartego skrótem z menu Aury. Nie przerywa kamery, alarmu ani niezapisanych zmian.": "Ennyi idő érintés nélkül, és az Aura visszatér az Otthon lapra, akkor is, ha egy másik irányítópultot nyitott meg az Aura menüjének parancsikonjával. A kamerát, a riasztást és a nem mentett módosításokat nem szakítja meg.",
     "Miejsce w menu": "Hely a menüben",
     "Na końcu": "A végén",
-    "Skrót stoi zaraz za wybraną zakładką.": "A parancsikon közvetlenül a kiválasztott lap után áll."
+    "Skrót stoi zaraz za wybraną zakładką.": "A parancsikon közvetlenül a kiválasztott lap után áll.",
+    "Wersja Aury": "Aura-verzió"
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

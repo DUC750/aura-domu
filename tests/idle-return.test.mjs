@@ -1,6 +1,7 @@
 // Back to Home after a while without a touch, and the place of a shortcut in the menu
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {loadCard} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
@@ -74,4 +75,10 @@ test('return from another page: apps are recognised under each address, settings
   for (const p of ['/app/abc_music_assistant', '/hassio/ingress/abc_music_assistant', '/abc_music_assistant/x']) { assert.equal(root(p), 'abc_music_assistant'); assert.equal(never(p), false, p); }
   assert.notEqual(root('/app/one'), root('/app/two'));
   for (const p of ['/config/devices', '/hassio/dashboard', '/developer-tools/state', '/profile', '/app/core_ssh', '/app/core_configurator']) assert.equal(never(p), true, p);
+});
+
+test('Settings show the version of the Aura file itself', () => {
+  const {run} = card(), src = readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  assert.equal(run('AURA_VERSION'), src.match(/· v(\d+\.\d+\.\d+)/)[1]);
+  assert.match(src, /row\('Wersja Aury',AURA_VERSION\)/);
 });

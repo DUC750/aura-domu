@@ -2096,7 +2096,8 @@
     "Po tym czasie bez dotyku Aura wraca na Dom, także z innego pulpitu otwartego skrótem z menu Aury. Nie przerywa kamery, alarmu ani niezapisanych zmian.": "Dopo questo tempo senza tocchi Aura torna a Casa, anche da un’altra dashboard aperta con una scorciatoia del menu di Aura. Non interrompe una telecamera, un allarme o modifiche non salvate.",
     "Miejsce w menu": "Posizione nel menu",
     "Na końcu": "Alla fine",
-    "Skrót stoi zaraz za wybraną zakładką.": "La scorciatoia si trova subito dopo la scheda scelta."
+    "Skrót stoi zaraz za wybraną zakładką.": "La scorciatoia si trova subito dopo la scheda scelta.",
+    "Wersja Aury": "Versione di Aura"
   },
   "demo": {
     "Sufit": "Plafoniera",
