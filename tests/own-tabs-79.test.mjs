@@ -260,3 +260,40 @@ test('own tabs from the bundle45 test build (ui.own_tabs) are moved over, and de
   b.gotPrefs('user', pair.remote);
   assert.deepEqual(Object.keys(plain(b.ownTabs())), ['own1']);
 });
+
+test('#383 duplicate is independent after reload, keeps special tiles and opens Customise',()=>{
+  const c = card(), id = 't'+'1'.repeat(32);
+  const original = {name:'Kitchen',icon:'tree',hero:'rooms',hero_text_mode:'custom',hero_text:'Garden',
+    tiles:{add:['sensor.soil'],special:{[id]:{type:'parcels',options:{entities:['sensor.parcel']}}},
+      order:['sep:s1','tile:'+id,'ent:sensor.soil'],sep:[{id:'s1',name:'Group'}]}};
+  c.setPrefs(q=>{q.own.own1=original;});
+  let page;
+  c.navigate = key=>{page=key;};
+  c.setHTML = ()=>{};
+  c.$ = sel=>sel === '.aura-dialog' ? {showModal(){},close(){}} : sel === '.own-tab-name' ? {value:'Office'} : null;
+  c.click({target:{closest:()=>({dataset:{act:'own-tab-copy',val:'own1'}})}});
+  assert.equal(c.ownTabs().own2,undefined);
+  c.editorAction('ed-owntab-save');
+  assert.equal(page,'own2');
+  assert.equal(c.tabEdit,'own2');
+  const b = card();
+  b.gotPrefs('user',plain(c.ensureStore().user));
+  const {own1,own2} = b.ownTabs();
+  assert.deepEqual(plain(own2),{...plain(own1),name:'Office'});
+  assert.equal(own2.tiles.special[id].options.entities[0],'sensor.parcel');
+  own2.tiles.special[id].options.entities.pop();
+  assert.equal(own1.tiles.special[id].options.entities.length,1);
+  b.ownSave(q=>{delete q.own.own2;});
+  assert.ok(b.ownTabs().own1);
+});
+
+test('#383 duplicate cannot overwrite a slot taken while the editor is open',()=>{
+  const c = card();
+  addTab(c,'own1',{icon:'tree'});
+  c.setHTML = ()=>{};
+  c.$ = sel=>sel === '.aura-dialog' ? {showModal(){}} : null;
+  c.click({target:{closest:()=>({dataset:{act:'own-tab-copy',val:'own1'}})}});
+  addTab(c,'own2',{icon:'star',name:'Taken'});
+  c.editorAction('ed-owntab-save');
+  assert.equal(c.ownTabs().own2.name,'Taken');
+});

@@ -1428,6 +1428,8 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .f1-row{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;border-radius:15px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs);position:relative}
 .f1-row svg{width:18px;height:18px;color:var(--muted);flex:none}
 .f1-row > div{flex:1;min-width:0}
+.tab-toggles .f1-row:has([data-act="own-tab-copy"]){flex-wrap:wrap}
+.tab-toggles .f1-row:has([data-act="own-tab-copy"])>div{min-width:90px;overflow-wrap:anywhere}
 .f1-row b{display:block;font-size:13px;font-weight:550}
 .f1-row small{display:block;color:var(--muted);font-size:11.5px}
 .f1-row .t{text-align:right;font-variant-numeric:tabular-nums;font-weight:550;font-size:13px}
@@ -9393,8 +9395,14 @@ class AuraDomu extends HTMLElement {
       if (act === 'ed-owntab-save') {
         keep();
         const key = ed.key, n = ed.name, isNew = !this.ownTabs()[key];
+        const copy = ed.duplicate;
+        if (copy && (!isNew || copy.account !== this.localKey() || copy.shared !== Boolean(this.sharedArea('customTabs')) ||
+            JSON.stringify(this.ownTabs()[copy.source]) !== JSON.stringify(copy.snapshot))) {
+          this.toast(T('Kafelek lub zakładka zmieniły się. Otwórz edytor ponownie.'));
+          return;
+        }
         if (!this.ownSave(q=>{
-          const t = {...q.own[key],icon:ed.icon || 'spark',hero:ed.hero || 'rooms'};
+          const t = {...(copy ? structuredClone(copy.snapshot) : q.own[key]),icon:ed.icon || 'spark',hero:ed.hero || 'rooms'};
           if (isNew && this.sharedArea('customTabs')) t.hidden = false;
           if (n) t.name = n; else delete t.name;
           if (ed.heroDark === 'asis') t.hero_dark = 'asis'; else delete t.hero_dark;
@@ -9605,7 +9613,7 @@ class AuraDomu extends HTMLElement {
       const textMode = ed.heroTextMode || 'auto';
       const textInput = dlg.open && this.$('.own-hero-text');
       const textFocused = textInput && this.shadowRoot.activeElement === textInput;
-      this.setHTML('.aura-dialog',`<h2>${escapeHTML(T(isNew ? 'Nowa zakładka' : 'Własna zakładka'))}</h2><p class="ed-sub">${escapeHTML(T('Nazwa i ikona w menu'))}</p>
+      this.setHTML('.aura-dialog',`<h2>${escapeHTML(T(ed.duplicate ? 'Duplikuj' : isNew ? 'Nowa zakładka' : 'Własna zakładka'))}</h2><p class="ed-sub">${escapeHTML(T(ed.duplicate ? 'Kopia ma własny układ i steruje tymi samymi encjami w Home Assistant.' : 'Nazwa i ikona w menu'))}</p>
         <form class="tab-name-form"><input class="ed-input own-tab-name" maxlength="24" value="${escapeHTML(ed.name ?? saved?.name ?? '')}" placeholder="${escapeHTML(T('Np. Ogród'))}" autocomplete="off" aria-label="${escapeHTML(T('Nazwa zakładki'))}"></form>
         ${iconPickerHTML}
         <p class="note-line">${escapeHTML(T('Obrazek na górze'))}</p><div class="modes own-heroes">${heroes}</div>
@@ -20431,6 +20439,7 @@ class AuraDomu extends HTMLElement {
       const own = OWN_TABS.includes(key), shown = this.tabLabel(key), renamed = !own && shown !== T(name);
       const avail = this.tabAvailable(key), on = avail && !hidden.includes(key);
       return `<div class="f1-row${on ? '' : ' done'}">${own ? ownIcon(ownTabs[key].icon) : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[{rooms:'rooms',climate:'thermo',heating:'fire',covers:'blinds',media:'film',weather:'weather',calendar:'calendar',energy:'bolt',security:'shield',persons:'person',bins:'bin',f1:'flag',football:'ball'}[key]]}"/></svg>`}<div><b>${escapeHTML(shown)}</b><small>${escapeHTML([(renamed || own) && T(name),T(avail ? (on ? key === 'bins' && this.binsInCalendar() ? 'w zakładce Kalendarz' : 'widoczna w menu' : 'ukryta') : 'brak danych w Home Assistant')].filter(Boolean).join(' · '))}</small></div><button class="round" data-act="${own ? 'own-tab-edit' : 'tab-rename'}" data-val="${key}" ${own && !canEditOwn ? 'disabled' : ''} aria-haspopup="dialog" aria-label="${escapeHTML(T(own ? 'Edytuj: {n}' : 'Zmień nazwę: {n}',{n:shown}))}" title="${escapeHTML(T(own ? 'Nazwa, ikona, usuń' : 'Zmień nazwę'))}">${icon('tune')}</button>
+        ${own && canEditOwn ? `<button class="round" data-act="own-tab-copy" data-val="${key}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Duplikuj')+' · '+shown)}" title="${escapeHTML(T('Duplikuj'))}" ${ownFree.length ? '' : 'disabled'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></svg></button>` : ''}
         <button class="round" data-act="tab-up" data-val="${key}" aria-label="${escapeHTML(T('Przesuń wyżej: {n}',{n:T(name)}))}" ${i === 0 || own && !canEditOwn ? 'disabled' : ''}>▲</button><button class="round" data-act="tab-down" data-val="${key}" aria-label="${escapeHTML(T('Przesuń niżej: {n}',{n:T(name)}))}" ${i === order.length - 1 || own && !canEditOwn ? 'disabled' : ''}>▼</button>
         <button class="toggle" data-act="tab-toggle" data-tab="${key}" aria-pressed="${on}" aria-label="${T(on ? 'Ukryj zakładkę {n}' : 'Pokaż zakładkę {n}',{n:escapeHTML(T(name))})}" ${!avail || own && !canEditOwn ? 'disabled' : ''}>${icon('power')}</button></div>`;
     }).join('');
@@ -20442,7 +20451,7 @@ class AuraDomu extends HTMLElement {
       <button class="round" data-act="menu-link-del" data-val="${i}" aria-label="${escapeHTML(T('Usuń: {n}',{n:item.name}))}">×</button>` : ''}</div>`).join('');
     const tabs = `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Zakładki w menu')}</span><div class="card-body"><p class="note-line">${T(this.sharedArea('navigation') ? 'Ustawia administrator pulpitu' : 'Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.')}</p><div class="tab-toggles">${toggles}</div>
       <div class="ui-pref own-tab-pref"><p>${escapeHTML(T('Własne zakładki'))}</p><p class="note-line">${escapeHTML(T(this.sharedArea('customTabs') ? canEditOwn ? 'Podgląd tylko w tej sesji. Użyj zwykłych ustawień.' : 'Ustawia administrator pulpitu' :
-        'Pusta zakładka z własną nazwą i ikoną. Kafelki dodasz kołem zębatym na tej zakładce. Zapis: Twoje konto HA. Najwyżej {n}.',{n:OWN_TABS.length}))}</p><div class="device-actions"><button class="mini" data-act="own-tab-new" aria-haspopup="dialog" ${canEditOwn && ownFree.length ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj zakładkę'))}</button></div></div>
+        'Pusta zakładka z własną nazwą i ikoną. Kafelki dodasz kołem zębatym na tej zakładce. Zapis: Twoje konto HA. Najwyżej {n}.',{n:OWN_TABS.length}))}</p>${canEditOwn && !ownFree.length ? `<p class="note-line">${escapeHTML(T('Brak wolnych miejsc na kopię zakładki.'))}</p>` : ''}<div class="device-actions"><button class="mini" data-act="own-tab-new" aria-haspopup="dialog" ${canEditOwn && ownFree.length ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj zakładkę'))}</button></div></div>
       <div class="ui-pref own-tab-pref"><p>${escapeHTML(T('Skróty do innych pulpitów HA'))}</p><p class="note-line">${escapeHTML(T('Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.'))}</p>${linkRows ? `<div class="card-list">${linkRows}</div>` : ''}<div class="device-actions"><button class="mini" data-act="menu-link-new" aria-haspopup="dialog" ${menuLinks.length < MENU_LINK_MAX ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj skrót'))}</button></div></div></div></article>`;
     const homeList = this.homeCards(), noCovers = !this.coverSummary(), noBins = !this.tabAvailable('bins');
     const homeRows = homeList.map(({key,on},i)=>{
@@ -22211,9 +22220,12 @@ class AuraDomu extends HTMLElement {
       return;
     }
     if (act === 'own-tab-new') { const key = OWN_TABS.find(k=>!this.ownTabs()[k]); if (key && this.canEditOwnTabs()) this.openEditor({type:'owntab',key,icon:'spark',hero:'rooms'}); return; }
-    if (act === 'own-tab-edit' && this.canEditOwnTabs() && this.ownTabs()[button.dataset.val]) {
-      const t = this.ownTabs()[button.dataset.val];
-      this.openEditor({type:'owntab',key:button.dataset.val,icon:t.icon,hero:t.hero || 'none',name:t.name || '',heroDark:t.hero_dark === 'asis' ? 'asis' : 'blend',heroTextMode:t.hero_text_mode,heroText:t.hero_text});
+    if (['own-tab-edit','own-tab-copy'].includes(act) && this.canEditOwnTabs()) {
+      const tabs = this.ownTabs(), source = button.dataset.val, t = tabs[source], copy = act === 'own-tab-copy';
+      const key = copy ? OWN_TABS.find(k=>!tabs[k]) : source;
+      if (!key || !OWN_TABS.includes(source) || !t) return;
+      const duplicate = copy ? {source,account:this.localKey(),shared:Boolean(this.sharedArea('customTabs')),snapshot:structuredClone(t)} : null;
+      this.openEditor({type:'owntab',key,duplicate,icon:t.icon,hero:t.hero || 'none',name:copy ? '' : t.name || '',heroDark:t.hero_dark === 'asis' ? 'asis' : 'blend',heroTextMode:t.hero_text_mode,heroText:t.hero_text});
       return;
     }
     if (act === 'header-mode' || act === 'screen-scale') {
