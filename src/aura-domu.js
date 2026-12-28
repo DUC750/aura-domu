@@ -9274,7 +9274,7 @@ class AuraDomu extends HTMLElement {
   // Every step waits for the player, so a slow one gets fewer, larger steps; a newer choice takes over from here
   async playerVolume(id,cmd,target,member) {
     if (!Number.isFinite(target)) return;
-    const ramps = this.volRamps ||= new Map(), key = `${id}:${cmd}:${member || ''}`, before = ramps.get(id), ramp = {key,target};
+    const onPage = this.isConnected, ramps = this.volRamps ||= new Map(), key = `${id}:${cmd}:${member || ''}`, before = ramps.get(id), ramp = {key,target};
     ramps.set(id,ramp);
     let finish;
     ramp.done = new Promise(resolve=>{ finish = resolve; });
@@ -9283,11 +9283,26 @@ class AuraDomu extends HTMLElement {
       const row = this.playerRow(id);
       if (!row || ramps.get(id) !== ramp) return;
       const send = v => cmd === 'volume_set' ? this.playerCommand(id,cmd,v) : this.playerGroupCommand(id,cmd,v,member);
-      const levels = cmd === 'volume_set' ? [this.mediaVol(this.playerAudio(row) || row)] : (this.playerGroup(row)?.volumes || []).filter(r=>member === 'all' || r.id === member).map(r=>this.mediaVol(r));
+      const read = () => { const now = this.playerRow(id); return !now ? [] : cmd === 'volume_set' ? [now].map(r=>this.playerAudio(r) || r) : (this.playerGroup(now)?.volumes || []).filter(r=>member === 'all' || r.id === member); };
+      const players = read(), ids = players.map(r=>r.id).join(), levels = players.map(r=>this.mediaVol(r));
       const from = (before?.key === key ? before.at : null) ?? (levels.length && levels.every(v=>v != null) ? levels.reduce((a,b)=>a + b,0) / levels.length : target);
       const change = target - from, time = Math.min(1500,Math.abs(change) * 25), start = Date.now();
+      // somebody else took over (a remote, Home Assistant, a speaker joined or left the group): the rest of the steps is dropped.
+      // A player reports late and rounds, so any level between the start and the last step is still ours
+      const lag = before && levels.length && levels.every(v=>v != null) ? from - levels.reduce((a,b)=>a + b,0) / levels.length : 0;
+      let furthest = levels;
+      const taken = () => {
+        const now = read(), vols = now.map(r=>this.mediaVol(r)), moved = (ramp.at ?? from) - from, up = Math.sign(change);
+        if (now.map(r=>r.id).join() !== ids) return true;
+        if (vols.some((v,i)=>v != null && levels[i] != null && (v < levels[i] + Math.min(0,lag,lag + moved) - 7 || v > levels[i] + Math.max(0,lag,lag + moved) + 7))) return true;
+        if (!before && vols.some((v,i)=>v != null && furthest[i] != null && (furthest[i] - v) * up > 2)) return true;
+        furthest = vols;
+        return false;
+      };
       for (let part = 0; part < 1;) {
-        part = Math.abs(change) <= 5 ? 1 : Math.min(1,(Date.now() - start + 150) / time);
+        if (taken()) return;
+        // the card is gone: it no longer hears about changes, so the last step comes at once
+        part = Math.abs(change) <= 5 || onPage && !this.isConnected ? 1 : Math.min(1,(Date.now() - start + 150) / time);
         const value = part === 1 ? target : Math.round(from + change * part);
         if (await send(value) === false) return;
         ramp.at = value;
@@ -15374,7 +15389,7 @@ class AuraDomu extends HTMLElement {
   // whole-house ventilation units: found by Aura, or added to a room as `type: ventilation` (also template entities without a device)
   hrvSpecs() {
     const m = this.getModel(), own = m.roomsCfg.flatMap(r=>listOf(r.devices)).filter(d=>d.type === 'ventilation' && this.row(d.entity)), out = new Map(own.map(d=>[d.entity,d]));
-    for (const {rows:_rows,...d} of this.hrvDevs?.values() || []) if (!out.has(d.entity) && !this.row(d.entity)?.hidden) out.set(d.entity,d);
+    for (const {rows = [],...d} of this.hrvDevs?.values() || []) if (!out.has(d.entity) && !rows.some(id=>out.has(id)) && !this.row(d.entity)?.hidden) out.set(d.entity,d);
     return [...out.values()];
   }
   // rooms of the merged tab by floor: rooms with heating get their thermostat, the others the temperature tile. Heating tiles keep
@@ -20028,7 +20043,8 @@ class AuraDomu extends HTMLElement {
   heatBoilerId() {
     const p = this.heatCfg();
     if (!p) return null;
-    if (p.boiler && this.row(p.boiler)) return p.boiler;
+    // a chosen sensor that is missing means no reading, not a guess from the thermostat
+    if (p.boiler) return p.boiler;
     const hp = this.heatPumpEntity('power');
     return hp && this.row(hp) ? hp : p.source;
   }
@@ -20110,7 +20126,7 @@ class AuraDomu extends HTMLElement {
       return {row,main,wants,flow:wants && (!mapped || pumpOn === true),note,valve};
     }
     const wants = Boolean(row) && row.state !== 'off' && (main ? a.hvac_action === 'heating' : a.hvac_action === 'heating' || valve > 0);
-    const boiler = this.heatOn(), flow = (mapped ? pumpOn === true && available(row) && row.state !== 'off' : this.heatFlowOn()) && (main || wants), v = valve != null ? `${valve}% ` : '';
+    const boiler = this.heatOn(), flow = (mapped ? pumpOn === true && available(row) && row.state !== 'off' : this.heatFlowOn()) && (main ? row?.state !== 'off' : wants), v = valve != null ? `${valve}% ` : '';
     const hp = this.heatPumpOn();
     const note = !available(row) ? T('brak połączenia') : row.state === 'off' ? T('wyłączone') : mapped && (main || wants) ? T(flow ? 'grzeje' : pumpNote) : main ? T(boiler ? hp ? 'grzeje – pompa ciepła pracuje' : 'grzeje – kocioł pracuje' : 'temperatura osiągnięta')
       : flow ? T('zawór {v}otwarty – grzeje',{v}) : wants ? T(hp ? 'zawór {v}otwarty – czeka na pompę ciepła' : 'zawór {v}otwarty – czeka na kocioł',{v}) : T('zawór zamknięty');
@@ -20672,11 +20688,19 @@ class AuraDomu extends HTMLElement {
         html:`<article class="tile heat-room${x.flow ? ' flow active' : ''}${showWait && x.wants && !x.flow ? ' wait' : ''}${bar ? ' has-valve' : ''}">${bar}<span class="label">${icon(roomIcon(r.name))}${escapeHTML(this.displayText(r.name))}<small>${escapeHTML(subOf(r,x))}</small></span><div class="card-body">
         ${available(x.row) ? this.climateBody(x.row) : '<span class="value">—</span>'}
         ${this.hvacModes(x.row)}${this.presetModes(x.row)}<span class="heat-note">${escapeHTML(x.note)}${hum != null ? ` · ${T('wilgotność')} ${format(hum)}%` : ''}</span>
-        ${ft != null || fl ? `<span class="floor${flOn ? ' on' : ''}">${icon('thermo')}${T('Podłogówka')}${ft != null ? ` ${escapeHTML(format(ft,unit))}` : ''} · ${T(flOn ? 'włączona' : 'wył.')}</span>` : ''}</div>${drawing('climate')}</article>`
+        ${ft != null || fl ? `<span class="floor${flOn ? ' on' : ''}">${icon('thermo')}${T('Podłogówka')}${ft != null ? ` ${escapeHTML(format(ft,unit))}` : ''} · ${T(flOn ? 'włączona' : 'wył.')}</span>` : ''}${this.floorControls(fl,this.displayText(r.name))}</div>${drawing('climate')}</article>`
       };
     });
   }
 
+  // floor heating with a thermostat of its own: its target and modes, next to the radiator thermostat of the room
+  floorControls(row,name) {
+    if (!row || !available(row) || this.readOnly(row.id)) return '';
+    const pending = this.targets.get(row.id), target = pending && Date.now() - pending.at <= 8000 ? pending.value : row.attrs.temperature;
+    const btn = (step,text,sign) => `<button class="round" data-act="temp" data-step="${step}" data-id="${escapeHTML(row.id)}" aria-label="${escapeHTML(`${T(text)}: ${T('Podłogówka')}, ${name}`)}">${sign}</button>`;
+    const set = row.state !== 'off' && target != null ? `<div class="ac-row heat-floor"><span>${T('Podłogówka')}</span><span class="ac-step">${btn(-1,'Obniż temperaturę','−')}<b>${escapeHTML(format(target,'°'))}</b>${btn(1,'Podwyższ temperaturę','+')}</span></div>` : '';
+    return set + this.hvacModes(row);
+  }
   // merged: the same tiles as parts for the Climate tab, which draws its own header and rooms
   renderHeating(merged = false) {
     // bez kotła obrazek na górze pokazuje sam grzejnik

@@ -74,3 +74,44 @@ test('volume: a refused command stops the steps', async () => {
   await c.playerVolume(id, 'volume_set', 80);
   assert.equal(calls, 1); assert.equal(toasts.length, 1); assert.equal(c.volRamps.size, 0);
 });
+
+// a player that reports the new level a moment later, like a real one
+function live(entities, late = 60) {
+  const make = list => makeHass({language:'en', entities:list.map(([eid, level, members]) => ({id:eid, name:eid, state:'playing', attrs:{supported_features:1 | 4 | 8 | 16384 | 524288, volume_level:level, group_members:members}}))});
+  const c = cardWith(make(entities), {}), sent = [];
+  c.queue = () => {}; c.toast = () => {}; c.mediaPins = () => entities.map(e => e[0]);
+  const set = (eid, change) => { const e = entities.find(x => x[0] === eid); change(e); const hass = make(entities); hass.callService = service; c._hass = hass; c.model = null; c._memo = null; c.invalidate?.(); };
+  const service = async (domain, name, data) => { sent.push([data.entity_id, Math.round(data.volume_level * 100)]); setTimeout(() => set(data.entity_id, e => { e[1] = data.volume_level; }), late); };
+  c._hass.callService = service;
+  c.playerRow = eid => { const st = c._hass.states[eid]; return st && {id:eid, domain:'media_player', name:eid, state:st.state, attrs:st.attributes}; };
+  return {c, sent, set};
+}
+const pause = ms => new Promise(r => setTimeout(r, ms));
+
+test('volume: a player that reports late still reaches the chosen level, also after a newer choice', async () => {
+  const x = live([[id, .2, [id]]]);
+  await x.c.playerVolume(id, 'volume_set', 80);
+  assert.equal(x.sent.at(-1)[1], 80);
+  const y = live([[id, .2, [id]]], 250), first = y.c.playerVolume(id, 'volume_set', 90);
+  await pause(500);
+  await Promise.all([first, y.c.playerVolume(id, 'volume_set', 30)]);
+  assert.equal(y.sent.at(-1)[1], 30);
+});
+
+test('volume: a change made elsewhere wins, the rest of the steps is dropped', async () => {
+  const {c, sent, set} = live([[id, .2, [id]]]), run = c.playerVolume(id, 'volume_set', 80);
+  await pause(600); set(id, e => { e[1] = .05; });
+  const n = sent.length; await run;
+  assert.ok(sent.length <= n + 1, String(sent)); assert.ok(sent.at(-1)[1] < 80, String(sent));
+});
+
+test('volume: a speaker that joins during the change gets no command; leaving the page still ends at the chosen level', async () => {
+  const b = 'media_player.b', d = 'media_player.d';
+  const {c, sent, set} = live([[id, .2, [id, b]], [b, .3, [id, b]], [d, .1, [d]]]), run = c.playerVolume(id, 'group_volume', 70, 'all');
+  await pause(500); set(id, e => { e[2] = [id, b, d]; }); await run;
+  assert.ok(sent.length >= 2); assert.ok(!sent.some(x => x[0] === d), String(sent));
+  const x = live([[id, .2, [id]]]); Object.defineProperty(x.c, 'isConnected', {value:true, configurable:true});
+  const late = x.c.playerVolume(id, 'volume_set', 80);
+  await pause(200); Object.defineProperty(x.c, 'isConnected', {value:false, configurable:true}); await late;
+  assert.equal(x.sent.at(-1)[1], 80); assert.ok(x.sent.length <= 4, String(x.sent));
+});

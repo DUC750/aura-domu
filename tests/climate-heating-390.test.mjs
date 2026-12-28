@@ -166,3 +166,32 @@ test('Settings offer the choice only when both tabs can be shown', () => {
   assert.doesNotMatch(c.heatTabTile(), /climate-art/);
   assert.equal(setup({config:{hidden_tabs:['heating']}}).c.heatTabTile(), '');
 });
+
+test('a floor thermostat of its own can be set next to the radiator, once', () => {
+  const page = {...heating_page, rooms:[{name:'Living', climate:'climate.living', floor_climate:'climate.floor'}]}, extra = [trv('climate.floor','living','idle',{temperature:26})];
+  const own = [{...rooms[0], climate:[{entity:'climate.living'},{entity:'climate.floor'}]}, ...rooms.slice(1)];
+  const html = setup({extra, config:{heating_page:page, rooms:own}}).draw();
+  for (const step of [-1, 1]) assert.equal(count(html, new RegExp(`data-act="temp" data-step="${step}" data-id="climate.floor"`, 'g')), 1);
+  assert.match(html, /data-act="hvac" data-val="off" data-id="climate.floor"/);
+  assert.match(html, /<b>26°<\/b>/);
+  const lost = setup({extra:[trv('climate.floor','living','idle',{},'unavailable')], config:{heating_page:page, rooms:own}}).draw();
+  assert.doesNotMatch(lost, /data-id="climate.floor"/);
+});
+
+test('a chosen boiler sensor that is missing gives no reading instead of a guess from the thermostat', () => {
+  const {c} = setup({config:{heating_page:{...heating_page, boiler:'binary_sensor.gone'}}});
+  assert.equal(c.heatOn(), false); assert.equal(c.heatUnknown(), true);
+  assert.equal(setup().c.heatOn(), true, 'no sensor chosen: the thermostat, as before');
+});
+
+test('a main thermostat that is off does not count as heating while the pump runs', () => {
+  const pump = {id:'switch.pump', state:'on', attrs:{}}, config = {heating_page:{...heating_page, pump:'switch.pump'}};
+  assert.equal(setup({living:trv('climate.living','living','off',{},'off'), extra:[pump], config}).c.climateNow([]).heat.length, 0);
+  assert.equal(setup({extra:[pump], config}).c.climateNow([]).heat.length, 1);
+});
+
+test('a ventilation unit added by hand and found by Aura under another entity is shown once', () => {
+  const {c} = setup({extra:[{id:'fan.unit', state:'on', attrs:{}}, {id:'fan.unit_boost', state:'off', attrs:{}}], config:{rooms:[{...rooms[0], devices:[{type:'ventilation', entity:'fan.unit_boost'}]}, ...rooms.slice(1)]}});
+  c.getModel(); c.hrvDevs = new Map([['dev', {entity:'fan.unit', rows:['fan.unit','fan.unit_boost']}]]);
+  assert.deepEqual([...c.hrvSpecs().map(d => d.entity)], ['fan.unit_boost']);
+});
