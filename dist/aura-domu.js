@@ -3688,6 +3688,10 @@ const roomRange = (state,attrs) => {
 };
 // adres obrazka z HA (entity_picture): tylko ścieżka względna HA albo http(s); inne schematy (javascript:, data:…) — bez obrazka
 const safePic = url => { const u = String(url || '').trim(); return /^\/(?!\/)/.test(u) || /^https?:\/\//i.test(u) ? u : ''; };
+// album art like the HA media card: first the copy served by HA itself (a direct address of e.g. Music Assistant may be
+// out of reach of this screen, or http on an https page), then the other address
+const mediaPics = row => [...new Set([row.attrs.entity_picture_local,row.attrs.entity_picture].map(safePic).filter(Boolean))];
+const mediaArt = ([src,alt],cls = '',glyph = '') => `<img${cls ? ` class="${cls}"` : ''} data-media-art${alt ? ` data-alt="${escapeHTML(alt)}"` : ''}${glyph ? ` data-glyph="${glyph}"` : ''} alt="" referrerpolicy="no-referrer" src="${escapeHTML(src)}">`;
 // sekcje, których wpisy są obiektami: zmiany śledzone pole po polu (nazwa i ukrycie z dwóch urządzeń nie kolidują)
 const SPECIAL_TILE_CREATION_ENABLED = true;
 const samePref = (a,b) => JSON.stringify(a) === JSON.stringify(b);
@@ -7480,6 +7484,7 @@ class AuraDomu extends HTMLElement {
     this.root = this.shadowRoot.querySelector('main');
     this.root.addEventListener('error', ev => {
       const image = ev.target;
+      if (image.matches?.('img[data-media-art]')) return this.mediaArtFailed(image);
       if (!image.matches?.('img[data-header-img]')) return;
       const placeholder = document.createElement('span');
       placeholder.className = image.className + ' scene-placeholder';
@@ -8563,6 +8568,13 @@ class AuraDomu extends HTMLElement {
     try { localStorage.setItem('aura-domu:mediapins',JSON.stringify(list)); } catch {}
     this.queue();
   }
+  // no album art: try the other address, then show the device icon, never a broken picture
+  mediaArtFailed(image) {
+    const {alt,glyph} = image.dataset;
+    if (alt) { delete image.dataset.alt; image.src = alt; }
+    else if (glyph) image.outerHTML = icon(glyph);
+    else image.remove();
+  }
   mediaVol(row) { const v = Number(row.attrs.volume_level); return row.attrs.volume_level != null && Number.isFinite(v) ? Math.round(v * 100) : null; }
   mediaOn(row) { return available(row) && !['off','standby'].includes(row.state); }
   mediaWritable(row) {
@@ -8621,8 +8633,8 @@ class AuraDomu extends HTMLElement {
       const chip = `<button class="state-chip media-chip" data-act="${cmd ? 'media-quick' : 'media-open'}" data-ring="media" data-id="${escapeHTML(id)}" data-playing="${playing}" aria-haspopup="dialog" aria-label="${escapeHTML(`${name}: ${this.stateText(row)}. ${T('Stuknij')}: ${tap}. ${T('Przytrzymaj: menu')}`)}" ${cmd && this.pending.has(`${id}:${cmd}`) ? 'disabled' : ''}>${playing ? '' : icon(MEDIA_GLYPH[m.type])+escapeHTML(name)}<span class="media-chip-state">${icon(!cmd ? 'arrow' : playing ? 'pause' : on ? 'play' : 'power')}</span></button>`;
       if (!playing) return chip;
       const title = row.attrs.media_title || row.attrs.app_name || name;
-      const picture = safePic(row.attrs.entity_picture);
-      const artwork = picture ? `<img alt="" loading="lazy" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : icon(MEDIA_GLYPH[m.type]);
+      const pictures = mediaPics(row);
+      const artwork = pictures.length ? mediaArt(pictures,'',MEDIA_GLYPH[m.type]) : icon(MEDIA_GLYPH[m.type]);
       return `<span class="state-chip media-now"><button class="media-open" data-act="media-open" data-id="${escapeHTML(id)}" ${cmd ? '' : 'data-ring="media" '}aria-haspopup="dialog">
         ${artwork}<span>${escapeHTML(title)}</span></button>${cmd ? chip : ''}</span>`;
     }).join('');
@@ -8662,12 +8674,13 @@ class AuraDomu extends HTMLElement {
     this.root.append(dlg);
     const player = this.player = {id,dlg,locks:[],origin:this.shadowRoot.activeElement,originId:id};
     dlg.onclose = () => { if (this.player === player) this.closePlayer(); };
-    dlg.addEventListener('error',ev=>{ if (ev.target.tagName === 'IMG') ev.target.remove(); },true);
+    dlg.addEventListener('error',ev=>{ if (ev.target.tagName === 'IMG' && !ev.target.hasAttribute('data-media-art')) ev.target.remove(); },true);
     dlg.onclick = ev => {
       ev.stopPropagation();
       const target = ev.target.closest('button');
       if (target?.dataset.libraryCmd) return void this.playerLibraryCommand(target.dataset.libraryCmd,target.dataset.val);
       const cmd = target?.dataset.cmd;
+      if (cmd === 'volume_mute') this.volRamps?.delete(player.id);
       if (cmd === 'close') this.closePlayer();
       else if (cmd === 'player_choice') this.openPicker('player_choice',target.dataset.val);
       else if (cmd === 'configure_audio') {
@@ -8700,7 +8713,7 @@ class AuraDomu extends HTMLElement {
       player.adjusting = null;
       if (ev.target.type !== 'range') return;
       const {cmd,val} = ev.target.dataset;
-      if (cmd === 'group_volume') void this.playerGroupCommand(player.id,cmd,ev.target.valueAsNumber,val);
+      if (cmd === 'volume_set' || cmd === 'group_volume') void this.playerVolume(player.id,cmd,ev.target.valueAsNumber,val);
       else if (cmd) void this.playerCommand(player.id,cmd,ev.target.valueAsNumber);
       this.queue();
     };
@@ -9197,8 +9210,9 @@ class AuraDomu extends HTMLElement {
       const delta = Math.min(1-Math.max(...levels),Math.max(-Math.min(...levels),value/100-average));
       this.pending.add(id+':group');
       try {
-        await Promise.all(members.map((r,i)=>this.call(r.id+':volume_set','media_player','volume_set',
+        const sent = await Promise.all(members.map((r,i)=>this.call(r.id+':volume_set','media_player','volume_set',
           {entity_id:r.id,volume_level:Math.min(1,Math.max(0,levels[i]+delta))},error)));
+        return sent.every(Boolean);
       } finally { this.pending.delete(id+':group'); this.queue(); }
     }
   }
@@ -9239,6 +9253,37 @@ class AuraDomu extends HTMLElement {
     const p = this.player;
     const ok = await this.call(key,domain,service,{entity_id:target,...data},'Odtwarzacz nie przyjął polecenia.');
     if (p && this.player === p && p.id === id) p.dlg.querySelector('[role=status]').textContent = ok ? '' : T('Odtwarzacz nie przyjął polecenia.');
+    return ok;
+  }
+  // a tap on the volume bar: the sound moves to the new level in small steps within at most 1.5 s, not in one jump.
+  // Every step waits for the player, so a slow one gets fewer, larger steps; a newer choice takes over from here
+  async playerVolume(id,cmd,target,member) {
+    if (!Number.isFinite(target)) return;
+    const ramps = this.volRamps ||= new Map(), key = `${id}:${cmd}:${member || ''}`, before = ramps.get(id), ramp = {key,target};
+    ramps.set(id,ramp);
+    let finish;
+    ramp.done = new Promise(resolve=>{ finish = resolve; });
+    try {
+      await before?.done;
+      const row = this.playerRow(id);
+      if (!row || ramps.get(id) !== ramp) return;
+      const send = v => cmd === 'volume_set' ? this.playerCommand(id,cmd,v) : this.playerGroupCommand(id,cmd,v,member);
+      const levels = cmd === 'volume_set' ? [this.mediaVol(this.playerAudio(row) || row)] : (this.playerGroup(row)?.volumes || []).filter(r=>member === 'all' || r.id === member).map(r=>this.mediaVol(r));
+      const from = (before?.key === key ? before.at : null) ?? (levels.length && levels.every(v=>v != null) ? levels.reduce((a,b)=>a + b,0) / levels.length : target);
+      const change = target - from, time = Math.min(1500,Math.abs(change) * 25), start = Date.now();
+      for (let part = 0; part < 1;) {
+        part = Math.abs(change) <= 5 ? 1 : Math.min(1,(Date.now() - start + 150) / time);
+        const value = part === 1 ? target : Math.round(from + change * part);
+        if (await send(value) === false) return;
+        ramp.at = value;
+        if (ramps.get(id) !== ramp) return;
+        if (part < 1) await new Promise(resolve=>setTimeout(resolve,150));
+        if (ramps.get(id) !== ramp) return;
+      }
+    } finally {
+      if (ramps.get(id) === ramp) ramps.delete(id);
+      finish(); this.queue();
+    }
   }
   paintPlayerRange(input,value) {
     if (!input) return;
@@ -9254,7 +9299,7 @@ class AuraDomu extends HTMLElement {
     const {dlg} = p, body = p.body || dlg, a = row.attrs, actions = this.playerActions(row), group = this.playerGroup(row);
     const libraryFeatures = this.playerLibraryFeatures(row);
     if (p.library && !this.playerLibraryCurrent(p,p.library,row,libraryFeatures)) return this.closePlayer();
-    const playing = row.state === 'playing', on = this.mediaOn(row), picture = on && safePic(a.entity_picture);
+    const playing = row.state === 'playing', on = this.mediaOn(row), pictures = on ? mediaPics(row) : [], picture = pictures[0];
     const type = this.mediaInfo(row).type;
     const app = type === 'tv' && on && a.app_name;
     const title = on && (a.media_title || app);
@@ -9285,10 +9330,10 @@ class AuraDomu extends HTMLElement {
       ? `<button class="mini" data-library-cmd="open">${escapeHTML(T('Biblioteka multimediów'))}</button>` : '';
     const favoriteButton = libraryFeatures.favorite
       ? `<button class="mini" data-library-cmd="favorite">${escapeHTML(T('Dodaj utwór do ulubionych'))}</button>` : '';
-    const html = `${picture && !compact && type !== 'tv' ? `<img class="mp-backart" alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}
+    const html = `${picture && !compact && type !== 'tv' ? mediaArt(pictures,'mp-backart') : ''}
       <div class="mp-head"><div class="mp-name" id="mp-name">${device}${escapeHTML(this.labelFor(row))}</div>${button('close','Zamknij','cross')}</div>
       ${libraryButton || favoriteButton ? `<div class="mp-library-tools mp-library-entry">${libraryButton}${favoriteButton}</div>` : ''}
-      ${remote}<div class="mp-panel">${type !== 'tv' || picture ? `<div class="mp-art">${device}${picture ? `<img alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}</div>` : ''}
+      ${remote}<div class="mp-panel">${type !== 'tv' || picture ? `<div class="mp-art">${device}${picture ? mediaArt(pictures) : ''}</div>` : ''}
       <div class="mp-info"><small>${escapeHTML(stl(row.state))}</small>
       ${title ? `<h2>${escapeHTML(title)}</h2>` : ''}${artist ? `<div class="mp-artist">${escapeHTML(artist)}</div>` : ''}
       ${!controllable ? `<div class="mp-artist">${T('Brak dostępnych elementów sterowania')}</div>` : ''}
@@ -9325,14 +9370,15 @@ class AuraDomu extends HTMLElement {
     p.track = track;
     p.audio = audio?.id;
     p.members = members;
+    const moving = this.volRamps?.get(p.id);
     const groupLevels = new Map((group?.volumes || []).map(r=>[r.id,this.mediaVol(r)]));
     if (group?.average) groupLevels.set('all',Math.round([...groupLevels.values()].reduce((sum,level)=>sum+level,0)/groupLevels.size));
     for (const [member,level] of groupLevels) {
       const input = dlg.querySelector('[data-cmd=group_volume][data-val="'+member+'"]');
-      if (p.adjusting !== input) this.paintPlayerRange(input,level);
+      if (p.adjusting !== input) this.paintPlayerRange(input,moving?.key === `${p.id}:group_volume:${member}` ? moving.target : level);
     }
     p.features = a.supported_features;
-    if (p.adjusting?.dataset.cmd !== 'volume_set') this.paintPlayerRange(dlg.querySelector('[data-cmd=volume_set]'),vol);
+    if (p.adjusting?.dataset.cmd !== 'volume_set') this.paintPlayerRange(dlg.querySelector('[data-cmd=volume_set]'),moving?.key === `${p.id}:volume_set:` ? moving.target : vol);
     // Bez znacznika czasu licz od ostatniej zmiany pozycji, utworu lub stanu.
     const marker = JSON.stringify([row.state,a.media_content_id,title,a.media_position]);
     if (p.marker !== marker) { p.marker = marker; p.since = Date.now(); }
