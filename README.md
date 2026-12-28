@@ -112,6 +112,7 @@ Aura only controls what you tap. It never edits your dashboard configuration. It
 
 | Page | What is inside |
 |---|---|
+| Illustrated guides ([English](docs/GUIDES.md) · [Deutsch](docs/GUIDES.de.md)) | Edit a page and open a camera in full screen |
 | [Screenshots](https://krystianokris.github.io/aura-domu/help/?p=gallery) | Every tab in pictures |
 | [What each tab does](https://krystianokris.github.io/aura-domu/help/?p=features) | Every tab in detail |
 | [Change Aura without YAML](https://krystianokris.github.io/aura-domu/help/?p=customise) | Move, rename and hide devices, own tabs, virtual devices |

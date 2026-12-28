@@ -112,6 +112,7 @@ Aura steruje tylko tym, co stukniesz. Nigdy nie zmienia konfiguracji Twojego pul
 
 | Strona | Co na niej jest |
 |---|---|
+| Poradniki z ilustracjami ([angielski](docs/GUIDES.md) · [niemiecki](docs/GUIDES.de.md)) | Edycja strony i podgląd kamery na pełnym ekranie |
 | [Zrzuty ekranu](https://krystianokris.github.io/aura-domu/help/?lang=pl&p=gallery) | Wszystkie zakładki na obrazkach |
 | [Co jest w zakładkach](https://krystianokris.github.io/aura-domu/help/?lang=pl&p=features) | Każda zakładka dokładnie |
 | [Zmiany bez YAML](https://krystianokris.github.io/aura-domu/help/?lang=pl&p=customise) | Przesuwanie, nazwy i ukrywanie urządzeń, własne zakładki, wirtualne urządzenia |
