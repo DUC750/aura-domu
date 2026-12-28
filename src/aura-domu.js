@@ -1656,6 +1656,14 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .boiler-art .flow{stroke-dasharray:4 7;opacity:.4}
 .boiler.heating .boiler-art .flow{stroke:var(--hot);opacity:1;animation:current 1s linear infinite}
 .boiler.heating .boiler-art .pump{animation:orbit 1.4s linear infinite;transform-box:fill-box;transform-origin:center}
+/* live flame and warmth in the heating picture; the plain picture stays when nothing heats or animations rest */
+.heat-live{display:none;width:100%;height:auto;mix-blend-mode:multiply;pointer-events:none}.heat-live.scene-dark{mix-blend-mode:screen}
+.aura:not([data-still],[data-anim-off]) :is(#heating,#climate)[data-warm]:not([data-hp]) .page-scene > img.scene-img:has(~ .heat-live){display:none}
+.aura:not([data-still],[data-anim-off],[data-theme=dark]) :is(#heating,#climate)[data-warm]:not([data-hp]) .page-scene:not(:has(.scene-placeholder)) > .heat-live.scene-light,.aura[data-theme=dark]:not([data-still],[data-anim-off]) :is(#heating,#climate)[data-warm]:not([data-hp]) .page-scene:not(:has(.scene-placeholder)) > .heat-live.scene-dark{display:block}
+[data-warm=boiler] .hl-flame{animation:hl-flame 1.5s ease-in-out infinite}
+.hl-warm{animation:hl-warm 3.2s ease-in-out calc(var(--i) * -.7s) infinite}
+@keyframes hl-flame{0%,100%{transform:none}18%{transform:scale(1.05,1.12) skewX(-3deg)}36%{transform:scale(.97,1.03) skewX(2deg)}58%{transform:scale(1.04,1.15) skewX(3deg)}78%{transform:scale(1,1.05) skewX(-2deg)}}
+@keyframes hl-warm{0%,100%{transform:skewX(-3.5deg) scaleY(1)}50%{transform:skewX(3.5deg) scaleY(1.09)}}
 @keyframes flame{to{transform:scale(1.1,.86)}}
 .heat-rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .heat-room{min-height:196px;justify-content:flex-start;padding-left:24px}
@@ -4733,10 +4741,18 @@ function gpsOf(a) {
   const lat = num(a?.latitude), lon = num(a?.longitude);
   return Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? {lat,lon} : null;
 }
+// Heating picture with a live flame and warmth above the radiator: moving cut-outs of the same picture (soft edges, so each
+// covers its own still copy). Shown only while it heats; at any other time the plain picture stays, exactly as before
+const heatLive = () => ['light','dark'].map(theme=>{
+  const [w,h,dy] = theme === 'dark' ? [855,696,43.5] : [854,653,0], src = (theme === 'dark' ? SCENE_IMG_DARK : SCENE_IMG).heating;
+  const pic = `<image href="${src}" width="${w}" height="${h}"/>`;
+  const parts = [['flame',231,239,78,75],['warm',506,227,36,72],['warm',540,207,34,92],['warm',574,188,40,111],['warm',613,207,36,92],['warm',648,227,34,72]];
+  return `<svg class="wx-scene illustration heat-live scene-${theme}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false"><defs><filter id="hl-soft-${theme}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5"/></filter>${parts.map(([,x,y,pw,ph],i)=>`<mask id="hl-${theme}-${i}" maskUnits="userSpaceOnUse" x="${x}" y="${y + dy}" width="${pw}" height="${ph}"><rect x="${x + 5}" y="${y + dy + 5}" width="${pw - 10}" height="${ph - 10}" rx="6" fill="#fff" filter="url(#hl-soft-${theme})"/></mask>`).join('')}</defs>${pic}${parts.map(([kind,x,y,pw,ph],i)=>`<g class="hl-${kind}" style="transform-origin:${x + pw / 2}px ${y + dy + ph - 9}px;--i:${i}"><g mask="url(#hl-${theme}-${i})">${pic}</g></g>`).join('')}</svg>`;
+}).join('');
 function pageScene(key) {
   return `<div class="weather-hero illustrated-hero page-scene sizeable-hero" data-scene="${key}">
     <div class="wx-copy" id="${key}-scene-copy"></div>
-    ${illustrateTab(key)}${key === 'heating' ? heatPumpScene : ''}
+    ${illustrateTab(key)}${key === 'heating' ? heatPumpScene + heatLive() : ''}
   </div>`;
 }
 
@@ -15292,7 +15308,7 @@ class AuraDomu extends HTMLElement {
     }
     const art = [...climate.children].filter(el=>el.classList.contains('heat-art'));
     if (art.length) { art.forEach(el=>el.classList.remove('heat-art')); heat.append(...art); }
-    for (const k of ['art','hp','system']) delete sec.dataset[k];
+    for (const k of ['art','hp','system','warm']) delete sec.dataset[k];
     climate.dataset.scene = 'climate';
   }
   // heating by default; the air conditioner when the heating is switched off (its mode, not a short break of the boiler) and
@@ -20668,6 +20684,9 @@ class AuraDomu extends HTMLElement {
     if (sec?.dataset) { if (this.heatSystem() === 'rooms') sec.dataset.system = 'rooms'; else delete sec.dataset.system; }
     // z pompą ciepła rysunek na górze i w karcie pokazuje jednostkę zewnętrzną zamiast kotła
     if (sec?.dataset) { if (this.heatPumpOn()) sec.dataset.hp = this.heatOn() && !this.heatUnknown() ? 'on' : 'idle'; else delete sec.dataset.hp; }
+    // the flame moves while the boiler burns, the warmth above the radiator also when only the rooms take heat
+    if (sec?.dataset) { const flat = this.heatSystem() === 'rooms', burns = !flat && this.heatOn() && !this.heatUnknown();
+      if (burns || flat && this.heatRooms().some(r=>this.heatRoomState(r).flow)) sec.dataset.warm = burns ? 'boiler' : 'rooms'; else delete sec.dataset.warm; }
     this.heatPumpHeader();
     if (this.heatSystem() === 'rooms') return this.renderHeatingRooms(merged);
     const unk = this.heatUnknown();
