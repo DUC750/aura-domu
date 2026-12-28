@@ -3236,10 +3236,34 @@ async function chartData(hass,entity,range,bars,now) {
   return {start,end,points};
 }
 
+function agendaTileType(type) {
+  const tasks = type === 'tasks', domain = tasks ? 'todo' : 'calendar';
+  const title = T(tasks ? 'Zadania' : 'Nadchodzące wydarzenia');
+  return {
+    type,
+    clean(o) {
+      const ids = o.entities;
+      if (Object.keys(o).length !== 1 || !Array.isArray(ids) || !ids.length || ids.length > 10 ||
+          !ids.every(id=>sharedEntityId(id) && id.startsWith(domain+'.'))) return null;
+      return {entities:[...new Set(ids)]};
+    },
+    label:()=>title,
+    render({entities},ctx) {
+      const html = tasks ? this.scopedTasks(entities,ctx) : this.scopedEvents(entities);
+      return {html};
+    },
+    editor:{
+      title,defaults:{entities:[]},
+      available:card=>card.getModel().rows.some(r=>r.domain === domain && !r.hidden),
+      render:(draft,pick)=>pick('entities'),
+      picker:field=>field === 'entities' ? {title:T(tasks ? 'Listy zadań' : 'Kalendarze'),max:10,accept:r=>r.domain === domain} : null
+    }
+  };
+}
 function specialTileTypes() {
   const title = T('Odjazdy');
   const defaults = {name:'',departure:[],delay:'',leave_at:'',travel_time:'',changes:'',disruption:''};
-  return [{
+  return [agendaTileType('events'),agendaTileType('tasks'),{
     type:'media',
     clean(o) {
       return Object.keys(o).length === 1 && typeof o.entity === 'string' && /^media_player\.[a-z0-9_]+$/.test(o.entity)
@@ -5032,7 +5056,7 @@ const sharedTiles = (value,own = false) => {
     }) && Object.hasOwn(item,'id') && Object.hasOwn(item,'name')) && new Set(v.map(item=>item.id)).size === v.length;
   }
   layout.special = v => sharedEntries(v,30,(id,item)=>specialId(id) && screenFields(item,{
-    type:t=>t === 'history' || (own && ['parcels','departures','media'].includes(t)),options:isObj,
+    type:t=>t === 'history' || (own && ['parcels','departures','media','events','tasks'].includes(t)),options:isObj,
   }) && Boolean(cleanSpecialTile(item)));
   if (!screenFields(value,layout)) return false;
   if ((value.add?.length || 0) + Object.keys(value.special || {}).length > 30) return false;
@@ -11440,9 +11464,10 @@ class AuraDomu extends HTMLElement {
     const roomOf = id => this.getModel().roomsCfg.find(room=>['lights','climate','media','sensors','cameras','covers'].some(k=>listOf(room[k]).some(x=>x.entity === id)));
     return [...new Set(rows.map((r,i)=>{ const room = count.get(label[i]) > 1 ? roomOf(r.id) : null; return room?.name ? `${label[i]} · ${this.displayText(room.name)}` : label[i]; }))];
   }
-  card(group,active,body,artwork,clickable,ownGlyph = '') {
+  card(group,active,body,artwork,clickable,ownGlyph = '',target = group) {
     const glyph = ownGlyph || groups[group].glyph, label = escapeHTML(this.cardLabel(group));
-    return `<article class="tile card${active ? ' active' : ''}"${clickable ? ` data-card="${group}"` : ''}><span class="label">${icon(glyph)}${label}</span><button class="arrow" data-group="${group}" aria-label="${T('Pokaż')}: ${label}">${icon('arrow')}</button><div class="card-body">${body}</div>${artwork}</article>`;
+    const arrow = target ? `<button class="arrow" data-group="${escapeHTML(target)}" aria-label="${T('Pokaż')}: ${label}">${icon('arrow')}</button>` : '';
+    return `<article class="tile card${active ? ' active' : ''}"${clickable && target ? ` data-card="${escapeHTML(target)}"` : ''}><span class="label">${icon(glyph)}${label}</span>${arrow}<div class="card-body">${body}</div>${artwork}</article>`;
   }
 
   yesterdayHomeData(rows = this.getModel().rows) {
@@ -17409,13 +17434,31 @@ class AuraDomu extends HTMLElement {
     return d.at != null ? `${day} · ${this.time(d.at)}` : day;
   }
   // pozycje listy z HA; odświeżane, gdy zmieni się stan listy (liczba otwartych pozycji) albo po naszej zmianie
+  agendaPlaceholder(group,text) {
+    return this.card(group,false,`<small>${escapeHTML(text)}</small>`,'',false,'',null);
+  }
+  scopedTasks(ids,{tab,id}) {
+    const lists = ids.filter(entity=>this.agendaSourceAvailable(entity));
+    if (!lists.length) return this.agendaPlaceholder('tasks',T('Brak odczytu'));
+    for (const entity of lists) this.todoItems(entity);
+    const readable = lists.filter(entity=>!this.todoCache?.get(entity)?.error);
+    if (!readable.length) return this.agendaPlaceholder('tasks',T('Brak odczytu'));
+    return this.taskHomeCard(readable,`tasks:${tab}:${id}`);
+  }
+  todoStore() {
+    if (!this.agendaSessionMatches(this.todoSession)) {
+      this.todoSession = this.agendaSession();
+      this.todoCache = new Map();
+    }
+    return this.todoCache;
+  }
   todoItems(id) {
-    const row = this.row(id), c = (this.todoCache ||= new Map()).get(id);
-    if (row && this._hass?.callWS && (!c || (c.state !== row.state && !c.busy))) void this.loadTodo(id);
+    const row = this.row(id), c = this.todoStore().get(id);
+    if (row && this._hass?.callWS && (!c || (!c.busy && (c.state !== row.state || Date.now() - c.at >= 60000)))) void this.loadTodo(id);
     return c?.items || [];
   }
   async loadTodo(id) {
-    const cache = (this.todoCache ||= new Map()), row = this.row(id), prev = cache.get(id);
+    const cache = this.todoStore(), row = this.row(id), prev = cache.get(id);
     const request = {items:prev?.items || [],state:row?.state,busy:true};
     cache.set(id,request);
     try {
@@ -17423,7 +17466,13 @@ class AuraDomu extends HTMLElement {
       if (cache.get(id) !== request) return;
       const items = (Array.isArray(res?.items) ? res.items : []).filter(isObj).map(x=>({uid:String(x.uid ?? x.summary),summary:String(x.summary ?? ''),done:x.status === 'completed',...(typeof x.due === 'string' && x.due ? {due:x.due} : {})})).filter(x=>x.summary);
       if (this.row(id)?.state === request.state) request.items = items;
-    } catch { if (cache.get(id) !== request) return; }
+    } catch {
+      if (cache.get(id) !== request) return;
+      request.items = [];
+      request.error = true;
+    }
+    if (cache !== this.todoStore()) return;
+    request.at = Date.now();
     request.busy = false;
     this.queue();
     if (this.editing?.type === 'todo') { delete this.signatures['.aura-dialog']; this.renderEditor(); }
@@ -17440,7 +17489,7 @@ class AuraDomu extends HTMLElement {
   taskOrder(items) {
     return items.map((x,i)=>({x,i,d:this.todoDue(x.due)})).sort((a,b)=>(a.d ? 0 : 1) - (b.d ? 0 : 1) || (a.d && b.d ? (a.d.day - b.d.day) || ((a.d.at ?? -Infinity) - (b.d.at ?? -Infinity)) : 0) || a.i - b.i);
   }
-  taskHomeCard(lists = this.taskLists()) {
+  taskHomeCard(lists = this.taskLists(),target = 'tasks') {
     if (!lists.length) return '';
     const open = this.taskOrder(lists.flatMap(id=>this.todoItems(id).filter(x=>!x.done)));
     const count = lists.reduce((n,id)=>{ const v = Number(this.row(id)?.state); return n + (Number.isFinite(v) ? v : 0); },0);
@@ -17449,9 +17498,10 @@ class AuraDomu extends HTMLElement {
     const when = [over && T('{n} po terminie',{n:over}),today && T('{n} na dziś',{n:today})].filter(Boolean).join(' · ');
     const first = open.slice(0,3).map(o=>o.x.summary).join(', ') + (open.length > 3 ? '…' : '');
     const note = when || first || (lists.length > 1 ? T('{n} listy',{n:lists.length}) : this.labelFor(this.row(lists[0])));
-    return this.card('tasks',count > 0,`<span class="value">${escapeHTML(value)}</span><small${over ? ' class="task-late"' : ''}>${escapeHTML(note)}</small>`,drawing('tasks'),true);
+    return this.card('tasks',count > 0,`<span class="value">${escapeHTML(value)}</span><small${over ? ' class="task-late"' : ''}>${escapeHTML(note)}</small>`,drawing('tasks'),true,'',target);
   }
-  openTodo(mode = 'shopping') {
+  openTodo(mode = 'shopping',scope = null) {
+    this.todoScope = scope && {...scope,session:this.agendaSession()};
     this.todoMode = mode === 'tasks' ? 'tasks' : 'shopping';
     this.todoShowDone = false;
     const lists = this.todoModeLists();
@@ -17461,18 +17511,25 @@ class AuraDomu extends HTMLElement {
     this.openEditor({type:'todo'});
     requestAnimationFrame(()=>this.$('.todo-new')?.focus?.({preventScroll:true}));
   }
-  todoModeLists() { return this.todoMode === 'tasks' ? this.taskLists() : this.todoLists(); }
+  todoModeLists() {
+    if (!this.todoScope) return this.todoMode === 'tasks' ? this.taskLists() : this.todoLists();
+    const {tab,id,session} = this.todoScope;
+    if (!this.agendaSessionMatches(session) || this.ui.page !== tab || !this.ownTabs()[tab]) return [];
+    const tc = this.tabCustom(tab), tile = tc.special?.[id];
+    if (tile?.type !== 'tasks' || tc.hide.includes('tile:'+id)) return [];
+    return tile.options.entities.filter(entity=>this.agendaSourceAvailable(entity) && !this.todoStore().get(entity)?.error);
+  }
   todoDialog() {
     const tasks = this.todoMode === 'tasks', lists = this.todoModeLists(), id = this.todoList, row = this.row(id);
     // × w prawym górnym rogu, przyklejony do góry okna: przy długiej liście nie trzeba przewijać do „Zamknij” na dole
     const head = title => `<div class="todo-head"><h2>${escapeHTML(title)}</h2><button class="round pop-x" data-act="ed-close" aria-label="${escapeHTML(T('Zamknij'))}" title="${escapeHTML(T('Zamknij'))}">${icon('cross')}</button></div>`;
-    if (!row) return head(T(tasks ? 'Zadania' : 'Zakupy'));
+    if (!row || !lists.includes(id)) return head(T(tasks ? 'Zadania' : 'Zakupy')) + `<p>${escapeHTML(T('Brak odczytu'))}</p>`;
     const items = this.todoItems(id), done = items.filter(x=>x.done);
     // Ustawienia: bez zrobionych/kupionych; „Pokaż” odsłania je do zamknięcia okna
     const hideDone = this.todoHideDone(tasks) && !this.todoShowDone;
     const open = tasks ? this.taskOrder(items.filter(x=>!x.done)).map(o=>o.x) : items.filter(x=>!x.done);
     // funkcje listy z HA: 1 dodawanie, 2 usuwanie, 4 zmiana (odhaczanie)
-    const sf = Number(row.attrs.supported_features) || 0, canAdd = (sf & 1) > 0, canTick = (sf & 4) > 0, canClear = (sf & 2) > 0;
+    const sf = this.readOnly(id) ? 0 : Number(row.attrs.supported_features) || 0, canAdd = (sf & 1) > 0, canTick = (sf & 4) > 0, canClear = (sf & 2) > 0;
     const tabs = lists.length > 1 ? `<div class="modes">${lists.map(l=>`<button class="preset" data-act="todo-list" data-val="${escapeHTML(l)}" aria-pressed="${l === id}">${escapeHTML(this.labelFor(this.row(l)))}</button>`).join('')}</div>` : '';
     const due = x => { const d = tasks && !x.done ? this.todoDue(x.due) : null; return d ? `<small class="todo-due${d.over ? ' late' : d.day === 0 ? ' today' : ''}">${escapeHTML(d.over ? `${T('Po terminie')} · ${this.todoDueText(d)}` : this.todoDueText(d))}</small>` : ''; };
     const item = x => `<button class="todo-item" data-act="todo-tick" data-val="${escapeHTML(x.uid)}" data-done="${x.done}" aria-pressed="${x.done}" ${canTick ? '' : 'disabled'}><span class="todo-box">${x.done ? icon('check') : ''}</span><span class="todo-text"><span>${escapeHTML(x.summary)}</span>${due(x)}</span></button>`;
@@ -17488,15 +17545,16 @@ class AuraDomu extends HTMLElement {
   // Ustawienia → Dom i domownicy: osobno dla Zakupów i Zadań (konto HA)
   todoHideDone(tasks = this.todoMode === 'tasks') { return this.uiPrefs()[tasks ? 'tasks_hide_done' : 'shopping_hide_done'] === true; }
   async todoDo(service,data) {
-    const id = this.todoList;
-    if (!id) return;
+    const id = this.todoList, session = this.agendaSession();
+    const feature = {add_item:1,remove_completed_items:2,update_item:4}[service];
+    if (!id || !this.todoModeLists().includes(id) || this.readOnly(id) || !(this.row(id)?.attrs.supported_features & feature)) return;
     const c = this.todoCache?.get(id);
     // od razu na ekranie, potem odświeżenie z HA
     if (c && service === 'update_item') c.items = c.items.map(x=>x.uid === data.item ? {...x,done:data.status === 'completed'} : x);
     if (c && service === 'remove_completed_items') c.items = c.items.filter(x=>!x.done);
     if (this.editing?.type === 'todo') { delete this.signatures['.aura-dialog']; this.renderEditor(); }
     await this.call(`todo:${id}`,'todo',service,{entity_id:id,...data},'Nie udało się zmienić listy.');
-    void this.loadTodo(id);
+    if (this.agendaSessionMatches(session)) void this.loadTodo(id);
   }
   /* ---------- Server card (#445): read-only, off by default; several servers ---------- */
   // servers known without asking: one device of a supported integration = one server
@@ -18376,16 +18434,53 @@ class AuraDomu extends HTMLElement {
     }
     return events;
   }
+  scopedEvents(ids) {
+    if (!this.agendaSessionMatches(this.tileCalSession)) {
+      this.tileCalSession = this.agendaSession();
+      this.tileCalendars = new Map();
+    }
+    const cache = this.tileCalendars, now = Date.now(), days = this.calDays();
+    const events = [];
+    let loading = false, sources = 0;
+    for (const [ci,entity] of ids.entries()) {
+      if (!this.agendaSourceAvailable(entity) || !this._hass?.callApi) { cache.delete(entity); continue; }
+      let entry = cache.get(entity);
+      if (!entry || entry.days !== days || (!entry.busy && now - entry.at > 600000)) {
+        entry = {days,busy:true,events:entry?.events};
+        cache.set(entity,entry);
+        void this.loadTileCalendar(entity,entry,cache);
+      }
+      if (!entry.events) { loading ||= entry.busy; continue; }
+      sources++;
+      for (const ev of entry.events) events.push({...ev,cal:{entity},ci});
+    }
+    const list = this.sortCalendarEvents(events);
+    if (list.length) return this.calendarHomeCard(list,sources,null);
+    const text = loading ? T('Chwilę…') : sources ? T('Brak wydarzeń w najbliższych {d} dniach.',{d:days}) : T('Brak odczytu');
+    return this.agendaPlaceholder('calendar',text);
+  }
+  async loadTileCalendar(entity,entry,cache) {
+    try {
+      const events = await this.calendarRequest(entity,entry.days);
+      entry.events = Array.isArray(events) ? events : null;
+    } catch { entry.events = null; }
+    entry.at = Date.now();
+    entry.busy = false;
+    if (cache === this.tileCalendars && cache.get(entity) === entry && this.agendaSessionMatches(this.tileCalSession)) this.queue();
+  }
+  async calendarRequest(entity,days) {
+    // Include a day on either side for the Home Assistant time zone.
+    const a = new Date(Date.now() - 864e5), b = new Date(Date.now() + (days + 1) * 864e5);
+    return this._hass.callApi('GET',`calendars/${entity}?start=${encodeURIComponent(a.toISOString())}&end=${encodeURIComponent(b.toISOString())}`);
+  }
   async loadCalendar() {
     const ids = this.calIds(), key = `${ids.map(x=>x.entity).join(',')}|${this.calDays()}`;
     if (ids.some(x=>x.collection)) void this.loadBinCalendar();
     const session = this.agendaSession();
     if (!ids.length || !this._hass?.callApi || this.calBusy || (this.calFor === key && this.agendaSessionMatches(this.calSession) && Date.now() - this.calAt < 10 * 60e3)) return;
     this.calBusy = true;
-    // doba zapasu z obu stron: dni i godziny liczymy potem w strefie czasowej HA, nie przeglądarki
-    const a = new Date(Date.now() - 864e5), b = new Date(Date.now() + (this.calDays() + 1) * 864e5);
     let failed = 0;
-    const res = await Promise.all(ids.map((x,i)=>x.collection ? [] : Promise.resolve(this._hass.callApi('GET',`calendars/${x.entity}?start=${encodeURIComponent(a.toISOString())}&end=${encodeURIComponent(b.toISOString())}`))
+    const res = await Promise.all(ids.map((x,i)=>x.collection ? [] : this.calendarRequest(x.entity,this.calDays())
       .then(list=>(Array.isArray(list) ? list : []).map(ev=>({...ev,cal:x,ci:i}))).catch(()=>{ failed++; return []; })));
     this.calEvents = res.flat(); this.calFailed = failed; this.calFor = key; this.calAt = Date.now(); this.calBusy = false;
     this.calSession = session;
@@ -18394,10 +18489,13 @@ class AuraDomu extends HTMLElement {
   calEventsSorted(load = true) {
     if (load) void this.loadCalendar();
     if (this.calFor !== `${this.calIds().map(x=>x.entity).join(',')}|${this.calDays()}`) return null;
+    return this.sortCalendarEvents((this.calEvents || []).concat(this.calCollectionEvents()));
+  }
+  sortCalendarEvents(events) {
     const today = this.dayKey(Date.now()), now = Date.now();
     // słowa z Ustawień: wydarzenia z nimi w nazwie są ukryte (wielkość liter i polskie znaki bez znaczenia)
     const hide = this.calHideWords();
-    return (this.calEvents || []).concat(this.calCollectionEvents()).map(ev=>{
+    return events.map(ev=>{
       const allDay = Boolean(ev.start?.date && !ev.start?.dateTime);
       // #193: k0 is the real start day; k moves to today only for the list. An all-day event that ended yesterday
       // (end is exclusive, so end = today) must not pass as a one-day event of today
@@ -18413,7 +18511,7 @@ class AuraDomu extends HTMLElement {
     return (this.calEventsSorted() || []).filter(ev=>ev.allDay ? this.dayDiff(ev.k) >= 0 : ev.te > now);
   }
   // karta „Kalendarz” na Domu: najbliższe wydarzenia z kalendarzy zakładki Kalendarz; bez wydarzeń karta się nie pokazuje
-  calendarHomeCard(list = this.calendarHomeEvents()) {
+  calendarHomeCard(list = this.calendarHomeEvents(),sources = this.calIds().length,target = 'calendar') {
     if (!list.length) return '';
     const now = Date.now(), hidden = this.hideCalendarDetails();
     const day = k => { const n = this.dayDiff(k); return n === 0 ? T('Dziś') : n === 1 ? T('Jutro') : cap(this.binDate(k,{weekday:'short',day:'numeric',month:'short'})); };
@@ -18421,10 +18519,10 @@ class AuraDomu extends HTMLElement {
     const dot = ev => hidden ? '' : `<i class="cal-dot" style="--c:${this.calColor(ev)}"></i>`;
     const [first,...rest] = list.slice(0,4);
     const calName = ev => this.displayText(ev.cal.name || this.row(ev.cal.entity)?.name || ev.cal.entity);
-    const sub = [when(first),hidden || this.calIds().length < 2 ? '' : calName(first)].filter(Boolean).join(' · ');
+    const sub = [when(first),hidden || sources < 2 ? '' : calName(first)].filter(Boolean).join(' · ');
     const rows = rest.map(ev=>`<li>${dot(ev)}<span class="cal-mini-when">${escapeHTML(ev.allDay ? day(ev.k) : `${this.dayDiff(ev.k) === 0 ? '' : `${day(ev.k)} `}${this.time(ev.t)}`)}</span><span class="cal-mini-what">${escapeHTML(ev.summary || '—')}</span></li>`).join('');
     const body = `<span class="value cal-home-next"><span>${escapeHTML(first.summary || '—')}</span></span><small class="cal-home-when">${dot(first)}${escapeHTML(sub)}</small>${rows ? `<ul class="cal-mini">${rows}</ul>` : ''}`;
-    return this.card('calendar',!first.allDay && this.dayDiff(first.k) === 0 && first.t - now < 3600e3,body,'',true);
+    return this.card('calendar',!first.allDay && this.dayDiff(first.k) === 0 && first.t - now < 3600e3,body,'',true,'',target);
   }
 
   /* ---------- #211: month view (Calendar tab and the optional "Calendar: month" card on Home) ---------- */
@@ -22514,7 +22612,13 @@ class AuraDomu extends HTMLElement {
     await this.call(`${id}:${cmd}`,'lock',cmd,{entity_id:id},'Zamek nie przyjął polecenia.');
   }
 
-  openGroup(group) { if (group === 'lights' && this.uiPrefs().lights_window === true && this.getModel().rows.some(row=>this.isLight(row))) { this.lightQuery = ''; this.openEditor({type:'lights'}); return; } if (group === 'server') { this.openServers(); return; } if (group === 'shopping' || group === 'tasks') { this.openTodo(group); return; } this.navigate(this.cardTab(group) || 'home'); }
+  openGroup(group) {
+    if (group.startsWith('tasks:')) {
+      const [,tab,id] = group.split(':');
+      if (OWN_TABS.includes(tab) && specialId(id)) this.openTodo('tasks',{tab,id});
+      return;
+    }
+    if (group === 'lights' && this.uiPrefs().lights_window === true && this.getModel().rows.some(row=>this.isLight(row))) { this.lightQuery = ''; this.openEditor({type:'lights'}); return; } if (group === 'server') { this.openServers(); return; } if (group === 'shopping' || group === 'tasks') { this.openTodo(group); return; } this.navigate(this.cardTab(group) || 'home'); }
   // zakładka, którą otwiera karta na ekranie Dom
   cardTab(group) { return {lights:'rooms',climate:!this.tabVisible('climate') && this.tabVisible('heating') ? 'heating' : 'climate',energy:'energy',yesterday:'energy',security:'security',covers:'covers',bins:'bins',football:'football',calendar:'calendar'}[group] || null; }
   // nazwa karty na ekranie Dom = nazwa zakładki, którą karta otwiera (także własna nazwa z Ustawień); Światła, Wczoraj i Zakupy mają swoją
