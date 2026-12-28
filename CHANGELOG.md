@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.23.0
+
+- **History and statistics tile:** a new chart tile for any sensor with a number. Measurements such as temperature or power are shown as a line, energy meters as bars. Choose 24 hours, 7 days or 30 days. Missing data leaves a gap instead of a false zero. Add it on any tab with the gear → Add tile → History and statistics. No YAML needed.
+- **Shorter guide:** the README now starts with installation, and the new help pages show current screenshots and every tab, in English and Polish.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.22.0
 
 - **Server card (first version):** a new, optional Home tile with processor, memory, storage, temperature, uptime and the number of running machines. Tap it for details and charts. Aura finds servers from the Proxmox VE, System Monitor and Glances integrations by itself, and you can choose other sensors yourself. It only shows readings and never starts or stops anything. Turn it on in Settings → Home → Servers. It has not been tested on a real Proxmox server yet, so please tell us what works and what does not.

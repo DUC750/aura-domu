@@ -13,6 +13,7 @@ export const TEXT = {
 };
 // [file in docs/screenshots, English name, Polish name, English note, Polish note]; {lang} = en or pl
 export const NEW = [
+  ['new/history-{lang}', 'History and statistics', 'Historia i statystyki', 'Charts for 24 hours, 7 or 30 days', 'Wykresy z 24 godzin, 7 lub 30 dni'],
   ['new/server-{lang}', 'Server', 'Serwer', 'Processor, memory, storage and temperatures', 'Procesor, pamięć, dyski i temperatury'],
   ['new/lights-{lang}', 'All lights in one window', 'Wszystkie światła w jednym oknie', 'With a search field', 'Z wyszukiwarką'],
   ['new/cameras-{lang}', 'One tile for several cameras', 'Jeden kafelek z kilkoma kamerami', 'Change the camera with the arrows', 'Kamerę zmieniasz strzałkami'],

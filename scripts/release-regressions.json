@@ -776,6 +776,12 @@
     ],
     "0.22.0 window with all lights": [
       "lights-window.test.mjs"
+    ],
+    "0.23.0 history and statistics tile (368)": [
+      "history-tile-368.test.mjs"
+    ],
+    "0.23.0 README and help pages": [
+      "help-pages.test.mjs"
     ]
   },
   "translationKeys": [
@@ -1104,6 +1110,10 @@
     "Kafelek „Światła” na Domu",
     "Co się otwiera po stuknięciu kafelka.",
     "Zakładka Pokoje",
-    "Okno ze wszystkimi światłami"
+    "Okno ze wszystkimi światłami",
+    "Historia i statystyki",
+    "Wartość średnia",
+    "Zmiana",
+    "Zakres czasu"
   ]
 }

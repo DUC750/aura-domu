@@ -30,7 +30,7 @@ const forcedTheme = ['light', 'dark'].includes(q.get('theme')) ? q.get('theme') 
 let theme = forcedTheme;
 if (!theme) try { theme = localStorage.getItem('aura-domu:theme'); } catch {}
 if (theme === 'dark') document.body.classList.add('dark');
-await import(q.get('src') || '../dist/aura-domu.js?v=0.22.0');
+await import(q.get('src') || '../dist/aura-domu.js?v=0.23.0');
 await import('./mdi-demo.js');
 
 const now = Date.now(), H = 3600e3, D = 864e5;
@@ -214,6 +214,7 @@ for (const [id, v, sensor] of [['okno_kuchnia', 87, 'kuchnia_okno'], ['okno_salo
 // --- energia ---
 sens('sensor.dom_moc', 1240, 'W', 'power', L('Pobór mocy', 'Power draw', 'Pobór prądu'));
 sens('sensor.prad_dzis', 9.8, 'kWh', 'energy', L('Prąd dziś', 'Electricity today'));
+if (q.has('history')) put('sensor.prad_dzis', 9.8, {unit_of_measurement: 'kWh', device_class: 'energy', state_class: 'total_increasing', friendly_name: L('Prąd dziś', 'Electricity today')});
 sens('sensor.gaz_dzis', 18.4, 'kWh', 'energy', L('Gaz dziś', 'Gas today'));
 // ?heat_pump: pompa ciepła (#78) z przykładowymi danymi na zakładce Ogrzewanie
 if (q.has('heat_pump')) {
@@ -399,6 +400,9 @@ const moveCover = (id, service, data) => {
 };
 // own tab (#79, demo: ?own_tab): a tab created in Settings and filled with Customise
 const chipPrefs = {v: 1, ui: {tab_tiles: {home: {add: ['sensor.odjazd']}}}, entities: {'sensor.odjazd': {chips: [{e: 'sensor.opoznienie', zero: true, warn: true}, {e: 'sensor.peron'}]}}};
+// ?history: two chart tiles on Home, temperature for 24 hours and energy for 7 days
+const historyTiles = {['t' + '1'.repeat(32)]: {type: 'history', options: {entity: 'sensor.salon_temperatura', name: '', range: '24h'}}, ['t' + '2'.repeat(32)]: {type: 'history', options: {entity: 'sensor.prad_dzis', name: '', range: '7d'}}};
+const historyPrefs = {v: 1, ui: {tab_tiles: {home: {special: historyTiles, order: Object.keys(historyTiles).map(id => `tile:${id}`)}}}};
 const ownTabPrefs = () => ({v: 1, own: {own1: {name: data.garden, icon: 'mdi:flower', hero: 'covers',
   tiles: {add: ['light.kuchnia_led', 'switch.kuchnia_okap', 'cover.salon_taras', 'cover.brama', 'climate.sypialnia_klima', 'scene.wieczor', 'script.podlewanie', 'sensor.stacja_aqi', 'sensor.ogrod_wilgotnosc']}}}});
 // what TaskMate does with a tap, in short: a task or a reward waits, a parent approves or sends it back
@@ -479,6 +483,12 @@ hass = {states: {}, entities: serverReg.entities, devices: serverReg.devices, ar
       {type: 'solar', stat_energy_from: 'sensor.pv_dzis', stat_rate: 'sensor.pv_moc'},
       {type: 'battery', stat_energy_from: 'sensor.magazyn_oddane', stat_energy_to: 'sensor.magazyn_przyjete', stat_rate: 'sensor.magazyn_moc', stat_soc: 'sensor.magazyn_soc', capacity: 10}]};
     if (msg.type === 'recorder/statistic_during_period') return {change: {'sensor.prad_dzis': 4.1, 'sensor.oddane_dzis': 3.2, 'sensor.pv_dzis': 11.6, 'sensor.magazyn_oddane': 2.3, 'sensor.magazyn_przyjete': 4.0}[msg.statistic_id] ?? null};
+    // hourly statistics for the History and statistics tile: a room warmer in the evening, more energy used at breakfast and in the evening
+    if (msg.type === 'recorder/statistics_during_period') {
+      const id = msg.statistic_ids[0], from = +new Date(msg.start_time), own = Number(hass.states[id]?.state) || 0;
+      return {[id]: Array.from({length: Math.round((new Date(msg.end_time) - from) / 36e5)}, (_, i) => { const start = from + i * 36e5, h = new Date(start).getHours(), day = Math.floor(start / 864e5);
+        return {start, mean: own * (1 + .05 * Math.sin((h - 13) / 24 * 2 * Math.PI) + .02 * Math.sin(day * 1.7)), change: (.18 + (h > 5 && h < 9 ? .35 : 0) + (h > 16 && h < 23 ? .55 : 0)) * (1 + .25 * Math.sin(day * 2.1))}; })};
+    }
     if (msg.type !== 'history/history_during_period') return {};
     if (msg.entity_ids?.[0] === 'sensor.team_tracker_northfield') return {'sensor.team_tracker_northfield': window.fbHistory};
     // przykładowa historia poboru mocy z ostatnich 3 godzin (wykres na kafelku Energia)
@@ -489,7 +499,7 @@ hass = {states: {}, entities: serverReg.entities, devices: serverReg.devices, ar
     return {[msg.entity_ids[0]]: pts};
   },
   callApi: async (method, path) => { const id = String(path).match(/^calendars\/([^?]+)/)?.[1]; return id ? (data.cal[id] || []) : []; },
-  connection: {subscribeMessage: async (cb, msg) => { setTimeout(() => cb(msg.type === 'frontend/subscribe_user_data' ? {value: account ? account.get() : q.has('own_tab') ? ownTabPrefs() : q.has('chips') ? chipPrefs : q.has('lights') ? {v: 1, ui: {lights_window: true}} : q.has('ptz') ? ptzPrefs : q.has('kids') ? {v: 1, ui: {kids_on: true}} : undefined} : msg.type === 'persistent_notification/subscribe' ? {type:'current', notifications:{demo:{notification_id:'demo', ...data.notice, created_at:new Date(Date.now() - 5 * 6e4).toISOString()}}} : {forecast: msg.forecast_type === 'hourly' ? data.hourly : data.daily}), 30); return () => {}; }},
+  connection: {subscribeMessage: async (cb, msg) => { setTimeout(() => cb(msg.type === 'frontend/subscribe_user_data' ? {value: account ? account.get() : q.has('own_tab') ? ownTabPrefs() : q.has('chips') ? chipPrefs : q.has('lights') ? {v: 1, ui: {lights_window: true}} : q.has('ptz') ? ptzPrefs : q.has('history') ? historyPrefs : q.has('kids') ? {v: 1, ui: {kids_on: true}} : undefined} : msg.type === 'persistent_notification/subscribe' ? {type:'current', notifications:{demo:{notification_id:'demo', ...data.notice, created_at:new Date(Date.now() - 5 * 6e4).toISOString()}}} : {forecast: msg.forecast_type === 'hourly' ? data.hourly : data.daily}), 30); return () => {}; }},
   callService: async (domain, service, data = {}) => {
     if (domain === 'taskmate') return kidsDemo(service, data);
     const c = {};
