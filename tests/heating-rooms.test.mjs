@@ -303,7 +303,8 @@ function haSchedules(log) {
   };
   const call = async msg => {
     if (msg.type === 'schedule/list') return structuredClone([...items.values()]);
-    log.push(plain(msg));
+    // Aura's own delayed settings save is not a heating request (on a busy computer it lands in the middle of a test)
+    if (!/^frontend\/(get|set)_user_data$/.test(msg.type)) log.push(plain(msg));
     if (msg.type === 'schedule/create') { const id = `sch${items.size + 1}`; names[id] = items.size ? `schedule.aura_heizplan_${items.size + 1}` : 'schedule.aura_heizplan'; return store(id, plain(msg)); }
     if (msg.type === 'schedule/update') { if (!items.has(msg.schedule_id)) throw {code:'not_found'}; return store(msg.schedule_id, plain(msg)); }
     if (msg.type === 'schedule/delete') { if (!items.delete(msg.schedule_id)) throw {code:'not_found'}; return null; }
