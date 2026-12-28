@@ -794,6 +794,22 @@
     ],
     "0.23.1 chosen solar power counts and meters are listed in Settings": [
       "old-solar-sources.test.mjs"
+    ],
+    "0.24.0 copy of an own tab (383)": [
+      "own-tabs-79.test.mjs"
+    ],
+    "0.24.0 calendars and tasks on own tabs (384)": [
+      "scoped-agenda-384.test.mjs",
+      "todo-refresh.test.mjs"
+    ],
+    "0.24.0 appliance details window (370)": [
+      "appliances.test.mjs"
+    ],
+    "0.24.0 quick actions ask before switching": [
+      "quick-action-confirm.test.mjs"
+    ],
+    "0.24.0 voice answer without sound and deleted assistant": [
+      "orb-assist-289.test.mjs"
     ]
   },
   "translationKeys": [
@@ -1126,6 +1142,11 @@
     "Historia i statystyki",
     "Wartość średnia",
     "Zmiana",
-    "Zakres czasu"
+    "Zakres czasu",
+    "Duplikuj",
+    "Nadchodzące wydarzenia",
+    "Konserwacja",
+    "Brak wolnych miejsc na kopię zakładki.",
+    "Kopia ma własny układ i steruje tymi samymi encjami w Home Assistant."
   ]
 }

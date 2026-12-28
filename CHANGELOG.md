@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.24.0
+
+- **Copy your own tab:** in Settings → Menu tabs, a new button next to your own tab makes a copy with its own layout. The copy opens ready for changes and controls the same devices.
+- **Calendars and tasks on your own tabs:** two new tiles, Upcoming events and Tasks. Each tile has its own calendars or lists, so a school tab can show only school things. Add them with the gear → Add tile.
+- **Appliance details:** a new Details button on washers, dryers, dishwashers, coffee machines and ovens opens a window with readings, controls and maintenance warnings. Start and stop still need a second tap.
+- **Confirmation for quick actions:** the buttons under the orb now respect "Confirm before switching". Before, they switched on the first tap. A new lock button next to each action in Settings turns the question on, for example for a gate. It also works for scenes and scripts, and a quick double tap by accident does not count.
+- **Voice assistant:** when your own voice does not answer, Aura shows the text answer instead of waiting. When a chosen assistant was deleted in Home Assistant, Aura uses the default one. On phones the voice window now stays above the bottom bar.
+- **Illustrated guides:** new short guides with pictures, in English and German.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.23.1
 
 - **Screensaver:** it no longer starts while you scroll for a long time without lifting your finger, or while you type on the on-screen keyboard.
