@@ -782,6 +782,9 @@
     ],
     "0.23.0 README and help pages": [
       "help-pages.test.mjs"
+    ],
+    "0.23.0 old solar meters do not hide live solar power": [
+      "old-solar-sources.test.mjs"
     ]
   },
   "translationKeys": [

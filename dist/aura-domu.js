@@ -15736,9 +15736,10 @@ class AuraDomu extends HTMLElement {
       }
     }
     const grid = total(Array.from(gridRates.values(),p=>p ? this.powerOf(p) : null));
-    // wycofane PV (#25): bez czujnika mocy, a jego licznik energii już nie istnieje w HA (zostaje tylko dla historii w panelu Energia)
-    // (tylko gdy inne źródło PV ma czujnik mocy; samo PV bez czujnika dalej znaczy „brak pełnych danych”)
-    const retired = x => !x.power && x.stat && !this._hass?.states?.[x.stat] && src.solar.some(y=>y.power);
+    // wycofane PV (#25): bez czujnika mocy, a jego licznik nie działa (zostaje tylko dla historii w panelu Energia), albo drugi licznik
+    // tego samego falownika. Tylko gdy inne źródło PV ma czujnik mocy; samo PV bez czujnika dalej znaczy „brak pełnych danych”
+    const device = id => this._hass?.entities?.[id]?.device_id;
+    const retired = x => !x.power && x.stat && src.solar.some(y=>y.power && (this.deadMeter(x.stat) || device(x.stat) && [y.power.rate,y.power.from].some(id=>id && device(id) === device(x.stat))));
     // ten sam czujnik w kilku źródłach (np. wybrany w Ustawieniach i w drugim wpisie panelu Energia) liczy się raz
     const once = list => { const seen = new Set(); return list.filter(({power:p})=>{ if (p?.skip) return false; const k = p?.from ? `${p.from}|${p.to}` : p?.rate; if (!k) return true; if (seen.has(k)) return false; seen.add(k); return true; }); };
     const solarSources = once(src.solar.filter(x=>!retired(x)));
@@ -15897,6 +15898,8 @@ class AuraDomu extends HTMLElement {
     const from = f.source === 'yaml' ? T('Czujniki z energy_page.forecast') : T('Z integracji {n}',{n:names[f.source] || f.source});
     return `<article class="tile wide-tile"><span class="label">${icon('sun')}${T('Prognoza PV')}</span><div class="card-body"><p class="note-line">${escapeHTML(T('Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.'))}</p><div class="card-list"><div class="f1-row${on ? '' : ' done'}">${icon('sun')}<div><b>${T('Pokaż prognozę PV')}</b><small>${escapeHTML(from)}</small></div><button class="toggle" data-act="pv-forecast" aria-pressed="${on}" aria-label="${escapeHTML(T('Pokaż prognozę PV'))}">${icon('power')}</button></div></div></div></article>`;
   }
+  // licznik usunięty z HA albo bez odczytu
+  deadMeter(id) { return ['unavailable','unknown',undefined].includes(this._hass?.states?.[id]?.state); }
   energyToday() {
     void this.loadEnergyDay();
     const src = this.energySources(), d = this.energyDayFor === this.dayKey(Date.now()) ? this.energyDay || {} : {};
@@ -15905,7 +15908,9 @@ class AuraDomu extends HTMLElement {
     // Wyjątek: oddawanie do sieci jest opcjonalne (sieć bez eksportu to 0, nie brak danych)
     const sum = list => { if (!list.length || list.every(x=>x == null)) return undefined; let t = 0; for (const id of list.flat()) { if (id == null || d[id] == null) return null; t += d[id]; } return t; };
     const gridIn = sum(src.grid.map(g=>g.import?.length ? g.import : null)), gridOut = sum(src.grid.filter(g=>g.export?.length).map(g=>g.export));
-    const solar = sum(src.solar.map(x=>x.stat || null)), charge = sum(src.battery.map(b=>b.charge || null)), discharge = sum(src.battery.map(b=>b.discharge || null));
+    // stary licznik PV zostawiony dla historii nie blokuje dzisiejszej sumy, gdy inny licznik PV ma wartość
+    const pv = src.solar.filter(x=>!(x.stat && d[x.stat] == null && this.deadMeter(x.stat) && src.solar.some(y=>y.stat && d[y.stat] != null)));
+    const solar = sum(pv.map(x=>x.stat || null)), charge = sum(src.battery.map(b=>b.charge || null)), discharge = sum(src.battery.map(b=>b.discharge || null));
     let home = src.home?.stat ? sum([src.home.stat]) : undefined;
     // dom liczymy tylko, gdy każde istniejące źródło ma dzienną statystykę (PV bez statystyki ≠ PV z zerem)
     const known = (n,v) => !n || v != null;

@@ -3,6 +3,7 @@
 ## 0.23.0
 
 - **History and statistics tile:** a new chart tile for any sensor with a number. Measurements such as temperature or power are shown as a line, energy meters as bars. Choose 24 hours, 7 days or 30 days. Missing data leaves a gap instead of a false zero. Add it on any tab with the gear → Add tile → History and statistics. No YAML needed.
+- **Solar power with old meters:** old solar meters kept in the Home Assistant Energy dashboard for their history no longer hide the live solar power and home use. A second meter of the same inverter no longer does either.
 - **Shorter guide:** the README now starts with installation, and the new help pages show current screenshots and every tab, in English and Polish.
 - Thank you all for your suggestions, reports and fixes!
 
