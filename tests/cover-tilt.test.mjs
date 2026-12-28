@@ -126,3 +126,24 @@ test('tilt_range: 180 turns the slats through a half circle: horizontal at 50, c
     for (const html of [tile(card), popup(card).visual]) assert.match(html, new RegExp(`slats turn" style="--t:${angle}"`), String(tilt));
   }
 });
+
+// the round menu of the room
+const ring = (features, attrs = {}, cover = {}) => {
+  const card = blind(features, attrs);
+  card.config = {room_menu:true, rooms:[{id:'living', name:'Living room', covers:[{entity:'cover.venetian', ...cover}]}]};
+  return {card, options:card.ringOptions('blinds', card.ringRoom('living'))};
+};
+
+test('the round menu has one button for the slats, a blind without tilt keeps its four buttons', () => {
+  assert.equal(ring(255, {current_tilt_position:0}).options.map(o => o.key).join(), 'open,half,slats,close,stop');
+  assert.equal(ring(15).options.map(o => o.key).join(), 'open,half,close,stop');
+});
+
+test('the slats button opens to 100, or to 50 for slats that close both ways, and closes to 0', () => {
+  for (const [cover, tilt, on, sent] of [[{}, 0, false, 100], [{}, 100, true, 0], [{tilt_range:180}, 0, false, 50], [{tilt_range:180}, 100, false, 50], [{tilt_range:180}, 50, true, 0]]) {
+    const {card, options} = ring(255, {current_tilt_position:tilt}, cover), slats = options.find(o => o.key === 'slats');
+    assert.equal(slats.on, on, JSON.stringify([cover, tilt]));
+    slats.run();
+    assert.equal(JSON.stringify(card.calls), JSON.stringify([['cover', 'set_cover_tilt_position', {entity_id:['cover.venetian'], tilt_position:sent}]]));
+  }
+});

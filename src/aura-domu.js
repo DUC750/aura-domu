@@ -2189,6 +2189,7 @@ const glyphs = {
   car:'M5 14.5l1.6-4.3A2 2 0 0 1 8.5 9h7a2 2 0 0 1 1.9 1.2L19 14.5 M4 14.5h16v3.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V17H7v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z M7.5 15.8h.01 M16.5 15.8h.01',
   battery:'M4 8h13a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z M20 10.5v3 M6.5 11v2 M9.5 11v2',
   more:'M6.6 12a1.4 1.4 0 1 1-2.8 0 1.4 1.4 0 0 1 2.8 0z M13.4 12a1.4 1.4 0 1 1-2.8 0 1.4 1.4 0 0 1 2.8 0z M20.2 12a1.4 1.4 0 1 1-2.8 0 1.4 1.4 0 0 1 2.8 0z',
+  slats:'M5 8l14-3.5 M5 14l14-3.5 M5 20l14-3.5',
   blinds:'M4 4.5h16 M5.5 4.5v15h13v-15 M5.5 8.5h13 M5.5 12.5h13 M5.5 16.5h13 M12 19.5v2',
   lock:'M7.5 11V8a4.5 4.5 0 0 1 9 0v3 M5.5 11h13v9.5h-13z M12 14.5v2.5',
   person:'M12 11.5a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6z M4.5 20.5a7.5 7.5 0 0 1 15 0',
@@ -9634,11 +9635,23 @@ class AuraDomu extends HTMLElement {
         return list.length ? [{key,cap:T(cap),...look,run:()=>this.call(`ring:${room.id}:${cmd}`,'cover',cmd,{entity_id:list.map(r=>r.id),...data},'Rolety nie przyjęły polecenia.')}] : [];
       };
       return [...opt('open','Otwórz',{glyph:'chevUp'},1,'open_cover'),...opt('half','Do połowy',{text:'50%'},4,'set_cover_position',{position:50}),
-        ...opt('close','Zamknij',{glyph:'chevDown'},2,'close_cover'),...opt('stop','Zatrzymaj',{glyph:'square'},8,'stop_cover')];
+        ...this.ringSlats(room,all),...opt('close','Zamknij',{glyph:'chevDown'},2,'close_cover'),...opt('stop','Zatrzymaj',{glyph:'square'},8,'stop_cover')];
     }
     const row = kind === 'climate' ? this.ringClimates(room)[0] : null;
     if (!row) return [];
     return [{key:`up:${row.id}`,cap:T('Cieplej'),glyph:'chevUp',run:()=>this.stepTemp(row.id,1)},{key:`down:${row.id}`,cap:T('Chłodniej'),glyph:'chevDown',run:()=>this.stepTemp(row.id,-1)}];
+  }
+  // slats: one button that opens and closes them; open is 50 for slats that close both ways, otherwise 100
+  ringSlats(room,shades) {
+    const list = shades.filter(r=>(Number(r.attrs.supported_features) & 128) > 0);
+    if (!list.length) return [];
+    const full = r=>this.tiltsBothWays(r) ? 50 : 100;
+    const isOpen = r=>{ const at = this.coverTiltAt(r); return at != null && Math.abs(at * 100 - full(r)) < full(r) * .8; };
+    const on = list.some(isOpen);
+    return [{key:'slats',cap:T('Lamele'),glyph:'slats',on,run:()=>Promise.all([50,100].map(v=>{
+      const part = list.filter(r=>full(r) === v);
+      return part.length ? this.call(`ring:${room.id}:tilt:${v}`,'cover','set_cover_tilt_position',{entity_id:part.map(r=>r.id),tilt_position:on ? 0 : v},'Rolety nie przyjęły polecenia.') : null;
+    }))}];
   }
   ringState(kind,room) {
     if (kind === 'media') {
@@ -13820,9 +13833,11 @@ class AuraDomu extends HTMLElement {
   }
   // Most blinds close at 0 and are open at 100. With `tilt_range: 180` in `rooms` the slats turn through a half circle:
   // closed at 0, horizontal at 50, closed the other way at 100. Home Assistant does not report which of the two it is
+  tiltsBothWays(row,item) {
+    return [item,...this.getModel().roomsCfg.flatMap(r=>listOf(r.covers))].some(i=>i?.entity === row.id && Number(i.tilt_range) === 180);
+  }
   slatAngle(row,item,tilt) {
-    const half = [item,...this.getModel().roomsCfg.flatMap(r=>listOf(r.covers))].some(i=>i?.entity === row.id && Number(i.tilt_range) === 180);
-    return Math.round(tilt * (half ? 180 : 86) * 10) / 10;
+    return Math.round(tilt * (this.tiltsBothWays(row,item) ? 180 : 86) * 10) / 10;
   }
   // the drawn slats turn once when the reported tilt changes, on the tile and in the popup
   slatsHTML(row,item,drop = 100) {
