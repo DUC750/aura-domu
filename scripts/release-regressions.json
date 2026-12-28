@@ -821,6 +821,23 @@
       "chart-axes-446.test.mjs",
       "chart-width-446.test.mjs",
       "history-tile-368.test.mjs"
+    ],
+    "0.26.0 Climate and Heating in one tab, ventilation section (390, 451)": [
+      "climate-heating-390.test.mjs",
+      "heating-rooms.test.mjs"
+    ],
+    "0.26.0 moving heating picture": [
+      "heating-picture-motion.test.mjs",
+      "heat-pump-art.test.mjs"
+    ],
+    "0.26.0 Rooms on Home in Settings (448)": [
+      "settings-0189.test.mjs"
+    ],
+    "0.26.0 smooth keyboard in the to-do window (450)": [
+      "todo-keyboard.test.mjs"
+    ],
+    "0.26.0 album covers and smooth volume": [
+      "media-cover-volume.test.mjs"
     ]
   },
   "translationKeys": [

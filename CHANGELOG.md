@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.26.0
+
+- **Climate and Heating in one tab:** when your home has both, one Climate tab now shows rooms with their thermostats, air conditioning, fans, and then the boiler, heating mode and plan. On a phone each room is one row that opens on tap. Your saved layouts and old links to Heating still work. Prefer two tabs? Choose Settings → Heating → Where to show heating → Own tab.
+- **Ventilation units:** whole-house ventilation units have their own section in Climate.
+- **Moving heating picture:** the flame and the warmth above the radiator move while something is really heating. They stay still when animations are off.
+- **Rooms on Home:** show or hide the whole Rooms section in Settings → Home → Rooms on Home. The Rooms tab does not change.
+- **Shopping and tasks on phones:** the list window moves more smoothly when the on-screen keyboard opens and closes, and the add field stays in place.
+- **Media player:** album covers now load through Home Assistant first, and an icon replaces a cover that cannot load. A tap on the volume bar changes the sound smoothly instead of in one jump.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.25.1
 
 - **Charts are easier to read:** History and statistics tiles now have round numbers on the side, light grid lines, and hours, weekdays or dates below.
