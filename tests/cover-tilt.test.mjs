@@ -81,7 +81,7 @@ test('keyboard focus stays on the slat slider when the tile is drawn again', () 
 });
 
 test('the drawn slats follow the reported tilt, on the tile and in the popup', () => {
-  for (const [tilt, t] of [[0, '0'], [50, '43'], [100, '86']]) {
+  for (const [tilt, t] of [[0, '0'], [50, '45'], [100, '90']]) {
     const card = blind(255, {current_tilt_position:tilt});
     for (const html of [tile(card), popup(card).visual]) {
       assert.match(html, new RegExp(`class="blind-slats turn" style="--t:${t}">(<i></i>)+</div>`), String(tilt));
@@ -95,7 +95,7 @@ test('a changed tilt turns the slats once, from the old angle to the new one', (
   tile(card);
   card.row('cover.venetian').attrs.current_tilt_position = 50;
   const html = tile(card);
-  assert.match(html, /class="blind-slats turn" data-tt0="\d+" style="--t:43;--tfrom:0;--tms:\d+ms"/);
+  assert.match(html, /class="blind-slats turn" data-tt0="\d+" style="--t:45;--tfrom:0;--tms:\d+ms"/);
   assert.equal(tile(card), html, 'the same turn, not a new one');
 });
 
@@ -127,6 +127,15 @@ test('tilt_range: 180 turns the slats through a half circle: horizontal at 50, c
   }
 });
 
+test('the drawing follows the open and closed positions and the angles that Home Assistant reports', () => {
+  const both = {open_tilt_position:50, closed_tilt_positions:[0, 100]};
+  for (const [attrs, tilt, angle] of [
+    [both, 0, '0'], [both, 50, '90'], [both, 100, '180'],
+    [{open_tilt_position:0, closed_tilt_positions:[100]}, 0, '90'], [{open_tilt_position:0, closed_tilt_positions:[100]}, 100, '180'],
+    [{...both, tilt_start_angle:-90, tilt_end_angle:90}, 25, '45'], [{open_tilt_position:100, closed_tilt_positions:[0], tilt_start_angle:-60, tilt_end_angle:0}, 0, '30'],
+  ]) assert.match(tile(blind(255, {current_tilt_position:tilt, ...attrs})), new RegExp(`slats turn" style="--t:${angle}"`), JSON.stringify([attrs, tilt]));
+});
+
 // the round menu of the room
 const ring = (features, attrs = {}, cover = {}) => {
   const card = blind(features, attrs);
@@ -139,10 +148,11 @@ test('the round menu has one button for the slats, a blind without tilt keeps it
   assert.equal(ring(15).options.map(o => o.key).join(), 'open,half,close,stop');
 });
 
-test('the slats button opens to 100, or to 50 for slats that close both ways, and closes to 0', () => {
-  for (const [cover, tilt, on, sent] of [[{}, 0, false, 100], [{}, 100, true, 0], [{tilt_range:180}, 0, false, 50], [{tilt_range:180}, 100, false, 50], [{tilt_range:180}, 50, true, 0]]) {
-    const {card, options} = ring(255, {current_tilt_position:tilt}, cover), slats = options.find(o => o.key === 'slats');
-    assert.equal(slats.on, on, JSON.stringify([cover, tilt]));
+test('the slats button moves to the open and the closed position that Home Assistant reports, or tilt_range sets', () => {
+  const both = {open_tilt_position:50, closed_tilt_positions:[0, 100]}, turned = {open_tilt_position:0, closed_tilt_positions:[100]};
+  for (const [cover, tilt, on, sent, attrs] of [[{}, 0, false, 50, both], [{}, 100, false, 50, both], [{}, 51, true, 0, both], [{}, 100, false, 0, turned], [{}, 0, true, 100, turned], [{}, 0, false, 100], [{}, 100, true, 0], [{tilt_range:180}, 0, false, 50], [{tilt_range:180}, 100, false, 50], [{tilt_range:180}, 50, true, 0]]) {
+    const {card, options} = ring(255, {current_tilt_position:tilt, ...attrs}, cover), slats = options.find(o => o.key === 'slats');
+    assert.equal(slats.on, on, JSON.stringify([cover, tilt, attrs]));
     slats.run();
     assert.equal(JSON.stringify(card.calls), JSON.stringify([['cover', 'set_cover_tilt_position', {entity_id:['cover.venetian'], tilt_position:sent}]]));
   }
