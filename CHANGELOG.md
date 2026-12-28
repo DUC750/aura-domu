@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.27.0
+
+- **Moving header pictures:** the picture at the top of a tab now moves when something really happens there. For example, Media moves when something plays, Rooms when a light is on, Climate when a fan runs or the air conditioner cools, Security when protection is on, Blinds while a blind opens or closes, and Bins when a collection is near. The clock in Calendar shows the real time of your home. The pictures stay still when animations are off.
+- **Volume:** the smooth volume change no longer takes over when somebody changes the sound elsewhere or a speaker joins or leaves the group. Players with only a few volume levels reach the level you chose.
+- **Climate and heating:** a main thermostat without a reading is no longer shown as heating. Floor heating and heating state are shown more reliably.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.26.0
 
 - **Climate and Heating in one tab:** when your home has both, one Climate tab now shows rooms with their thermostats, air conditioning, fans, and then the boiler, heating mode and plan. On a phone each room is one row that opens on tap. Your saved layouts and old links to Heating still work. Prefer two tabs? Choose Settings → Heating → Where to show heating → Own tab.

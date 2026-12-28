@@ -838,6 +838,14 @@
     ],
     "0.26.0 album covers and smooth volume": [
       "media-cover-volume.test.mjs"
+    ],
+    "0.27.0 moving header pictures": [
+      "header-motion.test.mjs",
+      "header-pictures-ready.test.mjs"
+    ],
+    "0.27.0 volume steps and heating state": [
+      "media-cover-volume.test.mjs",
+      "climate-heating-390.test.mjs"
     ]
   },
   "translationKeys": [
