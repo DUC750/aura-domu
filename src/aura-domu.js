@@ -601,7 +601,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 @media (max-width:600px){.flow-svg .lb{font-size:30px}.flow-svg .lb.small{font-size:19px}.flow-svg .sub{font-size:14px}.flow-svg .lb.small + .sub{font-size:13px}}
 .flow-dev .label ha-icon{--mdc-icon-size:17px;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs);color:var(--muted)}
 .flow-dev.active .label ha-icon{color:var(--accent)}
-.aura-dialog{border:1px solid var(--edge);border-radius:22px;background:var(--convex);box-shadow:var(--raised);color:var(--ink);padding:20px;width:min(470px,calc(100vw / var(--aura-zoom,1) - 30px));max-height:calc(100vh / var(--aura-zoom,1) - 40px);overflow:auto;box-sizing:border-box}
+.aura-dialog{overscroll-behavior:contain;border:1px solid var(--edge);border-radius:22px;background:var(--convex);box-shadow:var(--raised);color:var(--ink);padding:20px;width:min(470px,calc(100vw / var(--aura-zoom,1) - 30px));max-height:calc(100vh / var(--aura-zoom,1) - 40px);overflow:auto;box-sizing:border-box}
 .aura-dialog::backdrop{background:#16192470}
 .aura-dialog h2{margin:0 0 3px;font-size:19px;font-weight:500}
 .aura-dialog .ed-sub{color:var(--muted);font-size:12px;margin:0 0 6px;overflow-wrap:anywhere}
@@ -875,6 +875,25 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .todo-text{display:grid;gap:2px;min-width:0;text-align:left}.todo-due{font-size:11.5px;color:var(--muted)}.todo-due.today{color:var(--accent)}.todo-due.late{color:var(--bad)}.tile small.task-late{color:var(--bad)}
 .aura-dialog .todo-head{position:sticky;top:-20px;z-index:3;margin:-20px -20px 0;padding:20px 62px 8px 20px;background:var(--convex);border-radius:22px 22px 0 0}.aura-dialog .todo-head h2{margin:0;overflow-wrap:anywhere}.aura-dialog .todo-head .pop-x{top:12px;right:12px}
 .todo-form{margin:12px 0 4px}.aura-dialog .modes+.todo-form{margin-top:10px}
+/* okno listy zakupów/zadań samo się nie przewija: nagłówek, listy i pole „Dopisz…” stoją, przewija się tylko .todo-scroll */
+.aura-dialog[open]:has(>.todo-scroll){display:flex;flex-direction:column;overflow:hidden;padding:0}
+.aura-dialog:has(>.todo-scroll)>:not(.todo-head,.todo-scroll){flex:none;margin-left:20px;margin-right:20px}
+.aura-dialog:has(>.todo-scroll) .todo-head{position:static;margin:0;flex:none}
+.aura-dialog:has(>.todo-scroll)>.todo-form{margin-bottom:6px}
+.todo-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 20px 20px}
+/* klawiatura ekranowa w aplikacji HA na Androidzie zmienia wysokość strony klatka po klatce. Zmierzone na telefonie (90 Hz, tyle
+   nowych klatek przy otwieraniu / zamykaniu klawiatury): bez tych reguł 11 / 11, z nimi 25 / 18, puste okno bez strony 27 / 25.
+   Potrzebne są obie części naraz: zawartość okna na osobnych warstwach z jednolitym tłem (telefon je tylko przesuwa) i strona pod
+   przyciemnieniem lżejsza: bez cieni i rozmycia, każdy kafelek na własnej warstwie. Zatrzymujemy tylko pętle w ilustracjach, nie
+   animacje wejścia (zatrzymane na starcie zostałyby niewidoczne) */
+@media(hover:none) and (pointer:coarse){
+.aura-dialog:has(>.todo-scroll){background:color-mix(in srgb,var(--high) 55%,var(--low));box-shadow:none}
+.aura-dialog:has(>.todo-scroll) .todo-head{background:none}
+.aura-dialog:has(>.todo-scroll),.aura-dialog:has(>.todo-scroll)>*,.todo-scroll>*{will-change:transform}
+.aura:has(>.aura-dialog[open]>.todo-scroll)>:is(header,section:not(.voice-pop)),.aura:has(>.aura-dialog[open]>.todo-scroll)>:is(header,section:not(.voice-pop)) *,.aura:has(>.aura-dialog[open]>.todo-scroll)>:is(header,section:not(.voice-pop)) *::before,.aura:has(>.aura-dialog[open]>.todo-scroll)>:is(header,section:not(.voice-pop)) *::after{box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:none!important}
+.aura:has(>.aura-dialog[open]>.todo-scroll)>:is(header,section:not(.voice-pop)) :is(svg *,.orb-zone *){animation-play-state:paused!important}
+.aura:has(>.aura-dialog[open]>.todo-scroll)>:is(header,section:not(.voice-pop)) :is(.tile,.entity,.stage,.preset,.block-head,.quiet){will-change:transform}
+}
 .lights-search{margin:12px 0 14px;font-size:16px;min-height:44px}.lights-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;min-height:44px}.lights-list .entity-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
 .cam-switch{position:relative;width:100%;min-width:0;align-self:start;border-radius:19px}
 .cam-step{position:absolute;top:0;bottom:44px;width:52px;z-index:2;display:grid;place-items:center;padding:0;border:0;background:none;color:#fff;cursor:pointer}
@@ -7754,10 +7773,13 @@ class AuraDomu extends HTMLElement {
     const hours = container.querySelector?.('.hours'), hoursLeft = hours?.scrollLeft, hoursFocused = Boolean(hours) && focus === hours;
     const chart = inside && focus.matches?.('.history-area svg') && focus.closest('[data-chart]')?.dataset.chart;
     const scrollBoxes = this.captureScrollPositions();
+    // przewijana lista w oknie listy zakupów/zadań jest rysowana od nowa — ta sama lista zostaje w tym samym miejscu
+    const oldList = container.querySelector?.('.todo-scroll'), listTop = oldList?.scrollTop;
     if (this.litTile && container.contains(this.litTile)) this.resetTileLight();
     this.signatures[selector] = signature;
     if (selector === '.overview' && this.homeCameraTiles?.size) this.updateCameraOverview(container,value);
-    else container.innerHTML = value;
+    else if (!this.keepForm(container,value)) container.innerHTML = value;
+    if (listTop) { const list = container.querySelector?.('.todo-scroll'); if (list && list.dataset.list === oldList.dataset.list) list.scrollTop = listTop; }
     let restored = null;
     if (key) restored = [...container.querySelectorAll('[data-id]')].find(el => el.dataset.id === key && el.dataset.act === focus.dataset.act && el.dataset.step === focus.dataset.step && el.dataset.ring === focus.dataset.ring);
     else if (act) restored = [...container.querySelectorAll('[data-act]')].find(el => el.dataset.act === act && el.dataset.val === val && el.dataset.mode === focus.dataset.mode && el.dataset.tab === focus.dataset.tab);
@@ -7780,6 +7802,25 @@ class AuraDomu extends HTMLElement {
     restored?.focus?.({preventScroll:true});
     this.restoreScrollPositions(scrollBoxes);
     if (hoursLeft && container.querySelector('.hours')) container.querySelector('.hours').scrollLeft = hoursLeft;
+  }
+
+  // Lista zakupów/zadań: formularz „Dopisz…” zostaje tym samym elementem, a wymieniamy tylko resztę okna. Zastąpienie pola
+  // w fokusie zabiera fokus i chowa klawiaturę (tuż po otwarciu, gdy dociąga się lista, i po każdej zmianie listy w HA),
+  // a z nim znika też niewysłany wpis
+  keepForm(container,value) {
+    const form = container.querySelector?.(':scope > .todo-form');
+    if (!form?.isConnected || form.parentNode !== container || typeof document === 'undefined') return false;
+    const tpl = document.createElement('template');
+    tpl.innerHTML = value;
+    if (!tpl.content?.childNodes) return false;
+    const next = [...tpl.content.childNodes], at = next.findIndex(n=>n.nodeType === 1 && n.matches('.todo-form'));
+    // inna lista albo język = nowe pole; całego HTML nie porównujemy, bo np. menedżer haseł dopisuje polu własne atrybuty
+    const same = f => { const i = f.querySelector('input'); return `${i?.dataset.list}|${i?.placeholder}`; };
+    if (at < 0 || same(next[at]) !== same(form)) return false;
+    for (const n of [...container.childNodes]) if (n !== form) n.remove();
+    form.before(...next.slice(0,at));
+    form.after(...next.slice(at + 1));
+    return true;
   }
 
   // the button under a finger or mouse button must stay the same element until release, otherwise pointerdown and
@@ -17863,9 +17904,9 @@ class AuraDomu extends HTMLElement {
       : `<p class="note-line">${T(tasks ? 'Zrobione' : 'Kupione')}</p><div class="todo-list todo-done">${done.map(item).join('')}</div>`;
     return `${head(this.labelFor(row))}${tabs}
       ${canAdd ? `<form class="todo-form"><input class="ed-input todo-new" data-list="${escapeHTML(id)}" maxlength="200" placeholder="${escapeHTML(T('Dopisz…'))}" autocomplete="off" enterkeyhint="done"></form>` : ''}
-      <div class="todo-list">${open.length ? open.map(item).join('') : `<p class="note-line">${T(cache?.busy && !items.length ? 'Chwilę…' : 'Lista jest pusta.')}</p>`}</div>
+      <div class="todo-scroll" data-list="${escapeHTML(id)}"><div class="todo-list">${open.length ? open.map(item).join('') : `<p class="note-line">${T(cache?.busy && !items.length ? 'Chwilę…' : 'Lista jest pusta.')}</p>`}</div>
       ${doneHTML}
-      ${done.length && canClear ? `<div class="ed-actions"><button class="mini" data-act="todo-clear">${T(tasks ? 'Wyczyść zrobione' : 'Wyczyść kupione')}</button></div>` : ''}`;
+      ${done.length && canClear ? `<div class="ed-actions"><button class="mini" data-act="todo-clear">${T(tasks ? 'Wyczyść zrobione' : 'Wyczyść kupione')}</button></div>` : ''}</div>`;
   }
   // Ustawienia → Dom i domownicy: osobno dla Zakupów i Zadań (konto HA)
   todoHideDone(tasks = this.todoMode === 'tasks') { return this.uiPrefs()[tasks ? 'tasks_hide_done' : 'shopping_hide_done'] === true; }
