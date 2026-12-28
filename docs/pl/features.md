@@ -6,7 +6,7 @@ Wszystkie zakładki dokładnie. Zakładki bez danych same się chowają.
 
 ## Dom
 
-Zegar, powitanie i **kula nastroju domu**: kolor zależy od temperatury w pokojach, tempo pulsowania od poboru prądu, czerwień oznacza alarm. Pod spodem sceny, kafelki *Teraz* (światła z „Zgaś wszystkie”, termostat, energia z wykresem, ochrona) i pokoje. Zdarzenia — dzwonek, wyciek, czad, koniec prania — pojawiają się na kuli. Gdy jutro jest odbiór śmieci albo trwa weekend F1, pokazuje się przypomnienie. Pasek **Komunikaty** nad *Teraz* pokazuje tylko to, co wymaga uwagi: komunikaty Home Assistanta (× usuwa je w HA), okna i drzwi otwarte dłużej niż 5 minut, koniec programu AGD i własne czujniki albo pomocników (np. „poczta w skrzynce”). Znika, gdy nic nie ma; każde źródło wyłączysz w **Ustawienia → Komunikaty na Domu**.
+Zegar, powitanie i **kula nastroju domu**: kolor zależy od temperatury w pokojach, tempo pulsowania od poboru prądu, czerwień oznacza alarm. Pod spodem sceny, kafelki *Teraz* (światła z „Zgaś wszystkie”, termostat, energia z wykresem, ochrona) i pokoje. Zdarzenia — dzwonek, wyciek, czad, koniec prania — pojawiają się na kuli. Gdy jutro jest odbiór śmieci albo trwa weekend F1, pokazuje się przypomnienie. Pasek **Komunikaty** nad *Teraz* pokazuje tylko to, co wymaga uwagi: komunikaty Home Assistanta (× usuwa je w HA), okna i drzwi otwarte dłużej niż 5 minut, koniec programu AGD i własne czujniki albo pomocników (np. „poczta w skrzynce”). Znika, gdy nic nie ma; każde źródło wyłączysz w **Ustawienia → Komunikaty na Domu**. Jeśli Dom ma pokazywać tylko karty, wybierz **Nie pokazuj** w **Ustawienia → Dom → Pokoje na Domu**; zakładka Pokoje nadal pokazuje wszystkie.
 
 ## Pokoje
 
@@ -21,7 +21,9 @@ Kafelki pokoi z temperaturą i liczbą świateł (żarówka zapala lub gasi cał
 
 ## Klimat i Ogrzewanie
 
-Temperatura i wilgotność każdego pokoju i wszystkie termostaty. **Klimatyzacje** mają własny panel zbudowany z tego, co urządzenie podaje w HA: tryby (Grzej, Chłodź, Osusz, Wentylator, Auto…), nawiew, kierunek góra–dół i lewo–prawo, presety (Eco, Turbo, Sen…) i włącznik. **Ogrzewanie** pokazuje kocioł (płomień i przepływ w rurach, gdy grzeje), obiegi pokoi z zaworami i podłogówką, tryby **Auto / Komfort / Eco / Boost** (zmiana dopiero po drugim stuknięciu), gaz dziś i czas pracy kotła z historii. W **mieszkaniu bez własnego kotła** (same głowice grzejników) zakładka pokazuje tylko pokoje: przegląd ze średnią temperaturą, pokojami, które proszą o ciepło, i najchłodniejszym pokojem, otwarcie zaworu w każdym pokoju i te same tryby dla wszystkich pokoi.
+Gdy dom ma jedno i drugie, są w **jednej zakładce Klimat**: pokoje z termostatami, klimatyzacja, wentylatory, rekuperator, a niżej kocioł, tryb i plan ogrzewania. Nagłówek pokazuje średnią temperaturę oraz pokoje, które grzeją lub chłodzą. Na telefonie pokój to jeden wiersz z − i +, a stuknięcie w nazwę otwiera pełną kartę. Wolisz dwie zakładki? **Ustawienia → Ogrzewanie → Gdzie pokazać ogrzewanie → Osobna zakładka**. Jeśli jedna z zakładek jest ukryta, nic się nie zmienia.
+
+Temperatura i wilgotność każdego pokoju i wszystkie termostaty. **Klimatyzacje** mają własny panel zbudowany z tego, co urządzenie podaje w HA: tryby (Grzej, Chłodź, Osusz, Wentylator, Auto…), nawiew, kierunek góra–dół i lewo–prawo, presety (Eco, Turbo, Sen…) i włącznik. **Ogrzewanie** pokazuje kocioł (płomień i przepływ w rurach, gdy grzeje), obiegi pokoi z zaworami i podłogówką, tryby **Auto / Komfort / Eco / Boost** (zmiana od razu po stuknięciu), gaz dziś i czas pracy kotła z historii. W **mieszkaniu bez własnego kotła** (same głowice grzejników) zakładka pokazuje tylko pokoje: przegląd ze średnią temperaturą, pokojami, które proszą o ciepło, i najchłodniejszym pokojem, otwarcie zaworu w każdym pokoju i te same tryby dla wszystkich pokoi.
 
 | Klimat | Ogrzewanie |
 |---|---|

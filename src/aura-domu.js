@@ -1,12 +1,12 @@
-// Aura domu — karta Home Assistanta · v0.25.1
+// Aura domu — karta Home Assistanta · v0.27.0
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.25.1 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.27.0 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 // shown in Settings, so everyone can see which file the browser really uses
-const AURA_VERSION = '0.25.1';
+const AURA_VERSION = '0.27.0';
 const AURA_CSS = `
 
 
@@ -601,7 +601,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 @media (max-width:600px){.flow-svg .lb{font-size:30px}.flow-svg .lb.small{font-size:19px}.flow-svg .sub{font-size:14px}.flow-svg .lb.small + .sub{font-size:13px}}
 .flow-dev .label ha-icon{--mdc-icon-size:17px;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs);color:var(--muted)}
 .flow-dev.active .label ha-icon{color:var(--accent)}
-.aura-dialog{border:1px solid var(--edge);border-radius:22px;background:var(--convex);box-shadow:var(--raised);color:var(--ink);padding:20px;width:min(470px,calc(100vw / var(--aura-zoom,1) - 30px));max-height:calc(100vh / var(--aura-zoom,1) - 40px);overflow:auto;box-sizing:border-box}
+.aura-dialog{overscroll-behavior:contain;border:1px solid var(--edge);border-radius:22px;background:var(--convex);box-shadow:var(--raised);color:var(--ink);padding:20px;width:min(470px,calc(100vw / var(--aura-zoom,1) - 30px));max-height:calc(100vh / var(--aura-zoom,1) - 40px);overflow:auto;box-sizing:border-box}
 .aura-dialog::backdrop{background:#16192470}
 .aura-dialog h2{margin:0 0 3px;font-size:19px;font-weight:500}
 .aura-dialog .ed-sub{color:var(--muted);font-size:12px;margin:0 0 6px;overflow-wrap:anywhere}
@@ -875,6 +875,25 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .todo-text{display:grid;gap:2px;min-width:0;text-align:left}.todo-due{font-size:11.5px;color:var(--muted)}.todo-due.today{color:var(--accent)}.todo-due.late{color:var(--bad)}.tile small.task-late{color:var(--bad)}
 .aura-dialog .todo-head{position:sticky;top:-20px;z-index:3;margin:-20px -20px 0;padding:20px 62px 8px 20px;background:var(--convex);border-radius:22px 22px 0 0}.aura-dialog .todo-head h2{margin:0;overflow-wrap:anywhere}.aura-dialog .todo-head .pop-x{top:12px;right:12px}
 .todo-form{margin:12px 0 4px}.aura-dialog .modes+.todo-form{margin-top:10px}
+/* okno listy zakupów/zadań samo się nie przewija: nagłówek, listy i pole „Dopisz…” stoją, przewija się tylko .todo-scroll */
+.aura-dialog[open]:has(>.todo-scroll){display:flex;flex-direction:column;overflow:hidden;padding:0}
+.aura-dialog:has(>.todo-scroll)>:not(.todo-head,.todo-scroll){flex:none;margin-left:20px;margin-right:20px}
+.aura-dialog:has(>.todo-scroll) .todo-head{position:static;margin:0;flex:none}
+.aura-dialog:has(>.todo-scroll)>.todo-form{margin-bottom:6px}
+.todo-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 20px 20px}
+/* klawiatura ekranowa w aplikacji HA na Androidzie zmienia wysokość strony klatka po klatce. Zmierzone na telefonie (90 Hz, tyle
+   nowych klatek przy otwieraniu / zamykaniu klawiatury): bez tych reguł 11 / 11, z nimi 25 / 18, puste okno bez strony 27 / 25.
+   Potrzebne są obie części naraz: zawartość okna na osobnych warstwach z jednolitym tłem (telefon je tylko przesuwa) i strona pod
+   przyciemnieniem lżejsza: bez cieni i rozmycia, każdy kafelek na własnej warstwie. Zatrzymujemy tylko pętle w ilustracjach, nie
+   animacje wejścia (zatrzymane na starcie zostałyby niewidoczne) */
+@media(hover:none) and (pointer:coarse){
+.aura-dialog:has(>.todo-scroll){background:color-mix(in srgb,var(--high) 55%,var(--low));box-shadow:none}
+.aura-dialog:has(>.todo-scroll) .todo-head{background:none}
+.aura-dialog:has(>.todo-scroll),.aura-dialog:has(>.todo-scroll)>*,.todo-scroll>*{will-change:transform}
+.aura:has(>.aura-dialog[open]>.todo-scroll)>:is(header,section:not(.voice-pop)),.aura:has(>.aura-dialog[open]>.todo-scroll)>:is(header,section:not(.voice-pop)) *,.aura:has(>.aura-dialog[open]>.todo-scroll)>:is(header,section:not(.voice-pop)) *::before,.aura:has(>.aura-dialog[open]>.todo-scroll)>:is(header,section:not(.voice-pop)) *::after{box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:none!important}
+.aura:has(>.aura-dialog[open]>.todo-scroll)>:is(header,section:not(.voice-pop)) :is(svg *,.orb-zone *){animation-play-state:paused!important}
+.aura:has(>.aura-dialog[open]>.todo-scroll)>:is(header,section:not(.voice-pop)) :is(.tile,.entity,.stage,.preset,.block-head,.quiet){will-change:transform}
+}
 .lights-search{margin:12px 0 14px;font-size:16px;min-height:44px}.lights-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;min-height:44px}.lights-list .entity-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
 .cam-switch{position:relative;width:100%;min-width:0;align-self:start;border-radius:19px}
 .cam-step{position:absolute;top:0;bottom:44px;width:52px;z-index:2;display:grid;place-items:center;padding:0;border:0;background:none;color:#fff;cursor:pointer}
@@ -1549,8 +1568,25 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 @media(max-width:950px){.bin-rows{grid-template-columns:1fr}.bins-next{grid-template-columns:1fr}}
 
 /* ---------- zakładka Ogrzewanie ---------- */
-#heating .hp-scene{display:none}#heating[data-hp] .page-scene .scene-img,#heating[data-hp] .page-scene .wx-scene:not(.hp-scene){display:none}#heating[data-hp] .hp-scene{display:block}
-.hp-scene .hp-fan,.hp-art .fan{transform-box:fill-box;transform-origin:center}#heating[data-hp=on] .hp-scene .hp-fan,.boiler.heating .hp-art .fan{animation:orbit 2.8s linear infinite}
+/* #390: one Climate tab. The heating drawing moves into its header, data-art picks which one shows */
+#climate:not([data-art=heating]) .heat-art{display:none!important}#climate[data-art=heating] .page-scene > .wx-scene:not(.heat-art){display:none!important}
+.clim-floor{margin:18px 0 10px;font-size:14px;font-weight:500;color:var(--muted)}.clim-floor:first-child{margin-top:0}
+.clim-rooms > * + *{margin-top:15px}#climate .heat-rooms{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.clim-heat{display:grid;grid-template-columns:minmax(250px,.85fr) minmax(0,1.7fr);gap:17px;align-items:start}.clim-heat.single{grid-template-columns:minmax(0,1fr)}
+.clim-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;min-width:0}.clim-stack .tile{min-height:130px;margin-top:0;justify-content:flex-start}.clim-stack > *{min-width:0}.clim-stack > .clim-wide{grid-column:1/-1}.clim-stack > :last-child:nth-child(even):not(.clim-wide){grid-column:auto}
+.clim-stack .tile-edit-item > .tile{width:100%;height:100%}
+.clim-note{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px;padding:13px 16px;border-radius:19px;background:var(--concave);box-shadow:var(--sunken-sm);font-size:13px}.clim-note span{flex:1 1 220px;min-width:0}
+.tile.clim-row{display:flex;flex-flow:row wrap;justify-content:flex-end;align-items:center;gap:8px;min-height:64px;padding:9px 12px}.clim-row.flow::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--hot)}
+.clim-ctl{display:flex;align-items:center;gap:8px;flex:none}.clim-open{display:flex;align-items:center;gap:10px;flex:1 1 150px;min-width:0;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.clim-open > svg{width:20px;height:20px;flex:none;color:var(--symbol)}.clim-row.flow .clim-open > svg{color:var(--hot)}
+.clim-open span{min-width:0;flex:1}.clim-open b{display:block;font-size:14px;font-weight:550;line-height:1.25;overflow-wrap:anywhere}.clim-open small{display:block;margin:1px 0 0;font-size:11.5px;color:var(--muted);line-height:1.3}.clim-open i{flex:none;font-style:normal;font-size:19px;line-height:1;color:var(--muted)}
+.clim-val{flex:none;min-width:52px;text-align:center}.clim-val b{display:block;font-size:19px;font-weight:400;letter-spacing:-.03em;line-height:1.15}.clim-val small{display:block;margin:0;font-size:11px;color:var(--muted);white-space:nowrap}
+.tile-edit-item>.clim-row{padding-inline-end:58px}.clim-row .round{flex:none;width:40px;height:40px}.clim-row .toggle{flex:none}.clim-open .clim-sum{flex:0 1 auto;max-width:50%;margin:0;font-size:12.5px;color:var(--muted);text-align:right;overflow-wrap:anywhere}
+.clim-item{position:relative;min-width:0}.clim-item > .tile{width:100%}.clim-close{position:absolute;top:8px;right:8px;z-index:2;width:40px;height:40px}.clim-item .label{padding-right:44px}
+@media(max-width:950px){.clim-heat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#climate .heat-rooms,#climate .clim-ac,.clim-stack{grid-template-columns:minmax(0,1fr);gap:10px}.clim-heat{gap:10px}.clim-stack .tile:not(.clim-row){min-height:0}
+#climate[data-merged] .page-scene:not([hidden]){min-height:0}#climate[data-merged]:not([data-hero-size=hidden]) .page-scene > .wx-scene{height:150px;max-height:150px}}
+:is(#heating,#climate) .hp-scene{display:none}:is(#heating,#climate)[data-hp] .page-scene .scene-img,:is(#heating,#climate)[data-hp] .page-scene .wx-scene:not(.hp-scene){display:none}:is(#heating,#climate)[data-hp] .hp-scene{display:block}
+.hp-scene .hp-fan,.hp-art .fan{transform-box:fill-box;transform-origin:center}:is(#heating,#climate)[data-hp=on] .hp-scene .hp-fan,.boiler.heating .hp-art .fan{animation:orbit 2.8s linear infinite}
 /* wentylator: niewidoczne koło wokół piasty (.fan-box), więc obrót fill-box/center idzie dokładnie wokół piasty; łopatki zostają w pierścieniu */
 .hp-scene .fan-box,.hp-art .fan-box{fill:none;stroke:none}
 .hp-art .tint{fill:currentColor;fill-opacity:.065}.boiler.heating .hp-art .tint{color:var(--accent);fill-opacity:.2}
@@ -1558,13 +1594,13 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
    Lekko: jedna animacja na grupę (stroke-dashoffset dziedziczą linie) i tylko kilka cykli po otwarciu zakładki albo starcie pompy,
    potem linie stoją w kolorze pracy (animacje SVG liczą się na głównym wątku; wentylator dalej pokazuje pracę) */
 .hp-art .hp-air{opacity:.35}
-#heating[data-hp=on] .hp-scene .hp-air,.boiler.heating .hp-art .hp-air{stroke:var(--aqua);opacity:1;stroke-dasharray:14 10}
+:is(#heating,#climate)[data-hp=on] .hp-scene .hp-air,.boiler.heating .hp-art .hp-air{stroke:var(--aqua);opacity:1;stroke-dasharray:14 10}
 .boiler.heating .hp-art .hp-air{stroke-dasharray:9 7}
-#heating[data-hp=on] .hp-scene .hp-airs,.boiler.heating .hp-art .hp-airs{animation:hp-air 1.6s linear 4}
+:is(#heating,#climate)[data-hp=on] .hp-scene .hp-airs,.boiler.heating .hp-art .hp-airs{animation:hp-air 1.6s linear 4}
 @keyframes hp-air{from{stroke-dashoffset:0}to{stroke-dashoffset:-48}}
 .hp-scene .hp-heats{transform-box:fill-box;transform-origin:50% 100%}
-#heating[data-hp=on] .hp-scene .hp-heat{stroke:var(--hot)}
-#heating[data-hp=on] .hp-scene .hp-heats{animation:hp-rise 2.4s ease-in-out 3}
+:is(#heating,#climate)[data-hp=on] .hp-scene .hp-heat{stroke:var(--hot)}
+:is(#heating,#climate)[data-hp=on] .hp-scene .hp-heats{animation:hp-rise 2.4s ease-in-out 3}
 @keyframes hp-rise{0%{transform:translateY(4px);opacity:0}35%{opacity:1}100%{transform:translateY(-8px);opacity:0}}
 /* Animacje wyłączone, bezczynność albo ukryta karta: linie stoją w kolorze pracy, bez zatrzymania w połowie kreski */
 .aura:is([data-still],[data-anim-off]) :is(.hp-scene,.hp-art) :is(.hp-airs,.hp-heats){animation:none!important}.aura:is([data-still],[data-anim-off]) :is(.hp-scene,.hp-art) .hp-air{stroke-dasharray:none!important}
@@ -1591,25 +1627,25 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .hp-scene .wx-dark{fill:var(--wx-shadec);stroke-width:1.3}
 .hp-scene .hp-glow{stroke:none;transition:opacity .6s}
 .hp-scene .hp-disc{fill:var(--wx-shadec);stroke-width:2.4}
-#heating[data-hp=on] .hp-scene .hp-disc{fill:url(#hph-hot);stroke:var(--wx-rim);filter:drop-shadow(0 0 9px color-mix(in srgb,var(--wx-glow) 60%,transparent))}
-#heating[data-hp=idle] .hp-scene .hp-glow:not(.hp-room){opacity:.35}
+:is(#heating,#climate)[data-hp=on] .hp-scene .hp-disc{fill:url(#hph-hot);stroke:var(--wx-rim);filter:drop-shadow(0 0 9px color-mix(in srgb,var(--wx-glow) 60%,transparent))}
+:is(#heating,#climate)[data-hp=idle] .hp-scene .hp-glow:not(.hp-room){opacity:.35}
 .hp-scene .tint{stroke:var(--wx-line);stroke-width:1.6}
-#heating[data-hp=idle] .hp-scene .hp-heats{opacity:0}
-#heating[data-hp=on] .hp-scene .hp-ring{stroke:var(--wx-rim)}
+:is(#heating,#climate)[data-hp=idle] .hp-scene .hp-heats{opacity:0}
+:is(#heating,#climate)[data-hp=on] .hp-scene .hp-ring{stroke:var(--wx-rim)}
 .hp-scene .hp-case{stroke-width:2.3}
 .hp-scene .hp-air,.hp-scene .hp-heat{stroke:var(--wx-dimc);stroke-width:2.2}
 .hp-scene .hp-pipe{stroke-width:9;stroke:var(--wx-shadec)}
 .hp-scene .hp-room{opacity:0}
-#heating[data-hp=on] .hp-scene .hp-room{opacity:.75}
+:is(#heating,#climate)[data-hp=on] .hp-scene .hp-room{opacity:.75}
 .hp-scene .hp-rad{fill:var(--wx-shadec);stroke-width:1.6}
-#heating[data-hp=on] .hp-scene .hp-rad{fill:url(#hph-hot);stroke:var(--wx-rim)}
+:is(#heating,#climate)[data-hp=on] .hp-scene .hp-rad{fill:url(#hph-hot);stroke:var(--wx-rim)}
 .hp-scene .hp-rad-line{stroke-width:1.2;opacity:.6}
-#heating .hp-scene .hp-fan .tint{fill:var(--wx-fillc);fill-opacity:1;opacity:1}
-#heating[data-hp=on] .hp-scene .hp-fan .tint{fill:color-mix(in srgb,#fff 84%,var(--wx-hot2));stroke:var(--wx-rim)}
-#heating[data-hp=idle] .hp-scene .wx-led{fill:var(--wx-dimc);filter:none}
-.hp-scene .hp-flow{stroke-dasharray:5 7;opacity:.5}#heating[data-hp=on] .hp-scene .hp-flow{stroke:var(--hot);opacity:1;animation:current 1s linear infinite}
+:is(#heating,#climate) .hp-scene .hp-fan .tint{fill:var(--wx-fillc);fill-opacity:1;opacity:1}
+:is(#heating,#climate)[data-hp=on] .hp-scene .hp-fan .tint{fill:color-mix(in srgb,#fff 84%,var(--wx-hot2));stroke:var(--wx-rim)}
+:is(#heating,#climate)[data-hp=idle] .hp-scene .wx-led{fill:var(--wx-dimc);filter:none}
+.hp-scene .hp-flow{stroke-dasharray:5 7;opacity:.5}:is(#heating,#climate)[data-hp=on] .hp-scene .hp-flow{stroke:var(--hot);opacity:1;animation:current 1s linear infinite}
 .tile.heatpump.side{margin-top:0}
-#heating[data-system=rooms] .boiler-part{display:none}#heating[data-system=rooms] .radiator-part{transform:translateX(-150px)}
+:is(#heating,#climate)[data-system=rooms] .boiler-part{display:none}:is(#heating,#climate)[data-system=rooms] .radiator-part{transform:translateX(-150px)}
 .heat-top{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .heat-grid{display:grid;grid-template-columns:minmax(250px,.85fr) 1.7fr;gap:17px;align-items:start}
 .boiler{justify-content:flex-start}
@@ -1620,6 +1656,30 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .boiler-art .flow{stroke-dasharray:4 7;opacity:.4}
 .boiler.heating .boiler-art .flow{stroke:var(--hot);opacity:1;animation:current 1s linear infinite}
 .boiler.heating .boiler-art .pump{animation:orbit 1.4s linear infinite;transform-box:fill-box;transform-origin:center}
+/* live flame and warmth in the heating picture; the plain picture stays when nothing heats or animations rest */
+.heat-live{display:none;width:100%;height:auto;mix-blend-mode:multiply;pointer-events:none}.heat-live.scene-dark{mix-blend-mode:screen}
+.aura:not([data-still],[data-anim-off]) :is(#heating,#climate)[data-warm]:not([data-hp]) .page-scene > img.scene-img:has(~ .heat-live){display:none}
+.aura:not([data-still],[data-anim-off],[data-theme=dark]) :is(#heating,#climate)[data-warm]:not([data-hp]) .page-scene:not(:has(.scene-placeholder)) > .heat-live.scene-light,.aura[data-theme=dark]:not([data-still],[data-anim-off]) :is(#heating,#climate)[data-warm]:not([data-hp]) .page-scene:not(:has(.scene-placeholder)) > .heat-live.scene-dark{display:block}
+[data-warm=boiler] .hl-flame{animation:hl-flame 1.5s ease-in-out infinite}
+.hl-warm{animation:hl-warm 3.2s ease-in-out calc(var(--i) * -.7s) infinite}
+.scene-live{display:none;width:100%;height:auto;mix-blend-mode:multiply;pointer-events:none;--mv-fill:#fff;--mv-line:#3c4454}.scene-live.scene-dark{mix-blend-mode:screen;--mv-fill:#131a2b;--mv-line:#dfe6f5}
+.scene-live:not(:has(.scene-placeholder)){display:block}img.scene-img:not(.heat-art):has(~ .scene-live){display:none!important}
+.scene-live .mv-glow{opacity:0}.mv-line{fill:none;stroke:var(--mv-line);stroke-width:1.6;stroke-linecap:round}.mv-line :is(circle,.mv-blades path),.mv-blades{fill:var(--mv-fill);stroke-width:2}.mv-in{stroke:var(--mv-fill)}.mv-second,.mv-trip{stroke:#ff7a45;stroke-linecap:round;fill:none}.mv-trip{stroke-width:12}
+.aura:is([data-still],[data-anim-off]) .scene-live .mv{animation:none!important}.aura[data-still] .mv-hands .mv-second{display:none}
+@media(prefers-reduced-motion:reduce){.scene-live .mv,.cv-scene .mv{animation:none!important}}
+@keyframes mv-spin{to{transform:rotate(360deg)}}@keyframes mv-slide{to{transform:translateX(var(--x))}}@keyframes mv-shift{0%,100%{transform:none}50%{transform:translateY(var(--y))}}
+@keyframes mv-breathe{0%,100%{opacity:var(--a,0)}50%{opacity:var(--b,.6)}}@keyframes mv-wave{0%,70%,100%{opacity:.18}25%{opacity:1}}@keyframes mv-air{0%,100%{opacity:.35;transform:translateX(-3px)}50%{opacity:1;transform:translateX(4px)}}
+@keyframes mv-thump{0%,100%{transform:none}18%{transform:scale(1.07)}40%{transform:scale(1.01)}}@keyframes mv-float{0%,100%{transform:translateY(2px) rotate(-3deg)}50%{transform:translateY(-6px) rotate(5deg)}}
+@keyframes mv-eq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1.05)}}@keyframes mv-sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.8deg)}}@keyframes mv-toggle{0%,42%,100%{transform:none}50%,92%{transform:translateX(-28px)}}
+@keyframes mv-needle{0%,100%{transform:rotate(-16deg)}35%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}}@keyframes mv-pan{0%,12%,100%{transform:rotate(-2deg)}45%,62%{transform:rotate(2.4deg)}}
+@keyframes mv-ring{0%,46%,100%{transform:none}4%{transform:rotate(9deg)}9%{transform:rotate(-8deg)}14%{transform:rotate(7deg)}19%{transform:rotate(-6deg)}25%{transform:rotate(4deg)}32%{transform:rotate(-2deg)}}@keyframes mv-ringo{0%,46%,100%{opacity:.2}6%,28%{opacity:1}}
+@keyframes mv-flip{0%,82%{transform:none}94%,100%{transform:rotate(180deg)}}@keyframes mv-hop{0%,58%,100%{transform:none}64%{transform:translateY(-9px) rotate(-3deg)}70%{transform:none}76%{transform:translateY(-6px) rotate(3deg)}82%{transform:none}}
+@keyframes mv-flag{0%,100%{transform:skewY(-5deg)}50%{transform:skewY(7deg) scaleX(.95)}}@keyframes mv-glint{0%,62%{opacity:1;transform:translateX(-330px)}92%,100%{opacity:1;transform:translateX(330px)}}@keyframes mv-trip{0%{opacity:1;stroke-dashoffset:0}85%{opacity:1;stroke-dashoffset:-100}92%,100%{opacity:0;stroke-dashoffset:-100}}
+.cv-scene .mv-run{display:none}.aura:not([data-still],[data-anim-off]) #covers[data-motion] .cv-scene .mv-run{display:block}.aura:not([data-still],[data-anim-off]) #covers[data-motion] .cv-scene .mv-rest{display:none}
+#covers[data-motion] .cv-scene .mv{animation:mv-lift 14s ease-in-out -5s infinite}#covers[data-motion=closing] .cv-scene .mv{animation-delay:-12s}
+@keyframes mv-lift{0%,36%{transform:none}50%,86%{transform:translateY(var(--lift-y)) skewY(var(--lift-k))}100%{transform:none}}
+@keyframes hl-flame{0%,100%{transform:none}18%{transform:scale(1.05,1.12) skewX(-3deg)}36%{transform:scale(.97,1.03) skewX(2deg)}58%{transform:scale(1.04,1.15) skewX(3deg)}78%{transform:scale(1,1.05) skewX(-2deg)}}
+@keyframes hl-warm{0%,100%{transform:skewX(-3.5deg) scaleY(1)}50%{transform:skewX(3.5deg) scaleY(1.09)}}
 @keyframes flame{to{transform:scale(1.1,.86)}}
 .heat-rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .heat-room{min-height:196px;justify-content:flex-start;padding-left:24px}
@@ -2390,6 +2450,7 @@ const EN = {
   'Encja niewidoczna dla tego konta':'Entity not visible to this account',
   'Niepasujący typ lub jednostka':'Incompatible type or unit',
   // menu i ekran główny
+  'Rozwiń: {n}':'Expand: {n}','Zwiń: {n}':'Collapse: {n}','W zakładce Klimat':'In the Climate tab','Gdzie pokazać ogrzewanie':'Where to show heating','Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.':'One tab shows rooms, air conditioning and heating together.','Rysunek w zakładce Klimat':'Picture in the Climate tab','Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.':'Automatic: heating, or the air conditioner when heating is switched off and the air conditioning is cooling.','Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.':'Climate and Heating are now in one tab. You can bring back two separate tabs in Settings.',
   'Widoki dashboardu':'Dashboard views','Dom':'Home','Dom jako budynek':'Home','Pokoje':'Rooms','Klimat':'Climate','Ogrzewanie':'Heating','Pogoda':'Weather','Energia':'Energy','Ochrona':'Security','Kosze':'Bins','Ustawienia':'Settings','Formuła 1':'Formula 1',
   'Status domu':'Home status','Aktualny czas':'Current time','Pokaż zdarzenie lub stan domu':'Show event or home status','Pobór prądu':'Power draw','Zamknij podgląd':'Close preview','Zamknij podgląd zdarzenia':'Close event preview',
   'Sceny':'Scenes','Teraz':'Now','Wszystkie pokoje':'All rooms','Ostatnie zdarzenia':'Recent events','Przełącz pokój':'Switch room','Zamknij':'Close',
@@ -3651,6 +3712,10 @@ const roomRange = (state,attrs) => {
 };
 // adres obrazka z HA (entity_picture): tylko ścieżka względna HA albo http(s); inne schematy (javascript:, data:…) — bez obrazka
 const safePic = url => { const u = String(url || '').trim(); return /^\/(?!\/)/.test(u) || /^https?:\/\//i.test(u) ? u : ''; };
+// album art like the HA media card: first the copy served by HA itself (a direct address of e.g. Music Assistant may be
+// out of reach of this screen, or http on an https page), then the other address
+const mediaPics = row => [...new Set([row.attrs.entity_picture_local,row.attrs.entity_picture].map(safePic).filter(Boolean))];
+const mediaArt = ([src,alt],cls = '',glyph = '') => `<img${cls ? ` class="${cls}"` : ''} data-media-art${alt ? ` data-alt="${escapeHTML(alt)}"` : ''}${glyph ? ` data-glyph="${glyph}"` : ''} alt="" referrerpolicy="no-referrer" src="${escapeHTML(src)}">`;
 // sekcje, których wpisy są obiektami: zmiany śledzone pole po polu (nazwa i ukrycie z dwóch urządzeń nie kolidują)
 const SPECIAL_TILE_CREATION_ENABLED = true;
 const samePref = (a,b) => JSON.stringify(a) === JSON.stringify(b);
@@ -4651,15 +4716,23 @@ const coversScene = (() => {
   // a box on the wall: front, right side and (above eye level) the underside
   const box = (s1,s2,y1,y2,t) => wall('cv-fill',s1,s2,y1,y2,t) + face('cv-dark',[s2,y1],[s2,y1,t],[s2,y2,t],[s2,y2]) + (y1 > 1.35 ? face('cv-dark',[s1,y1],[s2,y1],[s2,y1,t],[s1,y1,t]) : '');
   const hill = (cls,s1,s2,f) => face(cls,...Array.from({length:15},(_,i)=>{ const s = s1 + (s2 - s1) * i / 14; return [s,f(s),-.1]; }),[s2,0,-.1],[s1,0,-.1]);
-  const windowArt = (id,s1,s2,closed,sun) => {
-    const a = s1 + .09, b = s2 - .09, low = .19, top = 2.2, end = top - (top - low) * closed, mid = (a + b) / 2 + .02, [gx,gy] = at([b + .045,1.1,.06]);
+  const blind = (a,b,end,top) => {
     let slats = '';
     for (let y = top - .075; y > end + .03; y -= .075) slats += line([a,y,.02],[b,y,.02]);
+    return `${wall('cv-fill',a,b,end,top,.02)}${path('cv-thin',slats)}${path('cv-faint',line([a + .2,top,.02],[a + .2,end,.02]) + line([b - .2,top,.02],[b - .2,end,.02]))}
+    ${box(a - .02,b + .02,end - .05,end + .01,.05)}`;
+  };
+  // the blind that goes up and down while a real one moves: a lift by the same height is a straight-line change across the picture
+  const lift = (id,a,b,low,top) => {
+    const end = top - (top - low) * .9, up = (top - low) * .78, [[x1,y1],[x2,y2]] = [a,b].map(s=>[at([s,end,.02])[0],at([s,end + up,.02])[1] - at([s,end,.02])[1]]), k = (y2 - y1) / (x2 - x1);
+    return `<g class="mv-run" clip-path="url(#cvh-w${id})"><g class="mv" style="--lift-y:${(y1 - k * x1).toFixed(2)}px;--lift-k:${(Math.atan(k) * 180 / Math.PI).toFixed(3)}deg">${blind(a,b,end,top)}</g></g>`;
+  };
+  const windowArt = (id,s1,s2,closed,sun) => {
+    const a = s1 + .09, b = s2 - .09, low = .19, top = 2.2, end = top - (top - low) * closed, mid = (a + b) / 2 + .02, [gx,gy] = at([b + .045,1.1,.06]);
     return `<clipPath id="cvh-w${id}"><path d="${line([a,low],[b,low],[b,top],[a,top])}Z"/></clipPath>${wall('cv-fill',s1,s2,.1,2.25)}
     <g clip-path="url(#cvh-w${id})">${wall('cv-glass',a,b,low,top)}${sun ? dot('cv-glow',[mid,.93,-.1],86) + dot('cv-hot',[mid,.93,-.1],21) : ''}${hill('cv-far',a - .2,b + .2,s=>.62 + .13 * Math.sin(s * 2.1 + .4))}${hill('cv-fill',a - .2,b + .2,s=>.42 + .09 * Math.sin(s * 1.7 + 2.4))}
     ${face('cv-fill',[a,low],[a,low,-.1],[a,top,-.1],[a,top])}${face('cv-fill',[a,low],[b,low],[b,low,-.1],[a,low,-.1])}${sun ? '' : path('cv-faint',line([a + .35,end - .25,-.1],[a + .55,end - .08,-.1]) + line([a + .35,end - .42,-.1],[a + .72,end - .1,-.1]))}</g>
-    ${wall('',a,b,low,top)}${wall('cv-fill',a,b,end,top,.02)}${path('cv-thin',slats)}${path('cv-faint',line([a + .2,top,.02],[a + .2,end,.02]) + line([b - .2,top,.02],[b - .2,end,.02]))}
-    ${box(a - .02,b + .02,end - .05,end + .01,.05)}${box(s1 - .03,s2 + .03,top,top + .2,.17)}${path('cv-thin',line([b + .045,top,.06],[b + .045,1.15,.06]))}<rect class="cv-hot cv-knob" x="${gx - 3}" y="${gy - 6}" width="6" height="14" rx="3"/>`;
+    ${wall('',a,b,low,top)}${sun ? `<g class="mv-rest">${blind(a,b,end,top)}</g>${lift(id,a,b,low,top)}` : blind(a,b,end,top)}${box(s1 - .03,s2 + .03,top,top + .2,.17)}${path('cv-thin',line([b + .045,top,.06],[b + .045,1.15,.06]))}<rect class="cv-hot cv-knob" x="${gx - 3}" y="${gy - 6}" width="6" height="14" rx="3"/>`;
   };
   const key = (s,y) => [s,y,.05], leaf = angle => `<g transform="rotate(${angle[0]} 0 -26) translate(0 -26)"><path class="cv-fill" d="M0 0C${-angle[1] * .3} ${-angle[1] * .3} ${-angle[1] * .3} ${-angle[1] * .7} 0 ${-angle[1]}C${angle[1] * .3} ${-angle[1] * .7} ${angle[1] * .3} ${-angle[1] * .3} 0 0Z"/><path class="cv-faint" d="M0 0V${-angle[1] * .75}"/></g>`;
   return `<svg class="wx-scene illustration cv-scene" viewBox="0 0 640 400" preserveAspectRatio="xMaxYMax meet" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -4693,10 +4766,103 @@ function gpsOf(a) {
   const lat = num(a?.latitude), lon = num(a?.longitude);
   return Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? {lat,lon} : null;
 }
+// Heating picture with a live flame and warmth above the radiator: moving cut-outs of the same picture (soft edges, so each
+// covers its own still copy). Shown only while it heats; at any other time the plain picture stays, exactly as before
+const heatLive = () => ['light','dark'].map(theme=>{
+  const [w,h,dy] = theme === 'dark' ? [855,696,43.5] : [854,653,0], src = (theme === 'dark' ? SCENE_IMG_DARK : SCENE_IMG).heating;
+  const pic = `<image href="${src}" width="${w}" height="${h}"/>`;
+  const parts = [['flame',231,239,78,75],['warm',506,227,36,72],['warm',540,207,34,92],['warm',574,188,40,111],['warm',613,207,36,92],['warm',648,227,34,72]];
+  return `<svg class="wx-scene illustration heat-live scene-${theme}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false"><defs><filter id="hl-soft-${theme}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5"/></filter>${parts.map(([,x,y,pw,ph],i)=>`<mask id="hl-${theme}-${i}" maskUnits="userSpaceOnUse" x="${x}" y="${y + dy}" width="${pw}" height="${ph}"><rect x="${x + 5}" y="${y + dy + 5}" width="${pw - 10}" height="${ph - 10}" rx="6" fill="#fff" filter="url(#hl-soft-${theme})"/></mask>`).join('')}</defs>${pic}${parts.map(([kind,x,y,pw,ph],i)=>`<g class="hl-${kind}" style="transform-origin:${x + pw / 2}px ${y + dy + ph - 9}px;--i:${i}"><g mask="url(#hl-${theme}-${i})">${pic}</g></g>`).join('')}</svg>`;
+}).join('');
+// Moving parts of the header pictures: small cut-outs of the same picture (`-name` = the background behind a part, without it),
+// one file per tab with the light set on top and the dark one below. Loaded only when something really happens in the tab
+const SCENE_MOVE = {
+  settings:{img:headerImage('settings-move.webp'),light:[914,421],dark:[915,421],off:[1,0],sheet:[260,535],tiles:{"-gear":[337,92,248,246,0,0],"gear":[342,97,238,236,0,250],"-toggle":[294,108,41,41,0,490],"toggle":[300,114,29,29,150,490],"-k1":[651,208,31,31,45,490],"k1":[657,214,19,19,183,490],"-k2":[672,187,31,31,80,490],"k2":[678,193,19,19,206,490],"-k3":[693,200,31,31,115,490],"k3":[699,206,19,19,229,490]}},
+  media:{img:headerImage('media-move.webp'),light:[911,429],dark:[913,442],off:[1,12],sheet:[260,554],tiles:{"play":[536,29,54,54,59,346],"-r1":[524,12,23,89,0,0],"r1":[530,20,11,75,152,184],"-r2":[512,16,24,81,81,184],"r2":[518,22,12,69,201,184],"-r3":[499,14,25,85,221,93],"r3":[505,20,13,73,167,184],"-q1":[581,12,23,89,27,0],"q1":[587,18,11,77,137,184],"-q2":[592,16,24,81,109,184],"q2":[598,22,12,69,217,184],"-q3":[604,14,25,85,0,184],"q3":[610,20,13,71,184,184],"-bars":[591,102,119,62,40,273],"bar0":[598,107,8,52,174,346],"bar1":[605,107,7,52,186,346],"bar2":[611,107,8,52,197,346],"bar3":[617,107,8,52,209,346],"bar4":[624,107,7,52,221,346],"bar5":[630,107,8,52,232,346],"bar6":[637,107,7,52,244,346],"bar7":[643,107,7,52,0,409],"bar8":[649,107,8,52,11,409],"bar9":[656,107,7,52,23,409],"bar10":[662,107,7,52,34,409],"bar11":[668,107,8,52,45,409],"bar12":[675,107,8,52,57,409],"bar13":[681,107,8,52,69,409],"bar14":[687,107,8,52,81,409],"bar15":[694,107,7,52,93,409],"-tv":[286,115,217,87,0,93],"s1":[196,320,53,53,117,346],"s2":[201,276,45,45,0,465],"s3":[208,244,31,31,38,514],"s4":[550,289,38,38,160,465],"s5":[552,252,36,36,202,465],"s6":[558,227,25,25,108,514],"-n1":[232,23,46,59,163,273],"n1":[238,30,34,44,49,465],"-n2":[151,142,55,59,0,346],"n2":[157,148,43,46,193,409],"-n3":[603,166,35,52,104,409],"n3":[610,172,22,39,134,465],"-a1":[223,134,48,83,29,184],"a1":[229,140,36,69,0,273],"-a2":[699,138,43,42,87,465],"a2":[705,144,31,30,73,514],"-a3":[673,199,46,48,143,409],"a3":[679,205,34,36,0,514]}},
+  rooms:{img:headerImage('rooms-move.webp'),light:[911,472],dark:[914,473],off:[2,1],sheet:[260,60],tiles:{"plant":[118,301,55,56,0,0],"plant2":[746,202,45,48,59,0]}},
+  climate:{img:headerImage('climate-move.webp'),light:[865,573],dark:[865,573],off:[0,0],sheet:[260,695],tiles:{"-rotor":[460,185,129,143,0,324],"-snow":[314,266,55,55,192,574],"snow":[321,272,41,43,38,642],"-drop1":[586,98,46,62,61,574],"drop1":[592,104,34,49,0,642],"-drop2":[615,88,33,43,83,642],"drop2":[621,94,20,31,120,642],"-needle":[680,151,69,76,71,471],"needle":[686,157,57,64,0,574],"-w1":[386,184,79,127,133,324],"w1":[392,206,67,99,0,471],"-air":[160,171,215,164,0,0],"air":[166,177,200,152,0,168],"-puff":[84,226,89,69,144,471],"puff":[90,232,77,57,111,574]}},
+  security:{img:headerImage('security-move.webp'),light:[885,561],dark:[885,561],off:[1,0],sheet:[260,329],tiles:{"-cam":[558,7,188,142,0,0],"cam":[564,13,175,130,0,146],"led":[705,349,43,43,68,280],"-wifi":[695,305,64,45,0,280],"wifi":[701,311,51,33,152,280],"-wifi2":[265,55,45,48,179,146],"wifi2":[271,61,33,36,115,280]}},
+  calendar:{img:headerImage('calendar-move.webp'),light:[868,529],dark:[868,528],off:[0,0],sheet:[260,419],tiles:{"-hands":[546,129,141,144,0,0],"-bell":[668,44,101,109,102,148],"bell":[674,50,89,96,0,282],"-ba1":[671,27,57,45,171,282],"ba1":[677,33,45,33,0,382],"-ba2":[756,48,41,73,93,282],"ba2":[762,54,29,61,138,282],"-glass":[689,292,111,142,145,0],"glass":[695,298,98,130,0,148]}},
+  bins:{img:headerImage('bins-move.webp'),light:[918,567],dark:[918,566],off:[0,0],sheet:[260,1422],tiles:{"symbol":[417,57,165,165,0,1194],"-leaf1":[335,172,61,44,63,1363],"leaf1":[341,178,48,32,128,1363],"-leaf2":[356,203,71,69,169,1194],"leaf2":[362,210,59,55,0,1363],"-b1":[283,296,146,201,0,0],"b1":[289,302,134,189,0,615],"-b2":[427,296,146,201,0,205],"b2":[433,302,134,189,0,808],"-b3":[572,296,146,201,0,410],"b3":[578,302,134,189,0,1001]}},
+  persons:{img:headerImage('persons-move.webp'),light:[880,513],dark:[881,514],off:[1,1],sheet:[260,227],tiles:{"-pin":[481,65,115,154,0,0],"pin":[487,71,103,142,119,0],"-p1":[630,212,27,65,0,158],"p1":[636,218,15,53,110,158],"-p2":[615,208,27,71,226,0],"p2":[621,214,15,59,62,158],"-p3":[658,220,25,59,81,158],"p3":[664,226,13,47,148,158],"-p4":[671,222,27,62,31,158],"p4":[677,228,15,50,129,158],"dot":[645,235,24,24,165,158]}},
+  football:{img:headerImage('football-move.webp'),light:[885,581],dark:[885,593],off:[0,12],sheet:[260,190],tiles:{"ball":[484,34,106,106,0,0],"-hand":[685,124,36,36,115,110],"-flag":[238,211,44,36,155,110],"flag":[244,217,30,24,206,156],"-bun1":[30,189,111,42,110,0],"bun1":[36,195,99,30,0,156],"-bun2":[746,189,111,42,0,110],"bun2":[752,195,99,30,103,156]}}
+};
+// [tab]: what moves for each state; m.mv(part,animation,x,y) moves a cut-out around the point x,y (its centre by default)
+const mvGlow = (x,y,r,anim,a,b) => `<circle class="mv mv-glow" cx="${x}" cy="${y}" r="${r}" fill="url(#mv-glow)" style="--a:${a};--b:${b};animation:mv-breathe ${anim} infinite"/>`;
+const mvWave = (part,delay,t = 1.65) => [part,`mv-wave ${t}s linear ${delay}s`];
+const mvBlades = [0,72,144,216,288].map(a=>`<path transform="rotate(${a})" d="M5-15C-2-28-14-44-10-56C-4-66 22-64 25-52C27-40 16-28 13-13Z"/>`).join('');
+const mvTvWave = (a,p) => Array.from({length:81},(_,i)=>`${i ? 'L' : 'M'}${i * 8} ${(163 + a * Math.sin(i / 80 * Math.PI * 8 + p) * (.7 + .3 * Math.sin(i / 80 * Math.PI * 4))).toFixed(1)}`).join('');
+const SCENE_LIVE = {
+  settings:m=>{
+    m.add(mvGlow(460.5,214.5,165,'7s ease-in-out',0,.35));
+    m.mv('gear','mv-spin 48s linear',460.5,214.5);
+    m.mv('toggle','mv-toggle 11s ease-in-out'); m.mv('k1','mv-shift 9s ease-in-out',0,0,'--y:-16px'); m.mv('k2','mv-shift 12s ease-in-out',0,0,'--y:20px'); m.mv('k3','mv-shift 7.5s ease-in-out',0,0,'--y:-13px');
+  },
+  media:m=>{
+    m.hole('tv'); m.hole('bars');
+    m.add(`<defs><clipPath id="mv-tv"><path d="M291 128L497 120V196H291Z"/></clipPath></defs><g clip-path="url(#mv-tv)" class="mv-line"><path class="mv" d="${mvTvWave(27,0)}" style="--x:-160px;animation:mv-slide 5s linear infinite"/><path class="mv" d="${mvTvWave(20,1.4)}" opacity=".5" style="--x:-160px;animation:mv-slide 7s linear infinite reverse"/></g>`);
+    m.mv('play','mv-thump 1.1s ease-out'); m.add(mvGlow(563,56,58,'1.1s ease-out',0,.4));
+    [['r1',0],['r2',.18],['r3',.36],['q1',0],['q2',.18],['q3',.36],['a1',.3],['a3',.1]].forEach(([p,d])=>m.mv(...mvWave(p,d))); m.mv(...mvWave('a2',0,3.3));
+    [.55,.55,1.1,.55,.55,1.1].forEach((t,i)=>m.mv(`s${i + 1}`,`mv-thump ${t}s ease-out`));
+    m.mv('n1','mv-float 3.4s ease-in-out'); m.mv('n2','mv-float 4.2s ease-in-out -1.5s'); m.mv('n3','mv-float 3s ease-in-out -.8s');
+    for (let i = 0; m.tiles[`bar${i}`]; i++) m.mv(`bar${i}`,`mv-eq ${(.55 + i * 7 % 5 * .13).toFixed(2)}s ease-in-out ${(-i * .21).toFixed(2)}s`,0,132.5);
+  },
+  rooms:m=>{
+    m.mv('plant','mv-sway 6s ease-in-out',145,336); m.mv('plant2','mv-sway 7s ease-in-out -2s',768,247);
+    m.add(mvGlow(378,196,112,'5s ease-in-out',0,.5) + mvGlow(252,118,52,'5s ease-in-out -.9s',0,.5)
+      + '<defs><linearGradient id="mv-cone" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff9a62" stop-opacity=".45"/><stop offset="1" stop-color="#ff9a62" stop-opacity="0"/></linearGradient></defs><path class="mv mv-glow" d="M508 138H577L622 252H463Z" fill="url(#mv-cone)" style="--a:0;--b:.75;animation:mv-breathe 5s ease-in-out -1.8s infinite"/>');
+  },
+  climate:m=>{
+    if (m.on('fan')) {
+      m.hole('rotor');
+      m.add(`<defs><clipPath id="mv-fan"><ellipse cx="524" cy="256" rx="57" ry="64"/></clipPath></defs><g clip-path="url(#mv-fan)"><g transform="translate(523 256) scale(.88 .98)" class="mv-line mv-blades"><g class="mv" style="transform-origin:0 0;animation:mv-spin .9s linear infinite">${mvBlades}</g><circle r="17"/></g></g>`);
+    }
+    if (m.on('cool')) {
+      m.mv('snow','mv-spin 14s linear'); m.mv('drop1','mv-shift 3.2s ease-in-out',0,0,'--y:6px'); m.mv('drop2','mv-shift 3.2s ease-in-out -1.1s',0,0,'--y:5px');
+      m.mv('needle','mv-needle 9s ease-in-out',705,200); m.mv('air','mv-air 2.8s ease-in-out',300,190); m.mv('puff','mv-air 3s ease-in-out -1s'); m.mv('w1','mv-air 2.2s ease-in-out -.5s');
+    }
+  },
+  security:m=>{
+    m.mv('cam','mv-pan 11s ease-in-out',696,123); m.mv('led','mv-wave 1.6s linear'); m.mv('wifi','mv-wave 2.4s linear'); m.mv('wifi2','mv-wave 2.4s linear 1.2s');
+    m.add(mvGlow(429,277,205,'5s ease-in-out',0,.28) + '<defs><clipPath id="mv-shield"><path d="M429 123C468 152 508 165 556 170C558 290 530 385 429 430C330 385 300 290 303 170C350 165 392 152 429 123Z"/></clipPath><linearGradient id="mv-glint"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g clip-path="url(#mv-shield)"><path class="mv mv-glow" d="M400 90H470L430 450H360Z" fill="url(#mv-glint)" style="--b:1;animation:mv-glint 8s ease-in-out infinite"/></g>');
+  },
+  calendar:m=>{
+    m.hole('hands');
+    m.add('<g transform="translate(611 199) scale(.93 1)" class="mv-line mv-hands"><g data-hand="h"><path d="M0 6V-46" stroke-width="9"/><path class="mv-in" d="M0 4V-45" stroke-width="5"/></g><g data-hand="m"><path d="M0 6V-76" stroke-width="7.5"/><path class="mv-in" d="M0 4V-75" stroke-width="3.5"/></g><g data-hand="s"><path class="mv mv-second" d="M0 16V-86" stroke-width="2.6" style="transform-origin:0 0;animation:mv-spin 60s linear infinite"/></g><circle r="8" stroke-width="2"/></g>');
+    m.mv('glass','mv-flip 12s ease-in-out',757,362);
+    if (m.on('bell')) { m.mv('bell','mv-ring 5s ease-in-out',740,54); m.mv('ba1','mv-ringo 5s linear'); m.mv('ba2','mv-ringo 5s linear'); }
+  },
+  bins:m=>{
+    m.mv('symbol','mv-spin 26s linear',499,139); m.mv('leaf1','mv-float 5s ease-in-out'); m.mv('leaf2','mv-float 6s ease-in-out -2s');
+    ['b1','b2','b3'].forEach((b,i)=>{ if (m.on(b)) m.mv(b,'mv-hop 4s ease-in-out',355 + i * 144.5,490); });
+  },
+  persons:m=>{
+    m.mv('pin','mv-shift 2.6s ease-in-out',0,0,'--y:-10px'); m.mv('dot','mv-thump 1.8s ease-out');
+    [['p1',0],['p2',.3],['p3',0],['p4',.3]].forEach(([p,d])=>m.mv(...mvWave(p,d,1.8)));
+    // a dot on the dashed line, a round dash moved along it: only for someone outside every known place, not at work or school
+    if (m.on('road')) m.add('<path class="mv mv-glow mv-trip" d="M547 408C515 364 455 372 410 396C350 416 300 408 300 359" pathLength="100" stroke-dasharray="0 200" style="--b:1;animation:mv-trip 6s ease-in-out infinite"/>');
+  },
+  football:m=>{
+    m.add(mvGlow(536,87,95,'3.4s ease-in-out',0,.45)); m.hole('hand');
+    m.mv('ball','mv-spin 7s linear',536.5,87); m.mv('flag','mv-flag 1.7s ease-in-out',245,228); m.mv('bun1','mv-sway 3.1s ease-in-out',85,195); m.mv('bun2','mv-sway 3.5s ease-in-out -1s',801,195);
+    m.add(`<g transform="translate(695 150)" class="mv-line"><path class="mv mv-second" d="M0 6V-24" stroke-width="2.6" style="transform-origin:0 0;animation:mv-spin 60s linear infinite"/></g>${[[166,103],[183,104],[199,106],[215,108],[231,110],[164,121],[180,122],[214,126],[229,127],[163,138],[179,139],[195,141],[211,142],[227,144]].map(([x,y],i)=>`<circle class="mv mv-glow" cx="${x}" cy="${y}" r="5" fill="#ffb26b" style="--a:0;--b:.9;animation:mv-breathe 2.2s ease-in-out ${(i * .13).toFixed(2)}s infinite"/>`).join('')}`);
+  }
+};
+function sceneLive(key,theme,tokens) {
+  const d = SCENE_MOVE[key], dark = theme === 'dark', [w,h] = d[theme], base = (dark ? SCENE_IMG_DARK : SCENE_IMG)[key];
+  const holes = [], parts = [], tile = n => { const [x,y,tw,th,sx,sy] = d.tiles[n]; return `<svg x="${x}" y="${y}" width="${tw}" height="${th}" viewBox="${sx} ${sy + (dark ? d.sheet[1] : 0)} ${tw} ${th}"><image href="${d.img}" width="${d.sheet[0]}" height="${d.sheet[1] * 2}"/></svg>`; };
+  const m = {tiles:d.tiles,on:t=>tokens.includes(t),add:html=>parts.push(html),hole:n=>holes.push(tile(d.tiles['-' + n] ? '-' + n : n)),mv:(n,anim,x,y,vars = '')=>{
+    const [tx,ty,tw,th] = d.tiles[n];
+    if (d.tiles['-' + n]) holes.push(tile('-' + n));
+    parts.push(`<g class="mv" style="transform-origin:${x || tx + tw / 2}px ${y || ty + th / 2}px;${vars ? `${vars};` : ''}animation:${anim} infinite">${tile(n)}</g>`);
+  }};
+  SCENE_LIVE[key](m);
+  return `<svg class="wx-scene illustration scene-live scene-${theme}" data-live="${key} ${theme} ${tokens.join(' ')}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false"><defs><radialGradient id="mv-glow"><stop stop-color="#ff7a45" stop-opacity=".8"/><stop offset=".45" stop-color="#ff7a45" stop-opacity=".3"/><stop offset="1" stop-color="#ff7a45" stop-opacity="0"/></radialGradient></defs><image href="${base}" width="${w}" height="${h}"/><g transform="translate(${dark ? d.off.join(' ') : 0})">${holes.join('')}${parts.join('')}</g></svg>`;
+}
 function pageScene(key) {
   return `<div class="weather-hero illustrated-hero page-scene sizeable-hero" data-scene="${key}">
     <div class="wx-copy" id="${key}-scene-copy"></div>
-    ${illustrateTab(key)}${key === 'heating' ? heatPumpScene : ''}
+    ${illustrateTab(key)}${key === 'heating' ? heatPumpScene + heatLive() : ''}
   </div>`;
 }
 
@@ -5541,6 +5707,9 @@ class AuraDomu extends HTMLElement {
     this.onResize ||= () => {
       const nav = this.$('.nav');
       if (nav.clientWidth !== this.navWidth) this.revealTab();
+      // Climate draws rows on a phone and full tiles above that width
+      const phone = this.climPhone();
+      if (this.climWas !== phone) { this.climWas = phone; if (this.ui.page === 'climate') this.queue(); }
       clearTimeout(this.topTimer); this.topTimer = setTimeout(()=>{ this.observeTop(); this.fitHome(true); this.placeRing(); this.fitArt(true); },250);
     };
     window.addEventListener('resize',this.onResize);
@@ -5968,7 +6137,7 @@ class AuraDomu extends HTMLElement {
   }
   // the same tab was saved elsewhere in the meantime: our change becomes a draft again and waits for a decision
   reopenDraft(key,edit) {
-    const scope = layoutScope(key.split('\u0000')[1]), d = this.layoutDrafts.get(scope), kept = d?.changes.get(key);
+    const own = layoutScope(key.split('\u0000')[1]), scope = own === 'heating' && this.heatInClimate() ? 'climate' : own, d = this.layoutDrafts.get(scope), kept = d?.changes.get(key);
     const changes = new Map(d?.changes || []).set(key,kept ? {...kept,before:edit.before} : edit);
     if (d) Object.assign(d,{changes,conflict:true}); else this.layoutDrafts.set(scope,{scope,changes,conflict:true,undo:[],redo:[]});
     this.keepDrafts();
@@ -6774,7 +6943,8 @@ class AuraDomu extends HTMLElement {
   }
   tabEditTools(tab,hiddenItems = []) {
     const resetLabel = tab === 'home' ? T('Przywróć układ kafelków') : OWN_TABS.includes(tab) ? T('Wyczyść zakładkę') : T('Przywróć domyślne');
-    const tc = this.tabCustom(tab), hasCustom = Boolean(tc.order.length || tc.hide.length || tc.show.length || tc.add.length || tc.noarea || tc.noforecast || tc.size || (tc.titles && Object.keys(tc.titles).length));
+    const tc = this.tabCustom(tab), changed = c => Boolean(c.order.length || c.hide.length || c.show.length || c.add.length || c.noarea || c.noforecast || c.size || (c.titles && Object.keys(c.titles).length));
+    const hasCustom = changed(tc) || tab === 'climate' && this.heatInClimate() && changed(this.tabCustom('heating'));
     const fcBtn = tab === 'home' && this.config?.home_forecast !== false ? `<button class="mini" data-act="tab-forecast" data-val="home" aria-pressed="${this.homeForecastOn()}">${icon('weather')}${escapeHTML(T('Prognoza na 5 dni'))}</button>` : '';
     return `<div class="edit-tools">${OWN_TABS.includes(tab) && this.sharedArea('customTabs') ? `<p class="edit-hint">${escapeHTML(T('Podgląd tylko w tej sesji. Użyj zwykłych ustawień.'))}</p>` : ''}
       <div class="device-actions"><button class="mini" data-act="tab-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${OWN_TABS.includes(tab) && tc.sep.length < 20 ? `<button class="mini" data-act="own-sep-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj nagłówek'))}</button>` : ''}${fcBtn}${this.sectionReset(tab)}${tc.add.length && !OWN_TABS.includes(tab) ? `<button class="mini" data-act="tab-area" data-val="${escapeHTML(tab)}" aria-pressed="${!tc.noarea}">${icon('rooms')}${escapeHTML(T(tc.noarea ? 'Pokaż nazwy obszarów' : 'Ukryj nazwy obszarów'))}</button>` : ''}${(tc.special || hasCustom && !OWN_TABS.includes(tab)) ? `<button class="mini" data-act="tab-reset" data-val="${escapeHTML(tab)}">${icon('arrow')}${escapeHTML(resetLabel)}</button>` : ''}${this.heroSegment(tab)}</div>
@@ -7439,6 +7609,7 @@ class AuraDomu extends HTMLElement {
     this.root = this.shadowRoot.querySelector('main');
     this.root.addEventListener('error', ev => {
       const image = ev.target;
+      if (image.matches?.('img[data-media-art]')) return this.mediaArtFailed(image);
       if (!image.matches?.('img[data-header-img]')) return;
       const placeholder = document.createElement('span');
       placeholder.className = image.className + ' scene-placeholder';
@@ -7755,10 +7926,13 @@ class AuraDomu extends HTMLElement {
     const hours = container.querySelector?.('.hours'), hoursLeft = hours?.scrollLeft, hoursFocused = Boolean(hours) && focus === hours;
     const chart = inside && focus.matches?.('.history-area svg') && focus.closest('[data-chart]')?.dataset.chart;
     const scrollBoxes = this.captureScrollPositions();
+    // przewijana lista w oknie listy zakupów/zadań jest rysowana od nowa — ta sama lista zostaje w tym samym miejscu
+    const oldList = container.querySelector?.('.todo-scroll'), listTop = oldList?.scrollTop;
     if (this.litTile && container.contains(this.litTile)) this.resetTileLight();
     this.signatures[selector] = signature;
     if (selector === '.overview' && this.homeCameraTiles?.size) this.updateCameraOverview(container,value);
-    else container.innerHTML = value;
+    else if (!this.keepForm(container,value)) container.innerHTML = value;
+    if (listTop) { const list = container.querySelector?.('.todo-scroll'); if (list && list.dataset.list === oldList.dataset.list) list.scrollTop = listTop; }
     let restored = null;
     if (key) restored = [...container.querySelectorAll('[data-id]')].find(el => el.dataset.id === key && el.dataset.act === focus.dataset.act && el.dataset.step === focus.dataset.step && el.dataset.ring === focus.dataset.ring && el.dataset.tilt === focus.dataset.tilt);
     else if (act) restored = [...container.querySelectorAll('[data-act]')].find(el => el.dataset.act === act && el.dataset.val === val && el.dataset.mode === focus.dataset.mode && el.dataset.tab === focus.dataset.tab);
@@ -7783,6 +7957,25 @@ class AuraDomu extends HTMLElement {
     if (hoursLeft && container.querySelector('.hours')) container.querySelector('.hours').scrollLeft = hoursLeft;
   }
 
+  // Lista zakupów/zadań: formularz „Dopisz…” zostaje tym samym elementem, a wymieniamy tylko resztę okna. Zastąpienie pola
+  // w fokusie zabiera fokus i chowa klawiaturę (tuż po otwarciu, gdy dociąga się lista, i po każdej zmianie listy w HA),
+  // a z nim znika też niewysłany wpis
+  keepForm(container,value) {
+    const form = container.querySelector?.(':scope > .todo-form');
+    if (!form?.isConnected || form.parentNode !== container || typeof document === 'undefined') return false;
+    const tpl = document.createElement('template');
+    tpl.innerHTML = value;
+    if (!tpl.content?.childNodes) return false;
+    const next = [...tpl.content.childNodes], at = next.findIndex(n=>n.nodeType === 1 && n.matches('.todo-form'));
+    // inna lista albo język = nowe pole; całego HTML nie porównujemy, bo np. menedżer haseł dopisuje polu własne atrybuty
+    const same = f => { const i = f.querySelector('input'); return `${i?.dataset.list}|${i?.placeholder}`; };
+    if (at < 0 || same(next[at]) !== same(form)) return false;
+    for (const n of [...container.childNodes]) if (n !== form) n.remove();
+    form.before(...next.slice(0,at));
+    form.after(...next.slice(at + 1));
+    return true;
+  }
+
   // the button under a finger or mouse button must stay the same element until release, otherwise pointerdown and
   // pointerup land on two different buttons and the browser fires no click (#84: a moving cover reports its position
   // many times a second, every report redrew the tile and Stop or the other direction got lost)
@@ -7805,6 +7998,7 @@ class AuraDomu extends HTMLElement {
 
   tick() {
     this.applyKiosk();
+    if (this.ui.page === 'calendar') this.sceneClock();
     const now = new Date();
     const timeZone = this._hass?.config?.time_zone;
     if (this.ui.page === 'energy') {
@@ -8500,6 +8694,13 @@ class AuraDomu extends HTMLElement {
     try { localStorage.setItem('aura-domu:mediapins',JSON.stringify(list)); } catch {}
     this.queue();
   }
+  // no album art: try the other address, then show the device icon, never a broken picture
+  mediaArtFailed(image) {
+    const {alt,glyph} = image.dataset;
+    if (alt) { delete image.dataset.alt; image.src = alt; }
+    else if (glyph) image.outerHTML = icon(glyph);
+    else image.remove();
+  }
   mediaVol(row) { const v = Number(row.attrs.volume_level); return row.attrs.volume_level != null && Number.isFinite(v) ? Math.round(v * 100) : null; }
   mediaOn(row) { return available(row) && !['off','standby'].includes(row.state); }
   mediaWritable(row) {
@@ -8558,8 +8759,8 @@ class AuraDomu extends HTMLElement {
       const chip = `<button class="state-chip media-chip" data-act="${cmd ? 'media-quick' : 'media-open'}" data-ring="media" data-id="${escapeHTML(id)}" data-playing="${playing}" aria-haspopup="dialog" aria-label="${escapeHTML(`${name}: ${this.stateText(row)}. ${T('Stuknij')}: ${tap}. ${T('Przytrzymaj: menu')}`)}" ${cmd && this.pending.has(`${id}:${cmd}`) ? 'disabled' : ''}>${playing ? '' : icon(MEDIA_GLYPH[m.type])+escapeHTML(name)}<span class="media-chip-state">${icon(!cmd ? 'arrow' : playing ? 'pause' : on ? 'play' : 'power')}</span></button>`;
       if (!playing) return chip;
       const title = row.attrs.media_title || row.attrs.app_name || name;
-      const picture = safePic(row.attrs.entity_picture);
-      const artwork = picture ? `<img alt="" loading="lazy" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : icon(MEDIA_GLYPH[m.type]);
+      const pictures = mediaPics(row);
+      const artwork = pictures.length ? mediaArt(pictures,'',MEDIA_GLYPH[m.type]) : icon(MEDIA_GLYPH[m.type]);
       return `<span class="state-chip media-now"><button class="media-open" data-act="media-open" data-id="${escapeHTML(id)}" ${cmd ? '' : 'data-ring="media" '}aria-haspopup="dialog">
         ${artwork}<span>${escapeHTML(title)}</span></button>${cmd ? chip : ''}</span>`;
     }).join('');
@@ -8599,12 +8800,13 @@ class AuraDomu extends HTMLElement {
     this.root.append(dlg);
     const player = this.player = {id,dlg,locks:[],origin:this.shadowRoot.activeElement,originId:id};
     dlg.onclose = () => { if (this.player === player) this.closePlayer(); };
-    dlg.addEventListener('error',ev=>{ if (ev.target.tagName === 'IMG') ev.target.remove(); },true);
+    dlg.addEventListener('error',ev=>{ if (ev.target.tagName === 'IMG' && !ev.target.hasAttribute('data-media-art')) ev.target.remove(); },true);
     dlg.onclick = ev => {
       ev.stopPropagation();
       const target = ev.target.closest('button');
       if (target?.dataset.libraryCmd) return void this.playerLibraryCommand(target.dataset.libraryCmd,target.dataset.val);
       const cmd = target?.dataset.cmd;
+      if (cmd === 'volume_mute') this.volRamps?.delete(player.id);
       if (cmd === 'close') this.closePlayer();
       else if (cmd === 'player_choice') this.openPicker('player_choice',target.dataset.val);
       else if (cmd === 'configure_audio') {
@@ -8637,7 +8839,7 @@ class AuraDomu extends HTMLElement {
       player.adjusting = null;
       if (ev.target.type !== 'range') return;
       const {cmd,val} = ev.target.dataset;
-      if (cmd === 'group_volume') void this.playerGroupCommand(player.id,cmd,ev.target.valueAsNumber,val);
+      if (cmd === 'volume_set' || cmd === 'group_volume') void this.playerVolume(player.id,cmd,ev.target.valueAsNumber,val);
       else if (cmd) void this.playerCommand(player.id,cmd,ev.target.valueAsNumber);
       this.queue();
     };
@@ -9134,8 +9336,9 @@ class AuraDomu extends HTMLElement {
       const delta = Math.min(1-Math.max(...levels),Math.max(-Math.min(...levels),value/100-average));
       this.pending.add(id+':group');
       try {
-        await Promise.all(members.map((r,i)=>this.call(r.id+':volume_set','media_player','volume_set',
+        const sent = await Promise.all(members.map((r,i)=>this.call(r.id+':volume_set','media_player','volume_set',
           {entity_id:r.id,volume_level:Math.min(1,Math.max(0,levels[i]+delta))},error)));
+        return sent.every(Boolean);
       } finally { this.pending.delete(id+':group'); this.queue(); }
     }
   }
@@ -9176,6 +9379,53 @@ class AuraDomu extends HTMLElement {
     const p = this.player;
     const ok = await this.call(key,domain,service,{entity_id:target,...data},'Odtwarzacz nie przyjął polecenia.');
     if (p && this.player === p && p.id === id) p.dlg.querySelector('[role=status]').textContent = ok ? '' : T('Odtwarzacz nie przyjął polecenia.');
+    return ok;
+  }
+  // a tap on the volume bar: the sound moves to the new level in small steps within at most 1.5 s, not in one jump.
+  // Every step waits for the player, so a slow one gets fewer, larger steps; a newer choice takes over from here
+  async playerVolume(id,cmd,target,member) {
+    if (!Number.isFinite(target)) return;
+    const onPage = this.isConnected, ramps = this.volRamps ||= new Map(), key = `${id}:${cmd}:${member || ''}`, before = ramps.get(id), ramp = {key,target};
+    ramps.set(id,ramp);
+    let finish;
+    ramp.done = new Promise(resolve=>{ finish = resolve; });
+    try {
+      await before?.done;
+      const row = this.playerRow(id);
+      if (!row || ramps.get(id) !== ramp) return;
+      const send = v => cmd === 'volume_set' ? this.playerCommand(id,cmd,v) : this.playerGroupCommand(id,cmd,v,member);
+      const read = () => { const now = this.playerRow(id); return !now ? [] : cmd === 'volume_set' ? [now].map(r=>this.playerAudio(r) || r) : (this.playerGroup(now)?.volumes || []).filter(r=>member === 'all' || r.id === member); };
+      const players = read(), ids = players.map(r=>r.id).join(), levels = players.map(r=>this.mediaVol(r));
+      const from = (before?.key === key ? before.at : null) ?? (levels.length && levels.every(v=>v != null) ? levels.reduce((a,b)=>a + b,0) / levels.length : target);
+      const change = target - from, time = Math.min(1500,Math.abs(change) * 25), start = Date.now();
+      // somebody else took over (a remote, Home Assistant, a speaker joined or left the group): the rest of the steps is dropped.
+      // A player reports late and rounds, so any level between the start and the last step is still ours, and
+      // ahead of it by up to one coarse step (some players only have levels of 10 or 20%)
+      const lag = before && levels.length && levels.every(v=>v != null) ? from - levels.reduce((a,b)=>a + b,0) / levels.length : 0;
+      let furthest = levels;
+      const taken = () => {
+        const now = read(), vols = now.map(r=>this.mediaVol(r)), moved = (ramp.at ?? from) - from, up = Math.sign(change);
+        if (now.map(r=>r.id).join() !== ids) return true;
+        if (vols.some((v,i)=>v != null && levels[i] != null && (v < levels[i] + Math.min(0,lag,lag + moved) - (up < 0 ? 21 : 7) || v > levels[i] + Math.max(0,lag,lag + moved) + (up > 0 ? 21 : 7)))) return true;
+        if (!before && vols.some((v,i)=>v != null && furthest[i] != null && (furthest[i] - v) * up > 2)) return true;
+        furthest = vols;
+        return false;
+      };
+      for (let part = 0; part < 1;) {
+        if (taken()) return;
+        // the card is gone: it no longer hears about changes, so the last step comes at once
+        part = Math.abs(change) <= 5 || onPage && !this.isConnected ? 1 : Math.min(1,(Date.now() - start + 150) / time);
+        const value = part === 1 ? target : Math.round(from + change * part);
+        if (await send(value) === false) return;
+        ramp.at = value;
+        if (ramps.get(id) !== ramp) return;
+        if (part < 1) await new Promise(resolve=>setTimeout(resolve,150));
+        if (ramps.get(id) !== ramp) return;
+      }
+    } finally {
+      if (ramps.get(id) === ramp) ramps.delete(id);
+      finish(); this.queue();
+    }
   }
   paintPlayerRange(input,value) {
     if (!input) return;
@@ -9191,7 +9441,7 @@ class AuraDomu extends HTMLElement {
     const {dlg} = p, body = p.body || dlg, a = row.attrs, actions = this.playerActions(row), group = this.playerGroup(row);
     const libraryFeatures = this.playerLibraryFeatures(row);
     if (p.library && !this.playerLibraryCurrent(p,p.library,row,libraryFeatures)) return this.closePlayer();
-    const playing = row.state === 'playing', on = this.mediaOn(row), picture = on && safePic(a.entity_picture);
+    const playing = row.state === 'playing', on = this.mediaOn(row), pictures = on ? mediaPics(row) : [], picture = pictures[0];
     const type = this.mediaInfo(row).type;
     const app = type === 'tv' && on && a.app_name;
     const title = on && (a.media_title || app);
@@ -9222,10 +9472,10 @@ class AuraDomu extends HTMLElement {
       ? `<button class="mini" data-library-cmd="open">${escapeHTML(T('Biblioteka multimediów'))}</button>` : '';
     const favoriteButton = libraryFeatures.favorite
       ? `<button class="mini" data-library-cmd="favorite">${escapeHTML(T('Dodaj utwór do ulubionych'))}</button>` : '';
-    const html = `${picture && !compact && type !== 'tv' ? `<img class="mp-backart" alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}
+    const html = `${picture && !compact && type !== 'tv' ? mediaArt(pictures,'mp-backart') : ''}
       <div class="mp-head"><div class="mp-name" id="mp-name">${device}${escapeHTML(this.labelFor(row))}</div>${button('close','Zamknij','cross')}</div>
       ${libraryButton || favoriteButton ? `<div class="mp-library-tools mp-library-entry">${libraryButton}${favoriteButton}</div>` : ''}
-      ${remote}<div class="mp-panel">${type !== 'tv' || picture ? `<div class="mp-art">${device}${picture ? `<img alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}</div>` : ''}
+      ${remote}<div class="mp-panel">${type !== 'tv' || picture ? `<div class="mp-art">${device}${picture ? mediaArt(pictures) : ''}</div>` : ''}
       <div class="mp-info"><small>${escapeHTML(stl(row.state))}</small>
       ${title ? `<h2>${escapeHTML(title)}</h2>` : ''}${artist ? `<div class="mp-artist">${escapeHTML(artist)}</div>` : ''}
       ${!controllable ? `<div class="mp-artist">${T('Brak dostępnych elementów sterowania')}</div>` : ''}
@@ -9262,14 +9512,15 @@ class AuraDomu extends HTMLElement {
     p.track = track;
     p.audio = audio?.id;
     p.members = members;
+    const moving = this.volRamps?.get(p.id);
     const groupLevels = new Map((group?.volumes || []).map(r=>[r.id,this.mediaVol(r)]));
     if (group?.average) groupLevels.set('all',Math.round([...groupLevels.values()].reduce((sum,level)=>sum+level,0)/groupLevels.size));
     for (const [member,level] of groupLevels) {
       const input = dlg.querySelector('[data-cmd=group_volume][data-val="'+member+'"]');
-      if (p.adjusting !== input) this.paintPlayerRange(input,level);
+      if (p.adjusting !== input) this.paintPlayerRange(input,moving?.key === `${p.id}:group_volume:${member}` ? moving.target : level);
     }
     p.features = a.supported_features;
-    if (p.adjusting?.dataset.cmd !== 'volume_set') this.paintPlayerRange(dlg.querySelector('[data-cmd=volume_set]'),vol);
+    if (p.adjusting?.dataset.cmd !== 'volume_set') this.paintPlayerRange(dlg.querySelector('[data-cmd=volume_set]'),moving?.key === `${p.id}:volume_set:` ? moving.target : vol);
     // Bez znacznika czasu licz od ostatniej zmiany pozycji, utworu lub stanu.
     const marker = JSON.stringify([row.state,a.media_content_id,title,a.media_position]);
     if (p.marker !== marker) { p.marker = marker; p.since = Date.now(); }
@@ -9293,6 +9544,7 @@ class AuraDomu extends HTMLElement {
     this.renderPageScene('media','Odtwarzanie',playing.length ? this.labelFor(playing[0].row) : T(online ? 'Nic nie gra' : 'Brak odczytu'),'',[
       ['play',playing.length ? T('Gra: {n}',{n:playing.length}) : ''],['home',T('Przypięte do Domu: {n} z {m}',{n:pins.length,m:MEDIA_PINS})]
     ],playing.length > 0);
+    this.sceneMotion('media',playing.length > 0 && 'play');
     const why = {app:'aplikacja w telefonie, nie urządzenie',system:'integracja, nie urządzenie',offline:'niedostępne od ponad doby'};
     const editing = this.tabEdit === 'media', hidden = [];
     const blocks = names.map(n=>{
@@ -12364,6 +12616,13 @@ class AuraDomu extends HTMLElement {
     return !ownTab && this.tabVisible('bins') && this.tabVisible('calendar');
   }
 
+  // #390: heating inside the Climate tab. Only when both tabs are visible, so whoever hid one of them sees no change;
+  // two tabs when chosen in Settings / YAML `heating_page.own_tab: true`
+  heatInClimate() {
+    const own = this.uiPrefs().heating_tab, ownTab = typeof own === 'boolean' ? own : this.config?.heating_page?.own_tab === true;
+    return !ownTab && this.tabVisible('climate') && this.tabVisible('heating');
+  }
+
   render() {
     // Navigation, Home and Settings share one visibility snapshot during a synchronous render.
     const previous = this.renderTabs;
@@ -12380,6 +12639,9 @@ class AuraDomu extends HTMLElement {
     const binsMerged = this.binsInCalendar();
     // old links and bookmarks to the Bins tab open the Calendar tab, where the bins are now
     if (this.ui.page === 'bins' && binsMerged) { Object.assign(this.ui,{page:'calendar',area:''}); if (location.hash !== `#${pages.calendar}`) history.replaceState(null,'',`#${pages.calendar}`); }
+    const heatMerged = this.heatInClimate();
+    if (this.ui.page === 'heating' && heatMerged) { Object.assign(this.ui,{page:'climate',area:''}); if (location.hash !== `#${pages.climate}`) history.replaceState(null,'',`#${pages.climate}`); }
+    this.syncHeatArt(heatMerged);
     const tabKey = this.ui.page;
     // an own tab opened from a link waits for the saved settings from HA before falling back to Home
     if (tabNames[tabKey] && !this.tabVisible(tabKey) && !(OWN_TABS.includes(tabKey) && !this.prefsSeen && this.prefsConn)) {
@@ -12426,7 +12688,7 @@ class AuraDomu extends HTMLElement {
     for (const key of Object.keys(tabNames)) {
       const b = this.$(`.nav [data-go=${key}]`), label = this.tabLabel(key);
       if (!b) continue;
-      b.hidden = !this.tabVisible(key) || key === 'bins' && binsMerged;
+      b.hidden = !this.tabVisible(key) || key === 'bins' && binsMerged || key === 'heating' && heatMerged;
       if (OWN_TABS.includes(key)) {
         const g = this.ownTabs()[key]?.icon || 'spark', ico = b.querySelector('.nav-ico');
         if (ico && b.dataset.glyph !== g) { b.dataset.glyph = g; ico.innerHTML = ownIcon(g); }
@@ -12464,7 +12726,7 @@ class AuraDomu extends HTMLElement {
           else navEl.appendChild(btn);
         }
       }
-      const visible = ['home',...order.filter(k=>this.tabVisible(k) && !(k === 'bins' && binsMerged)),'settings'];
+      const visible = ['home',...order.filter(k=>this.tabVisible(k) && !(k === 'bins' && binsMerged) && !(k === 'heating' && heatMerged)),'settings'];
       const want = [...new Set(Array.isArray(this.config?.nav_bottom) ? this.config.nav_bottom : ['home','rooms','climate','security'])].filter(k=>visible.includes(k));
       const main = [...want,...visible.filter(k=>!want.includes(k))].slice(0,4);
       navEl.querySelectorAll('[data-go], .nav-link').forEach(b=>{ b.dataset.slot = b.dataset.go && main.includes(b.dataset.go) ? 'main' : 'more'; });
@@ -12545,6 +12807,7 @@ class AuraDomu extends HTMLElement {
         lightsOn ? lightsOnRoomsLabel(lightsOn) : T(knownOff ? 'Wszystkie światła zgaszone' : reach.length ? 'Brak odczytu' : 'Światła niedostępne'),lost && reach.length ? T('niedostępne: {n}',{n:lost}) : '',[
           ['rooms',plN(named.length,'pomieszczenie','pomieszczenia','pomieszczeń')]
         ],lightsOn > 0);
+      this.sceneMotion('rooms',lightsOn > 0 && 'lit');
       const editing = this.tabEdit === 'rooms', fg = this.floorGroups(rooms);
       this.setHTML('#rooms-head',editing ? this.tabEditTools('rooms',fg.hidden) : '');
       this.setHTML('#all-rooms',fg.html);
@@ -12787,6 +13050,7 @@ class AuraDomu extends HTMLElement {
     const own = this.tabNamePrefs()[key];
     if (typeof own === 'string' && own.trim()) return own.trim();
     if (key === 'football' && this.footballTeams().some(r=>!this.fbSoccer(r))) return T('Sport');
+    if (key === 'climate' && this.heatInClimate()) return T('Klimat');
     return T(tabNames[key] || key);
   }
   pageHeroHeading(key,title) {
@@ -12795,6 +13059,33 @@ class AuraDomu extends HTMLElement {
       <button class="mini cog page-gear" data-act="hero-tools" data-val="${key}" aria-pressed="false" aria-label="${label}" title="${label}">${icon('settings')}</button></div>`;
   }
 
+  // moving header picture: `tokens` = what happens now (nothing = the still picture). Its file loads first, so there is no empty moment
+  liveHTML(key,tokens) {
+    if (!tokens.length || typeof Image === 'undefined' || this.pageHeroSize(key) === 'hidden' || this.animMode() === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches) return '';
+    const url = SCENE_MOVE[key].img, ready = this.liveFiles ||= new Map();
+    if (!ready.has(url)) {
+      ready.set(url,false);
+      const file = new Image();
+      file.onload = () => { ready.set(url,true); this.queue(); };
+      file.src = url;
+    }
+    return ready.get(url) ? sceneLive(key,this.theme === 'dark' ? 'dark' : 'light',tokens) : '';
+  }
+  sceneMotion(key,...tokens) {
+    const box = this.$(`#${key} .page-scene`);
+    if (!box?.insertAdjacentHTML) return;
+    const html = this.liveHTML(key,tokens.filter(Boolean)), now = box.querySelector(':scope > .scene-live'), next = /data-live="([^"]*)"/.exec(html)?.[1];
+    if (now?.dataset.live !== next) { now?.remove(); if (html) box.insertAdjacentHTML('beforeend',html); }
+  }
+  // the clock in the Calendar header shows the time of the home
+  sceneClock() {
+    const hands = this.$('#calendar .mv-hands');
+    if (!hands?.querySelector?.('.mv-second')) return;
+    const [h,m] = dtf('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:this._hass?.config?.time_zone}).format(new Date()).split(':').map(Number), s = new Date().getSeconds();
+    for (const [hand,deg] of [['h',(h % 12) * 30 + m / 2],['m',m * 6 + s / 10]]) hands.querySelector(`[data-hand=${hand}]`).setAttribute('transform',`rotate(${deg})`);
+    const second = hands.querySelector('.mv-second');
+    if (!second.style.animationDelay) second.style.animationDelay = `-${s}s`;
+  }
   renderPageScene(key, label, value, note = '', chips = [], active = false) {
     const tags = chips.filter(([,text])=>text).map(([glyph,text,cls])=>`<span class="state-chip${cls ? ` ${cls}` : ''}">${icon(glyph)}${escapeHTML(text)}</span>`).join('');
     this.setHTML(`#${key}-scene-copy`,`<span class="date" data-active="${active}">${escapeHTML(T(label))}</span>
@@ -14500,6 +14791,7 @@ class AuraDomu extends HTMLElement {
     const names = group => group.length > 3 ? `${group.slice(0,2).map(p=>p.name).join(', ')} +${group.length - 2}` : group.map(p=>p.name).join(', ');
     const home = list.filter(p=>this.atHome(p.row)), away = list.filter(p=>!this.atHome(p.row));
     this.renderPageScene('persons','Osoby',T('W domu {n}/{m}',{n:athome,m:list.length}),'',mode === 'auto' ? [['home',home.length ? T('W domu: {n}',{n:names(home)}) : ''],['pin',away.length ? T('Poza domem: {n}',{n:names(away)}) : '','away']] : [],athome > 0);
+    this.sceneMotion('persons',away.some(p=>available(p.row)) && 'away',away.some(p=>p.row.state === 'not_home') && 'road');
     const editing = this.tabEdit === 'persons';
     const g = this.tabGridItems('persons',list.map(p=>({key:`per:${p.row.id}`,label:p.name,html:this.personCard(p)})),'cards person-cards',{includeAdd:true,editing});
     const pets = this.petCards();
@@ -14626,6 +14918,8 @@ class AuraDomu extends HTMLElement {
     this.renderPageScene('covers','Pozycja',cs ? cap(this.shadesText(cs.list)) : T('Brak odczytu'),'',[
       ['blinds',cs ? plN(cs.list.length,'roleta','rolety','rolet') : '']
     ],Boolean(cs?.list.some(row=>row.state === 'open' || row.state === 'opening')));
+    const moving = this.shadeRows().filter(available).find(row=>['opening','closing'].includes(row.state))?.state, sec = this.$('#covers');
+    if (sec?.dataset && sec.dataset.motion !== moving) { if (moving) sec.dataset.motion = moving; else delete sec.dataset.motion; }
     const editing = this.tabEdit === 'covers', hidden = [];
     const rooms = this.getModel().rooms.filter(r=>listOf(r.cfg?.covers).some(i=>shades.has(i.entity)));
     const groups = this.roomFloorGroups(rooms);
@@ -14833,20 +15127,26 @@ class AuraDomu extends HTMLElement {
   }
   canHeat(row) { return row?.domain === 'climate' && (row.attrs.hvac_modes || []).some(m=>m === 'heat' || m === 'heat_cool'); }
   isAC(row) { return row?.domain === 'climate' && (row.attrs.hvac_modes || []).some(m=>['cool','dry','fan_only'].includes(m)); }
-  // klimatyzacja: przyciski powstają z tego, co HA podaje dla danej encji (tryby, nawiew, kierunki, presety)
-  acControls(row) {
+  acPower(row) {
     const a = row.attrs, id = escapeHTML(row.id), on = available(row), off = row.state === 'off', sf = Number(a.supported_features) || 0;
     const has = bit => !sf || (sf & bit) > 0;
     const dis = cmd => !on || this.pending.has(`${row.id}:${cmd}`) ? 'disabled' : '';
-    const lab = v => v == null || v === '' ? '—' : T(acValueLabels[v] || String(v).replace(/_/g,' '));
-    const modes = (a.hvac_modes || []).filter(m=>m !== 'off').map(m=>`<button class="preset" data-act="ac" data-cmd="set_hvac_mode" data-field="hvac_mode" data-val="${escapeHTML(m)}" data-id="${id}" aria-pressed="${row.state === m}" ${dis('set_hvac_mode')}>${icon(acModeGlyph[m] || 'thermo')}${escapeHTML(T(acModeLabels[m] || m))}</button>`).join('');
     // TURN_OFF 128, TURN_ON 256; bez nich: tryb „off” i powrót do ostatniego trybu pracy
     this.acLast ||= {};
     if (!off && row.state) this.acLast[row.id] = row.state;
     const work = (a.hvac_modes || []).filter(m=>m !== 'off'), back = this.acLast[row.id] && work.includes(this.acLast[row.id]) ? this.acLast[row.id] : work.find(m=>m === 'cool') || work[0];
     const canPower = (a.hvac_modes || []).includes('off') || has(128) && has(256) && sf;
     const pw = off ? (sf && has(256) ? ['turn_on','',''] : ['set_hvac_mode','hvac_mode',back]) : (sf && has(128) ? ['turn_off','',''] : ['set_hvac_mode','hvac_mode','off']);
-    const power = canPower && (pw[0] !== 'set_hvac_mode' || pw[2]) ? `<button class="toggle" data-act="ac" data-cmd="${pw[0]}"${pw[1] ? ` data-field="${pw[1]}" data-val="${escapeHTML(pw[2])}"` : ''} data-id="${id}" aria-pressed="${!off}" aria-label="${escapeHTML(T('Zasilanie'))}" ${dis(pw[0])}>${icon('power')}</button>` : '';
+    return canPower && (pw[0] !== 'set_hvac_mode' || pw[2]) ? `<button class="toggle" data-act="ac" data-cmd="${pw[0]}"${pw[1] ? ` data-field="${pw[1]}" data-val="${escapeHTML(pw[2])}"` : ''} data-id="${id}" aria-pressed="${!off}" aria-label="${escapeHTML(T('Zasilanie'))}" ${dis(pw[0])}>${icon('power')}</button>` : '';
+  }
+  // klimatyzacja: przyciski powstają z tego, co HA podaje dla danej encji (tryby, nawiew, kierunki, presety)
+  acControls(row) {
+    const a = row.attrs, id = escapeHTML(row.id), on = available(row), sf = Number(a.supported_features) || 0;
+    const has = bit => !sf || (sf & bit) > 0;
+    const dis = cmd => !on || this.pending.has(`${row.id}:${cmd}`) ? 'disabled' : '';
+    const lab = v => v == null || v === '' ? '—' : T(acValueLabels[v] || String(v).replace(/_/g,' '));
+    const modes = (a.hvac_modes || []).filter(m=>m !== 'off').map(m=>`<button class="preset" data-act="ac" data-cmd="set_hvac_mode" data-field="hvac_mode" data-val="${escapeHTML(m)}" data-id="${id}" aria-pressed="${row.state === m}" ${dis('set_hvac_mode')}>${icon(acModeGlyph[m] || 'thermo')}${escapeHTML(T(acModeLabels[m] || m))}</button>`).join('');
+    const power = this.acPower(row);
     const step = (label,attr,list,svc,field,bit) => {
       if (!has(bit) || !Array.isArray(list) || list.length < 2) return '';
       const cur = a[attr], i = list.indexOf(cur);
@@ -15168,9 +15468,122 @@ class AuraDomu extends HTMLElement {
       return fans;
     });
   }
+  // #390: the heating drawing exists once and stands in the header of the tab that shows it (a copy would repeat its gradient ids)
+  syncHeatArt(merged) {
+    const heat = this.$('#heating .page-scene'), climate = this.$('#climate .page-scene'), sec = this.$('#climate');
+    if (!heat?.append || !climate?.append || !sec?.toggleAttribute) return;
+    sec.toggleAttribute('data-merged',merged);
+    if (merged) {
+      const art = [...heat.children].filter(el=>!el.classList.contains('wx-copy'));
+      if (art.length) { art.forEach(el=>el.classList.add('heat-art')); climate.append(...art); }
+      return;
+    }
+    const art = [...climate.children].filter(el=>el.classList.contains('heat-art'));
+    if (art.length) { art.forEach(el=>el.classList.remove('heat-art')); heat.append(...art); }
+    for (const k of ['art','hp','system','warm']) delete sec.dataset[k];
+    climate.dataset.scene = 'climate';
+  }
+  // heating by default; the air conditioner when the heating is switched off (its mode, not a short break of the boiler) and
+  // something cools. Settings can fix one of them
+  climateArt(cooling) {
+    const own = this.uiPrefs().climate_art;
+    if (own === 'heating' || own === 'climate') return own;
+    const ids = [...new Set([this.heatCfg()?.source,...this.heatRooms().map(r=>r.climate)].filter(Boolean))], rows = ids.map(id=>this.row(id)).filter(Boolean);
+    return cooling && rows.length && rows.every(r=>r.state === 'off') ? 'climate' : 'heating';
+  }
+  climPhone() { return Boolean(globalThis.matchMedia?.('(max-width:600px)')?.matches); }
+  // phone: a tile is one row until it is tapped; a fault or a missing reading opens it by itself. While customising all tiles stay rows
+  climFold(item,row) {
+    if (!this.climPhone() || !item.html) return item;
+    const open = !this.tabEdit && (this.climOpen?.get(item.key) ?? Boolean(item.alert));
+    if (!open) return {...item,html:row()};
+    const label = escapeHTML(T('Zwiń: {n}',{n:item.label}));
+    return {...item,html:`<div class="clim-item">${item.html}<button class="round clim-close" data-act="clim-fold" data-val="${escapeHTML(item.key)}" aria-expanded="true" aria-label="${label}" title="${label}">▴</button></div>`};
+  }
+  climOpenButton(key,glyph,label,sub = '',value = '') {
+    return `<button class="clim-open" data-act="clim-fold" data-val="${escapeHTML(key)}" aria-expanded="false" aria-label="${escapeHTML(T('Rozwiń: {n}',{n:[label,sub].filter(Boolean).join(', ')}))}">${icon(glyph)}<span><b>${escapeHTML(label)}</b>${sub ? `<small>${escapeHTML(sub)}</small>` : ''}</span>${value ? `<small class="clim-sum">${value}</small>` : ''}<i aria-hidden="true">▾</i></button>`;
+  }
+  // a thermostat or air conditioner as one row: name, − temperature +, and the power button of an air conditioner
+  climThermoRow(item,row,{glyph = 'thermo',flow = false,sub = '',power = false} = {}) {
+    const a = row?.attrs || {}, ok = available(row), pending = this.targets.get(row?.id), target = pending && Date.now() - pending.at <= 8000 ? pending.value : a.temperature;
+    const off = row?.state === 'off', fixed = !ok || off || target == null || this.readOnly(row.id), cur = a.current_temperature, num = cur != null && cur !== '' && Number.isFinite(Number(cur));
+    const btn = (step,text,sign) => `<button class="round" data-act="temp" data-step="${step}" data-id="${escapeHTML(row?.id || '')}" aria-label="${escapeHTML(`${T(text)}: ${item.label}`)}" ${fixed ? 'disabled' : ''}>${sign}</button>`;
+    const note = !ok ? T('Brak odczytu') : off ? T('wyłączone') : target != null ? `${T('cel')} ${format(target,'°')}` : a.target_temp_low != null && a.target_temp_high != null ? `${format(a.target_temp_low,'°')}–${format(a.target_temp_high,'°')}` : stl(row.state);
+    return `<article class="tile clim-row${flow ? ' flow active' : ''}">${this.climOpenButton(item.key,glyph,item.label,sub)}<span class="clim-ctl">${btn(-1,'Obniż temperaturę','−')}<span class="clim-val"><b>${ok && num ? escapeHTML(format(Number(cur),'°')) : '—'}</b><small>${escapeHTML(note)}</small></span>${btn(1,'Podwyższ temperaturę','+')}${power ? this.acPower(row) : ''}</span></article>`;
+  }
+  // a heating tile as one row: its name and the main value it shows
+  climInfoRow(item) {
+    const value = /class="(?:big-)?value">([^<]*)</.exec(item.html)?.[1] || '';
+    const glyph = {boiler:this.heatPumpOn() ? 'bolt' : this.heatSystem() === 'rooms' ? 'thermo' : 'fire','heat:gas':'fire','heat:pump':'bolt'}[item.key] || 'clock';
+    // the value is already escaped in the tile it comes from
+    return `<article class="tile clim-row${/^<article class="[^"]*\bactive\b/.test(item.html) ? ' active' : ''}">${this.climOpenButton(item.key,glyph,item.label,item.sub,value)}</article>`;
+  }
+  // who heats and who cools now: every room once, only when it really works (an open floor circuit that is idle does not count)
+  climateNow(items) {
+    const model = this.getModel().rooms, heat = new Map(), cool = new Map();
+    const roomOf = id => model.find(r=>r.id !== '__unassigned' && listOf(r.cfg?.climate).some(x=>x.entity === id));
+    const add = (map,id,name) => { const room = roomOf(id); map.set(room ? `room:${room.id}` : id || name,this.displayText(room?.name || name)); };
+    let read = 0, lost = 0;
+    // a radiator thermostat is on the room list and on the climate list: its reading counts once
+    const seen = new Set();
+    for (const r of this.heatRooms()) {
+      seen.add(r.climate);
+      const x = this.heatRoomState(r), floor = this.row(r.floor_climate);
+      available(x.row) ? read++ : lost++;
+      if (x.flow || available(floor) && floor.attrs.hvac_action === 'heating') add(heat,r.climate || r.floor_climate,r.name);
+    }
+    for (const item of items) {
+      const row = this.row(item.entity);
+      if (!row) continue;
+      if (!seen.has(row.id)) available(row) ? read++ : lost++;
+      const does = row.attrs.hvac_action || {cool:'cooling'}[row.state];
+      if (!available(row) || row.state === 'off') continue;
+      if (does === 'heating') add(heat,row.id,item.name || this.labelFor(row));
+      if (does === 'cooling') add(cool,row.id,item.name || this.labelFor(row));
+    }
+    return {heat:[...heat.values()],cool:[...cool.values()],read,lost};
+  }
+  // whole-house ventilation units: found by Aura, or added to a room as `type: ventilation` (also template entities without a device)
+  hrvSpecs() {
+    const m = this.getModel(), own = m.roomsCfg.flatMap(r=>listOf(r.devices)).filter(d=>d.type === 'ventilation' && this.row(d.entity)), out = new Map(own.map(d=>[d.entity,d]));
+    for (const {rows = [],...d} of this.hrvDevs?.values() || []) if (!out.has(d.entity) && !rows.some(id=>out.has(id)) && !this.row(d.entity)?.hidden) out.set(d.entity,d);
+    return [...out.values()];
+  }
+  // rooms of the merged tab by floor: rooms with heating get their thermostat, the others the temperature tile. Heating tiles keep
+  // their layout in the Heating tab and the others in Climate, so going back to two tabs loses nothing
+  climateMergedRooms(rooms,skip) {
+    const editing = this.tabEdit === 'climate', list = this.heatRooms().filter(r=>!skip.has(r.climate)), hidden = [], hiddenHeat = [], used = new Set();
+    const heatOf = room => list.filter(r=>!used.has(r) && listOf(room.cfg?.climate).some(x=>x.entity === r.climate || x.entity === r.floor_climate)).map(r=>(used.add(r),{r,room}));
+    const groups = this.roomFloorGroups(rooms).map(g=>({label:g.label,rows:g.rooms.map(room=>({room,heat:heatOf(room)}))}));
+    const rest = list.filter(r=>!used.has(r)).map(r=>({r,room:null}));
+    if (rest.length) groups.length === 1 ? groups[0].rows.unshift({heat:rest}) : groups.push({label:T('Pozostałe'),rows:[{heat:rest}]});
+    const html = groups.map(g=>{
+      const pairs = g.rows.flatMap(x=>x.heat), heatRooms = pairs.map(({r,room})=>r.humidity || !room?.cfg?.humidity ? r : {...r,humidity:room.cfg.humidity}), states = heatRooms.map(r=>this.heatRoomState(r));
+      const heat = this.heatRoomTiles(heatRooms,states).map((item,i)=>{
+        const x = states[i], room = pairs[i].room, open = listOf(room?.cfg?.sensors).some(s=>s.type === 'window' && this.row(s.entity)?.state === 'on');
+        const full = open ? {...item,html:item.html.replace('</article>',`<span class="heat-note">${escapeHTML(T('okno otwarte'))}</span></article>`)} : item;
+        return this.climFold({...full,alert:!available(x.row)},()=>this.climThermoRow(item,x.row,{glyph:roomIcon(heatRooms[i].name),flow:x.flow,sub:open ? T('okno otwarte') : x.flow ? T('grzeje') : ''}));
+      });
+      const temps = g.rows.filter(x=>x.room && !x.heat.length).map(({room})=>{ const tile = this.climateRoomTile(room); return tile && {key:`room:${room.id}`,label:this.displayText(room.name),html:tile,on:true,canShow:true}; }).filter(Boolean);
+      const hg = this.tabGridItems('heating',heat,'heat-rooms',{editing}), tg = this.tabGridItems('climate',temps,'rooms',{editing});
+      hiddenHeat.push(...hg.hidden); hidden.push(...tg.hidden);
+      return hg.html || tg.html ? `${groups.length > 1 ? `<h3 class="clim-floor">${escapeHTML(g.label)}</h3>` : ''}${hg.html}${tg.html}` : '';
+    }).join('');
+    return {html:html ? `<div class="clim-rooms">${html}</div>` : '',hidden,hiddenHeat};
+  }
+  climateHeatingBlock() {
+    const editing = this.tabEdit === 'climate', p = this.renderHeating(true);
+    const fold = item => item.key === 'heat:modes' ? item : this.climFold({...item,alert:item.alert || /^<article class="[^"]*\balert\b/.test(item.html) || item.key === 'heat:gas' && item.html.includes('value">—<')},()=>this.climInfoRow(item));
+    const label = p.main && (/<span class="label">.*?<\/svg>([^<]*)/s.exec(p.main.html)?.[1] || '');
+    const main = p.main ? fold({...p.main,label}).html : '', group = this.resolveTabGroup('heating',p.items.map(fold)), keys = group.visible.map(x=>x.key);
+    const cell = (it,i) => { const h = editing ? this.wrapEditableTile('heating',it,i,group.visible.length,keys) : it.html; return it.wide || it.key === 'heat:modes' ? `<div class="clim-wide">${h}</div>` : h; };
+    const stack = group.visible.length ? `<div class="clim-stack">${group.visible.map(cell).join('')}</div>` : '';
+    const body = main || stack ? `<div class="clim-heat${main && stack ? '' : ' single'}">${main}${stack}</div>` : '';
+    return {html:this.block('Ogrzewanie','fire',body,p.mode ? `<span class="state-chip">${icon('thermo')}${escapeHTML(p.mode)}</span>` : '') + this.tabExtraBlock('heating',editing),hidden:group.hidden};
+  }
   renderClimate(rooms) {
-    const unit = this.tempUnit(), editing = this.tabEdit === 'climate';
-    const roomItems = rooms.map(room=>{ const html = this.climateRoomTile(room); return html ? {key:`room:${room.id}`,label:this.displayText(room.name),html,on:true,canShow:true} : null; }).filter(Boolean);
+    const unit = this.tempUnit(), editing = this.tabEdit === 'climate', merged = this.heatInClimate();
+    const roomItems = merged ? [] : rooms.map(room=>{ const html = this.climateRoomTile(room); return html ? {key:`room:${room.id}`,label:this.displayText(room.name),html,on:true,canShow:true} : null; }).filter(Boolean);
     const roomGroup = this.resolveTabGroup('climate',roomItems);
     const tiles = (editing ? roomGroup.visible.map((it,i)=>this.wrapEditableTile('climate',it,i,roomGroup.visible.length,roomGroup.visible.map(x=>x.key))) : roomGroup.visible.map(it=>it.html)).join('');
     const seen = new Set();
@@ -15191,30 +15604,51 @@ class AuraDomu extends HTMLElement {
       }
       average = temps.length ? format(temps.reduce((a,b)=>a + b,0) / temps.length,unit) : null; count = temps.length;
     }
-    this.renderPageScene('climate',label,average ?? T('Brak odczytów temperatury'),'',[
-      ['rooms',count && h.mode !== 'room' ? plN(count,'pomieszczenie','pomieszczenia','pomieszczeń') : '']
-    ],average != null);
+    const roomCount = count && h.mode !== 'room' ? plN(count,'pomieszczenie','pomieszczenia','pomieszczeń') : '';
+    if (merged) {
+      const now = this.climateNow(items), who = (list,text) => list.length ? `${T(text)}: ${list.length === 1 ? list[0] : plN(list.length,'pokój','pokoje','pokoi')}` : '';
+      const source = this.heatSystem() !== 'rooms' && !this.heatUnknown() && this.heatOn(), busy = now.heat.length || now.cool.length || source;
+      const art = this.climateArt(now.cool.length > 0), sec = this.$('#climate'), scene = this.$('#climate .page-scene');
+      if (sec?.dataset) sec.dataset.art = art;
+      if (scene?.dataset) scene.dataset.scene = art;
+      this.renderPageScene('climate',label,average ?? T('Brak odczytów temperatury'),roomCount,[
+        ['fire',who(now.heat,'Grzeje') || (source ? `${T(this.heatPumpOn() ? 'Pompa ciepła' : 'Kocioł')}: ${T('grzeje')}` : '')],['weather',who(now.cool,'Chłodzi')],
+        ['clock',!busy && now.read ? T('Czuwa') : ''],['thermo',now.lost ? `${T('Brak odczytu')}: ${now.lost}` : '']
+      ],Boolean(busy));
+    } else this.renderPageScene('climate',label,average ?? T('Brak odczytów temperatury'),'',[['rooms',roomCount]],average != null);
+    const shown = this.$('#climate')?.dataset, still = shown?.hp != null || merged && shown?.art !== 'climate';
+    this.sceneMotion('climate',!still && [...this.climateFans().keys()].some(id=>this.row(id)?.state === 'on') && 'fan',!still && this.climateNow(items).cool.length > 0 && 'cool');
     const weather = this.weatherRow(true);
     const head = `${weather ? `<span class="state-chip">${icon('weather')}${T('Na zewnątrz')} · ${escapeHTML(this.stateText(weather))}</span>` : ''}<button class="mini" data-act="clim-settings">${icon('settings')}${T('Temperatura domu')}</button>`;
     // termostaty grzejników są w zakładce Ogrzewanie: tu zostaje odnośnik, żeby nie pokazywać ich dwa razy.
     // Ukryta albo niedostępna zakładka Ogrzewanie = wszystko jak dotąd
-    const heatIds = this.tabVisible('heating') ? new Set([...this.heatRooms().flatMap(r=>[r.climate,r.floor_climate]),this.heatCfg()?.source].filter(Boolean)) : new Set();
+    // razem z Ogrzewaniem: termostat z sekcji Pokoje nie powtarza się niżej; główny termostat spoza pokoi zostaje tu, bo nie ma go nigdzie indziej
+    const heatIds = this.tabVisible('heating') ? new Set([...this.heatRooms().flatMap(r=>[r.climate,r.floor_climate]),merged ? null : this.heatCfg()?.source].filter(Boolean)) : new Set();
     const moved = items.filter(item=>heatIds.has(item.entity) && this.row(item.entity) && !this.isAC(this.row(item.entity))), rest = items.filter(item=>!moved.includes(item));
-    const link = moved.length ? `<button class="tile heat-link" data-go="heating">${icon('fire')}<span>${escapeHTML(T('Termostaty ogrzewania: {n} · sterowanie w zakładce {t}',{n:moved.length,t:this.tabLabel('heating')}))}</span><span class="heat-link-go" aria-hidden="true">→</span></button>` : '';
-    const climItems = rest.filter(item=>this.row(item.entity)).map(item=>{ const r = this.row(item.entity); return {key:`clim:${item.entity}`,label:item.name ? this.displayText(item.name) : this.labelFor(r),html:this.climateCard(item),on:true,canShow:true}; });
+    const link = moved.length && !merged ? `<button class="tile heat-link" data-go="heating">${icon('fire')}<span>${escapeHTML(T('Termostaty ogrzewania: {n} · sterowanie w zakładce {t}',{n:moved.length,t:this.tabLabel('heating')}))}</span><span class="heat-link-go" aria-hidden="true">→</span></button>` : '';
+    const climItems = rest.filter(item=>this.row(item.entity)).map(item=>{ const r = this.row(item.entity), label = item.name ? this.displayText(item.name) : this.labelFor(r), full = {key:`clim:${item.entity}`,label,html:this.climateCard(item),on:true,canShow:true}, ac = this.isAC(r);
+      const flow = r.attrs.hvac_action === 'heating', does = ['heating','cooling'].includes(r.attrs.hvac_action) ? stl(r.attrs.hvac_action) : '';
+      return merged ? this.climFold({...full,alert:!available(r)},()=>this.climThermoRow(full,r,{flow,sub:does,power:ac && !this.readOnly(r.id)})) : full; });
     const cardGroup = this.resolveTabGroup('climate',climItems,{includeAdd:true});
     const acN = rest.filter(item=>this.isAC(this.row(item.entity))).length, rowsN = climItems.length;
-    const cardsHTML = cardGroup.visible.length ? `<div class="cards">${(editing ? cardGroup.visible.map((it,i)=>this.wrapEditableTile('climate',it,i,cardGroup.visible.length,cardGroup.visible.map(x=>x.key))) : cardGroup.visible.map(it=>it.html)).join('')}</div>` : '';
-    const fans = this.tabGridItems('climate',[...this.climateFans()].map(([id,item])=>{
+    const cardsHTML = cardGroup.visible.length ? `<div class="cards${merged ? ' clim-ac' : ''}">${(editing ? cardGroup.visible.map((it,i)=>this.wrapEditableTile('climate',it,i,cardGroup.visible.length,cardGroup.visible.map(x=>x.key))) : cardGroup.visible.map(it=>it.html)).join('')}</div>` : '';
+    const units = this.hrvSpecs(), unitIds = new Set(units.map(d=>d.entity));
+    const hrv = this.tabGridItems('climate',units.map(d=>({key:`hrv:${d.entity}`,label:d.name ? this.displayText(d.name) : T('Rekuperator'),html:this.ventilationCard({...d,type:'ventilation'})})).filter(x=>x.html),'cards');
+    const fans = this.tabGridItems('climate',[...this.climateFans()].filter(([id])=>!unitIds.has(id)).map(([id,item])=>{
       const row = this.row(id);
       return {key:`fan:${id}`,label:this.labelFor(row),html:this.entityTile(row,{...item,glyph:'fan'})};
     }),'entity-grid');
-    const tools = editing ? this.tabEditTools('climate',[...roomGroup.hidden,...cardGroup.hidden,...fans.hidden]) : '';
+    const mr = merged ? this.climateMergedRooms(rooms,new Set(rest.map(x=>x.entity))) : null, heat = merged ? this.climateHeatingBlock() : null;
+    const hiddenHeat = merged ? [...mr.hiddenHeat,...heat.hidden] : [];
+    const tools = editing ? this.tabEditTools('climate',[...roomGroup.hidden,...(mr?.hidden || []),...cardGroup.hidden,...hrv.hidden,...fans.hidden]) + (hiddenHeat.length ? `<div class="edit-tools">${this.hiddenTileTools('heating',hiddenHeat)}</div>` : '') : '';
+    const info = merged && !editing && this.uiPrefs().heating_tab == null && this.config?.heating_page?.own_tab == null && this.uiPrefs().climate_note !== true ? `<div class="clim-note" role="status"><span>${escapeHTML(T('Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.'))}</span><button class="mini" data-act="heat-tab-settings">${T('Ustawienia')}</button><button class="mini" data-act="clim-note">OK</button></div>` : '';
     const block2Title = rowsN ? (!acN ? 'Termostaty' : acN === rowsN ? 'Klimatyzacja' : 'Termostaty i klimatyzacja') : 'Dodatkowe kafelki';
-    this.setHTML('#climate-body',tools + this.tabSections('climate',[
-      {key:'rooms',label:'Pomieszczenia',html:this.block('Pomieszczenia','rooms',(tiles ? `<div class="rooms">${tiles}</div>` : '') + link,head)},
+    this.setHTML('#climate-body',info + tools + this.tabSections('climate',[
+      {key:'rooms',label:'Pomieszczenia',html:this.block('Pomieszczenia','rooms',(merged ? mr.html : tiles ? `<div class="rooms">${tiles}</div>` : '') + link,head)},
       {key:'devices',label:block2Title,html:this.block(block2Title,'thermo',cardsHTML)},
-      {key:'fans',label:'Wentylatory',html:this.block('Wentylatory','fan',fans.html)}
+      {key:'fans',label:'Wentylatory',html:this.block('Wentylatory','fan',fans.html)},
+      {key:'hrv',label:'Rekuperator',html:this.block('Rekuperator','fan',hrv.html)},
+      ...(merged ? [{key:'heating',label:'Ogrzewanie',html:heat.html}] : [])
     ]));
   }
 
@@ -17030,7 +17464,8 @@ class AuraDomu extends HTMLElement {
         fallback:monitored ? T('Spokój') : title
       });
       const camRows = (cfg.cameras || []), rec = camRows.some(c=>[c.ring,c.person,c.motion].some(id=>this.row(id)?.state === 'on'));
-      const scene = SCENE_IMG.security ? sceneImg('security') : securityScene({state:bad ? 'bad' : warn ? 'warn' : 'good',windows:windows.map(({row})=>({open:openingReading(row) === 'open',off:incompleteSecurityReading(openingReading(row))})),door:doorState,garage:gateState,home:athome,cams:camRows.length,rec,compact:heroSize === 'small'});
+      const guarded = alarmReading.some(({row})=>available(row) && /^(armed_|triggered)/.test(row.state)) || Boolean(guardName) && (guardRow.attrs.options || []).includes('Disarmed') && guardRow.state !== 'Disarmed';
+      const scene = SCENE_IMG.security ? sceneImg('security') + this.liveHTML('security',guarded ? ['armed'] : []) : securityScene({state:bad ? 'bad' : warn ? 'warn' : 'good',windows:windows.map(({row})=>({open:openingReading(row) === 'open',off:incompleteSecurityReading(openingReading(row))})),door:doorState,garage:gateState,home:athome,cams:camRows.length,rec,compact:heroSize === 'small'});
       // kilka central: osobny chip z nazwą i stanem każdej (dostępnej) sekcji
       const panelChips = alarmReading.length > 1 ? alarmReading.filter(({row})=>available(row)).map(({item,row})=>`<span class="state-chip${row.state === 'triggered' ? ' hot' : ''}">${icon('shield')}${escapeHTML(`${item.name ? this.displayText(item.name) : this.labelFor(row)}: ${this.alarmLabel(row.state,[row])}`)}</span>`).join('') : '';
       const jump = (key,g,text,hot) => `<button class="state-chip${hot ? ' hot' : ''}" data-act="sec-jump" data-val="${key}">${icon(g)}${escapeHTML(text)}</button>`;
@@ -17877,9 +18312,9 @@ class AuraDomu extends HTMLElement {
       : `<p class="note-line">${T(tasks ? 'Zrobione' : 'Kupione')}</p><div class="todo-list todo-done">${done.map(item).join('')}</div>`;
     return `${head(this.labelFor(row))}${tabs}
       ${canAdd ? `<form class="todo-form"><input class="ed-input todo-new" data-list="${escapeHTML(id)}" maxlength="200" placeholder="${escapeHTML(T('Dopisz…'))}" autocomplete="off" enterkeyhint="done"></form>` : ''}
-      <div class="todo-list">${open.length ? open.map(item).join('') : `<p class="note-line">${T(cache?.busy && !items.length ? 'Chwilę…' : 'Lista jest pusta.')}</p>`}</div>
+      <div class="todo-scroll" data-list="${escapeHTML(id)}"><div class="todo-list">${open.length ? open.map(item).join('') : `<p class="note-line">${T(cache?.busy && !items.length ? 'Chwilę…' : 'Lista jest pusta.')}</p>`}</div>
       ${doneHTML}
-      ${done.length && canClear ? `<div class="ed-actions"><button class="mini" data-act="todo-clear">${T(tasks ? 'Wyczyść zrobione' : 'Wyczyść kupione')}</button></div>` : ''}`;
+      ${done.length && canClear ? `<div class="ed-actions"><button class="mini" data-act="todo-clear">${T(tasks ? 'Wyczyść zrobione' : 'Wyczyść kupione')}</button></div>` : ''}</div>`;
   }
   // Ustawienia → Dom i domownicy: osobno dla Zakupów i Zadań (konto HA)
   todoHideDone(tasks = this.todoMode === 'tasks') { return this.uiPrefs()[tasks ? 'tasks_hide_done' : 'shopping_hide_done'] === true; }
@@ -18170,7 +18605,7 @@ class AuraDomu extends HTMLElement {
     else { label = T('Brak zaplanowanego meczu'); mid = '<b class="fb-big">–</b>'; }
     const vs = m.opp.name ? `<div class="fb-vs">${team(left,64)}<div class="fb-mid">${mid}</div>${team(right,64)}</div>` : `<div class="fb-vs one">${team(m.team,64)}</div>`;
     const sub = [m.venue,m.home === 'home' ? T('u siebie') : m.home === 'away' ? T('na wyjeździe') : ''].filter(Boolean).join(' · ');
-    const top = `<div class="f1-hero sizeable-hero fb-hero"><div class="f1-copy"><span class="label fb-hero-label">${icon('calendar')}${escapeHTML(label)}</span>${badge}<span class="f1-name fb-title">${escapeHTML(m.opp.name ? `${left.name} – ${right.name}` : m.team.name)}</span>${vs}${extra}${sub ? `<span class="f1-sub">${escapeHTML(sub)}</span>` : ''}</div>${soccer && !SCENE_IMG.football ? footballScene(live) : `<div class="f1-art fb-art">${sceneImg(sportSceneKey(this.sportKey(row)))}</div>`}</div>`;
+    const top = `<div class="f1-hero sizeable-hero fb-hero"><div class="f1-copy"><span class="label fb-hero-label">${icon('calendar')}${escapeHTML(label)}</span>${badge}<span class="f1-name fb-title">${escapeHTML(m.opp.name ? `${left.name} – ${right.name}` : m.team.name)}</span>${vs}${extra}${sub ? `<span class="f1-sub">${escapeHTML(sub)}</span>` : ''}</div>${soccer && !SCENE_IMG.football ? footballScene(live) : `<div class="f1-art fb-art">${sceneImg(sportSceneKey(this.sportKey(row)))}${live && soccer ? this.liveHTML('football',['live']) : ''}</div>`}</div>`;
     // ostatni wynik i kolejny mecz (dwie mniejsze karty)
     const known = new Map();
     const sl = this.soccerLiveFor(row);
@@ -18694,12 +19129,15 @@ class AuraDomu extends HTMLElement {
     return this.card('bins',next.n <= 1,body,artwork,true);
   }
 
+  // which of the three drawn bins it is: 1 recycling, 2 organic, 3 general waste
+  binPicture(b) { const kind = [...BIN_KIND,...BIN_BY_NAME].find(([re])=>re.test(b.src || b.key))?.[1] || ''; return /spożywcze|ogrodowe|brązowy/.test(kind) ? 'b2' : /zmieszane|czarny/.test(kind) ? 'b3' : 'b1'; }
   renderBins() {
     const src = this.binSource(), list = this.binCollections(), x = list[0], editing = this.tabEdit === 'bins';
     const calLabel = id => String(this.row(id)?.attrs.friendly_name || 'Waste Collection Schedule').replace(/^Waste Collection Schedule\s*/i,'') || 'Waste Collection Schedule';
     const sourceName = !src?.calendar && !src?.sensor ? T('Własny harmonogram') : src.calendars.length > 1 ? src.calendars.map(calLabel).join(', ') : calLabel(src?.calendar);
     const title = 'Najbliższy odbiór';
     const extra = this.tabExtraBlock('bins',editing);
+    if (!x) this.sceneMotion('bins');
     if (!x) this.renderPageScene('bins',title,T(src?.calendar && (this.binBusy || !this.binCalAt) ? 'Wczytuję harmonogram odbiorów…' : 'Brak nadchodzących odbiorów'),sourceName);
     if (!x) {
       const head = editing ? this.tabEditTools('bins') : '';
@@ -18709,6 +19147,7 @@ class AuraDomu extends HTMLElement {
     this.renderPageScene('bins',title,cap(this.binRel(x.n)),cap(this.binDate(x.k,{weekday:'long',day:'numeric',month:'long'})),[
       ['bin',this.binWhat(x.bins)]
     ],x.n <= 1);
+    this.sceneMotion('bins',...(x.n <= 1 ? new Set(['any',...x.bins.map(b=>this.binPicture(b))].sort()) : []));
     const {next,per,upcoming} = this.binParts(list);
     const bg = this.tabStackItems('bins',[
       {key:'bins:next',label:T('Najbliższy odbiór'),html:next},
@@ -19158,6 +19597,8 @@ class AuraDomu extends HTMLElement {
     const eventCount = list.length ? T('{x} w najbliższych {d} dniach',{x:plN(list.length,'wydarzenie','wydarzenia','wydarzeń'),d:days}) : '';
     this.renderPageScene('calendar','Następne wydarzenie',first ? (first.allDay ? date : this.time(first.t)) : T(failed && failed === total ? 'Brak odczytu' : 'Brak kolejnych wydarzeń'),
       first?.summary || '',[['calendar',first && !first.allDay ? date : ''],['calendar',eventCount],['clock',warn]],Boolean(first));
+    this.sceneMotion('calendar','clock',first && !first.allDay && first.t - Date.now() < 36e5 && 'bell');
+    this.sceneClock();
     if (month || kids) { this.setHTML('#calendar-body',monthBody()); return; }
     if (!list.length) { this.setHTML('#calendar-body',`${head}${toggle}<p class="empty">${failed === total ? T('Brak odczytu kalendarza z Home Assistant.') : T('Brak wydarzeń w najbliższych {d} dniach.',{d:days})}</p>${extra}`); return; }
     const by = new Map();
@@ -19698,6 +20139,22 @@ class AuraDomu extends HTMLElement {
     return {title:T('Główny termostat'),value:typeof own === 'string' && list.some(r=>r.id === own) ? own : '',
       options:[['',auto ? `${T('Automatycznie')} (${this.labelFor(auto)})` : T('Automatycznie')],...this.pickerList(list,r=>r.attrs.current_temperature != null ? format(r.attrs.current_temperature,this.tempUnit()) : '',false)]};
   }
+  // opens Settings with the right section unfolded and scrolls to the tile
+  openSettingsAt(fold,selector) {
+    (this.setOpen ||= new Set()).add(fold);
+    this.navigate('settings');
+    setTimeout(()=>this.shadowRoot.querySelector(selector)?.scrollIntoView({block:'start',behavior:'smooth'}),400);
+  }
+  // #390: heating inside Climate or in its own tab, and the drawing at the top of the merged tab
+  heatTabTile() {
+    if (!this.heatCfg() || !this.tabVisible('climate') || !this.tabVisible('heating')) return '';
+    const merged = this.heatInClimate(), art = this.uiPrefs().climate_art, cur = ['heating','climate'].includes(art) ? art : 'auto';
+    const btns = (act,extra,list,on) => `<div class="modes">${list.map(([v,l])=>`<button class="preset" data-act="${act}"${extra} data-val="${v}" aria-pressed="${on(v)}">${escapeHTML(T(l))}</button>`).join('')}</div>`;
+    return `<article class="tile wide-tile" id="heat-tab"><span class="label">${icon('fire')}${T('Gdzie pokazać ogrzewanie')}</span><div class="card-body">
+      <p class="note-line">${T('Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.')}</p>${btns('ui-flag',' data-key="heating_tab"',[[false,'W zakładce Klimat'],[true,'Osobna zakładka']],v=>v === !merged)}
+      ${merged ? `<p class="note-line set-label">${T('Rysunek w zakładce Klimat')}</p>${btns('climate-art','',[['auto','Automatycznie'],['heating','Ogrzewanie'],['climate','Klimatyzacja']],v=>v === cur)}<p class="note-line">${T('Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.')}</p>` : ''}
+      <p class="note-line">${T('Zapis: Twoje konto HA.')}</p></div></article>`;
+  }
   heatSourceTile() {
     if (!this.heatCfg() || !this.heatSourceRows().length) return '';
     return `<article class="tile wide-tile" id="heat-source"><span class="label">${icon('thermo')}${T('Główny termostat')}</span><div class="card-body">
@@ -19752,7 +20209,8 @@ class AuraDomu extends HTMLElement {
   heatBoilerId() {
     const p = this.heatCfg();
     if (!p) return null;
-    if (p.boiler && this.row(p.boiler)) return p.boiler;
+    // a chosen sensor that is missing means no reading, not a guess from the thermostat
+    if (p.boiler) return p.boiler;
     const hp = this.heatPumpEntity('power');
     return hp && this.row(hp) ? hp : p.source;
   }
@@ -19834,7 +20292,7 @@ class AuraDomu extends HTMLElement {
       return {row,main,wants,flow:wants && (!mapped || pumpOn === true),note,valve};
     }
     const wants = Boolean(row) && row.state !== 'off' && (main ? a.hvac_action === 'heating' : a.hvac_action === 'heating' || valve > 0);
-    const boiler = this.heatOn(), flow = (mapped ? pumpOn === true && available(row) && row.state !== 'off' : this.heatFlowOn()) && (main || wants), v = valve != null ? `${valve}% ` : '';
+    const boiler = this.heatOn(), flow = (mapped ? pumpOn === true && available(row) && row.state !== 'off' : this.heatFlowOn()) && (main ? available(row) && row.state !== 'off' : wants), v = valve != null ? `${valve}% ` : '';
     const hp = this.heatPumpOn();
     const note = !available(row) ? T('brak połączenia') : row.state === 'off' ? T('wyłączone') : mapped && (main || wants) ? T(flow ? 'grzeje' : pumpNote) : main ? T(boiler ? hp ? 'grzeje – pompa ciepła pracuje' : 'grzeje – kocioł pracuje' : 'temperatura osiągnięta')
       : flow ? T('zawór {v}otwarty – grzeje',{v}) : wants ? T(hp ? 'zawór {v}otwarty – czeka na pompę ciepła' : 'zawór {v}otwarty – czeka na kocioł',{v}) : T('zawór zamknięty');
@@ -20379,6 +20837,11 @@ class AuraDomu extends HTMLElement {
     } catch { if (id === this.heatHistId) this.heatRunMs = null; }
   }
 
+  heatRoomTiles(rooms,states = rooms.map(r=>this.heatRoomState(r))) {
+    const unit = this.tempUnit();
+    return this.heatSystem() === 'rooms' ? this.heatRoomItems(rooms,states,unit,r=>this.displayText(r.sub ?? T('grzejnik')),false)
+      : this.heatRoomItems(rooms,states,unit,(r,x)=>this.displayText(r.sub ?? (x.main ? this.heatCfg().source_name || T('termostat główny') : T('grzejnik'))),true);
+  }
   heatRoomItems(rooms,states,unit,subOf,showWait = false) {
     return rooms.map((r,i)=>{
       const x = states[i], fl = this.row(r.floor_climate), flOn = Boolean(fl) && available(fl) && fl.state !== 'off';
@@ -20391,19 +20854,31 @@ class AuraDomu extends HTMLElement {
         html:`<article class="tile heat-room${x.flow ? ' flow active' : ''}${showWait && x.wants && !x.flow ? ' wait' : ''}${bar ? ' has-valve' : ''}">${bar}<span class="label">${icon(roomIcon(r.name))}${escapeHTML(this.displayText(r.name))}<small>${escapeHTML(subOf(r,x))}</small></span><div class="card-body">
         ${available(x.row) ? this.climateBody(x.row) : '<span class="value">—</span>'}
         ${this.hvacModes(x.row)}${this.presetModes(x.row)}<span class="heat-note">${escapeHTML(x.note)}${hum != null ? ` · ${T('wilgotność')} ${format(hum)}%` : ''}</span>
-        ${ft != null || fl ? `<span class="floor${flOn ? ' on' : ''}">${icon('thermo')}${T('Podłogówka')}${ft != null ? ` ${escapeHTML(format(ft,unit))}` : ''} · ${T(flOn ? 'włączona' : 'wył.')}</span>` : ''}</div>${drawing('climate')}</article>`
+        ${ft != null || fl ? `<span class="floor${flOn ? ' on' : ''}">${icon('thermo')}${T('Podłogówka')}${ft != null ? ` ${escapeHTML(format(ft,unit))}` : ''} · ${T(flOn ? 'włączona' : 'wył.')}</span>` : ''}${this.floorControls(fl,this.displayText(r.name))}</div>${drawing('climate')}</article>`
       };
     });
   }
 
-  renderHeating() {
+  // floor heating with a thermostat of its own: its target and modes, next to the radiator thermostat of the room
+  floorControls(row,name) {
+    if (!row || !available(row) || this.readOnly(row.id)) return '';
+    const pending = this.targets.get(row.id), target = pending && Date.now() - pending.at <= 8000 ? pending.value : row.attrs.temperature;
+    const btn = (step,text,sign) => `<button class="round" data-act="temp" data-step="${step}" data-id="${escapeHTML(row.id)}" aria-label="${escapeHTML(`${T(text)}: ${T('Podłogówka')}, ${name}`)}">${sign}</button>`;
+    const set = row.state !== 'off' && target != null ? `<div class="ac-row heat-floor"><span>${T('Podłogówka')}</span><span class="ac-step">${btn(-1,'Obniż temperaturę','−')}<b>${escapeHTML(format(target,'°'))}</b>${btn(1,'Podwyższ temperaturę','+')}</span></div>` : '';
+    return set + this.hvacModes(row);
+  }
+  // merged: the same tiles as parts for the Climate tab, which draws its own header and rooms
+  renderHeating(merged = false) {
     // bez kotła obrazek na górze pokazuje sam grzejnik
-    const sec = this.$('#heating');
+    const sec = this.$(merged ? '#climate' : '#heating');
     if (sec?.dataset) { if (this.heatSystem() === 'rooms') sec.dataset.system = 'rooms'; else delete sec.dataset.system; }
     // z pompą ciepła rysunek na górze i w karcie pokazuje jednostkę zewnętrzną zamiast kotła
     if (sec?.dataset) { if (this.heatPumpOn()) sec.dataset.hp = this.heatOn() && !this.heatUnknown() ? 'on' : 'idle'; else delete sec.dataset.hp; }
+    // the flame moves while the boiler burns, the warmth above the radiator also when only the rooms take heat
+    if (sec?.dataset) { const flat = this.heatSystem() === 'rooms', burns = !flat && this.heatOn() && !this.heatUnknown();
+      if (burns || flat && this.heatRooms().some(r=>this.heatRoomState(r).flow)) sec.dataset.warm = burns ? 'boiler' : 'rooms'; else delete sec.dataset.warm; }
     this.heatPumpHeader();
-    if (this.heatSystem() === 'rooms') return this.renderHeatingRooms();
+    if (this.heatSystem() === 'rooms') return this.renderHeatingRooms(merged);
     const unk = this.heatUnknown();
     const p = this.heatCfg(), on = this.heatOn(), src = this.row(p.source), sa = src?.attrs || {}, srcN = this.displayText(p.source_name || src?.name || T('Termostat'));
     void this.heatHistory();
@@ -20415,7 +20890,7 @@ class AuraDomu extends HTMLElement {
 
     const rooms = this.heatRooms(), states = rooms.map(r=>this.heatRoomState(r)), open = states.filter(x=>x.flow).length;
     const src0 = this.heatPumpOn() ? 'Pompa ciepła' : 'Kocioł';
-    this.renderPageScene('heating',src0,T(unk ? 'Brak odczytu' : on ? 'Grzeje' : 'Czuwa'),
+    if (!merged) this.renderPageScene('heating',src0,T(unk ? 'Brak odczytu' : on ? 'Grzeje' : 'Czuwa'),
       [this.displayText(p.boiler_name),srcN].filter(Boolean).join(' · '),[
         ['fire',rooms.length ? `${T('Aktywne obiegi')} · ${open} / ${rooms.length}` : '']
       ],!unk && on);
@@ -20426,8 +20901,8 @@ class AuraDomu extends HTMLElement {
     const boiler = `<article class="tile boiler${on ? ' heating active' : ''}"><span class="label">${icon(this.heatPumpOn() ? 'bolt' : 'fire')}${escapeHTML(this.displayText(p.boiler_name || T(src0)))}</span><div class="card-body">
       ${this.heatPumpOn() ? heatPumpArt : boilerArt}<span class="big-value">${T(unk ? 'Brak odczytu' : on ? 'Grzeje' : 'Czuwa')}</span>${this.heatOwnState() ? '' : `<small>${escapeHTML(T('stan wg: {s}',{s:srcN}))}</small>`}
       <div class="device-rows">${row(srcN,srcTemps)}${row(T('Żądanie ciepła'),unk ? '—' : T(on ? 'TAK – grzeje' : 'Nie – czuwa'))}${rooms.length ? `${row(T('Aktywne obiegi'),`${open} / ${rooms.length}`)}${row(T('Pokoje proszą o ciepło'),`${states.filter(x=>x.wants).length} / ${rooms.length}`)}` : ''}${this.heatCircuitPumpRows(row) || (()=>{ const pump = this.row(p.pump), pumpName = p.pump_name ? this.displayText(p.pump_name) : T('Pompa obiegowa'); return pump ? row(pumpName,available(pump) ? T(this.heatOnState(pump.domain,pump.state,pump.attrs) ? 'pracuje' : 'stop') : '—') : row(T('Pompa obiegowa'),unk ? '—' : T(on ? 'pracuje' : 'stop')); })()}</div>${this.heatBoilerButton()}</div></article>`;
-    const editing = this.tabEdit === 'heating';
-    const rg = this.tabGridItems('heating',this.heatRoomItems(rooms,states,unit,(r,x)=>this.displayText(r.sub ?? (x.main ? p.source_name || T('termostat główny') : T('grzejnik'))),true),'heat-rooms',{editing});
+    const editing = this.tabEdit === (merged ? 'climate' : 'heating');
+    const rg = merged ? {html:'',hidden:[]} : this.tabGridItems('heating',this.heatRoomTiles(rooms,states),'heat-rooms',{editing});
     // pompa ciepła bez termostatów pokojowych: jej kafelek stoi obok karty zamiast podpowiedzi o pokojach
     const hpSide = !rooms.length && this.heatPumpOn(), hpCard = this.heatPumpCard(hpSide);
     const hpSideG = hpSide && hpCard ? this.resolveTabGroup('heating',[{key:'heat:pump',label:T('Pompa ciepła'),html:hpCard}]) : {visible:[],hidden:[]};
@@ -20445,6 +20920,11 @@ class AuraDomu extends HTMLElement {
       !hide.has('modes') && {key:'heat:modes',label:T('Tryb ogrzewania'),w:'1.6fr',html:`<article class="tile"><span class="label">${icon('thermo')}${T('Tryb ogrzewania')}</span><div class="card-body"><div class="modes">${modes}</div><p class="note-line">${escapeHTML(note)}</p></div></article>`},
       !hide.has('runtime') && {key:'heat:runtime',label:T(runLabel),w:'1fr',html:`<article class="tile"><span class="label">${icon('clock')}${T(runLabel)}</span><div class="card-body"><span class="big-value">${m == null ? '—' : durationHM(m,true)}</span><small>${T(p.boiler && this.row(p.boiler) ? 'według kotła' : this.heatOwnState() ? 'według pompy ciepła' : 'według żądań termostatu')}</small></div></article>`}
     ].filter(Boolean);
+    if (merged) {
+      if (hide.has('plan')) this.hpSync();
+      return {main:{key:'boiler',html:boiler,alert:unk,sub:rooms.length ? `${T('Aktywne obiegi')}: ${open} / ${rooms.length}` : ''},mode:`${T('Tryb systemu')}: ${mode}`,items:[...footItems.filter(x=>x.key === 'heat:modes'),...footItems.filter(x=>x.key !== 'heat:modes'),
+        hpCard && {key:'heat:pump',label:T('Pompa ciepła'),html:hpCard,wide:true},!hide.has('plan') && {key:'heat:plan',label:T('Plan ogrzewania'),html:this.hpTile(true),wide:true}].filter(Boolean)};
+    }
     const fg = this.resolveTabGroup('heating',footItems), fgKeys = fg.visible.map(x=>x.key);
     const foot = this.heatFoot(`heat-foot${gasTile ? '' : ' no-gas'}`,fg.visible.map((it,i)=>[editing ? this.wrapEditableTile('heating',it,i,fg.visible.length,fgKeys) : it.html,it.w]),hide.size > 0 || fg.hidden.length > 0 || Boolean(this.tabCustom('heating').order.length));
     if (hide.has('plan')) this.hpSync();
@@ -20571,7 +21051,7 @@ class AuraDomu extends HTMLElement {
   }
   heatPumpHeader() {
     if (!this.heatPumpOn()) return;
-    const g = this.$('#heating .hp-live');
+    const g = this.$('.page-scene .hp-live');
     if (!g) return;
     const html = heatPumpLive(this.heatPumpReadings());
     if (g.auraHtml !== html) { g.auraHtml = html; g.innerHTML = html; }
@@ -20735,7 +21215,7 @@ class AuraDomu extends HTMLElement {
     this.queue();
   }
   // zakładka Ogrzewanie bez kotła (`system: rooms`): przegląd pokoi zamiast kotła, bez pompy i czasu pracy kotła
-  renderHeatingRooms() {
+  renderHeatingRooms(merged = false) {
     const p = this.heatCfg(), unit = this.tempUnit(), rooms = this.heatRooms(), states = rooms.map(r=>this.heatRoomState(r));
     const weather = this.weatherRow(true);
     const out = p.outdoor ? this.reading(p.outdoor) : weather ? this.weatherTemp(weather) : null;
@@ -20751,7 +21231,7 @@ class AuraDomu extends HTMLElement {
     // które pokoje grzeją (nazwy, nie liczba „x / n”); na chipie najwyżej 3 nazwy i „+n”
     const names = rooms.filter((r,i)=>states[i].flow).map(r=>this.displayText(r.name));
     const who = names.length ? names.join(', ') : T('żaden'), short = names.length > 3 ? `${names.slice(0,3).join(', ')} +${names.length - 3}` : names.join(', ');
-    if (p.sensorOnly) {
+    if (merged) {} else if (p.sensorOnly) {
       const status = this.row(this.heatPumpEntity('status'));
       this.renderPageScene('heating','Ogrzewanie',status ? this.heatPumpWord(status) : '', '', [], this.heatPumpActive(status));
     } else this.renderPageScene('heating','Ogrzewanie',T(want ? 'Grzeje' : 'Nie grzeje'),
@@ -20762,8 +21242,8 @@ class AuraDomu extends HTMLElement {
     const summary = p.sensorOnly ? '' : `<article class="tile boiler heat-summary${want ? ' active' : ''}"><span class="label">${icon('thermo')}${T('Przegląd')}</span><div class="card-body">
       <span class="big-value">${avgNow != null ? escapeHTML(format(avgNow,unit)) : '—'}</span><small>${T('średnia temperatura pokoi')}</small>
       <div class="device-rows">${row(T('Pokoje grzeją'),who)}${row(T('Średnia zadana'),avgSet != null ? format(avgSet,unit) : '—')}${cold ? row(T('Najchłodniej'),`${this.displayText(cold.r.name)} · ${format(cold.t,unit)}`) : ''}${off ? row(T('Wyłączone'),`${off} / ${rooms.length}`) : ''}${this.heatCircuitPumpRows(row)}</div></div></article>`;
-    const editing = this.tabEdit === 'heating';
-    const rg = this.tabGridItems('heating',this.heatRoomItems(rooms,states,unit,r=>this.displayText(r.sub ?? T('grzejnik')),false),'heat-rooms',{editing});
+    const editing = this.tabEdit === (merged ? 'climate' : 'heating');
+    const rg = merged ? {html:'',hidden:[]} : this.tabGridItems('heating',this.heatRoomTiles(rooms,states),'heat-rooms',{editing});
     const hpSide = !rooms.length && this.heatPumpOn(), hpCard = this.heatPumpCard(hpSide);
     const hpSideG = hpSide && hpCard ? this.resolveTabGroup('heating',[{key:'heat:pump',label:T('Pompa ciepła'),html:hpCard}]) : {visible:[],hidden:[]};
     const hpSideHtml = hpSideG.visible.length ? (editing ? this.wrapEditableTile('heating',hpSideG.visible[0],0,1,['heat:pump'],{vertical:true}) : hpSideG.visible[0].html) : '';
@@ -20778,6 +21258,8 @@ class AuraDomu extends HTMLElement {
       !p.sensorOnly && !hide.has('modes') && {key:'heat:modes',label:T('Tryb ogrzewania'),w:'1.6fr',html:this.heatModesTile()},
       !p.sensorOnly && !hide.has('plan') && {key:'heat:plan',label:T('Plan ogrzewania'),w:'1.2fr',html:this.hpTile(true)}
     ].filter(Boolean);
+    if (merged) return {main:summary ? {key:'boiler',html:summary} : null,mode:'',items:[...footItems.filter(x=>x.key === 'heat:modes'),...footItems.filter(x=>x.key !== 'heat:modes').map(x=>({...x,wide:x.key === 'heat:plan'})),
+      hpCard && {key:'heat:pump',label:T('Pompa ciepła'),html:hpCard,wide:true}].filter(Boolean)};
     const fg = this.resolveTabGroup('heating',footItems), fgKeys = fg.visible.map(x=>x.key);
     const foot = this.heatFoot(`heat-foot rooms-foot${gasTile ? '' : ' no-gas'}`,fg.visible.map((it,i)=>[editing ? this.wrapEditableTile('heating',it,i,fg.visible.length,fgKeys) : it.html,it.w]),hide.size > 0 || fg.hidden.length > 0 || Boolean(this.tabCustom('heating').order.length));
     const bg = this.tabStackItems('heating',!hpSide && hpCard ? [{key:'heat:pump',label:T('Pompa ciepła'),html:hpCard}] : [],{editing});
@@ -20840,6 +21322,7 @@ class AuraDomu extends HTMLElement {
       ['sun',T({light:'Jasny',dark:'Ciemny',auto:'Automatyczny'}[this.themeMode] || 'Automatyczny')],
       ['rooms',T({top:'Górne',side:'Boczne',bottom:'Dolne'}[navNow])]
     ]);
+    this.sceneMotion('settings','on');
     const anim = (key,label,glyph) => `<button class="preset" data-act="anim-mode" data-mode="${key}" aria-pressed="${animNow === key}">${icon(glyph)}${T(label)}</button>`;
     const headNow = this.headerMode(), scaleNow = Math.round(this.screenScale() * 100), colsNow = this.homeCols(), pageColsNow = this.pageCols();
     // wygaszacz: wyłączony, czasy z listy i (gdy YAML ma inny) czas z YAML
@@ -20933,11 +21416,13 @@ class AuraDomu extends HTMLElement {
     const line = (title,note,body) => `<div class="ui-pref"><p>${escapeHTML(T(title))}</p>${note ? `<p class="note-line">${escapeHTML(note)}</p>` : ''}${body}</div>`;
     // zrobione/kupione pozycje w oknie listy: widoczne albo ukryte (do odsłonięcia przyciskiem w oknie)
     const doneFlag = (key,show,hide) => `<div class="modes">${[[false,show],[true,hide]].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="${key}" data-val="${v}" aria-pressed="${(U[key] === true) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`;
+    // #448: the same choice as Hide on the Rooms section in Customise (home:rooms)
+    const homeRoomsOn = !this.tabCustom('home').hide.includes('home:rooms');
     const homeData = `<article class="tile wide-tile"><span class="label">${icon('home')}${T('Dom i domownicy')}</span><div class="card-body"><p class="note-line">${T('Zamiast YAML. Zapis: Twoje konto HA, wszystkie urządzenia.')}</p>
       ${line('Szybkie akcje',T('Przyciski pod kulą na Domu: sceny, skrypty, światła, przełączniki. Nazwę zmienisz w oknie urządzenia.'),`<div class="card-list">${ordered('quick',entLabel)}</div>${pickBtn('quick',strList(U.quick).length ? T('Edytuj') : `+ ${T('Dodaj')}`)}`)}
       ${this.getModel().rows.some(row=>this.isLight(row)) ? line('Kafelek „Światła” na Domu',T('Co się otwiera po stuknięciu kafelka.'),doneFlag('lights_window','Zakładka Pokoje','Okno ze wszystkimi światłami')) : ''}
       ${this.allCams().length ? line('Kamery w kafelku na Domu',T('Jeden kafelek pokazuje kamery po kolei, zmieniasz je strzałkami. Kafelek „Kamery” włączysz w kartach na Domu.') + (strList(U.home_cams).length ? '' : ` ${T('Teraz: wszystkie kamery.')}`),pickBtn('home_cams',strList(U.home_cams).length ? T('Edytuj') : T('Wybierz kamery'))) : ''}
-      ${line('Pokoje na Domu',strList(U.home_rooms).length ? '' : T('Teraz: wszystkie pokoje. Zakładka Pokoje zawsze pokazuje wszystkie.'),`<div class="card-list">${ordered('home_rooms',roomLabel)}</div>${pickBtn('home_rooms',strList(U.home_rooms).length ? T('Edytuj') : T('Wybierz pokoje'))}`)}
+      ${line('Pokoje na Domu',!homeRoomsOn || strList(U.home_rooms).length ? '' : T('Teraz: wszystkie pokoje. Zakładka Pokoje zawsze pokazuje wszystkie.'),`<div class="modes">${[[true,'Pokazuj na Domu'],[false,'Nie pokazuj']].map(([v,l])=>`<button class="preset" data-act="home-rooms" data-val="${v}" aria-pressed="${homeRoomsOn === v}">${escapeHTML(T(l))}</button>`).join('')}</div>${homeRoomsOn ? `<div class="card-list">${ordered('home_rooms',roomLabel)}</div>${pickBtn('home_rooms',strList(U.home_rooms).length ? T('Edytuj') : T('Wybierz pokoje'))}` : ''}`)}
       ${line('Listy zakupów',names(strList(U.todo_lists),entLabel,'Wszystkie listy z Home Assistant'),`${pickBtn('todo_lists',T('Wybierz listy'))}${doneFlag('shopping_hide_done','Pokazuj kupione','Ukrywaj kupione')}`)}
       ${line('Listy zadań',names(strList(U.task_lists),entLabel,'Nie wybrano. Karta Zadania się nie pokaże.'),`${pickBtn('task_lists',T('Wybierz listy'))}${doneFlag('tasks_hide_done','Pokazuj zrobione','Ukrywaj zrobione')}`)}
       ${line('Powitanie',T('Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.'),pickBtn('greeting_entity',single('greeting_entity')))}
@@ -21118,7 +21603,7 @@ class AuraDomu extends HTMLElement {
       ${assistVal === 'off' ? '' : line('Jak odpowiada',T('Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.'),`<div class="modes">${[['orb',T('Kula')],['ha',T('Okno Home Assistanta')]].map(([v,l])=>`<button class="preset" data-act="orb-assist-view" data-val="${v}" aria-pressed="${(this.uiPrefs().orb_assist_view === 'ha' ? 'ha' : 'orb') === v}">${escapeHTML(l)}</button>`).join('')}</div><p class="note-line${globalThis.isSecureContext === false ? ' warn' : ''}"${this.uiPrefs().orb_assist_view === 'ha' ? ' hidden' : ''}>${escapeHTML(T('Mikrofon w kuli wymaga bezpiecznego adresu (HTTPS). Bez niego otworzy się okno Assist z HA.'))}</p>`)}
       ${assistVal === 'off' || this.uiPrefs().orb_assist_view === 'ha' ? '' : this.voiceSettings()}</div></article>`;
     const homeSec = `${homeTile}${assistTile}${noticeTile}${homeData}${peopleTile}${calsTile}${binsTile}${weatherTile}${roomTile}${this.serverTile()}${this.homeTypeTile()}`;
-    const heatingSec = `${this.heatSourceTile()}${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}`;
+    const heatingSec = `${this.heatTabTile()}${this.heatSourceTile()}${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}`;
     const addSecurityAction = this.tabAvailable('security') ? '' : this.securityActionAddButton();
     const devicesSec = `${devs}${this.bellCameraTile()}${this.camGateTile()}${this.camPtzTile()}${this.maUserTile()}${addSecurityAction ? tile('shield','Ochrona',`<div class="device-actions">${addSecurityAction}</div>`) : ''}${this.sportTile()}`;
     const advancedSec = `${aura}${gen}<div class="settings-bottom">${dash}${ha}</div>`;
@@ -22567,7 +23052,7 @@ class AuraDomu extends HTMLElement {
       this.moveSection(group.tab,button.dataset.val,act === 'section-up' ? -1 : 1,JSON.parse(group.order));
       return;
     }
-    if (act === 'tab-reset' && tabKeyOk(button.dataset.val)) { this.editTabTile(button.dataset.val,'reset'); return; }
+    if (act === 'tab-reset' && tabKeyOk(button.dataset.val)) { this.editTabTile(button.dataset.val,'reset'); if (button.dataset.val === 'climate' && this.heatInClimate()) this.editTabTile('heating','reset'); return; }
     if (act === 'special-edit' && button.dataset.val?.startsWith('tile:')) { this.openSpecialTileEditor(button.dataset.tab,button.dataset.val.slice(5)); return; }
     if (act === 'special-remove' && button.dataset.val?.startsWith('tile:')) {
       this.editSpecialTile(button.dataset.tab,'remove',button.dataset.val.slice(5));
@@ -22759,7 +23244,8 @@ class AuraDomu extends HTMLElement {
     if (act === 'solar-night') this.setPrefs(q=>{ if (button.dataset.val === 'true') q.energy.solar_zero_at_night = true; else delete q.energy.solar_zero_at_night; });
     if (act === 'orb-assist-view' && ['orb','ha'].includes(button.dataset.val)) { const v = button.dataset.val; this.setPrefs(q=>{ if (v === 'orb') delete q.ui.orb_assist_view; else q.ui.orb_assist_view = v; }); return; }
     if (act === 'orb-assist' && typeof button.dataset.val === 'string') { const v = button.dataset.val; this.setPrefs(q=>{ if (v === 'off') delete q.ui.orb_assist; else q.ui.orb_assist = v.slice(0,120); }); return; }
-    if (act === 'ui-flag' && ['kids_on','persons_address','persons_map','bins_tab','bins_in_events','pets_hidden','pollen_web','home_weather_details','shopping_hide_done','tasks_hide_done','lights_window'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
+    if (act === 'home-rooms' && String(!this.tabCustom('home').hide.includes('home:rooms')) !== button.dataset.val) this.editTabTile('home',button.dataset.val === 'true' ? 'show' : 'hide','home:rooms');
+    if (act === 'ui-flag' && ['kids_on','persons_address','persons_map','bins_tab','heating_tab','bins_in_events','pets_hidden','pollen_web','home_weather_details','shopping_hide_done','tasks_hide_done','lights_window'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
     if ((act === 'ui-move' || act === 'ui-del') && button.dataset.key === 'home_rooms') {
       const list = [...this.homeRoomPrefs()], i = list.indexOf(button.dataset.val), j = i + Number(button.dataset.dir || 0);
       if (i < 0) return;
@@ -22831,7 +23317,11 @@ class AuraDomu extends HTMLElement {
     if (act === 'clim-mode' && ['thermostat','room','all','selected'].includes(button.dataset.mode)) this.setPrefs(p=>{ const o = {...(isObj(p.rooms['@climate']) ? p.rooms['@climate'] : {})}; if (button.dataset.mode === 'thermostat') delete o.mode; else o.mode = button.dataset.mode; if (Object.keys(o).length) p.rooms['@climate'] = o; else delete p.rooms['@climate']; });
     if (act === 'clim-room' && button.dataset.val) this.setPrefs(p=>{ p.rooms['@climate'] = {...(isObj(p.rooms['@climate']) ? p.rooms['@climate'] : {}),mode:'room',room:button.dataset.val.slice(0,64)}; });
     if (act === 'clim-avg' && button.dataset.val) this.setPrefs(p=>{ const k = button.dataset.val, o = {...(isObj(p.rooms[k]) ? p.rooms[k] : {})}; if (o.avg === false) delete o.avg; else o.avg = false; if (Object.keys(o).length) p.rooms[k] = o; else delete p.rooms[k]; });
-    if (act === 'clim-settings') { this.navigate('settings'); setTimeout(()=>this.shadowRoot.querySelector('#house-temp')?.scrollIntoView({block:'start',behavior:'smooth'}),400); }
+    if (act === 'clim-fold' && button.dataset.val) { (this.climOpen ||= new Map()).set(button.dataset.val,button.getAttribute('aria-expanded') !== 'true'); this.queue(); return; }
+    if (act === 'clim-note') { this.setPrefs(q=>{ q.ui.climate_note = true; }); return; }
+    if (act === 'climate-art' && ['auto','heating','climate'].includes(button.dataset.val)) { this.setPrefs(q=>{ if (button.dataset.val === 'auto') delete q.ui.climate_art; else q.ui.climate_art = button.dataset.val; }); return; }
+    if (act === 'heat-tab-settings') { this.openSettingsAt('heating','#heat-tab'); return; }
+    if (act === 'clim-settings') this.openSettingsAt('heating','#house-temp');
     if ((act === 'room-hide' || act === 'floor-hide') && button.dataset.val) this.toggleRoomPref(button.dataset.val);
     if (act === 'group-members') this.toggleRoomPref('@options','group_members');
     if (act === 'room-scenes') this.setPrefs(p=>{ if (p.ui.room_scenes === false) delete p.ui.room_scenes; else p.ui.room_scenes = false; });
@@ -23248,7 +23738,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.25.1 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.27.0 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

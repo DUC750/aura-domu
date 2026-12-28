@@ -12,7 +12,7 @@ fs.mkdirSync(path.join(out, 'pl'), {recursive: true});
 const shots = [
   ['home', 'light', '', [1300, 1000]], ['home-dark', 'dark', '', [1300, 1000]],
   ['rooms', 'light', 'pokoje', [1300, 760]], ['room', 'light', 'pokoje/salon', [1300, 1000]],
-  ['climate', 'light', 'klimat', [1300, 1000]], ['heating', 'light', 'ogrzewanie', [1300, 1050]], ['heating-flat', 'light', 'ogrzewanie', [1300, 1500], '', 'heating=rooms'],
+  ['climate', 'light', 'klimat', [1300, 1000]], ['heating', 'light', 'ogrzewanie', [1300, 1050], '', 'heat_tab'], ['heating-flat', 'light', 'ogrzewanie', [1300, 1500], '', 'heating=rooms&heat_tab'],
   ['weather', 'light', 'pogoda', [1300, 1000]], ['weather-dark', 'dark', 'pogoda', [1300, 1000]],
   ['energy', 'light', 'energia', [1300, 760]], ['security', 'dark', 'ochrona', [1300, 1000]],
   ['bins', 'light', 'kosze', [1300, 900], '', 'bins=tab'], ['f1', 'light', 'f1', [1300, 1000]], ['football', 'light', 'pilka', [1300, 1000]], ['persons', 'light', 'osoby', [1300, 1300]],

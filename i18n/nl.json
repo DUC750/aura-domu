@@ -2098,7 +2098,15 @@
     "Miejsce w menu": "Plaats in het menu",
     "Na końcu": "Aan het einde",
     "Skrót stoi zaraz za wybraną zakładką.": "De snelkoppeling staat direct achter het gekozen tabblad.",
-    "Wersja Aury": "Aura-versie"
+    "Wersja Aury": "Aura-versie",
+    "Rozwiń: {n}": "Uitklappen: {n}",
+    "Zwiń: {n}": "Inklappen: {n}",
+    "W zakładce Klimat": "In het tabblad Klimaat",
+    "Gdzie pokazać ogrzewanie": "Waar de verwarming wordt getoond",
+    "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "Eén tabblad toont kamers, airconditioning en verwarming samen.",
+    "Rysunek w zakładce Klimat": "Afbeelding in het tabblad Klimaat",
+    "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "Automatisch: verwarming, of de airco wanneer de verwarming uit staat en de airco koelt.",
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Klimaat en Verwarming staan nu in één tabblad. Twee aparte tabbladen zet je terug in Instellingen."
   },
   "demo": {
     "Sufit": "Plafondlamp",

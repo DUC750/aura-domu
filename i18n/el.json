@@ -2098,7 +2098,15 @@
     "Miejsce w menu": "Θέση στο μενού",
     "Na końcu": "Στο τέλος",
     "Skrót stoi zaraz za wybraną zakładką.": "Η συντόμευση βρίσκεται αμέσως μετά την επιλεγμένη καρτέλα.",
-    "Wersja Aury": "Έκδοση Aura"
+    "Wersja Aury": "Έκδοση Aura",
+    "Rozwiń: {n}": "Ανάπτυξη: {n}",
+    "Zwiń: {n}": "Σύμπτυξη: {n}",
+    "W zakładce Klimat": "Στην καρτέλα Κλίμα",
+    "Gdzie pokazać ogrzewanie": "Πού να εμφανίζεται η θέρμανση",
+    "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "Μία καρτέλα δείχνει μαζί δωμάτια, κλιματισμό και θέρμανση.",
+    "Rysunek w zakładce Klimat": "Εικόνα στην καρτέλα Κλίμα",
+    "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "Αυτόματα: θέρμανση ή κλιματιστικό, όταν η θέρμανση είναι κλειστή και ο κλιματισμός ψύχει.",
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Το Κλίμα και η Θέρμανση είναι πλέον σε μία καρτέλα. Μπορείτε να επαναφέρετε δύο ξεχωριστές καρτέλες στις Ρυθμίσεις."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

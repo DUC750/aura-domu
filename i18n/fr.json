@@ -2098,7 +2098,15 @@
     "Miejsce w menu": "Place dans le menu",
     "Na końcu": "À la fin",
     "Skrót stoi zaraz za wybraną zakładką.": "Le raccourci se place juste après l’onglet choisi.",
-    "Wersja Aury": "Version d’Aura"
+    "Wersja Aury": "Version d’Aura",
+    "Rozwiń: {n}": "Déplier : {n}",
+    "Zwiń: {n}": "Replier : {n}",
+    "W zakładce Klimat": "Dans l’onglet Climat",
+    "Gdzie pokazać ogrzewanie": "Où afficher le chauffage",
+    "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "Un seul onglet affiche les pièces, la climatisation et le chauffage.",
+    "Rysunek w zakładce Klimat": "Image de l’onglet Climat",
+    "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "Automatique : chauffage, ou climatiseur lorsque le chauffage est éteint et que la climatisation refroidit.",
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Climat et Chauffage sont maintenant dans un seul onglet. Vous pouvez rétablir deux onglets dans les Réglages."
   },
   "demo": {
     "Sufit": "Plafonnier",

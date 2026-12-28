@@ -2099,7 +2099,15 @@
     "Miejsce w menu": "Locul în meniu",
     "Na końcu": "La sfârșit",
     "Skrót stoi zaraz za wybraną zakładką.": "Comanda rapidă stă imediat după fila aleasă.",
-    "Wersja Aury": "Versiunea Aura"
+    "Wersja Aury": "Versiunea Aura",
+    "Rozwiń: {n}": "Extinde: {n}",
+    "Zwiń: {n}": "Restrânge: {n}",
+    "W zakładce Klimat": "În fila Climă",
+    "Gdzie pokazać ogrzewanie": "Unde se afișează încălzirea",
+    "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "O singură filă arată împreună camerele, aerul condiționat și încălzirea.",
+    "Rysunek w zakładce Klimat": "Imaginea din fila Climă",
+    "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "Automat: încălzire sau aer condiționat, când încălzirea este oprită și aerul condiționat răcește.",
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Climă și Încălzire sunt acum într-o singură filă. Puteți reveni la două file separate din Setări."
   },
   "demo": {
     "Sufit": "Plafonieră",

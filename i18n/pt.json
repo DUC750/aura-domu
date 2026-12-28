@@ -2098,7 +2098,15 @@
     "Miejsce w menu": "Lugar no menu",
     "Na końcu": "No fim",
     "Skrót stoi zaraz za wybraną zakładką.": "O atalho fica logo a seguir ao separador escolhido.",
-    "Wersja Aury": "Versão da Aura"
+    "Wersja Aury": "Versão da Aura",
+    "Rozwiń: {n}": "Expandir: {n}",
+    "Zwiń: {n}": "Recolher: {n}",
+    "W zakładce Klimat": "No separador Climatização",
+    "Gdzie pokazać ogrzewanie": "Onde mostrar o aquecimento",
+    "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "Um separador mostra as divisões, o ar condicionado e o aquecimento em conjunto.",
+    "Rysunek w zakładce Klimat": "Imagem no separador Climatização",
+    "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "Automático: aquecimento, ou o ar condicionado quando o aquecimento está desligado e o ar condicionado arrefece.",
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Climatização e Aquecimento estão agora num só separador. Pode repor os dois separadores nas Definições."
   },
   "demo": {
     "Sufit": "Luz do teto",

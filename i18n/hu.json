@@ -2098,7 +2098,15 @@
     "Miejsce w menu": "Hely a menüben",
     "Na końcu": "A végén",
     "Skrót stoi zaraz za wybraną zakładką.": "A parancsikon közvetlenül a kiválasztott lap után áll.",
-    "Wersja Aury": "Aura-verzió"
+    "Wersja Aury": "Aura-verzió",
+    "Rozwiń: {n}": "Kibontás: {n}",
+    "Zwiń: {n}": "Összecsukás: {n}",
+    "W zakładce Klimat": "A Klíma lapon",
+    "Gdzie pokazać ogrzewanie": "Hol jelenjen meg a fűtés",
+    "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "Egy lap együtt mutatja a helyiségeket, a klímát és a fűtést.",
+    "Rysunek w zakładce Klimat": "Kép a Klíma lapon",
+    "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "Automatikus: fűtés, vagy a klíma, ha a fűtés ki van kapcsolva és a klíma hűt.",
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "A Klíma és a Fűtés most egy lapon van. A két külön lap a Beállításokban állítható vissza."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

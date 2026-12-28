@@ -2098,7 +2098,15 @@
     "Miejsce w menu": "ตำแหน่งในเมนู",
     "Na końcu": "ท้ายสุด",
     "Skrót stoi zaraz za wybraną zakładką.": "ทางลัดจะอยู่ถัดจากแท็บที่เลือก",
-    "Wersja Aury": "เวอร์ชันของ Aura"
+    "Wersja Aury": "เวอร์ชันของ Aura",
+    "Rozwiń: {n}": "ขยาย: {n}",
+    "Zwiń: {n}": "ย่อ: {n}",
+    "W zakładce Klimat": "ในแท็บอุณหภูมิ",
+    "Gdzie pokazać ogrzewanie": "ตำแหน่งที่แสดงระบบทำความร้อน",
+    "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "แท็บเดียวแสดงห้อง เครื่องปรับอากาศ และระบบทำความร้อนด้วยกัน",
+    "Rysunek w zakładce Klimat": "รูปภาพในแท็บอุณหภูมิ",
+    "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "อัตโนมัติ: ระบบทำความร้อน หรือเครื่องปรับอากาศเมื่อปิดระบบทำความร้อนและเครื่องปรับอากาศกำลังทำความเย็น",
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "อุณหภูมิและระบบทำความร้อนอยู่ในแท็บเดียวกันแล้ว คุณกลับไปใช้สองแท็บแยกกันได้ในการตั้งค่า"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

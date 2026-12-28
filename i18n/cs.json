@@ -2102,7 +2102,15 @@
     "Miejsce w menu": "Místo v nabídce",
     "Na końcu": "Na konci",
     "Skrót stoi zaraz za wybraną zakładką.": "Zkratka je hned za vybranou kartou.",
-    "Wersja Aury": "Verze Aury"
+    "Wersja Aury": "Verze Aury",
+    "Rozwiń: {n}": "Rozbalit: {n}",
+    "Zwiń: {n}": "Sbalit: {n}",
+    "W zakładce Klimat": "Na kartě Klima",
+    "Gdzie pokazać ogrzewanie": "Kde zobrazit vytápění",
+    "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "Jedna karta ukazuje místnosti, klimatizaci i vytápění společně.",
+    "Rysunek w zakładce Klimat": "Obrázek na kartě Klima",
+    "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "Automaticky: vytápění, a když je vypnuté a klimatizace chladí, klimatizace.",
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Klima a Topení jsou teď na jedné kartě. Dvě samostatné karty vrátíte v Nastavení."
   },
   "demo": {
     "Sufit": "Stropní světlo",

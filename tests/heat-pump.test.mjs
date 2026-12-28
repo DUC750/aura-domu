@@ -220,7 +220,7 @@ test('header drawing: thermometer shows the main thermostat (measured and target
   assert.equal(Math.round(r.cop * 10) / 10, 4, 'COP worked out from heat and electricity today');
   let writes = 0, html = '';
   const g = {set innerHTML(v) { writes++; html = v; }};
-  c.$ = sel => sel === '#heating .hp-live' ? g : null;
+  c.$ = sel => sel === '.page-scene .hp-live' ? g : null;
   c.heatPumpHeader(); c.heatPumpHeader();
   assert.equal(writes, 1);
   assert.match(html, />COP 4<\/text>/);

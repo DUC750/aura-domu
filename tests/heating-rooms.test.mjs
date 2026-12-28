@@ -228,7 +228,7 @@ test('Klimat w domu z kotłem: bez trybów; sama klimatyzacja: tytuł „Klimaty
 test('tytuły: pokój i Klimat według urządzeń (termostat, klimatyzacja, oba)', () => {
   const ac = {id:'climate.ac', name:'AC', state:'cool', area:'wohn', platform:'daikin', attrs:{hvac_modes:['off','cool','heat','dry','fan_only'], current_temperature:24, temperature:22}};
   const t = trv('climate.trv', null, {}, {area:'wohn'});
-  const titles = ents => { const c = cardWith(makeHass({language:'de', areas, entities:ents}), {}); return [c.climateTitle(ents.map(e => ({entity:e.id}))), renderClimate(c)]; };
+  const titles = ents => { const c = cardWith(makeHass({language:'de', areas, entities:ents}), {}); c.setPrefs(q => { q.ui.heating_tab = true; }); return [c.climateTitle(ents.map(e => ({entity:e.id}))), renderClimate(c)]; };
   let [room, tab] = titles([t]);
   assert.equal(room, 'Ogrzewanie'); assert.match(tab, /Heizungsthermostate: 1/);
   [room, tab] = titles([ac]);
