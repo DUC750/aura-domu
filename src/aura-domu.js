@@ -642,10 +642,23 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .history-tile{gap:7px;overflow-wrap:anywhere}
 .history-tile small,.history-plot,.history-times{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .history-times,.history-plot{width:100%}
-.history-plot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
-.history-plot>div,.history-times{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
-.history-plot>div{flex-direction:column;text-align:end}
-.history-plot svg{width:100%;height:110px;fill:currentColor;color:var(--accent);border-block:1px solid color-mix(in srgb,var(--muted) 24%,transparent)}
+.history-plot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;margin-top:8px}
+.history-y{display:grid;height:120px;text-align:end;white-space:nowrap}
+.history-y span{grid-area:1/1;align-self:start;position:relative;line-height:1;transform:translateY(-50%)}
+.history-area{position:relative;height:120px}
+.history-plot svg{display:block;width:100%;height:100%;overflow:visible;fill:currentColor;color:var(--accent);cursor:pointer;touch-action:manipulation}
+.history-plot svg:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+.history-grid{fill:none;stroke:color-mix(in srgb,var(--muted) 26%,transparent)}
+.history-times{grid-column:2;position:relative;height:16px;container-type:inline-size;white-space:nowrap}
+.history-times span{position:absolute;transform:translateX(-50%)}
+@container (max-width:260px){.history-times span:nth-child(even){display:none}}
+@container (max-width:90px){.history-times span:nth-child(4n+3){display:none}}
+.history-pick{position:absolute;inset:0;pointer-events:none}
+.history-pick i{position:absolute;top:0;bottom:0;border-left:1px dashed var(--muted)}
+.history-pick b{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--base)}
+.history-tip{position:absolute;top:2px;width:max-content;max-width:100%;padding:6px 10px;border-radius:12px;border:1px solid var(--edge);background:var(--convex);box-shadow:var(--raised-xs);color:var(--muted);line-height:1.35}
+.history-tip.low{top:auto;bottom:2px}
+.history-pick strong{display:block;font-size:14px;font-weight:600;color:var(--ink)}
 .special-form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .special-form .pick span,.special-error{overflow-wrap:anywhere;white-space:normal}
 .pick-dialog[open]{display:flex;flex-direction:column;animation:rise .25s ease both}
@@ -3200,6 +3213,32 @@ const chartNumber = v => typeof v === 'number' ? Number.isFinite(v) ? v : null
 const chartEntity = id => typeof id === 'string' && id.length <= 255 && /^(sensor|number|input_number|counter)\.[a-z0-9_]+$/.test(id);
 const chartLabel = ({name,entity},card) => name || (card.row(entity) ? card.labelFor(card.row(entity)) : entity);
 const chartRange = range => nf(loc(),{style:'unit',unit:range === '24h' ? 'hour' : 'day',unitDisplay:'short'}).format(parseInt(range,10));
+
+// Round axis values (steps of 1, 2 or 5) that always contain every reading.
+function chartAxis(values,bars) {
+  let low = Math.min(...values,...(bars ? [0] : [])), high = Math.max(...values,...(bars ? [0] : []));
+  if (low === high) { const pad = Math.abs(low) * .05 || 1; if (!bars) low -= pad; high += pad; }
+  const raw = (high - low) / 4, power = 10 ** Math.floor(Math.log10(raw));
+  const step = [1,2,5,10].find(n=>n * power >= raw * .999) * power;
+  const from = Math.floor(low / step + 1e-9), to = Math.ceil(high / step - 1e-9);
+  const size = Math.floor(Math.log10(step) + 1e-9), digits = Math.min(20,Math.max(0,-size));
+  const ticks = Array.from({length:to - from + 1},(_,i)=>Number(((from + i) * step).toFixed(digits)));
+  // a single reading is shown a little finer than the axis
+  const detail = Math.min(20,Math.max(0,(bars ? 2 : 1) - size));
+  return {ticks,digits,detail,y:v=>100 * (to * step - v) / ((to - from) * step)};
+}
+// Local clock marks: every 6 hours, or midnights for longer ranges. A clock change moves a mark by an hour, so check again.
+function chartMarks(start,end,timeZone) {
+  const unit = end - start > 24 * CHART_HOUR ? 1440 : 360, marks = [];
+  const clock = dtf('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone});
+  const past = t => { const [h,m] = clock.format(t).split(':').map(Number); return (h * 60 + m) % unit; };
+  for (let t = start + (unit - past(start)) % unit * 60000; t <= end; t += unit * 60000) {
+    const off = past(t);
+    if (off) t += (off > unit / 2 ? unit - off : -off) * 60000;
+    if (t >= start && t <= end) marks.push(t);
+  }
+  return marks;
+}
 
 // Recorder history describes state changes. Weight readings by duration and leave
 // an hour empty if any of it is unknown, including time before the first state.
@@ -6404,6 +6443,7 @@ class AuraDomu extends HTMLElement {
         });
     }
     for (const key of entries.keys()) if (!active.has(key)) entries.delete(key);
+    if (this.chartPick) this.drawChartPick();
   }
   historyTile(o) {
     const row = this.row(o.entity), readable = row && !row.hidden;
@@ -6418,27 +6458,81 @@ class AuraDomu extends HTMLElement {
       <small>${escapeHTML(chartRange(o.range))} · ${escapeHTML(T(bars ? 'Zmiana' : 'Wartość średnia'))} ${escapeHTML(unit)}</small>
       ${body}</article>`;
   }
-  historyPlot({points,start,end},bars,unit) {
-    const valid = points.filter(Number.isFinite);
+  chartPoint({points,start,end},i,unit,{detail}) {
+    const step = (end-start) / points.length, from = start + i * step;
+    const stamp = dtf(loc(),{timeZone:this._hass?.config?.time_zone,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:this.hour12()});
+    return {value:`${nf(loc(),{maximumFractionDigits:detail}).format(points[i])} ${unit}`.trim(),time:stamp.formatRange(from,from + step)};
+  }
+  historyPlot(data,bars,unit) {
+    const {points,start,end} = data, valid = points.filter(Number.isFinite);
     if (!valid.length) return escapeHTML(T('Brak danych'));
-    if (bars) valid.push(0);
-    const low = Math.min(...valid), high = Math.max(...valid);
-    const y = v=>high === low ? 50 : 96 - 92 * (v-low)/(high-low);
-    const width = 600 / points.length, step = (end-start)/points.length;
-    const stamp = dtf(loc(),{timeZone:this._hass?.config?.time_zone,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-    const num = v=>nf(loc(),{maximumSignificantDigits:5}).format(v);
+    const axis = chartAxis(valid,bars), {ticks,digits,y} = axis, width = 600 / points.length, timeZone = this._hass?.config?.time_zone;
     const labels = [], shapes = points.map((v,i)=>{
       if (v == null) return '';
-      const x = (i + .5) * width, top = y(v), zero = y(0);
-      const label = escapeHTML(`${stamp.format(start+i*step)} · ${num(v)} ${unit}`);
-      labels.push(label);
-      if (bars) return `<rect x="${x-width*.4}" y="${Math.min(top,zero)}" width="${width*.8}" height="${Math.max(1,Math.abs(top-zero))}" rx="2"><title>${label}</title></rect>`;
+      const x = (i + .5) * width, top = y(v), zero = y(0), point = this.chartPoint(data,i,unit,axis);
+      labels.push(escapeHTML(`${point.time} · ${point.value}`));
+      if (bars) return `<rect x="${x-width*.4}" y="${Math.min(top,zero)}" width="${width*.8}" height="${Math.max(1,Math.abs(top-zero))}" rx="2"/>`;
       const line = points[i-1] == null ? '' : `<line x1="${x-width}" y1="${y(points[i-1])}" x2="${x}" y2="${top}" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
-      return `${line}<circle cx="${x}" cy="${top}" r="1" stroke="currentColor" stroke-width="4" vector-effect="non-scaling-stroke"><title>${label}</title></circle>`;
+      return `${line}<circle cx="${x}" cy="${top}" r="1" stroke="currentColor" stroke-width="4" vector-effect="non-scaling-stroke"/>`;
     }).join('');
-    return `<div class="history-plot"><div><span>${num(high)}</span><span>${num(low)}</span></div>
-      <svg viewBox="0 0 600 100" preserveAspectRatio="none" role="img" aria-label="${labels.join(', ')}">${shapes}</svg></div>
-      <div class="history-times"><span>${escapeHTML(stamp.format(start))}</span><span>${escapeHTML(stamp.format(end))}</span></div>`;
+    const at = t => (t-start) / (end-start) * 100, all = chartMarks(start,end,timeZone), long = end-start > 24 * CHART_HOUR;
+    const marks = all.length > 8 ? all.filter((_,i)=>i % 5 === 2) : all;
+    const days = dtf(loc(),{timeZone,...(all.length > 8 || !long ? {day:'numeric',month:'short'} : {weekday:'short'})});
+    const hours = dtf(loc(),{timeZone,hour12:this.hour12(),...(this.hour12() ? {hour:'numeric'} : {hour:'2-digit',minute:'2-digit'})});
+    const midnight = t => dtf('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone}).format(t) === '00';
+    const lines = ticks.map(v=>`M0 ${y(v)}H600`).join('') + marks.map(t=>`M${at(t) * 6} 0V100`).join('');
+    const nums = nf(loc(),{minimumFractionDigits:digits,maximumFractionDigits:digits});
+    return `<div class="history-plot"><div class="history-y" aria-hidden="true">${ticks.map(v=>`<span style="top:${y(v)}%">${nums.format(v)}</span>`).join('')}</div>
+      <div class="history-area"><svg viewBox="0 0 600 100" preserveAspectRatio="none" role="img" tabindex="0" aria-label="${labels.join(', ')}"><path class="history-grid" vector-effect="non-scaling-stroke" d="${lines}"/>${shapes}</svg><div class="history-pick" aria-live="polite"></div></div>
+      <div class="history-times" aria-hidden="true">${marks.filter(t=>at(t) > 4 && at(t) < 96).map(t=>`<span style="left:${at(t)}%">${escapeHTML(long || midnight(t) ? days.format(t) : hours.format(t))}</span>`).join('')}</div></div>`;
+  }
+  // The value under the mouse, after a tap, or chosen with the arrow keys. Kept in chartPick, so a redraw of the page shows it again.
+  chartTarget(ev) {
+    const svg = ev.target?.closest?.('.history-area')?.querySelector('svg'), key = svg?.closest('[data-chart]')?.dataset.chart;
+    const data = key && this.historyMemo().get(key)?.data;
+    return data ? {svg,key,data} : null;
+  }
+  chartAt({svg,data},clientX) {
+    const {left,width} = svg.getBoundingClientRect(), n = data.points.length;
+    const at = Math.max(0,Math.min(n-1,(clientX-left) / width * n - .5));
+    return data.points.reduce((best,v,i)=>v != null && (best < 0 || Math.abs(i-at) < Math.abs(best-at)) ? i : best,-1);
+  }
+  setChartPick(pick) {
+    const old = this.chartPick;
+    if (old?.key === pick?.key && old?.t === pick?.t) return;
+    this.chartPick = pick;
+    this.drawChartPick();
+  }
+  pickChart({key,data},i) {
+    if (i >= 0) this.setChartPick({key,t:data.start + i * (data.end-data.start) / data.points.length});
+  }
+  drawChartPick() {
+    const pick = this.chartPick, data = pick && this.historyMemo().get(pick.key)?.data, n = data?.points.length;
+    const i = data ? Math.round((pick.t-data.start) / (data.end-data.start) * n) : -1;
+    if (data?.points[i] == null) this.chartPick = null;
+    let html = '';
+    if (this.chartPick) {
+      const [,,mode,...unit] = pick.key.split('|'), axis = chartAxis(data.points.filter(Number.isFinite),mode === 'change'), y = axis.y(data.points[i]);
+      const x = (i + .5) / n * 100, {value,time} = this.chartPoint(data,i,unit.join('|'),axis);
+      html = `<i style="left:${x}%"></i><b style="left:${x}%;top:${y}%"></b><div class="history-tip${y < 50 ? ' low' : ''}" style="left:${x}%;transform:translateX(-${x}%)"><strong>${escapeHTML(value)}</strong>${escapeHTML(time)}</div>`;
+    }
+    for (const node of this.root?.querySelectorAll?.('.history-pick') || []) {
+      const own = html && node.closest('[data-chart]')?.dataset.chart === pick.key ? html : '';
+      if ((node.chartHTML || '') !== own) { node.chartHTML = own; node.innerHTML = own; }
+    }
+  }
+  chartKey(ev) {
+    if (!['ArrowLeft','ArrowRight','Home','End','Escape'].includes(ev.key) || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || !ev.target?.matches?.('.history-area svg')) return false;
+    if (ev.key === 'Escape') { if (!this.chartPick) return false; this.setChartPick(null); return true; }
+    const hit = this.chartTarget(ev);
+    if (!hit) return false;
+    const {key,data} = hit, known = data.points.flatMap((v,i)=>v == null ? [] : [i]);
+    const now = this.chartPick?.key === key ? Math.round((this.chartPick.t-data.start) / (data.end-data.start) * data.points.length) : null;
+    const next = ev.key === 'Home' ? known[0] : ev.key === 'End' || now == null ? known.at(-1)
+      : ev.key === 'ArrowLeft' ? known.filter(i=>i < now).at(-1) : known.find(i=>i > now);
+    ev.preventDefault();
+    this.pickChart(hit,next ?? -1);
+    return true;
   }
   renderSpecialTile(instance,ctx) {
     return specialTileType(instance.type)?.render.call(this,instance.options,ctx);
@@ -7503,8 +7597,18 @@ class AuraDomu extends HTMLElement {
     this.root.addEventListener('keydown',ev => this.camKey(ev));
     this.root.addEventListener('keyup',ev => this.camKey(ev));
     this.root.addEventListener('focusout',() => this.camHoldEnd('key'));
-    this.root.addEventListener('pointermove',ev => this.lightTile(ev),{passive:true});
+    this.root.addEventListener('pointermove',ev => {
+      this.lightTile(ev);
+      const hit = ev.pointerType === 'mouse' && this.chartTarget(ev);
+      if (hit) this.pickChart(hit,this.chartAt(hit,ev.clientX));
+    },{passive:true});
+    // a tap shows the nearest reading, a tap anywhere else hides it
+    this.root.addEventListener('click',ev => {
+      const hit = this.chartTarget(ev);
+      if (hit) this.pickChart(hit,this.chartAt(hit,ev.clientX)); else this.setChartPick(null);
+    });
     this.root.addEventListener('pointerout',ev => {
+      if (ev.pointerType === 'mouse' && this.chartPick && ev.target.closest?.('.history-area') && !ev.relatedTarget?.closest?.('.history-area')) this.setChartPick(null);
       if (this.litTile && (!ev.relatedTarget || !this.litTile.contains(ev.relatedTarget))) this.resetTileLight();
     });
     this.observeTop();
@@ -7648,6 +7752,7 @@ class AuraDomu extends HTMLElement {
     const act = inside && !key && focus.dataset.act, val = act && focus.dataset.val;
     // the hourly forecast scrolls sideways and takes the focus itself, without data-id or data-act (#442)
     const hours = container.querySelector?.('.hours'), hoursLeft = hours?.scrollLeft, hoursFocused = Boolean(hours) && focus === hours;
+    const chart = inside && focus.matches?.('.history-area svg') && focus.closest('[data-chart]')?.dataset.chart;
     const scrollBoxes = this.captureScrollPositions();
     if (this.litTile && container.contains(this.litTile)) this.resetTileLight();
     this.signatures[selector] = signature;
@@ -7657,6 +7762,7 @@ class AuraDomu extends HTMLElement {
     if (key) restored = [...container.querySelectorAll('[data-id]')].find(el => el.dataset.id === key && el.dataset.act === focus.dataset.act && el.dataset.step === focus.dataset.step && el.dataset.ring === focus.dataset.ring);
     else if (act) restored = [...container.querySelectorAll('[data-act]')].find(el => el.dataset.act === act && el.dataset.val === val && el.dataset.mode === focus.dataset.mode && el.dataset.tab === focus.dataset.tab);
     else if (hoursFocused) restored = container.querySelector('.hours');
+    else if (chart) restored = [...container.querySelectorAll('[data-chart]')].find(el => el.dataset.chart === chart)?.querySelector('svg[tabindex]');
     if (restored?.disabled && typeof act === 'string' && act.startsWith('tab-tile-')) restored = restored.closest('.tile-edit-bar')?.querySelector('button:not([disabled])') || null;
     if (selector === '#draft-slot') {
       if (restored?.disabled && (act === 'draft-undo' || act === 'draft-redo')) {
@@ -22190,6 +22296,7 @@ class AuraDomu extends HTMLElement {
   }
 
   keydown(ev) {
+    if (this.chartKey(ev)) return;
     if ((ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') && ev.target?.matches?.('.hours') &&
         !ev.altKey && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && !ev.defaultPrevented) {
       ev.preventDefault();

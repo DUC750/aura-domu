@@ -150,7 +150,7 @@ W **Ustawienia → Zakładki w menu → Dodaj zakładkę** utworzysz do pięciu 
 
 **Nadchodzące wydarzenia i Zadania.** Na własnej zakładce wybierz **Dostosuj → Dodaj kafelek**, wskaż rodzaj kafelka i wybierz do dziesięciu kalendarzy lub list zadań. Każdy kafelek ma własny wybór. Widać cztery najbliższe wydarzenia. Okno zadań obsługuje tylko wybrane listy. Usunięcie kafelka zachowuje dane w Home Assistant.
 
-**Historia i statystyki.** Wybierz **Dostosuj → Dodaj kafelek → Historia i statystyki**. Wskaż encję liczbową, opcjonalnie nadaj tytuł i wybierz 24 godziny, 7 lub 30 dni. Linia pokazuje średnie wartości pomiarów. Dla czujników z klasą stanu `total` lub `total_increasing` słupki pokazują zmianę obliczoną przez Home Assistant. Jeden punkt obejmuje pełną godzinę lub, dla dłuższych zakresów, 24 godziny do wskazanej godziny. Brak danych pozostawia lukę. Gdy nie ma statystyk, wykres liniowy może korzystać z historii zapisanej przez Recorder. Słupki wymagają statystyk.
+**Historia i statystyki.** Wybierz **Dostosuj → Dodaj kafelek → Historia i statystyki**. Wskaż encję liczbową, opcjonalnie nadaj tytuł i wybierz 24 godziny, 7 lub 30 dni. Linia pokazuje średnie wartości pomiarów. Dla czujników z klasą stanu `total` lub `total_increasing` słupki pokazują zmianę obliczoną przez Home Assistant. Jeden punkt obejmuje pełną godzinę lub, dla dłuższych zakresów, 24 godziny. Stuknij punkt lub słupek, najedź myszą albo użyj strzałek, żeby zobaczyć wartość i dokładny okres. Brak danych pozostawia lukę. Gdy nie ma statystyk, wykres liniowy może korzystać z historii zapisanej przez Recorder. Słupki wymagają statystyk.
 
 ## Ustawienia
 
