@@ -9619,7 +9619,7 @@ class AuraDomu extends HTMLElement {
     }
     if (ed.type === 'virtual-device' || ed.type === 'virtual-backup') { this.renderVirtualEditor(ed,foot); return; }
     if (ed.type === 'teamtracker') { this.setHTML('.aura-dialog',this.ttDialog()); return; }
-    if (ed.type === 'todo') { this.setHTML('.aura-dialog',this.todoDialog()); return; }
+    if (ed.type === 'todo') { this.renderTodo(); return; }
     if (ed.type === 'lights') { this.renderLights(); return; }
     if (ed.type === 'server') { this.setHTML('.aura-dialog',this.serverDialog()); return; }
     if (ed.type === 'heatplan') { this.setHTML('.aura-dialog',this.hpDialog()); return; }
@@ -17588,7 +17588,18 @@ class AuraDomu extends HTMLElement {
     request.at = Date.now();
     request.busy = false;
     this.queue();
-    if (this.editing?.type === 'todo') { delete this.signatures['.aura-dialog']; this.renderEditor(); }
+    // the list is read again every minute: the same content is not drawn again
+    if (this.editing?.type === 'todo') this.renderEditor();
+  }
+  // a refresh must not wipe an entry that is being typed; another list starts with an empty field
+  renderTodo() {
+    const old = this.$('.todo-new'), typed = old?.dataset.list === this.todoList ? old.value : '';
+    const focused = Boolean(old) && this.shadowRoot.activeElement === old, from = old?.selectionStart, to = old?.selectionEnd;
+    this.setHTML('.aura-dialog',this.todoDialog());
+    const field = this.$('.todo-new');
+    if (!field || field === old) return;
+    if (typed) field.value = typed;
+    if (focused) { field.focus({preventScroll:true}); if (typed) field.setSelectionRange(from,to); }
   }
   todoHomeCard(lists = this.todoLists()) {
     if (!lists.length) return '';
@@ -17650,7 +17661,7 @@ class AuraDomu extends HTMLElement {
     const doneHTML = !done.length ? '' : hideDone ? `<div class="device-actions"><button class="mini" data-act="todo-show-done">${escapeHTML(`${T(tasks ? 'Pokaż zrobione' : 'Pokaż kupione')} · ${done.length}`)}</button></div>`
       : `<p class="note-line">${T(tasks ? 'Zrobione' : 'Kupione')}</p><div class="todo-list todo-done">${done.map(item).join('')}</div>`;
     return `${head(this.labelFor(row))}${tabs}
-      ${canAdd ? `<form class="todo-form"><input class="ed-input todo-new" maxlength="200" placeholder="${escapeHTML(T('Dopisz…'))}" autocomplete="off" enterkeyhint="done"></form>` : ''}
+      ${canAdd ? `<form class="todo-form"><input class="ed-input todo-new" data-list="${escapeHTML(id)}" maxlength="200" placeholder="${escapeHTML(T('Dopisz…'))}" autocomplete="off" enterkeyhint="done"></form>` : ''}
       <div class="todo-list">${open.length ? open.map(item).join('') : `<p class="note-line">${T(cache?.busy && !items.length ? 'Chwilę…' : 'Lista jest pusta.')}</p>`}</div>
       ${doneHTML}
       ${done.length && canClear ? `<div class="ed-actions"><button class="mini" data-act="todo-clear">${T(tasks ? 'Wyczyść zrobione' : 'Wyczyść kupione')}</button></div>` : ''}`;

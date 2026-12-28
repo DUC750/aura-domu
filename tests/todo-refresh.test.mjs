@@ -35,3 +35,22 @@ test('todo: a late response cannot overwrite a newer explicit refresh', async ()
   await first;
   assert.equal(c.todoItems(id)[0].summary,'Fresh');
 });
+
+test('todo: the minute refresh keeps the text being typed, another list starts empty', () => {
+  const {c} = setup();
+  const make = list=>({dataset:{list},value:'',selectionStart:2,selectionEnd:2,focus(){ c.shadowRoot.activeElement = this; },setSelectionRange(a,b){ this.range = [a,b]; }});
+  let field = make(id);
+  c.shadowRoot = {activeElement:field};
+  c.$ = sel=>sel === '.todo-new' ? field : null;
+  c.todoDialog = ()=>'';
+  c.setHTML = ()=>{ field = make(c.todoList); };
+  c.todoList = id;
+  field.value = 'Milk';
+  c.renderTodo();
+  assert.equal(field.value,'Milk');
+  assert.deepEqual(field.range,[2,2]);
+  assert.equal(c.shadowRoot.activeElement,field);
+  c.todoList = 'todo.other';
+  c.renderTodo();
+  assert.equal(field.value,'');
+});
