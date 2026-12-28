@@ -1425,7 +1425,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 /* #274: the Sport cards sit right under the match hero (F1 has a .block there), and a custom tab section stacks one grid per tile kind (alarm, cameras, parcels): keep the same gap between them as inside a grid */
 .fb-hero + .f1-grid{margin-top:17px}
 .own-sep > :is(.cards,.cams,.entity-grid) + :is(.cards,.cams,.entity-grid){margin-top:15px}
-.f1-grid > .wide,.cards > .wide-tile{grid-column:1 / -1}
+.f1-grid > .wide,:is(.cards,.rooms,.f1-grid,.wx-stats) > .wide-tile{grid-column:1 / -1}
 .gen-yaml{width:100%;max-height:360px;overflow:auto;margin:6px 0 0;padding:14px 16px;border-radius:16px;background:var(--concave);box-shadow:var(--sunken-sm);font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);white-space:pre;user-select:text}
 .mini.arm{outline:2px dashed var(--accent);outline-offset:2px}
 .tab-toggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:100%}
