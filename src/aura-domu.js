@@ -17449,7 +17449,7 @@ class AuraDomu extends HTMLElement {
         fallback:monitored ? T('Spokój') : title
       });
       const camRows = (cfg.cameras || []), rec = camRows.some(c=>[c.ring,c.person,c.motion].some(id=>this.row(id)?.state === 'on'));
-      const guarded = alarmReading.some(({row})=>available(row) && /^(armed_|triggered)/.test(row.state)) || Boolean(guardName) && listOf(guardRow.attrs.options).includes('Disarmed') && guardRow.state !== 'Disarmed';
+      const guarded = alarmReading.some(({row})=>available(row) && /^(armed_|triggered)/.test(row.state)) || Boolean(guardName) && (guardRow.attrs.options || []).includes('Disarmed') && guardRow.state !== 'Disarmed';
       const scene = SCENE_IMG.security ? sceneImg('security') + this.liveHTML('security',guarded ? ['armed'] : []) : securityScene({state:bad ? 'bad' : warn ? 'warn' : 'good',windows:windows.map(({row})=>({open:openingReading(row) === 'open',off:incompleteSecurityReading(openingReading(row))})),door:doorState,garage:gateState,home:athome,cams:camRows.length,rec,compact:heroSize === 'small'});
       // kilka central: osobny chip z nazwą i stanem każdej (dostępnej) sekcji
       const panelChips = alarmReading.length > 1 ? alarmReading.filter(({row})=>available(row)).map(({item,row})=>`<span class="state-chip${row.state === 'triggered' ? ' hot' : ''}">${icon('shield')}${escapeHTML(`${item.name ? this.displayText(item.name) : this.labelFor(row)}: ${this.alarmLabel(row.state,[row])}`)}</span>`).join('') : '';

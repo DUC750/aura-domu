@@ -77,3 +77,16 @@ test('every part that moves is on its sheet; F1 has no motion', () => {
     if (theme === 'light') assert.match(html, /<g transform="translate\(0\)">/);
   }
 });
+
+test('Security moves only when an alarm is armed or the home has a protection mode switched on', () => {
+  const run = (config, entities) => {
+    const c = cardWith(makeHass({language:'en', areas, entities}), {security_page:config}), seen = [];
+    c.setHTML = () => {}; c.queue = () => {}; c.liveHTML = (key, tokens) => { seen.push(...tokens); return ''; };
+    c.renderSecurity(c.getModel().rows);
+    return seen;
+  };
+  const guard = state => run({guard:'select.guard', windows:[{entity:'binary_sensor.window'}]}, [{id:'select.guard', state, attrs:{options:['Home', 'Away', 'Disarmed']}}, {id:'binary_sensor.window', state:'off', attrs:{device_class:'window'}}]);
+  assert.deepEqual(guard('Away'), ['armed']); assert.deepEqual(guard('Disarmed'), []); assert.deepEqual(guard('unavailable'), []);
+  const alarm = state => run({alarm:'alarm_control_panel.home'}, [{id:'alarm_control_panel.home', state, attrs:{}}]);
+  assert.deepEqual(alarm('armed_away'), ['armed']); assert.deepEqual(alarm('disarmed'), []); assert.deepEqual(alarm('unavailable'), []);
+});
