@@ -35,7 +35,7 @@ Opcjonalny kafelek **pompy ciepła** pokazuje jednostkę zewnętrzną, stan prac
 
 ## Rolety
 
-Osobna zakładka (pojawia się, gdy dom ma rolety): każda roleta jako rysowane okno z roletą opuszczoną do prawdziwej pozycji, suwak pozycji i ▲ ■ ▼, pogrupowane po pokojach i piętrach, do tego **Otwórz wszystkie / 50% / Zamknij wszystkie**. Bramy i drzwi garażowe zostają na Ochronie, więc „Zamknij wszystkie” nigdy ich nie rusza. Na ekranie Dom pojawia się kafelek **Rolety** obok Świateł, Klimatu, Energii i Ochrony.
+Osobna zakładka (pojawia się, gdy dom ma rolety): każda roleta jako rysowane okno z roletą opuszczoną do prawdziwej pozycji, suwak pozycji i ▲ ■ ▼ (żaluzje mają też suwak lameli albo Otwórz i Zamknij, gdy urządzenie nie przyjmuje pozycji lameli), pogrupowane po pokojach i piętrach, do tego **Otwórz wszystkie / 50% / Zamknij wszystkie**. Bramy i drzwi garażowe zostają na Ochronie, więc „Zamknij wszystkie” nigdy ich nie rusza. Na ekranie Dom pojawia się kafelek **Rolety** obok Świateł, Klimatu, Energii i Ochrony.
 
 **Bramy nigdy nie są sterowane razem z roletami, a otwarcie bramy wymaga dwóch stuknięć.** Karta sprawdza klasę w Home Assistancie, listę `locks`, `type` i nazwę. Urządzenie, którego nie jest pewna, chroni tak samo jak bramę. Jeśli brakuje tu rolety, otwórz jej ustawienia w Home Assistancie i w „Pokaż jako” wybierz typ rolety. Przy własnej liście `rooms` możesz zamiast tego użyć `type: shade`. Nigdy nie rób tego dla bramy, garażu ani drzwi. Oknami, markizami i przepustnicami sterujesz w ich pokoju, a nie razem z roletami. Rozpoznawanie po nazwie nie daje pełnej pewności, więc ustaw każdej bramie właściwą klasę albo dodaj ją do `locks`.
 
