@@ -203,3 +203,57 @@ test('LG ThinQ: suszarka po angielsku (current_status, remaining_time, remote_co
   assert.equal(d.remote_start, 'binary_sensor.dryer_remote_control_enabled');
   assert.match(c.deviceCard(d), /class="tile active"/);
 });
+
+test('#370 native details reuse appliance controls, progress, programme and HA fallback',()=>{
+  const h = kitchen(), c = cardWith(h);
+  const dw = devices(c).find(d=>d.type === 'dishwasher');
+  let dialog = '', fallback;
+  c.queue = ()=>{};
+  c.$ = sel=>sel === '.aura-dialog' ? {showModal(){},close(){}} : null;
+  c.setHTML = (_,html)=>{dialog=html;};
+  c.details = (...args)=>{fallback=args;};
+  const click = ()=>c.click({target:{closest:()=>({dataset:{act:'appliance-details',id:dw.status}})}});
+  assert.match(c.deviceCard(dw),/data-act="appliance-details"/);
+  click();
+  assert.match(dialog,/40 %/);
+  assert.match(dialog,/Eco 50/);
+  assert.match(dialog,/data-act="ed-ha"/);
+  assert.match(dialog,/data-act="press".*data-confirm="1"/);
+  assert.doesNotMatch(dialog,/data-act="appliance-details"|<h3>/);
+  c.config.popups = false;
+  click();
+  assert.deepEqual(fallback,[dw.status,true]);
+});
+
+test('#370 maintenance uses mapped warnings and never shows unavailable as OK',()=>{
+  const h = kitchen(), c = cardWith(h);
+  const dw = devices(c).find(d=>d.type === 'dishwasher');
+  const id = dw.remote_start;
+  dw.problems = [{entity:id,label:'Filter <check>'}];
+  c.row(id).state = 'unavailable';
+  const unavailable = c.applianceMaintenance(dw);
+  assert.match(unavailable,/Filter &lt;check&gt;/);
+  assert.doesNotMatch(unavailable,/>OK</);
+  c.row(id).state = 'off';
+  assert.match(c.applianceMaintenance(dw),/>OK</);
+  c.row(id).state = 'on';
+  assert.match(c.applianceMaintenance(dw),/class="warn"/);
+  c.row(id).hidden = true;
+  assert.equal(c.applianceMaintenance(dw),'');
+});
+
+test('#370 read-only status, remote start and second-tap checks in the appliance dialog',()=>{
+  const h = kitchen();
+  h.states['sensor.geschirrspuler_betriebszustand'].state = 'ready';
+  const c = cardWith(h), dw = devices(c).find(d=>d.type === 'dishwasher');
+  const cmd = {id:dw.start,option:h.states[dw.program].state};
+  const detail = ()=>c.deviceCard(dw,{detail:true});
+  assert.match(detail(),/data-confirm="1" disabled/);
+  assert.equal(c.applianceCommandReady(dw.status,cmd),false);
+  h.states[dw.remote_start].state = 'on';
+  assert.equal(c.applianceCommandReady(dw.status,cmd),true);
+  delete h.states[dw.remote_start];
+  assert.equal(c.applianceCommandReady(dw.status,cmd),false);
+  c.readOnly = id=>id===dw.status;
+  assert.doesNotMatch(detail(),/data-act="select"|data-act="press"|data-pick="program"/);
+});

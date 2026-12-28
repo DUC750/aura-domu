@@ -13,6 +13,8 @@ Clock, greeting and a **home mood orb**: its colour follows room temperatures, i
 Enable **Settings → Rooms and floors → Show room presence** to display a person icon on room cards on Home and Rooms when a presence or occupancy sensor in the room reports presence (motion sensors can optionally be included too). The option is off by default.
 Room tiles with temperature and light count (the bulb switches the whole room). Inside a room: **Lights** (with brightness slider), **Climate**, **Media**, **Sensors** and **Devices** — washer, dryer, 3D printer, litter box, pet feeder, air purifier… plus a room switcher at the bottom. Rooms are grouped by **floor** (Ground floor, First floor…) with the lights on and the temperature range, and the Rooms tab shows all **blinds** with Open all / Close all. A room also has **Blinds and gates** with ▲ ■ ▼.
 
+**Appliance details.** In a room, choose **Details** on a washer, dryer, dishwasher, coffee machine or oven. The dialog shows available readings and supported controls. Start and stop require a second tap. **Maintenance** shows problem sensors for the device or the warning entities listed under `problems` in a manual device configuration. With `popups: false`, Details opens Home Assistant directly.
+
 | Rooms | Room | Room on a phone |
 |---|---|---|
 | ![](screenshots/rooms.webp) | ![](screenshots/room.webp) | ![](screenshots/mobile-room.webp) |
@@ -141,6 +143,10 @@ Set up and authenticate media sources or Music Assistant in Home Assistant. Aura
 ## Custom tabs
 
 Create up to five personal tabs in **Settings → Menu tabs → Add tab**. Choose a name, icon and optional header picture, then add and arrange entity tiles through Customise. Use them for a garden, workshop, favourite devices or any other collection of entities. Custom tabs are saved to your Home Assistant account. See [Change devices without YAML](customise.md) for details.
+
+**Duplicate a tab.** In **Settings → Menu tabs**, choose the two overlapping squares beside Edit, enter a name and save. The copy opens in Customise. It has an independent layout and points to the same devices, so a command from either tab affects the same device. You need one free tab slot.
+
+**Upcoming events and Tasks.** On a custom tab, choose **Customise → Add tile**, select either tile and pick up to ten calendars or task lists. Each tile has its own selection. The events tile shows the next four events. Opening Tasks limits changes to the chosen lists. Removing a tile leaves the source data in Home Assistant intact.
 
 **History and statistics.** Open **Customise → Add tile → History and statistics**. Pick a numeric entity, optionally give it a title and select 24 hours, 7 days or 30 days. Measurements appear as a line of mean values. For sensors with the Home Assistant state class `total` or `total_increasing`, bars show the change recorded by Home Assistant. Each point covers one completed hour or, for longer ranges, a 24-hour interval ending at the hour shown. Missing intervals leave gaps. Measurements can use Recorder history when statistics are unavailable. Bars require Recorder statistics.
 
