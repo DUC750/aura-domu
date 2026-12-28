@@ -2559,7 +2559,7 @@ const EN = {
   'Usuń: {n}':'Remove: {n}',
   'Odwróć kierunek: {n}':'Flip direction: {n}',
   'z panelu Energia HA':'from the HA Energy dashboard',
-  'Aura dolicza też źródła z panelu Energia HA. Jeśli to samo urządzenie jest tu dwa razy, stuknij „Nie licz”.':'Aura also adds the sources from the HA Energy dashboard. If the same device is here twice, tap “Don’t count”.','Nie licz':'Don’t count','Licz':'Count','nie liczone':'not counted',
+  'Aura dolicza też źródła z panelu Energia HA. Jeśli to samo urządzenie jest tu dwa razy, stuknij „Nie licz”.':'Aura also adds the sources from the HA Energy dashboard. If the same device is here twice, tap “Don’t count”.','Nie licz':'Don’t count','Licz':'Count','nie liczone':'not counted','bez czujnika mocy':'no power sensor','Te liczniki z panelu Energia HA nie mają czujnika mocy. Aura bierze z nich tylko kWh.':'These meters from the HA Energy dashboard have no power sensor. Aura takes only kWh from them.','Aura nie zna mocy paneli, bo licznik z panelu Energia HA nie ma czujnika mocy. Dodaj tu czujnik mocy (W) każdego falownika.':'Aura does not know the solar power, because a meter from the HA Energy dashboard has no power sensor. Add the power sensor (W) of every inverter here.',
   'Wybierz czujnik':'Choose a sensor',
   'Brak pasujących czujników':'No matching sensors',
   'Wybierz czujniki mocy, gdy panel Energia w HA ich nie ma. Możesz dodać kilka instalacji PV i magazynów. Zapis: Twoje konto HA.':'Choose power sensors when the HA Energy dashboard doesn’t have them. You can add several solar systems and batteries. Saved to your HA account.',
@@ -14958,6 +14958,7 @@ class AuraDomu extends HTMLElement {
       pair(own.battery_discharge_power,own.battery_charge_power).forEach((p,i)=>{ out.battery[i] = {charge:null,discharge:null,capacity:null,soc:null,...(out.battery[i] || {}),power:p}; });
       // n-ty ręczny czujnik zastępuje czujnik n-tego źródła z panelu; pozostałe źródła i ich statystyki zostają
       ids(own.grid_power).forEach((id,i)=>{ out.grid[i] = {import:[],export:[],...(out.grid[i] || {}),power:{rate:id}}; });
+      out.solarPicked = ids(own.solar_power).length > 0;
       ids(own.solar_power).forEach((id,i)=>{ out.solar[i] = {stat:null,...(out.solar[i] || {}),power:{rate:id}}; });
       const bpw = ids(own.battery_power), bsoc = ids(own.battery_soc);
       for (let i = 0; i < Math.max(bpw.length,bsoc.length); i++) out.battery[i] = {charge:null,discharge:null,capacity:null,...(out.battery[i] || {}),power:bpw[i] ? {rate:bpw[i]} : out.battery[i]?.power || null,soc:bsoc[i] || out.battery[i]?.soc || null};
@@ -15716,6 +15717,14 @@ class AuraDomu extends HTMLElement {
       range:available(range) && Number.isFinite(Number(range.state)) ? format(range.state,range.attrs.unit_of_measurement || '') : null,charging,plugged};
   }
 
+  // źródła PV, z których liczymy moc. Licznik kWh bez czujnika mocy pomijamy, gdy moc paneli wybrano w Ustawieniach albo gdy inne źródło
+  // ma czujnik mocy, a ten licznik nie działa (#25: został tylko dla historii w panelu Energia) lub jest z tego samego falownika.
+  // Drugi działający falownik bez czujnika mocy dalej znaczy „brak pełnych danych”
+  countedSolar(src) {
+    const device = id => this._hass?.entities?.[id]?.device_id, powered = src.solar.filter(y=>y.power);
+    return src.solar.filter(x=>x.power || !x.stat || !powered.length || !(src.solarPicked || this.deadMeter(x.stat) ||
+      device(x.stat) && powered.some(y=>[y.power.rate,y.power.from].some(id=>id && device(id) === device(x.stat)))));
+  }
   // moc teraz: undefined = źródło nie ma czujnika mocy, null = jest, ale brak odczytu. Bez zgadywania: dom liczony tylko,
   // gdy znane są wszystkie składniki (sieć, każda fotowoltaika, każdy magazyn)
   energyNow() {
@@ -15735,13 +15744,9 @@ class AuraDomu extends HTMLElement {
       }
     }
     const grid = total(Array.from(gridRates.values(),p=>p ? this.powerOf(p) : null));
-    // wycofane PV (#25): bez czujnika mocy, a jego licznik nie działa (zostaje tylko dla historii w panelu Energia), albo drugi licznik
-    // tego samego falownika. Tylko gdy inne źródło PV ma czujnik mocy; samo PV bez czujnika dalej znaczy „brak pełnych danych”
-    const device = id => this._hass?.entities?.[id]?.device_id;
-    const retired = x => !x.power && x.stat && src.solar.some(y=>y.power && (this.deadMeter(x.stat) || device(x.stat) && [y.power.rate,y.power.from].some(id=>id && device(id) === device(x.stat))));
     // ten sam czujnik w kilku źródłach (np. wybrany w Ustawieniach i w drugim wpisie panelu Energia) liczy się raz
     const once = list => { const seen = new Set(); return list.filter(({power:p})=>{ if (p?.skip) return false; const k = p?.from ? `${p.from}|${p.to}` : p?.rate; if (!k) return true; if (seen.has(k)) return false; seen.add(k); return true; }); };
-    const solarSources = once(src.solar.filter(x=>!retired(x)));
+    const solarSources = once(this.countedSolar(src));
     const solarAll = solarSources.map(x=>this.powerOf(x.power)), solar = total(solarAll);
     const batteries = src.battery.map(b=>{ const soc = this.row(b.soc); return {skip:Boolean(b.power?.skip),power:this.powerOf(b.power),soc:available(soc) && Number.isFinite(Number(soc.state)) ? Number(soc.state) : null,capacity:b.capacity ?? (Number(this.row(b.capEntity)?.state) > 0 ? Number(this.row(b.capEntity).state) : null),name:soc ? this.labelFor(soc) : ''}; });
     const battery = total(once(src.battery).map(b=>this.powerOf(b.power)));
@@ -20557,11 +20562,16 @@ class AuraDomu extends HTMLElement {
         const r = this.row(id), name = escapeHTML(r ? this.labelFor(r) : id), val = !available(r) ? T('Brak odczytu') : def.soc ? `${format(r.state)}%` : def.kwh ? this.meterText(r) : def.noflip ? fmtW(this.watts(id)) : fmtW(this.powerOf({rate:id,inv:!def.split && flipped.has(id)}));
         return `<span class="energy-pick${more.includes(id) ? ' more' : ''}"><span>${name}<small>${escapeHTML(val)}${own.includes(id) || !own.length && detected.has(id) ? '' : ` · ${escapeHTML(T(def.kwh ? 'automatycznie' : 'z panelu Energia HA'))}`}${more.includes(id) && skipped.has(id) ? ` · ${escapeHTML(T('nie liczone'))}` : ''}</small></span>${def.soc || def.kwh || def.split || def.noflip ? '' : `<button class="round" data-act="energy-flip" data-id="${escapeHTML(id)}" aria-pressed="${flipped.has(id)}" aria-label="${escapeHTML(T('Odwróć kierunek: {n}',{n:r ? this.labelFor(r) : id}))}">⇅</button>`}${own.includes(id) ? `<button class="round" data-act="energy-del" data-key="${key}" data-id="${escapeHTML(id)}" aria-label="${escapeHTML(T('Usuń: {n}',{n:r ? this.labelFor(r) : id}))}">×</button>` : ''}${more.includes(id) ? `<button class="mini" data-act="energy-skip" data-id="${escapeHTML(id)}" aria-label="${escapeHTML(`${T(skipped.has(id) ? 'Licz' : 'Nie licz')}: ${r ? this.labelFor(r) : id}`)}">${escapeHTML(T(skipped.has(id) ? 'Licz' : 'Nie licz'))}</button>` : ''}</span>`;
       }).join('');
+      // liczniki PV z panelu Energia HA bez czujnika mocy: pokazujemy je, żeby było widać, skąd Aura bierze dane
+      const meters = key === 'solar_power' ? src.solar.filter(x=>!x.power && x.stat) : [];
+      const meterRows = meters.map(({stat})=>{ const r = this.row(stat); return `<span class="energy-pick"><span>${escapeHTML(r ? this.labelFor(r) : stat)}<small>${escapeHTML(`${available(r) ? this.meterText(r) : T('Brak odczytu')} · ${T('z panelu Energia HA')} · ${T('bez czujnika mocy')}`)}</small></span></span>`; }).join('');
+      const blind = meters.length && this.countedSolar(src).some(x=>!x.power);
+      const meterNote = !meters.length ? '' : blind ? `<small class="warn">${escapeHTML(T('Aura nie zna mocy paneli, bo licznik z panelu Energia HA nie ma czujnika mocy. Dodaj tu czujnik mocy (W) każdego falownika.'))}</small>` : `<small>${escapeHTML(T('Te liczniki z panelu Energia HA nie mają czujnika mocy. Aura bierze z nich tylko kWh.'))}</small>`;
       const sum = def.kwh ? this.usageEnergy() : null;
       // zużycie domu wskazane na czujnik sieci: przy panelach albo magazynie to dwie różne liczby
       const gridTwin = key === 'home_power' && (src.solar.length || src.battery.length) && list.some(id=>src.grid.some(g=>[g.power?.rate,g.power?.from,g.power?.to].includes(id)));
       const note = more.length ? `<small>${escapeHTML(T('Aura dolicza też źródła z panelu Energia HA. Jeśli to samo urządzenie jest tu dwa razy, stuknij „Nie licz”.'))}</small>` : gridTwin ? `<small class="warn">${escapeHTML(T('To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.'))}</small>` : def.kwh ? `<small>${escapeHTML(sum ? `${T('Razem')}: ${[format(sum.kwh,'kWh'),sum.label].filter(Boolean).join(' · ')}${sum.skipped ? ` · ${T('pominięte (inny okres albo podwójne liczenie): {n}',{n:sum.skipped})}` : ''}` : own.length ? T('Brak odczytu') : T('Bez wyboru Aura szuka liczników miesięcznych (np. z taryfami) i je sumuje.'))}</small>` : def.note ? `<small>${escapeHTML(T(def.note))}</small>` : '';
-      return `<div class="energy-key">${icon(def.glyph)}<div><b>${escapeHTML(T(def.label))}</b>${items || `<small>—</small>`}${note}</div>${def.multi || own.length < def.max ? `<button class="mini" data-act="energy-add" data-key="${key}" aria-haspopup="dialog">${def.multi && own.length ? T('Edytuj') : `+ ${T('Dodaj')}`}</button>` : ''}</div>`;
+      return `<div class="energy-key">${icon(def.glyph)}<div><b>${escapeHTML(T(def.label))}</b>${items || meterRows ? items + meterRows : `<small>—</small>`}${note}${meterNote}</div>${def.multi || own.length < def.max ? `<button class="mini" data-act="energy-add" data-key="${key}" aria-haspopup="dialog">${def.multi && own.length ? T('Edytuj') : `+ ${T('Dodaj')}`}</button>` : ''}</div>`;
     }).join('');
     const rateOptions = this.rateOptionsHTML();
     const solarNightOn = this.prefs().energy?.solar_zero_at_night === true;

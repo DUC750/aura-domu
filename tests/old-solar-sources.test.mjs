@@ -42,3 +42,29 @@ test('solar energy today skips old meters, but not a working one that has no val
   assert.equal(make(mixed, sources, {'sensor.g':3.41}).energyToday().solar, null);
   assert.equal(make([...mixed, meter('sensor.second', 5, 'b')], [...sources, solar('sensor.second')], {'sensor.g':3.41, 'sensor.daily':0.07}).energyToday().solar, null);
 });
+
+const settings = c => {
+  const html = {}; c.setHTML = (id, v) => { html[id] = v; }; c.queue = () => {}; c.renderSettings([], []);
+  return Object.values(html).join('\n').split('<div class="energy-key">').find(x=>x.includes('<b>Solar power</b>'));
+};
+
+test('solar power chosen in Settings counts, also next to a working kWh meter of another device', () => {
+  const c = make([watt('sensor.pv', 80, 'a'), meter('sensor.daily', 0.07, 'helper')], [solar('sensor.deleted'), solar('sensor.daily')]);
+  assert.equal(c.energyNow().solar, undefined);
+  c.setPrefs(p=>{ p.energy.solar_power = ['sensor.pv']; });
+  assert.equal(c.energyNow().solar, 80);
+  assert.equal(c.energyNow().home, 489);
+});
+
+test('Settings lists the solar meters without a power sensor and says when they hide the solar power', () => {
+  const c = make([watt('sensor.pv', 80, 'a'), meter('sensor.daily', 0.07, 'helper')], [solar('sensor.<old>'), solar('sensor.daily')]);
+  const before = settings(c);
+  assert.match(before, /sensor\.daily<small>0\.1.kWh · from the HA Energy dashboard · no power sensor/);
+  assert.match(before, /sensor\.&lt;old&gt;<small>No reading/);
+  assert.match(before, /class="warn">Aura does not know the solar power/);
+  c.setPrefs(p=>{ p.energy.solar_power = ['sensor.pv']; });
+  const after = settings(c);
+  assert.match(after, /sensor\.daily<small>/);
+  assert.match(after, /Aura takes only kWh from them/);
+  assert.doesNotMatch(after, /Aura does not know the solar power/);
+});
