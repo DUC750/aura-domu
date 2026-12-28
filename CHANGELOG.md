@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.22.0
+
+- **Server card (first version):** a new, optional Home tile with processor, memory, storage, temperature, uptime and the number of running machines. Tap it for details and charts. Aura finds servers from the Proxmox VE, System Monitor and Glances integrations by itself, and you can choose other sensors yourself. It only shows readings and never starts or stops anything. Turn it on in Settings → Home → Servers. It has not been tested on a real Proxmox server yet, so please tell us what works and what does not.
+- **Tile width:** make a Home tile 1 to 4 columns wide (1 or 2 on phones). Tap the gear on Home, pick a tile and choose Width.
+- **One tile for several cameras:** change the camera with the arrows and tap the picture for the usual camera window. Add the Cameras tile with the gear on Home. It is off by default.
+- **Window with all lights:** the Lights tile on Home can open one window with every light and a search field, instead of the Rooms tab. Choose it in Settings → Home and household → Lights tile on Home.
+- **Clearer Settings:** Energy sensors now explain how home use is worked out, and the voice settings tell you when the orb microphone needs a secure address (HTTPS).
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.21.0
 
 - **Kids and stars (beta):** a new, optional third view in Calendar with today's tasks, stars and rewards for each child. A child taps Done, a parent approves, and when there are enough stars the child can claim a reward. It needs the free TaskMate integration from HACS, where you add kids, tasks and rewards. Turn it on in Settings → Calendars → Kids and stars. It is off by default. Tasks that need a photo, a note, an amount or a timer are still done in TaskMate. This is the first version, so please try it and tell us what works and what does not.

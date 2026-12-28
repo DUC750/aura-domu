@@ -765,16 +765,16 @@
     "0.21.0 Kids view with TaskMate": [
       "kids-stars.test.mjs"
     ],
-    "0.21.1 Server card on Home (445)": [
+    "0.22.0 Server card on Home (445)": [
       "server-card.test.mjs"
     ],
-    "0.21.1 tile width on Home": [
+    "0.22.0 tile width on Home": [
       "tile-width.test.mjs"
     ],
-    "0.21.1 one Home tile for several cameras": [
+    "0.22.0 one Home tile for several cameras": [
       "home-cams.test.mjs"
     ],
-    "0.21.1 window with all lights": [
+    "0.22.0 window with all lights": [
       "lights-window.test.mjs"
     ]
   },
