@@ -2091,7 +2091,12 @@
     "Kafelek „Światła” na Domu": "การ์ด “ไฟ” บนหน้าบ้าน",
     "Co się otwiera po stuknięciu kafelka.": "สิ่งที่จะเปิดเมื่อแตะการ์ด",
     "Zakładka Pokoje": "แท็บ ห้อง",
-    "Okno ze wszystkimi światłami": "หน้าต่างแสดงไฟทั้งหมด"
+    "Okno ze wszystkimi światłami": "หน้าต่างแสดงไฟทั้งหมด",
+    "Powrót na Dom": "กลับหน้าบ้าน",
+    "Po tym czasie bez dotyku Aura wraca na Dom, także z innego pulpitu otwartego skrótem z menu Aury. Nie przerywa kamery, alarmu ani niezapisanych zmian.": "เมื่อไม่มีการแตะตามเวลานี้ Aura จะกลับหน้าบ้าน รวมถึงจากแดชบอร์ดอื่นที่เปิดด้วยทางลัดในเมนู Aura โดยไม่ขัดจังหวะกล้อง สัญญาณเตือน หรือการเปลี่ยนแปลงที่ยังไม่บันทึก",
+    "Miejsce w menu": "ตำแหน่งในเมนู",
+    "Na końcu": "ท้ายสุด",
+    "Skrót stoi zaraz za wybraną zakładką.": "ทางลัดจะอยู่ถัดจากแท็บที่เลือก"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

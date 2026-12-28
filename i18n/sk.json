@@ -2095,7 +2095,12 @@
     "Kafelek „Światła” na Domu": "Dlaždica „Svetlá“ na Domove",
     "Co się otwiera po stuknięciu kafelka.": "Čo sa otvorí po ťuknutí na dlaždicu.",
     "Zakładka Pokoje": "Karta Miestnosti",
-    "Okno ze wszystkimi światłami": "Okno so všetkými svetlami"
+    "Okno ze wszystkimi światłami": "Okno so všetkými svetlami",
+    "Powrót na Dom": "Návrat na Domov",
+    "Po tym czasie bez dotyku Aura wraca na Dom, także z innego pulpitu otwartego skrótem z menu Aury. Nie przerywa kamery, alarmu ani niezapisanych zmian.": "Po tomto čase bez dotyku sa Aura vráti na Domov, aj z iného panela otvoreného skratkou v ponuke Aury. Nepreruší kameru, alarm ani neuložené zmeny.",
+    "Miejsce w menu": "Miesto v ponuke",
+    "Na końcu": "Na konci",
+    "Skrót stoi zaraz za wybraną zakładką.": "Skratka je hneď za vybranou kartou."
   },
   "demo": {
     "Sufit": "Stropné svetlo",

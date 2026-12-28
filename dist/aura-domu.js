@@ -2297,6 +2297,7 @@ const EN = {
   'Własna zakładka':'Custom tab','Własne zakładki':'Custom tabs','Dodaj zakładkę':'Add tab','Nowa zakładka':'New tab','Usuń zakładkę':'Delete tab','Utwórz':'Create',
   'Czujnik stanu kuli':'Orb status sensor','Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.':'Custom sensor (for example sensor.home_status with state OK, WARNING, ERROR) that controls the orb colour, caption and details when tapped.',
   'Dzisiejszy ruch z kamer':'Today’s camera motion','Dziś bez wykrytego ruchu.':'No motion detected today.',
+  'Powrót na Dom':'Return to Home','Po tym czasie bez dotyku Aura wraca na Dom, także z innego pulpitu otwartego skrótem z menu Aury. Nie przerywa kamery, alarmu ani niezapisanych zmian.':'After this time without a touch, Aura returns to Home, also from another dashboard opened with a shortcut in the Aura menu. It does not interrupt a camera, an alarm or unsaved changes.','Miejsce w menu':'Place in the menu','Na końcu':'At the end','Skrót stoi zaraz za wybraną zakładką.':'The shortcut comes right after the chosen tab.',
   'Skróty do innych pulpitów HA':'Shortcuts to other HA dashboards','Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.':'Buttons in the Aura menu that open other Home Assistant pages (for example /lovelace/0 or /music-assistant). Saved to your HA account.','Dodaj skrót':'Add shortcut','Skrót do pulpitu HA':'HA dashboard shortcut','Nowy skrót w menu':'New menu shortcut','Skrót w menu':'Menu shortcut','Przycisk otwierający inny pulpit lub stronę Home Assistant':'Button that opens another Home Assistant dashboard or page','Np. Music Assistant':'For example Music Assistant','Nazwa skrótu':'Shortcut name','Ścieżka w Home Assistant':'Home Assistant path','Wpisz nazwę skrótu.':'Enter a shortcut name.','Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.':'Enter a Home Assistant path starting with /, for example /lovelace/0.',
   'COP':'COP',
   'Nazwa i ikona w menu':'Name and icon in the menu','Np. Ogród':'For example Garden','Edytuj: {n}':'Edit: {n}','Nazwa, ikona, usuń':'Name, icon, delete',
@@ -2748,7 +2749,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-8c960125ddae93e4.json","checksum":"8c960125ddae93e483ea1c5036dcdba1ba7fd1ce42c5f3c8854d95ea5f116f5e"},{"code":"cs","name":"Čeština","filename":"language-cs-187c755ad566ae8f.json","checksum":"187c755ad566ae8f05858d3783e96239fa55866244b259d086877c0cb1c04770"},{"code":"da","name":"Dansk","filename":"language-da-7be684d71a0aff74.json","checksum":"7be684d71a0aff740b442cbb8147f2e2c76d0c7f6b0841e67a2160a3f5f69e47"},{"code":"de","name":"Deutsch","filename":"language-de-57e2a01c224fbd93.json","checksum":"57e2a01c224fbd936e2f31e0dc530d463dfcce907c11fbd2243bb675b667b34b"},{"code":"el","name":"Ελληνικά","filename":"language-el-4d13325f95247fcb.json","checksum":"4d13325f95247fcbd28920cbc824a787f2d0be8b16eb57037f9384da7b41c9ec"},{"code":"es","name":"Español","filename":"language-es-edbd586a8a162899.json","checksum":"edbd586a8a1628995eb061f553277482ae27b21dddcf9dda63e70df9ca2f62ab"},{"code":"fr","name":"Français","filename":"language-fr-5723938db71ee2f4.json","checksum":"5723938db71ee2f47afec9d58e78e20fe8bee8642eae3a4b942b3aee0a5b81a2"},{"code":"hu","name":"Magyar","filename":"language-hu-dd548d9a64f1e2ba.json","checksum":"dd548d9a64f1e2ba2f0054e9c790e974c543e6061f4f0188bc5d4402f5c3afa9"},{"code":"it","name":"Italiano","filename":"language-it-3591181907010eb8.json","checksum":"3591181907010eb8a6827adc36fec296715730718da6874a8db584e166159541"},{"code":"nl","name":"Nederlands","filename":"language-nl-4595fdb0beaed7eb.json","checksum":"4595fdb0beaed7eb69b31b506987c35c5e712ab68624b4cd1a1187dc4f27086a"},{"code":"pt","name":"Português","filename":"language-pt-d261a7958bda1744.json","checksum":"d261a7958bda17440cba09117e595c995346354566fa5272f9ebea72d2116006"},{"code":"ro","name":"Română","filename":"language-ro-b7cc370fd97152b2.json","checksum":"b7cc370fd97152b2437900297635b8175fb1df727919b33448a0fe5c7ad2f38d"},{"code":"ru","name":"Русский","filename":"language-ru-2dc93d3d4996f331.json","checksum":"2dc93d3d4996f331a663085c32d9647d0a0c55e367f524b38c7ee4df5314024a"},{"code":"sk","name":"Slovenčina","filename":"language-sk-9805b03c18cc21e8.json","checksum":"9805b03c18cc21e8e257c5ddbbd108337fd20b53c5ec53d2a703d716ca16c2ce"},{"code":"sv","name":"Svenska","filename":"language-sv-43cdb0e91ad02a06.json","checksum":"43cdb0e91ad02a060a481c1a4b2f7bc03957fc5cf968b7a40ca23691541d1e75"},{"code":"th","name":"ไทย","filename":"language-th-c4c037d9820127d1.json","checksum":"c4c037d9820127d1904f56d9fe0ed64451d58f93b012ad888b59bde5c34f239b"},{"code":"uk","name":"Українська","filename":"language-uk-89cac2e673d765dd.json","checksum":"89cac2e673d765dd0f5131f0c604e25883e06e5cdf1f2d1b27772d1c10935935"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-1c8a57ed920aee60.json","checksum":"1c8a57ed920aee606dacc615956833787c83f51272a797d80ad5b0fa459eed2e"},{"code":"cs","name":"Čeština","filename":"language-cs-dd99f0f46286964f.json","checksum":"dd99f0f46286964f724401d13f7ac6c9b87afc4cdf90970c655aadf150f7d76c"},{"code":"da","name":"Dansk","filename":"language-da-044c6a018d19e68d.json","checksum":"044c6a018d19e68dd37c5ca67c7b864bf6fa20a36c40d7bf0ddb9b219c8c3bb0"},{"code":"de","name":"Deutsch","filename":"language-de-64ea7c8ab7e63750.json","checksum":"64ea7c8ab7e6375085d77fac790c03534385b1d43f6612309d03611ab7537e62"},{"code":"el","name":"Ελληνικά","filename":"language-el-d91126f1874372fb.json","checksum":"d91126f1874372fbc28c324d558d8c472f58ca8c971bd8a2a1c279bfab8642a2"},{"code":"es","name":"Español","filename":"language-es-fc5972a8262fe677.json","checksum":"fc5972a8262fe67795226feb770699862559ca0f2fbdd0e0a312b6a31fde3a9f"},{"code":"fr","name":"Français","filename":"language-fr-49e221544d0f9327.json","checksum":"49e221544d0f9327fd69d2afcf36f812f6495ba1a89acf913ffa0e38f0accbcf"},{"code":"hu","name":"Magyar","filename":"language-hu-23323c29e6df9faa.json","checksum":"23323c29e6df9faa99ea3f7fd3baff0b50dd0b9b420ea29d669e758ae4d44e5c"},{"code":"it","name":"Italiano","filename":"language-it-161c32a8278b3e33.json","checksum":"161c32a8278b3e33900e4ed4dd035e106a41f2962b65f5e9932dc884ee447d61"},{"code":"nl","name":"Nederlands","filename":"language-nl-59d532bdf0cb5c1e.json","checksum":"59d532bdf0cb5c1e0dfccf971ea2421dae59a63805fcb8ef553dfc1a568da1a2"},{"code":"pt","name":"Português","filename":"language-pt-4f1c99de3159bbcc.json","checksum":"4f1c99de3159bbcc2ffb749b7444818d68961aa244ef985b48b14b33fd14acf8"},{"code":"ro","name":"Română","filename":"language-ro-7e06809a0f3a30e6.json","checksum":"7e06809a0f3a30e62c628bfb9000bf4197c3c499d4af1850aa6f08e4b3816ecf"},{"code":"ru","name":"Русский","filename":"language-ru-0f9f52e88f115c2a.json","checksum":"0f9f52e88f115c2a917aa990cab54b529023e10e2053adf6f935e9b5a70f4962"},{"code":"sk","name":"Slovenčina","filename":"language-sk-0d85145af90e5d07.json","checksum":"0d85145af90e5d07efe7d502f1cbc79fa835978d1224609b47be54fe610cf82f"},{"code":"sv","name":"Svenska","filename":"language-sv-c965e89f74bc5947.json","checksum":"c965e89f74bc59473fcb44a7a0698cb956816bf63c807ba28977742dfa93807f"},{"code":"th","name":"ไทย","filename":"language-th-f0164ea323af24f9.json","checksum":"f0164ea323af24f9922e1790435c1d30f027b0ee750c0471702924ed98b91a31"},{"code":"uk","name":"Українська","filename":"language-uk-8b0c7fe938802a0b.json","checksum":"8b0c7fe938802a0b4c916424859c3e932b0acd0abad48f7adc471c0afad7eb21"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3169,7 +3170,9 @@ const cleanMenuLink = x => {
   if (!isObj(x)) return undefined;
   const name = typeof x.name === 'string' ? x.name.trim().slice(0,24) : '', path = typeof x.path === 'string' ? x.path.trim() : '';
   if (!name || /[\u0000-\u001f]/.test(name) || !menuLinkPathOk(path)) return undefined;
-  return {name,path,icon:ownIconOk(x.icon) ? x.icon : 'spark'};
+  // the tab the shortcut stands behind; without it the shortcut is at the end of the menu
+  const after = x.after === 'home' || typeof x.after === 'string' && Object.hasOwn(tabNames,x.after) ? {after:x.after} : {};
+  return {name,path,icon:ownIconOk(x.icon) ? x.icon : 'spark',...after};
 };
 const cleanMenuLinks = v => Array.isArray(v) ? v.map(cleanMenuLink).filter(Boolean).slice(0,MENU_LINK_MAX) : undefined;
 const sepNameOk = v => typeof v === 'string' && v.trim().length > 0 && v.length <= 40 && !/[\u0000-\u001f]/.test(v);
@@ -4741,6 +4744,7 @@ const HOME_COLS = ['auto','3','4','5'];
 const CAM_REFRESH_TIMES = [10,30,60];
 // wygaszacz ekranu: czasy do wyboru w Ustawieniach (sekundy bez dotyku)
 const SAVER_TIMES = [60,300,900,1800];
+const RETURN_TIMES = [60,120,300,600];
 const ACTIVITY_EVENTS = ['pointerdown','pointermove','touchstart','touchmove','keydown','input','wheel'];
 const SAVER_STYLES = ['clock','station','horizon','oled','black'];
 // pełny ekran bez paska i menu bocznego HA (jak dodatek kiosk-mode); style trafiają do: hui-root (pasek pulpitu),
@@ -4980,6 +4984,9 @@ const SERVER_KEYS = {
   systemmonitor:{host:['processor_use','memory_use_percent','disk_use_percent','load_1m'],cpu:['processor_use'],ram:['memory_use_percent'],used:['memory_use'],disk:['disk_use_percent'],up:['last_boot']},
   glances:{host:['cpu_usage','memory_usage','disk_usage','processor_load'],cpu:['cpu_usage'],ram:['memory_usage'],used:['memory_use'],disk:['disk_usage'],up:['uptime'],lxc:['container_active']},
 };
+// Some integrations report every probe of a mainboard as a temperature, also voltages (+3.3V, AVCC, Vbat) (#445)
+const SERVER_VOLT = /(?:^|[\s_])[+-]?\d+(?:\.\d+)?\s?v(?:sb)?(?=$|[\s_])|\b(?:avcc|vcc|vbat|vcore|vdd\w*|vin\d*|in\d+)\b/;
+const SERVER_CPU = /cpu|processor|procesor|prozessor|processeur|процес|package|tctl|tdie|coretemp|k10temp/;
 const SERVER_KEY = /^(?:d:[a-z0-9_-]{1,64}|own[1-9])$/i;
 const cleanServers = v => {
   if (!isObj(v)) return undefined;
@@ -5019,7 +5026,7 @@ const screenOptions = {
   theme:['auto','light','dark'], lang:langCodes(), nav:['top','side','bottom'], 'nav-style':['standard','icons'], anim:['on','idle','off'],
   header:HEADER_MODES, scale:SCALES.map(String), 'home-cols':HOME_COLS, 'page-cols':HOME_COLS, 'now-compact':['on','off'], clock:['12','24'],
   roommenu:['on','off'], kiosk:['on','off'], saver:['off',...SAVER_TIMES.map(String)], 'saver-style':[...SAVER_STYLES,'aura'],
-  'saver-calendar':['on','off'], 'saver-bins':['on','off'],
+  'saver-calendar':['on','off'], 'saver-bins':['on','off'], return:['off',...RETURN_TIMES.map(String)],
   sechero:Object.keys(heroSizes), camlive:['on','off'], 'calendar-details-hidden':['true','false'], 'calendar-view':['list','month','kids'],
   ...Object.fromEntries(resizableHeroTabs.map(k=>['hero-size:'+k,Object.keys(heroSizes)])),
 };
@@ -5165,6 +5172,58 @@ const HASS_ACTION_GRACE = 2000;
 
 // przycisk na obrazie kamery w okienku; treść stała, bo zmiana rysowałaby podgląd od nowa (podpis i ikona: popCamFull)
 const CAM_FULL_BTN = '<button type="button" class="pop-cam-full" data-act="cam-full"></button>';
+// A menu shortcut opened another Home Assistant page: after the chosen time without a touch go back to Aura.
+// The card is gone from the page by then, so the watch lives here. Pages in a frame of the same address (apps such as
+// Music Assistant) are watched too. In a frame from another address a touch cannot be seen, so Aura never leaves it.
+let awayStop = null;
+const stopAway = () => { awayStop?.(); awayStop = null; };
+const AWAY_NEVER = /^\/(?:config|developer-tools|tools|hassio(?!\/ingress\/)|profile)(?:[/?#]|$)|configurator|vscode|ssh|terminal/i;
+function awayFrames(root,out = []) {
+  for (const el of root.querySelectorAll('*')) {
+    if (el.tagName === 'IFRAME') out.push(el);
+    if (el.shadowRoot) awayFrames(el.shadowRoot,out);
+  }
+  return out;
+}
+// an app has more than one address: /app/<name>, /hassio/ingress/<name> and /<name>
+const awayRoot = path => path.replace(/^\/(?:hassio\/ingress|app)(?=\/)/,'').split('/')[1] || '';
+function watchAway(back,ms) {
+  stopAway();
+  const base = awayRoot(location.pathname), here = () => awayRoot(location.pathname) === base;
+  if (!ms || location.pathname === back || AWAY_NEVER.test(location.pathname)) return;
+  let last = Date.now(), scanned = 0;
+  const docs = new Set(), touched = () => { last = Date.now(); };
+  const listen = (target,on) => { for (const type of ACTIVITY_EVENTS) target[on ? 'addEventListener' : 'removeEventListener'](type,touched,{passive:true,capture:true}); };
+  // false: there is a visible frame Aura cannot look into
+  const scan = root => {
+    let open = true;
+    scanned = Date.now();
+    for (const frame of awayFrames(root)) {
+      if (!frame.offsetWidth || !frame.offsetHeight) continue;
+      let doc = null;
+      try { doc = frame.contentDocument; } catch {}
+      if (!doc) { open = false; continue; }
+      if (!docs.has(doc)) { docs.add(doc); listen(doc,true); touched(); }
+      open = scan(doc) && open;
+    }
+    return open;
+  };
+  const timer = setInterval(()=>{
+    if (!here()) { stopAway(); return; }
+    const due = Date.now() - last >= ms;
+    if (!due && Date.now() - scanned < 10000) return;
+    const open = scan(document);
+    if (!due) return;
+    if (!open || document.hidden || /[?&]edit=1/.test(location.search)) { touched(); return; }
+    if (Date.now() - last < ms) return;
+    stopAway();
+    history.pushState(null,'',back);
+    window.dispatchEvent(new CustomEvent('location-changed',{detail:{replace:false}}));
+  },2000);
+  listen(window,true);
+  awayStop = () => { clearInterval(timer); listen(window,false); for (const doc of docs) try { listen(doc,false); } catch {} docs.clear(); };
+}
+
 class AuraDomu extends HTMLElement {
   constructor() {
     super();
@@ -5432,6 +5491,7 @@ class AuraDomu extends HTMLElement {
       document.head.append(style);
     }
     if (!this.root) this.mount(); else this.observeTop();
+    stopAway();
     this.startPrefs();
     this.startSharedDashboardPrefs();
     window.addEventListener('location-changed',this.onSharedDashboardLocation);
@@ -5516,6 +5576,7 @@ class AuraDomu extends HTMLElement {
     this.touchHeldAt = 0;
     document.removeEventListener('visibilitychange',this.onVisibility);
     clearTimeout(this.idleTimer);
+    clearTimeout(this.returnTimer);
     clearTimeout(this.saverTimer); clearInterval(this.saverClock); this.saverOn = false; this.saverKey = null;
     const saver = this.$('.saver'); if (saver) saver.hidden = true;
     (this.kioskRecheck || []).forEach(clearTimeout); this.kioskRecheck = null;
@@ -6928,6 +6989,7 @@ class AuraDomu extends HTMLElement {
   wake() {
     clearTimeout(this.idleTimer);
     if (this.saverOn) this.showSaver(false); else this.armSaver();
+    this.armReturn();
     const mode = this.animMode();
     // „Animacje: wyłączone” wyłącza też pochylanie kafelków pod myszką (#15), bo przeszkadza w Ustawieniach
     this.root?.toggleAttribute('data-anim-off',mode === 'off');
@@ -6995,6 +7057,29 @@ class AuraDomu extends HTMLElement {
     const reg = this._hass?.entities?.[id];
     return available(this._hass?.states?.[id]) && !reg?.hidden && !reg?.hidden_by && !reg?.disabled_by &&
       !this.layoutPrefs('entities')[id]?.hidden;
+  }
+  // back to Home after a while without a touch: chosen on this device, off by default
+  returnDelay() { try { const v = Number(localStorage.getItem('aura-domu:return')); return RETURN_TIMES.includes(v) ? v * 1000 : 0; } catch { return 0; } }
+  armReturn() {
+    clearTimeout(this.returnTimer);
+    const ms = this.returnDelay();
+    if (ms && this.isConnected) this.returnTimer = setTimeout(()=>this.returnHome(),ms);
+  }
+  // never in the middle of something: an alarm, a camera, a voice question, typed text or changes that are not saved
+  returnBlocked() {
+    const dlg = this.$('.aura-dialog'), ed = this.editing, field = this.shadowRoot?.activeElement;
+    if (this.haEditing() || this.activeDraft() || this.ui.event?.priority || this.bellCameraOpen() || this.camFull || this.voice || this.dragging) return true;
+    if (/^(?:INPUT|TEXTAREA)$/.test(field?.tagName || '') && !/^(?:range|checkbox|radio|button)$/.test(field.type) && field.value) return true;
+    if (!dlg?.open) return false;
+    if (ed?.type === 'devpop') return String(ed.id || '').startsWith('camera.') || Boolean(dlg.querySelector('video,iframe,ha-camera-stream'));
+    return !['appliance','lights','server','alarmpad'].includes(ed?.type);
+  }
+  returnHome() {
+    if (!this.isConnected) return;
+    if (this.returnBlocked()) { this.armReturn(); return; }
+    const dlg = this.$('.aura-dialog');
+    if (dlg?.open) dlg.close();
+    if (this.ui.page !== 'home') this.navigate('home');
   }
   armSaver() {
     clearTimeout(this.saverTimer);
@@ -9420,9 +9505,10 @@ class AuraDomu extends HTMLElement {
       if (act === 'ed-owntab-icon' && ownIconOk(val)) { keep(); ed.icon = val; ed.pick = false; this.renderEditor(); }
       if (act === 'ed-owntab-img') { const v = field('.own-icon-img'); if (ownIconOk(v) && OWN_ICON_IMG.test(v)) { keep(); ed.icon = v; this.renderEditor(); } else this.toast(T('Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png')); }
       if (ed.type === 'menulink') {
+        if (act === 'ed-menulink-after') { keep(); ed.after = val || undefined; this.renderEditor(); return; }
         if (act === 'ed-menulink-save') {
           keep();
-          const item = cleanMenuLink({name:ed.name,path:ed.path,icon:ed.icon});
+          const item = cleanMenuLink({name:ed.name,path:ed.path,icon:ed.icon,after:ed.after});
           if (!item) { this.toast(T(!ed.name ? 'Wpisz nazwę skrótu.' : 'Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.')); return; }
           this.setPrefs(q=>{
             const list = [...(cleanMenuLinks(q.ui.menu_links) || [])];
@@ -9658,10 +9744,12 @@ class AuraDomu extends HTMLElement {
         <p class="note-line">${escapeHTML(T('Własny obrazek jako ikona (plik z folderu www w Home Assistant)'))}</p>
         <div class="own-path"><input class="ed-input own-icon-img" value="${escapeHTML(ownImg)}" placeholder="/local/ikona.png" autocomplete="off" spellcheck="false" aria-label="${escapeHTML(T('Własny obrazek jako ikona (plik z folderu www w Home Assistant)'))}"><button class="mini" data-act="ed-owntab-img">${escapeHTML(T('Użyj'))}</button></div>`;
       if (ed.type === 'menulink') {
-        const isNew = !(ed.index >= 0);
+        const isNew = !(ed.index >= 0), places = [['',T('Na końcu')],['home',T('Dom')],...this.tabOrder().filter(k=>this.tabVisible(k) || k === ed.after).map(k=>[k,this.tabLabel(k)])];
         this.setHTML('.aura-dialog',`<h2>${escapeHTML(T(isNew ? 'Nowy skrót w menu' : 'Skrót w menu'))}</h2><p class="ed-sub">${escapeHTML(T('Przycisk otwierający inny pulpit lub stronę Home Assistant'))}</p>
           <form class="tab-name-form"><input class="ed-input own-tab-name" maxlength="24" value="${escapeHTML(ed.name || '')}" placeholder="${escapeHTML(T('Np. Music Assistant'))}" autocomplete="off" aria-label="${escapeHTML(T('Nazwa skrótu'))}">
           <input class="ed-input menu-link-path" maxlength="160" value="${escapeHTML(ed.path || '')}" placeholder="/lovelace/0" autocomplete="off" spellcheck="false" aria-label="${escapeHTML(T('Ścieżka w Home Assistant'))}"></form>
+          <p class="note-line set-label">${escapeHTML(T('Miejsce w menu'))}</p><p class="note-line">${escapeHTML(T('Skrót stoi zaraz za wybraną zakładką.'))}</p>
+          <div class="modes">${places.map(([k,l])=>`<button class="preset" data-act="ed-menulink-after" data-val="${k}" aria-pressed="${k === (ed.after || '')}">${escapeHTML(l)}</button>`).join('')}</div>
           ${iconPickerHTML}
           <p class="note-line">${escapeHTML(T('Zapis: Twoje konto HA, wszystkie urządzenia.'))}</p>${foot(`${isNew ? '' : `<button class="mini" data-act="ed-menulink-del">${escapeHTML(T('Usuń'))}</button>`}<button class="mini" data-act="ed-menulink-save">${escapeHTML(T(isNew ? 'Utwórz' : 'Zapisz'))}</button>`)}`);
         this.filterOwnIcons();
@@ -12245,7 +12333,7 @@ class AuraDomu extends HTMLElement {
         for (const key of order) { const b = navEl.querySelector(`[data-go=${key}]`); if (b && end) navEl.insertBefore(b,end); }
         this.revealedTab = null;
       }
-      const links = this.menuLinks(), linkSig = JSON.stringify(links);
+      const links = this.menuLinks(), linkSig = JSON.stringify(links) + this.navOrder;
       if (this.navLinksSig !== linkSig) {
         this.navLinksSig = linkSig;
         navEl.querySelectorAll('.nav-link').forEach(el=>el.remove());
@@ -12257,7 +12345,13 @@ class AuraDomu extends HTMLElement {
           btn.dataset.path = item.path;
           btn.title = item.name;
           btn.innerHTML = `<span class="nav-ico">${ownIcon(item.icon)}</span><span class="nav-txt">${escapeHTML(item.name)}</span>`;
-          if (end) navEl.insertBefore(btn,end);
+          const tabBtn = item.after && navEl.querySelector(`[data-go=${item.after}]`);
+          if (tabBtn) {
+            // several shortcuts behind one tab keep their order
+            let at = tabBtn.nextSibling;
+            while (at?.classList?.contains('nav-link')) at = at.nextSibling;
+            navEl.insertBefore(btn,at);
+          } else if (end) navEl.insertBefore(btn,end);
           else navEl.appendChild(btn);
         }
       }
@@ -17713,6 +17807,7 @@ class AuraDomu extends HTMLElement {
     const make = (key,auto) => {
       const own = isObj(P[key]) ? P[key] : {}, s = {key,auto,own,name:own.name || auto?.name || T('Serwer'),hidden:own.hidden === true};
       for (const [role,{many}] of Object.entries(SERVER_ROLES)) s[role] = many ? Array.isArray(own[role]) ? own[role] : auto?.[role] || [] : own[role] === 'none' ? '' : own[role] || auto?.[role] || '';
+      if (!Array.isArray(own.temp)) s.temp = s.temp.filter(id=>this.serverProbe(id,s));
       s.used = own.ram ? '' : auto?.used || ''; s.total = own.ram ? '' : auto?.total || '';
       return s;
     };
@@ -17758,6 +17853,16 @@ class AuraDomu extends HTMLElement {
   // highest reading of a list, with its row
   serverTop(ids,read) { return ids.map(id=>({id,v:read(id)})).filter(x=>x.v != null).sort((a,b)=>b.v - a.v)[0] || null; }
   serverTemp(id) { const r = this.row(id), v = available(r) && String(r.state).trim() !== '' ? Number(r.state) : NaN; return Number.isFinite(v) ? v : null; }
+  // found without asking: only real temperatures; a probe that is not connected reads 0 or less
+  serverProbe(id,s) {
+    const v = this.serverTemp(id), f = /F$/.test(String(this.row(id)?.attrs?.unit_of_measurement || '').trim());
+    return !SERVER_VOLT.test(fold(this.serverPartName(id,s) || this.labelFor(this.row(id)))) && (v == null || v > (f ? 32 : 0));
+  }
+  // the tile has room for one temperature: the processor when it is known, otherwise the highest one
+  serverMainTemp(s) {
+    const cpu = s.temp.filter(id=>{ const t = fold(`${this.serverPartName(id,s) || this.labelFor(this.row(id))} ${id.split('.')[1].replace(/_/g,' ')}`); return SERVER_CPU.test(t) && !/pch|gpu/.test(t); }), read = id => this.serverTemp(id);
+    return this.serverTop(cpu,read) || this.serverTop(s.temp,read);
+  }
   serverGuests(s) {
     const R = this._hass?.entities || {};
     return s.guests.map(id=>{
@@ -17779,7 +17884,7 @@ class AuraDomu extends HTMLElement {
     if (!list.length) return '';
     const ups = list.map(s=>this.serverUp(s.status)), down = ups.filter(v=>v === false).length;
     if (list.length === 1) {
-      const s = list[0], cpu = this.serverPct(s.cpu), ram = this.serverRam(s).pct, disk = this.serverTop(s.disk,id=>this.serverPct(id)), temp = this.serverTop(s.temp,id=>this.serverTemp(id));
+      const s = list[0], cpu = this.serverPct(s.cpu), ram = this.serverRam(s).pct, disk = this.serverTop(s.disk,id=>this.serverPct(id)), temp = this.serverMainTemp(s);
       const value = ups[0] === false ? T('Nie działa') : ups[0] ? T('Działa') : cpu != null ? `${T('CPU')} ${this.serverPctText(cpu)}` : '—';
       const note = [s.name,temp && `${format(Math.round(temp.v),this.row(temp.id).attrs.unit_of_measurement || '°')}`,this.serverUptime(s)].filter(Boolean).join(' · ');
       const bars = [(s.cpu) && ['CPU',cpu],(s.ram || s.used && s.total) && ['RAM',ram],s.disk.length && ['Dysk',disk?.v ?? null]].filter(Boolean);
@@ -20646,7 +20751,9 @@ class AuraDomu extends HTMLElement {
       <div class="modes">${[['clock','Kula i orbita','spark'],['station','Stacja i pogoda','weather'],['horizon','Horyzont','home'],['oled','Minimalny','clock'],['black','Czarny ekran','moon']].map(([k,l,g])=>`<button class="preset" data-act="saver-style" data-mode="${k}" aria-pressed="${this.saverStyle() === k}">${icon(g)}${T(l)}</button>`).join('')}</div>
       <p class="note-line">${T('Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.')}</p>
       ${this.saverStyle() === 'black' ? '' : [['calendar','Kalendarz',this.calIds().length],['bins','Kosze',this.tabVisible('bins')]].filter(([, ,source])=>source).map(([key,label])=>`<p class="note-line set-label">${T(label)}</p><div class="modes" role="group" aria-label="${escapeHTML(T(label))}">${['on','off'].map(mode=>`<button class="preset" data-act="saver-info" data-key="${key}" data-mode="${mode}" aria-pressed="${this.saverInfoOn(key) === (mode === 'on')}">${T(mode === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>`).join('')}
-      <div class="device-actions"><button class="mini" data-act="saver-test">${icon('moon')}${T('Pokaż teraz')}</button></div>`);
+      <div class="device-actions"><button class="mini" data-act="saver-test">${icon('moon')}${T('Pokaż teraz')}</button></div>
+      <p class="note-line set-label">${T('Powrót na Dom')}</p><div class="modes" role="group" aria-label="${escapeHTML(T('Powrót na Dom'))}">${[0,...RETURN_TIMES].map(n=>`<button class="preset" data-act="return-time" data-mode="${n || 'off'}" aria-pressed="${this.returnDelay() === n * 1000}">${icon(n ? 'home' : 'power')}${escapeHTML(n ? saverLabel(n) : T('Wyłączony'))}</button>`).join('')}</div>
+      <p class="note-line">${T('Po tym czasie bez dotyku Aura wraca na Dom, także z innego pulpitu otwartego skrótem z menu Aury. Nie przerywa kamery, alarmu ani niezapisanych zmian.')}</p>`);
     const dash = tile('rooms','Pulpit',`<div class="device-rows">${row('Pokoje',String(rooms.length))}${row('Światła',String(lights))}${row('Urządzenia',String(devices))}</div>
       <p class="note-line">${T(admin ? 'Pokoje i urządzenia zmieniasz w konfiguracji karty (lista „rooms”).' : 'Pulpit może zmieniać tylko administrator.')}</p>
       <div class="device-actions">${admin ? `<button class="mini" data-act="ha-nav" data-to="${escapeHTML(here)}?disable_km&edit=1">${icon('arrow')}${T('Edytuj pulpit')}</button>` : ''}<button class="mini" data-act="ha-nav" data-to="${escapeHTML(here)}?disable_km">${icon('arrow')}${T('Pokaż menu HA')}</button></div>`);
@@ -22017,7 +22124,7 @@ class AuraDomu extends HTMLElement {
   /* ---------- nawigacja ---------- */
   // ustawienia tego ekranu (motyw, język, menu, animacje, zakładki) wracają do domyślnych; ustawienia konta HA bez zmian
   resetScreen() {
-    for (const k of ['theme','lang','nav','nav-style','anim','tabs','taborder','header','scale','home-cols','page-cols','now-compact','cards','roommenu','mediapins','kiosk','saver','saver-style','saver-calendar','saver-bins']) try { localStorage.removeItem(`aura-domu:${k}`); } catch {}
+    for (const k of ['theme','lang','nav','nav-style','anim','tabs','taborder','header','scale','home-cols','page-cols','now-compact','cards','roommenu','mediapins','kiosk','saver','saver-style','saver-calendar','saver-bins','return']) try { localStorage.removeItem(`aura-domu:${k}`); } catch {}
     this.pageHeroSizes = undefined;
     for (const page of resizableHeroTabs) {
       try { localStorage.removeItem(`aura-domu:hero-size:${page}`); } catch {}
@@ -22234,6 +22341,12 @@ class AuraDomu extends HTMLElement {
       this.armSaver();
       this.queue();
     }
+    if (act === 'return-time') {
+      const v = button.dataset.mode;
+      try { if (RETURN_TIMES.includes(Number(v))) localStorage.setItem('aura-domu:return',v); else localStorage.removeItem('aura-domu:return'); } catch {}
+      this.armReturn();
+      this.queue();
+    }
     if (act === 'saver-style') {
       const m = button.dataset.mode === 'aura' ? 'clock' : SAVER_STYLES.includes(button.dataset.mode) ? button.dataset.mode : 'clock';
       try { localStorage.setItem('aura-domu:saver-style',m); } catch {}
@@ -22423,11 +22536,11 @@ class AuraDomu extends HTMLElement {
     if (act?.startsWith('shared-')) { this.sharedDashboardAction(act,button.dataset.val); return; }
     if (act === 'tab-toggle') this.toggleTab(button.dataset.tab);
     if (act === 'tab-up' || act === 'tab-down') this.moveTab(act,button.dataset.val);
-    if (act === 'menu-link' && menuLinkPathOk(button.dataset.path)) { this.navOpen = false; this.openHaPage(button.dataset.path); return; }
+    if (act === 'menu-link' && menuLinkPathOk(button.dataset.path)) { this.navOpen = false; const back = location.pathname; this.openHaPage(button.dataset.path); watchAway(back,this.returnDelay()); return; }
     if (act === 'menu-link-new') { if (this.menuLinks().length < MENU_LINK_MAX) this.openEditor({type:'menulink',index:-1,name:'',path:'',icon:'spark'}); return; }
     if (act === 'menu-link-edit') {
       const i = Number(button.dataset.val), item = (cleanMenuLinks(this.uiPrefs().menu_links) || [])[i];
-      if (item) this.openEditor({type:'menulink',index:i,name:item.name,path:item.path,icon:item.icon});
+      if (item) this.openEditor({type:'menulink',index:i,name:item.name,path:item.path,icon:item.icon,after:item.after});
       return;
     }
     if (act === 'menu-link-up' || act === 'menu-link-down') {

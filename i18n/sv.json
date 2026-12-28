@@ -2056,7 +2056,12 @@
     "Kafelek „Światła” na Domu": "Rutan ”Belysning” på Hem",
     "Co się otwiera po stuknięciu kafelka.": "Vad som öppnas när du trycker på rutan.",
     "Zakładka Pokoje": "Fliken Rum",
-    "Okno ze wszystkimi światłami": "Fönster med alla lampor"
+    "Okno ze wszystkimi światłami": "Fönster med alla lampor",
+    "Powrót na Dom": "Tillbaka till Hem",
+    "Po tym czasie bez dotyku Aura wraca na Dom, także z innego pulpitu otwartego skrótem z menu Aury. Nie przerywa kamery, alarmu ani niezapisanych zmian.": "Efter den här tiden utan beröring går Aura tillbaka till Hem, även från en annan HA-panel som öppnats med en genväg i Aura-menyn. En kamera, ett larm eller osparade ändringar avbryts inte.",
+    "Miejsce w menu": "Plats i menyn",
+    "Na końcu": "Sist",
+    "Skrót stoi zaraz za wybraną zakładką.": "Genvägen står direkt efter den valda fliken."
   },
   "countries": {
     "Australia": "Australien",

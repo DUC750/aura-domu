@@ -2091,7 +2091,12 @@
     "Kafelek „Światła” na Domu": "„Lámpák” csempe az Otthon lapon",
     "Co się otwiera po stuknięciu kafelka.": "Mi nyíljon meg a csempére koppintva.",
     "Zakładka Pokoje": "Szobák lap",
-    "Okno ze wszystkimi światłami": "Ablak az összes lámpával"
+    "Okno ze wszystkimi światłami": "Ablak az összes lámpával",
+    "Powrót na Dom": "Vissza az Otthon lapra",
+    "Po tym czasie bez dotyku Aura wraca na Dom, także z innego pulpitu otwartego skrótem z menu Aury. Nie przerywa kamery, alarmu ani niezapisanych zmian.": "Ennyi idő érintés nélkül, és az Aura visszatér az Otthon lapra, akkor is, ha egy másik irányítópultot nyitott meg az Aura menüjének parancsikonjával. A kamerát, a riasztást és a nem mentett módosításokat nem szakítja meg.",
+    "Miejsce w menu": "Hely a menüben",
+    "Na końcu": "A végén",
+    "Skrót stoi zaraz za wybraną zakładką.": "A parancsikon közvetlenül a kiválasztott lap után áll."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

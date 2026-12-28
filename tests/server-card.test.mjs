@@ -129,3 +129,18 @@ test('names from Home Assistant are escaped', () => {
   const {c} = make(data);
   assert.doesNotMatch(c.serverHomeCard() + c.serverDialog() + c.serverTile(), /<img|<b>x/);
 });
+
+test('#445: voltages and probes that are not connected are no temperatures, the tile shows the processor', () => {
+  const data = proxmox(), add = (id, name, state, unit = deg) => data.entities.push({id, device: 'n1', platform: 'proxmoxve_custom', key: null, state: String(state), attrs: {...unit, friendly_name: `Node box ${name}`}, category: 'diagnostic'});
+  data.entities = data.entities.filter(e => e.id !== 'sensor.n_temp');
+  add('sensor.a', 'Nct6776 +3.3V', 3.4); add('sensor.b', 'Nct6776 AVCC', 3.4); add('sensor.c', 'Nct6776 3VSB', 3.4); add('sensor.d', 'Nct6776 Vbat', 3.3); add('sensor.e', 'Nct6776 in4', 1.2);
+  add('sensor.f', 'Nct6776 AUXTIN', -27); add('sensor.g', 'Nct6776 PCH_CPU_TEMP', 0); add('sensor.h', 'Nct6776 SYSTIN', 56); add('sensor.i', 'Температура CPU 2', 45); add('sensor.j', 'Температура процессора', 44);
+  const {c, one, prefs} = make(data);
+  assert.deepEqual([...one().temp], ['sensor.h', 'sensor.i', 'sensor.j']);
+  assert.equal(c.serverMainTemp(one()).v, 45);
+  assert.match(c.serverHomeCard(), /45\s?°C/);
+  // the user's own choice is never filtered, and without a processor the highest reading stays
+  prefs.ui.servers = {'d:n1': {temp: ['sensor.f', 'sensor.h']}}; c.model = null;
+  assert.deepEqual([...one().temp], ['sensor.f', 'sensor.h']);
+  assert.equal(c.serverMainTemp(one()).v, 56);
+});

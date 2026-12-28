@@ -2091,7 +2091,12 @@
     "Kafelek „Światła” na Domu": "Feltet “Lys” på Hjem",
     "Co się otwiera po stuknięciu kafelka.": "Hvad der åbnes, når du trykker på feltet.",
     "Zakładka Pokoje": "Fanen Rum",
-    "Okno ze wszystkimi światłami": "Vindue med alle lys"
+    "Okno ze wszystkimi światłami": "Vindue med alle lys",
+    "Powrót na Dom": "Tilbage til Hjem",
+    "Po tym czasie bez dotyku Aura wraca na Dom, także z innego pulpitu otwartego skrótem z menu Aury. Nie przerywa kamery, alarmu ani niezapisanych zmian.": "Efter denne tid uden berøring vender Aura tilbage til Hjem, også fra et andet dashboard, der er åbnet med en genvej i Aura-menuen. Et kamera, en alarm eller ændringer, der ikke er gemt, bliver ikke afbrudt.",
+    "Miejsce w menu": "Plads i menuen",
+    "Na końcu": "Til sidst",
+    "Skrót stoi zaraz za wybraną zakładką.": "Genvejen står lige efter den valgte fane."
   },
   "demo": {
     "Sufit": "Loftlys",

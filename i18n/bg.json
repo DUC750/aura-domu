@@ -2091,7 +2091,12 @@
     "Kafelek „Światła” na Domu": "Плочка „Осветление“ на Начало",
     "Co się otwiera po stuknięciu kafelka.": "Какво се отваря при докосване на плочката.",
     "Zakładka Pokoje": "Раздел „Стаи“",
-    "Okno ze wszystkimi światłami": "Прозорец с всички светлини"
+    "Okno ze wszystkimi światłami": "Прозорец с всички светлини",
+    "Powrót na Dom": "Връщане към Начало",
+    "Po tym czasie bez dotyku Aura wraca na Dom, także z innego pulpitu otwartego skrótem z menu Aury. Nie przerywa kamery, alarmu ani niezapisanych zmian.": "След това време без докосване Aura се връща към Начало, също и от друго табло, отворено с пряк път от менюто на Aura. Не прекъсва камера, аларма или незапазени промени.",
+    "Miejsce w menu": "Място в менюто",
+    "Na końcu": "В края",
+    "Skrót stoi zaraz za wybraną zakładką.": "Прекият път стои веднага след избрания раздел."
   },
   "demo": {
     "Sufit": "Таван",

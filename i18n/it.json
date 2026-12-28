@@ -2091,7 +2091,12 @@
     "Kafelek „Światła” na Domu": "Riquadro “Luci” in Casa",
     "Co się otwiera po stuknięciu kafelka.": "Cosa si apre toccando il riquadro.",
     "Zakładka Pokoje": "Scheda Stanze",
-    "Okno ze wszystkimi światłami": "Finestra con tutte le luci"
+    "Okno ze wszystkimi światłami": "Finestra con tutte le luci",
+    "Powrót na Dom": "Ritorno a Casa",
+    "Po tym czasie bez dotyku Aura wraca na Dom, także z innego pulpitu otwartego skrótem z menu Aury. Nie przerywa kamery, alarmu ani niezapisanych zmian.": "Dopo questo tempo senza tocchi Aura torna a Casa, anche da un’altra dashboard aperta con una scorciatoia del menu di Aura. Non interrompe una telecamera, un allarme o modifiche non salvate.",
+    "Miejsce w menu": "Posizione nel menu",
+    "Na końcu": "Alla fine",
+    "Skrót stoi zaraz za wybraną zakładką.": "La scorciatoia si trova subito dopo la scheda scelta."
   },
   "demo": {
     "Sufit": "Plafoniera",

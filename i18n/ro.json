@@ -2092,7 +2092,12 @@
     "Kafelek „Światła” na Domu": "Caseta „Lumini” de pe Acasă",
     "Co się otwiera po stuknięciu kafelka.": "Ce se deschide când atingi caseta.",
     "Zakładka Pokoje": "Fila Camere",
-    "Okno ze wszystkimi światłami": "Fereastră cu toate luminile"
+    "Okno ze wszystkimi światłami": "Fereastră cu toate luminile",
+    "Powrót na Dom": "Revenire la Acasă",
+    "Po tym czasie bez dotyku Aura wraca na Dom, także z innego pulpitu otwartego skrótem z menu Aury. Nie przerywa kamery, alarmu ani niezapisanych zmian.": "După acest timp fără atingere, Aura revine la Acasă, și dintr-un alt panou deschis cu o comandă rapidă din meniul Aura. Nu întrerupe o cameră, o alarmă sau modificări nesalvate.",
+    "Miejsce w menu": "Locul în meniu",
+    "Na końcu": "La sfârșit",
+    "Skrót stoi zaraz za wybraną zakładką.": "Comanda rapidă stă imediat după fila aleasă."
   },
   "demo": {
     "Sufit": "Plafonieră",
