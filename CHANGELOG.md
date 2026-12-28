@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.23.1
+
+- **Screensaver:** it no longer starts while you scroll for a long time without lifting your finger, or while you type on the on-screen keyboard.
+- **Home use below zero:** when home use is worked out from several sensors that update at slightly different moments, a small minus now shows as 0 W. A large minus stays visible, because it usually means a sensor with a reversed direction.
+- **Solar power you choose always counts:** a solar power sensor chosen in Aura Settings is no longer hidden by meters from the Home Assistant Energy dashboard that have no power sensor.
+- **Clearer Settings:** Energy sensors now list the solar meters that Aura takes from the Home Assistant Energy dashboard, and tell you when a power sensor is missing.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.23.0
 
 - **History and statistics tile:** a new chart tile for any sensor with a number. Measurements such as temperature or power are shown as a line, energy meters as bars. Choose 24 hours, 7 days or 30 days. Missing data leaves a gap instead of a false zero. Add it on any tab with the gear → Add tile → History and statistics. No YAML needed.

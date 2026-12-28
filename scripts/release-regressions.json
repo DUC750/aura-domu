@@ -785,6 +785,15 @@
     ],
     "0.23.0 old solar meters do not hide live solar power": [
       "old-solar-sources.test.mjs"
+    ],
+    "0.23.1 screensaver waits during long scrolling and typing": [
+      "kiosk-screensaver.test.mjs"
+    ],
+    "0.23.1 small minus in home use is 0 W": [
+      "home-balance.test.mjs"
+    ],
+    "0.23.1 chosen solar power counts and meters are listed in Settings": [
+      "old-solar-sources.test.mjs"
     ]
   },
   "translationKeys": [
