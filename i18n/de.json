@@ -2097,7 +2097,15 @@
     "Miejsce w menu": "Platz im Menü",
     "Na końcu": "Am Ende",
     "Skrót stoi zaraz za wybraną zakładką.": "Die Verknüpfung steht direkt hinter dem gewählten Reiter.",
-    "Wersja Aury": "Aura-Version"
+    "Wersja Aury": "Aura-Version",
+    "Rozwiń: {n}": "Ausklappen: {n}",
+    "Zwiń: {n}": "Einklappen: {n}",
+    "W zakładce Klimat": "Im Reiter Klima",
+    "Gdzie pokazać ogrzewanie": "Wo die Heizung angezeigt wird",
+    "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "Ein Reiter zeigt Räume, Klimaanlage und Heizung zusammen.",
+    "Rysunek w zakładce Klimat": "Bild im Reiter Klima",
+    "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "Automatisch: Heizung oder die Klimaanlage, wenn die Heizung ausgeschaltet ist und die Klimaanlage kühlt.",
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Klima und Heizung sind jetzt in einem Reiter. Zwei getrennte Reiter lassen sich in den Einstellungen wiederherstellen."
   },
   "demo": {
     "Sufit": "Deckenlicht",

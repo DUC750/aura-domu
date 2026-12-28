@@ -2097,7 +2097,15 @@
     "Miejsce w menu": "Място в менюто",
     "Na końcu": "В края",
     "Skrót stoi zaraz za wybraną zakładką.": "Прекият път стои веднага след избрания раздел.",
-    "Wersja Aury": "Версия на Aura"
+    "Wersja Aury": "Версия на Aura",
+    "Rozwiń: {n}": "Разгъни: {n}",
+    "Zwiń: {n}": "Свий: {n}",
+    "W zakładce Klimat": "В раздела Климат",
+    "Gdzie pokazać ogrzewanie": "Къде да се показва отоплението",
+    "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "Един раздел показва стаите, климатизацията и отоплението заедно.",
+    "Rysunek w zakładce Klimat": "Изображение в раздела Климат",
+    "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "Автоматично: отопление, а когато е изключено и климатикът охлажда – климатик.",
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Климат и Отопление вече са в един раздел. Двата отделни раздела можете да върнете в Настройки."
   },
   "demo": {
     "Sufit": "Таван",

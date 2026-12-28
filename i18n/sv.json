@@ -2062,7 +2062,15 @@
     "Miejsce w menu": "Plats i menyn",
     "Na końcu": "Sist",
     "Skrót stoi zaraz za wybraną zakładką.": "Genvägen står direkt efter den valda fliken.",
-    "Wersja Aury": "Aura-version"
+    "Wersja Aury": "Aura-version",
+    "Rozwiń: {n}": "Fäll ut: {n}",
+    "Zwiń: {n}": "Fäll ihop: {n}",
+    "W zakładce Klimat": "I fliken Klimat",
+    "Gdzie pokazać ogrzewanie": "Var värmen ska visas",
+    "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "En flik visar rum, luftkonditionering och värme tillsammans.",
+    "Rysunek w zakładce Klimat": "Bild i fliken Klimat",
+    "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "Automatiskt: värme, eller luftkonditioneringen när värmen är avstängd och luftkonditioneringen kyler.",
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Klimat och Uppvärmning finns nu i en flik. Du kan få tillbaka två separata flikar i Inställningar."
   },
   "countries": {
     "Australia": "Australien",

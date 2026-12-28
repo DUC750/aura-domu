@@ -47,9 +47,9 @@ test('air lines flow into the unit (tile and header), warmth rises above the rad
   assert.equal((scene.match(/class="hp-heat"/g) || []).length, 3);
   assert.match(tile, /<g class="hp-airs">/); assert.match(scene, /<g class="hp-airs">/); assert.match(scene, /<g class="hp-heats">/);
   assert.match(tile, /viewBox="-46 0 246 210"/, 'tile widened for the air lines');
-  assert.match(src, /#heating\[data-hp=on\] \.hp-scene \.hp-air,\.boiler\.heating \.hp-art \.hp-air\{stroke:var\(--aqua\);/);
-  assert.match(src, /#heating\[data-hp=on\] \.hp-scene \.hp-heat\{stroke:var\(--hot\)\}/);
-  assert.match(src, /#heating\[data-hp=idle\] \.hp-scene \.hp-heats\{opacity:0\}/, 'no warmth in standby');
+  assert.match(src, /:is\(#heating,#climate\)\[data-hp=on\] \.hp-scene \.hp-air,\.boiler\.heating \.hp-art \.hp-air\{stroke:var\(--aqua\);/);
+  assert.match(src, /:is\(#heating,#climate\)\[data-hp=on\] \.hp-scene \.hp-heat\{stroke:var\(--hot\)\}/);
+  assert.match(src, /:is\(#heating,#climate\)\[data-hp=idle\] \.hp-scene \.hp-heats\{opacity:0\}/, 'no warmth in standby');
 });
 
 test('lightweight: one animation per group, a few cycles only, fully off when Aura is still or animations are off', () => {

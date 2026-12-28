@@ -2097,7 +2097,15 @@
     "Miejsce w menu": "Posizione nel menu",
     "Na końcu": "Alla fine",
     "Skrót stoi zaraz za wybraną zakładką.": "La scorciatoia si trova subito dopo la scheda scelta.",
-    "Wersja Aury": "Versione di Aura"
+    "Wersja Aury": "Versione di Aura",
+    "Rozwiń: {n}": "Espandi: {n}",
+    "Zwiń: {n}": "Comprimi: {n}",
+    "W zakładce Klimat": "Nella scheda Clima",
+    "Gdzie pokazać ogrzewanie": "Dove mostrare il riscaldamento",
+    "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "Una scheda mostra insieme stanze, climatizzazione e riscaldamento.",
+    "Rysunek w zakładce Klimat": "Immagine nella scheda Clima",
+    "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "Automatico: riscaldamento, oppure il climatizzatore quando il riscaldamento è spento e il clima raffredda.",
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Clima e Riscaldamento ora sono in una sola scheda. Puoi ripristinare due schede separate nelle Impostazioni."
   },
   "demo": {
     "Sufit": "Plafoniera",

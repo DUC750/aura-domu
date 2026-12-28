@@ -2097,7 +2097,15 @@
     "Miejsce w menu": "Plads i menuen",
     "Na końcu": "Til sidst",
     "Skrót stoi zaraz za wybraną zakładką.": "Genvejen står lige efter den valgte fane.",
-    "Wersja Aury": "Aura-version"
+    "Wersja Aury": "Aura-version",
+    "Rozwiń: {n}": "Fold ud: {n}",
+    "Zwiń: {n}": "Fold sammen: {n}",
+    "W zakładce Klimat": "I fanen Klima",
+    "Gdzie pokazać ogrzewanie": "Hvor varmen skal vises",
+    "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "Én fane viser rum, aircondition og varme samlet.",
+    "Rysunek w zakładce Klimat": "Billede i fanen Klima",
+    "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "Automatisk: varme, eller klimaanlægget når varmen er slukket og klimaanlægget køler.",
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Klima og Opvarmning er nu samlet i én fane. Du kan få to separate faner tilbage i Indstillinger."
   },
   "demo": {
     "Sufit": "Loftlys",

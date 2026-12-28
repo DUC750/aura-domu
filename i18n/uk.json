@@ -2101,7 +2101,15 @@
     "Miejsce w menu": "Місце в меню",
     "Na końcu": "У кінці",
     "Skrót stoi zaraz za wybraną zakładką.": "Ярлик стоїть одразу після вибраної вкладки.",
-    "Wersja Aury": "Версія Aura"
+    "Wersja Aury": "Версія Aura",
+    "Rozwiń: {n}": "Розгорнути: {n}",
+    "Zwiń: {n}": "Згорнути: {n}",
+    "W zakładce Klimat": "У вкладці «Клімат»",
+    "Gdzie pokazać ogrzewanie": "Де показувати опалення",
+    "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "Одна вкладка показує кімнати, кондиціонер та опалення разом.",
+    "Rysunek w zakładce Klimat": "Малюнок у вкладці «Клімат»",
+    "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "Автоматично: опалення, а коли воно вимкнене й кондиціонер охолоджує, — кондиціонер.",
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Клімат і Опалення тепер в одній вкладці. Повернути дві окремі вкладки можна в Налаштуваннях."
   },
   "demo": {
     "Sufit": "Стельове світло",
