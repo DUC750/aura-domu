@@ -334,3 +334,16 @@ test('Voice: "Thinking…" ends with a message when HA goes quiet, never cuts of
   assert.equal(v.phase, 'done', 'a late answer is ignored');
   c.voiceStop();
 });
+
+test('Settings say that the orb microphone needs HTTPS, only when the orb itself answers', async () => {
+  const {c, settings} = setup();
+  const note = /<p class="note-line[^"]*">The orb microphone needs a secure address \(HTTPS\)/;
+  c.setPrefs(q=>{ q.ui.orb_assist = 'preferred'; });
+  assert.match(await settings(), note);
+  c.setPrefs(q=>{ q.ui.orb_assist_view = 'ha'; });
+  assert.doesNotMatch(await settings(), note);
+});
+
+test('Settings explain how the home power is worked out', async () => {
+  assert.match(await setup().settings(), /home = grid \+ solar \+ battery/);
+});

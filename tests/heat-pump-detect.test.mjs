@@ -201,3 +201,14 @@ test('tie-breakers in English, and no winner stays empty', () => {
   const two = card([...english, s('sensor.heat_pump_cop_a', 3, null, null, 'Heat pump COP a'), s('sensor.heat_pump_cop_b', 3, null, null, 'Heat pump COP b')]);
   assert.equal(two.heatPumpEntity('cop'), null);
 });
+
+test('COP: an efficiency in % is not taken as COP, a sensor named COP still is', () => {
+  const exchanger = s('sensor.heat_pump_heat_exchanger_efficiency', 113.8, '%', null, 'Heat pump Heat exchanger efficiency');
+  const auto = list => cardWith(hass(list)).heatPumpAuto('cop');
+  assert.equal(auto([...english, exchanger]), null);
+  assert.equal(auto([...english, exchanger, s('sensor.heat_pump_cop', 3.7, null, null, 'Heat pump COP')]), 'sensor.heat_pump_cop');
+  assert.equal(auto([...english, s('sensor.heat_pump_efficiency', 3.7, null, null, 'Heat pump Efficiency')]), 'sensor.heat_pump_efficiency');
+  assert.equal(auto([...english, s('sensor.heat_pump_cop_percent', 370, '%', null, 'Heat pump COP')]), 'sensor.heat_pump_cop_percent');
+  const card = cardWith(hass([...english, exchanger]));
+  assert.equal(card.heatPumpFits(card.row(exchanger.id), 'number'), true, 'can still be chosen in Settings');
+});

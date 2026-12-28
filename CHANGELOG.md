@@ -1,5 +1,91 @@
 # Changelog
 
+## 0.23.1
+
+- **Screensaver:** it no longer starts while you scroll for a long time without lifting your finger, or while you type on the on-screen keyboard.
+- **Home use below zero:** when home use is worked out from several sensors that update at slightly different moments, a small minus now shows as 0 W. A large minus stays visible, because it usually means a sensor with a reversed direction.
+- **Solar power you choose always counts:** a solar power sensor chosen in Aura Settings is no longer hidden by meters from the Home Assistant Energy dashboard that have no power sensor.
+- **Clearer Settings:** Energy sensors now list the solar meters that Aura takes from the Home Assistant Energy dashboard, and tell you when a power sensor is missing.
+- Thank you all for your suggestions, reports and fixes!
+
+## 0.23.0
+
+- **History and statistics tile:** a new chart tile for any sensor with a number. Measurements such as temperature or power are shown as a line, energy meters as bars. Choose 24 hours, 7 days or 30 days. Missing data leaves a gap instead of a false zero. Add it on any tab with the gear → Add tile → History and statistics. No YAML needed.
+- **Solar power with old meters:** old solar meters kept in the Home Assistant Energy dashboard for their history no longer hide the live solar power and home use. A second meter of the same inverter no longer does either.
+- **Shorter guide:** the README now starts with installation, and the new help pages show current screenshots and every tab, in English and Polish.
+- Thank you all for your suggestions, reports and fixes!
+
+## 0.22.0
+
+- **Server card (first version):** a new, optional Home tile with processor, memory, storage, temperature, uptime and the number of running machines. Tap it for details and charts. Aura finds servers from the Proxmox VE, System Monitor and Glances integrations by itself, and you can choose other sensors yourself. It only shows readings and never starts or stops anything. Turn it on in Settings → Home → Servers. It has not been tested on a real Proxmox server yet, so please tell us what works and what does not.
+- **Tile width:** make a Home tile 1 to 4 columns wide (1 or 2 on phones). Tap the gear on Home, pick a tile and choose Width.
+- **One tile for several cameras:** change the camera with the arrows and tap the picture for the usual camera window. Add the Cameras tile with the gear on Home. It is off by default.
+- **Window with all lights:** the Lights tile on Home can open one window with every light and a search field, instead of the Rooms tab. Choose it in Settings → Home and household → Lights tile on Home.
+- **Clearer Settings:** Energy sensors now explain how home use is worked out, and the voice settings tell you when the orb microphone needs a secure address (HTTPS).
+- Thank you all for your suggestions, reports and fixes!
+
+## 0.21.0
+
+- **Kids and stars (beta):** a new, optional third view in Calendar with today's tasks, stars and rewards for each child. A child taps Done, a parent approves, and when there are enough stars the child can claim a reward. It needs the free TaskMate integration from HACS, where you add kids, tasks and rewards. Turn it on in Settings → Calendars → Kids and stars. It is off by default. Tasks that need a photo, a note, an amount or a timer are still done in TaskMate. This is the first version, so please try it and tell us what works and what does not.
+- **Sign a shared tablet in to a regular account:** only a Home Assistant administrator or a parent chosen in TaskMate can approve, so on an administrator's tablet a child could approve their own tasks.
+- **Don't count:** when Aura adds a second battery, solar or grid sensor from the Home Assistant Energy dashboard next to your own, you can now leave it out of the live values with one tap in Settings → Energy sensors.
+- Thank you all for your suggestions, reports and fixes!
+
+## 0.20.7
+
+- **Battery and solar power counted twice:** when the same power sensor was chosen in Aura Settings and also belonged to another battery or solar entry of the Home Assistant Energy dashboard, Aura added it twice. After changing the direction the two values could cancel out and the battery showed 0 W. The same sensor now counts once.
+- **All counted sources are visible:** Settings → Energy sensors now also shows the grid, solar and battery sensors that Aura adds from the Home Assistant Energy dashboard next to your own, with their own direction button (⇅).
+- **Direction button (⇅):** it works again for grid, solar and battery sensors when the home sensor is set in YAML with `power_entity` or `energy_page.power`.
+- Thank you all for your suggestions, reports and fixes!
+
+## 0.20.6
+
+- **One live picture on the Energy tab:** the header already shows the same live values, so the second picture (the energy flow diagram) is now off by default. Turn it on in Settings → Energy sensors → Energy flow diagram. It also shows by itself when the header is small or hidden. If you turned it on or off before, your choice stays.
+- **Hint for home use:** when the home use sensor is the same as the grid sensor and you have solar panels or a battery, Settings → Energy sensors now tells you, because the home use is then wrong. Remove it and Aura works it out itself.
+- **Calmer colours:** the live pictures of Energy, Blinds, Weather and the heat pump now use the same line and accent colours as the rest of Aura.
+- **Older browsers and tablets:** Aura no longer stops when the browser does not know a newer time limit function or when its storage is blocked. The settings backup works in that case too.
+- **Your own car picture:** the address of the picture is now checked in the drawing as well.
+- Thank you all for your suggestions, reports and fixes!
+
+## 0.20.5
+
+- **Favourites of your Music Assistant account (#440):** enter your Music Assistant username in Settings → Devices → Music Assistant account, and the media library shows the favourites of that account. Aura checks the name first and tells you when Music Assistant does not know it. Without a choice the list stays as before.
+- **Team logos in the football table (#438, PR #441):** when you choose logos from the integration, the table now shows them too. A team without a logo keeps its shield.
+- **Hourly forecast (#442, PR #443):** it no longer jumps back to the start when the weather updates, and it keeps the keyboard focus.
+- Thank you all for your suggestions, reports and fixes!
+
+## 0.20.4
+
+- **Your own car picture (#435):** choose it for each car in Settings → Energy → Car picture. Use a file from the `www` folder of Home Assistant, for example `/local/car.png`. Default brings back Aura's drawing. Own pictures now also stay visible in the dark theme.
+- **Language after an update (#434, PR #437):** when the language file cannot be downloaded, Aura keeps your language from the copy stored in the browser instead of switching to English. It helps from the next update on, because the open page must already have this version.
+- Thank you all for your suggestions and reports!
+
+## 0.20.3
+
+- **12-hour clock:** the time on Home and on the screensaver now stays on one line. Only a.m./p.m. is smaller.
+- **Cameras you can move (#392):** the camera window now uses the live player on its own when the camera has a stream in Home Assistant, so the picture is smoother while you move it. You can still choose Yes or No in the camera's settings.
+- **Heating on Home (PR #432):** hidden thermostats no longer make Home say that rooms ask for heat.
+- **Heat pump (PR #433):** an efficiency in % is no longer proposed as COP, unless its name says COP. You can still choose it in Settings.
+- Thank you all for your suggestions and reports!
+
+## 0.20.2
+
+- **Thermostat on narrow phones (#426, PR #429):** the + button is no longer cut off. The dial gets smaller on narrow cards, and on very narrow ones − and + move under the dial.
+- **Heating buttons (PR #428):** preset buttons always follow what the thermostat reports, and they are hidden when it says that it has no presets.
+- **Average electricity price (PR #423):** the daily average is now exact on days when the clocks change, in every time zone.
+- **Settings from older versions (PR #424):** settings that an old Aura version left in the browser are no longer moved to an account on their own. If your account has no Aura settings yet, you can transfer them with a button in Settings. If the account changes in the meantime, Aura stops and tells you.
+- **Keyboard (PR #424):** the focus stays on the page after Cancel and Done in Customise, and the hourly forecast can be scrolled with the arrow keys.
+- **Energy tab (#430):** the house has its own word in Spanish, French and Bulgarian instead of the name of the Home tab.
+- Thank you all for your suggestions, translations and reports!
+
+## 0.20.1
+
+- **Hiding and removing tiles:** the hint in Customise now says that you can tap a tile to change, hide or remove it.
+- **Easier to read:** stronger colours for the last results in Sport, the amount of rain in Weather and the small date lines. Finished F1 sessions and options that are switched off are no longer faded to half.
+- **Easier to tap:** larger player names and type labels in Media, and a taller area for the brightness slider.
+- **Polish wording:** the Rooms header now reads "5 świateł wł.".
+- Thank you all for your suggestions, translations and reports!
+
 ## 0.20.0
 
 - **Move tiles by dragging (PR #420):** tap the gear on a page and drag a tile by its handle. You can also tap a tile and move, hide or change it with the buttons in the bar at the bottom.

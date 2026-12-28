@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aura domu – Help</title>
+<meta name="description" content="Aura domu for Home Assistant: screenshots, installation, tabs and options.">
+<link rel="icon" href="../docs/logo-light.png">
+<style>
+@font-face{font-family:'Inter Tight';font-weight:100 900;font-display:swap;src:url('../src/fonts/inter-tight-latin.woff2') format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:100 900;font-display:swap;src:url('../src/fonts/inter-tight-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:light;--base:#e8ebef;--high:#f6f8fa;--low:#e2e6eb;--edge:#ffffffb2;--lift:#ffffffd9;--drop:#21314935;--inset:#26384e24;--ink:#20252a;--muted:#59636b;--accent:#9d4935;--hot:#e68768}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--base:#15181e;--high:#242932;--low:#191d24;--edge:#ffffff13;--lift:#ffffff0c;--drop:#0009;--inset:#0008;--ink:#eef0f2;--muted:#a8b1b5;--accent:#f6ab8e;--hot:#f29a7c}.light-logo{display:none}}
+@media(prefers-color-scheme:light){.dark-logo{display:none}}
+:root{--convex:linear-gradient(145deg,var(--high),var(--low));--concave:linear-gradient(145deg,var(--low),var(--high));--raised:-7px -7px 15px var(--lift),8px 10px 18px var(--drop),inset 0 1px 0 var(--edge);--raised-sm:-4px -4px 9px var(--lift),5px 6px 12px var(--drop),inset 0 1px 0 var(--edge);--sunk:inset 3px 4px 9px var(--inset),inset -3px -3px 8px var(--lift)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--base);color:var(--ink);font:400 16px/1.6 'Inter Tight',Inter,system-ui,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
+header{position:sticky;top:0;z-index:2;background:var(--base);padding:14px 0}
+.bar,main,footer{width:min(1120px,calc(100% - 32px));margin:auto}
+.bar{display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.02em;white-space:nowrap}
+.brand img{width:34px;height:34px}
+nav{display:flex;gap:4px;padding:5px;border-radius:22px;background:var(--concave);box-shadow:var(--sunk);overflow-x:auto;scrollbar-width:none;min-width:0}
+nav a,.pill{flex:none;padding:9px 14px;border-radius:18px;color:inherit;text-decoration:none;font-size:14px;white-space:nowrap}
+nav a[aria-current]{background:var(--convex);box-shadow:var(--raised-sm);color:var(--accent)}
+.side{margin-left:auto;display:flex;gap:8px}
+.pill{background:var(--convex);box-shadow:var(--raised-sm)}
+main{padding:22px 0 60px}
+.hero{padding:34px 36px;border-radius:32px;background:var(--concave);box-shadow:var(--sunk);margin-bottom:30px}
+h1{font-weight:300;font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-.05em;margin:0 0 10px}
+.hero p{margin:0;color:var(--muted);max-width:60ch}
+h2{font-weight:500;font-size:26px;letter-spacing:-.03em;margin:44px 0 12px}
+h3{font-weight:500;font-size:19px;margin:28px 0 8px}
+.text>p,.text>ul,.text>ol,.text>blockquote{max-width:78ch}
+li{margin:5px 0}
+code{font:.88em ui-monospace,Consolas,monospace;background:var(--concave);border:1px solid var(--edge);padding:2px 6px;border-radius:7px;overflow-wrap:anywhere}
+pre{overflow-x:auto;padding:18px 20px;border-radius:20px;background:var(--concave);box-shadow:var(--sunk)}
+pre code{background:none;border:0;padding:0;overflow-wrap:normal}
+blockquote{margin:18px 0;padding:14px 20px;border-radius:18px;background:var(--convex);box-shadow:var(--raised-sm)}
+.table{overflow-x:auto;border-radius:22px;background:var(--convex);box-shadow:var(--raised);margin:20px 0}
+.table table{border-collapse:collapse;width:100%;min-width:520px}
+.table th,.table td{text-align:left;vertical-align:top;padding:12px 18px;border-bottom:1px solid var(--inset)}
+.table tr:last-child td{border:0}
+th{font-weight:500;color:var(--muted);font-size:14px}
+.pictures table,.pictures tbody,.pictures thead{display:block}
+.pictures tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:20px}
+.pictures td,.pictures th{padding:0 0 6px;text-align:left}
+.text img,.shot img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:var(--raised-sm);cursor:zoom-in}
+.pictures{margin:20px 0}
+.toc{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:26px}
+.shot{margin:0;padding:12px;border-radius:28px;background:var(--convex);box-shadow:var(--raised)}
+.shot button{display:block;width:100%;padding:0;border:0;background:none;border-radius:20px}
+.shot img{aspect-ratio:13/9;object-fit:cover;object-position:left top;box-shadow:none}.shot img[src*='/mobile']{object-position:top}.shot img[src*='/kids']{object-position:bottom}
+figcaption{padding:12px 8px 4px}figcaption b{display:block;font-weight:500;font-size:17px}figcaption span{color:var(--muted);font-size:14px}
+dialog{border:0;padding:0;background:none;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:#000b}
+dialog img{display:block;max-width:96vw;max-height:94vh;border-radius:20px}
+dialog button{position:fixed;top:14px;right:14px;width:46px;height:46px;border:0;border-radius:50%;background:var(--convex);color:var(--ink);font-size:20px}
+footer{padding:0 0 40px;color:var(--muted);font-size:14px}
+@media(max-width:760px){.bar{flex-wrap:wrap}nav{order:3;width:100%}.hero{padding:26px 22px;border-radius:26px}h2{font-size:23px}.pictures tr{grid-auto-flow:row}.pictures thead{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" id="home"><img class="light-logo" src="../docs/logo-light.png" alt=""><img class="dark-logo" src="../docs/logo-dark.png" alt="">Aura domu</a>
+  <nav id="nav"></nav>
+  <div class="side"><a class="pill" id="lang"></a><a class="pill" href="../demo/">Demo</a></div>
+</div></header>
+<main id="main" tabindex="-1"></main>
+<footer><a href="https://github.com/krystianokris/aura-domu">GitHub</a></footer>
+<dialog id="zoom"><img alt=""><button type="button">×</button></dialog>
+<script type="module">
+import {markdown} from './markdown.js';
+import {PAGES, SHOTS, NEW, TEXT} from './pages.js';
+const q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const wanted = q.get('lang') || 'en', lang = wanted === 'pl' ? 'pl' : 'en', page = Object.hasOwn(PAGES, q.get('p') || '') ? q.get('p') : 'gallery', t = TEXT[lang];
+const url = (p, l = lang) => `?${l === 'pl' ? 'lang=pl&' : ''}p=${p}`;
+const repo = 'https://github.com/krystianokris/aura-domu/blob/main/', dir = lang === 'pl' ? 'docs/pl/' : 'docs/';
+// Links in docs/*.md work on GitHub; here the same links open these pages.
+const link = u => {
+  if (/^(https?:|#)/.test(u)) return u;
+  const [file, hash] = u.split('#'), own = /^([a-z-]+)\.md$/.exec(file);
+  if (own && PAGES[own[1]]) return url(own[1]) + (hash ? `#${hash}` : '');
+  const full = new URL(file, `https://x/${dir}`).pathname.slice(1);
+  if (/\.(webp|png|svg)$/.test(full)) return `../${full}`;
+  return repo + full + (hash ? `#${hash}` : '');
+};
+document.documentElement.lang = lang;
+document.title = `${PAGES[page][lang]} – Aura domu`;
+$('home').href = url('gallery');
+$('lang').textContent = lang === 'pl' ? 'English' : 'Polski'; $('lang').href = url(page, lang === 'pl' ? 'en' : 'pl');
+$('nav').setAttribute('aria-label', t.menu);
+$('nav').innerHTML = Object.keys(PAGES).map(p => `<a href="${url(p)}"${p === page ? ' aria-current="page"' : ''}>${PAGES[p][lang]}</a>`).join('');
+$('zoom').querySelector('button').setAttribute('aria-label', t.close);
+const shot = ([file, en, pl, noteEn, notePl]) => { const [name, note] = lang === 'pl' ? [pl, notePl] : [en, noteEn]; return `<figure class="shot"><button type="button" aria-label="${t.zoom}: ${name}"><img src="../docs/screenshots/${lang === 'pl' && !file.includes('{lang}') ? 'pl/' : ''}${file.replace('{lang}', lang)}.webp" alt="${name}" loading="lazy"></button><figcaption><b>${name}</b><span>${note}</span></figcaption></figure>`; };
+if (page === 'gallery') {
+  $('main').innerHTML = `<div class="hero"><h1>${t.title}</h1><p>${t.intro}</p></div><h2>${t.new}</h2><div class="grid">${NEW.map(shot).join('')}</div><h2>${t.tabs}</h2><div class="grid">${SHOTS.map(shot).join('')}</div>`;
+} else {
+  try {
+    const answer = await fetch(`../${dir}${page}.md`);
+    if (!answer.ok) throw new Error(answer.status);
+    // The first lines are the title, the "back" link (only for GitHub) and one sentence about the page.
+    const [, title, , intro, rest] = /^# (.+?)\n+(\[←.*?\n+)?(.+?)\n\n([\s\S]*)$/.exec((await answer.text()).replace(/\r\n/g, '\n'));
+    const body = markdown(rest, link), top = body.heads.filter(h => h.level === 2);
+    $('main').innerHTML = `<div class="hero"><h1>${title}</h1><p>${markdown(intro, link).html.replace(/^<p>|<\/p>$/g, '')}</p></div>${top.length > 2 ? `<div class="toc">${top.map(h => `<a class="pill" href="#${h.id}">${h.text}</a>`).join('')}</div>` : ''}<div class="text">${body.html}</div>`;
+  } catch { $('main').innerHTML = `<div class="hero"><h1>${PAGES[page][lang]}</h1><p>${t.error} <a href="${repo}${dir}${page}.md">GitHub</a></p></div>`; }
+}
+$('nav').querySelector('[aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});
+if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+$('main').addEventListener('click', e => {
+  const img = e.target.closest('.text img') || e.target.closest('.shot button')?.querySelector('img');
+  if (!img) return;
+  const big = $('zoom').querySelector('img'); big.src = img.src; big.alt = img.alt; $('zoom').showModal();
+});
+$('zoom').addEventListener('click', () => $('zoom').close());
+</script>
+</body>
+</html>

@@ -263,9 +263,9 @@ test('liczebniki po zmianie języka, również gdy polskie formy są identyczne'
   // #377: nagłówek Pokoi z osobną formą dla 1, po polsku 2–4 „światła”, po rumuńsku „de” od 20
   assert.equal(run("setLang('en'); lightsOnRoomsLabel(1)"),'1 light on');
   assert.equal(run("setLang('en'); lightsOnRoomsLabel(3)"),'3 lights on');
-  assert.equal(run("setLang('pl'); lightsOnRoomsLabel(1)"),'1 wł. światło');
-  assert.equal(run("setLang('pl'); lightsOnRoomsLabel(3)"),'3 wł. światła');
-  assert.equal(run("setLang('pl'); lightsOnRoomsLabel(5)"),'5 wł. świateł');
+  assert.equal(run("setLang('pl'); lightsOnRoomsLabel(1)"),'1 światło wł.');
+  assert.equal(run("setLang('pl'); lightsOnRoomsLabel(3)"),'3 światła wł.');
+  assert.equal(run("setLang('pl'); lightsOnRoomsLabel(5)"),'5 świateł wł.');
   assert.equal(run("setLang('ro'); lightsOnRoomsLabel(1)"),'1 lumină aprinsă');
   assert.equal(run("setLang('ro'); lightsOnRoomsLabel(2)"),'2 lumini aprinse');
   assert.equal(run("setLang('ro'); lightsOnRoomsLabel(19)"),'19 lumini aprinse');

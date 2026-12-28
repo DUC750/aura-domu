@@ -27,8 +27,10 @@
 const q = new URLSearchParams(location.search);
 // ?theme=light|dark ustawia motyw tylko dla tej strony (bez zapisu, żeby kilka ramek demo mogło mieć różne motywy)
 const forcedTheme = ['light', 'dark'].includes(q.get('theme')) ? q.get('theme') : null;
-if ((forcedTheme || localStorage.getItem('aura-domu:theme')) === 'dark') document.body.classList.add('dark');
-await import(q.get('src') || '../dist/aura-domu.js?v=0.20.0');
+let theme = forcedTheme;
+if (!theme) try { theme = localStorage.getItem('aura-domu:theme'); } catch {}
+if (theme === 'dark') document.body.classList.add('dark');
+await import(q.get('src') || '../dist/aura-domu.js?v=0.23.1');
 await import('./mdi-demo.js');
 
 const now = Date.now(), H = 3600e3, D = 864e5;
@@ -101,6 +103,24 @@ const cal = {
     {summary: L('Przegląd projektu', 'Project review'), start: {dateTime: atT(3, 14)}, end: {dateTime: atT(3, 15, 30)}},
   ],
 };
+// ?kids: sensors of the TaskMate integration for the Kids view in Calendar (?kids=empty: turned on, no kids yet)
+if (q.has('kids')) {
+  const none = q.get('kids') === 'empty', kid = (id, name, points, streak) => ({id, name, points, spendable_balance: points, current_streak: streak, chore_order: []});
+  const chore = (id, name, icon, time_category, who, more = {}) => ({id, name, icon, points: 1, time_category, assigned_to: [who], assignment_mode: 'everyone', schedule_mode: 'specific_days', enabled: true, ...more});
+  const did = (completion_id, chore_id, child_id, approved) => ({completion_id, chore_id, child_id, approved, points: 1, bonus_subtask_id: '', completed_at: iso(now - 25 * 60e3)});
+  const homework = L('Odrobić lekcje', 'Do homework');
+  put('sensor.taskmate_overview', none ? 0 : 2, {friendly_name: 'TaskMate Overview', total_children: none ? 0 : 2, points_name: 'Stars', parent_user_ids: [], today_day_of_week: '', time_periods: ['morning', 'afternoon', 'evening'].map(id => ({id, label: ''})),
+    children: none ? [] : [kid('z', 'Zosia', 7, 3), kid('k', 'Kuba', 10, 5)]});
+  put('sensor.taskmate_chores', 7, {friendly_name: 'TaskMate Chores', chores: [
+    chore('bed', L('Pościelić łóżko', 'Make the bed'), 'mdi:bed-king', 'morning', 'z'), chore('teeth', L('Umyć zęby', 'Brush teeth'), 'mdi:water', 'morning', 'z'),
+    chore('homework', homework, 'mdi:book-open-variant', 'afternoon', 'z'), chore('toys', L('Sprzątnąć zabawki', 'Tidy up toys'), 'mdi:toy-brick', 'evening', 'z'),
+    chore('cat', L('Nakarmić kota', 'Feed the cat'), 'mdi:cat', 'morning', 'k'), chore('read', L('Poczytać 15 minut', 'Read for 15 minutes'), 'mdi:book-open-variant', 'afternoon', 'k'), chore('teeth2', L('Umyć zęby', 'Brush teeth'), 'mdi:water', 'evening', 'k')],
+    todays_completions: [did('c1', 'bed', 'z', true), did('c2', 'teeth', 'z', true), did('c3', 'homework', 'z', false), did('c4', 'cat', 'k', true)]});
+  put('sensor.taskmate_rewards', 2, {friendly_name: 'TaskMate Rewards', pending_reward_claims: [], rewards: [
+    {id: 'cinema', name: L('Wyjście do kina', 'Trip to the cinema'), cost: 10, icon: 'mdi:television', assigned_to: ['z'], is_available: true},
+    {id: 'games', name: L('Wieczór z grami', 'Games night'), cost: 10, icon: 'mdi:gamepad-variant', assigned_to: ['k'], is_available: true}]});
+  put('sensor.taskmate_pending_approvals', 1, {friendly_name: 'TaskMate Approvals', reward_claims: [], chore_completions: [{completion_id: 'c3', chore_id: 'homework', chore_name: homework, child_id: 'z', points: 1, completed_at: iso(now - 25 * 60e3)}]});
+}
 put('media_player.salon_tv', 'playing', {friendly_name: L('Telewizor', 'TV'), media_title: L('Formuła 1 · kwalifikacje', 'Formula 1 · qualifying', 'F1', 'Kwalifikacje'), supported_features: 152463});
 put('media_player.kuchnia_glosnik', 'paused', {friendly_name: L('Głośnik', 'Speaker'), media_title: L('Poranne radio', 'Morning radio'), supported_features: 152463});
 
@@ -148,8 +168,10 @@ put('binary_sensor.burek', 'on', {friendly_name: L('Burek', 'Rex'), device_class
 sens('sensor.ania_heart_rate', 64, 'bpm', null, L('Tętno', 'Heart rate'));
 sens('sensor.ania_oxygen_saturation', 98, '%', null, 'SpO₂');
 sens('sensor.ania_daily_steps', 6240, null, null, L('Kroki', 'Steps'));
-put('camera.wejscie', 'idle', {friendly_name: L('Wejście', 'Entrance'), entity_picture: q.has('ptz') ? new URL('cam-entrance.svg', location.href).pathname : 'cam-entrance.svg'});
-put('camera.salon', 'idle', {friendly_name: L('Kamera salon', 'Living room camera', 'Salon', 'kamera'), entity_picture: 'cam-living.svg'});
+put('camera.wejscie', 'idle', {friendly_name: L('Wejście', 'Entrance'), entity_picture: new URL('cam-entrance.svg', location.href).pathname});
+put('camera.salon', 'idle', {friendly_name: L('Kamera salon', 'Living room camera', 'Salon', 'kamera'), entity_picture: new URL('cam-living.svg', location.href).pathname});
+// ?cams: one Home tile for several cameras, the third one is off
+if (q.has('cams')) put('camera.garaz', 'off', {friendly_name: L('Garaż', 'Garage')});
 
 // --- czujniki pokojowe ---
 sens('sensor.salon_temperatura', 21.6, '°C', 'temperature', L('Salon temperatura', 'Living room temperature', 'Salon', 'Temperatura'));
@@ -192,6 +214,7 @@ for (const [id, v, sensor] of [['okno_kuchnia', 87, 'kuchnia_okno'], ['okno_salo
 // --- energia ---
 sens('sensor.dom_moc', 1240, 'W', 'power', L('Pobór mocy', 'Power draw', 'Pobór prądu'));
 sens('sensor.prad_dzis', 9.8, 'kWh', 'energy', L('Prąd dziś', 'Electricity today'));
+if (q.has('history')) put('sensor.prad_dzis', 9.8, {unit_of_measurement: 'kWh', device_class: 'energy', state_class: 'total_increasing', friendly_name: L('Prąd dziś', 'Electricity today')});
 sens('sensor.gaz_dzis', 18.4, 'kWh', 'energy', L('Gaz dziś', 'Gas today'));
 // ?heat_pump: pompa ciepła (#78) z przykładowymi danymi na zakładce Ogrzewanie
 if (q.has('heat_pump')) {
@@ -294,6 +317,7 @@ put('sensor.moje_komunikaty', '2', {friendly_name: L('Moje komunikaty', 'My noti
 put('sensor.f1_weather', '27', {circuit_locality: 'Yas Island', race_temperature: 27, race_weather_code: 1, race_precipitation_probability: 0, race_wind_speed: 4.2});
 
 const config = {
+  ...(q.has('server') || q.has('cams') ? {overview: ['lights', 'climate', 'energy', 'security', 'covers', ...(q.has('cams') ? ['cams'] : []), ...(q.has('server') ? ['server'] : [])]} : {}),
   type: 'custom:aura-domu', demo: true, language: q.get('lang') || 'auto', nav: q.get('nav') || 'top', title: 'Aura domu', weather_entity: 'weather.home', climate_entity: 'climate.salon', power_entity: 'sensor.dom_moc',
   scenes: [{entity: 'scene.wieczor', name: L('Wieczór', 'Evening')}, {entity: 'scene.film', name: L('Film', 'Movie')}, {entity: 'scene.dobranoc', name: L('Dobranoc', 'Good night')}, {entity: 'scene.wyjscie', name: L('Wyjście', 'Away', 'Poza domem')}],
   rooms: [
@@ -349,7 +373,7 @@ const notice = {
   message: lang === 'en' ? 'We found a Zigbee **window sensor**. [Set it up](/config/integrations).'
     : `${L('Wykryto czujnik okna Zigbee.', 'Zigbee window sensor detected.')} [${L('Skonfiguruj', 'Set it up')}](/config/integrations).`,
 };
-return {S, config, hourly, daily, cal, notice, garden: L('Ogród i taras', 'Garden and patio')};
+return {S: {...S, ...window.serverDemo}, config, hourly, daily, cal, notice, garden: L('Ogród i taras', 'Garden and patio')};
 }
 
 const el = document.createElement('aura-domu');
@@ -376,17 +400,95 @@ const moveCover = (id, service, data) => {
 };
 // own tab (#79, demo: ?own_tab): a tab created in Settings and filled with Customise
 const chipPrefs = {v: 1, ui: {tab_tiles: {home: {add: ['sensor.odjazd']}}}, entities: {'sensor.odjazd': {chips: [{e: 'sensor.opoznienie', zero: true, warn: true}, {e: 'sensor.peron'}]}}};
+// ?history: two chart tiles on Home, temperature for 24 hours and energy for 7 days
+const historyTiles = {['t' + '1'.repeat(32)]: {type: 'history', options: {entity: 'sensor.salon_temperatura', name: '', range: '24h'}}, ['t' + '2'.repeat(32)]: {type: 'history', options: {entity: 'sensor.prad_dzis', name: '', range: '7d'}}};
+const historyPrefs = {v: 1, ui: {tab_tiles: {home: {special: historyTiles, order: Object.keys(historyTiles).map(id => `tile:${id}`)}}}};
 const ownTabPrefs = () => ({v: 1, own: {own1: {name: data.garden, icon: 'mdi:flower', hero: 'covers',
   tiles: {add: ['light.kuchnia_led', 'switch.kuchnia_okap', 'cover.salon_taras', 'cover.brama', 'climate.sypialnia_klima', 'scene.wieczor', 'script.podlewanie', 'sensor.stacja_aqi', 'sensor.ogrod_wilgotnosc']}}}});
+// what TaskMate does with a tap, in short: a task or a reward waits, a parent approves or sends it back
+const kidsDemo = (service, d) => {
+  const at = id => structuredClone(hass.states[`sensor.taskmate_${id}`].attributes), chores = at('chores'), rewards = at('rewards'), pending = at('pending_approvals'), main = at('overview');
+  const child = id => main.children.find(c => c.id === id), stars = (id, n) => { const c = child(id); c.points += n; c.spendable_balance += n; };
+  if (service === 'complete_chore') {
+    const c = chores.chores.find(x => x.id === d.chore_id), row = {completion_id: `n${Date.now()}`, chore_id: c.id, child_id: d.child_id, points: 1, completed_at: new Date().toISOString()};
+    chores.todays_completions.push({...row, approved: false, bonus_subtask_id: ''}); pending.chore_completions.push({...row, chore_name: c.name});
+  }
+  if (service === 'approve_chore') { const c = chores.todays_completions.find(x => x.completion_id === d.completion_id); c.approved = true; stars(c.child_id, 1); }
+  if (service === 'reject_chore') chores.todays_completions = chores.todays_completions.filter(x => x.completion_id !== d.completion_id);
+  if (service.endsWith('_chore') && d.completion_id) pending.chore_completions = pending.chore_completions.filter(x => x.completion_id !== d.completion_id);
+  if (service === 'claim_reward') {
+    const r = rewards.rewards.find(x => x.id === d.reward_id), row = {claim_id: `r${Date.now()}`, reward_id: r.id, reward_name: r.name, reward_icon: r.icon, child_id: d.child_id, cost: r.cost, claimed_at: new Date().toISOString()};
+    rewards.pending_reward_claims.push(row); pending.reward_claims.push(row); child(d.child_id).spendable_balance -= r.cost;
+  }
+  if (d.claim_id) {
+    const r = pending.reward_claims.find(x => x.claim_id === d.claim_id), c = child(r.child_id);
+    if (service === 'approve_reward') c.points -= r.cost; else c.spendable_balance += r.cost;
+    pending.reward_claims = pending.reward_claims.filter(x => x !== r); rewards.pending_reward_claims = rewards.pending_reward_claims.filter(x => x.claim_id !== d.claim_id);
+  }
+  setTimeout(() => update({'sensor.taskmate_overview': {attributes: main}, 'sensor.taskmate_chores': {attributes: chores}, 'sensor.taskmate_rewards': {attributes: rewards},
+    'sensor.taskmate_pending_approvals': {state: String(pending.chore_completions.length + pending.reward_claims.length), attributes: pending}}), 250);
+};
 const ptzPrefs = {v: 1, entities: {'camera.wejscie': {ptz: {move: 'script.kamera_ruch', stop: 'script.kamera_stop', preset: 'script.kamera_pozycja', count: 3}}}};
-hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', is_admin: true}, connected: true,
+// ?account: Settings are kept like on a Home Assistant account (until the browser tab is closed), so a reload can be checked
+const account = q.has('account') ? {get: () => JSON.parse(sessionStorage.getItem('aura-demo-account') || 'null') || undefined, set: v => sessionStorage.setItem('aura-demo-account', JSON.stringify(v))} : null;
+// ?server: a server with virtual machines for the Server card (?server=2: three servers, one of them off). Invented data.
+const serverReg = {entities: {}, devices: {}}, serverStates = window.serverDemo = {};
+if (q.has('server')) {
+  const L = (pl, en) => (q.get('lang') || navigator.language).startsWith('pl') ? pl : en;
+  const dev = (id, name, model, via = null) => { serverReg.devices[id] = {id, name, name_by_user: null, model, area_id: null, via_device_id: via}; };
+  const ent = (id, device, platform, translation_key, state, name, attributes = {}) => {
+    serverReg.entities[id] = {entity_id: id, device_id: device, platform, translation_key, entity_category: 'diagnostic', hidden: false, area_id: null};
+    serverStates[id] = {entity_id: id, state: String(state), last_changed: iso(now - 9e5), last_updated: iso(now - 9e5), attributes: {friendly_name: `${serverReg.devices[device].name} ${name}`, ...attributes}};
+  };
+  const pct = {unit_of_measurement: '%', state_class: 'measurement'}, gib = {unit_of_measurement: 'GiB', device_class: 'data_size'}, deg = {unit_of_measurement: '°C', device_class: 'temperature'};
+  const node = (id, name, {on = true, cpu, ram, disk, temp, days, guests = [], stores = []}) => {
+    const P = 'proxmoxve_custom', s = `sensor.${id}`, off = v => on ? v : 'unavailable';
+    dev(id, name, 'Demo CPU');
+    ent(`${s}_status`, id, P, 'node_status', on ? 'online' : 'offline', 'Status');
+    ent(`${s}_cpu`, id, P, 'cpu_used', off(cpu), 'CPU used', pct);
+    ent(`${s}_ram`, id, P, 'memory_used_perc', off(ram), 'Memory used percentage', pct);
+    ent(`${s}_ram_used`, id, P, 'memory_used', off((ram * .32).toFixed(1)), 'Memory used', gib);
+    ent(`${s}_ram_total`, id, P, 'memory_total', off(32), 'Memory total', gib);
+    ent(`${s}_disk`, id, P, 'disk_used_perc', off(disk), 'Disk used percentage', pct);
+    ent(`${s}_temp`, id, P, null, off(temp), L('Procesor', 'Processor'), deg);
+    ent(`${s}_boot`, id, P, 'uptime', off(iso(now - days * D - 4 * H)), 'Last boot', {device_class: 'timestamp'});
+    ent(`${s}_vms`, id, P, 'qemu_on', off(guests.filter(g => g[2] && !g[3]).length), 'Virtual machines running');
+    ent(`${s}_lxc`, id, P, 'lxc_on', off(guests.filter(g => g[2] && g[3]).length), 'Containers running');
+    for (const [key, label, used] of stores) { dev(`${id}_${key}`, label, 'Storage', id); ent(`sensor.${id}_${key}_used`, `${id}_${key}`, P, 'disk_used_perc', used, 'Disk used percentage', pct); }
+    if (on) { dev(`${id}_ssd`, 'SSD Demo 1 TB', 'SSD', id); ent(`sensor.${id}_ssd_temp`, `${id}_ssd`, P, 'temperature', temp - 9, 'Temperature', deg); }
+    for (const [key, label, run, lxc, c, r] of guests) {
+      const g = `${id}_${key}`;
+      dev(g, label, lxc ? 'LXC' : 'QEMU', id);
+      ent(`binary_sensor.${g}_status`, g, P, 'status', run ? 'on' : 'off', 'Status', {device_class: 'running'});
+      ent(`sensor.${g}_cpu`, g, P, 'cpu_used', run ? c : 0, 'CPU used', pct);
+      ent(`sensor.${g}_ram`, g, P, 'memory_used_perc', run ? r : 0, 'Memory used percentage', pct);
+    }
+  };
+  node('serwer', L('Serwer w szafie', 'Rack server'), {cpu: 23.4, ram: 61.2, disk: 47.8, temp: 52, days: 18, stores: [['kopie', L('Kopie zapasowe', 'Backups'), 91.6], ['dane', L('Dane', 'Data'), 64.1]],
+    guests: [['ha', 'Home Assistant', true, false, 6.2, 48], ['pliki', L('Pliki', 'Files'), true, false, 3.1, 37], ['test', 'Test', false, false, 0, 0], ['media', 'Media', true, true, 11.8, 55], ['dns', 'DNS', true, true, .4, 12]]});
+  if (q.get('server') === '2') {
+    dev('nas', 'NAS', 'Glances');
+    ent('sensor.nas_cpu', 'nas', 'glances', 'cpu_usage', 9, 'CPU usage', pct); ent('sensor.nas_ram', 'nas', 'glances', 'memory_usage', 38, 'Memory usage', pct);
+    ent('sensor.nas_disk', 'nas', 'glances', 'disk_usage', 72, '/data disk usage', pct); ent('sensor.nas_uptime', 'nas', 'glances', 'uptime', iso(now - 5.4 * H), 'Uptime', {device_class: 'timestamp'});
+    node('zapas', L('Serwer zapasowy', 'Spare server'), {on: false, cpu: 0, ram: 0, disk: 0, temp: 0, days: 0});
+  }
+}
+hass = {states: {}, entities: serverReg.entities, devices: serverReg.devices, areas: {}, user: {name: 'Ania', is_admin: true}, connected: true,
   config: {time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone, unit_system: {temperature: '°C'}, version: 'demo'},
   callWS: async msg => {
+    if (account && msg.type === 'frontend/get_user_data') return {value: account.get()};
+    if (account && msg.type === 'frontend/set_user_data') { account.set(msg.value); return {}; }
     if (msg.type === 'energy/get_prefs') return {device_consumption: [], energy_sources: [
       {type: 'grid', stat_energy_from: 'sensor.prad_dzis', stat_energy_to: 'sensor.oddane_dzis', stat_rate: 'sensor.siec_moc', cost_adjustment_day: 0},
       {type: 'solar', stat_energy_from: 'sensor.pv_dzis', stat_rate: 'sensor.pv_moc'},
       {type: 'battery', stat_energy_from: 'sensor.magazyn_oddane', stat_energy_to: 'sensor.magazyn_przyjete', stat_rate: 'sensor.magazyn_moc', stat_soc: 'sensor.magazyn_soc', capacity: 10}]};
     if (msg.type === 'recorder/statistic_during_period') return {change: {'sensor.prad_dzis': 4.1, 'sensor.oddane_dzis': 3.2, 'sensor.pv_dzis': 11.6, 'sensor.magazyn_oddane': 2.3, 'sensor.magazyn_przyjete': 4.0}[msg.statistic_id] ?? null};
+    // hourly statistics for the History and statistics tile: a room warmer in the evening, more energy used at breakfast and in the evening
+    if (msg.type === 'recorder/statistics_during_period') {
+      const id = msg.statistic_ids[0], from = +new Date(msg.start_time), own = Number(hass.states[id]?.state) || 0;
+      return {[id]: Array.from({length: Math.round((new Date(msg.end_time) - from) / 36e5)}, (_, i) => { const start = from + i * 36e5, h = new Date(start).getHours(), day = Math.floor(start / 864e5);
+        return {start, mean: own * (1 + .05 * Math.sin((h - 13) / 24 * 2 * Math.PI) + .02 * Math.sin(day * 1.7)), change: (.18 + (h > 5 && h < 9 ? .35 : 0) + (h > 16 && h < 23 ? .55 : 0)) * (1 + .25 * Math.sin(day * 2.1))}; })};
+    }
     if (msg.type !== 'history/history_during_period') return {};
     if (msg.entity_ids?.[0] === 'sensor.team_tracker_northfield') return {'sensor.team_tracker_northfield': window.fbHistory};
     // przykładowa historia poboru mocy z ostatnich 3 godzin (wykres na kafelku Energia)
@@ -397,8 +499,9 @@ hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', i
     return {[msg.entity_ids[0]]: pts};
   },
   callApi: async (method, path) => { const id = String(path).match(/^calendars\/([^?]+)/)?.[1]; return id ? (data.cal[id] || []) : []; },
-  connection: {subscribeMessage: async (cb, msg) => { setTimeout(() => cb(msg.type === 'frontend/subscribe_user_data' ? {value: q.has('own_tab') ? ownTabPrefs() : q.has('chips') ? chipPrefs : q.has('ptz') ? ptzPrefs : undefined} : msg.type === 'persistent_notification/subscribe' ? {type:'current', notifications:{demo:{notification_id:'demo', ...data.notice, created_at:new Date(Date.now() - 5 * 6e4).toISOString()}}} : {forecast: msg.forecast_type === 'hourly' ? data.hourly : data.daily}), 30); return () => {}; }},
+  connection: {subscribeMessage: async (cb, msg) => { setTimeout(() => cb(msg.type === 'frontend/subscribe_user_data' ? {value: account ? account.get() : q.has('own_tab') ? ownTabPrefs() : q.has('chips') ? chipPrefs : q.has('lights') ? {v: 1, ui: {lights_window: true}} : q.has('ptz') ? ptzPrefs : q.has('history') ? historyPrefs : q.has('kids') ? {v: 1, ui: {kids_on: true}} : undefined} : msg.type === 'persistent_notification/subscribe' ? {type:'current', notifications:{demo:{notification_id:'demo', ...data.notice, created_at:new Date(Date.now() - 5 * 6e4).toISOString()}}} : {forecast: msg.forecast_type === 'hourly' ? data.hourly : data.daily}), 30); return () => {}; }},
   callService: async (domain, service, data = {}) => {
+    if (domain === 'taskmate') return kidsDemo(service, data);
     const c = {};
     for (const id of ids(data.entity_id)) {
       const cur = hass.states[id]; if (!cur || domain === 'script') continue;

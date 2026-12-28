@@ -72,7 +72,7 @@ test('Energia: odczyt domu ze źródeł HA działa z dotychczasowym diagramem fo
   ], {'sensor.grid_kwh':4,'sensor.pv_kwh':11}, {language:'en'});
   assert.match(plain, /Power now\s+3 kW/);
   assert.match(plain, /Electricity today · 15 kWh/);
-  assert.equal(nodes['#energy-flow'].hidden,false);
-  assert.match(html['#energy-flow'], /<svg/);
+  assert.match(html['#energy-hero-scene'], /<svg/,'the header draws the sources');
+  assert.equal(nodes['#energy-flow'].hidden,true,'the diagram with the same numbers stays hidden');
   assert.match(html['#energy-body'], /Solar/);
 });

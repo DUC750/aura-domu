@@ -82,8 +82,8 @@ test('tabela i terminarz z innej encji; bez nich podpowiedź', () => {
   assert.equal((body.match(/class="fb-row(?: me)?"/g) || []).length, 3);
   assert.match(body, /fb-row head/);
   assert.match(body, /fb-row me/);
-  assert.match(body, /Kingsbridge<\/span><span class="fb-where" title="u siebie"/);
-  assert.match(body, /Ashford<\/span><span class="fb-where" title="na wyjeździe"/);
+  assert.match(body, /Kingsbridge<\/span><span class="fb-where" title="u siebie" role="img" aria-label="u siebie"/);
+  assert.match(body, /Ashford<\/span><span class="fb-where" title="na wyjeździe" role="img" aria-label="na wyjeździe"/);
   assert.match(body, /Kolejny mecz/);
   assert.doesNotMatch(body.replace(/src="data:[^"]*"/g,''), /Old/);
   const bare = card([team('PRE')]);
@@ -117,6 +117,45 @@ test('herby: domyślnie tarcze Aury; logo z integracji tylko po wybraniu w Ustaw
   assert.match(html['#football-body'], /<img class="fb-logo" src="https:\/\/a\.espncdn\.com/);
 });
 
+test('tabela: logo z integracji w wierszach, gdy włączone herby z integracji (#438)', () => {
+  const logo = n => `https://a.espncdn.com/i/teamlogos/soccer/500/${n}.png`;
+  const tableOf = body => {
+    const start = body.indexOf('class="fb-table"');
+    assert.ok(start >= 0, 'standings table missing');
+    const end = body.indexOf('</article>', start);
+    return body.slice(start, end < 0 ? body.length : end);
+  };
+  const soccer = {id:'sensor.soccer_live_eng_1_standings', state:'Standings', attrs:{league_name:'Premier League', standings_groups:[{name:'2026-27', standings:[
+    {rank:1, team_name:'Harbour City', team_logo:logo(2), points:'31', games_played:'14'},
+    {rank:2, team_name:'Northfield', team_logo:logo(1), points:'27', games_played:'14'},
+    {rank:3, team_name:'Tottenham Hotspur', team_logo:'N/A', points:'25', games_played:'14'},
+    {rank:4, team_name:'Leeds', team_logo:logo(4), points:'20', games_played:'14'}]}]}};
+  const {c, html, storage} = card([team('PRE', {team_logo:logo(1), opponent_name:'Harbour City', opponent_logo:logo(2)}), soccer]);
+  c.renderFootball();
+  assert.doesNotMatch(tableOf(html['#football-body']), /class="fb-logo"/);
+  assert.match(tableOf(html['#football-body']), /class="fb-shield"[^>]*width="26"/);
+  storage.set('aura-domu:football', JSON.stringify({crest:'logo'}));
+  c.renderFootball();
+  const table = tableOf(html['#football-body']);
+  assert.match(table, /class="fb-logo" src="https:\/\/a\.espncdn\.com\/i\/teamlogos\/soccer\/500\/2\.png"[^>]*width="26"/);
+  assert.match(table, /class="fb-logo" src="https:\/\/a\.espncdn\.com\/i\/teamlogos\/soccer\/500\/1\.png"[^>]*width="26"/);
+  assert.match(table, /Tottenham Hotspur/);
+  assert.match(table, /class="fb-shield"[^>]*width="26"/);
+  assert.doesNotMatch(table, /src="N\/A"/);
+
+  const hub = {id:'sensor.football_hub_standings', state:'3', attrs:{table:[
+    {rank:1, team:'Harbour City', logo:logo(2), played:14, points:31},
+    {rank:2, team:'Northfield', logo:logo(1), played:14, points:27},
+    {rank:3, team:'Leeds United', team:{name:'Leeds United', logos:[{href:logo(4)}]}, played:14, points:20}]}};
+  const hubCard = card([team('PRE', {team_logo:logo(1), opponent_logo:logo(2)}), hub]);
+  hubCard.storage.set('aura-domu:football', JSON.stringify({crest:'logo'}));
+  hubCard.c.renderFootball();
+  const hubTable = tableOf(hubCard.html['#football-body']);
+  assert.match(hubTable, /class="fb-logo" src="https:\/\/a\.espncdn\.com\/i\/teamlogos\/soccer\/500\/2\.png"/);
+  assert.match(hubTable, /class="fb-logo" src="https:\/\/a\.espncdn\.com\/i\/teamlogos\/soccer\/500\/1\.png"/);
+  assert.match(hubTable, /class="fb-logo" src="https:\/\/a\.espncdn\.com\/i\/teamlogos\/soccer\/500\/4\.png"/);
+});
+
 test('Soccer Live tej samej drużyny: terminarz z `upcoming_matches` (data DD-MM-YYYY HH:MM) i wyniki z `previous_matches`', () => {
   const d = n => { const t = new Date(Date.now() + n * 864e5); const p = v => String(v).padStart(2, '0'); return `${p(t.getDate())}-${p(t.getMonth() + 1)}-${t.getFullYear()} 17:30`; };
   const sl = {id:'sensor.soccer_live_ncl_next_match', state:'Next', attrs:{team_name:'Northfield',
@@ -144,4 +183,15 @@ test('Soccer Live: tabela z `standings_groups`, skróty z meczów, kolejka = roz
   assert.match(body, /fb-row me"><span class="n">2<\/span>/);
   assert.match(body, />TOT<\/text>/);
   assert.match(html['#football-pills'], /Kolejka 15/);
+});
+
+test('tabela: gdy logo się nie wczyta, w jego miejscu zostaje tarcza Aury', () => {
+  const table = {id:'sensor.standings', state:'2', attrs:{table:[
+    {rank:1, team:'Harbour City', logo:'/local/missing.png', played:14, points:31}, {rank:2, team:'Northfield', played:14, points:27}]}};
+  const {c, html, storage} = card([team('PRE'), table]);
+  storage.set('aura-domu:football', JSON.stringify({crest:'logo'}));
+  c.renderFootball();
+  // the picture removes itself on an error: the shield next to it shows then, and the row keeps its columns
+  const cells = [...html['#football-body'].matchAll(/<span class="cr">(.*?)<\/span><span class="nm">/gs)].map(m => [m[1].includes('src="/local/missing.png"'), m[1].includes('fb-shield')]);
+  assert.deepEqual(cells, [[true, true], [false, true]]);
 });

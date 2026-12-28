@@ -9,7 +9,7 @@ import {languages} from '../scripts/i18n.mjs';
 const dist = new URL('../dist/',import.meta.url);
 const manifest = JSON.parse(readFileSync(new URL('languages.json',dist),'utf8'));
 
-function start(language,{storage,missing = false,invalid = false} = {}) {
+function start(language,{storage,missing = false,invalid = false,setup = ''} = {}) {
   const calls = [];
   const harness = loadCard({storage, fetchLanguage:async (url,options)=>{
     calls.push({url: String(url),integrity:options.integrity});
@@ -17,6 +17,7 @@ function start(language,{storage,missing = false,invalid = false} = {}) {
     const bytes = readFileSync(new URL('i18n/'+url.pathname.split('/').pop(),dist));
     return new Response(invalid ? '{}' : bytes);
   }});
+  if (setup) harness.run(setup);
   const card = new harness.AuraDomu();
   card._hass = {...makeHass({}),user:{id:'language-test'},locale:{language}};
   card.queue = () => {};
@@ -55,6 +56,57 @@ test('missing or invalid language assets leave English active', async () => {
     assert.equal(calls.length,1);
     assert.match(card.renderLanguageSettings(),/Aura is using English/);
   }
+});
+
+// #434: the page was open during an update, so its language file is gone
+function otherVersion(change = ()=>{}) {
+  const lang = JSON.parse(readFileSync(new URL('i18n/'+manifest.find(entry=>entry.code === 'de').filename,dist)));
+  change(lang);
+  const text = JSON.stringify(lang);
+  return createHash('sha256').update(text).digest('hex')+'\n'+text;
+}
+
+test('a missing language file falls back to the copy stored by another version', async () => {
+  const stored = otherVersion(lang=>{ lang.strings['Język'] = 'Sprache (0.19)'; });
+  const {card,calls,storage} = start('de',{storage:new Map([['aura-domu:language:de',stored]]),missing:true});
+  await card.languageTask;
+  assert.equal(calls.length,1);
+  assert.equal(card.lang,'de');
+  assert.equal(card.languageError,'');
+  const settings = card.renderLanguageSettings();
+  assert.match(settings,/Sprache \(0\.19\)/);
+  assert(Array.from(card.pickOptions('lang').options,([code])=>code).includes('de'));
+  assert.equal(storage.get('aura-domu:language:de'),stored);
+  // the file of this version is not installed, and the next start asks for it again
+  assert(!storage.has('aura-domu:language-installed:de'));
+  const next = start('de',{storage});
+  await next.card.languageTask;
+  assert.equal(next.calls.length,1);
+  assert.doesNotMatch(next.card.renderLanguageSettings(),/Sprache \(0\.19\)/);
+});
+
+test('texts missing in the copy of another version appear in English', async () => {
+  const stored = otherVersion(lang=>{ delete lang.strings['Język']; });
+  const {card} = start('de',{storage:new Map([['aura-domu:language:de',stored]]),missing:true});
+  await card.languageTask;
+  assert.equal(card.lang,'de');
+  assert.match(card.renderLanguageSettings(),/set-label">Language</);
+});
+
+test('a damaged copy of another version is not used', async () => {
+  const stored = otherVersion().replace('Deutsch','Deutsch ');
+  const {card} = start('de',{storage:new Map([['aura-domu:language:de',stored]]),missing:true});
+  await card.languageTask;
+  assert.equal(card.lang,'en');
+  assert.equal(card.languageError,'Deutsch');
+});
+
+test('installing a language still reports a failed download when another version is stored', async () => {
+  const {card,storage} = start('en',{storage:new Map([['aura-domu:language:de',otherVersion()]]),missing:true});
+  await card.manageLanguage('language-install','de');
+  assert.equal(card.languageError,'Deutsch');
+  assert.equal(card.lang,'en');
+  assert(!storage.has('aura-domu:language-installed:de'));
 });
 
 test('the language picker lists only installed languages after Automatic', async () => {
@@ -120,5 +172,15 @@ test('catalog lists all built-in and external languages with matching content ha
     assert.equal(entry.checksum,createHash('sha256').update(bytes).digest('hex'));
     assert.equal(entry.name,JSON.parse(bytes).name);
     assert(entry.filename.includes(entry.checksum.slice(0,16)));
+  }
+});
+
+test('a language file loads in older browsers without AbortSignal.timeout', async () => {
+  for (const setup of ['AbortSignal = {}','AbortSignal = undefined']) {
+    const {card,calls} = start('de',{setup});
+    await card.languageTask;
+    assert.equal(calls.length,1);
+    assert.equal(card.lang,'de');
+    assert.equal(card.languageError,'');
   }
 });

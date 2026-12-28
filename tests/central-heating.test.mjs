@@ -117,3 +117,22 @@ test('#159: spóźniona historia wyłączonego źródła nie zmienia czasu pracy
   await pending;
   assert.equal(c.heatRunMs, 0);
 });
+
+test('Home: a hidden thermostat does not report that rooms ask for heat', () => {
+  const c = setup([main, standalone]);
+  const brief = () => { const m = c.getModel(); c.overview(m.rows, m.rooms); return c.snapshot.brief; };
+  assert.match(brief(), /proszą o ciepło/);
+  c.editEntity(standalone.id, o=>{ o.hidden = true; });
+  clearTimeout(c.prefsTimer);
+  assert.equal(c.row(standalone.id).hidden, true);
+  assert.doesNotMatch(brief(), /Ogrzewanie pracuje|proszą o ciepło/);
+});
+
+test('Home: a hidden main thermostat set in YAML still reports heating', () => {
+  const c = setup([{...main, attrs:{...main.attrs, hvac_action:'heating'}}], {climate_entity:main.id});
+  c.editEntity(main.id, o=>{ o.hidden = true; });
+  clearTimeout(c.prefsTimer);
+  const m = c.getModel();
+  c.overview(m.rows, m.rooms);
+  assert.match(c.snapshot.brief, /Ogrzewanie pracuje/);
+});

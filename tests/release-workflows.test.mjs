@@ -30,3 +30,10 @@ test('one-line workflow values hold no ": " or " #" that breaks or cuts the YAML
     for (const [, key, value] of read(file).matchAll(/^ *(?:- )?(run|name|if): (?![|>'"])(.+)$/gm)) assert.doesNotMatch(value, /:(\s|$)| #/, `${file}: ${key}: ${value}`);
   }
 });
+
+test('Validate: the click test runs on every screen size, on a fresh build, with an exact playwright-core', () => {
+  const job = read('validate.yml').split('\n  clicks:\n')[1] || '';
+  assert.match(job, /screen: \[phone, tablet, desktop\]/);
+  assert.match(job, /npm install [^\n]*playwright-core@\d+\.\d+\.\d+\n/);
+  assert.ok(job.indexOf('node scripts/build.mjs') > 0 && job.indexOf('node scripts/build.mjs') < job.indexOf('node scripts/check-clicks.mjs'));
+});

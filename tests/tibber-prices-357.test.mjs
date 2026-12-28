@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import {cardWith} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
-test('#357: tibber_prices outlook_hours zasila wykres i statystyki, a el_level/el_trend/el_outlook pokazują się na kafelku Cena prądu', () => {
-  const now = new Date();
+test('#357: tibber_prices outlook_hours zasila wykres i statystyki, a el_level/el_trend/el_outlook pokazują się na kafelku Cena prądu', t => {
+  const now = new Date('2026-03-29T01:30:00Z');
+  t.mock.method(Date,'now',()=>now.getTime());
   const h0 = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 0, 0, 0));
   const outlook_hours = [0, 1, 2, 3].map(i => {
     const start = new Date(h0.getTime() + i * 3600e3).toISOString();
@@ -48,6 +49,7 @@ test('#357: tibber_prices outlook_hours zasila wykres i statystyki, a el_level/e
     ],
   });
 
+  hass.config = {...hass.config, time_zone:'UTC'};
   const c = cardWith(hass, {
     energy_page: {
       el_price: 'sensor.home_current_electricity_price',
