@@ -66,7 +66,7 @@ test('every part that moves is on its sheet; F1 has no motion', () => {
   const {SCENE_MOVE, SCENE_LIVE, sceneLive} = Function(`const headerImage = f => f, SCENE_IMG = new Proxy({}, {get:() => 'x.webp'}), SCENE_IMG_DARK = SCENE_IMG;${src.slice(from, to)};return {SCENE_MOVE, SCENE_LIVE, sceneLive}`)();
   assert.deepEqual(Object.keys(SCENE_LIVE).sort(), Object.keys(SCENE_MOVE).sort());
   assert.ok(!('f1' in SCENE_LIVE));
-  const all = ['fan', 'cool', 'clock', 'bell', 'road', 'any', 'b1', 'b2', 'b3'];
+  const all = ['fan', 'cool', 'clock', 'bell', 'road', 'flow', 'mid', 'any', 'b1', 'b2', 'b3'];
   for (const key of Object.keys(SCENE_LIVE)) for (const theme of ['light', 'dark']) {
     const html = sceneLive(key, theme, all), [w, h] = SCENE_MOVE[key].sheet;
     assert.doesNotMatch(html, /NaN|undefined/);
@@ -90,4 +90,33 @@ test('Security moves only when an alarm is armed or the home has a protection mo
   assert.deepEqual(guard('Away'), ['armed']); assert.deepEqual(guard('Disarmed'), []); assert.deepEqual(guard('unavailable'), []);
   const alarm = state => run({alarm:'alarm_control_panel.home'}, [{id:'alarm_control_panel.home', state, attrs:{}}]);
   assert.deepEqual(alarm('armed_away'), ['armed']); assert.deepEqual(alarm('disarmed'), []); assert.deepEqual(alarm('unavailable'), []);
+});
+
+test('Energy: the plain picture moves while the home takes power, not at 0 W, without a reading or beside the live picture', () => {
+  const run = (state, more = [], config = {}) => moves(c => { const nodes = {}; c.energyPrefs = {energy_sources:[{type:'grid', stat_energy_from:'sensor.grid_energy'}], device_consumption:[]}; c.fillDiagram = () => {}; c.$ = selector => nodes[selector] ??= {}; c.renderEnergy(c.getModel().rows); },
+    [{id:'sensor.demand', state, attrs:{unit_of_measurement:'W', device_class:'power'}}, ...more], {energy_page:{power:'sensor.demand', ...config.page}, ...config}).energy;
+  assert.deepEqual(run('520'), ['flow', 'slow']);
+  assert.deepEqual(run('1500'), ['flow', 'mid']);
+  assert.deepEqual(run('3000'), ['flow', 'fast']);
+  for (const state of ['0', '-300', 'unavailable', 'unknown']) assert.deepEqual(run(state), [], state);
+  const plug = [{id:'sensor.heater', state:'200', attrs:{unit_of_measurement:'W', device_class:'power', friendly_name:'Heater'}}];
+  assert.deepEqual(run('520', plug, {page:{flow_devices:['sensor.heater']}}), [], 'the live picture has its own motion');
+});
+
+test('Energy: with solar or a battery only power taken from the grid moves; the pace has a margin', () => {
+  const c = cardWith(makeHass({language:'en', entities:[]}), {}), now = grid => ({home:500, grid, src:{solar:[{}], battery:[]}});
+  assert.deepEqual([...c.gridFlow(null, now(0))], []);
+  assert.deepEqual([...c.gridFlow(null, now(-900))], []);
+  assert.deepEqual([...c.gridFlow(null, now(null))], []);
+  const pace = [990, 1010, 950, 840].map(w => c.gridFlow(null, now(w))[1]);
+  assert.deepEqual(pace, ['slow', 'mid', 'mid', 'slow']);
+});
+
+test('Energy: no file of its own, the picture of the tab is enough', () => {
+  const {AuraDomu, run} = loadCard(), c = new AuraDomu();
+  run('var files = []; var Image = class { set src(v) { files.push(v); this.onload(); } };');
+  c.queue = () => {}; c.animMode = () => 'idle'; c.pageHeroSize = () => 'large';
+  assert.match(c.liveHTML('energy', ['flow', 'slow']), /data-live="energy (light|dark) flow slow"/);
+  assert.equal(run('files.length'), 1);
+  assert.ok(!run('files[0]').includes('undefined'));
 });

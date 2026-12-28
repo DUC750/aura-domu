@@ -1674,7 +1674,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 @keyframes mv-needle{0%,100%{transform:rotate(-16deg)}35%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}}@keyframes mv-pan{0%,12%,100%{transform:rotate(-2deg)}45%,62%{transform:rotate(2.4deg)}}
 @keyframes mv-ring{0%,46%,100%{transform:none}4%{transform:rotate(9deg)}9%{transform:rotate(-8deg)}14%{transform:rotate(7deg)}19%{transform:rotate(-6deg)}25%{transform:rotate(4deg)}32%{transform:rotate(-2deg)}}@keyframes mv-ringo{0%,46%,100%{opacity:.2}6%,28%{opacity:1}}
 @keyframes mv-flip{0%,82%{transform:none}94%,100%{transform:rotate(180deg)}}@keyframes mv-hop{0%,58%,100%{transform:none}64%{transform:translateY(-9px) rotate(-3deg)}70%{transform:none}76%{transform:translateY(-6px) rotate(3deg)}82%{transform:none}}
-@keyframes mv-flag{0%,100%{transform:skewY(-5deg)}50%{transform:skewY(7deg) scaleX(.95)}}@keyframes mv-glint{0%,62%{opacity:1;transform:translateX(-330px)}92%,100%{opacity:1;transform:translateX(330px)}}@keyframes mv-trip{0%{opacity:1;stroke-dashoffset:0}85%{opacity:1;stroke-dashoffset:-100}92%,100%{opacity:0;stroke-dashoffset:-100}}
+@keyframes mv-flag{0%,100%{transform:skewY(-5deg)}50%{transform:skewY(7deg) scaleX(.95)}}@keyframes mv-glint{0%,62%{opacity:1;transform:translateX(-330px)}92%,100%{opacity:1;transform:translateX(330px)}}@keyframes mv-flow{0%{opacity:0;stroke-dashoffset:0}12%,85%{opacity:1}100%{opacity:0;stroke-dashoffset:-100}}@keyframes mv-led{0%{opacity:1}45%{opacity:.12}}@keyframes mv-trip{0%{opacity:1;stroke-dashoffset:0}85%{opacity:1;stroke-dashoffset:-100}92%,100%{opacity:0;stroke-dashoffset:-100}}
 .cv-scene .mv-run{display:none}.aura:not([data-still],[data-anim-off]) #covers[data-motion] .cv-scene .mv-run{display:block}.aura:not([data-still],[data-anim-off]) #covers[data-motion] .cv-scene .mv-rest{display:none}
 #covers[data-motion] .cv-scene .mv{animation:mv-lift 14s ease-in-out -5s infinite}#covers[data-motion=closing] .cv-scene .mv{animation-delay:-12s}
 @keyframes mv-lift{0%,36%{transform:none}50%,86%{transform:translateY(var(--lift-y)) skewY(var(--lift-k))}100%{transform:none}}
@@ -4777,6 +4777,8 @@ const heatLive = () => ['light','dark'].map(theme=>{
 // Moving parts of the header pictures: small cut-outs of the same picture (`-name` = the background behind a part, without it),
 // one file per tab with the light set on top and the dark one below. Loaded only when something really happens in the tab
 const SCENE_MOVE = {
+  // no cut-outs: only light dots over the wires, so there is no file of its own
+  energy:{light:[987,463],dark:[986,472],off:[-1,8.5],sheet:[0,0],tiles:{}},
   settings:{img:headerImage('header-89db56c4b6561b34.webp'),light:[914,421],dark:[915,421],off:[1,0],sheet:[260,535],tiles:{"-gear":[337,92,248,246,0,0],"gear":[342,97,238,236,0,250],"-toggle":[294,108,41,41,0,490],"toggle":[300,114,29,29,150,490],"-k1":[651,208,31,31,45,490],"k1":[657,214,19,19,183,490],"-k2":[672,187,31,31,80,490],"k2":[678,193,19,19,206,490],"-k3":[693,200,31,31,115,490],"k3":[699,206,19,19,229,490]}},
   media:{img:headerImage('header-81eef7cb68bb5e0d.webp'),light:[911,429],dark:[913,442],off:[1,12],sheet:[260,554],tiles:{"play":[536,29,54,54,59,346],"-r1":[524,12,23,89,0,0],"r1":[530,20,11,75,152,184],"-r2":[512,16,24,81,81,184],"r2":[518,22,12,69,201,184],"-r3":[499,14,25,85,221,93],"r3":[505,20,13,73,167,184],"-q1":[581,12,23,89,27,0],"q1":[587,18,11,77,137,184],"-q2":[592,16,24,81,109,184],"q2":[598,22,12,69,217,184],"-q3":[604,14,25,85,0,184],"q3":[610,20,13,71,184,184],"-bars":[591,102,119,62,40,273],"bar0":[598,107,8,52,174,346],"bar1":[605,107,7,52,186,346],"bar2":[611,107,8,52,197,346],"bar3":[617,107,8,52,209,346],"bar4":[624,107,7,52,221,346],"bar5":[630,107,8,52,232,346],"bar6":[637,107,7,52,244,346],"bar7":[643,107,7,52,0,409],"bar8":[649,107,8,52,11,409],"bar9":[656,107,7,52,23,409],"bar10":[662,107,7,52,34,409],"bar11":[668,107,8,52,45,409],"bar12":[675,107,8,52,57,409],"bar13":[681,107,8,52,69,409],"bar14":[687,107,8,52,81,409],"bar15":[694,107,7,52,93,409],"-tv":[286,115,217,87,0,93],"s1":[196,320,53,53,117,346],"s2":[201,276,45,45,0,465],"s3":[208,244,31,31,38,514],"s4":[550,289,38,38,160,465],"s5":[552,252,36,36,202,465],"s6":[558,227,25,25,108,514],"-n1":[232,23,46,59,163,273],"n1":[238,30,34,44,49,465],"-n2":[151,142,55,59,0,346],"n2":[157,148,43,46,193,409],"-n3":[603,166,35,52,104,409],"n3":[610,172,22,39,134,465],"-a1":[223,134,48,83,29,184],"a1":[229,140,36,69,0,273],"-a2":[699,138,43,42,87,465],"a2":[705,144,31,30,73,514],"-a3":[673,199,46,48,143,409],"a3":[679,205,34,36,0,514]}},
   rooms:{img:headerImage('header-26d679c09bf597c3.webp'),light:[911,472],dark:[914,473],off:[2,1],sheet:[260,60],tiles:{"plant":[118,301,55,56,0,0],"plant2":[746,202,45,48,59,0]}},
@@ -4793,6 +4795,14 @@ const mvWave = (part,delay,t = 1.65) => [part,`mv-wave ${t}s linear ${delay}s`];
 const mvBlades = [0,72,144,216,288].map(a=>`<path transform="rotate(${a})" d="M5-15C-2-28-14-44-10-56C-4-66 22-64 25-52C27-40 16-28 13-13Z"/>`).join('');
 const mvTvWave = (a,p) => Array.from({length:81},(_,i)=>`${i ? 'L' : 'M'}${i * 8} ${(163 + a * Math.sin(i / 80 * Math.PI * 8 + p) * (.7 + .3 * Math.sin(i / 80 * Math.PI * 4))).toFixed(1)}`).join('');
 const SCENE_LIVE = {
+  // power from the grid: along the wires to the meter and down to the home, faster when the home uses more
+  energy:m=>{
+    const t = m.on('fast') ? 1.6 : m.on('mid') ? 2.4 : 3.6;
+    m.add(mvGlow(727,153,64,'3s ease-in-out',.1,.4));
+    for (const [d,from] of [['M852 128Q826 145 768 145',[0,.5]],['M845 159Q822 176 768 176',[.25,.75]],['M742 222V374',[0,.33,.66]]]) for (const at of from) for (const look of ['stroke-width:12;stroke-opacity:.25','stroke-width:5.5'])
+      m.add(`<path class="mv mv-glow mv-trip" d="${d}" pathLength="100" stroke-dasharray="0 200" style="${look};animation:mv-flow ${t}s linear ${(-at * t).toFixed(2)}s infinite"/>`);
+    m.add(`<circle class="mv mv-glow" cx="722" cy="152.5" r="2.6" fill="#ff7a45" style="animation:mv-led ${t}s steps(1) infinite"/>`);
+  },
   settings:m=>{
     m.add(mvGlow(460.5,214.5,165,'7s ease-in-out',0,.35));
     m.mv('gear','mv-spin 48s linear',460.5,214.5);
@@ -13061,7 +13071,7 @@ class AuraDomu extends HTMLElement {
   // moving header picture: `tokens` = what happens now (nothing = the still picture). Its file loads first, so there is no empty moment
   liveHTML(key,tokens) {
     if (!tokens.length || typeof Image === 'undefined' || this.pageHeroSize(key) === 'hidden' || this.animMode() === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches) return '';
-    const url = SCENE_MOVE[key].img, ready = this.liveFiles ||= new Map();
+    const url = SCENE_MOVE[key].img || (this.theme === 'dark' ? SCENE_IMG_DARK : SCENE_IMG)[key], ready = this.liveFiles ||= new Map();
     if (!ready.has(url)) {
       ready.set(url,false);
       const file = new Image();
@@ -13071,7 +13081,7 @@ class AuraDomu extends HTMLElement {
     return ready.get(url) ? sceneLive(key,this.theme === 'dark' ? 'dark' : 'light',tokens) : '';
   }
   sceneMotion(key,...tokens) {
-    const box = this.$(`#${key} .page-scene`);
+    const box = this.$(`#${key} ${key === 'energy' ? '.energy-hero' : '.page-scene'}`);
     if (!box?.insertAdjacentHTML) return;
     const html = this.liveHTML(key,tokens.filter(Boolean)), now = box.querySelector(':scope > .scene-live'), next = /data-live="([^"]*)"/.exec(html)?.[1];
     if (now?.dataset.live !== next) { now?.remove(); if (html) box.insertAdjacentHTML('beforeend',html); }
@@ -16785,6 +16795,15 @@ class AuraDomu extends HTMLElement {
   // diagram pod nagłówkiem powtarza liczby z rysunku w nagłówku: bez wyboru widać go tylko przy małym albo ukrytym nagłówku.
   // Wybór z Ustawień (konto HA) ma pierwszeństwo przed YAML `energy_page.flow_diagram: true/false`
   flowDiagramOn() { const pick = [this.prefs().energy?.flow_diagram,this.config?.energy_page?.flow_diagram].find(v=>typeof v === 'boolean'); return pick ?? this.pageHeroSize('energy') !== 'large'; }
+  // the plain picture (no solar, battery, car or devices to draw): power comes from the grid. With solar or a battery, only when the grid really gives it.
+  // The pace changes with a margin, so a reading near the limit does not restart the motion
+  gridFlow(energy,now) {
+    const own = now?.src.solar.length || now?.src.battery.length, power = own ? now.grid : this.watts(energy?.id) ?? now?.home;
+    if (!(Math.round(power) > 0)) return [];
+    const was = this.gridPace || 0;
+    this.gridPace = [1000,2000].filter((w,i)=>power > w * (was > i ? .85 : 1)).length;
+    return ['flow',['slow','mid','fast'][this.gridPace]];
+  }
   // rysunek w nagłówku: te same źródła i te same liczby co na diagramie; bez diagramu zostaje obrazek zakładki
   energyHeader(now,labels) {
     const flows = {};
@@ -17208,6 +17227,7 @@ class AuraDomu extends HTMLElement {
     const showFlow = Boolean(diagram) && this.flowDiagramOn();
     this.$('#energy-flow').hidden = !showFlow;
     this.energyHeader(diagram && now,diagram?.labels);
+    this.sceneMotion('energy',...(diagram ? [] : this.gridFlow(energy,now)));
     if (showFlow) { this.setHTML('#energy-flow',diagram.html); this.fillDiagram(diagram.labels); }
   }
 
