@@ -1662,6 +1662,22 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .aura:not([data-still],[data-anim-off],[data-theme=dark]) :is(#heating,#climate)[data-warm]:not([data-hp]) .page-scene:not(:has(.scene-placeholder)) > .heat-live.scene-light,.aura[data-theme=dark]:not([data-still],[data-anim-off]) :is(#heating,#climate)[data-warm]:not([data-hp]) .page-scene:not(:has(.scene-placeholder)) > .heat-live.scene-dark{display:block}
 [data-warm=boiler] .hl-flame{animation:hl-flame 1.5s ease-in-out infinite}
 .hl-warm{animation:hl-warm 3.2s ease-in-out calc(var(--i) * -.7s) infinite}
+.scene-live{display:none;width:100%;height:auto;mix-blend-mode:multiply;pointer-events:none;--mv-fill:#fff;--mv-line:#3c4454}.scene-live.scene-dark{mix-blend-mode:screen;--mv-fill:#131a2b;--mv-line:#dfe6f5}
+.scene-live:not(:has(.scene-placeholder)){display:block}img.scene-img:not(.heat-art):has(~ .scene-live){display:none!important}
+.scene-live .mv-glow{opacity:0}.mv-line{fill:none;stroke:var(--mv-line);stroke-width:1.6;stroke-linecap:round}.mv-line :is(circle,.mv-blades path),.mv-blades{fill:var(--mv-fill);stroke-width:2}.mv-in{stroke:var(--mv-fill)}.mv-second,.mv-trip{stroke:#ff7a45;stroke-linecap:round;fill:none}.mv-trip{stroke-width:12}
+.aura:is([data-still],[data-anim-off]) .scene-live .mv{animation:none!important}.aura[data-still] .mv-hands .mv-second{display:none}
+@media(prefers-reduced-motion:reduce){.scene-live .mv,.cv-scene .mv{animation:none!important}}
+@keyframes mv-spin{to{transform:rotate(360deg)}}@keyframes mv-slide{to{transform:translateX(var(--x))}}@keyframes mv-shift{0%,100%{transform:none}50%{transform:translateY(var(--y))}}
+@keyframes mv-breathe{0%,100%{opacity:var(--a,0)}50%{opacity:var(--b,.6)}}@keyframes mv-wave{0%,70%,100%{opacity:.18}25%{opacity:1}}@keyframes mv-air{0%,100%{opacity:.35;transform:translateX(-3px)}50%{opacity:1;transform:translateX(4px)}}
+@keyframes mv-thump{0%,100%{transform:none}18%{transform:scale(1.07)}40%{transform:scale(1.01)}}@keyframes mv-float{0%,100%{transform:translateY(2px) rotate(-3deg)}50%{transform:translateY(-6px) rotate(5deg)}}
+@keyframes mv-eq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1.05)}}@keyframes mv-sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.8deg)}}@keyframes mv-toggle{0%,42%,100%{transform:none}50%,92%{transform:translateX(-28px)}}
+@keyframes mv-needle{0%,100%{transform:rotate(-16deg)}35%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}}@keyframes mv-pan{0%,12%,100%{transform:rotate(-2deg)}45%,62%{transform:rotate(2.4deg)}}
+@keyframes mv-ring{0%,46%,100%{transform:none}4%{transform:rotate(9deg)}9%{transform:rotate(-8deg)}14%{transform:rotate(7deg)}19%{transform:rotate(-6deg)}25%{transform:rotate(4deg)}32%{transform:rotate(-2deg)}}@keyframes mv-ringo{0%,46%,100%{opacity:.2}6%,28%{opacity:1}}
+@keyframes mv-flip{0%,82%{transform:none}94%,100%{transform:rotate(180deg)}}@keyframes mv-hop{0%,58%,100%{transform:none}64%{transform:translateY(-9px) rotate(-3deg)}70%{transform:none}76%{transform:translateY(-6px) rotate(3deg)}82%{transform:none}}
+@keyframes mv-flag{0%,100%{transform:skewY(-5deg)}50%{transform:skewY(7deg) scaleX(.95)}}@keyframes mv-glint{0%,62%{opacity:1;transform:translateX(-330px)}92%,100%{opacity:1;transform:translateX(330px)}}@keyframes mv-trip{0%{opacity:1;stroke-dashoffset:0}85%{opacity:1;stroke-dashoffset:-100}92%,100%{opacity:0;stroke-dashoffset:-100}}
+.cv-scene .mv-run{display:none}.aura:not([data-still],[data-anim-off]) #covers[data-motion] .cv-scene .mv-run{display:block}.aura:not([data-still],[data-anim-off]) #covers[data-motion] .cv-scene .mv-rest{display:none}
+#covers[data-motion] .cv-scene .mv{animation:mv-lift 14s ease-in-out -5s infinite}#covers[data-motion=closing] .cv-scene .mv{animation-delay:-12s}
+@keyframes mv-lift{0%,36%{transform:none}50%,86%{transform:translateY(var(--lift-y)) skewY(var(--lift-k))}100%{transform:none}}
 @keyframes hl-flame{0%,100%{transform:none}18%{transform:scale(1.05,1.12) skewX(-3deg)}36%{transform:scale(.97,1.03) skewX(2deg)}58%{transform:scale(1.04,1.15) skewX(3deg)}78%{transform:scale(1,1.05) skewX(-2deg)}}
 @keyframes hl-warm{0%,100%{transform:skewX(-3.5deg) scaleY(1)}50%{transform:skewX(3.5deg) scaleY(1.09)}}
 @keyframes flame{to{transform:scale(1.1,.86)}}
@@ -4700,15 +4716,23 @@ const coversScene = (() => {
   // a box on the wall: front, right side and (above eye level) the underside
   const box = (s1,s2,y1,y2,t) => wall('cv-fill',s1,s2,y1,y2,t) + face('cv-dark',[s2,y1],[s2,y1,t],[s2,y2,t],[s2,y2]) + (y1 > 1.35 ? face('cv-dark',[s1,y1],[s2,y1],[s2,y1,t],[s1,y1,t]) : '');
   const hill = (cls,s1,s2,f) => face(cls,...Array.from({length:15},(_,i)=>{ const s = s1 + (s2 - s1) * i / 14; return [s,f(s),-.1]; }),[s2,0,-.1],[s1,0,-.1]);
-  const windowArt = (id,s1,s2,closed,sun) => {
-    const a = s1 + .09, b = s2 - .09, low = .19, top = 2.2, end = top - (top - low) * closed, mid = (a + b) / 2 + .02, [gx,gy] = at([b + .045,1.1,.06]);
+  const blind = (a,b,end,top) => {
     let slats = '';
     for (let y = top - .075; y > end + .03; y -= .075) slats += line([a,y,.02],[b,y,.02]);
+    return `${wall('cv-fill',a,b,end,top,.02)}${path('cv-thin',slats)}${path('cv-faint',line([a + .2,top,.02],[a + .2,end,.02]) + line([b - .2,top,.02],[b - .2,end,.02]))}
+    ${box(a - .02,b + .02,end - .05,end + .01,.05)}`;
+  };
+  // the blind that goes up and down while a real one moves: a lift by the same height is a straight-line change across the picture
+  const lift = (id,a,b,low,top) => {
+    const end = top - (top - low) * .9, up = (top - low) * .78, [[x1,y1],[x2,y2]] = [a,b].map(s=>[at([s,end,.02])[0],at([s,end + up,.02])[1] - at([s,end,.02])[1]]), k = (y2 - y1) / (x2 - x1);
+    return `<g class="mv-run" clip-path="url(#cvh-w${id})"><g class="mv" style="--lift-y:${(y1 - k * x1).toFixed(2)}px;--lift-k:${(Math.atan(k) * 180 / Math.PI).toFixed(3)}deg">${blind(a,b,end,top)}</g></g>`;
+  };
+  const windowArt = (id,s1,s2,closed,sun) => {
+    const a = s1 + .09, b = s2 - .09, low = .19, top = 2.2, end = top - (top - low) * closed, mid = (a + b) / 2 + .02, [gx,gy] = at([b + .045,1.1,.06]);
     return `<clipPath id="cvh-w${id}"><path d="${line([a,low],[b,low],[b,top],[a,top])}Z"/></clipPath>${wall('cv-fill',s1,s2,.1,2.25)}
     <g clip-path="url(#cvh-w${id})">${wall('cv-glass',a,b,low,top)}${sun ? dot('cv-glow',[mid,.93,-.1],86) + dot('cv-hot',[mid,.93,-.1],21) : ''}${hill('cv-far',a - .2,b + .2,s=>.62 + .13 * Math.sin(s * 2.1 + .4))}${hill('cv-fill',a - .2,b + .2,s=>.42 + .09 * Math.sin(s * 1.7 + 2.4))}
     ${face('cv-fill',[a,low],[a,low,-.1],[a,top,-.1],[a,top])}${face('cv-fill',[a,low],[b,low],[b,low,-.1],[a,low,-.1])}${sun ? '' : path('cv-faint',line([a + .35,end - .25,-.1],[a + .55,end - .08,-.1]) + line([a + .35,end - .42,-.1],[a + .72,end - .1,-.1]))}</g>
-    ${wall('',a,b,low,top)}${wall('cv-fill',a,b,end,top,.02)}${path('cv-thin',slats)}${path('cv-faint',line([a + .2,top,.02],[a + .2,end,.02]) + line([b - .2,top,.02],[b - .2,end,.02]))}
-    ${box(a - .02,b + .02,end - .05,end + .01,.05)}${box(s1 - .03,s2 + .03,top,top + .2,.17)}${path('cv-thin',line([b + .045,top,.06],[b + .045,1.15,.06]))}<rect class="cv-hot cv-knob" x="${gx - 3}" y="${gy - 6}" width="6" height="14" rx="3"/>`;
+    ${wall('',a,b,low,top)}${sun ? `<g class="mv-rest">${blind(a,b,end,top)}</g>${lift(id,a,b,low,top)}` : blind(a,b,end,top)}${box(s1 - .03,s2 + .03,top,top + .2,.17)}${path('cv-thin',line([b + .045,top,.06],[b + .045,1.15,.06]))}<rect class="cv-hot cv-knob" x="${gx - 3}" y="${gy - 6}" width="6" height="14" rx="3"/>`;
   };
   const key = (s,y) => [s,y,.05], leaf = angle => `<g transform="rotate(${angle[0]} 0 -26) translate(0 -26)"><path class="cv-fill" d="M0 0C${-angle[1] * .3} ${-angle[1] * .3} ${-angle[1] * .3} ${-angle[1] * .7} 0 ${-angle[1]}C${angle[1] * .3} ${-angle[1] * .7} ${angle[1] * .3} ${-angle[1] * .3} 0 0Z"/><path class="cv-faint" d="M0 0V${-angle[1] * .75}"/></g>`;
   return `<svg class="wx-scene illustration cv-scene" viewBox="0 0 640 400" preserveAspectRatio="xMaxYMax meet" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -4750,6 +4774,91 @@ const heatLive = () => ['light','dark'].map(theme=>{
   const parts = [['flame',231,239,78,75],['warm',506,227,36,72],['warm',540,207,34,92],['warm',574,188,40,111],['warm',613,207,36,92],['warm',648,227,34,72]];
   return `<svg class="wx-scene illustration heat-live scene-${theme}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false"><defs><filter id="hl-soft-${theme}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5"/></filter>${parts.map(([,x,y,pw,ph],i)=>`<mask id="hl-${theme}-${i}" maskUnits="userSpaceOnUse" x="${x}" y="${y + dy}" width="${pw}" height="${ph}"><rect x="${x + 5}" y="${y + dy + 5}" width="${pw - 10}" height="${ph - 10}" rx="6" fill="#fff" filter="url(#hl-soft-${theme})"/></mask>`).join('')}</defs>${pic}${parts.map(([kind,x,y,pw,ph],i)=>`<g class="hl-${kind}" style="transform-origin:${x + pw / 2}px ${y + dy + ph - 9}px;--i:${i}"><g mask="url(#hl-${theme}-${i})">${pic}</g></g>`).join('')}</svg>`;
 }).join('');
+// Moving parts of the header pictures: small cut-outs of the same picture (`-name` = the background behind a part, without it),
+// one file per tab with the light set on top and the dark one below. Loaded only when something really happens in the tab
+const SCENE_MOVE = {
+  settings:{img:headerImage('header-89db56c4b6561b34.webp'),light:[914,421],dark:[915,421],off:[1,0],sheet:[260,535],tiles:{"-gear":[337,92,248,246,0,0],"gear":[342,97,238,236,0,250],"-toggle":[294,108,41,41,0,490],"toggle":[300,114,29,29,150,490],"-k1":[651,208,31,31,45,490],"k1":[657,214,19,19,183,490],"-k2":[672,187,31,31,80,490],"k2":[678,193,19,19,206,490],"-k3":[693,200,31,31,115,490],"k3":[699,206,19,19,229,490]}},
+  media:{img:headerImage('header-81eef7cb68bb5e0d.webp'),light:[911,429],dark:[913,442],off:[1,12],sheet:[260,554],tiles:{"play":[536,29,54,54,59,346],"-r1":[524,12,23,89,0,0],"r1":[530,20,11,75,152,184],"-r2":[512,16,24,81,81,184],"r2":[518,22,12,69,201,184],"-r3":[499,14,25,85,221,93],"r3":[505,20,13,73,167,184],"-q1":[581,12,23,89,27,0],"q1":[587,18,11,77,137,184],"-q2":[592,16,24,81,109,184],"q2":[598,22,12,69,217,184],"-q3":[604,14,25,85,0,184],"q3":[610,20,13,71,184,184],"-bars":[591,102,119,62,40,273],"bar0":[598,107,8,52,174,346],"bar1":[605,107,7,52,186,346],"bar2":[611,107,8,52,197,346],"bar3":[617,107,8,52,209,346],"bar4":[624,107,7,52,221,346],"bar5":[630,107,8,52,232,346],"bar6":[637,107,7,52,244,346],"bar7":[643,107,7,52,0,409],"bar8":[649,107,8,52,11,409],"bar9":[656,107,7,52,23,409],"bar10":[662,107,7,52,34,409],"bar11":[668,107,8,52,45,409],"bar12":[675,107,8,52,57,409],"bar13":[681,107,8,52,69,409],"bar14":[687,107,8,52,81,409],"bar15":[694,107,7,52,93,409],"-tv":[286,115,217,87,0,93],"s1":[196,320,53,53,117,346],"s2":[201,276,45,45,0,465],"s3":[208,244,31,31,38,514],"s4":[550,289,38,38,160,465],"s5":[552,252,36,36,202,465],"s6":[558,227,25,25,108,514],"-n1":[232,23,46,59,163,273],"n1":[238,30,34,44,49,465],"-n2":[151,142,55,59,0,346],"n2":[157,148,43,46,193,409],"-n3":[603,166,35,52,104,409],"n3":[610,172,22,39,134,465],"-a1":[223,134,48,83,29,184],"a1":[229,140,36,69,0,273],"-a2":[699,138,43,42,87,465],"a2":[705,144,31,30,73,514],"-a3":[673,199,46,48,143,409],"a3":[679,205,34,36,0,514]}},
+  rooms:{img:headerImage('header-26d679c09bf597c3.webp'),light:[911,472],dark:[914,473],off:[2,1],sheet:[260,60],tiles:{"plant":[118,301,55,56,0,0],"plant2":[746,202,45,48,59,0]}},
+  climate:{img:headerImage('header-5905f0c16879b6fc.webp'),light:[865,573],dark:[865,573],off:[0,0],sheet:[260,695],tiles:{"-rotor":[460,185,129,143,0,324],"-snow":[314,266,55,55,192,574],"snow":[321,272,41,43,38,642],"-drop1":[586,98,46,62,61,574],"drop1":[592,104,34,49,0,642],"-drop2":[615,88,33,43,83,642],"drop2":[621,94,20,31,120,642],"-needle":[680,151,69,76,71,471],"needle":[686,157,57,64,0,574],"-w1":[386,184,79,127,133,324],"w1":[392,206,67,99,0,471],"-air":[160,171,215,164,0,0],"air":[166,177,200,152,0,168],"-puff":[84,226,89,69,144,471],"puff":[90,232,77,57,111,574]}},
+  security:{img:headerImage('header-1d426f375e6a9ccd.webp'),light:[885,561],dark:[885,561],off:[1,0],sheet:[260,329],tiles:{"-cam":[558,7,188,142,0,0],"cam":[564,13,175,130,0,146],"led":[705,349,43,43,68,280],"-wifi":[695,305,64,45,0,280],"wifi":[701,311,51,33,152,280],"-wifi2":[265,55,45,48,179,146],"wifi2":[271,61,33,36,115,280]}},
+  calendar:{img:headerImage('header-f5095da6e47d5b04.webp'),light:[868,529],dark:[868,528],off:[0,0],sheet:[260,419],tiles:{"-hands":[546,129,141,144,0,0],"-bell":[668,44,101,109,102,148],"bell":[674,50,89,96,0,282],"-ba1":[671,27,57,45,171,282],"ba1":[677,33,45,33,0,382],"-ba2":[756,48,41,73,93,282],"ba2":[762,54,29,61,138,282],"-glass":[689,292,111,142,145,0],"glass":[695,298,98,130,0,148]}},
+  bins:{img:headerImage('header-635ba7fe5a1310d0.webp'),light:[918,567],dark:[918,566],off:[0,0],sheet:[260,1422],tiles:{"symbol":[417,57,165,165,0,1194],"-leaf1":[335,172,61,44,63,1363],"leaf1":[341,178,48,32,128,1363],"-leaf2":[356,203,71,69,169,1194],"leaf2":[362,210,59,55,0,1363],"-b1":[283,296,146,201,0,0],"b1":[289,302,134,189,0,615],"-b2":[427,296,146,201,0,205],"b2":[433,302,134,189,0,808],"-b3":[572,296,146,201,0,410],"b3":[578,302,134,189,0,1001]}},
+  persons:{img:headerImage('header-c0b725d496049816.webp'),light:[880,513],dark:[881,514],off:[1,1],sheet:[260,227],tiles:{"-pin":[481,65,115,154,0,0],"pin":[487,71,103,142,119,0],"-p1":[630,212,27,65,0,158],"p1":[636,218,15,53,110,158],"-p2":[615,208,27,71,226,0],"p2":[621,214,15,59,62,158],"-p3":[658,220,25,59,81,158],"p3":[664,226,13,47,148,158],"-p4":[671,222,27,62,31,158],"p4":[677,228,15,50,129,158],"dot":[645,235,24,24,165,158]}},
+  football:{img:headerImage('header-1e0d3d5e1853ecdd.webp'),light:[885,581],dark:[885,593],off:[0,12],sheet:[260,190],tiles:{"ball":[484,34,106,106,0,0],"-hand":[685,124,36,36,115,110],"-flag":[238,211,44,36,155,110],"flag":[244,217,30,24,206,156],"-bun1":[30,189,111,42,110,0],"bun1":[36,195,99,30,0,156],"-bun2":[746,189,111,42,0,110],"bun2":[752,195,99,30,103,156]}}
+};
+// [tab]: what moves for each state; m.mv(part,animation,x,y) moves a cut-out around the point x,y (its centre by default)
+const mvGlow = (x,y,r,anim,a,b) => `<circle class="mv mv-glow" cx="${x}" cy="${y}" r="${r}" fill="url(#mv-glow)" style="--a:${a};--b:${b};animation:mv-breathe ${anim} infinite"/>`;
+const mvWave = (part,delay,t = 1.65) => [part,`mv-wave ${t}s linear ${delay}s`];
+const mvBlades = [0,72,144,216,288].map(a=>`<path transform="rotate(${a})" d="M5-15C-2-28-14-44-10-56C-4-66 22-64 25-52C27-40 16-28 13-13Z"/>`).join('');
+const mvTvWave = (a,p) => Array.from({length:81},(_,i)=>`${i ? 'L' : 'M'}${i * 8} ${(163 + a * Math.sin(i / 80 * Math.PI * 8 + p) * (.7 + .3 * Math.sin(i / 80 * Math.PI * 4))).toFixed(1)}`).join('');
+const SCENE_LIVE = {
+  settings:m=>{
+    m.add(mvGlow(460.5,214.5,165,'7s ease-in-out',0,.35));
+    m.mv('gear','mv-spin 48s linear',460.5,214.5);
+    m.mv('toggle','mv-toggle 11s ease-in-out'); m.mv('k1','mv-shift 9s ease-in-out',0,0,'--y:-16px'); m.mv('k2','mv-shift 12s ease-in-out',0,0,'--y:20px'); m.mv('k3','mv-shift 7.5s ease-in-out',0,0,'--y:-13px');
+  },
+  media:m=>{
+    m.hole('tv'); m.hole('bars');
+    m.add(`<defs><clipPath id="mv-tv"><path d="M291 128L497 120V196H291Z"/></clipPath></defs><g clip-path="url(#mv-tv)" class="mv-line"><path class="mv" d="${mvTvWave(27,0)}" style="--x:-160px;animation:mv-slide 5s linear infinite"/><path class="mv" d="${mvTvWave(20,1.4)}" opacity=".5" style="--x:-160px;animation:mv-slide 7s linear infinite reverse"/></g>`);
+    m.mv('play','mv-thump 1.1s ease-out'); m.add(mvGlow(563,56,58,'1.1s ease-out',0,.4));
+    [['r1',0],['r2',.18],['r3',.36],['q1',0],['q2',.18],['q3',.36],['a1',.3],['a3',.1]].forEach(([p,d])=>m.mv(...mvWave(p,d))); m.mv(...mvWave('a2',0,3.3));
+    [.55,.55,1.1,.55,.55,1.1].forEach((t,i)=>m.mv(`s${i + 1}`,`mv-thump ${t}s ease-out`));
+    m.mv('n1','mv-float 3.4s ease-in-out'); m.mv('n2','mv-float 4.2s ease-in-out -1.5s'); m.mv('n3','mv-float 3s ease-in-out -.8s');
+    for (let i = 0; m.tiles[`bar${i}`]; i++) m.mv(`bar${i}`,`mv-eq ${(.55 + i * 7 % 5 * .13).toFixed(2)}s ease-in-out ${(-i * .21).toFixed(2)}s`,0,132.5);
+  },
+  rooms:m=>{
+    m.mv('plant','mv-sway 6s ease-in-out',145,336); m.mv('plant2','mv-sway 7s ease-in-out -2s',768,247);
+    m.add(mvGlow(378,196,112,'5s ease-in-out',0,.5) + mvGlow(252,118,52,'5s ease-in-out -.9s',0,.5)
+      + '<defs><linearGradient id="mv-cone" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff9a62" stop-opacity=".45"/><stop offset="1" stop-color="#ff9a62" stop-opacity="0"/></linearGradient></defs><path class="mv mv-glow" d="M508 138H577L622 252H463Z" fill="url(#mv-cone)" style="--a:0;--b:.75;animation:mv-breathe 5s ease-in-out -1.8s infinite"/>');
+  },
+  climate:m=>{
+    if (m.on('fan')) {
+      m.hole('rotor');
+      m.add(`<defs><clipPath id="mv-fan"><ellipse cx="524" cy="256" rx="57" ry="64"/></clipPath></defs><g clip-path="url(#mv-fan)"><g transform="translate(523 256) scale(.88 .98)" class="mv-line mv-blades"><g class="mv" style="transform-origin:0 0;animation:mv-spin .9s linear infinite">${mvBlades}</g><circle r="17"/></g></g>`);
+    }
+    if (m.on('cool')) {
+      m.mv('snow','mv-spin 14s linear'); m.mv('drop1','mv-shift 3.2s ease-in-out',0,0,'--y:6px'); m.mv('drop2','mv-shift 3.2s ease-in-out -1.1s',0,0,'--y:5px');
+      m.mv('needle','mv-needle 9s ease-in-out',705,200); m.mv('air','mv-air 2.8s ease-in-out',300,190); m.mv('puff','mv-air 3s ease-in-out -1s'); m.mv('w1','mv-air 2.2s ease-in-out -.5s');
+    }
+  },
+  security:m=>{
+    m.mv('cam','mv-pan 11s ease-in-out',696,123); m.mv('led','mv-wave 1.6s linear'); m.mv('wifi','mv-wave 2.4s linear'); m.mv('wifi2','mv-wave 2.4s linear 1.2s');
+    m.add(mvGlow(429,277,205,'5s ease-in-out',0,.28) + '<defs><clipPath id="mv-shield"><path d="M429 123C468 152 508 165 556 170C558 290 530 385 429 430C330 385 300 290 303 170C350 165 392 152 429 123Z"/></clipPath><linearGradient id="mv-glint"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g clip-path="url(#mv-shield)"><path class="mv mv-glow" d="M400 90H470L430 450H360Z" fill="url(#mv-glint)" style="--b:1;animation:mv-glint 8s ease-in-out infinite"/></g>');
+  },
+  calendar:m=>{
+    m.hole('hands');
+    m.add('<g transform="translate(611 199) scale(.93 1)" class="mv-line mv-hands"><g data-hand="h"><path d="M0 6V-46" stroke-width="9"/><path class="mv-in" d="M0 4V-45" stroke-width="5"/></g><g data-hand="m"><path d="M0 6V-76" stroke-width="7.5"/><path class="mv-in" d="M0 4V-75" stroke-width="3.5"/></g><g data-hand="s"><path class="mv mv-second" d="M0 16V-86" stroke-width="2.6" style="transform-origin:0 0;animation:mv-spin 60s linear infinite"/></g><circle r="8" stroke-width="2"/></g>');
+    m.mv('glass','mv-flip 12s ease-in-out',757,362);
+    if (m.on('bell')) { m.mv('bell','mv-ring 5s ease-in-out',740,54); m.mv('ba1','mv-ringo 5s linear'); m.mv('ba2','mv-ringo 5s linear'); }
+  },
+  bins:m=>{
+    m.mv('symbol','mv-spin 26s linear',499,139); m.mv('leaf1','mv-float 5s ease-in-out'); m.mv('leaf2','mv-float 6s ease-in-out -2s');
+    ['b1','b2','b3'].forEach((b,i)=>{ if (m.on(b)) m.mv(b,'mv-hop 4s ease-in-out',355 + i * 144.5,490); });
+  },
+  persons:m=>{
+    m.mv('pin','mv-shift 2.6s ease-in-out',0,0,'--y:-10px'); m.mv('dot','mv-thump 1.8s ease-out');
+    [['p1',0],['p2',.3],['p3',0],['p4',.3]].forEach(([p,d])=>m.mv(...mvWave(p,d,1.8)));
+    // a dot on the dashed line, from the place to the home: a round dash moved along the line
+    m.add('<path class="mv mv-glow mv-trip" d="M547 408C515 364 455 372 410 396C350 416 300 408 300 359" pathLength="100" stroke-dasharray="0 200" style="--b:1;animation:mv-trip 6s ease-in-out infinite"/>');
+  },
+  football:m=>{
+    m.add(mvGlow(536,87,95,'3.4s ease-in-out',0,.45)); m.hole('hand');
+    m.mv('ball','mv-spin 7s linear',536.5,87); m.mv('flag','mv-flag 1.7s ease-in-out',245,228); m.mv('bun1','mv-sway 3.1s ease-in-out',85,195); m.mv('bun2','mv-sway 3.5s ease-in-out -1s',801,195);
+    m.add(`<g transform="translate(695 150)" class="mv-line"><path class="mv mv-second" d="M0 6V-24" stroke-width="2.6" style="transform-origin:0 0;animation:mv-spin 60s linear infinite"/></g>${[[166,103],[183,104],[199,106],[215,108],[231,110],[164,121],[180,122],[214,126],[229,127],[163,138],[179,139],[195,141],[211,142],[227,144]].map(([x,y],i)=>`<circle class="mv mv-glow" cx="${x}" cy="${y}" r="5" fill="#ffb26b" style="--a:0;--b:.9;animation:mv-breathe 2.2s ease-in-out ${(i * .13).toFixed(2)}s infinite"/>`).join('')}`);
+  }
+};
+function sceneLive(key,theme,tokens) {
+  const d = SCENE_MOVE[key], dark = theme === 'dark', [w,h] = d[theme], base = (dark ? SCENE_IMG_DARK : SCENE_IMG)[key];
+  const holes = [], parts = [], tile = n => { const [x,y,tw,th,sx,sy] = d.tiles[n]; return `<svg x="${x}" y="${y}" width="${tw}" height="${th}" viewBox="${sx} ${sy + (dark ? d.sheet[1] : 0)} ${tw} ${th}"><image href="${d.img}" width="${d.sheet[0]}" height="${d.sheet[1] * 2}"/></svg>`; };
+  const m = {tiles:d.tiles,on:t=>tokens.includes(t),add:html=>parts.push(html),hole:n=>holes.push(tile(d.tiles['-' + n] ? '-' + n : n)),mv:(n,anim,x,y,vars = '')=>{
+    const [tx,ty,tw,th] = d.tiles[n];
+    if (d.tiles['-' + n]) holes.push(tile('-' + n));
+    parts.push(`<g class="mv" style="transform-origin:${x || tx + tw / 2}px ${y || ty + th / 2}px;${vars ? `${vars};` : ''}animation:${anim} infinite">${tile(n)}</g>`);
+  }};
+  SCENE_LIVE[key](m);
+  return `<svg class="wx-scene illustration scene-live scene-${theme}" data-live="${key} ${theme} ${tokens.join(' ')}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false"><defs><radialGradient id="mv-glow"><stop stop-color="#ff7a45" stop-opacity=".8"/><stop offset=".45" stop-color="#ff7a45" stop-opacity=".3"/><stop offset="1" stop-color="#ff7a45" stop-opacity="0"/></radialGradient></defs><image href="${base}" width="${w}" height="${h}"/><g transform="translate(${dark ? d.off.join(' ') : 0})">${holes.join('')}${parts.join('')}</g></svg>`;
+}
 function pageScene(key) {
   return `<div class="weather-hero illustrated-hero page-scene sizeable-hero" data-scene="${key}">
     <div class="wx-copy" id="${key}-scene-copy"></div>
@@ -7889,6 +7998,7 @@ class AuraDomu extends HTMLElement {
 
   tick() {
     this.applyKiosk();
+    if (this.ui.page === 'calendar') this.sceneClock();
     const now = new Date();
     const timeZone = this._hass?.config?.time_zone;
     if (this.ui.page === 'energy') {
@@ -9275,7 +9385,7 @@ class AuraDomu extends HTMLElement {
   // Every step waits for the player, so a slow one gets fewer, larger steps; a newer choice takes over from here
   async playerVolume(id,cmd,target,member) {
     if (!Number.isFinite(target)) return;
-    const ramps = this.volRamps ||= new Map(), key = `${id}:${cmd}:${member || ''}`, before = ramps.get(id), ramp = {key,target};
+    const onPage = this.isConnected, ramps = this.volRamps ||= new Map(), key = `${id}:${cmd}:${member || ''}`, before = ramps.get(id), ramp = {key,target};
     ramps.set(id,ramp);
     let finish;
     ramp.done = new Promise(resolve=>{ finish = resolve; });
@@ -9284,11 +9394,26 @@ class AuraDomu extends HTMLElement {
       const row = this.playerRow(id);
       if (!row || ramps.get(id) !== ramp) return;
       const send = v => cmd === 'volume_set' ? this.playerCommand(id,cmd,v) : this.playerGroupCommand(id,cmd,v,member);
-      const levels = cmd === 'volume_set' ? [this.mediaVol(this.playerAudio(row) || row)] : (this.playerGroup(row)?.volumes || []).filter(r=>member === 'all' || r.id === member).map(r=>this.mediaVol(r));
+      const read = () => { const now = this.playerRow(id); return !now ? [] : cmd === 'volume_set' ? [now].map(r=>this.playerAudio(r) || r) : (this.playerGroup(now)?.volumes || []).filter(r=>member === 'all' || r.id === member); };
+      const players = read(), ids = players.map(r=>r.id).join(), levels = players.map(r=>this.mediaVol(r));
       const from = (before?.key === key ? before.at : null) ?? (levels.length && levels.every(v=>v != null) ? levels.reduce((a,b)=>a + b,0) / levels.length : target);
       const change = target - from, time = Math.min(1500,Math.abs(change) * 25), start = Date.now();
+      // somebody else took over (a remote, Home Assistant, a speaker joined or left the group): the rest of the steps is dropped.
+      // A player reports late and rounds, so any level between the start and the last step is still ours
+      const lag = before && levels.length && levels.every(v=>v != null) ? from - levels.reduce((a,b)=>a + b,0) / levels.length : 0;
+      let furthest = levels;
+      const taken = () => {
+        const now = read(), vols = now.map(r=>this.mediaVol(r)), moved = (ramp.at ?? from) - from, up = Math.sign(change);
+        if (now.map(r=>r.id).join() !== ids) return true;
+        if (vols.some((v,i)=>v != null && levels[i] != null && (v < levels[i] + Math.min(0,lag,lag + moved) - 7 || v > levels[i] + Math.max(0,lag,lag + moved) + 7))) return true;
+        if (!before && vols.some((v,i)=>v != null && furthest[i] != null && (furthest[i] - v) * up > 2)) return true;
+        furthest = vols;
+        return false;
+      };
       for (let part = 0; part < 1;) {
-        part = Math.abs(change) <= 5 ? 1 : Math.min(1,(Date.now() - start + 150) / time);
+        if (taken()) return;
+        // the card is gone: it no longer hears about changes, so the last step comes at once
+        part = Math.abs(change) <= 5 || onPage && !this.isConnected ? 1 : Math.min(1,(Date.now() - start + 150) / time);
         const value = part === 1 ? target : Math.round(from + change * part);
         if (await send(value) === false) return;
         ramp.at = value;
@@ -9418,6 +9543,7 @@ class AuraDomu extends HTMLElement {
     this.renderPageScene('media','Odtwarzanie',playing.length ? this.labelFor(playing[0].row) : T(online ? 'Nic nie gra' : 'Brak odczytu'),'',[
       ['play',playing.length ? T('Gra: {n}',{n:playing.length}) : ''],['home',T('Przypięte do Domu: {n} z {m}',{n:pins.length,m:MEDIA_PINS})]
     ],playing.length > 0);
+    this.sceneMotion('media',playing.length > 0 && 'play');
     const why = {app:'aplikacja w telefonie, nie urządzenie',system:'integracja, nie urządzenie',offline:'niedostępne od ponad doby'};
     const editing = this.tabEdit === 'media', hidden = [];
     const blocks = names.map(n=>{
@@ -12679,6 +12805,7 @@ class AuraDomu extends HTMLElement {
         lightsOn ? lightsOnRoomsLabel(lightsOn) : T(knownOff ? 'Wszystkie światła zgaszone' : reach.length ? 'Brak odczytu' : 'Światła niedostępne'),lost && reach.length ? T('niedostępne: {n}',{n:lost}) : '',[
           ['rooms',plN(named.length,'pomieszczenie','pomieszczenia','pomieszczeń')]
         ],lightsOn > 0);
+      this.sceneMotion('rooms',lightsOn > 0 && 'lit');
       const editing = this.tabEdit === 'rooms', fg = this.floorGroups(rooms);
       this.setHTML('#rooms-head',editing ? this.tabEditTools('rooms',fg.hidden) : '');
       this.setHTML('#all-rooms',fg.html);
@@ -12930,6 +13057,33 @@ class AuraDomu extends HTMLElement {
       <button class="mini cog page-gear" data-act="hero-tools" data-val="${key}" aria-pressed="false" aria-label="${label}" title="${label}">${icon('settings')}</button></div>`;
   }
 
+  // moving header picture: `tokens` = what happens now (nothing = the still picture). Its file loads first, so there is no empty moment
+  liveHTML(key,tokens) {
+    if (!tokens.length || typeof Image === 'undefined' || this.pageHeroSize(key) === 'hidden' || this.animMode() === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches) return '';
+    const url = SCENE_MOVE[key].img, ready = this.liveFiles ||= new Map();
+    if (!ready.has(url)) {
+      ready.set(url,false);
+      const file = new Image();
+      file.onload = () => { ready.set(url,true); this.queue(); };
+      file.src = url;
+    }
+    return ready.get(url) ? sceneLive(key,this.theme === 'dark' ? 'dark' : 'light',tokens) : '';
+  }
+  sceneMotion(key,...tokens) {
+    const box = this.$(`#${key} .page-scene`);
+    if (!box?.insertAdjacentHTML) return;
+    const html = this.liveHTML(key,tokens.filter(Boolean)), now = box.querySelector(':scope > .scene-live'), next = /data-live="([^"]*)"/.exec(html)?.[1];
+    if (now?.dataset.live !== next) { now?.remove(); if (html) box.insertAdjacentHTML('beforeend',html); }
+  }
+  // the clock in the Calendar header shows the time of the home
+  sceneClock() {
+    const hands = this.$('#calendar .mv-hands');
+    if (!hands?.querySelector?.('.mv-second')) return;
+    const [h,m] = dtf('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:this._hass?.config?.time_zone}).format(new Date()).split(':').map(Number), s = new Date().getSeconds();
+    for (const [hand,deg] of [['h',(h % 12) * 30 + m / 2],['m',m * 6 + s / 10]]) hands.querySelector(`[data-hand=${hand}]`).setAttribute('transform',`rotate(${deg})`);
+    const second = hands.querySelector('.mv-second');
+    if (!second.style.animationDelay) second.style.animationDelay = `-${s}s`;
+  }
   renderPageScene(key, label, value, note = '', chips = [], active = false) {
     const tags = chips.filter(([,text])=>text).map(([glyph,text,cls])=>`<span class="state-chip${cls ? ` ${cls}` : ''}">${icon(glyph)}${escapeHTML(text)}</span>`).join('');
     this.setHTML(`#${key}-scene-copy`,`<span class="date" data-active="${active}">${escapeHTML(T(label))}</span>
@@ -14635,6 +14789,7 @@ class AuraDomu extends HTMLElement {
     const names = group => group.length > 3 ? `${group.slice(0,2).map(p=>p.name).join(', ')} +${group.length - 2}` : group.map(p=>p.name).join(', ');
     const home = list.filter(p=>this.atHome(p.row)), away = list.filter(p=>!this.atHome(p.row));
     this.renderPageScene('persons','Osoby',T('W domu {n}/{m}',{n:athome,m:list.length}),'',mode === 'auto' ? [['home',home.length ? T('W domu: {n}',{n:names(home)}) : ''],['pin',away.length ? T('Poza domem: {n}',{n:names(away)}) : '','away']] : [],athome > 0);
+    this.sceneMotion('persons',away.some(p=>available(p.row)) && 'away');
     const editing = this.tabEdit === 'persons';
     const g = this.tabGridItems('persons',list.map(p=>({key:`per:${p.row.id}`,label:p.name,html:this.personCard(p)})),'cards person-cards',{includeAdd:true,editing});
     const pets = this.petCards();
@@ -14749,6 +14904,8 @@ class AuraDomu extends HTMLElement {
     this.renderPageScene('covers','Pozycja',cs ? cap(this.shadesText(cs.list)) : T('Brak odczytu'),'',[
       ['blinds',cs ? plN(cs.list.length,'roleta','rolety','rolet') : '']
     ],Boolean(cs?.list.some(row=>row.state === 'open' || row.state === 'opening')));
+    const moving = this.shadeRows().filter(available).find(row=>['opening','closing'].includes(row.state))?.state, sec = this.$('#covers');
+    if (sec?.dataset && sec.dataset.motion !== moving) { if (moving) sec.dataset.motion = moving; else delete sec.dataset.motion; }
     const editing = this.tabEdit === 'covers', hidden = [];
     const rooms = this.getModel().rooms.filter(r=>listOf(r.cfg?.covers).some(i=>shades.has(i.entity)));
     const groups = this.roomFloorGroups(rooms);
@@ -15375,7 +15532,7 @@ class AuraDomu extends HTMLElement {
   // whole-house ventilation units: found by Aura, or added to a room as `type: ventilation` (also template entities without a device)
   hrvSpecs() {
     const m = this.getModel(), own = m.roomsCfg.flatMap(r=>listOf(r.devices)).filter(d=>d.type === 'ventilation' && this.row(d.entity)), out = new Map(own.map(d=>[d.entity,d]));
-    for (const {rows:_rows,...d} of this.hrvDevs?.values() || []) if (!out.has(d.entity) && !this.row(d.entity)?.hidden) out.set(d.entity,d);
+    for (const {rows = [],...d} of this.hrvDevs?.values() || []) if (!out.has(d.entity) && !rows.some(id=>out.has(id)) && !this.row(d.entity)?.hidden) out.set(d.entity,d);
     return [...out.values()];
   }
   // rooms of the merged tab by floor: rooms with heating get their thermostat, the others the temperature tile. Heating tiles keep
@@ -15445,6 +15602,8 @@ class AuraDomu extends HTMLElement {
         ['clock',!busy && now.read ? T('Czuwa') : ''],['thermo',now.lost ? `${T('Brak odczytu')}: ${now.lost}` : '']
       ],Boolean(busy));
     } else this.renderPageScene('climate',label,average ?? T('Brak odczytów temperatury'),'',[['rooms',roomCount]],average != null);
+    const shown = this.$('#climate')?.dataset, still = shown?.hp != null || merged && shown?.art !== 'climate';
+    this.sceneMotion('climate',!still && [...this.climateFans().keys()].some(id=>this.row(id)?.state === 'on') && 'fan',!still && this.climateNow(items).cool.length > 0 && 'cool');
     const weather = this.weatherRow(true);
     const head = `${weather ? `<span class="state-chip">${icon('weather')}${T('Na zewnątrz')} · ${escapeHTML(this.stateText(weather))}</span>` : ''}<button class="mini" data-act="clim-settings">${icon('settings')}${T('Temperatura domu')}</button>`;
     // termostaty grzejników są w zakładce Ogrzewanie: tu zostaje odnośnik, żeby nie pokazywać ich dwa razy.
@@ -17291,7 +17450,8 @@ class AuraDomu extends HTMLElement {
         fallback:monitored ? T('Spokój') : title
       });
       const camRows = (cfg.cameras || []), rec = camRows.some(c=>[c.ring,c.person,c.motion].some(id=>this.row(id)?.state === 'on'));
-      const scene = SCENE_IMG.security ? sceneImg('security') : securityScene({state:bad ? 'bad' : warn ? 'warn' : 'good',windows:windows.map(({row})=>({open:openingReading(row) === 'open',off:incompleteSecurityReading(openingReading(row))})),door:doorState,garage:gateState,home:athome,cams:camRows.length,rec,compact:heroSize === 'small'});
+      const guarded = alarmReading.some(({row})=>available(row) && /^(armed_|triggered)/.test(row.state)) || Boolean(guardName) && listOf(guardRow.attrs.options).includes('Disarmed') && guardRow.state !== 'Disarmed';
+      const scene = SCENE_IMG.security ? sceneImg('security') + this.liveHTML('security',guarded ? ['armed'] : []) : securityScene({state:bad ? 'bad' : warn ? 'warn' : 'good',windows:windows.map(({row})=>({open:openingReading(row) === 'open',off:incompleteSecurityReading(openingReading(row))})),door:doorState,garage:gateState,home:athome,cams:camRows.length,rec,compact:heroSize === 'small'});
       // kilka central: osobny chip z nazwą i stanem każdej (dostępnej) sekcji
       const panelChips = alarmReading.length > 1 ? alarmReading.filter(({row})=>available(row)).map(({item,row})=>`<span class="state-chip${row.state === 'triggered' ? ' hot' : ''}">${icon('shield')}${escapeHTML(`${item.name ? this.displayText(item.name) : this.labelFor(row)}: ${this.alarmLabel(row.state,[row])}`)}</span>`).join('') : '';
       const jump = (key,g,text,hot) => `<button class="state-chip${hot ? ' hot' : ''}" data-act="sec-jump" data-val="${key}">${icon(g)}${escapeHTML(text)}</button>`;
@@ -18431,7 +18591,7 @@ class AuraDomu extends HTMLElement {
     else { label = T('Brak zaplanowanego meczu'); mid = '<b class="fb-big">–</b>'; }
     const vs = m.opp.name ? `<div class="fb-vs">${team(left,64)}<div class="fb-mid">${mid}</div>${team(right,64)}</div>` : `<div class="fb-vs one">${team(m.team,64)}</div>`;
     const sub = [m.venue,m.home === 'home' ? T('u siebie') : m.home === 'away' ? T('na wyjeździe') : ''].filter(Boolean).join(' · ');
-    const top = `<div class="f1-hero sizeable-hero fb-hero"><div class="f1-copy"><span class="label fb-hero-label">${icon('calendar')}${escapeHTML(label)}</span>${badge}<span class="f1-name fb-title">${escapeHTML(m.opp.name ? `${left.name} – ${right.name}` : m.team.name)}</span>${vs}${extra}${sub ? `<span class="f1-sub">${escapeHTML(sub)}</span>` : ''}</div>${soccer && !SCENE_IMG.football ? footballScene(live) : `<div class="f1-art fb-art">${sceneImg(sportSceneKey(this.sportKey(row)))}</div>`}</div>`;
+    const top = `<div class="f1-hero sizeable-hero fb-hero"><div class="f1-copy"><span class="label fb-hero-label">${icon('calendar')}${escapeHTML(label)}</span>${badge}<span class="f1-name fb-title">${escapeHTML(m.opp.name ? `${left.name} – ${right.name}` : m.team.name)}</span>${vs}${extra}${sub ? `<span class="f1-sub">${escapeHTML(sub)}</span>` : ''}</div>${soccer && !SCENE_IMG.football ? footballScene(live) : `<div class="f1-art fb-art">${sceneImg(sportSceneKey(this.sportKey(row)))}${live && soccer ? this.liveHTML('football',['live']) : ''}</div>`}</div>`;
     // ostatni wynik i kolejny mecz (dwie mniejsze karty)
     const known = new Map();
     const sl = this.soccerLiveFor(row);
@@ -18955,12 +19115,15 @@ class AuraDomu extends HTMLElement {
     return this.card('bins',next.n <= 1,body,artwork,true);
   }
 
+  // which of the three drawn bins it is: 1 recycling, 2 organic, 3 general waste
+  binPicture(b) { const kind = [...BIN_KIND,...BIN_BY_NAME].find(([re])=>re.test(b.src || b.key))?.[1] || ''; return /spożywcze|ogrodowe|brązowy/.test(kind) ? 'b2' : /zmieszane|czarny/.test(kind) ? 'b3' : 'b1'; }
   renderBins() {
     const src = this.binSource(), list = this.binCollections(), x = list[0], editing = this.tabEdit === 'bins';
     const calLabel = id => String(this.row(id)?.attrs.friendly_name || 'Waste Collection Schedule').replace(/^Waste Collection Schedule\s*/i,'') || 'Waste Collection Schedule';
     const sourceName = !src?.calendar && !src?.sensor ? T('Własny harmonogram') : src.calendars.length > 1 ? src.calendars.map(calLabel).join(', ') : calLabel(src?.calendar);
     const title = 'Najbliższy odbiór';
     const extra = this.tabExtraBlock('bins',editing);
+    if (!x) this.sceneMotion('bins');
     if (!x) this.renderPageScene('bins',title,T(src?.calendar && (this.binBusy || !this.binCalAt) ? 'Wczytuję harmonogram odbiorów…' : 'Brak nadchodzących odbiorów'),sourceName);
     if (!x) {
       const head = editing ? this.tabEditTools('bins') : '';
@@ -18970,6 +19133,7 @@ class AuraDomu extends HTMLElement {
     this.renderPageScene('bins',title,cap(this.binRel(x.n)),cap(this.binDate(x.k,{weekday:'long',day:'numeric',month:'long'})),[
       ['bin',this.binWhat(x.bins)]
     ],x.n <= 1);
+    this.sceneMotion('bins',...(x.n <= 1 ? new Set(['any',...x.bins.map(b=>this.binPicture(b))].sort()) : []));
     const {next,per,upcoming} = this.binParts(list);
     const bg = this.tabStackItems('bins',[
       {key:'bins:next',label:T('Najbliższy odbiór'),html:next},
@@ -19419,6 +19583,8 @@ class AuraDomu extends HTMLElement {
     const eventCount = list.length ? T('{x} w najbliższych {d} dniach',{x:plN(list.length,'wydarzenie','wydarzenia','wydarzeń'),d:days}) : '';
     this.renderPageScene('calendar','Następne wydarzenie',first ? (first.allDay ? date : this.time(first.t)) : T(failed && failed === total ? 'Brak odczytu' : 'Brak kolejnych wydarzeń'),
       first?.summary || '',[['calendar',first && !first.allDay ? date : ''],['calendar',eventCount],['clock',warn]],Boolean(first));
+    this.sceneMotion('calendar','clock',first && !first.allDay && first.t - Date.now() < 36e5 && 'bell');
+    this.sceneClock();
     if (month || kids) { this.setHTML('#calendar-body',monthBody()); return; }
     if (!list.length) { this.setHTML('#calendar-body',`${head}${toggle}<p class="empty">${failed === total ? T('Brak odczytu kalendarza z Home Assistant.') : T('Brak wydarzeń w najbliższych {d} dniach.',{d:days})}</p>${extra}`); return; }
     const by = new Map();
@@ -20029,7 +20195,8 @@ class AuraDomu extends HTMLElement {
   heatBoilerId() {
     const p = this.heatCfg();
     if (!p) return null;
-    if (p.boiler && this.row(p.boiler)) return p.boiler;
+    // a chosen sensor that is missing means no reading, not a guess from the thermostat
+    if (p.boiler) return p.boiler;
     const hp = this.heatPumpEntity('power');
     return hp && this.row(hp) ? hp : p.source;
   }
@@ -20111,7 +20278,7 @@ class AuraDomu extends HTMLElement {
       return {row,main,wants,flow:wants && (!mapped || pumpOn === true),note,valve};
     }
     const wants = Boolean(row) && row.state !== 'off' && (main ? a.hvac_action === 'heating' : a.hvac_action === 'heating' || valve > 0);
-    const boiler = this.heatOn(), flow = (mapped ? pumpOn === true && available(row) && row.state !== 'off' : this.heatFlowOn()) && (main || wants), v = valve != null ? `${valve}% ` : '';
+    const boiler = this.heatOn(), flow = (mapped ? pumpOn === true && available(row) && row.state !== 'off' : this.heatFlowOn()) && (main ? row?.state !== 'off' : wants), v = valve != null ? `${valve}% ` : '';
     const hp = this.heatPumpOn();
     const note = !available(row) ? T('brak połączenia') : row.state === 'off' ? T('wyłączone') : mapped && (main || wants) ? T(flow ? 'grzeje' : pumpNote) : main ? T(boiler ? hp ? 'grzeje – pompa ciepła pracuje' : 'grzeje – kocioł pracuje' : 'temperatura osiągnięta')
       : flow ? T('zawór {v}otwarty – grzeje',{v}) : wants ? T(hp ? 'zawór {v}otwarty – czeka na pompę ciepła' : 'zawór {v}otwarty – czeka na kocioł',{v}) : T('zawór zamknięty');
@@ -20673,11 +20840,19 @@ class AuraDomu extends HTMLElement {
         html:`<article class="tile heat-room${x.flow ? ' flow active' : ''}${showWait && x.wants && !x.flow ? ' wait' : ''}${bar ? ' has-valve' : ''}">${bar}<span class="label">${icon(roomIcon(r.name))}${escapeHTML(this.displayText(r.name))}<small>${escapeHTML(subOf(r,x))}</small></span><div class="card-body">
         ${available(x.row) ? this.climateBody(x.row) : '<span class="value">—</span>'}
         ${this.hvacModes(x.row)}${this.presetModes(x.row)}<span class="heat-note">${escapeHTML(x.note)}${hum != null ? ` · ${T('wilgotność')} ${format(hum)}%` : ''}</span>
-        ${ft != null || fl ? `<span class="floor${flOn ? ' on' : ''}">${icon('thermo')}${T('Podłogówka')}${ft != null ? ` ${escapeHTML(format(ft,unit))}` : ''} · ${T(flOn ? 'włączona' : 'wył.')}</span>` : ''}</div>${drawing('climate')}</article>`
+        ${ft != null || fl ? `<span class="floor${flOn ? ' on' : ''}">${icon('thermo')}${T('Podłogówka')}${ft != null ? ` ${escapeHTML(format(ft,unit))}` : ''} · ${T(flOn ? 'włączona' : 'wył.')}</span>` : ''}${this.floorControls(fl,this.displayText(r.name))}</div>${drawing('climate')}</article>`
       };
     });
   }
 
+  // floor heating with a thermostat of its own: its target and modes, next to the radiator thermostat of the room
+  floorControls(row,name) {
+    if (!row || !available(row) || this.readOnly(row.id)) return '';
+    const pending = this.targets.get(row.id), target = pending && Date.now() - pending.at <= 8000 ? pending.value : row.attrs.temperature;
+    const btn = (step,text,sign) => `<button class="round" data-act="temp" data-step="${step}" data-id="${escapeHTML(row.id)}" aria-label="${escapeHTML(`${T(text)}: ${T('Podłogówka')}, ${name}`)}">${sign}</button>`;
+    const set = row.state !== 'off' && target != null ? `<div class="ac-row heat-floor"><span>${T('Podłogówka')}</span><span class="ac-step">${btn(-1,'Obniż temperaturę','−')}<b>${escapeHTML(format(target,'°'))}</b>${btn(1,'Podwyższ temperaturę','+')}</span></div>` : '';
+    return set + this.hvacModes(row);
+  }
   // merged: the same tiles as parts for the Climate tab, which draws its own header and rooms
   renderHeating(merged = false) {
     // bez kotła obrazek na górze pokazuje sam grzejnik
@@ -21133,6 +21308,7 @@ class AuraDomu extends HTMLElement {
       ['sun',T({light:'Jasny',dark:'Ciemny',auto:'Automatyczny'}[this.themeMode] || 'Automatyczny')],
       ['rooms',T({top:'Górne',side:'Boczne',bottom:'Dolne'}[navNow])]
     ]);
+    this.sceneMotion('settings','on');
     const anim = (key,label,glyph) => `<button class="preset" data-act="anim-mode" data-mode="${key}" aria-pressed="${animNow === key}">${icon(glyph)}${T(label)}</button>`;
     const headNow = this.headerMode(), scaleNow = Math.round(this.screenScale() * 100), colsNow = this.homeCols(), pageColsNow = this.pageCols();
     // wygaszacz: wyłączony, czasy z listy i (gdy YAML ma inny) czas z YAML
