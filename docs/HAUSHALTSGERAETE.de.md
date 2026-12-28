@@ -2,6 +2,12 @@
 
 Aura zeigt Spülmaschine, Waschmaschine, Trockner, Kaffeevollautomat und Backofen als Gerätekarte im jeweiligen Raum an. Die Karte enthält den Betriebszustand, das Programmende bzw. die Restzeit, den Fortschritt und beim Backofen die Temperatur. Läuft ein Programm, ist die Karte hervorgehoben. Ist es fertig, erscheint ein Ereignis wie „Spülgang beendet“ oder „Kaffee ist fertig“.
 
+## Details und Wartung
+
+Tippe auf **Details**, um Messwerte, Programm und verfügbare Bedienelemente zu sehen. Für Start und Stopp musst du ein zweites Mal tippen. Mit `popups: false` öffnet sich direkt der Home-Assistant-Dialog.
+
+Unter **Wartung** zeigt Aura dem Gerät zugeordnete Binärsensoren der Geräteklasse `problem` an. Bei manueller Konfiguration kannst du am Gerät beispielsweise `problems: [binary_sensor.kaffee_entkalken, binary_sensor.kaffee_filter]` eintragen. Verwende Sensoren, bei denen `on` eine Warnung bedeutet. Ohne zugeordnete Sensoren entfällt der Abschnitt.
+
 ## Automatische Erkennung
 
 Voraussetzung: Das Gerät ist in Home Assistant einem **Bereich** zugeordnet (Einstellungen → Geräte → Gerät → Bereich).

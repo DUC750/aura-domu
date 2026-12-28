@@ -13,6 +13,8 @@ Zegar, powitanie i **kula nastroju domu**: kolor zależy od temperatury w pokoja
 Włącz **Ustawienia → Pokoje i piętra → Pokaż obecność w pokojach**, aby na kafelkach pokoi na Domu i w Pokojach pojawiała się ikona osoby, gdy czujnik obecności lub zajętości w tym pokoju wykryje obecność (opcjonalnie można uwzględnić też czujniki ruchu). Opcja jest domyślnie wyłączona.
 Kafelki pokoi z temperaturą i liczbą świateł (żarówka zapala lub gasi cały pokój). W pokoju sekcje **Światła** (z suwakiem jasności), **Klimat**, **Multimedia**, **Czujniki** i **Urządzenia** — pralka, suszarka, drukarka 3D, kuweta, karmnik, oczyszczacz… Na dole pasek do przełączania pokoi. Pokoje są pogrupowane według **pięter** (Parter, Piętro…) z liczbą świateł i zakresem temperatur, a zakładka Pokoje pokazuje wszystkie **rolety** z przyciskami Otwórz / Zamknij wszystkie. W pokoju jest też sekcja **Rolety i bramy** z ▲ ■ ▼.
 
+**Szczegóły AGD.** W pokoju wybierz **Szczegóły** na kafelku pralki, suszarki, zmywarki, ekspresu lub piekarnika. Okno pokazuje dostępne odczyty i przyciski. Start i zatrzymanie wymagają drugiego stuknięcia. **Konserwacja** pokazuje czujniki problemów urządzenia lub encje ostrzeżeń podane w polu `problems` w konfiguracji ręcznej. Przy `popups: false` przycisk otwiera okno Home Assistant.
+
 | Pokoje | Pokój | Pokój na telefonie |
 |---|---|---|
 | ![](../screenshots/pl/rooms.webp) | ![](../screenshots/pl/room.webp) | ![](../screenshots/pl/mobile-room.webp) |
@@ -143,6 +145,10 @@ Osobna zakładka Multimedia z oknem odtwarzacza dla obsługiwanych głośników,
 ## Własne zakładki
 
 W **Ustawienia → Zakładki w menu → Dodaj zakładkę** utworzysz do pięciu własnych zakładek. Możesz nadać im nazwę, ikonę i opcjonalny obrazek nagłówka, a następnie dodawać i układać kafelki encji w trybie Dostosuj. Przydadzą się do ogrodu, warsztatu czy ulubionych urządzeń. Własne zakładki zapisują się na koncie Home Assistanta. Szczegóły znajdziesz w sekcji [Zmiana urządzeń bez YAML](customise.md).
+
+**Duplikowanie zakładki.** W **Ustawienia → Zakładki w menu** wybierz dwa nakładające się kwadraty obok edycji, wpisz nazwę i zapisz. Kopia otworzy się w trybie Dostosuj. Ma niezależny układ, ale steruje tymi samymi urządzeniami. Potrzebne jest jedno wolne miejsce.
+
+**Nadchodzące wydarzenia i Zadania.** Na własnej zakładce wybierz **Dostosuj → Dodaj kafelek**, wskaż rodzaj kafelka i wybierz do dziesięciu kalendarzy lub list zadań. Każdy kafelek ma własny wybór. Widać cztery najbliższe wydarzenia. Okno zadań obsługuje tylko wybrane listy. Usunięcie kafelka zachowuje dane w Home Assistant.
 
 **Historia i statystyki.** Wybierz **Dostosuj → Dodaj kafelek → Historia i statystyki**. Wskaż encję liczbową, opcjonalnie nadaj tytuł i wybierz 24 godziny, 7 lub 30 dni. Linia pokazuje średnie wartości pomiarów. Dla czujników z klasą stanu `total` lub `total_increasing` słupki pokazują zmianę obliczoną przez Home Assistant. Jeden punkt obejmuje pełną godzinę lub, dla dłuższych zakresów, 24 godziny do wskazanej godziny. Brak danych pozostawia lukę. Gdy nie ma statystyk, wykres liniowy może korzystać z historii zapisanej przez Recorder. Słupki wymagają statystyk.
 

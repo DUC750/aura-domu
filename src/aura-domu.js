@@ -9461,7 +9461,7 @@ class AuraDomu extends HTMLElement {
         this.toast(T('Zapisano'));
         if (isNew) { this.tabEdit = key; this.openDraft(key); this.navigate(key); }
       }
-      if (act === 'ed-owntab-del') {
+      if (act === 'ed-owntab-del' && !ed.duplicate) {
         const confirmation = this.localKey() + JSON.stringify(this.ownTabs()[ed.key]);
         if (ed.armDel !== confirmation) { keep(); ed.armDel = confirmation; this.renderEditor(); return; }
         const key = ed.key;
@@ -9653,7 +9653,7 @@ class AuraDomu extends HTMLElement {
         this.filterOwnIcons();
         return;
       }
-      const saved = this.ownTabs()[ed.key], isNew = !saved, hero = ed.hero || 'rooms';
+      const saved = !ed.duplicate && this.ownTabs()[ed.key], isNew = !saved, hero = ed.hero || 'rooms';
       const heroes = [['none','Brak'],...OWN_HEROES.map(k=>[k,k === 'settings' ? 'Ustawienia' : k === 'football' ? 'Sport' : tabNames[k]])]
         .map(([k,l])=>`<button class="preset" data-act="ed-owntab-hero" data-val="${k}" aria-pressed="${k === hero}">${escapeHTML(T(l))}</button>`).join('');
       const ownHero = ownHeroOk(hero) && hero !== 'none' && !OWN_HEROES.includes(hero) ? hero : '';
@@ -14723,17 +14723,19 @@ class AuraDomu extends HTMLElement {
   }
   applianceFor(id) {
     for (const room of this.getModel().roomsCfg) {
-      const device = room.devices?.find(d=>(d.status || d.entity) === id && APPLIANCE_KINDS.some(([,kind])=>kind === d.type));
+      const device = Array.isArray(room.devices) && room.devices.find(d=>d && (d.status || d.entity) === id && APPLIANCE_KINDS.some(([,kind])=>kind === d.type));
       if (device) return device;
     }
   }
   applianceCommandReady(statusId,{id,option}) {
     const device = this.applianceFor(statusId), states = this._hass?.states;
+    if (this.editing?.type === 'appliance' && (!this.agendaSessionMatches(this.editing.session) || this.editing.id !== statusId)) return false;
     if (!device || !available(states?.[statusId]) || this.readOnly(statusId) || this.readOnly(id) ||
         !states[id] || states[id].state === 'unavailable' || this.pending.has(id)) return false;
     if (id !== device.start) return id === device.stop;
     if (device.remote_start && states[device.remote_start]?.state !== 'on') return false;
     if (device.program && !available(states[device.program])) return false;
+    if (id.startsWith('select.') && !device.program) return false;
     return !id.startsWith('select.') || (option && states[device.program]?.state === option &&
       states[device.program].attributes.options?.includes(option));
   }
@@ -17507,8 +17509,8 @@ class AuraDomu extends HTMLElement {
     return this.card(group,false,`<small>${escapeHTML(text)}</small>`,'',false,'',null);
   }
   scopedTasks(ids,{tab,id}) {
-    const lists = ids.filter(entity=>this.agendaSourceAvailable(entity));
-    if (!lists.length) return this.agendaPlaceholder('tasks',T('Brak odczytu'));
+    const lists = ids.filter(entity=>this.agendaSourceAvailable(entity) && this.row(entity)?.domain === 'todo');
+    if (!lists.length || !this._hass?.callWS) return this.agendaPlaceholder('tasks',T('Brak odczytu'));
     for (const entity of lists) this.todoItems(entity);
     const readable = lists.filter(entity=>!this.todoCache?.get(entity)?.error);
     if (!readable.length) return this.agendaPlaceholder('tasks',T('Brak odczytu'));
@@ -17623,7 +17625,7 @@ class AuraDomu extends HTMLElement {
     if (c && service === 'remove_completed_items') c.items = c.items.filter(x=>!x.done);
     if (this.editing?.type === 'todo') { delete this.signatures['.aura-dialog']; this.renderEditor(); }
     await this.call(`todo:${id}`,'todo',service,{entity_id:id,...data},'Nie udało się zmienić listy.');
-    if (this.agendaSessionMatches(session)) void this.loadTodo(id);
+    if (this.agendaSessionMatches(session) && this.todoModeLists().includes(id)) void this.loadTodo(id);
   }
   /* ---------- Server card (#445): read-only, off by default; several servers ---------- */
   // servers known without asking: one device of a supported integration = one server
@@ -22063,8 +22065,8 @@ class AuraDomu extends HTMLElement {
       }
     }
     const button = ev.target.closest('button') || ev.target.closest('.tile-link[data-act="menu-link"]') || this.hitDuringEnter(ev);
-    if (button?.disabled) return;
     if (button?.dataset.confirm && button.dataset.id) {
+      if (button.disabled) return;
       const appliance = button.closest?.('[data-appliance]')?.dataset.appliance;
       if (appliance && !this.applianceCommandReady(appliance,button.dataset)) { this.disarm(); return; }
       const key = `confirm:${button.dataset.id}`;

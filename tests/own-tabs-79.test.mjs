@@ -278,13 +278,15 @@ test('#383 duplicate is independent after reload, keeps special tiles and opens 
   assert.equal(c.tabEdit,'own2');
   const b = card();
   b.gotPrefs('user',plain(c.ensureStore().user));
-  const {own1,own2} = b.ownTabs();
+  const restored = card();
+  assert.equal(restored.importPrefs(b.backupText()),true);
+  const {own1,own2} = restored.ownTabs();
   assert.deepEqual(plain(own2),{...plain(own1),name:'Office'});
   assert.equal(own2.tiles.special[id].options.entities[0],'sensor.parcel');
   own2.tiles.special[id].options.entities.pop();
   assert.equal(own1.tiles.special[id].options.entities.length,1);
-  b.ownSave(q=>{delete q.own.own2;});
-  assert.ok(b.ownTabs().own1);
+  restored.ownSave(q=>{delete q.own.own2;});
+  assert.ok(restored.ownTabs().own1);
 });
 
 test('#383 duplicate cannot overwrite a slot taken while the editor is open',()=>{

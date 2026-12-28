@@ -79,3 +79,13 @@ test('#384 permission errors and account changes do not expose cached events or 
   assert.doesNotMatch(c.scopedEvents(events.options.entities),/School lesson/);
   assert.doesNotMatch(c.scopedTasks(tasks.options.entities,{tab:'own1',id}),/data-group=/);
 });
+
+test('#384 backup round trip retains both source lists and tile order',()=>{
+  const {c} = setup(), restored = cardWith(makeHass({}),{});
+  restored.queue = restored.toast = ()=>{};
+  assert.equal(restored.importPrefs(c.backupText()),true);
+  const tc = restored.tabCustom('own1');
+  assert.deepEqual([...tc.order],['tile:'+cal,'tile:'+id]);
+  assert.deepEqual([...tc.special[id].options.entities],tasks.options.entities);
+  assert.deepEqual([...tc.special[cal].options.entities],events.options.entities);
+});
