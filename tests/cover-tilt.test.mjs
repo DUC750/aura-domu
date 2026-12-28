@@ -81,7 +81,7 @@ test('keyboard focus stays on the slat slider when the tile is drawn again', () 
 });
 
 test('the drawn slats follow the reported tilt, on the tile and in the popup', () => {
-  for (const [tilt, t] of [[0, '0'], [50, '0.5'], [100, '1']]) {
+  for (const [tilt, t] of [[0, '0'], [50, '43'], [100, '86']]) {
     const card = blind(255, {current_tilt_position:tilt});
     for (const html of [tile(card), popup(card).visual]) {
       assert.match(html, new RegExp(`class="blind-slats turn" style="--t:${t}">(<i></i>)+</div>`), String(tilt));
@@ -95,7 +95,7 @@ test('a changed tilt turns the slats once, from the old angle to the new one', (
   tile(card);
   card.row('cover.venetian').attrs.current_tilt_position = 50;
   const html = tile(card);
-  assert.match(html, /class="blind-slats turn" data-tt0="\d+" style="--t:0.5;--tfrom:0;--tms:\d+ms"/);
+  assert.match(html, /class="blind-slats turn" data-tt0="\d+" style="--t:43;--tfrom:0;--tms:\d+ms"/);
   assert.equal(tile(card), html, 'the same turn, not a new one');
 });
 
@@ -117,4 +117,12 @@ test('the popup names the position once: as the caption when there are slats, el
   assert.match(popup(both).controls, /class="blind-tilt"><span>[^<]+<\/span><b>40%<\/b><\/div>/);
   assert.doesNotMatch(popup(both).info || '', /40%/);
   assert.match(popup(plain).info, /40%/);
+});
+
+test('tilt_range: 180 turns the slats through a half circle: horizontal at 50, closed the other way at 100', () => {
+  for (const [tilt, angle] of [[0, '0'], [25, '45'], [50, '90'], [75, '135'], [100, '180']]) {
+    const card = blind(255, {current_tilt_position:tilt});
+    card.config = {rooms:[{id:'living', name:'Living room', covers:[{entity:'cover.venetian', tilt_range:180}]}]};
+    for (const html of [tile(card), popup(card).visual]) assert.match(html, new RegExp(`slats turn" style="--t:${angle}"`), String(tilt));
+  }
 });

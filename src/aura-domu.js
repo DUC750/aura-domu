@@ -1816,11 +1816,12 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .cover-pos::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,var(--hot) 0 5px,transparent 6px),var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs)}
 .blind-tilt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;width:100%;font-size:12.5px;color:var(--muted)}.blind-tilt>span{flex:1 1 auto}.blind-tilt .cover-pos{flex:1 1 100%;width:100%}
 .blind-open{display:block;width:100%;padding:0;color:inherit;text-align:inherit;border-radius:12px}.blind-open.label{display:flex;font:inherit;font-size:13px}.blind-open:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-/* slats of a venetian blind: only transform changes, 0 = closed, 1 = open */
+/* slats of a venetian blind, seen from the room: the plate turns around its axis (only transform changes), the thin line is its edge */
 .blind-shutter.turn{background:none;box-shadow:none}.blind-slats.turn{display:flex;flex-direction:column;inset:2px 3px 6px;background:none;opacity:1}
-.blind-slats.turn i{flex:1 1 0;min-height:0;border-radius:2px;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 12%,var(--high)),color-mix(in srgb,var(--ink) 34%,var(--low)));transform:scaleY(calc(1 - .82 * var(--t)))}
-.blind-slats.turn[data-tt0] i{animation:slat-turn var(--tms,1s) cubic-bezier(.4,0,.2,1) var(--tlag,0s) both}@keyframes slat-turn{from{transform:scaleY(calc(1 - .82 * var(--tfrom)))}}
-.aura:is([data-still],[data-anim-off]) .blind-slats.turn i{animation:none!important}
+.blind-slats.turn i{position:relative;flex:1 1 0;min-height:0}.blind-slats.turn i::before{content:'';position:absolute;left:0;right:0;top:calc(50% - .75px);height:1.5px;border-radius:1px;background:color-mix(in srgb,var(--ink) 48%,var(--low))}
+.blind-slats.turn i::after{content:'';position:absolute;inset:0;border-radius:2px;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 34%,var(--high)),color-mix(in srgb,var(--ink) 16%,var(--low)));transform:perspective(60px) rotateX(calc(var(--t) * -1deg))}
+.blind-slats.turn[data-tt0] i::after{animation:slat-turn var(--tms,1s) cubic-bezier(.4,0,.2,1) var(--tlag,0s) both}@keyframes slat-turn{from{transform:perspective(60px) rotateX(calc(var(--tfrom) * -1deg))}}
+.aura:is([data-still],[data-anim-off]) .blind-slats.turn i::after{animation:none!important}
 .blind-ctl.has-slider{flex-wrap:wrap;justify-content:space-around;row-gap:12px}.blind-ctl.has-slider .cover-pos{flex:1 1 100%;width:100%}
 .blind-presets{display:flex;flex-wrap:wrap;gap:6px;width:100%}.blind-presets .mini{flex:1 1 0;justify-content:center;min-width:0;padding-inline:6px}.blind-presets .mini.on{color:var(--accent)}
 .cover-pos:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:14px}@media(max-width:950px){.overview[data-n]{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.ac-tile{grid-column:1 / -1}}@media(min-width:760px){.aura[data-nav=side] .nav-rail{display:contents}.aura[data-nav=side]{display:grid;grid-template-columns:78px minmax(0,1fr);column-gap:26px;padding-left:14px;padding-right:26px;padding-top:14px}.aura[data-nav=side]>*{grid-column:2;min-width:0;width:100%;max-width:1192px;justify-self:center}.aura[data-nav=side]>.top{grid-column:1;grid-row:1 / span 40;position:sticky;top:calc(var(--header-height,0px) / var(--aura-zoom,1) + 14px);align-self:start;justify-self:stretch;max-width:none;box-sizing:border-box;height:calc((100vh - var(--header-height,0px)) / var(--aura-zoom,1) - 28px);min-height:0;margin:0;padding:14px 0 10px;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:10px;border-radius:30px;background:var(--low);box-shadow:var(--sunken-sm)}.aura[data-nav=side] .brand{justify-content:center;flex:none}.aura[data-nav=side] #brand{display:none}.aura[data-nav=side] .nav{flex:1 1 auto;width:100%;flex-direction:column;align-items:center;gap:2px;padding:4px 0;background:none;box-shadow:none;border-radius:0;overflow-x:hidden;overflow-y:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}.aura[data-nav=side] .nav button{display:grid;justify-items:center;gap:3px;width:62px;min-height:0;padding:7px 2px 6px;border-radius:18px;font-size:10px;line-height:1.1;white-space:normal;text-align:center}.aura[data-nav=side] .nav-ico{display:block;line-height:0}.aura[data-nav=side] .nav-ico svg{width:20px;height:20px}.aura[data-nav=side] .nav [aria-current=page]{background:var(--concave);box-shadow:var(--sunken-sm);border-color:transparent;color:var(--accent)}.aura[data-nav=side] .top-right{flex-direction:column;gap:8px;flex:none}.aura[data-nav=side] .connection{display:inline-flex;font-size:0;gap:0}}@media(min-width:760px) and (max-height:860px){.aura[data-nav=side] .nav{gap:0}.aura[data-nav=side] .nav button{padding:5px 2px 4px;gap:2px;font-size:9.5px}.aura[data-nav=side] .nav-ico svg{width:19px;height:19px}.aura[data-nav=side]>.top{gap:6px;padding:10px 0 8px}}
@@ -13817,12 +13818,18 @@ class AuraDomu extends HTMLElement {
     if (!available(row) || !(Number(row.attrs.supported_features) & (16 | 32 | 128)) || raw == null || !Number.isFinite(Number(raw)) || this.coverKindOf(row,item) !== 'shade') return null;
     return Math.max(0,Math.min(100,Number(raw))) / 100;
   }
+  // Most blinds close at 0 and are open at 100. With `tilt_range: 180` in `rooms` the slats turn through a half circle:
+  // closed at 0, horizontal at 50, closed the other way at 100. Home Assistant does not report which of the two it is
+  slatAngle(row,item,tilt) {
+    const half = [item,...this.getModel().roomsCfg.flatMap(r=>listOf(r.covers))].some(i=>i?.entity === row.id && Number(i.tilt_range) === 180);
+    return Math.round(tilt * (half ? 180 : 86) * 10) / 10;
+  }
   // the drawn slats turn once when the reported tilt changes, on the tile and in the popup
   slatsHTML(row,item,drop = 100) {
     const tilt = this.coverTiltAt(row,item);
     if (tilt == null) return '<div class="blind-slats"></div>';
     const m = this.popMotion(`${row.id}#tilt`,tilt);
-    return `<div class="blind-slats turn"${m.anim ? ` data-tt0="${m.t0}"` : ''} style="--t:${m.o}${m.anim ? `;--tfrom:${m.from};--tms:${m.ms}ms` : ''}">${'<i></i>'.repeat(Math.max(1,Math.round(9 * drop / 100)))}</div>`;
+    return `<div class="blind-slats turn"${m.anim ? ` data-tt0="${m.t0}"` : ''} style="--t:${this.slatAngle(row,item,m.o)}${m.anim ? `;--tfrom:${this.slatAngle(row,item,m.from)};--tms:${m.ms}ms` : ''}">${'<i></i>'.repeat(Math.max(1,Math.round(9 * drop / 100)))}</div>`;
   }
   // rysunek w okienku w stylu zakładki Rolety. Ruch to tylko transform (przesunięcie, obrót): przeglądarka nie przelicza
   // układu strony w każdej klatce, a animacja idzie na karcie graficznej, także na słabszym tablecie
