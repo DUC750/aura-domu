@@ -25,7 +25,8 @@ test('Media moves only while something plays', () => {
 
 test('People moves when someone is away, not when the place is unknown to Home Assistant', () => {
   const run = (...states) => moves(c => c.renderPersons(), states.map((state, i) => ({id:`person.p${i}`, state, attrs:{friendly_name:`P${i}`}}))).persons;
-  assert.deepEqual(run('home', 'not_home'), ['away']);
+  assert.deepEqual(run('home', 'not_home'), ['away', 'road']);
+  assert.deepEqual(run('home', 'Work'), ['away'], 'at a known place: no dot on the road');
   assert.deepEqual(run('home', 'home'), []);
   assert.deepEqual(run('home', 'unavailable'), []);
 });
@@ -65,7 +66,7 @@ test('every part that moves is on its sheet; F1 has no motion', () => {
   const {SCENE_MOVE, SCENE_LIVE, sceneLive} = Function(`const headerImage = f => f, SCENE_IMG = new Proxy({}, {get:() => 'x.webp'}), SCENE_IMG_DARK = SCENE_IMG;${src.slice(from, to)};return {SCENE_MOVE, SCENE_LIVE, sceneLive}`)();
   assert.deepEqual(Object.keys(SCENE_LIVE).sort(), Object.keys(SCENE_MOVE).sort());
   assert.ok(!('f1' in SCENE_LIVE));
-  const all = ['fan', 'cool', 'clock', 'bell', 'any', 'b1', 'b2', 'b3'];
+  const all = ['fan', 'cool', 'clock', 'bell', 'road', 'any', 'b1', 'b2', 'b3'];
   for (const key of Object.keys(SCENE_LIVE)) for (const theme of ['light', 'dark']) {
     const html = sceneLive(key, theme, all), [w, h] = SCENE_MOVE[key].sheet;
     assert.doesNotMatch(html, /NaN|undefined/);

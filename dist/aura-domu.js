@@ -4839,8 +4839,8 @@ const SCENE_LIVE = {
   persons:m=>{
     m.mv('pin','mv-shift 2.6s ease-in-out',0,0,'--y:-10px'); m.mv('dot','mv-thump 1.8s ease-out');
     [['p1',0],['p2',.3],['p3',0],['p4',.3]].forEach(([p,d])=>m.mv(...mvWave(p,d,1.8)));
-    // a dot on the dashed line, from the place to the home: a round dash moved along the line
-    m.add('<path class="mv mv-glow mv-trip" d="M547 408C515 364 455 372 410 396C350 416 300 408 300 359" pathLength="100" stroke-dasharray="0 200" style="--b:1;animation:mv-trip 6s ease-in-out infinite"/>');
+    // a dot on the dashed line, a round dash moved along it: only for someone outside every known place, not at work or school
+    if (m.on('road')) m.add('<path class="mv mv-glow mv-trip" d="M547 408C515 364 455 372 410 396C350 416 300 408 300 359" pathLength="100" stroke-dasharray="0 200" style="--b:1;animation:mv-trip 6s ease-in-out infinite"/>');
   },
   football:m=>{
     m.add(mvGlow(536,87,95,'3.4s ease-in-out',0,.45)); m.hole('hand');
@@ -9399,13 +9399,14 @@ class AuraDomu extends HTMLElement {
       const from = (before?.key === key ? before.at : null) ?? (levels.length && levels.every(v=>v != null) ? levels.reduce((a,b)=>a + b,0) / levels.length : target);
       const change = target - from, time = Math.min(1500,Math.abs(change) * 25), start = Date.now();
       // somebody else took over (a remote, Home Assistant, a speaker joined or left the group): the rest of the steps is dropped.
-      // A player reports late and rounds, so any level between the start and the last step is still ours
+      // A player reports late and rounds, so any level between the start and the last step is still ours, and
+      // ahead of it by up to one coarse step (some players only have levels of 10 or 20%)
       const lag = before && levels.length && levels.every(v=>v != null) ? from - levels.reduce((a,b)=>a + b,0) / levels.length : 0;
       let furthest = levels;
       const taken = () => {
         const now = read(), vols = now.map(r=>this.mediaVol(r)), moved = (ramp.at ?? from) - from, up = Math.sign(change);
         if (now.map(r=>r.id).join() !== ids) return true;
-        if (vols.some((v,i)=>v != null && levels[i] != null && (v < levels[i] + Math.min(0,lag,lag + moved) - 7 || v > levels[i] + Math.max(0,lag,lag + moved) + 7))) return true;
+        if (vols.some((v,i)=>v != null && levels[i] != null && (v < levels[i] + Math.min(0,lag,lag + moved) - (up < 0 ? 21 : 7) || v > levels[i] + Math.max(0,lag,lag + moved) + (up > 0 ? 21 : 7)))) return true;
         if (!before && vols.some((v,i)=>v != null && furthest[i] != null && (furthest[i] - v) * up > 2)) return true;
         furthest = vols;
         return false;
@@ -14789,7 +14790,7 @@ class AuraDomu extends HTMLElement {
     const names = group => group.length > 3 ? `${group.slice(0,2).map(p=>p.name).join(', ')} +${group.length - 2}` : group.map(p=>p.name).join(', ');
     const home = list.filter(p=>this.atHome(p.row)), away = list.filter(p=>!this.atHome(p.row));
     this.renderPageScene('persons','Osoby',T('W domu {n}/{m}',{n:athome,m:list.length}),'',mode === 'auto' ? [['home',home.length ? T('W domu: {n}',{n:names(home)}) : ''],['pin',away.length ? T('Poza domem: {n}',{n:names(away)}) : '','away']] : [],athome > 0);
-    this.sceneMotion('persons',away.some(p=>available(p.row)) && 'away');
+    this.sceneMotion('persons',away.some(p=>available(p.row)) && 'away',away.some(p=>p.row.state === 'not_home') && 'road');
     const editing = this.tabEdit === 'persons';
     const g = this.tabGridItems('persons',list.map(p=>({key:`per:${p.row.id}`,label:p.name,html:this.personCard(p)})),'cards person-cards',{includeAdd:true,editing});
     const pets = this.petCards();
@@ -20278,7 +20279,7 @@ class AuraDomu extends HTMLElement {
       return {row,main,wants,flow:wants && (!mapped || pumpOn === true),note,valve};
     }
     const wants = Boolean(row) && row.state !== 'off' && (main ? a.hvac_action === 'heating' : a.hvac_action === 'heating' || valve > 0);
-    const boiler = this.heatOn(), flow = (mapped ? pumpOn === true && available(row) && row.state !== 'off' : this.heatFlowOn()) && (main ? row?.state !== 'off' : wants), v = valve != null ? `${valve}% ` : '';
+    const boiler = this.heatOn(), flow = (mapped ? pumpOn === true && available(row) && row.state !== 'off' : this.heatFlowOn()) && (main ? available(row) && row.state !== 'off' : wants), v = valve != null ? `${valve}% ` : '';
     const hp = this.heatPumpOn();
     const note = !available(row) ? T('brak połączenia') : row.state === 'off' ? T('wyłączone') : mapped && (main || wants) ? T(flow ? 'grzeje' : pumpNote) : main ? T(boiler ? hp ? 'grzeje – pompa ciepła pracuje' : 'grzeje – kocioł pracuje' : 'temperatura osiągnięta')
       : flow ? T('zawór {v}otwarty – grzeje',{v}) : wants ? T(hp ? 'zawór {v}otwarty – czeka na pompę ciepła' : 'zawór {v}otwarty – czeka na kocioł',{v}) : T('zawór zamknięty');

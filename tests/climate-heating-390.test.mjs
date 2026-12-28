@@ -195,3 +195,9 @@ test('a ventilation unit added by hand and found by Aura under another entity is
   c.getModel(); c.hrvDevs = new Map([['dev', {entity:'fan.unit', rows:['fan.unit','fan.unit_boost']}]]);
   assert.deepEqual([...c.hrvSpecs().map(d => d.entity)], ['fan.unit_boost']);
 });
+
+test('a main thermostat without a reading does not count as heating while the pump runs', () => {
+  const pump = {id:'switch.pump', state:'on', attrs:{}}, config = {heating_page:{...heating_page, pump:'switch.pump'}};
+  const now = setup({living:trv('climate.living','living','heating',{},'unavailable'), extra:[pump], config}).c.climateNow([]);
+  assert.equal(now.heat.length, 0); assert.ok(now.lost >= 1);
+});

@@ -115,3 +115,13 @@ test('volume: a speaker that joins during the change gets no command; leaving th
   await pause(200); Object.defineProperty(x.c, 'isConnected', {value:false, configurable:true}); await late;
   assert.equal(x.sent.at(-1)[1], 80); assert.ok(x.sent.length <= 4, String(x.sent));
 });
+
+test('volume: a player with coarse levels still reaches the chosen level, up and down', async () => {
+  for (const [from, to, coarse] of [[20, 80, 20], [80, 20, 20], [30, 70, 10], [100, 40, 20]]) {
+    const {c, sent, set} = live([[id, from / 100, [id]]], 30), service = c._hass.callService;
+    const round = async (domain, name, data) => { sent.push([id, Math.round(data.volume_level * 100)]); setTimeout(() => { set(id, e => { e[1] = Math.round(data.volume_level * 100 / coarse) * coarse / 100; }); c._hass.callService = round; }, 30); };
+    assert.ok(service); c._hass.callService = round;
+    await c.playerVolume(id, 'volume_set', to);
+    assert.equal(sent.at(-1)[1], to, `${from}-${to} by ${coarse}: ${sent}`);
+  }
+});
