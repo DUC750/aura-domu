@@ -108,6 +108,8 @@ Najbliższe wydarzenia z kalendarzy Home Assistanta (Google, CalDAV, lokalny…)
 
 ### Energia, Ochrona, Kosze
 
+**Historia i statystyki.** Wybierz **Dostosuj → Dodaj kafelek → Historia i statystyki**. Wskaż encję liczbową, opcjonalnie nadaj tytuł i wybierz 24 godziny, 7 lub 30 dni. Linia pokazuje średnie wartości pomiarów. Dla czujników z klasą stanu `total` lub `total_increasing` słupki pokazują zmianę obliczoną przez Home Assistant. Jeden punkt obejmuje pełną godzinę lub, dla dłuższych zakresów, 24 godziny do wskazanej godziny. Brak danych pozostawia lukę. Gdy nie ma statystyk, wykres liniowy może korzystać z historii zapisanej przez Recorder. Słupki wymagają statystyk.
+
 **Akcje w Ochronie.** Wybierz **Ochrona → Dostosuj → Dodaj akcję**, aby dodać encję Home Assistant typu `input_button` lub `button`. Jeśli zakładka Ochrona jest niedostępna, zacznij od **Ustawienia → Urządzenia → Ochrona**. W trybie Dostosuj przycisk **Edytuj** pozwala zmienić nazwę i ikonę oraz włączyć potwierdzenie drugim stuknięciem. Strzałki przy kafelkach zmieniają kolejność akcji. Przycisk **Start** wysyła pojedyncze polecenie do Home Assistant. Kafelek nie pokazuje stanu urządzenia po wykonaniu polecenia.
 
 **Energia** — moc teraz, prąd, gaz i woda, cena, zużycie urządzeń oraz diagram przepływu energii z fotowoltaiką, siecią, magazynem i samochodem elektrycznym, gdy dostępne są odpowiednie dane. **Ochrona** — tryb ochrony, okna, wycieki, czad, ruch, kamery i baterie czujników (słabe na czerwono). **Kosze** — odbiory z [Waste Collection Schedule](https://github.com/mampfes/hacs_waste_collection_schedule): rysowane kosze w kolorach, „co wystawić”, kiedy i podpowiedź „wystaw w poniedziałek wieczorem”.

@@ -109,6 +109,8 @@ Upcoming events from your Home Assistant calendars (Google, CalDAV, local…) fo
 
 ### Energy, Security, Bins
 
+**History and statistics.** Open **Customise → Add tile → History and statistics**. Pick a numeric entity, optionally give it a title and select 24 hours, 7 days or 30 days. Measurements appear as a line of mean values. For sensors with the Home Assistant state class `total` or `total_increasing`, bars show the change recorded by Home Assistant. Each point covers one completed hour or, for longer ranges, a 24-hour interval ending at the hour shown. Missing intervals leave gaps. Measurements can use Recorder history when statistics are unavailable. Bars require Recorder statistics.
+
 **Security actions.** Open **Security → Customise → Add action** to select a Home Assistant `input_button` or `button`. If Security is unavailable, start with **Settings → Devices → Security**. In Customise, use **Edit** to set a display name, choose an icon, or require a second press. Use the tile arrows to reorder actions. **Start** sends a single press request to Home Assistant. The tile does not report the resulting device state.
 
 **Energy** — power now, electricity, gas and water, price, per-device usage, and an energy flow diagram with solar generation, grid, battery and EV when the relevant data is available. **Security** — alarm mode, windows, leaks, CO, motion, cameras and sensor batteries (low ones in red). **Bins** — collections from [Waste Collection Schedule](https://github.com/mampfes/hacs_waste_collection_schedule) with drawn bins in their colours, what goes out next and when.

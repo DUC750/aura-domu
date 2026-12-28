@@ -637,6 +637,13 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .transport-card :is(.label,.value,.state-chip),.transport-card small{min-width:0;white-space:normal;overflow-wrap:anywhere}
 .transport-card .label svg{flex:none}
 .transport-card .state-chip.hot{color:var(--warn)}
+.history-tile{gap:7px;overflow-wrap:anywhere}
+.history-tile small,.history-plot,.history-times{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.history-times,.history-plot{width:100%}
+.history-plot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.history-plot>div,.history-times{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.history-plot>div{flex-direction:column;text-align:end}
+.history-plot svg{width:100%;height:110px;fill:currentColor;color:var(--accent);border-block:1px solid color-mix(in srgb,var(--muted) 24%,transparent)}
 .special-form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .special-form .pick span,.special-error{overflow-wrap:anywhere;white-space:normal}
 .pick-dialog[open]{display:flex;flex-direction:column;animation:rise .25s ease both}
@@ -2201,6 +2208,10 @@ const signalScenes = `
 /* ---------- język: polski (teksty w kodzie) albo angielski (słownik EN, klucz = polski tekst) ---------- */
 let LANG = 'pl';
 const EN = {
+  'Wartość średnia':'Mean',
+  'Zmiana':'Change',
+  'Zakres czasu':'Time range',
+  'Historia i statystyki':'History and statistics',
   'Szukaj światła lub pokoju…':'Search for a light or room…','Kafelek „Światła” na Domu':'Lights tile on Home','Co się otwiera po stuknięciu kafelka.':'What opens when you tap the tile.','Zakładka Pokoje':'Rooms tab','Okno ze wszystkimi światłami':'Window with all lights',
   'Kamery w kafelku na Domu':'Cameras in the Home tile','Jeden kafelek pokazuje kamery po kolei, zmieniasz je strzałkami. Kafelek „Kamery” włączysz w kartach na Domu.':'One tile shows the cameras one at a time, you change them with arrows. Turn on the “Cameras” tile in the Home cards.','Teraz: wszystkie kamery.':'Now: all cameras.','Wybierz kamery':'Choose cameras','Poprzednia kamera':'Previous camera','Następna kamera':'Next camera',
   'Szerokość':'Width', 'Szerokość: {n}':'Width: {n}', 'Szerokość w kolumnach: {n}':'Width in columns: {n}',
@@ -3162,6 +3173,67 @@ const PARCEL_ROLE_ID = /_(incoming|delivered|outgoing|outgoing_delivered|awaitin
 const TRANSPORT_FIELDS = {departure:'Najbliższe odjazdy',delay:'Opóźnienie',leave_at:'Wyjdź o',travel_time:'Czas podróży',changes:'Przesiadki',disruption:'Czujnik zakłóceń'};
 const DEPARTURE_LIMIT = 6;
 const transportDomain = key => key === 'disruption' ? 'binary_sensor' : 'sensor';
+const CHART_RANGES = {'24h':24,'7d':168,'30d':720};
+const CHART_HOUR = 3600000;
+const chartNumber = v => typeof v === 'number' ? Number.isFinite(v) ? v : null
+  : typeof v === 'string' && v.trim() && Number.isFinite(Number(v)) ? Number(v) : null;
+const chartEntity = id => typeof id === 'string' && id.length <= 255 && /^(sensor|number|input_number|counter)\.[a-z0-9_]+$/.test(id);
+const chartLabel = ({name,entity},card) => name || (card.row(entity) ? card.labelFor(card.row(entity)) : entity);
+const chartRange = range => nf(loc(),{style:'unit',unit:range === '24h' ? 'hour' : 'day',unitDisplay:'short'}).format(parseInt(range,10));
+
+// Recorder history describes state changes. Weight readings by duration and leave
+// an hour empty if any of it is unknown, including time before the first state.
+function historyMeans(rows,start,hours) {
+  const sums = Array(hours).fill(0), end = start + hours * CHART_HOUR;
+  let at = start, value = null;
+  function advance(until) {
+    while (at < until) {
+      const i = Math.floor((at - start) / CHART_HOUR);
+      const next = Math.min(until,start + (i + 1) * CHART_HOUR);
+      if (value == null) sums[i] = null;
+      else if (sums[i] != null) sums[i] += value * ((next - at) / CHART_HOUR);
+      at = next;
+    }
+  }
+  for (const row of rows) {
+    const t = (row.lu ?? row.lc) * 1000;
+    if (!Number.isFinite(t)) continue;
+    if (t >= end) break;
+    advance(t);
+    value = chartNumber(row.s);
+  }
+  advance(end);
+  return sums;
+}
+
+async function chartData(hass,entity,range,bars,now) {
+  const hours = CHART_RANGES[range], end = Math.floor(now / CHART_HOUR) * CHART_HOUR;
+  const start = end - hours * CHART_HOUR, type = bars ? 'change' : 'mean';
+  const times = {start_time:new Date(start).toISOString(),end_time:new Date(end).toISOString()};
+  let values = Array(hours).fill(null);
+  try {
+    const stats = await hass.callWS({type:'recorder/statistics_during_period',...times,statistic_ids:[entity],period:'hour',types:[type]});
+    for (const row of stats?.[entity] || []) {
+      const i = (row.start - start) / CHART_HOUR;
+      if (Number.isInteger(i) && i >= 0 && i < hours) values[i] = chartNumber(row[type]);
+    }
+  } catch (error) {
+    if (bars) throw error;
+  }
+  if (!bars && !values.some(Number.isFinite)) {
+    const history = await hass.callWS({type:'history/history_during_period',...times,entity_ids:[entity],minimal_response:true,no_attributes:true,significant_changes_only:false});
+    values = historyMeans(history?.[entity] || [],start,hours);
+  }
+  // Use complete 24-hour intervals for longer windows. Never present a
+  // partial sum as a full day's consumption.
+  const step = hours === 24 ? 1 : 24, points = [];
+  for (let i = 0; i < hours; i += step) {
+    const group = values.slice(i,i + step);
+    points.push(group.every(Number.isFinite) ? group.reduce((a,b)=>a+b,0) / (bars ? 1 : step) : null);
+  }
+  return {start,end,points};
+}
+
 function specialTileTypes() {
   const title = T('Odjazdy');
   const defaults = {name:'',departure:[],delay:'',leave_at:'',travel_time:'',changes:'',disruption:''};
@@ -3230,6 +3302,21 @@ function specialTileTypes() {
       picker:field=>Object.hasOwn(TRANSPORT_FIELDS,field) ? {
         title:T(TRANSPORT_FIELDS[field]),max:DEPARTURE_LIMIT,accept:r=>r.domain === transportDomain(field)
       } : null
+    }
+  },{
+    type:'history',anyTab:true,
+    clean(o) {
+      if (Object.keys(o).length !== 3 || !chartEntity(o.entity) || !sharedText(o.name,64) ||
+          typeof o.range !== 'string' || !Object.hasOwn(CHART_RANGES,o.range)) return null;
+      return {entity:o.entity,name:o.name.trim(),range:o.range};
+    },
+    label:chartLabel,
+    render(o) { return {wide:true,html:this.historyTile(o)}; },
+    editor:{
+      title:T('Historia i statystyki'),defaults:{entity:'',name:'',range:'24h'},
+      render:(draft,pick)=>`<label class="note-line">${escapeHTML(T('Nazwa'))}<input class="ed-input" name="name" maxlength="64" value="${escapeHTML(draft.name)}"></label>
+        ${pick('entity')}<label class="note-line">${escapeHTML(T('Zakres czasu'))}<select class="ed-input" name="range">${Object.keys(CHART_RANGES).map(r=>`<option value="${r}"${r === draft.range ? ' selected' : ''}>${escapeHTML(chartRange(r))}</option>`).join('')}</select></label>`,
+      picker:field=>field === 'entity' ? {title:T('Czujnik'),accept:r=>chartEntity(r.id) && chartNumber(r.state) !== null} : null
     }
   },{
     type:'link',
@@ -4941,10 +5028,10 @@ const sharedTiles = (value,own = false) => {
     layout.sep = v => Array.isArray(v) && v.length <= 20 && v.every(item=>screenFields(item,{
       id:id=>typeof id === 'string' && /^s\d{1,3}$/.test(id),name:sepNameOk,
     }) && Object.hasOwn(item,'id') && Object.hasOwn(item,'name')) && new Set(v.map(item=>item.id)).size === v.length;
-    layout.special = v => sharedEntries(v,30,(id,item)=>specialId(id) && screenFields(item,{
-      type:t=>['parcels','departures','media'].includes(t) && Boolean(specialTileType(t)),options:isObj,
-    }) && Boolean(cleanSpecialTile(item)));
   }
+  layout.special = v => sharedEntries(v,30,(id,item)=>specialId(id) && screenFields(item,{
+    type:t=>t === 'history' || (own && ['parcels','departures','media'].includes(t)),options:isObj,
+  }) && Boolean(cleanSpecialTile(item)));
   if (!screenFields(value,layout)) return false;
   if ((value.add?.length || 0) + Object.keys(value.special || {}).length > 30) return false;
   return ['order','hide','show'].every(field=>(value[field] || []).every(key=>
@@ -5346,6 +5433,7 @@ class AuraDomu extends HTMLElement {
   }
 
   disconnectedCallback() {
+    this.chartCache = null;
     this.cancelTileDrag();
     this.cancelHassRender();
     if (this.padKeys) window.removeEventListener('keydown',this.padKeys);
@@ -6171,6 +6259,71 @@ class AuraDomu extends HTMLElement {
       <small>${T('Najbliższe odjazdy')}</small><strong class="value">${escapeHTML(next || '—')}</strong>
       ${later.length ? `<small>${escapeHTML(later.join(' · '))}</small>` : ''}
       ${pills ? `<div class="chips tile-chips">${pills}</div>` : ''}</div></article>`;
+  }
+  historyMemo() {
+    const user = this._hass?.user?.id, conn = this._hass?.connection;
+    if (!this.chartCache || this.chartCache.user !== user || this.chartCache.conn !== conn)
+      this.chartCache = {user,conn,entries:new Map()};
+    return this.chartCache.entries;
+  }
+  // Only request data for tiles actually rendered on the active page.
+  syncHistoryTiles() {
+    const entries = this.historyMemo(), active = new Set();
+    for (const el of this.root?.querySelectorAll?.('[data-chart]') || []) {
+      if (el.closest('[hidden]')) continue;
+      const key = el.dataset.chart;
+      active.add(key);
+      const entry = entries.get(key), now = Date.now();
+      if (!this._hass?.callWS || entry?.busy || now < entry?.retry ||
+          !entry?.retry && entry?.data?.end === Math.floor(now / CHART_HOUR) * CHART_HOUR) continue;
+      const [entity,range,mode] = key.split('|');
+      const pending = {busy:true,data:entry?.data};
+      entries.set(key,pending);
+      chartData(this._hass,entity,range,mode === 'change',now)
+        .then(data=>({data,retry:data.points.at(-1) == null ? Date.now() + 300000 : 0}),
+          ()=>({error:true,retry:Date.now() + 300000}))
+        .then(result=>{
+          if (this.chartCache?.entries !== entries || entries.get(key) !== pending) return;
+          entries.set(key,result);
+          this.queue();
+        });
+    }
+    for (const key of entries.keys()) if (!active.has(key)) entries.delete(key);
+  }
+  historyTile(o) {
+    const row = this.row(o.entity), readable = row && !row.hidden;
+    const bars = ['total','total_increasing'].includes(row?.attrs.state_class);
+    const unit = row?.attrs.unit_of_measurement || '';
+    const key = [o.entity,o.range,bars ? 'change' : 'mean',unit].join('|');
+    const entry = readable && this.historyMemo().get(key);
+    const body = !readable || entry?.error ? escapeHTML(T('Brak odczytu')) : entry?.data
+      ? this.historyPlot(entry.data,bars,unit) : '…';
+    return `<article class="tile wide-tile history-tile"${readable ? ` data-chart="${escapeHTML(key)}"` : ''}>
+      <span class="label">${icon('spark')}${escapeHTML(chartLabel(o,this))}</span>
+      <small>${escapeHTML(chartRange(o.range))} · ${escapeHTML(T(bars ? 'Zmiana' : 'Wartość średnia'))} ${escapeHTML(unit)}</small>
+      ${body}</article>`;
+  }
+  historyPlot({points,start,end},bars,unit) {
+    const valid = points.filter(Number.isFinite);
+    if (!valid.length) return escapeHTML(T('Brak danych'));
+    if (bars) valid.push(0);
+    const low = Math.min(...valid), high = Math.max(...valid);
+    const y = v=>high === low ? 50 : 96 - 92 * (v-low)/(high-low);
+    const width = 600 / points.length, step = (end-start)/points.length;
+    const stamp = dtf(loc(),{timeZone:this._hass?.config?.time_zone,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+    const num = v=>nf(loc(),{maximumSignificantDigits:5}).format(v);
+    const labels = [], shapes = points.map((v,i)=>{
+      if (v == null) return '';
+      const x = (i + .5) * width, top = y(v), zero = y(0);
+      const label = escapeHTML(`${stamp.format(start+i*step)} · ${num(v)} ${unit}`);
+      labels.push(label);
+      if (bars) return `<rect x="${x-width*.4}" y="${Math.min(top,zero)}" width="${width*.8}" height="${Math.max(1,Math.abs(top-zero))}" rx="2"><title>${label}</title></rect>`;
+      const line = points[i-1] == null ? '' : `<line x1="${x-width}" y1="${y(points[i-1])}" x2="${x}" y2="${top}" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+      return `${line}<circle cx="${x}" cy="${top}" r="1" stroke="currentColor" stroke-width="4" vector-effect="non-scaling-stroke"><title>${label}</title></circle>`;
+    }).join('');
+    return `<div class="history-plot"><div><span>${num(high)}</span><span>${num(low)}</span></div>
+      <svg viewBox="0 0 600 100" preserveAspectRatio="none" role="img" aria-label="${labels.join(', ')}">${shapes}</svg></div>
+      <div class="history-times"><span>${escapeHTML(stamp.format(start))}</span><span>${escapeHTML(stamp.format(end))}</span></div>`;
   }
   renderSpecialTile(instance,ctx) {
     return specialTileType(instance.type)?.render.call(this,instance.options,ctx);
@@ -7714,7 +7867,7 @@ class AuraDomu extends HTMLElement {
   pickOptions(kind,id) {
     if (kind === 'special') {
       const ed = this.editing;
-      return ed?.type === 'special' && ed.account === this.localKey() && this.tabEdit === ed.tab && this.ui.page === ed.tab
+      return ed?.type === 'special' && ed.account === this.localKey() && this.specialPageMatches(ed.tab) && (ed.tab.startsWith('room:') ? this.editMode : this.tabEdit === ed.tab)
         ? this.specialPickerOptions(ed.kind,id,ed.draft) : null;
     }
     if (kind === 'virtual-device') return this.virtualPickOptions(id);
@@ -11940,7 +12093,7 @@ class AuraDomu extends HTMLElement {
     // Navigation, Home and Settings share one visibility snapshot during a synchronous render.
     const previous = this.renderTabs;
     this.renderTabs = {};
-    try { this.renderDashboard(); this.syncOrbAssist(); }
+    try { this.renderDashboard(); this.syncHistoryTiles(); this.syncOrbAssist(); }
     finally { this.renderTabs = previous; }
   }
 
