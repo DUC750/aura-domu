@@ -1021,6 +1021,12 @@ button.srv-box:active,button.srv-row:active{box-shadow:var(--sunken-sm)}
 .blind .label > span{display:flex;flex-direction:column;min-width:0}.blind .label small{font-size:11px;color:var(--muted);font-weight:400}
 .cards .tile{min-height:180px;justify-content:flex-start}
 .cards .card-body{justify-content:flex-start}
+.appliance-detail .label{font-size:18px;max-width:100%;overflow-wrap:anywhere}
+.appliance-detail h3{margin:12px 0 0;font-size:15px}
+.appliance-detail .device-rows div{font-size:14px;overflow-wrap:anywhere}
+.appliance-detail .device-rows b{white-space:normal}
+.appliance-detail .device-program{flex-wrap:wrap}
+.appliance-detail .device-program .pick{min-width:min(150px,100%)}
 .device-program{display:flex;gap:8px;align-items:center;width:100%;position:relative;z-index:1;margin-top:4px}
 .device-program .pick{flex:1;min-width:0}
 .device-rows{display:grid;gap:5px;width:100%;position:relative;z-index:1;margin-top:4px}
@@ -2210,6 +2216,13 @@ const signalScenes = `
 /* ---------- język: polski (teksty w kodzie) albo angielski (słownik EN, klucz = polski tekst) ---------- */
 let LANG = 'pl';
 const EN = {
+  'Duplikuj':'Duplicate',
+  'Kopia ma własny układ i steruje tymi samymi encjami w Home Assistant.':'The copy has its own layout and controls the same Home Assistant entities.',
+  'Brak wolnych miejsc na kopię zakładki.':'No free tab slots remain for a copy.',
+  'Nadchodzące wydarzenia':'Upcoming events',
+  'Szczegóły':'Details',
+  'Konserwacja':'Maintenance',
+
   'Wartość średnia':'Mean',
   'Zmiana':'Change',
   'Zakres czasu':'Time range',
@@ -7320,7 +7333,7 @@ class AuraDomu extends HTMLElement {
         (picker || tile)?.scrollIntoView({block:'start',behavior:'smooth'});
       }
     });
-    this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); this.camHoldEnd(); if (this.editing?.type === 'devpop') { this.setCamFull(false); this.$('.aura-dialog').querySelectorAll('iframe').forEach(f=>f.remove()); this.stopPopPlayer(); this.disarm(); } this.bellCameraEnd(); this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
+    this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); if (this.editing?.type === 'appliance') this.disarm(); this.camHoldEnd(); if (this.editing?.type === 'devpop') { this.setCamFull(false); this.$('.aura-dialog').querySelectorAll('iframe').forEach(f=>f.remove()); this.stopPopPlayer(); this.disarm(); } this.bellCameraEnd(); this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
     this.$('.aura-dialog').addEventListener('cancel',ev=>{
       if (this.editing?.saving) ev.preventDefault();
       // Esc / wstecz przy kamerze na pełnym ekranie zamyka tylko pełny ekran, okienko zostaje
@@ -8186,6 +8199,11 @@ class AuraDomu extends HTMLElement {
       this.setLangPref(val);
       // zmiana języka buduje kartę od nowa: fokus wraca na przycisk języka
       setTimeout(()=>{ if (this.isConnected && this.ui.page === 'settings' && !this.shadowRoot.activeElement) this.$('.lang-pick')?.focus({preventScroll:true}); },120);
+    }
+    if (pick.kind === 'program' && val && this.editing?.type === 'appliance') {
+      const ed = this.editing;
+      if (!this.agendaSessionMatches(ed.session) || this.readOnly(ed.id) || this.applianceFor(ed.id)?.program !== pick.id) return;
+      this.disarm();
     }
     if (pick.kind === 'program' && val) void this.call(pick.id,'select','select_option',{entity_id:pick.id,option:val},'Nie udało się zmienić trybu.');
     if (pick.kind === 'select' && val) {
@@ -9592,6 +9610,11 @@ class AuraDomu extends HTMLElement {
     if (ed.type === 'server') { this.setHTML('.aura-dialog',this.serverDialog()); return; }
     if (ed.type === 'heatplan') { this.setHTML('.aura-dialog',this.hpDialog()); return; }
     if (ed.type === 'alarmpad') { this.setHTML('.aura-dialog',this.alarmPadDialog()); return; }
+    if (ed.type === 'appliance') {
+      const more = `<button class="mini" data-act="ed-ha" data-val="${escapeHTML(ed.id)}">${escapeHTML(T('Szczegóły w Home Assistant'))}</button>`;
+      this.setHTML('.aura-dialog',`<section class="appliance-detail" data-appliance="${escapeHTML(ed.id)}">${this.applianceDialog(ed)}</section>${foot(more)}`);
+      return;
+    }
     if (ed.type === 'devpop') { this.renderPopup(); return; }
     if (ed.type === 'securityAction') {
       const row = this.row(ed.id);
@@ -10508,7 +10531,8 @@ class AuraDomu extends HTMLElement {
         const remote = by('binary_sensor',['remote_start','remote_control_start_allowed','remote_control','remote_control_enabled'],/remote_start|fernstart|zdalny_start|remote_control/);
         const fallback = {washer:'Pralka',dryer:'Suszarka',dishwasher:'Zmywarka',coffee:'Ekspres do kawy',oven:'Piekarnik'}[kind];
         const ids = {start_time:startAt,duration:total,remaining:left,end_time:end,progress,temperature:temp,door,program,start,remote_start:remote,pause,resume,stop};
-        (cfg.devices ||= []).push({type:kind,name:d.name_by_user || d.name || T(fallback),status:status.id,...Object.fromEntries(Object.entries(ids).filter(([,r])=>r).map(([k,r])=>[k,r.id]))});
+        const problems = list.filter(r=>r.domain === 'binary_sensor' && r.attrs.device_class === 'problem').map(r=>r.id);
+        (cfg.devices ||= []).push({type:kind,name:d.name_by_user || d.name || T(fallback),status:status.id,...(problems.length ? {problems} : {}),...Object.fromEntries(Object.entries(ids).filter(([,r])=>r).map(([k,r])=>[k,r.id]))});
       }
       // temperatura pokoju: ranking czujników (czujnik pokojowy z wilgotnością > mały czujnik > elektronika), wybór nie zależy
       // od chwilowej dostępności — niedostępny czujnik daje „—”, a nie przeskok na inny; bez czujnika: termostat pokoju
@@ -14697,7 +14721,37 @@ class AuraDomu extends HTMLElement {
     }
     return this.stateText(row);
   }
-  deviceCard(device,{editing = false,preview = false} = {}) {
+  applianceFor(id) {
+    for (const room of this.getModel().roomsCfg) {
+      const device = room.devices?.find(d=>(d.status || d.entity) === id && APPLIANCE_KINDS.some(([,kind])=>kind === d.type));
+      if (device) return device;
+    }
+  }
+  applianceCommandReady(statusId,{id,option}) {
+    const device = this.applianceFor(statusId), states = this._hass?.states;
+    if (!device || !available(states?.[statusId]) || this.readOnly(statusId) || this.readOnly(id) ||
+        !states[id] || states[id].state === 'unavailable' || this.pending.has(id)) return false;
+    if (id !== device.start) return id === device.stop;
+    if (device.remote_start && states[device.remote_start]?.state !== 'on') return false;
+    if (device.program && !available(states[device.program])) return false;
+    return !id.startsWith('select.') || (option && states[device.program]?.state === option &&
+      states[device.program].attributes.options?.includes(option));
+  }
+  applianceMaintenance(device) {
+    const rows = listOf(device.problems).map(({entity,name,label})=>{
+      const row = this.row(entity);
+      if (!row || row.hidden) return '';
+      const state = !available(row) ? T('Brak odczytu') : row.state === 'off' ? 'OK' : this.stateText(row);
+      return `<div><span>${escapeHTML(label || name || this.labelFor(row))}</span><b class="${row.state === 'on' ? 'warn' : ''}">${escapeHTML(state)}</b></div>`;
+    }).join('');
+    return rows ? `<h3>${escapeHTML(T('Konserwacja'))}</h3><div class="device-rows">${rows}</div>` : '';
+  }
+  applianceDialog(ed) {
+    const device = this.agendaSessionMatches(ed.session) && this.applianceFor(ed.id);
+    if (!device || !this.row(ed.id) || this.config?.popups === false) return escapeHTML(T('Brak odczytu'));
+    return this.deviceCard(device,{detail:true});
+  }
+  deviceCard(device,{editing = false,preview = false,detail = false} = {}) {
     if (device.type === 'vacuum') return this.vacuumCard(device);
     if (device.type === 'ventilation') return this.ventilationCard(device);
     const status = this.row(device.status) || this.row(device.entity);
@@ -14735,7 +14789,7 @@ class AuraDomu extends HTMLElement {
       const row = this.row(id);
       if (!row || ['button','switch','light','select'].includes(row.domain)) return '';
       // AGD w spoczynku: koniec, pozostały czas i postęp są niedostępne do startu programu, więc ich nie pokazujemy
-      if (appliance && !busy && !available(row)) return '';
+      if (appliance && (detail || !busy) && !available(row)) return '';
       const text = row.domain === 'binary_sensor' && openingClasses.has(row.attrs.device_class) ? this.stateText(row) : row.domain === 'binary_sensor' ? T(row.state === 'on' ? (key === 'bin_full' ? 'Pełny' : key === 'water_full' ? 'Pełny' : 'Tak') : (key === 'bin_full' || key === 'water_full') ? 'OK' : 'Nie') : this.applianceState(row,{useRawState:false});
       // #219: kuweta ma własny opis czasu (wizyta), AGD — czas trwania programu
       const name = key === 'duration' && device.type === 'litter_box' ? 'Czas wizyty' : deviceLabels[key];
@@ -14745,27 +14799,40 @@ class AuraDomu extends HTMLElement {
       ...Object.entries(device).filter(([key,value])=>!deviceSkip.has(key) && key !== 'status' && key !== 'entity' && !deviceActions[key] && typeof value === 'string').map(([key,id])=>extraRow(id,key)),
       ...(Array.isArray(device.rows) ? listOf(device.rows).map(({entity,label})=>extraRow(entity,undefined,typeof label === 'string' ? label.trim() : '')) : []),
     ].join('');
+    const viewOnly = appliance && status && this.readOnly(status.id);
     const problems = listOf(device.problems).map(item=>this.row(item.entity)).filter(row=>row?.state === 'on');
     const actions = [
       ...(main && powerDomains.has(main.domain) ? [{key:'entity',row:main,name:T('Zasilanie')}] : []),
       ...Object.entries(device).filter(([key,value])=>deviceActions[key] && typeof value === 'string' && !(appliance && ['stop','pause','resume'].includes(key) && !busy)).map(([key,id])=>({key,row:this.row(id),name:T(deviceActions[key])})),
       ...listOf(device.switches).map(item=>({key:'switch',row:this.row(item.entity),name:item.name})),
     ].filter(a=>a.row).map(({key,row,name})=>{
+      if (appliance && (viewOnly || this.readOnly(row.id))) return '';
       const id = escapeHTML(row.id), sure = appliance && key === 'stop';
       if (row.domain === 'button') return `<button class="mini${sure && this.lockArm === `confirm:${row.id}` ? ' arm' : ''}" data-act="press" data-id="${id}"${sure ? this.confirmAttrs(row.id) : ''} ${!available(row) || this.pending.has(row.id) ? 'disabled' : ''}>${icon('arrow')}${escapeHTML(sure ? this.confirmLabel(row.id,this.displayText(name)) : this.displayText(name))}</button>`;
       if (powerDomains.has(row.domain)) return `<button class="mini" data-act="toggle" data-id="${id}" aria-pressed="${row.state === 'on'}" ${!['on','off'].includes(row.state) || this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}${escapeHTML(this.displayText(name))}</button>`;
       return '';
     }).join('') + (valve ? this.valveButton(valve) : '') + (main && !appliance ? `<button class="mini" data-act="details" data-ha="1" data-id="${escapeHTML(main.id)}">${icon('more')}${escapeHTML(T('Więcej'))}</button>` : '');
     const glyph = device[VIRTUAL_DEVICE] ? device.icon : deviceGlyph[device.type] || (main?.domain === 'humidifier' ? 'water' : 'device');
-    const program = appliance && !busy ? this.programPicker(device) : '';
+    const program = appliance && !busy && !viewOnly ? this.programPicker(device) : '';
     const statusText = device[VIRTUAL_DEVICE] ? (device.status ? (available(status) ? this.stateText(status) : T('Brak odczytu')) : '') : status ? this.applianceState(status) : '—';
     const virtualAction = device[VIRTUAL_DEVICE] && !preview && (editing && this.canManageVirtual() ?
       `<button class="mini" data-act="virtual-edit" data-val="${escapeHTML(device[VIRTUAL_DEVICE])}">${icon('settings')}${T('Edytuj')}</button>` :
       status ? `<button class="mini" data-act="details" data-ha="1" data-id="${escapeHTML(status.id)}">${icon('more')}${T('Więcej')}</button>` : '');
-    const controls = actions || virtualAction;
+    const showDetails = appliance && status && !detail && !preview;
+    const details = showDetails ? `<button class="mini" data-act="appliance-details" data-id="${escapeHTML(status.id)}" aria-haspopup="dialog">${icon('more')}${escapeHTML(T('Szczegóły'))}</button>` : '';
+    const controls = (actions || virtualAction || '') + details;
     const name = device[VIRTUAL_DEVICE] ? device.name : this.displayText(main?.alias || device.name || T('Urządzenie'));
+    if (detail) {
+      const active = this.row(device.start), selected = this.row(device.program);
+      const current = busy && active?.domain === 'select' && available(active) ? active : selected;
+      const programme = available(current) && (busy || !program || this.readOnly(current.id)) ? line(T('Program'),this.programLabel(current,current.state)) : '';
+      return `<h2 class="label">${icon(glyph)}${escapeHTML(name)}</h2>
+        <div class="card-body"><span class="big-value">${escapeHTML(statusText)}</span>
+        ${programme || rowsHTML ? `<div class="device-rows">${programme}${rowsHTML}</div>` : ''}${program}
+        ${controls ? `<div class="device-actions">${controls}</div>` : ''}${this.applianceMaintenance(device)}</div>`;
+    }
     return `<article class="tile${busy ? ' active' : ''}"><span class="label">${icon(glyph)}${escapeHTML(name)}</span>
-      <div class="card-body">${statusText || !device[VIRTUAL_DEVICE] ? `<span class="big-value">${escapeHTML(statusText)}</span>` : ''}${problems.length ? `<small class="warn">Problem: ${escapeHTML(problems.map(r=>this.labelFor(r)).join(', '))}</small>` : ''}
+      <div class="card-body"${showDetails ? ` data-appliance="${escapeHTML(status.id)}"` : ''}>${statusText || !device[VIRTUAL_DEVICE] ? `<span class="big-value">${escapeHTML(statusText)}</span>` : ''}${problems.length ? `<small class="warn">Problem: ${escapeHTML(problems.map(r=>this.labelFor(r)).join(', '))}</small>` : ''}
       ${rowsHTML ? `<div class="device-rows">${rowsHTML}</div>` : ''}${program}${controls ? `<div class="device-actions">${controls}</div>` : ''}</div></article>`;
   }
   // zawór (valve.*): jeden przycisk otwórz/zamknij, zawsze na dwa stuknięcia (zawór wody lub gazu nie przełącza się przypadkiem)
@@ -14790,8 +14857,10 @@ class AuraDomu extends HTMLElement {
     const list = sel && available(sel) && Array.isArray(sel.attrs.options) && sel.attrs.options.length ? sel.attrs.options : null;
     if (!list && !start) return '';
     const chosen = list ? list.includes(sel.state) : true;
-    const pick = list ? this.pickButton('program','dev-program-pick',sel.id) : '';
-    const allowed = !remote || remote.state === 'on', off = !start || start.state === 'unavailable' || this.pending.has(start.id) || !allowed;
+    const pick = list && !this.readOnly(sel.id) ? this.pickButton('program','dev-program-pick',sel.id) : '';
+    const allowed = !device.remote_start || remote?.state === 'on';
+    const off = !start || this.readOnly(start.id) || start.state === 'unavailable' || this.pending.has(start.id) || !allowed ||
+      (device.status && !available(this.row(device.status))) || (device.program && !list);
     // Home Connect: start = ten sam program w „aktywnym programie”; inne integracje: przycisk startu
     const go = !start ? '' : start.domain === 'select'
       ? (list ? `<button class="mini${this.lockArm === `confirm:${start.id}` ? ' arm' : ''}" data-act="select" data-id="${escapeHTML(start.id)}" data-option="${escapeHTML(sel.state)}"${this.confirmAttrs(start.id)} ${off || !chosen ? 'disabled' : ''}>${icon('play')}${escapeHTML(this.confirmLabel(start.id,T('Start')))}</button>` : '')
@@ -21994,7 +22063,10 @@ class AuraDomu extends HTMLElement {
       }
     }
     const button = ev.target.closest('button') || ev.target.closest('.tile-link[data-act="menu-link"]') || this.hitDuringEnter(ev);
+    if (button?.disabled) return;
     if (button?.dataset.confirm && button.dataset.id) {
+      const appliance = button.closest?.('[data-appliance]')?.dataset.appliance;
+      if (appliance && !this.applianceCommandReady(appliance,button.dataset)) { this.disarm(); return; }
       const key = `confirm:${button.dataset.id}`;
       if (this.lockArm !== key) { this.lockArm = key; clearTimeout(this.lockArmTimer); this.lockArmTimer = setTimeout(()=>{ this.lockArm = null; this.queue(); },5000); this.queue(); return; }
       this.lockArm = null; clearTimeout(this.lockArmTimer);
@@ -22504,6 +22576,13 @@ class AuraDomu extends HTMLElement {
     if (act === 'power' && this.snapshot.power) this.showEvent({text:T('Chwilowy pobór mocy domu'),kind:'energy',livePower:true});
     if (act === 'close-event') this.showEvent(null);
     // „Więcej” prowadzi prosto do okna HA (prędkość wentylatora, tryby itd.); stuknięcie w nazwę kafelka otwiera okienko Aura
+    if (act === 'appliance-details') {
+      if (!this.row(id)) return;
+      this.disarm();
+      if (this.config?.popups === false || !this.applianceFor(id)) this.details(id,true);
+      else this.openEditor({type:'appliance',id,session:this.agendaSession()});
+      return;
+    }
     if (act === 'details') this.details(id,button.dataset.ha === '1');
     if (act === 'pop-map' && id && this.editing?.type === 'devpop') { (this.popMapShown ||= new Set()).add(id); this.renderEditor(); }
     if (act === 'toggle') void this.toggle(id);
