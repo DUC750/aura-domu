@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.25.1
+
+- **Charts are easier to read:** History and statistics tiles now have round numbers on the side, light grid lines, and hours, weekdays or dates below.
+- **See any value:** tap a chart to see the value and the exact time, and tap elsewhere to hide it. On a computer, rest the mouse on the chart or use the arrow keys.
+- **Full width everywhere:** a chart added to Rooms, Weather, Football or F1 no longer shrinks to a small tile after saving.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.25.0
 
 - **Return to Home:** a wall tablet can go back to Home by itself after 1, 2, 5 or 10 minutes without a touch. It also comes back from another Home Assistant page, such as Music Assistant, when you opened it with a shortcut in the Aura menu. It does not interrupt an alarm, a camera, typing or unsaved changes. Off by default, chosen on each device in Settings → Screen saver and animations.

@@ -816,6 +816,11 @@
     ],
     "0.25.0 server temperatures without voltages (445)": [
       "server-card.test.mjs"
+    ],
+    "0.25.1 readable charts with values on tap and full width (446)": [
+      "chart-axes-446.test.mjs",
+      "chart-width-446.test.mjs",
+      "history-tile-368.test.mjs"
     ]
   },
   "translationKeys": [
