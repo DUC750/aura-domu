@@ -6,7 +6,7 @@ Every tab in detail. Tabs without data stay hidden.
 
 ## Home
 
-Clock, greeting and a **home mood orb**: its colour follows room temperatures, its pulse follows power draw, red means an alarm. Below: scenes, *Now* tiles — lights with "turn all off", thermostat, energy with a chart, security — and rooms. Events such as the doorbell, a leak, CO or finished laundry appear on the orb, and reminders show up when the bins go out tomorrow or an F1 weekend is on. A **Notices** bar above *Now* shows only what needs attention: Home Assistant notifications (× dismisses them in HA), windows and doors left open for more than 5 minutes, a finished appliance, and your own sensors or helpers (for example "mail in the box"). It disappears when there is nothing to show; each source can be switched off in **Settings → Notices on Home**.
+Clock, greeting and a **home mood orb**: its colour follows room temperatures, its pulse follows power draw, red means an alarm. Below: scenes, *Now* tiles — lights with "turn all off", thermostat, energy with a chart, security — and rooms. Events such as the doorbell, a leak, CO or finished laundry appear on the orb, and reminders show up when the bins go out tomorrow or an F1 weekend is on. A **Notices** bar above *Now* shows only what needs attention: Home Assistant notifications (× dismisses them in HA), windows and doors left open for more than 5 minutes, a finished appliance, and your own sensors or helpers (for example "mail in the box"). It disappears when there is nothing to show; each source can be switched off in **Settings → Notices on Home**. To keep Home for the cards only, choose **Do not show** in **Settings → Home → Rooms on Home**; the Rooms tab still shows every room.
 
 ## Rooms
 

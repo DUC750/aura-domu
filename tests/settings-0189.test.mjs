@@ -114,3 +114,29 @@ test('kalendarz: wydarzenia ze słowami z Ustawień są ukryte (bez polskich zna
   c.setPrefs(p => { p.ui.cal_hide = 'URODZINY, spotkanie'; });
   assert.deepEqual(c.calEventsSorted().map(e => e.summary), ['Dentysta']);
 });
+
+test('#448: Settings hide and show the Rooms section on Home, the same choice as Hide in Customise', () => {
+  const c = card(), html = {};
+  c.setHTML = (sel, v) => { html[sel] = v; };
+  c.$ = () => null;
+  const settings = () => { const m = c.getModel(); c.renderSettingsBlocks(m.rooms, m.rows); return Object.values(html).join(''); };
+  const pressed = v => settings().match(new RegExp(`data-act="home-rooms" data-val="${v}" aria-pressed="(true|false)"`))?.[1];
+  const press = val => {
+    const b = {dataset:{act:'home-rooms', val}, closest:() => null}; b.closest = () => b;
+    c.click({target:{closest:sel => sel === 'button' ? b : null}, composedPath:() => [b], preventDefault(){}, stopPropagation(){}});
+  };
+  const shown = () => { const m = c.getModel(); return c.homeRoomsBlock(m.rooms, m.rooms).html !== ''; };
+  multiPick(c, 'home_rooms', ['sypialnia', 'salon']);
+  assert.deepEqual([pressed(true), pressed(false), shown()], ['true', 'false', true]);
+  press('false');
+  assert.deepEqual([pressed(true), pressed(false), shown()], ['false', 'true', false]);
+  assert.deepEqual(plain(c.uiPrefs().tab_tiles.home.hide), ['home:rooms']);
+  assert.doesNotMatch(settings(), /data-pick="ui" data-id="home_rooms"/, 'no room picker while the section is hidden');
+  press('false');
+  assert.deepEqual(plain(c.uiPrefs().tab_tiles.home.hide), ['home:rooms'], 'a second tap changes nothing');
+  press('true');
+  assert.equal(shown(), true);
+  assert.deepEqual(plain(c.prefs().ui.home_rooms), ['sypialnia', 'salon'], 'the chosen rooms stay');
+  c.editTabTile('home', 'hide', 'home:rooms');
+  assert.equal(pressed(false), 'true', 'Hide in Customise shows in Settings');
+});
