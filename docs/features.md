@@ -37,7 +37,7 @@ An optional **heat pump** tile shows the outdoor unit, operating status and avai
 
 ## Blinds
 
-A tab of its own (shown when the house has blinds): every blind as a drawn window with the blind lowered to its real position, a position slider and ▲ ■ ▼ (venetian blinds also get a slider for the slats, or Open and Close when the cover does not accept a slat position), grouped by room and floor, plus **Open all / 50% / Close all**. Gates and garage doors stay on Security, so *Close all* never moves them. The Home screen gets a **Blinds** card next to Lights, Climate, Energy and Security.
+A tab of its own (shown when the house has blinds): every blind as a drawn window with the blind lowered to its real position, a position slider and ▲ ■ ▼ (venetian blinds also get a slider for the slats, or Open and Close when the cover does not accept a slat position; the drawn slats turn with them), grouped by room and floor, plus **Open all / 50% / Close all**. Tap the drawing or the name for the popup. Gates and garage doors stay on Security, so *Close all* never moves them. The Home screen gets a **Blinds** card next to Lights, Climate, Energy and Security.
 
 **Gates are never controlled with the blinds, and opening one needs two taps.** The card checks the device class in Home Assistant, the `locks` list, `type` and the name. A cover it is unsure about is protected like a gate. If a blind is missing here, open its settings in Home Assistant and choose a blind type under "Show as". With your own `rooms`, you can use `type: shade` instead. Never do this for a gate, garage or door. Windows, awnings and dampers are controlled from their room, not with the blinds. No name check is fully reliable, so give every gate the correct device class or add it to `locks`.
 

@@ -79,3 +79,42 @@ test('keyboard focus stays on the slat slider when the tile is drawn again', () 
   card.setHTML('#covers', '<new>');
   assert.equal(focused, next[1]);
 });
+
+test('the drawn slats follow the reported tilt, on the tile and in the popup', () => {
+  for (const [tilt, t] of [[0, '0'], [50, '0.5'], [100, '1']]) {
+    const card = blind(255, {current_tilt_position:tilt});
+    for (const html of [tile(card), popup(card).visual]) {
+      assert.match(html, new RegExp(`class="blind-slats turn" style="--t:${t}">(<i></i>)+</div>`), String(tilt));
+      assert.match(html, /class="blind-shutter[^"]* turn"/);
+    }
+  }
+});
+
+test('a changed tilt turns the slats once, from the old angle to the new one', () => {
+  const card = blind(255, {current_tilt_position:0});
+  tile(card);
+  card.row('cover.venetian').attrs.current_tilt_position = 50;
+  const html = tile(card);
+  assert.match(html, /class="blind-slats turn" data-tt0="\d+" style="--t:0.5;--tfrom:0;--tms:\d+ms"/);
+  assert.equal(tile(card), html, 'the same turn, not a new one');
+});
+
+test('without tilt the drawing stays as it was', () => {
+  for (const card of [blind(15, {current_tilt_position:51}), blind(255, {current_tilt_position:null})]) {
+    assert.match(tile(card), /<div class="blind-slats"><\/div>/);
+    assert.doesNotMatch(tile(card) + popup(card).visual, /slats turn|shutter[^"]* turn/);
+  }
+});
+
+test('the tile opens the popup of the blind', () => {
+  const html = tile(blind(15));
+  assert.match(html, /<button class="label blind-open" data-act="details" data-id="cover.venetian"/);
+  assert.match(html, /<button class="blind-open" data-act="details"[^>]*tabindex="-1" aria-hidden="true">/);
+});
+
+test('the popup names the position once: as the caption when there are slats, else in the list', () => {
+  const both = blind(255, {current_tilt_position:51}), plain = blind(15);
+  assert.match(popup(both).controls, /class="blind-tilt"><span>[^<]+<\/span><b>40%<\/b><\/div>/);
+  assert.doesNotMatch(popup(both).info || '', /40%/);
+  assert.match(popup(plain).info, /40%/);
+});

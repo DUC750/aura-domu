@@ -1815,6 +1815,12 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .aura-dialog:has(.pop-cam){width:min(760px,calc(100vw / var(--aura-zoom,1) - 30px))}
 .cover-pos::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,var(--hot) 0 5px,transparent 6px),var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs)}
 .blind-tilt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;width:100%;font-size:12.5px;color:var(--muted)}.blind-tilt>span{flex:1 1 auto}.blind-tilt .cover-pos{flex:1 1 100%;width:100%}
+.blind-open{display:block;width:100%;padding:0;color:inherit;text-align:inherit;border-radius:12px}.blind-open.label{display:flex;font:inherit;font-size:13px}.blind-open:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* slats of a venetian blind: only transform changes, 0 = closed, 1 = open */
+.blind-shutter.turn{background:none;box-shadow:none}.blind-slats.turn{display:flex;flex-direction:column;inset:2px 3px 6px;background:none;opacity:1}
+.blind-slats.turn i{flex:1 1 0;min-height:0;border-radius:2px;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 12%,var(--high)),color-mix(in srgb,var(--ink) 34%,var(--low)));transform:scaleY(calc(1 - .82 * var(--t)))}
+.blind-slats.turn[data-tt0] i{animation:slat-turn var(--tms,1s) cubic-bezier(.4,0,.2,1) var(--tlag,0s) both}@keyframes slat-turn{from{transform:scaleY(calc(1 - .82 * var(--tfrom)))}}
+.aura:is([data-still],[data-anim-off]) .blind-slats.turn i{animation:none!important}
 .blind-ctl.has-slider{flex-wrap:wrap;justify-content:space-around;row-gap:12px}.blind-ctl.has-slider .cover-pos{flex:1 1 100%;width:100%}
 .blind-presets{display:flex;flex-wrap:wrap;gap:6px;width:100%}.blind-presets .mini{flex:1 1 0;justify-content:center;min-width:0;padding-inline:6px}.blind-presets .mini.on{color:var(--accent)}
 .cover-pos:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:14px}@media(max-width:950px){.overview[data-n]{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.ac-tile{grid-column:1 / -1}}@media(min-width:760px){.aura[data-nav=side] .nav-rail{display:contents}.aura[data-nav=side]{display:grid;grid-template-columns:78px minmax(0,1fr);column-gap:26px;padding-left:14px;padding-right:26px;padding-top:14px}.aura[data-nav=side]>*{grid-column:2;min-width:0;width:100%;max-width:1192px;justify-self:center}.aura[data-nav=side]>.top{grid-column:1;grid-row:1 / span 40;position:sticky;top:calc(var(--header-height,0px) / var(--aura-zoom,1) + 14px);align-self:start;justify-self:stretch;max-width:none;box-sizing:border-box;height:calc((100vh - var(--header-height,0px)) / var(--aura-zoom,1) - 28px);min-height:0;margin:0;padding:14px 0 10px;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:10px;border-radius:30px;background:var(--low);box-shadow:var(--sunken-sm)}.aura[data-nav=side] .brand{justify-content:center;flex:none}.aura[data-nav=side] #brand{display:none}.aura[data-nav=side] .nav{flex:1 1 auto;width:100%;flex-direction:column;align-items:center;gap:2px;padding:4px 0;background:none;box-shadow:none;border-radius:0;overflow-x:hidden;overflow-y:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}.aura[data-nav=side] .nav button{display:grid;justify-items:center;gap:3px;width:62px;min-height:0;padding:7px 2px 6px;border-radius:18px;font-size:10px;line-height:1.1;white-space:normal;text-align:center}.aura[data-nav=side] .nav-ico{display:block;line-height:0}.aura[data-nav=side] .nav-ico svg{width:20px;height:20px}.aura[data-nav=side] .nav [aria-current=page]{background:var(--concave);box-shadow:var(--sunken-sm);border-color:transparent;color:var(--accent)}.aura[data-nav=side] .top-right{flex-direction:column;gap:8px;flex:none}.aura[data-nav=side] .connection{display:inline-flex;font-size:0;gap:0}}@media(min-width:760px) and (max-height:860px){.aura[data-nav=side] .nav{gap:0}.aura[data-nav=side] .nav button{padding:5px 2px 4px;gap:2px;font-size:9.5px}.aura[data-nav=side] .nav-ico svg{width:19px;height:19px}.aura[data-nav=side]>.top{gap:6px;padding:10px 0 8px}}
@@ -13801,6 +13807,22 @@ class AuraDomu extends HTMLElement {
       for (const [k,v] of [['t0','--lag'],['dt0','--dlag']]) if (el.dataset[k]) el.style.setProperty(v,`${Math.min(0,Number(el.dataset[k]) - now)}ms`);
       el.dataset.lagged = '';
     });
+    this.shadowRoot?.querySelectorAll?.('.blind-slats[data-tt0]:not([data-lagged])').forEach(el=>{
+      el.style.setProperty('--tlag',`${Math.min(0,Number(el.dataset.tt0) - now)}ms`); el.dataset.lagged = '';
+    });
+  }
+  // tilt of the slats as 0 (closed) to 1 (open); null when the cover does not report it
+  coverTiltAt(row,item) {
+    const raw = row.attrs.current_tilt_position;
+    if (!available(row) || !(Number(row.attrs.supported_features) & (16 | 32 | 128)) || raw == null || !Number.isFinite(Number(raw)) || this.coverKindOf(row,item) !== 'shade') return null;
+    return Math.max(0,Math.min(100,Number(raw))) / 100;
+  }
+  // the drawn slats turn once when the reported tilt changes, on the tile and in the popup
+  slatsHTML(row,item,drop = 100) {
+    const tilt = this.coverTiltAt(row,item);
+    if (tilt == null) return '<div class="blind-slats"></div>';
+    const m = this.popMotion(`${row.id}#tilt`,tilt);
+    return `<div class="blind-slats turn"${m.anim ? ` data-tt0="${m.t0}"` : ''} style="--t:${m.o}${m.anim ? `;--tfrom:${m.from};--tms:${m.ms}ms` : ''}">${'<i></i>'.repeat(Math.max(1,Math.round(9 * drop / 100)))}</div>`;
   }
   // rysunek w okienku w stylu zakładki Rolety. Ruch to tylko transform (przesunięcie, obrót): przeglądarka nie przelicza
   // układu strony w każdej klatce, a animacja idzie na karcie graficznej, także na słabszym tablecie
@@ -13824,7 +13846,7 @@ class AuraDomu extends HTMLElement {
     const padlock = `<span class="ps-badge"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="29" width="36" height="27" rx="6"/><path class="ps-shackle" d="M22 29v-8a10 10 0 0 1 20 0v8"/><path d="M32 39v7"/></svg></span>`;
     const door = cls => `<div class="ps-door ${cls}"><b class="ps-panel"></b><b class="ps-panel low"></b>${kind === 'lock' ? padlock : ''}</div>`;
     const inner = {
-      blind:`${sky}<div class="blind-shutter ps-move${unsure ? ' unsure' : ''}"><div class="blind-slats"></div><div class="blind-bar"></div><i class="blind-bead ps-bead"></i></div>`,
+      blind:`${sky}<div class="blind-shutter ps-move${unsure ? ' unsure' : ''}${kind === 'blind' && this.coverTiltAt(row) != null ? ' turn' : ''}">${kind === 'blind' ? this.slatsHTML(row) : ''}<div class="blind-bar"></div><i class="blind-bead ps-bead"></i></div>`,
       garage:`<div class="ps-room"></div><div class="blind-shutter ps-move"><div class="blind-slats"></div><div class="blind-bar"></div></div>`,
       gate:`${sky}<div class="ps-gate ps-move"></div><i class="ps-post"></i>`,
       door:door('ps-move'),
@@ -14357,14 +14379,17 @@ class AuraDomu extends HTMLElement {
     const tone = !on || st === 'jammed' ? 'bad' : lock ? (st === 'locked' ? 'good' : ['locking','unlocking','opening'].includes(st) ? 'busy' : 'warn')
       : ['opening','closing'].includes(st) ? 'busy' : st === 'closed' ? 'good' : gate ? 'warn' : 'open';
     const name = this.labelFor(row), pos = !lock && row.attrs.current_position != null ? Math.max(0,Math.min(100,Number(row.attrs.current_position))) : null;
-    let controls = '';
+    let controls = '', captioned = false;
     if (lock) controls = `<div class="pop-lock-btns">${this.lockButtons(row)}</div>`;
     else {
       const sf = Number(row.attrs.supported_features), can = bit => !Number.isFinite(sf) || (sf & bit) > 0, val = Math.round(pos ?? (st === 'closed' ? 0 : 100));
       const slider = can(4) && on && this.coverKindOf(row,item) === 'shade' ? `<div class="blind-ctl has-slider"><input class="cover-pos" type="range" min="0" max="100" step="5" value="${val}" style="--pos:${val}" data-id="${escapeHTML(row.id)}" aria-label="${escapeHTML(T('Pozycja'))} · ${escapeHTML(name)}"></div>` : '';
       const presets = can(4) && on ? this.coverPresets(row.id) : [];
       const presetRow = presets.length ? `<div class="blind-presets">${presets.map(p=>{ const armed = this.lockArm === `${row.id}:preset:${p}`; return `<button class="mini${pos != null && Math.round(pos) === p ? ' on' : ''}${armed ? ' arm' : ''}" data-act="cover-preset" data-id="${escapeHTML(row.id)}" data-val="${p}" aria-label="${escapeHTML(armed ? T('Stuknij ponownie') : `${T('Pozycja')} ${p}%`)}" ${this.pending.has(`${row.id}:set_cover_position`) ? 'disabled' : ''}>${armed ? escapeHTML(T('Stuknij ponownie')) : `${p}%`}</button>`; }).join('')}</div>` : '';
-      controls = `${slider}${presetRow}${this.coverTilt(row,item,name)}<div class="pop-lock-btns pop-cover-btns">${this.coverButtons(row,item,true)}</div>`;
+      // two sliders look alike, so the position gets a caption too when there are slats
+      const slats = this.coverTilt(row,item,name), caption = slats && slider ? `<div class="blind-tilt"><span>${escapeHTML(T('Pozycja'))}</span>${pos != null ? `<b>${Math.round(pos)}%</b>` : ''}</div>` : '';
+      captioned = Boolean(caption) && pos != null;
+      controls = `${caption}${slider}${presetRow}<div class="pop-lock-btns pop-cover-btns">${this.coverButtons(row,item,true)}</div>${slats}`;
     }
     const bat = this.deviceBatteryRow(row.id);
     const scene = lock ? 'lock' : row.attrs.device_class === 'garage' || kind === 'garage' ? 'garage' : row.attrs.device_class === 'gate' || kind === 'gate' ? 'gate' : gate ? 'door' : 'blind';
@@ -14374,7 +14399,7 @@ class AuraDomu extends HTMLElement {
       visual:`<div class="pop-scene-wrap" data-tone="${tone}">${this.popScene(row,scene)}</div>`,
       controls:on ? `<div class="pop-controls">${controls}</div>` : `<p class="note-line">${escapeHTML(T('Urządzenie jest niedostępne.'))}</p>`,
       info:this.popRows([
-        pos != null && [T('Pozycja'),`${Math.round(pos)}%`],
+        pos != null && !captioned && [T('Pozycja'),`${Math.round(pos)}%`],
         [T('Ostatnia zmiana'),this.popWhen(Date.parse(this._hass?.states?.[row.id]?.last_changed || ''))],
         bat && [T('Bateria'),this.batteryText(bat),this.batteryWeak(bat)],
       ].filter(r=>r && r[1])),
@@ -14902,14 +14927,14 @@ class AuraDomu extends HTMLElement {
     const unsure = on && !known && row.state !== 'closed';
     const drop = !on ? 0 : unsure ? 50 : Math.round(100 - pos), shutterH = drop ? Math.max(10,drop) : 0;
     const openGlow = !on ? '0.08' : (0.12 + 0.88 * (unsure ? 50 : pos) / 100).toFixed(2);
-    const art = `<div class="blind-art" aria-hidden="true"><div class="blind-casing"></div><div class="blind-well"><div class="blind-glass"></div><div class="blind-glow" style="--open-glow:${openGlow}"></div><svg viewBox="0 0 120 66" fill="none" stroke-linecap="round"><path class="sheen" d="M18 64 50 4h12L30 64Zm28 0 28-56h6L52 64Z"/><path class="horizon" d="M8 53q24-11 49-3t55-2"/></svg>${shutterH ? `<div class="blind-shutter${unsure ? ' unsure' : ''}" style="--drop:${shutterH}%"><div class="blind-slats"></div><div class="blind-bar"></div></div>` : ''}${shutterH && shutterH < 88 ? `<div class="blind-bead" style="--drop:${shutterH}%"></div>` : ''}</div><div class="blind-sill"></div></div>`;
+    const art = `<div class="blind-art" aria-hidden="true"><div class="blind-casing"></div><div class="blind-well"><div class="blind-glass"></div><div class="blind-glow" style="--open-glow:${openGlow}"></div><svg viewBox="0 0 120 66" fill="none" stroke-linecap="round"><path class="sheen" d="M18 64 50 4h12L30 64Zm28 0 28-56h6L52 64Z"/><path class="horizon" d="M8 53q24-11 49-3t55-2"/></svg>${shutterH ? `<div class="blind-shutter${unsure ? ' unsure' : ''}${this.coverTiltAt(row,item) != null ? ' turn' : ''}" style="--drop:${shutterH}%">${this.slatsHTML(row,item,shutterH)}<div class="blind-bar"></div></div>` : ''}${shutterH && shutterH < 88 ? `<div class="blind-bead" style="--drop:${shutterH}%"></div>` : ''}</div><div class="blind-sill"></div></div>`;
     const b = (cmd,label,txt,ok = true) => `<button class="round" data-act="cover" data-cmd="${cmd}" data-id="${id}" aria-label="${escapeHTML(T(label))}" ${!on || !ok || this.pending.has(`${row.id}:${cmd}`) ? 'disabled' : ''}>${txt}</button>`;
     const slider = can(4) && on ? `<input class="cover-pos" type="range" min="0" max="100" step="5" value="${Math.round(pos)}" style="--pos:${Math.round(pos)}" data-id="${id}" aria-label="${escapeHTML(T('Pozycja'))} · ${escapeHTML(item.name ? this.displayText(item.name) : this.labelFor(row))}">` : '<span style="flex:1"></span>';
     const presets = can(4) && on ? this.coverPresets(row.id) : [];
     const presetRow = presets.length ? `<div class="blind-presets">${presets.map(p=>{ const armed = this.lockArm === `${row.id}:preset:${p}`; return `<button class="mini${known && Math.round(pos) === p ? ' on' : ''}${armed ? ' arm' : ''}" data-act="cover-preset" data-id="${id}" data-val="${p}" aria-label="${escapeHTML(armed ? T('Stuknij ponownie') : `${T('Pozycja')} ${p}%`)}" ${this.pending.has(`${row.id}:set_cover_position`) ? 'disabled' : ''}>${armed ? escapeHTML(T('Stuknij ponownie')) : `${p}%`}</button>`; }).join('')}</div>` : '';
     const moving = ['opening','closing'].includes(row.state);
-    return `<article class="tile blind${on && pos > 0 ? ' active' : ''}${moving ? ' moving' : ''}${on ? '' : ' off'}"><span class="label">${icon('blinds')}<span>${escapeHTML(item.name ? this.displayText(item.name) : this.labelFor(row))}${room ? `<small>${escapeHTML(room)}</small>` : ''}</span></span>
-      <div class="card-body">${art}<span class="value">${escapeHTML(this.stateText(row))}</span><div class="blind-ctl${can(4) && on ? ' has-slider' : ''}">${slider}${can(1) ? b('open_cover','Otwórz','▲',!(row.state === 'open' && pos >= 100)) : ''}${can(8) ? b('stop_cover','Zatrzymaj','■',moving || !can(1) || !can(2)) : ''}${can(2) ? b('close_cover','Zamknij','▼',row.state !== 'closed') : ''}</div>${presetRow}${this.coverTilt(row,item,item.name ? this.displayText(item.name) : this.labelFor(row))}</div></article>`;
+    return `<article class="tile blind${on && pos > 0 ? ' active' : ''}${moving ? ' moving' : ''}${on ? '' : ' off'}"><button class="label blind-open" data-act="details" data-id="${id}" title="${id}">${icon('blinds')}<span>${escapeHTML(item.name ? this.displayText(item.name) : this.labelFor(row))}${room ? `<small>${escapeHTML(room)}</small>` : ''}</span></button>
+      <div class="card-body"><button class="blind-open" data-act="details" data-id="${id}" data-val="art" tabindex="-1" aria-hidden="true">${art}</button><span class="value">${escapeHTML(this.stateText(row))}</span><div class="blind-ctl${can(4) && on ? ' has-slider' : ''}">${slider}${can(1) ? b('open_cover','Otwórz','▲',!(row.state === 'open' && pos >= 100)) : ''}${can(8) ? b('stop_cover','Zatrzymaj','■',moving || !can(1) || !can(2)) : ''}${can(2) ? b('close_cover','Zamknij','▼',row.state !== 'closed') : ''}</div>${presetRow}${this.coverTilt(row,item,item.name ? this.displayText(item.name) : this.labelFor(row))}</div></article>`;
   }
   renderCovers() {
     const cs = this.coverSummary();
@@ -14944,6 +14969,7 @@ class AuraDomu extends HTMLElement {
     }
     const head = `<div class="rooms-head"><button class="mini" data-act="covers" data-cmd="open_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▲ ${T('Otwórz wszystkie')}</button>${any50 ? `<button class="mini" data-act="covers" data-cmd="set_cover_position" data-val="50" ${this.pending.has('covers') ? 'disabled' : ''}>◐ 50%</button>` : ''}<button class="mini" data-act="covers" data-cmd="close_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▼ ${T('Zamknij wszystkie')}</button></div>${editing ? this.tabEditTools('covers',hidden) : ''}`;
     this.setHTML('#covers-body',head + (body || `<p class="empty">${T('Brak rolet w konfiguracji pokoi.')}</p>`));
+    this.popLag();
   }
 
   coverSummary() {
