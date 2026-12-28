@@ -287,6 +287,7 @@ test('Voice: without an own voice nothing changes (assistant voice, end_stage tt
   const a = voiceCard();
   a.c.startAssist(); await tick(); await tick();
   assert.equal(a.runs[0].end_stage, 'tts');
+  a.c.voiceStop();
   const b = voiceCard({voice:{e:'tts.gone', v:''}});
   b.c._hass.callApi = async () => { throw new Error('400'); };
   b.c.startAssist(); await tick(); await tick();
@@ -346,4 +347,40 @@ test('Settings say that the orb microphone needs HTTPS, only when the orb itself
 
 test('Settings explain how the home power is worked out', async () => {
   assert.match(await setup().settings(), /home = grid \+ solar \+ battery/);
+});
+
+test('Voice: an own voice that does not answer never hides the ready answer', async () => {
+  const {c, emit, reply} = voiceCard({voice:{e:'tts.slow', v:''}});
+  c._hass.callApi = () => new Promise(() => {});
+  c.startAssist(); await tick(); await tick();
+  emit({type:'stt-end', data:{stt_output:{text:'Hi'}}});
+  emit({type:'intent-end', data:{intent_output:{response:{speech:{plain:{speech:'Hello there.'}}}}}});
+  const v = c.voice;
+  assert.equal(v.saying, true);
+  assert.equal(v.watchMs, 15000, 'waits a short time for the voice, not a minute');
+  c.voiceStuck(v);
+  assert.equal(v.phase, 'done');
+  assert.equal(reply.textContent, 'Hello there.');
+  assert.ok(!v.error);
+  c.voiceStop();
+});
+
+test('Voice: a chosen assistant that was deleted in HA is replaced by the default one, other errors are not repeated', async () => {
+  const start = async (code, id) => {
+    const h = voiceCard(), sub = h.c._hass.connection.subscribeMessage, tried = [];
+    h.c._hass.connection.subscribeMessage = async (cb, msg) => { tried.push(msg.pipeline); if (msg.pipeline || id === 'preferred') throw {code}; return sub(cb, msg); };
+    h.c.voiceStart(id); for (let i = 0; i < 6; i++) await tick();
+    return {...h, tried};
+  };
+  const gone = await start('pipeline-not-found', 'deleted');
+  assert.deepEqual(gone.tried, ['deleted', undefined]);
+  assert.equal(gone.c.voice.phase, 'listen');
+  gone.c.voiceStop();
+  const other = await start('unknown_error', '01gpt');
+  assert.deepEqual(other.tried, ['01gpt']);
+  assert.equal(other.reply.textContent, 'The assistant is not responding.');
+  other.c.voiceStop();
+  const none = await start('pipeline-not-found', 'preferred');
+  assert.equal(none.tried.length, 1);
+  none.c.voiceStop();
 });

@@ -289,7 +289,7 @@ button.state-chip{cursor:pointer;font:inherit;font-size:11px;min-height:28px}
 .stage[data-voice=done] .orb{outline-color:transparent;scale:1}
 .stage[data-voice] .orb-caption{opacity:0}
 @keyframes vthink{50%{filter:brightness(1.12) saturate(1.25)}}
-.voice-pop{position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:19;box-sizing:border-box;width:min(470px,calc(100vw / var(--aura-zoom,1) - 30px));padding:20px;border:1px solid var(--edge);border-radius:22px;background:var(--convex);box-shadow:var(--raised);color:var(--ink);animation:voice-pop-in .35s cubic-bezier(.19,1,.22,1) both}
+.voice-pop{position:fixed;left:50%;bottom:calc(22px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)));translate:-50% 0;z-index:19;box-sizing:border-box;width:min(470px,calc(100vw / var(--aura-zoom,1) - 30px));padding:20px;border:1px solid var(--edge);border-radius:22px;background:var(--convex);box-shadow:var(--raised);color:var(--ink);animation:voice-pop-in .35s cubic-bezier(.19,1,.22,1) both}
 .voice-pop[hidden]{display:none}
 .voice-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .voice-row .pick{width:auto;min-width:min(100%,260px)}
@@ -13577,8 +13577,16 @@ class AuraDomu extends HTMLElement {
     v.own = this.voiceChoice();
     if (v.own) run.end_stage = 'intent';
     if (this.voiceConv) run.conversation_id = this.voiceConv;
-    try { v.unsub = await conn.subscribeMessage(ev=>this.voiceEvent(v,ev),run); }
-    catch { this.voiceEnd(v,T('Asystent nie odpowiada.')); return; }
+    const start = () => conn.subscribeMessage(ev=>this.voiceEvent(v,ev),run);
+    try {
+      v.unsub = await start().catch(e=>{
+        // the chosen assistant was deleted in HA: use the default one, as Settings already show
+        if (e?.code !== 'pipeline-not-found' || !run.pipeline || this.voice !== v) throw e;
+        delete run.pipeline;
+        delete run.conversation_id;
+        return start();
+      });
+    } catch { this.voiceEnd(v,T('Asystent nie odpowiada.')); return; }
     if (this.voice !== v) { v.unsub?.(); return; }
     // HA ends the recording itself (silence after speech, at most 15 s); this is only a safety net if it doesn't
     v.timer = setTimeout(()=>{ if (v.phase === 'listen') this.voiceMicOff(v); },20000);
@@ -13605,16 +13613,19 @@ class AuraDomu extends HTMLElement {
     this.voiceLevel(v,0);
   }
   // HA went quiet while thinking (connection lost, agent hangs): say so instead of "Thinking…" forever
-  voiceWatch(v) {
+  voiceWatch(v,ms = 60000) {
     clearTimeout(v.watch);
-    if (this.voice === v && v.phase === 'think') v.watch = setTimeout(()=>this.voiceStuck(v),60000);
+    v.watchMs = ms;
+    if (this.voice === v && v.phase === 'think') v.watch = setTimeout(()=>this.voiceStuck(v),ms);
   }
   voiceStuck(v) {
-    if (this.voice === v && v.phase === 'think') this.voiceEnd(v,T('Asystent nie odpowiada.'));
+    if (this.voice !== v || v.phase !== 'think') return;
+    // the answer is ready and only the chosen voice is late: show the text
+    this.voiceEnd(v,v.saying && v.reply ? undefined : T('Asystent nie odpowiada.'));
   }
   voiceEvent(v,ev) {
     if (this.voice !== v || v.phase === 'done' || !ev) return;
-    this.voiceWatch(v);
+    if (!v.saying) this.voiceWatch(v);
     const d = ev.data || {};
     if (ev.type === 'run-start') { v.handler = d.runner_data?.stt_binary_handler_id ?? null; for (const pcm of v.queue.splice(0)) this.voiceSend(v,pcm); if (v.micOff && v.handler != null) this.voiceSend(v,new Int16Array(0)); }
     else if (ev.type === 'stt-vad-end') this.voiceMicOff(v);
@@ -13634,11 +13645,13 @@ class AuraDomu extends HTMLElement {
   async voiceSay(v) {
     if (!v.reply) { this.voiceEnd(v); return; }
     v.saying = true;
+    this.voiceMicOff(v);
+    this.voiceWatch(v,15000);
     this.voiceUi();
     let url = '';
     try { url = await this.voiceTts(v.reply,v.own); } catch {}
     v.saying = false;
-    if (this.voice !== v) return;
+    if (this.voice !== v || v.phase === 'done') return;
     this.voicePlay(v,url);
   }
   voicePlay(v,url) {
