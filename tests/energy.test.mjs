@@ -198,7 +198,7 @@ test('ręczne przypisania w energy_page nadpisują czujniki mocy z panelu', () =
   assert.equal(n.grid, 250);
   assert.equal(n.battery, -300);
   assert.equal(n.soc, 55);
-  assert.equal(n.home, -50);
+  assert.equal(n.home, 0); // 250 − 300 W: a small minus is a difference between the meters
 });
 
 test('energia dziś: dom = pobór − oddanie + PV + rozładowanie − ładowanie; brak jednej statystyki = „—”', () => {

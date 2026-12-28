@@ -4702,6 +4702,7 @@ const HOME_COLS = ['auto','3','4','5'];
 const CAM_REFRESH_TIMES = [10,30,60];
 // wygaszacz ekranu: czasy do wyboru w Ustawieniach (sekundy bez dotyku)
 const SAVER_TIMES = [60,300,900,1800];
+const ACTIVITY_EVENTS = ['pointerdown','pointermove','touchstart','touchmove','keydown','input','wheel'];
 const SAVER_STYLES = ['clock','station','horizon','oled','black'];
 // pełny ekran bez paska i menu bocznego HA (jak dodatek kiosk-mode); style trafiają do: hui-root (pasek pulpitu),
 // home-assistant-main (menu boczne) i ha-drawer (ramka menu; .mdc-drawer w starszych wersjach HA)
@@ -5412,7 +5413,10 @@ class AuraDomu extends HTMLElement {
     for (const type of ['pointerup','pointercancel']) window.addEventListener(type,this.onRingEnd);
     window.addEventListener('blur',this.onRingBlur);
     // spoczynek animacji: po chwili bez dotyku pętle animacji stają (tablet na ścianie nie liczy klatek całą dobę)
-    this.onActivity ||= () => { if (!this.idle && Date.now() - (this.lastActivity || 0) < 1500) return; this.lastActivity = Date.now(); this.wake(); };
+    // Długie przewijanie palcem daje po chwili tylko `touchmove` (przeglądarka kończy zdarzenia wskaźnika), a klawiatura ekranowa
+    // często tylko `input`. Faza capture: dotyk liczy się także tam, gdzie okienko zatrzymuje zdarzenie.
+    // Dotyk samego wygaszacza pomijamy: zamyka go dopiero jego własne kliknięcie, żeby nic nie nacisnęło się pod spodem
+    this.onActivity ||= ev => { if (this.saverOn && ev?.composedPath?.().includes(this.$('.saver'))) return; if (!this.idle && Date.now() - (this.lastActivity || 0) < 1500) return; this.lastActivity = Date.now(); this.wake(); };
     this.onVisibility ||= () => {
       if (document.hidden) { this.stopLiveCameras(true); this.stopHomeCameras(); this.camHoldEnd(); this.voiceStop(); this.setIdle(true); }
       else {
@@ -5420,7 +5424,13 @@ class AuraDomu extends HTMLElement {
         if (this.hassRenderTimer != null || ['security','home'].includes(this.ui.page) || this.editing?.type === 'devpop') this.queue();
       }
     };
-    for (const type of ['pointerdown','pointermove','keydown','wheel']) window.addEventListener(type,this.onActivity,{passive:true});
+    for (const type of ACTIVITY_EVENTS) window.addEventListener(type,this.onActivity,{passive:true,capture:true});
+    // przewijanie liczy się tylko z palcem na ekranie (najwyżej 2 min od dotknięcia, gdyby koniec dotyku nie dotarł),
+    // bo Aura sama ustawia pozycję list po odświeżeniu i wygaszacz nigdy by się nie włączył
+    this.onTouchHold ||= ev => { this.touchHeldAt = ev.type === 'touchstart' ? Date.now() : 0; };
+    this.onTouchScroll ||= ev => { if (this.touchHeldAt && Date.now() - this.touchHeldAt < 120000) this.onActivity(ev); };
+    for (const type of ['touchstart','touchend','touchcancel']) window.addEventListener(type,this.onTouchHold,{passive:true,capture:true});
+    for (const target of [window,this.shadowRoot]) target?.addEventListener('scroll',this.onTouchScroll,{passive:true,capture:true});
     document.addEventListener('visibilitychange',this.onVisibility);
     this.wake();
     this.applyKiosk();
@@ -5461,7 +5471,10 @@ class AuraDomu extends HTMLElement {
     clearTimeout(this.noticeTimer);
     clearTimeout(this.doneNoticeTimer);
     clearTimeout(this.fcEnterTimer);
-    for (const type of ['pointerdown','pointermove','keydown','wheel']) window.removeEventListener(type,this.onActivity);
+    for (const type of ACTIVITY_EVENTS) window.removeEventListener(type,this.onActivity,{capture:true});
+    for (const type of ['touchstart','touchend','touchcancel']) window.removeEventListener(type,this.onTouchHold,{capture:true});
+    for (const target of [window,this.shadowRoot]) target?.removeEventListener?.('scroll',this.onTouchScroll,{capture:true});
+    this.touchHeldAt = 0;
     document.removeEventListener('visibilitychange',this.onVisibility);
     clearTimeout(this.idleTimer);
     clearTimeout(this.saverTimer); clearInterval(this.saverClock); this.saverOn = false; this.saverKey = null;
@@ -15751,9 +15764,12 @@ class AuraDomu extends HTMLElement {
     const solarAll = solarSources.map(x=>this.powerOf(x.power)), solar = total(solarAll);
     const batteries = src.battery.map(b=>{ const soc = this.row(b.soc); return {skip:Boolean(b.power?.skip),power:this.powerOf(b.power),soc:available(soc) && Number.isFinite(Number(soc.state)) ? Number(soc.state) : null,capacity:b.capacity ?? (Number(this.row(b.capEntity)?.state) > 0 ? Number(this.row(b.capEntity).state) : null),name:soc ? this.labelFor(soc) : ''}; });
     const battery = total(once(src.battery).map(b=>this.powerOf(b.power)));
+    // Bilans z kilku liczników, które mierzą w innej chwili: mały minus (do 100 W albo 10% największego przepływu) to różnica
+    // pomiaru, a dom nie oddaje prądu, więc 0. Większy minus zostaje, bo zwykle znaczy odwrócony kierunek czujnika
+    const balance = (...parts) => { const w = parts.reduce((a,b)=>a + b,0); return w < 0 && -w <= Math.max(100,...parts.map(v=>Math.abs(v) * .1)) ? 0 : w; };
     let home = src.home?.power ? this.powerOf(src.home.power) : undefined;
     if (home === undefined && grid != null && !batteries.some(b=>!b.skip && b.power == null)) {
-      if (!solarAll.some(v=>v == null)) home = grid + (solar || 0) + (battery || 0);
+      if (!solarAll.some(v=>v == null)) home = balance(grid,solar || 0,battery || 0);
       else {
         // Wybrany falownik może wyłączać się w nocy. Zero służy tylko do bilansu domu, nie zastępuje odczytu PV.
         const zeroAtNight = this.config?.energy_page?.solar_zero_at_night;
@@ -15772,7 +15788,7 @@ class AuraDomu extends HTMLElement {
             return prefZero ? Boolean(row) && this.watts(id) == null : zeroAtNight.includes(id) && row?.state === 'unavailable';
           });
           if (knownAtNight) {
-            const estimate = grid + solarNightSum + (battery || 0);
+            const estimate = balance(grid,solarNightSum,battery || 0);
             if (Number.isFinite(estimate) && estimate >= 0) home = estimate;
           }
         }

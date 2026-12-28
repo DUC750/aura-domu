@@ -1,6 +1,7 @@
 // Tablet na ścianie: pełny ekran bez paska i menu HA (`kiosk`) oraz wygaszacz ekranu (`screensaver`)
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {loadCard} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
@@ -422,4 +423,14 @@ test('screen saver requests enabled sources on opening, never for the black styl
   c.drawSaver();
   c.drawSaver();
   assert.deepEqual(loads,['calendar','bins']);
+});
+
+test('screen saver: long scrolling and the on-screen keyboard count as activity, a touch on the saver does not', () => {
+  const src = readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  const events = src.match(/const ACTIVITY_EVENTS = \[([^\]]+)\]/)[1];
+  for (const type of ['pointerdown','touchstart','touchmove','keydown','input','wheel']) assert.ok(events.includes(`'${type}'`), type);
+  assert.match(src, /ACTIVITY_EVENTS\) window\.addEventListener\(type,this\.onActivity,\{passive:true,capture:true\}\)/);
+  assert.match(src, /ACTIVITY_EVENTS\) window\.removeEventListener\(type,this\.onActivity,\{capture:true\}\)/);
+  // a scroll counts only while a finger is on the screen: Aura also moves lists itself after an update
+  assert.match(src, /if \(this\.touchHeldAt && .*\) this\.onActivity\(ev\)/);
 });
