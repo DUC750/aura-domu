@@ -637,6 +637,13 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .transport-card :is(.label,.value,.state-chip),.transport-card small{min-width:0;white-space:normal;overflow-wrap:anywhere}
 .transport-card .label svg{flex:none}
 .transport-card .state-chip.hot{color:var(--warn)}
+.history-tile{gap:7px;overflow-wrap:anywhere}
+.history-tile small,.history-plot,.history-times{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.history-times,.history-plot{width:100%}
+.history-plot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.history-plot>div,.history-times{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.history-plot>div{flex-direction:column;text-align:end}
+.history-plot svg{width:100%;height:110px;fill:currentColor;color:var(--accent);border-block:1px solid color-mix(in srgb,var(--muted) 24%,transparent)}
 .special-form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .special-form .pick span,.special-error{overflow-wrap:anywhere;white-space:normal}
 .pick-dialog[open]{display:flex;flex-direction:column;animation:rise .25s ease both}
@@ -2201,6 +2208,10 @@ const signalScenes = `
 /* ---------- język: polski (teksty w kodzie) albo angielski (słownik EN, klucz = polski tekst) ---------- */
 let LANG = 'pl';
 const EN = {
+  'Wartość średnia':'Mean',
+  'Zmiana':'Change',
+  'Zakres czasu':'Time range',
+  'Historia i statystyki':'History and statistics',
   'Szukaj światła lub pokoju…':'Search for a light or room…','Kafelek „Światła” na Domu':'Lights tile on Home','Co się otwiera po stuknięciu kafelka.':'What opens when you tap the tile.','Zakładka Pokoje':'Rooms tab','Okno ze wszystkimi światłami':'Window with all lights',
   'Kamery w kafelku na Domu':'Cameras in the Home tile','Jeden kafelek pokazuje kamery po kolei, zmieniasz je strzałkami. Kafelek „Kamery” włączysz w kartach na Domu.':'One tile shows the cameras one at a time, you change them with arrows. Turn on the “Cameras” tile in the Home cards.','Teraz: wszystkie kamery.':'Now: all cameras.','Wybierz kamery':'Choose cameras','Poprzednia kamera':'Previous camera','Następna kamera':'Next camera',
   'Szerokość':'Width', 'Szerokość: {n}':'Width: {n}', 'Szerokość w kolumnach: {n}':'Width in columns: {n}',
@@ -2722,7 +2733,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-bb147e0a4049a82a.json","checksum":"bb147e0a4049a82a668b69570a818565b8f8b47fee4ce4a10167246bc4cb2645"},{"code":"cs","name":"Čeština","filename":"language-cs-655d064ac424c964.json","checksum":"655d064ac424c964391b229b5a241f0fb6e1d3a70f63a2c8249c53135da6d13b"},{"code":"da","name":"Dansk","filename":"language-da-cc6287dfc9d801e2.json","checksum":"cc6287dfc9d801e2eba0fd2d1812f453f15e915f76f7c2d6dbc37c2df9f238c5"},{"code":"de","name":"Deutsch","filename":"language-de-2cb63b9c76e4ade7.json","checksum":"2cb63b9c76e4ade7a391f6c98e9fc72aebd9f5ca1986ec1782cd5a4e0d375343"},{"code":"el","name":"Ελληνικά","filename":"language-el-45130d76a43618a3.json","checksum":"45130d76a43618a3a4bda203aca1002676a1b21a9e2b11e289e765fcdbe7e9a2"},{"code":"es","name":"Español","filename":"language-es-63269b612ea64dd1.json","checksum":"63269b612ea64dd15171fc73b85406c0c927a18244d970fbb2d63821bde900d0"},{"code":"fr","name":"Français","filename":"language-fr-7f0b816c35852dfa.json","checksum":"7f0b816c35852dfa91598440baeecd38c802984d305547991ecb168fec5c54ca"},{"code":"hu","name":"Magyar","filename":"language-hu-619c73639e654b0f.json","checksum":"619c73639e654b0f652961f17b86299fdef9c0b7abe2a9f7ca95c311e3a14429"},{"code":"it","name":"Italiano","filename":"language-it-4db37fc62633074f.json","checksum":"4db37fc62633074f83daf9dbacfe0e7ea50d9d39d8682ec95097b972cbce5f1d"},{"code":"nl","name":"Nederlands","filename":"language-nl-76c327f476bbcb54.json","checksum":"76c327f476bbcb540aa4b944b7272f48755d19d5193a0845c10245b59a6b29e6"},{"code":"pt","name":"Português","filename":"language-pt-0fb916c291713ed5.json","checksum":"0fb916c291713ed52a692f7e7de4629990e1292f5a4462741810bb93a87c651a"},{"code":"ro","name":"Română","filename":"language-ro-e09241e16c1cc377.json","checksum":"e09241e16c1cc377a692875d2b116ae7f592556589366b54d9d6388421ab03ef"},{"code":"ru","name":"Русский","filename":"language-ru-fc68ae2a98dbc773.json","checksum":"fc68ae2a98dbc7731d0712387b9fe9e38422a3655409de108e2466c0decc95ac"},{"code":"sk","name":"Slovenčina","filename":"language-sk-26ed0a37cd7246b1.json","checksum":"26ed0a37cd7246b1de645cf18943146ba062cdd11d355ec2b69e3e01588fedbf"},{"code":"sv","name":"Svenska","filename":"language-sv-412b09b15d040c2c.json","checksum":"412b09b15d040c2c521370b7d6e7b1a36cbdd79c4fff845355957b76d465abd0"},{"code":"th","name":"ไทย","filename":"language-th-57ef31759a0a9d67.json","checksum":"57ef31759a0a9d67efbd7de7f5527765790974daf9532567a8d85e3dea79d997"},{"code":"uk","name":"Українська","filename":"language-uk-a6c47a9604f12ee8.json","checksum":"a6c47a9604f12ee8d5e8cc4fa1c618c9f8aec63e9cfa34660fab2487a148f737"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-a05eea21f85b2c44.json","checksum":"a05eea21f85b2c44e13fc669e6d8493905040c189b4ae1f33e7e2cd4943e999d"},{"code":"cs","name":"Čeština","filename":"language-cs-030ea6bc37532687.json","checksum":"030ea6bc375326877b6e2071b24fcc06c1dbce249701e95c37d706f06e905ee1"},{"code":"da","name":"Dansk","filename":"language-da-f22d8c66d6cf3ff6.json","checksum":"f22d8c66d6cf3ff6908629997e192a868fd419f8cbe5fff260d2f182bde84b49"},{"code":"de","name":"Deutsch","filename":"language-de-5445dd80750df180.json","checksum":"5445dd80750df180c40f06be1c2c8860f5afe64e839165d5e243952a47b0a1e9"},{"code":"el","name":"Ελληνικά","filename":"language-el-b35a5d55f5a78934.json","checksum":"b35a5d55f5a789344604b16a8cd4a125e281a42f5799425baa0d6de5ce2ea6d7"},{"code":"es","name":"Español","filename":"language-es-6a70a2c7c2907650.json","checksum":"6a70a2c7c290765007c84b3421bf83651063def0821b0f90614721cde3b9e992"},{"code":"fr","name":"Français","filename":"language-fr-c428b9a50e53b10e.json","checksum":"c428b9a50e53b10ed5928219f7bf54c7626ef2bd0d642c28355fddb8b2ece48d"},{"code":"hu","name":"Magyar","filename":"language-hu-925a76bde75bf275.json","checksum":"925a76bde75bf275c5765e2d8e580a8491663b575f77605427910006fc8221ee"},{"code":"it","name":"Italiano","filename":"language-it-ac873d7a8361c239.json","checksum":"ac873d7a8361c23971b58e909046e8c66e5bff5b670985e17e97ba64a4965dfb"},{"code":"nl","name":"Nederlands","filename":"language-nl-e95f836cd1d8fa91.json","checksum":"e95f836cd1d8fa91be308d53eb452119a967a65325160c72af4f900ca5f19f9a"},{"code":"pt","name":"Português","filename":"language-pt-2dfcd55700cf764f.json","checksum":"2dfcd55700cf764f77fcc415275365dbceb30678a3c84025d503f538370a41b2"},{"code":"ro","name":"Română","filename":"language-ro-c9fbf9e18b693028.json","checksum":"c9fbf9e18b69302875366836a9f797355f405f8fc811e5f1d6ca367b51c5d8a1"},{"code":"ru","name":"Русский","filename":"language-ru-8bf4219338adcf22.json","checksum":"8bf4219338adcf22d89d20f7b5a1a17f85550b815220d2c5164dcf2925060b8c"},{"code":"sk","name":"Slovenčina","filename":"language-sk-c9640f08363eafb0.json","checksum":"c9640f08363eafb009e222e9c6c7e920ceb00b0e1242159a083b2ff199394a4c"},{"code":"sv","name":"Svenska","filename":"language-sv-9a58abaaae942a90.json","checksum":"9a58abaaae942a90bbd05fed378a7141d28e9e63bf755695681b3f3abd7f6c24"},{"code":"th","name":"ไทย","filename":"language-th-fbb7890bd4a10bbf.json","checksum":"fbb7890bd4a10bbfd9151bb26f7b9aaba5818a952a60d36f57755748a25f6a34"},{"code":"uk","name":"Українська","filename":"language-uk-1911ad44b0824f96.json","checksum":"1911ad44b0824f962b1f8be1b4f555e8c5da5c2f8537a7dd0dd4fd20eb2d602e"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3163,6 +3174,67 @@ const PARCEL_ROLE_ID = /_(incoming|delivered|outgoing|outgoing_delivered|awaitin
 const TRANSPORT_FIELDS = {departure:'Najbliższe odjazdy',delay:'Opóźnienie',leave_at:'Wyjdź o',travel_time:'Czas podróży',changes:'Przesiadki',disruption:'Czujnik zakłóceń'};
 const DEPARTURE_LIMIT = 6;
 const transportDomain = key => key === 'disruption' ? 'binary_sensor' : 'sensor';
+const CHART_RANGES = {'24h':24,'7d':168,'30d':720};
+const CHART_HOUR = 3600000;
+const chartNumber = v => typeof v === 'number' ? Number.isFinite(v) ? v : null
+  : typeof v === 'string' && v.trim() && Number.isFinite(Number(v)) ? Number(v) : null;
+const chartEntity = id => typeof id === 'string' && id.length <= 255 && /^(sensor|number|input_number|counter)\.[a-z0-9_]+$/.test(id);
+const chartLabel = ({name,entity},card) => name || (card.row(entity) ? card.labelFor(card.row(entity)) : entity);
+const chartRange = range => nf(loc(),{style:'unit',unit:range === '24h' ? 'hour' : 'day',unitDisplay:'short'}).format(parseInt(range,10));
+
+// Recorder history describes state changes. Weight readings by duration and leave
+// an hour empty if any of it is unknown, including time before the first state.
+function historyMeans(rows,start,hours) {
+  const sums = Array(hours).fill(0), end = start + hours * CHART_HOUR;
+  let at = start, value = null;
+  function advance(until) {
+    while (at < until) {
+      const i = Math.floor((at - start) / CHART_HOUR);
+      const next = Math.min(until,start + (i + 1) * CHART_HOUR);
+      if (value == null) sums[i] = null;
+      else if (sums[i] != null) sums[i] += value * ((next - at) / CHART_HOUR);
+      at = next;
+    }
+  }
+  for (const row of rows) {
+    const t = (row.lu ?? row.lc) * 1000;
+    if (!Number.isFinite(t)) continue;
+    if (t >= end) break;
+    advance(t);
+    value = chartNumber(row.s);
+  }
+  advance(end);
+  return sums;
+}
+
+async function chartData(hass,entity,range,bars,now) {
+  const hours = CHART_RANGES[range], end = Math.floor(now / CHART_HOUR) * CHART_HOUR;
+  const start = end - hours * CHART_HOUR, type = bars ? 'change' : 'mean';
+  const times = {start_time:new Date(start).toISOString(),end_time:new Date(end).toISOString()};
+  let values = Array(hours).fill(null);
+  try {
+    const stats = await hass.callWS({type:'recorder/statistics_during_period',...times,statistic_ids:[entity],period:'hour',types:[type]});
+    for (const row of stats?.[entity] || []) {
+      const i = (row.start - start) / CHART_HOUR;
+      if (Number.isInteger(i) && i >= 0 && i < hours) values[i] = chartNumber(row[type]);
+    }
+  } catch (error) {
+    if (bars) throw error;
+  }
+  if (!bars && !values.some(Number.isFinite)) {
+    const history = await hass.callWS({type:'history/history_during_period',...times,entity_ids:[entity],minimal_response:true,no_attributes:true,significant_changes_only:false});
+    values = historyMeans(history?.[entity] || [],start,hours);
+  }
+  // Use complete 24-hour intervals for longer windows. Never present a
+  // partial sum as a full day's consumption.
+  const step = hours === 24 ? 1 : 24, points = [];
+  for (let i = 0; i < hours; i += step) {
+    const group = values.slice(i,i + step);
+    points.push(group.every(Number.isFinite) ? group.reduce((a,b)=>a+b,0) / (bars ? 1 : step) : null);
+  }
+  return {start,end,points};
+}
+
 function specialTileTypes() {
   const title = T('Odjazdy');
   const defaults = {name:'',departure:[],delay:'',leave_at:'',travel_time:'',changes:'',disruption:''};
@@ -3231,6 +3303,21 @@ function specialTileTypes() {
       picker:field=>Object.hasOwn(TRANSPORT_FIELDS,field) ? {
         title:T(TRANSPORT_FIELDS[field]),max:DEPARTURE_LIMIT,accept:r=>r.domain === transportDomain(field)
       } : null
+    }
+  },{
+    type:'history',anyTab:true,
+    clean(o) {
+      if (Object.keys(o).length !== 3 || !chartEntity(o.entity) || !sharedText(o.name,64) ||
+          typeof o.range !== 'string' || !Object.hasOwn(CHART_RANGES,o.range)) return null;
+      return {entity:o.entity,name:o.name.trim(),range:o.range};
+    },
+    label:chartLabel,
+    render(o) { return {wide:true,html:this.historyTile(o)}; },
+    editor:{
+      title:T('Historia i statystyki'),defaults:{entity:'',name:'',range:'24h'},
+      render:(draft,pick)=>`<label class="note-line">${escapeHTML(T('Nazwa'))}<input class="ed-input" name="name" maxlength="64" value="${escapeHTML(draft.name)}"></label>
+        ${pick('entity')}<label class="note-line">${escapeHTML(T('Zakres czasu'))}<select class="ed-input" name="range">${Object.keys(CHART_RANGES).map(r=>`<option value="${r}"${r === draft.range ? ' selected' : ''}>${escapeHTML(chartRange(r))}</option>`).join('')}</select></label>`,
+      picker:field=>field === 'entity' ? {title:T('Czujnik'),accept:r=>chartEntity(r.id) && chartNumber(r.state) !== null} : null
     }
   },{
     type:'link',
@@ -4942,10 +5029,10 @@ const sharedTiles = (value,own = false) => {
     layout.sep = v => Array.isArray(v) && v.length <= 20 && v.every(item=>screenFields(item,{
       id:id=>typeof id === 'string' && /^s\d{1,3}$/.test(id),name:sepNameOk,
     }) && Object.hasOwn(item,'id') && Object.hasOwn(item,'name')) && new Set(v.map(item=>item.id)).size === v.length;
-    layout.special = v => sharedEntries(v,30,(id,item)=>specialId(id) && screenFields(item,{
-      type:t=>['parcels','departures','media'].includes(t) && Boolean(specialTileType(t)),options:isObj,
-    }) && Boolean(cleanSpecialTile(item)));
   }
+  layout.special = v => sharedEntries(v,30,(id,item)=>specialId(id) && screenFields(item,{
+    type:t=>t === 'history' || (own && ['parcels','departures','media'].includes(t)),options:isObj,
+  }) && Boolean(cleanSpecialTile(item)));
   if (!screenFields(value,layout)) return false;
   if ((value.add?.length || 0) + Object.keys(value.special || {}).length > 30) return false;
   return ['order','hide','show'].every(field=>(value[field] || []).every(key=>
@@ -5347,6 +5434,7 @@ class AuraDomu extends HTMLElement {
   }
 
   disconnectedCallback() {
+    this.chartCache = null;
     this.cancelTileDrag();
     this.cancelHassRender();
     if (this.padKeys) window.removeEventListener('keydown',this.padKeys);
@@ -6172,6 +6260,71 @@ class AuraDomu extends HTMLElement {
       <small>${T('Najbliższe odjazdy')}</small><strong class="value">${escapeHTML(next || '—')}</strong>
       ${later.length ? `<small>${escapeHTML(later.join(' · '))}</small>` : ''}
       ${pills ? `<div class="chips tile-chips">${pills}</div>` : ''}</div></article>`;
+  }
+  historyMemo() {
+    const user = this._hass?.user?.id, conn = this._hass?.connection;
+    if (!this.chartCache || this.chartCache.user !== user || this.chartCache.conn !== conn)
+      this.chartCache = {user,conn,entries:new Map()};
+    return this.chartCache.entries;
+  }
+  // Only request data for tiles actually rendered on the active page.
+  syncHistoryTiles() {
+    const entries = this.historyMemo(), active = new Set();
+    for (const el of this.root?.querySelectorAll?.('[data-chart]') || []) {
+      if (el.closest('[hidden]')) continue;
+      const key = el.dataset.chart;
+      active.add(key);
+      const entry = entries.get(key), now = Date.now();
+      if (!this._hass?.callWS || entry?.busy || now < entry?.retry ||
+          !entry?.retry && entry?.data?.end === Math.floor(now / CHART_HOUR) * CHART_HOUR) continue;
+      const [entity,range,mode] = key.split('|');
+      const pending = {busy:true,data:entry?.data};
+      entries.set(key,pending);
+      chartData(this._hass,entity,range,mode === 'change',now)
+        .then(data=>({data,retry:data.points.at(-1) == null ? Date.now() + 300000 : 0}),
+          ()=>({error:true,retry:Date.now() + 300000}))
+        .then(result=>{
+          if (this.chartCache?.entries !== entries || entries.get(key) !== pending) return;
+          entries.set(key,result);
+          this.queue();
+        });
+    }
+    for (const key of entries.keys()) if (!active.has(key)) entries.delete(key);
+  }
+  historyTile(o) {
+    const row = this.row(o.entity), readable = row && !row.hidden;
+    const bars = ['total','total_increasing'].includes(row?.attrs.state_class);
+    const unit = row?.attrs.unit_of_measurement || '';
+    const key = [o.entity,o.range,bars ? 'change' : 'mean',unit].join('|');
+    const entry = readable && this.historyMemo().get(key);
+    const body = !readable || entry?.error ? escapeHTML(T('Brak odczytu')) : entry?.data
+      ? this.historyPlot(entry.data,bars,unit) : '…';
+    return `<article class="tile wide-tile history-tile"${readable ? ` data-chart="${escapeHTML(key)}"` : ''}>
+      <span class="label">${icon('spark')}${escapeHTML(chartLabel(o,this))}</span>
+      <small>${escapeHTML(chartRange(o.range))} · ${escapeHTML(T(bars ? 'Zmiana' : 'Wartość średnia'))} ${escapeHTML(unit)}</small>
+      ${body}</article>`;
+  }
+  historyPlot({points,start,end},bars,unit) {
+    const valid = points.filter(Number.isFinite);
+    if (!valid.length) return escapeHTML(T('Brak danych'));
+    if (bars) valid.push(0);
+    const low = Math.min(...valid), high = Math.max(...valid);
+    const y = v=>high === low ? 50 : 96 - 92 * (v-low)/(high-low);
+    const width = 600 / points.length, step = (end-start)/points.length;
+    const stamp = dtf(loc(),{timeZone:this._hass?.config?.time_zone,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+    const num = v=>nf(loc(),{maximumSignificantDigits:5}).format(v);
+    const labels = [], shapes = points.map((v,i)=>{
+      if (v == null) return '';
+      const x = (i + .5) * width, top = y(v), zero = y(0);
+      const label = escapeHTML(`${stamp.format(start+i*step)} · ${num(v)} ${unit}`);
+      labels.push(label);
+      if (bars) return `<rect x="${x-width*.4}" y="${Math.min(top,zero)}" width="${width*.8}" height="${Math.max(1,Math.abs(top-zero))}" rx="2"><title>${label}</title></rect>`;
+      const line = points[i-1] == null ? '' : `<line x1="${x-width}" y1="${y(points[i-1])}" x2="${x}" y2="${top}" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+      return `${line}<circle cx="${x}" cy="${top}" r="1" stroke="currentColor" stroke-width="4" vector-effect="non-scaling-stroke"><title>${label}</title></circle>`;
+    }).join('');
+    return `<div class="history-plot"><div><span>${num(high)}</span><span>${num(low)}</span></div>
+      <svg viewBox="0 0 600 100" preserveAspectRatio="none" role="img" aria-label="${labels.join(', ')}">${shapes}</svg></div>
+      <div class="history-times"><span>${escapeHTML(stamp.format(start))}</span><span>${escapeHTML(stamp.format(end))}</span></div>`;
   }
   renderSpecialTile(instance,ctx) {
     return specialTileType(instance.type)?.render.call(this,instance.options,ctx);
@@ -7715,7 +7868,7 @@ class AuraDomu extends HTMLElement {
   pickOptions(kind,id) {
     if (kind === 'special') {
       const ed = this.editing;
-      return ed?.type === 'special' && ed.account === this.localKey() && this.tabEdit === ed.tab && this.ui.page === ed.tab
+      return ed?.type === 'special' && ed.account === this.localKey() && this.specialPageMatches(ed.tab) && (ed.tab.startsWith('room:') ? this.editMode : this.tabEdit === ed.tab)
         ? this.specialPickerOptions(ed.kind,id,ed.draft) : null;
     }
     if (kind === 'virtual-device') return this.virtualPickOptions(id);
@@ -11941,7 +12094,7 @@ class AuraDomu extends HTMLElement {
     // Navigation, Home and Settings share one visibility snapshot during a synchronous render.
     const previous = this.renderTabs;
     this.renderTabs = {};
-    try { this.renderDashboard(); this.syncOrbAssist(); }
+    try { this.renderDashboard(); this.syncHistoryTiles(); this.syncOrbAssist(); }
     finally { this.renderTabs = previous; }
   }
 

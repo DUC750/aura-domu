@@ -142,6 +142,8 @@ Set up and authenticate media sources or Music Assistant in Home Assistant. Aura
 
 Create up to five personal tabs in **Settings → Menu tabs → Add tab**. Choose a name, icon and optional header picture, then add and arrange entity tiles through Customise. Use them for a garden, workshop, favourite devices or any other collection of entities. Custom tabs are saved to your Home Assistant account. See [Change devices without YAML](customise.md) for details.
 
+**History and statistics.** Open **Customise → Add tile → History and statistics**. Pick a numeric entity, optionally give it a title and select 24 hours, 7 days or 30 days. Measurements appear as a line of mean values. For sensors with the Home Assistant state class `total` or `total_increasing`, bars show the change recorded by Home Assistant. Each point covers one completed hour or, for longer ranges, a 24-hour interval ending at the hour shown. Missing intervals leave gaps. Measurements can use Recorder history when statistics are unavailable. Bars require Recorder statistics.
+
 ## Settings
 
 Theme (light, dark, automatic — light from sunrise, dark after sunset), **language** (one list: same as Home Assistant, Polski, English, Deutsch, Română, Nederlands, Français, Čeština, Svenska, Italiano, Ελληνικά, Dansk, ไทย, Slovenčina, Русский, Português, Español, Magyar, Українська), **animations** (always, stop after 2 min without touch, off), **show / hide tabs** (remembered on each device, like the theme; set `hidden_tabs` for a default everywhere), a **ready-made configuration** to copy, a **settings backup** (copy to clipboard or save as a `.json` file, restore from text or file; Home Assistant backups include these settings too), and a link to Home Assistant settings.

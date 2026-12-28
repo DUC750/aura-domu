@@ -144,6 +144,8 @@ Osobna zakładka Multimedia z oknem odtwarzacza dla obsługiwanych głośników,
 
 W **Ustawienia → Zakładki w menu → Dodaj zakładkę** utworzysz do pięciu własnych zakładek. Możesz nadać im nazwę, ikonę i opcjonalny obrazek nagłówka, a następnie dodawać i układać kafelki encji w trybie Dostosuj. Przydadzą się do ogrodu, warsztatu czy ulubionych urządzeń. Własne zakładki zapisują się na koncie Home Assistanta. Szczegóły znajdziesz w sekcji [Zmiana urządzeń bez YAML](customise.md).
 
+**Historia i statystyki.** Wybierz **Dostosuj → Dodaj kafelek → Historia i statystyki**. Wskaż encję liczbową, opcjonalnie nadaj tytuł i wybierz 24 godziny, 7 lub 30 dni. Linia pokazuje średnie wartości pomiarów. Dla czujników z klasą stanu `total` lub `total_increasing` słupki pokazują zmianę obliczoną przez Home Assistant. Jeden punkt obejmuje pełną godzinę lub, dla dłuższych zakresów, 24 godziny do wskazanej godziny. Brak danych pozostawia lukę. Gdy nie ma statystyk, wykres liniowy może korzystać z historii zapisanej przez Recorder. Słupki wymagają statystyk.
+
 ## Ustawienia
 
 Motyw (jasny, ciemny, automatyczny — jasny od wschodu słońca, ciemny po zachodzie), **język** (jedna lista: jak w Home Assistant, Polski, English, Deutsch, Română, Nederlands, Français, Čeština, Svenska, Italiano, Ελληνικά, Dansk, ไทย, Slovenčina, Русский, Português, Español, Magyar, Українська), **animacje** (zawsze, stop po 2 min bez dotyku, wyłączone), **włączanie i wyłączanie zakładek** (zapamiętuje je każde urządzenie, jak motyw; `hidden_tabs` ustawia domyślne dla wszystkich), **gotowa konfiguracja** do skopiowania, **kopia ustawień** (do schowka albo jako plik `.json`, wczytanie z tekstu lub z pliku; kopia zapasowa Home Assistanta też je zawiera) i wejście do ustawień Home Assistanta.
