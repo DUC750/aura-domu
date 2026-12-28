@@ -40,7 +40,7 @@
 - **Home Assistant 2026.11 or newer:** open **Settings → Marketplace**, search for **Aura domu**, open it and tap **Install**.
 - **Older Home Assistant:** open **HACS**, search for **Aura domu**, open it and tap **Download**.
 
-Marketplace is the new name of HACS. No HACS and an older Home Assistant? See [manual installation](docs/installation.md#manual-installation).
+Marketplace is the new name of HACS. No HACS and an older Home Assistant? See [manual installation](https://krystianokris.github.io/aura-domu/help/?p=installation#manual-installation).
 
 ### 2. Refresh the browser
 
@@ -112,11 +112,12 @@ Aura only controls what you tap. It never edits your dashboard configuration. It
 
 | Page | What is inside |
 |---|---|
-| [What each tab does](docs/features.md) | Every tab in detail, with pictures |
-| [Change Aura without YAML](docs/customise.md) | Move, rename and hide devices, own tabs, virtual devices |
-| [Full screen and wall tablets](docs/full-screen.md) | Hide the Home Assistant menu, screensaver |
-| [Installation details](docs/installation.md) | Manual installation, languages, updates |
-| [YAML and all options](docs/configuration.md) | For advanced users |
+| [Screenshots](https://krystianokris.github.io/aura-domu/help/?p=gallery) | Every tab in pictures |
+| [What each tab does](https://krystianokris.github.io/aura-domu/help/?p=features) | Every tab in detail |
+| [Change Aura without YAML](https://krystianokris.github.io/aura-domu/help/?p=customise) | Move, rename and hide devices, own tabs, virtual devices |
+| [Full screen and wall tablets](https://krystianokris.github.io/aura-domu/help/?p=full-screen) | Hide the Home Assistant menu, screensaver |
+| [Installation details](https://krystianokris.github.io/aura-domu/help/?p=installation) | Manual installation, languages, updates |
+| [YAML and all options](https://krystianokris.github.io/aura-domu/help/?p=configuration) | For advanced users |
 
 If you like Aura, [give the project a star](https://github.com/krystianokris/aura-domu). It helps others find it.
 

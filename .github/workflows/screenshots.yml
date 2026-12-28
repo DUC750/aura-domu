@@ -72,7 +72,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: screenshots
-          path: docs/screenshots/*.webp
+          path: docs/screenshots/**/*.webp
       # One commit without history, replaced on every run, so the repository does not grow.
       - name: Publish website screenshots
         env:
@@ -98,7 +98,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B bot/screenshots
-          git add docs/screenshots/*.webp
+          git add docs/screenshots/*.webp docs/screenshots/pl/*.webp
           git commit -m "Update screenshots"
           git push --force origin bot/screenshots
           if [ -z "$(gh pr list --head bot/screenshots --state open --json number --jq '.[].number')" ]; then

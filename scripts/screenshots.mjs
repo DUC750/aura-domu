@@ -8,7 +8,7 @@ import {headerPicturesReady} from './header-pictures.mjs';
 
 const chrome = process.argv[2];
 const out = path.resolve('docs/screenshots');
-fs.mkdirSync(out, {recursive: true});
+fs.mkdirSync(path.join(out, 'pl'), {recursive: true});
 const shots = [
   ['home', 'light', '', [1300, 1000]], ['home-dark', 'dark', '', [1300, 1000]],
   ['rooms', 'light', 'pokoje', [1300, 760]], ['room', 'light', 'pokoje/salon', [1300, 1000]],
@@ -16,12 +16,15 @@ const shots = [
   ['weather', 'light', 'pogoda', [1300, 1000]], ['weather-dark', 'dark', 'pogoda', [1300, 1000]],
   ['energy', 'light', 'energia', [1300, 760]], ['security', 'dark', 'ochrona', [1300, 1000]],
   ['bins', 'light', 'kosze', [1300, 900], '', 'bins=tab'], ['f1', 'light', 'f1', [1300, 1000]], ['football', 'light', 'pilka', [1300, 1000]], ['persons', 'light', 'osoby', [1300, 1300]],
-  ['settings', 'light', 'ustawienia', [1300, 1000]], ['mobile', 'light', '', [500, 920], 'phone.html'], ['mobile-room', 'dark', 'pokoje/kuchnia', [500, 920], 'phone.html'],
+  ['settings', 'light', 'ustawienia', [1300, 1000]],
+  ['media', 'light', 'multimedia', [1300, 1000]], ['calendar', 'light', 'kalendarz', [1300, 1000]], ['blinds', 'light', 'rolety', [1300, 1000]], ['mobile', 'light', '', [500, 920], 'phone.html'], ['mobile-room', 'dark', 'pokoje/kuchnia', [500, 920], 'phone.html'],
 ];
 // Website copies: light and dark in every language the site offers, in site-shots/<lang>/.
 const langs = ['de', 'en', 'es', 'fr', 'hu', 'it', 'nl', 'pl', 'pt', 'ru', 'sv'];
 const tabs = {rooms: 'rooms', room: 'room', climate: 'climate', heating: 'heating', weather: 'weather', energy: 'energy', security: 'security', bins: 'bins', f1: 'f1', settings: 'settings', home: 'hero', mobile: 'mobile'};
 const readme = [...shots];
+// The same pictures in Polish for README.pl.md, docs/pl and the Polish help page.
+for (const [name, theme, hash, size, page = '', extra = ''] of readme) shots.push([`pl/${name}`, theme, hash, size, page, [extra, 'lang=pl'].filter(Boolean).join('&')]);
 for (const lang of langs) {
   for (const [name, , hash, size, page = '', extra = ''] of readme) {
     const out2 = tabs[name];
