@@ -61,7 +61,7 @@ async function verify(cwd,expected) {
   const ver = expected.replaceAll('.','\\.');
   assert.match(src.split(/\r?\n/,1)[0],new RegExp('^// .* · v'+ver+'$'),'Wrong source version');
   assert(new RegExp('AURA-DOMU %c v'+ver+' ').test(src),'Wrong console version');
-  for (const file of ['src/aura-domu.js','README.md','README.pl.md','demo/index.html']) {
+  for (const file of ['src/aura-domu.js','docs/installation.md','README.pl.md','demo/index.html']) {
     const refs = [...read(cwd,file).matchAll(/aura-domu\.js\?v=(\d+\.\d+\.\d+)/g)];
     assert(refs.length && refs.every(ref=>ref[1] === expected),file+' has a missing or stale resource version');
   }

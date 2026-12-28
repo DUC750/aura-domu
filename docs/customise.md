@@ -1,0 +1,41 @@
+# Change Aura without YAML
+
+[← Back to the README](../README.md)
+
+Rename, move and hide devices, build your own tabs and set up a wall tablet.
+
+If Aura gets a device wrong, open **Customise** in its room, or find it in **Settings → Devices in Aura**. You can change its name, category and room, or hide it. This does not change anything in Home Assistant. The changes are saved to your HA user account and apply on all your devices.
+
+**Edit a page.** Tap the gear on any page. Drag a tile by its handle, or tap it to move, hide or change it in the bar at the bottom. Undo, redo and **Cancel** work until you tap **Done**, and your layout is not saved before that. The size of the picture at the top is a setting of this device and applies right away.
+
+**Section ordering.** Customise lets you move and reset sections independently on Rooms, Covers, Media, Climate and Security. Section order is saved to your HA account without changing Home, individual tile order or YAML. Security section visibility remains specific to each device.
+
+**Buttons on the camera.** **Settings → Devices → Buttons on the camera** puts up to 3 buttons for a gate, door or garage (`button`, `input_button`, `script`, `switch`, `lock`, `cover`) under the camera picture and in its live window. A tap only asks, the second tap sends the command.
+
+**Own tabs.** **Settings → Menu tabs → Add tab** creates an empty tab with your own name and icon (up to 5, none by default). Open it, tap the gear and add tiles for any entity with **Add tile**. Aura sorts them by type and uses its usual tiles: lights with dimmer, switches, blinds and gates with their buttons, thermostats, media, scenes and scripts with one-tap start, sensors and cameras. Arrows change the order, **Remove** takes a tile away. Icons: the Aura icons, about 110 Home Assistant icons with a search, any MDI icon by name (`mdi:flower-tulip`) or an own picture from the HA `www` folder (`/local/…`). The picture on top can be one of the Aura pictures, none, or an own picture. Name, icon, picture and tiles are saved in your HA account in a section of their own, so they survive updates, a new device or a cleared browser cache. The button next to the tab in Settings renames it, changes icon and picture or deletes it.
+
+**Quick brightness levels:** open **Customise**, tap a dimmable light and add any levels from 1 to 100% under **Quick brightness levels** (up to 12, for example 1%, 3% and 10% for a night light). They appear as buttons on the light's tile and in its window. A tap sets that brightness and also turns a light on when it is off. Tap a level in Customise to remove it. The levels are saved to your HA account. Lights that can only switch on and off do not get them. `brightness_presets` in YAML sets the default levels.
+
+**A wall switch that controls a light:** choose the **Light** category. If Aura does not know where to show it, it asks you to choose a room. Unfinished devices are listed under **To check**. Choosing only a room does not turn an ordinary switch into a light.
+
+**What the light buttons control:** "Turn all off" and the room light button control only lights. The room button uses only that room's lights.
+1. `exclude_lights`, hidden devices and the **Other** category are never included. The **Fan** category is not treated as a light.
+2. Devices you set to **Light** are included once they are in a room.
+3. With your own `rooms`, the room's `lights` are included, except items with `type: fan`. `light_switches` does not add devices to a room.
+4. In automatic mode, `light.*` entities and switches from `light_switches` are included if they have an area, along with switches recognised by name. Outlets (`device_class: outlet`) and names that point to another device, such as a kettle, heater or fan, are not recognised automatically. No name filter is perfect, so check the lights in each room. If something is not a light, set its category to **Other**.
+
+**Wall tablet:** on a low, wide screen, the top of Home shrinks so the *Now* cards fit if there is enough room. In **Settings → This screen**, choose **Fit to screen**, **Large**, **Compact** or **Hidden** for the top section. When hidden, it still appears for an event or an alarm. You can also set the size of everything from 80% to 120%. Under **Home screen cards**, choose which *Now* cards to show and in what order. Each device has its own settings.
+
+To show the next collection on Home, turn on **Bins** under **Settings → Home screen cards** or add `bins` to the YAML `overview` list.
+
+**Reset this screen:** go to **Settings → This screen → Restore defaults** and tap twice. This resets only the settings of this screen: theme, language, menu, animations, tabs, the top of Home, size and Home screen cards. If you cannot open Settings, add `#reset` to the end of the dashboard address.
+
+## Virtual devices
+
+On Home Assistant 2025.12 or later, an admin can open **Settings → Devices in Aura → Add virtual device** in auto mode. Choose a room and icon, add entity rows, and optionally choose a primary status. For example, group temperature and humidity sensors in a greenhouse tile and use **Customise** to adjust your personal view. Auto-discovered tiles stay visible by default. Aura keeps references to missing entities and rooms so you can edit the device when needed.
+
+All users of the same dashboard share the definitions. Admins can edit, remove, and back them up in **Devices in Aura**. Personal Aura backups cover personal Customise settings. Shared saves require a connection to Home Assistant. If Aura detects another admin's edit, it keeps your draft and lets you review it before saving again. Home Assistant's shared storage has no atomic conflict protection.
+
+## Tab pictures
+
+Open the gear beside a tab title to choose **Large**, **Small** or **Hidden**. The choice is saved per screen and tab. **Security → Customise** has a separate illustration control. A missing Security reading is shown as incomplete data. Room pictograms depend on the room name.
