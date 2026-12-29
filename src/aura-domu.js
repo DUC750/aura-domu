@@ -15686,12 +15686,17 @@ class AuraDomu extends HTMLElement {
     const actions = [
       ...(main && powerDomains.has(main.domain) ? [{key:'entity',row:main,name:T('Zasilanie')}] : []),
       ...Object.entries(device).filter(([key,value])=>deviceActions[key] && typeof value === 'string' && !(appliance && ['stop','pause','resume'].includes(key) && !busy)).map(([key,id])=>({key,row:this.row(id),name:T(deviceActions[key])})),
-      ...listOf(device.switches).map(item=>({key:'switch',row:this.row(item.entity),name:item.name})),
+      ...listOf(device.switches).map(item=>{ const row = this.row(item.entity); return {key:'switch',row,name:item.name || this.labelFor(row)}; }),
     ].filter(a=>a.row).map(({key,row,name})=>{
       if (appliance && (viewOnly || this.readOnly(row.id))) return '';
       const id = escapeHTML(row.id), sure = appliance && key === 'stop';
       if (row.domain === 'button') return `<button class="mini${sure && this.lockArm === `confirm:${row.id}` ? ' arm' : ''}" data-act="press" data-id="${id}"${sure ? this.confirmAttrs(row.id) : ''} ${!available(row) || this.pending.has(row.id) ? 'disabled' : ''}>${icon('arrow')}${escapeHTML(sure ? this.confirmLabel(row.id,this.displayText(name)) : this.displayText(name))}</button>`;
       if (powerDomains.has(row.domain)) return `<button class="mini" data-act="toggle" data-id="${id}" aria-pressed="${row.state === 'on'}" ${!['on','off'].includes(row.state) || this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}${escapeHTML(this.displayText(name))}</button>`;
+      // scena, skrypt i przycisk pomocniczy: jedno uruchomienie; o drugie stuknięcie pyta samo „scene”, gdy encja ma potwierdzenie
+      if (['scene','script','input_button'].includes(row.domain) && !this.readOnly(row.id)) {
+        const ask = this.actionConfirm(row.id);
+        return `<button class="mini${ask && this.lockArm === `confirm:${row.id}` ? ' arm' : ''}" data-act="scene" data-id="${id}" ${!available(row) || this.pending.has(row.id) ? 'disabled' : ''}>${icon('play')}${escapeHTML(ask ? this.confirmLabel(row.id,this.displayText(name)) : this.displayText(name))}</button>`;
+      }
       return '';
     }).join('') + (valve ? this.valveButton(valve) : '') + (main && !appliance ? `<button class="mini" data-act="details" data-ha="1" data-id="${escapeHTML(main.id)}">${icon('more')}${escapeHTML(T('Więcej'))}</button>` : '');
     const glyph = device[VIRTUAL_DEVICE] ? device.icon : deviceGlyph[device.type] || (main?.domain === 'humidifier' ? 'water' : 'device');
