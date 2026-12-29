@@ -49,15 +49,18 @@ test('#368 hourly means preserve missing periods, nulls and real zeros',async ()
   assert.equal(svg.match(/<circle /g).length,4);
 });
 
-test('#368 use recorder change for reset-aware consumption and skip incomplete days',async ()=>{
+test('#368 use recorder change for reset-aware consumption and mark incomplete days (#470)',async ()=>{
   const {run,card} = setup();
   const data = await run('chartData')({callWS:async m=>{
     assert.deepEqual([...m.types],['change']);
     return {[entity]:Array.from({length:48},(_,i)=>({start:i*hour,change:i===26 ? null : 0.5}))};
   }},entity,'30d',true,720*hour);
   assert.equal(data.points.length,30);
-  assert.deepEqual([...data.points.slice(0,3)],[12,null,null]);
-  assert.equal(card.historyPlot(data,true,'kWh').match(/<rect /g).length,1);
+  assert.deepEqual([...data.points.slice(0,3)],[12,11.5,null]);
+  assert.deepEqual([...data.partial.slice(0,3)],[false,true,false]);
+  assert.equal(card.historyPlot(data,true,'kWh').match(/<rect /g).length,2);
+  assert.match(card.historyPlot(data,true,'kWh'),/kWh · Incomplete day/);
+  assert.equal(card.historyPlot(data,true,'kWh').match(/<rect class="part"/g).length,1);
 });
 
 test('#368 history fallback weights state duration and preserves unavailable intervals',async ()=>{
@@ -83,4 +86,18 @@ test('#368 duplicate tiles share a request and late responses cannot cross accou
   resolve({});
   await new Promise(r=>setImmediate(r));
   assert.equal(entries.size,0);
+});
+
+test('#470 a daily mean uses the hours that exist, and a late last hour is asked for again',async ()=>{
+  const {run,card} = setup();
+  const load = skip => run('chartData')({callWS:async ()=>({[entity]:Array.from({length:168},(_,i)=>({start:i*hour,mean:i%24 < 12 ? 10 : 20})).filter((_,i)=>!skip(i))})},entity,'7d',false,168*hour);
+  const night = await load(i=>i%24 < 6);
+  assert.equal(night.points.filter(Number.isFinite).length,7);
+  assert.ok(Math.abs(night.points[0] - (6*10 + 12*20)/18) < 1e-9);
+  assert.equal(night.late,false);
+  assert.doesNotMatch(card.historyPlot(night,false,'°C'),/Incomplete/);
+  const gone = await load(i=>i < 24 || i === 167);
+  assert.equal(gone.points[0],null);
+  assert.ok(Number.isFinite(gone.points[6]));
+  assert.equal(gone.late,true);
 });

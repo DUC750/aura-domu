@@ -648,6 +648,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .history-area{position:relative;height:120px}
 .history-plot svg{display:block;width:100%;height:100%;overflow:visible;fill:currentColor;color:var(--accent);cursor:pointer;touch-action:manipulation}
 .history-plot svg:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+.history-plot rect.part{fill-opacity:.42}
 .history-grid{fill:none;stroke:color-mix(in srgb,var(--muted) 26%,transparent)}
 .history-times{grid-column:2;position:relative;height:16px;container-type:inline-size;white-space:nowrap}
 .history-times span{position:absolute;transform:translateX(-50%)}
@@ -2315,7 +2316,7 @@ const EN = {
   'Szczegóły':'Details',
   'Konserwacja':'Maintenance',
 
-  'Wartość średnia':'Mean',
+  'Wartość średnia':'Mean','Niepełny dzień':'Incomplete day',
   'Zmiana':'Change',
   'Zakres czasu':'Time range',
   'Historia i statystyki':'History and statistics',
@@ -2854,7 +2855,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-8f1592fb44d3bb37.json","checksum":"8f1592fb44d3bb3773937b30501826428db0f1c8e01a1e2ebbad013f79f1c373"},{"code":"cs","name":"Čeština","filename":"language-cs-e70aed3321cb2313.json","checksum":"e70aed3321cb231395cb03df25b758dfbed1f13df3c4c89b8f1a56f6d59bb5f2"},{"code":"da","name":"Dansk","filename":"language-da-604526bb0b4e7576.json","checksum":"604526bb0b4e75761bbd955def2e64704c411ab168c51929e56f77dc4399ad47"},{"code":"de","name":"Deutsch","filename":"language-de-5e7591712f078aa4.json","checksum":"5e7591712f078aa4ff6c50ae75272b252f8bd9296acab1c6e7672c0fde2c5c5f"},{"code":"el","name":"Ελληνικά","filename":"language-el-7c98445ed6760ca7.json","checksum":"7c98445ed6760ca7533dcf921ea3dc44575ee4d4cb81a12849dbc0fe98b0ba6c"},{"code":"es","name":"Español","filename":"language-es-2129d4c33537a174.json","checksum":"2129d4c33537a174e9f69f128b5e9b2c6675759bb1769e91ffa4ecd4bfc92e34"},{"code":"fr","name":"Français","filename":"language-fr-1dd4aea2df7da7c9.json","checksum":"1dd4aea2df7da7c9ec1de384e24ee09c7bd776bb387ae1757b0189fa545155db"},{"code":"hu","name":"Magyar","filename":"language-hu-be04b934fec82b86.json","checksum":"be04b934fec82b8630a6d8616ee8e3898066fac6cef7213de9c9d0ae5a1b01fe"},{"code":"it","name":"Italiano","filename":"language-it-1e9aeadcf966a1f3.json","checksum":"1e9aeadcf966a1f332a9526374c4e95d08266939f40e7795632b0765cb6e0b93"},{"code":"nl","name":"Nederlands","filename":"language-nl-63688aaaacc7ec17.json","checksum":"63688aaaacc7ec1748594f593569a8e18bc9e48824360fd71cb4574a8947b24f"},{"code":"pt","name":"Português","filename":"language-pt-0b0c99cba12e12ba.json","checksum":"0b0c99cba12e12babb14f877feb46f89553af7cc28b2d027d7d328b05a15046f"},{"code":"ro","name":"Română","filename":"language-ro-640a1d752ab555f1.json","checksum":"640a1d752ab555f162fb51e534df08a0d52a0d830a0db9cda55a05f309bf5459"},{"code":"ru","name":"Русский","filename":"language-ru-15f2e0b5ec3e17ae.json","checksum":"15f2e0b5ec3e17ae1fe344903cb03ad6c1c1ac4f97015411c7063959898ad3b9"},{"code":"sk","name":"Slovenčina","filename":"language-sk-b57e5eb13dc78172.json","checksum":"b57e5eb13dc781726044fb666c5cf1cd339326ff6596dd3428f6899ded920918"},{"code":"sv","name":"Svenska","filename":"language-sv-56611efb854597f4.json","checksum":"56611efb854597f46e8f2f26dc22487ce128b052c4f33afe39bc44b4487d4e27"},{"code":"th","name":"ไทย","filename":"language-th-78b6d785ada0b2fc.json","checksum":"78b6d785ada0b2fca9933f3697bd30698b689e0c2f672f7ff3753d09304869ca"},{"code":"uk","name":"Українська","filename":"language-uk-8a41161eae662ba5.json","checksum":"8a41161eae662ba5d9aab0c718da7bfa6d2bd6c3550a812f9bbc0ca09d0c0635"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-57c5380859e21f25.json","checksum":"57c5380859e21f250c5dd54537badb8e1c5943834ef43a716e367ff1b5f95a1b"},{"code":"cs","name":"Čeština","filename":"language-cs-2cfd41cc83bb8438.json","checksum":"2cfd41cc83bb84388c48902cde1d6b03d9949eba7cb730cac0833f29ba2dc458"},{"code":"da","name":"Dansk","filename":"language-da-3afe3a26ab3f5d50.json","checksum":"3afe3a26ab3f5d500649334409f2de6c1b72513b8ce1777f38bdc829c291bd9e"},{"code":"de","name":"Deutsch","filename":"language-de-f11aca6d7cb9c80a.json","checksum":"f11aca6d7cb9c80ad194734a14791aa350d4f01920eb4868bbe984b1c839a153"},{"code":"el","name":"Ελληνικά","filename":"language-el-581a09aa86263aa3.json","checksum":"581a09aa86263aa3e988a979b3a5a1d3774e38f4c803f542a8f8e7dbb8a8cb03"},{"code":"es","name":"Español","filename":"language-es-f617ce606b8e591a.json","checksum":"f617ce606b8e591ad2391a28d8d841b29734e1cc34d112172e36140308ab296c"},{"code":"fr","name":"Français","filename":"language-fr-ac692a1c8071dd76.json","checksum":"ac692a1c8071dd7690e7a7c68c6a32d7e4896a1d395e7ea3dd252008801032d3"},{"code":"hu","name":"Magyar","filename":"language-hu-3e66203cd70923a5.json","checksum":"3e66203cd70923a56cf828d1ea65a169e5d3521508a915100106475cbdd994fb"},{"code":"it","name":"Italiano","filename":"language-it-f51cac18a68d22ba.json","checksum":"f51cac18a68d22ba7f11c34fb7b0a5986104ca926a2900c401903eb5f37b5150"},{"code":"nl","name":"Nederlands","filename":"language-nl-cfe26d7d152397b4.json","checksum":"cfe26d7d152397b4eb4eab2e3846d301b20529c89ac09c58dac98539711d262b"},{"code":"pt","name":"Português","filename":"language-pt-1f3cf369931ffc21.json","checksum":"1f3cf369931ffc218af420290e7ae477217ecf186f4a362a18d8b860b20242c1"},{"code":"ro","name":"Română","filename":"language-ro-0d64eb96ac7a2bd0.json","checksum":"0d64eb96ac7a2bd0525bde39b779b54a3e7df30ebd8e0f29ae6b2ee428572060"},{"code":"ru","name":"Русский","filename":"language-ru-f1fb92a4d7517715.json","checksum":"f1fb92a4d7517715628f85c3570b6b07375a88e86b8cd8d48fd0b02cacf5c2bc"},{"code":"sk","name":"Slovenčina","filename":"language-sk-cddc069cd49c13f1.json","checksum":"cddc069cd49c13f106c65e328c1d7e910cea8b051073b9dc6b3ff5224d6db853"},{"code":"sv","name":"Svenska","filename":"language-sv-3262ef94ab88df01.json","checksum":"3262ef94ab88df01ec803722ef5bd431ebe9f7076ba9fb9df82ecd2771c76173"},{"code":"th","name":"ไทย","filename":"language-th-fa892aabf56583a6.json","checksum":"fa892aabf56583a6fa6b6ed345eeb61e02781e75e3154dd458c68d78044d37fb"},{"code":"uk","name":"Українська","filename":"language-uk-d87ae055f20cb85e.json","checksum":"d87ae055f20cb85e57a35430397ab62d6f5d37101d9b03c45c2a002a71036ef2"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3028,7 +3029,7 @@ const securityClasses = new Set(['door','window','opening','garage_door','lock',
 const DOORBELL_NOT = ['snooze','debug','motion','person','people','human','vehicle','car','animal','pet','dog','cat','package','parcel','face','license','licence','plate','smart','sound','audio','noise','speaking','speech','baby','cry','crossline','intrusion','linger','loitering','fence','object','occupancy','presence','detection','detected','detect','glass','ruch','osoba','osoby','pojazd','samochod','zwierze','paczka','dzwiek'];
 const criticalClasses = new Set(['moisture','smoke','gas','carbon_monoxide','safety','tamper']);
 // text fields in Settings: while one has focus, Settings are not redrawn (cursor stays where the user types)
-const SETTINGS_TYPING = 'textarea, input:not([type]), input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], [data-peak-field]';
+const SETTINGS_TYPING = 'textarea, input:not([type]), input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], [data-peak-field], .bins-time';
 // #393: przedziały „Ciepło” planu ogrzewania: [od, do, dni]. Dni to cyfry 1–7 (poniedziałek–niedziela), brak pola = codziennie.
 // Siedem, żeby każdy dzień mógł mieć własne godziny; 00:00–00:00 to cała doba
 const HP_SLOTS = [['from','to','days'],...[2,3,4,5,6,7].map(n=>[`from${n}`,`to${n}`,`days${n}`])];
@@ -3446,14 +3447,16 @@ async function chartData(hass,entity,range,bars,now) {
     const history = await hass.callWS({type:'history/history_during_period',...times,entity_ids:[entity],minimal_response:true,no_attributes:true,significant_changes_only:false});
     values = historyMeans(history?.[entity] || [],start,hours);
   }
-  // Use complete 24-hour intervals for longer windows. Never present a
-  // partial sum as a full day's consumption.
-  const step = hours === 24 ? 1 : 24, points = [];
+  // #470: longer windows show 24-hour intervals made from the hours that exist. A sum with missing hours
+  // is marked, so it is never presented as a full day's consumption.
+  const step = hours === 24 ? 1 : 24, points = [], partial = [];
   for (let i = 0; i < hours; i += step) {
-    const group = values.slice(i,i + step);
-    points.push(group.every(Number.isFinite) ? group.reduce((a,b)=>a+b,0) / (bars ? 1 : step) : null);
+    const group = values.slice(i,i + step).filter(Number.isFinite);
+    points.push(group.length ? group.reduce((a,b)=>a+b,0) / (bars ? 1 : group.length) : null);
+    partial.push(bars && group.length > 0 && group.length < step);
   }
-  return {start,end,points};
+  // Home Assistant writes the newest hour a few minutes late: it is asked again until that hour is there
+  return {start,end,points,partial,late:values.at(-1) == null};
 }
 
 function agendaTileType(type) {
@@ -6731,7 +6734,7 @@ class AuraDomu extends HTMLElement {
       const pending = {busy:true,data:entry?.data};
       entries.set(key,pending);
       chartData(this._hass,entity,range,mode === 'change',now)
-        .then(data=>({data,retry:data.points.at(-1) == null ? Date.now() + 300000 : 0}),
+        .then(data=>({data,retry:data.late ? Date.now() + 300000 : 0}),
           ()=>({error:true,retry:Date.now() + 300000}))
         .then(result=>{
           if (this.chartCache?.entries !== entries || entries.get(key) !== pending) return;
@@ -6755,10 +6758,10 @@ class AuraDomu extends HTMLElement {
       <small>${escapeHTML(chartRange(o.range))} · ${escapeHTML(T(bars ? 'Zmiana' : 'Wartość średnia'))} ${escapeHTML(unit)}</small>
       ${body}</article>`;
   }
-  chartPoint({points,start,end},i,unit,{detail}) {
+  chartPoint({points,start,end,partial},i,unit,{detail}) {
     const step = (end-start) / points.length, from = start + i * step;
     const stamp = dtf(loc(),{timeZone:this._hass?.config?.time_zone,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:this.hour12()});
-    return {value:`${nf(loc(),{maximumFractionDigits:detail}).format(points[i])} ${unit}`.trim(),time:stamp.formatRange(from,from + step)};
+    return {value:`${nf(loc(),{maximumFractionDigits:detail}).format(points[i])} ${unit}`.trim(),time:stamp.formatRange(from,from + step),note:partial?.[i] ? T('Niepełny dzień') : ''};
   }
   historyPlot(data,bars,unit) {
     const {points,start,end} = data, valid = points.filter(Number.isFinite);
@@ -6767,8 +6770,8 @@ class AuraDomu extends HTMLElement {
     const labels = [], shapes = points.map((v,i)=>{
       if (v == null) return '';
       const x = (i + .5) * width, top = y(v), zero = y(0), point = this.chartPoint(data,i,unit,axis);
-      labels.push(escapeHTML(`${point.time} · ${point.value}`));
-      if (bars) return `<rect x="${x-width*.4}" y="${Math.min(top,zero)}" width="${width*.8}" height="${Math.max(1,Math.abs(top-zero))}" rx="2"/>`;
+      labels.push(escapeHTML([point.time,point.value,point.note].filter(Boolean).join(' · ')));
+      if (bars) return `<rect${data.partial?.[i] ? ' class="part"' : ''} x="${x-width*.4}" y="${Math.min(top,zero)}" width="${width*.8}" height="${Math.max(1,Math.abs(top-zero))}" rx="2"/>`;
       const line = points[i-1] == null ? '' : `<line x1="${x-width}" y1="${y(points[i-1])}" x2="${x}" y2="${top}" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
       return `${line}<circle cx="${x}" cy="${top}" r="1" stroke="currentColor" stroke-width="4" vector-effect="non-scaling-stroke"/>`;
     }).join('');
@@ -6810,8 +6813,8 @@ class AuraDomu extends HTMLElement {
     let html = '';
     if (this.chartPick) {
       const [,,mode,...unit] = pick.key.split('|'), axis = chartAxis(data.points.filter(Number.isFinite),mode === 'change'), y = axis.y(data.points[i]);
-      const x = (i + .5) / n * 100, {value,time} = this.chartPoint(data,i,unit.join('|'),axis);
-      html = `<i style="left:${x}%"></i><b style="left:${x}%;top:${y}%"></b><div class="history-tip${y < 50 ? ' low' : ''}" style="left:${x}%;transform:translateX(-${x}%)"><strong>${escapeHTML(value)}</strong>${escapeHTML(time)}</div>`;
+      const x = (i + .5) / n * 100, {value,time,note} = this.chartPoint(data,i,unit.join('|'),axis);
+      html = `<i style="left:${x}%"></i><b style="left:${x}%;top:${y}%"></b><div class="history-tip${y < 50 ? ' low' : ''}" style="left:${x}%;transform:translateX(-${x}%)"><strong>${escapeHTML(value)}</strong>${escapeHTML(time)}${note ? `<br>${escapeHTML(note)}` : ''}</div>`;
     }
     for (const node of this.root?.querySelectorAll?.('.history-pick') || []) {
       const own = html && node.closest('[data-chart]')?.dataset.chart === pick.key ? html : '';
@@ -7780,6 +7783,7 @@ class AuraDomu extends HTMLElement {
     });
     this.root.addEventListener('scroll', ev => { if (ev.target?.classList?.contains('nav')) this.navEdges(); }, {capture:true,passive:true});
     this.root.addEventListener('focusout', ev => {
+      if (ev.target.matches?.('.bins-time')) this.saveBinsTime(ev.target.value);
       if (this.peakSettingsPending && ev.target.matches?.(SETTINGS_TYPING)) { this.peakSettingsPending = false; this.queue(); }
       if (!this.navOpen) return;
       const nav = this.$('.nav');
@@ -7890,7 +7894,7 @@ class AuraDomu extends HTMLElement {
     this.root.addEventListener('input', ev => { if (ev.target.closest?.('.cal-form')) { const err = this.$('.special-error'); if (err) err.hidden = true; } });
     this.root.addEventListener('change', ev => {
       if (ev.target.closest?.('.cal-form')) { if (this.editing?.type === 'calevent' && ['d0','t0'].includes(ev.target.name)) this.calStartMoved(this.editing); return; }
-      if (ev.target.matches('.bins-time') && /^([01]\d|2[0-3]):[0-5]\d/.test(ev.target.value)) { const t = ev.target.value.slice(0,5); this.setPrefs(q=>{ q.ui.notice_bins_at = t; }); }
+      if (ev.target.matches('.bins-time')) { this.saveBinsTime(ev.target.value,900); return; }
       if (ev.target.matches('.hp-time') && /^\d\d:\d\d/.test(ev.target.value)) { const o = this.hpTarget(ev.target.dataset.room || ''); if (o && HP_SLOTS.some(([f,t])=>[f,t].includes(ev.target.dataset.k))) { o[ev.target.dataset.k] = ev.target.value.slice(0,5); const n = [...this.$('.aura-dialog').querySelectorAll('[data-hp-note]')].find(x=>x.dataset.hpNote === (ev.target.dataset.room || '')); if (n) n.textContent = this.hpNote(o); } return; }
       if (ev.target.matches('.voice-id')) { const o = this.voiceChoice(); if (o) this.setVoiceChoice({...o,v:ev.target.value.trim(),custom:true}); return; }
       if (ev.target.matches('.ed-name')) { const v = ev.target.value.trim(); this.editTilePresentation(ev.target.dataset.id,o=>{ if (v) o.name = v; else delete o.name; },true); return; }
@@ -10269,7 +10273,7 @@ class AuraDomu extends HTMLElement {
     if (ed.type === 'virtual-device' || ed.type === 'virtual-backup') { this.renderVirtualEditor(ed,foot); return; }
     if (ed.type === 'teamtracker') { this.setHTML('.aura-dialog',this.ttDialog()); return; }
     if (ed.type === 'todo') { this.renderTodo(); return; }
-    if (ed.type === 'calevent') { this.setHTML('.aura-dialog',this.calDialog(ed)); return; }
+    if (ed.type === 'calevent') { this.renderCalDialog(ed); return; }
     if (ed.type === 'lights') { this.renderLights(); return; }
     if (ed.type === 'server') { this.setHTML('.aura-dialog',this.serverDialog()); return; }
     if (ed.type === 'heatplan') { this.setHTML('.aura-dialog',this.hpDialog()); return; }
@@ -12476,6 +12480,14 @@ class AuraDomu extends HTMLElement {
   }
   // #466 bins to put out: from the chosen time on the day before the collection (or on its day) until it is dismissed or over
   binsNoticeDay() { return this.uiPrefs().notice_bins_day === 'same' ? 'same' : 'before'; }
+  // #469: a time field reports a change after every digit, so the time is saved when typing stops or the field is left
+  saveBinsTime(value,wait = 0) {
+    clearTimeout(this.binsTimer);
+    const at = /^([01]\d|2[0-3]):[0-5]\d/.test(value) ? value.slice(0,5) : '';
+    if (!at || at === this.binsNoticeAt()) return;
+    const save = () => this.setPrefs(q=>{ q.ui.notice_bins_at = at; });
+    if (wait) this.binsTimer = setTimeout(save,wait); else save();
+  }
   binsNoticeAt() { return this.uiPrefs().notice_bins_at || (this.binsNoticeDay() === 'same' ? '07:00' : '19:00'); }
   binsNotices(seen,now) {
     clearTimeout(this.binsNoticeTimer);
@@ -19956,7 +19968,7 @@ class AuraDomu extends HTMLElement {
     const when = (label,d,t) => `<div class="cal-when${o.all ? ' all' : ''}"><small>${escapeHTML(T(label))}</small><div>${field(d,'date',`${T(label)}: ${T('Data')}`,' required')}${o.all ? '' : field(t,'time',`${T(label)}: ${T('Godzina')}`,' required')}</div></div>`;
     return `<h2>${escapeHTML(T('Nowe wydarzenie'))}</h2><form class="cal-form" novalidate>
       <label><small>${escapeHTML(T('Nazwa wydarzenia'))}</small>${field('summary','text',T('Nazwa wydarzenia'),' maxlength="200" autocomplete="off" enterkeyhint="done"')}</label>
-      ${cals.length > 1 ? `<div class="modes" role="group" aria-label="${escapeHTML(T('Kalendarz'))}">${cals.map(x=>`<button type="button" class="preset" data-act="ed-cal-pick" data-val="${escapeHTML(x.entity)}" aria-pressed="${x.entity === o.cal}"${busy}><i class="cal-dot" style="--c:${this.calColor({cal:x,ci:this.calIds().indexOf(x)})}"></i>${escapeHTML(this.calName(x))}</button>`).join('')}</div>` : ''}
+      ${cals.length > 1 || cals.length && cals[0].entity !== o.cal ? `<div class="modes" role="group" aria-label="${escapeHTML(T('Kalendarz'))}">${cals.map(x=>`<button type="button" class="preset" data-act="ed-cal-pick" data-val="${escapeHTML(x.entity)}" aria-pressed="${x.entity === o.cal}"${busy}><i class="cal-dot" style="--c:${this.calColor({cal:x,ci:this.calIds().indexOf(x)})}"></i>${escapeHTML(this.calName(x))}</button>`).join('')}</div>` : ''}
       <div class="modes"><button type="button" class="preset" data-act="ed-cal-all" aria-pressed="${o.all}"${busy}>${icon('calendar')}${escapeHTML(T('Cały dzień'))}</button></div>
       ${when('Początek wydarzenia','d0','t0')}${when('Koniec wydarzenia','d1','t1')}
       <label><small>${escapeHTML(T('Miejsce (opcjonalnie)'))}</small>${field('location','text',T('Miejsce (opcjonalnie)'),' maxlength="200" autocomplete="off" enterkeyhint="done"')}</label>
@@ -19964,6 +19976,23 @@ class AuraDomu extends HTMLElement {
       <button type="submit" hidden></button></form>
       ${ed.error ? `<p class="special-error" role="alert" tabindex="-1">${escapeHTML(ed.error)}</p>` : ''}
       <div class="ed-actions"><button class="mini" data-act="ed-cal-save"${busy}>${escapeHTML(T(ed.saving ? 'Chwilę…' : 'Zapisz'))}</button><button class="mini" data-act="ed-close"${busy}>${escapeHTML(T('Zamknij'))}</button></div>`;
+  }
+  // #471: a change in the house redraws this window only when something other than the typed values is different,
+  // and then the typed text, the focus and the cursor stay
+  renderCalDialog(ed) {
+    const dlg = this.$('.aura-dialog'), blank = {...ed.draft,summary:'',location:'',description:'',d0:'',t0:'',d1:'',t1:''};
+    const shape = this.calDialog({...ed,draft:blank}), drawn = this.signatures['.aura-dialog'] != null && dlg.querySelector?.('.cal-form');
+    if (drawn && ed.shape === shape) return;
+    const focus = drawn && this.shadowRoot?.activeElement, name = focus && dlg.contains(focus) ? focus.name : '', from = name ? focus.selectionStart : null, to = name ? focus.selectionEnd : null;
+    if (drawn) this.calCapture(ed);
+    const html = this.calDialog(ed);
+    this.setHTML('.aura-dialog',html);
+    if (this.signatures['.aura-dialog'] !== html) return;
+    ed.shape = shape;
+    const field = name && dlg.querySelector(`.cal-form [name="${name}"]`);
+    if (!field) return;
+    field.focus({preventScroll:true});
+    if (from != null) field.setSelectionRange(from,to);
   }
   // typed values live in the fields until a button needs them, so a redraw never interrupts typing
   calCapture(ed) { this.$('.aura-dialog')?.querySelectorAll('.cal-form [name]').forEach(el=>{ if (Object.hasOwn(ed.draft,el.name)) ed.draft[el.name] = String(el.value); }); }

@@ -648,6 +648,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .history-area{position:relative;height:120px}
 .history-plot svg{display:block;width:100%;height:100%;overflow:visible;fill:currentColor;color:var(--accent);cursor:pointer;touch-action:manipulation}
 .history-plot svg:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+.history-plot rect.part{fill-opacity:.42}
 .history-grid{fill:none;stroke:color-mix(in srgb,var(--muted) 26%,transparent)}
 .history-times{grid-column:2;position:relative;height:16px;container-type:inline-size;white-space:nowrap}
 .history-times span{position:absolute;transform:translateX(-50%)}
@@ -2315,7 +2316,7 @@ const EN = {
   'Szczegóły':'Details',
   'Konserwacja':'Maintenance',
 
-  'Wartość średnia':'Mean',
+  'Wartość średnia':'Mean','Niepełny dzień':'Incomplete day',
   'Zmiana':'Change',
   'Zakres czasu':'Time range',
   'Historia i statystyki':'History and statistics',
@@ -3027,7 +3028,7 @@ const securityClasses = new Set(['door','window','opening','garage_door','lock',
 const DOORBELL_NOT = ['snooze','debug','motion','person','people','human','vehicle','car','animal','pet','dog','cat','package','parcel','face','license','licence','plate','smart','sound','audio','noise','speaking','speech','baby','cry','crossline','intrusion','linger','loitering','fence','object','occupancy','presence','detection','detected','detect','glass','ruch','osoba','osoby','pojazd','samochod','zwierze','paczka','dzwiek'];
 const criticalClasses = new Set(['moisture','smoke','gas','carbon_monoxide','safety','tamper']);
 // text fields in Settings: while one has focus, Settings are not redrawn (cursor stays where the user types)
-const SETTINGS_TYPING = 'textarea, input:not([type]), input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], [data-peak-field]';
+const SETTINGS_TYPING = 'textarea, input:not([type]), input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], [data-peak-field], .bins-time';
 // #393: przedziały „Ciepło” planu ogrzewania: [od, do, dni]. Dni to cyfry 1–7 (poniedziałek–niedziela), brak pola = codziennie.
 // Siedem, żeby każdy dzień mógł mieć własne godziny; 00:00–00:00 to cała doba
 const HP_SLOTS = [['from','to','days'],...[2,3,4,5,6,7].map(n=>[`from${n}`,`to${n}`,`days${n}`])];
@@ -3445,14 +3446,16 @@ async function chartData(hass,entity,range,bars,now) {
     const history = await hass.callWS({type:'history/history_during_period',...times,entity_ids:[entity],minimal_response:true,no_attributes:true,significant_changes_only:false});
     values = historyMeans(history?.[entity] || [],start,hours);
   }
-  // Use complete 24-hour intervals for longer windows. Never present a
-  // partial sum as a full day's consumption.
-  const step = hours === 24 ? 1 : 24, points = [];
+  // #470: longer windows show 24-hour intervals made from the hours that exist. A sum with missing hours
+  // is marked, so it is never presented as a full day's consumption.
+  const step = hours === 24 ? 1 : 24, points = [], partial = [];
   for (let i = 0; i < hours; i += step) {
-    const group = values.slice(i,i + step);
-    points.push(group.every(Number.isFinite) ? group.reduce((a,b)=>a+b,0) / (bars ? 1 : step) : null);
+    const group = values.slice(i,i + step).filter(Number.isFinite);
+    points.push(group.length ? group.reduce((a,b)=>a+b,0) / (bars ? 1 : group.length) : null);
+    partial.push(bars && group.length > 0 && group.length < step);
   }
-  return {start,end,points};
+  // Home Assistant writes the newest hour a few minutes late: it is asked again until that hour is there
+  return {start,end,points,partial,late:values.at(-1) == null};
 }
 
 function agendaTileType(type) {
@@ -6730,7 +6733,7 @@ class AuraDomu extends HTMLElement {
       const pending = {busy:true,data:entry?.data};
       entries.set(key,pending);
       chartData(this._hass,entity,range,mode === 'change',now)
-        .then(data=>({data,retry:data.points.at(-1) == null ? Date.now() + 300000 : 0}),
+        .then(data=>({data,retry:data.late ? Date.now() + 300000 : 0}),
           ()=>({error:true,retry:Date.now() + 300000}))
         .then(result=>{
           if (this.chartCache?.entries !== entries || entries.get(key) !== pending) return;
@@ -6754,10 +6757,10 @@ class AuraDomu extends HTMLElement {
       <small>${escapeHTML(chartRange(o.range))} · ${escapeHTML(T(bars ? 'Zmiana' : 'Wartość średnia'))} ${escapeHTML(unit)}</small>
       ${body}</article>`;
   }
-  chartPoint({points,start,end},i,unit,{detail}) {
+  chartPoint({points,start,end,partial},i,unit,{detail}) {
     const step = (end-start) / points.length, from = start + i * step;
     const stamp = dtf(loc(),{timeZone:this._hass?.config?.time_zone,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:this.hour12()});
-    return {value:`${nf(loc(),{maximumFractionDigits:detail}).format(points[i])} ${unit}`.trim(),time:stamp.formatRange(from,from + step)};
+    return {value:`${nf(loc(),{maximumFractionDigits:detail}).format(points[i])} ${unit}`.trim(),time:stamp.formatRange(from,from + step),note:partial?.[i] ? T('Niepełny dzień') : ''};
   }
   historyPlot(data,bars,unit) {
     const {points,start,end} = data, valid = points.filter(Number.isFinite);
@@ -6766,8 +6769,8 @@ class AuraDomu extends HTMLElement {
     const labels = [], shapes = points.map((v,i)=>{
       if (v == null) return '';
       const x = (i + .5) * width, top = y(v), zero = y(0), point = this.chartPoint(data,i,unit,axis);
-      labels.push(escapeHTML(`${point.time} · ${point.value}`));
-      if (bars) return `<rect x="${x-width*.4}" y="${Math.min(top,zero)}" width="${width*.8}" height="${Math.max(1,Math.abs(top-zero))}" rx="2"/>`;
+      labels.push(escapeHTML([point.time,point.value,point.note].filter(Boolean).join(' · ')));
+      if (bars) return `<rect${data.partial?.[i] ? ' class="part"' : ''} x="${x-width*.4}" y="${Math.min(top,zero)}" width="${width*.8}" height="${Math.max(1,Math.abs(top-zero))}" rx="2"/>`;
       const line = points[i-1] == null ? '' : `<line x1="${x-width}" y1="${y(points[i-1])}" x2="${x}" y2="${top}" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
       return `${line}<circle cx="${x}" cy="${top}" r="1" stroke="currentColor" stroke-width="4" vector-effect="non-scaling-stroke"/>`;
     }).join('');
@@ -6809,8 +6812,8 @@ class AuraDomu extends HTMLElement {
     let html = '';
     if (this.chartPick) {
       const [,,mode,...unit] = pick.key.split('|'), axis = chartAxis(data.points.filter(Number.isFinite),mode === 'change'), y = axis.y(data.points[i]);
-      const x = (i + .5) / n * 100, {value,time} = this.chartPoint(data,i,unit.join('|'),axis);
-      html = `<i style="left:${x}%"></i><b style="left:${x}%;top:${y}%"></b><div class="history-tip${y < 50 ? ' low' : ''}" style="left:${x}%;transform:translateX(-${x}%)"><strong>${escapeHTML(value)}</strong>${escapeHTML(time)}</div>`;
+      const x = (i + .5) / n * 100, {value,time,note} = this.chartPoint(data,i,unit.join('|'),axis);
+      html = `<i style="left:${x}%"></i><b style="left:${x}%;top:${y}%"></b><div class="history-tip${y < 50 ? ' low' : ''}" style="left:${x}%;transform:translateX(-${x}%)"><strong>${escapeHTML(value)}</strong>${escapeHTML(time)}${note ? `<br>${escapeHTML(note)}` : ''}</div>`;
     }
     for (const node of this.root?.querySelectorAll?.('.history-pick') || []) {
       const own = html && node.closest('[data-chart]')?.dataset.chart === pick.key ? html : '';
@@ -7779,6 +7782,7 @@ class AuraDomu extends HTMLElement {
     });
     this.root.addEventListener('scroll', ev => { if (ev.target?.classList?.contains('nav')) this.navEdges(); }, {capture:true,passive:true});
     this.root.addEventListener('focusout', ev => {
+      if (ev.target.matches?.('.bins-time')) this.saveBinsTime(ev.target.value);
       if (this.peakSettingsPending && ev.target.matches?.(SETTINGS_TYPING)) { this.peakSettingsPending = false; this.queue(); }
       if (!this.navOpen) return;
       const nav = this.$('.nav');
@@ -7889,7 +7893,7 @@ class AuraDomu extends HTMLElement {
     this.root.addEventListener('input', ev => { if (ev.target.closest?.('.cal-form')) { const err = this.$('.special-error'); if (err) err.hidden = true; } });
     this.root.addEventListener('change', ev => {
       if (ev.target.closest?.('.cal-form')) { if (this.editing?.type === 'calevent' && ['d0','t0'].includes(ev.target.name)) this.calStartMoved(this.editing); return; }
-      if (ev.target.matches('.bins-time') && /^([01]\d|2[0-3]):[0-5]\d/.test(ev.target.value)) { const t = ev.target.value.slice(0,5); this.setPrefs(q=>{ q.ui.notice_bins_at = t; }); }
+      if (ev.target.matches('.bins-time')) { this.saveBinsTime(ev.target.value,900); return; }
       if (ev.target.matches('.hp-time') && /^\d\d:\d\d/.test(ev.target.value)) { const o = this.hpTarget(ev.target.dataset.room || ''); if (o && HP_SLOTS.some(([f,t])=>[f,t].includes(ev.target.dataset.k))) { o[ev.target.dataset.k] = ev.target.value.slice(0,5); const n = [...this.$('.aura-dialog').querySelectorAll('[data-hp-note]')].find(x=>x.dataset.hpNote === (ev.target.dataset.room || '')); if (n) n.textContent = this.hpNote(o); } return; }
       if (ev.target.matches('.voice-id')) { const o = this.voiceChoice(); if (o) this.setVoiceChoice({...o,v:ev.target.value.trim(),custom:true}); return; }
       if (ev.target.matches('.ed-name')) { const v = ev.target.value.trim(); this.editTilePresentation(ev.target.dataset.id,o=>{ if (v) o.name = v; else delete o.name; },true); return; }
@@ -10268,7 +10272,7 @@ class AuraDomu extends HTMLElement {
     if (ed.type === 'virtual-device' || ed.type === 'virtual-backup') { this.renderVirtualEditor(ed,foot); return; }
     if (ed.type === 'teamtracker') { this.setHTML('.aura-dialog',this.ttDialog()); return; }
     if (ed.type === 'todo') { this.renderTodo(); return; }
-    if (ed.type === 'calevent') { this.setHTML('.aura-dialog',this.calDialog(ed)); return; }
+    if (ed.type === 'calevent') { this.renderCalDialog(ed); return; }
     if (ed.type === 'lights') { this.renderLights(); return; }
     if (ed.type === 'server') { this.setHTML('.aura-dialog',this.serverDialog()); return; }
     if (ed.type === 'heatplan') { this.setHTML('.aura-dialog',this.hpDialog()); return; }
@@ -12475,6 +12479,14 @@ class AuraDomu extends HTMLElement {
   }
   // #466 bins to put out: from the chosen time on the day before the collection (or on its day) until it is dismissed or over
   binsNoticeDay() { return this.uiPrefs().notice_bins_day === 'same' ? 'same' : 'before'; }
+  // #469: a time field reports a change after every digit, so the time is saved when typing stops or the field is left
+  saveBinsTime(value,wait = 0) {
+    clearTimeout(this.binsTimer);
+    const at = /^([01]\d|2[0-3]):[0-5]\d/.test(value) ? value.slice(0,5) : '';
+    if (!at || at === this.binsNoticeAt()) return;
+    const save = () => this.setPrefs(q=>{ q.ui.notice_bins_at = at; });
+    if (wait) this.binsTimer = setTimeout(save,wait); else save();
+  }
   binsNoticeAt() { return this.uiPrefs().notice_bins_at || (this.binsNoticeDay() === 'same' ? '07:00' : '19:00'); }
   binsNotices(seen,now) {
     clearTimeout(this.binsNoticeTimer);
@@ -19955,7 +19967,7 @@ class AuraDomu extends HTMLElement {
     const when = (label,d,t) => `<div class="cal-when${o.all ? ' all' : ''}"><small>${escapeHTML(T(label))}</small><div>${field(d,'date',`${T(label)}: ${T('Data')}`,' required')}${o.all ? '' : field(t,'time',`${T(label)}: ${T('Godzina')}`,' required')}</div></div>`;
     return `<h2>${escapeHTML(T('Nowe wydarzenie'))}</h2><form class="cal-form" novalidate>
       <label><small>${escapeHTML(T('Nazwa wydarzenia'))}</small>${field('summary','text',T('Nazwa wydarzenia'),' maxlength="200" autocomplete="off" enterkeyhint="done"')}</label>
-      ${cals.length > 1 ? `<div class="modes" role="group" aria-label="${escapeHTML(T('Kalendarz'))}">${cals.map(x=>`<button type="button" class="preset" data-act="ed-cal-pick" data-val="${escapeHTML(x.entity)}" aria-pressed="${x.entity === o.cal}"${busy}><i class="cal-dot" style="--c:${this.calColor({cal:x,ci:this.calIds().indexOf(x)})}"></i>${escapeHTML(this.calName(x))}</button>`).join('')}</div>` : ''}
+      ${cals.length > 1 || cals.length && cals[0].entity !== o.cal ? `<div class="modes" role="group" aria-label="${escapeHTML(T('Kalendarz'))}">${cals.map(x=>`<button type="button" class="preset" data-act="ed-cal-pick" data-val="${escapeHTML(x.entity)}" aria-pressed="${x.entity === o.cal}"${busy}><i class="cal-dot" style="--c:${this.calColor({cal:x,ci:this.calIds().indexOf(x)})}"></i>${escapeHTML(this.calName(x))}</button>`).join('')}</div>` : ''}
       <div class="modes"><button type="button" class="preset" data-act="ed-cal-all" aria-pressed="${o.all}"${busy}>${icon('calendar')}${escapeHTML(T('Cały dzień'))}</button></div>
       ${when('Początek wydarzenia','d0','t0')}${when('Koniec wydarzenia','d1','t1')}
       <label><small>${escapeHTML(T('Miejsce (opcjonalnie)'))}</small>${field('location','text',T('Miejsce (opcjonalnie)'),' maxlength="200" autocomplete="off" enterkeyhint="done"')}</label>
@@ -19963,6 +19975,23 @@ class AuraDomu extends HTMLElement {
       <button type="submit" hidden></button></form>
       ${ed.error ? `<p class="special-error" role="alert" tabindex="-1">${escapeHTML(ed.error)}</p>` : ''}
       <div class="ed-actions"><button class="mini" data-act="ed-cal-save"${busy}>${escapeHTML(T(ed.saving ? 'Chwilę…' : 'Zapisz'))}</button><button class="mini" data-act="ed-close"${busy}>${escapeHTML(T('Zamknij'))}</button></div>`;
+  }
+  // #471: a change in the house redraws this window only when something other than the typed values is different,
+  // and then the typed text, the focus and the cursor stay
+  renderCalDialog(ed) {
+    const dlg = this.$('.aura-dialog'), blank = {...ed.draft,summary:'',location:'',description:'',d0:'',t0:'',d1:'',t1:''};
+    const shape = this.calDialog({...ed,draft:blank}), drawn = this.signatures['.aura-dialog'] != null && dlg.querySelector?.('.cal-form');
+    if (drawn && ed.shape === shape) return;
+    const focus = drawn && this.shadowRoot?.activeElement, name = focus && dlg.contains(focus) ? focus.name : '', from = name ? focus.selectionStart : null, to = name ? focus.selectionEnd : null;
+    if (drawn) this.calCapture(ed);
+    const html = this.calDialog(ed);
+    this.setHTML('.aura-dialog',html);
+    if (this.signatures['.aura-dialog'] !== html) return;
+    ed.shape = shape;
+    const field = name && dlg.querySelector(`.cal-form [name="${name}"]`);
+    if (!field) return;
+    field.focus({preventScroll:true});
+    if (from != null) field.setSelectionRange(from,to);
   }
   // typed values live in the fields until a button needs them, so a redraw never interrupts typing
   calCapture(ed) { this.$('.aura-dialog')?.querySelectorAll('.cal-form [name]').forEach(el=>{ if (Object.hasOwn(ed.draft,el.name)) ed.draft[el.name] = String(el.value); }); }
