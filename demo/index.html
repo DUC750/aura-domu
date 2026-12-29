@@ -82,6 +82,23 @@ for (let i = 1; i <= many; i++) {
   manySockets.push({entity: `switch.demo_gniazdko_${i}`, name: `${L('Gniazdko', 'Socket')} ${i}`});
 }
 put('fan.oczyszczacz', 'on', {friendly_name: L('Oczyszczacz', 'Air purifier')});
+// ?ventilation: a ventilation unit made of template entities (#451), not a device: added in Settings → Heating
+if (q.has('ventilation')) {
+  const u = (id, state, pl, en, attrs = {}) => put(id, state, {friendly_name: L(pl, en), ...attrs}), deg = {device_class: 'temperature', unit_of_measurement: '°C'}, flow = {unit_of_measurement: 'm³/h'};
+  u('fan.rekuperator', 'on', 'Rekuperator', 'Ventilation unit', {percentage: 45, percentage_step: 1, supported_features: 1});
+  u('select.rekuperator_tryb_pracy', L('Automatyczny', 'Automatic'), 'Tryb pracy', 'Operating mode', {options: [L('Automatyczny', 'Automatic'), L('Ręczny', 'Manual'), L('Chwilowy', 'Temporary')]});
+  u('switch.rekuperator_wietrzenie', 'off', 'Wietrzenie', 'Airing');
+  u('switch.rekuperator_nieobecnosc', 'off', 'Nieobecność', 'Away');
+  u('sensor.rekuperator_temperatura_czerpnia', '2.4', 'Temperatura czerpnia', 'Intake temperature', deg);
+  u('sensor.rekuperator_temperatura_nawiew', '19.1', 'Temperatura nawiew', 'Supply temperature', deg);
+  u('sensor.rekuperator_temperatura_wywiew', '21.8', 'Temperatura wywiew', 'Extract temperature', deg);
+  u('sensor.rekuperator_strumien_nawiew', '180', 'Strumień nawiew', 'Supply airflow', flow);
+  u('sensor.rekuperator_strumien_wywiew', '175', 'Strumień wywiew', 'Extract airflow', flow);
+  u('binary_sensor.rekuperator_silownik_bypassu', 'off', 'Siłownik bypassu', 'Bypass actuator');
+  u('binary_sensor.rekuperator_wymiana_filtrow', 'off', 'Wymiana filtrów', 'Filter replacement');
+  u('binary_sensor.rekuperator_alarm', 'off', 'Alarm', 'Alarm');
+  u('binary_sensor.rekuperator_error', 'off', 'Błąd', 'Error');
+}
 put('vacuum.robot', 'docked', {friendly_name: L('Robot sprzątający', 'Robot vacuum'), battery_level: 100, fan_speed: 'standard', supported_features: 8192 | 4 | 16 | 32 | 64});
 put('sensor.zmywarka_status', 'running', {friendly_name: L('Zmywarka', 'Dishwasher')});
 put('sensor.zmywarka_pozostalo', '38', {unit_of_measurement: 'min', friendly_name: L('Pozostało', 'Remaining')});

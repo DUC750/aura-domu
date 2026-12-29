@@ -930,6 +930,8 @@ button.srv-box:active,button.srv-row:active{box-shadow:var(--sunken-sm)}
 .srv-row.guest{grid-template-columns:9px minmax(0,1fr) auto}.srv-row.guest small{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;text-align:right}.srv-row.plain{grid-template-columns:minmax(0,1fr) auto}
 .srv-set{width:100%;box-sizing:border-box;border-top:1px solid color-mix(in srgb,var(--muted) 14%,transparent);padding:12px 0}.srv-set>.f1-row{margin-bottom:8px}
 .srv-set .cost-sensors{gap:10px 14px;margin-top:12px}
+.hrv-set .own-path{margin-top:10px}.hrv-set .cost-sensors>.set-label{grid-column:1/-1;margin:10px 0 0}#settings .hrv-set .cost-sensors .ui-pref>p{font-weight:500}
+@media(max-width:600px){.hrv-set .cost-sensors{gap:8px}.hrv-set .ui-pref{display:flex;align-items:center;justify-content:space-between;gap:12px}#settings .hrv-set .ui-pref>p:first-child{margin:0;flex:0 1 auto;min-width:0}.hrv-set .ui-pref>button{flex:0 1 auto;width:auto;min-width:0;max-width:62%}}
 .srv-set .own-path{flex-wrap:wrap}.srv-set .own-path input{flex:1 1 180px;max-width:320px}
 .bat-line{display:flex;align-items:center;gap:10px}
 .bat-line>svg{width:20px;height:20px;flex:none;color:var(--bad)}
@@ -2337,6 +2339,10 @@ const EN = {
   'Rekuperator':'Ventilation unit','Tryb':'Mode','Bieg':'Fan speed','Nieobecność':'Away','Wolniej':'Slower','Szybciej':'Faster','Wymień filtr':'Replace the filter',
   'Powietrze zewnętrzne':'Outdoor air','Powietrze nawiewane':'Supply air','Powietrze wywiewane':'Extract air','Powietrze wyrzucane':'Exhaust air',
   'Przepływ nawiewu':'Supply airflow','Przepływ wywiewu':'Extract airflow','GWC':'Ground heat exchanger','Rekuperator nie przyjął polecenia.':'The ventilation unit did not accept the command.',
+  // #451
+  'Rekuperatory':'Ventilation units','Dodaj rekuperator':'Add ventilation unit','Dobierz czujniki po nazwie':'Match sensors by name','Sterowanie':'Controls','Powietrze':'Air','Wymiana filtra':'Filter replacement','Alarmy':'Alarms',
+  'Tryb, temperatury powietrza, przepływy i filtr w jednej karcie w zakładce Klimat. Aura sama znajduje rekuperatory, które są urządzeniem w Home Assistant. Inne, np. z Modbusa, dodasz ręcznie, wybierając czujniki.':'Mode, air temperatures, airflow and filter on one card in the Climate tab. Aura finds ventilation units that are a device in Home Assistant. Add others, such as Modbus units, by hand and choose their sensors.',
+  'Wybierz wentylator albo tryb, a karta pojawi się w zakładce Klimat.':'Choose a fan or a mode and the card will appear in the Climate tab.','Dobrane czujniki: {n}':'Sensors matched: {n}','Nie ma więcej pasujących czujników.':'There are no more matching sensors.',
   'Języki':'Languages',
   'Początek okresu rozliczeniowego':'Billing period start','Koniec okresu rozliczeniowego':'Billing period end','Sprawdź daty okresu rozliczeniowego.':'Check the billing period dates.','Okres rozliczeniowy: {d}':'Billing period: {d}','Powtarzaj co miesiąc':'Repeat every month','Wyczyść daty':'Clear dates','Zużycie domu w okresie':'Home consumption in period','Koszt prądu w okresie':'Electricity cost in period','Średni dzienny koszt w okresie':'Average daily cost in period',
   'Bardzo tanio':'Very cheap','Bardzo drogo':'Very expensive','Trend':'Trend','Mocno spada':'Falling fast','Spada':'Falling','Stabilnie':'Stable','Rośnie':'Rising','Mocno rośnie':'Rising fast',
@@ -2838,7 +2844,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-06d33c36e4282fda.json","checksum":"06d33c36e4282fda77cbac0892261e3350a2911348cf0dd5045470284f893f2f"},{"code":"cs","name":"Čeština","filename":"language-cs-eb9f30bae99769aa.json","checksum":"eb9f30bae99769aaff6c0e58de2bfc5b7c0a93047936f5b3b03aacfff7de0981"},{"code":"da","name":"Dansk","filename":"language-da-edb2c1b844cba093.json","checksum":"edb2c1b844cba093af4de6e08da4fd7e2504399b6f7f9a6fc811f1ddfa31e9a2"},{"code":"de","name":"Deutsch","filename":"language-de-24ecaa4fd8f76a2c.json","checksum":"24ecaa4fd8f76a2c5ba315e35a156fea54f6dfe3a1cf692359ad44cd4ce8523a"},{"code":"el","name":"Ελληνικά","filename":"language-el-a605ce6ff5495836.json","checksum":"a605ce6ff5495836d11e6b71792364124e647e8b7f80357f993279129c80f69a"},{"code":"es","name":"Español","filename":"language-es-321c6f1e945eb259.json","checksum":"321c6f1e945eb259f030a49913ee8266fa30e71c01dbaf9bb0c58672d44dda0f"},{"code":"fr","name":"Français","filename":"language-fr-8aad31f580a157d7.json","checksum":"8aad31f580a157d7ea8c3ca4ef013e594140c704e14cba0739e8eb059cbaffcf"},{"code":"hu","name":"Magyar","filename":"language-hu-81d13c3427b7baf7.json","checksum":"81d13c3427b7baf71e9a483447f93f63bd3a418e634b9c7537d03dbda5647432"},{"code":"it","name":"Italiano","filename":"language-it-3f05761216aa24dc.json","checksum":"3f05761216aa24dcd19cd03db4550e74a2c93df0d6d1176abb6efdb025d166e9"},{"code":"nl","name":"Nederlands","filename":"language-nl-cdafcd44bd9a839c.json","checksum":"cdafcd44bd9a839cbe8a2bcad17562a72156d0f9d6dfc7f3bcc05a83b3a1ffd5"},{"code":"pt","name":"Português","filename":"language-pt-b750ae1766cb789a.json","checksum":"b750ae1766cb789aefce0d8ad04cf12a071db72bf8b6f60dc54eca9bd45adb3e"},{"code":"ro","name":"Română","filename":"language-ro-0e42910d8e50953e.json","checksum":"0e42910d8e50953ed38a079615461d6625a70170c7e386789840d5bc321a0d78"},{"code":"ru","name":"Русский","filename":"language-ru-e248f37e35310d20.json","checksum":"e248f37e35310d20caa8886c129dd0c66ecde374f12ba3c21ad502b22d624971"},{"code":"sk","name":"Slovenčina","filename":"language-sk-8521c0b288314dce.json","checksum":"8521c0b288314dce88f25238c5ba7a332d3390f8adb092f20f5a2e19fab1780a"},{"code":"sv","name":"Svenska","filename":"language-sv-3e8878c2c6287551.json","checksum":"3e8878c2c6287551513754e11595d2e2302afe8f89d73708c8f5bf37aa901996"},{"code":"th","name":"ไทย","filename":"language-th-c6caffa50f2ed619.json","checksum":"c6caffa50f2ed61915832ee3f7a622a30a7a7fe7ba8e9720de063f96116ace56"},{"code":"uk","name":"Українська","filename":"language-uk-6e6889ba4ccba11c.json","checksum":"6e6889ba4ccba11cd167391b1556006d94331e7b603749fdb8ffa96d74b9d654"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-e76a4bb11d5289ff.json","checksum":"e76a4bb11d5289ff4f87ce9cccea1e5de1f3dc32bef5bde9b40878b6b4dfeee3"},{"code":"cs","name":"Čeština","filename":"language-cs-61485b2d8e2ec029.json","checksum":"61485b2d8e2ec0293d7c7277ec376d8f5495a54a361b170db9f178a9afe9f965"},{"code":"da","name":"Dansk","filename":"language-da-72986c469f54e44a.json","checksum":"72986c469f54e44a8a3f29af975cdce64d052b11e2dfeed5eb4fe0761b99634f"},{"code":"de","name":"Deutsch","filename":"language-de-e2f46a13f56e44cc.json","checksum":"e2f46a13f56e44ccc410b5af387021411b7729251a9c2729a4894bdd581fc981"},{"code":"el","name":"Ελληνικά","filename":"language-el-0694cf3ca1cae742.json","checksum":"0694cf3ca1cae7429b1167adfd5f6474876d2f8d424b08d43567072767c871d6"},{"code":"es","name":"Español","filename":"language-es-10cccbb748ce76a1.json","checksum":"10cccbb748ce76a135112a1f5a6c792060a83ba8e822dab06446ade7f7d140ee"},{"code":"fr","name":"Français","filename":"language-fr-82a2f44439c32ba4.json","checksum":"82a2f44439c32ba40e34cfa2f6d51b7b2d012d4cef6217e7d391d7f8908ea87c"},{"code":"hu","name":"Magyar","filename":"language-hu-ed6c730f121f7264.json","checksum":"ed6c730f121f72644ec533b6345891cc1f30faccf19f61462709c448103f2fd6"},{"code":"it","name":"Italiano","filename":"language-it-4ccc7b6e60a408e3.json","checksum":"4ccc7b6e60a408e32147b560b24357b229086ab81cb40dd25c6205718e62f559"},{"code":"nl","name":"Nederlands","filename":"language-nl-ba3266622634377f.json","checksum":"ba3266622634377f46ffe807a83b7547f2e441618f49406a9a8e688f3fe292fc"},{"code":"pt","name":"Português","filename":"language-pt-51159503657adb21.json","checksum":"51159503657adb2159e12eccb6f2c2cb7d00217251ea30f54839f1cfcbe0dcb0"},{"code":"ro","name":"Română","filename":"language-ro-d53e533a7ee1ac9a.json","checksum":"d53e533a7ee1ac9a51da3aef9a8da77a388a6214b91cf5354a8c43482f6a707f"},{"code":"ru","name":"Русский","filename":"language-ru-9ced636ae6f8139f.json","checksum":"9ced636ae6f8139fef1755a6e8d1a973e3ef8bf263cf457b669a875024446621"},{"code":"sk","name":"Slovenčina","filename":"language-sk-253bbf9960ba2d93.json","checksum":"253bbf9960ba2d93c537f47c6f8f14a373c3041c0b967b2d82eda654bda3ea8e"},{"code":"sv","name":"Svenska","filename":"language-sv-fa185106803ecda7.json","checksum":"fa185106803ecda7b3e4e88fe7e8fe258c0831ad3d471a856f90ea7c453ee15c"},{"code":"th","name":"ไทย","filename":"language-th-1f680cdacf2daddd.json","checksum":"1f680cdacf2daddd099c1959c7e83fc832590d10220dd822f7b5cd8df719fc70"},{"code":"uk","name":"Українська","filename":"language-uk-c3c8196abad1fc79.json","checksum":"c3c8196abad1fc79de24927a7f682446adc52fcc096d5a76981a29847d5866bc"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3093,18 +3099,50 @@ const isFanName = row => /(^|[\s_.])fan|wentyl/.test(fold(`${row.name} ${oid(row
 // Karta jest ogólna (ThesslaGreen AirPack, Zehnder ComfoAir, Brink, Komfovent…): bierze tylko to, co urządzenie ma.
 const HRV_NAME = /rekuperat|recuperat|rekuperac|(^|[\s_.-])(hrv|erv|mvhr|vmc)([\s_.-]|$)|airpack|comfo[\s_.-]?air|comfoconnect|heat[\s_.-]?recovery|energy[\s_.-]?recovery|lueftungsanlage|luftungsanlage|wohnraumluftung|komfortluftung|double[\s_.-]?flux|wtw[\s_.-]?unit|warmteterugwin|ventilation[\s_.-]?unit|centrala[\s_.-]?wentyl/;
 const HRV_AIR = {
-  outdoor:/outdoor|outside|(^|[\s_.-])(oda|out)([\s_.-]|$)|zewn|aussen|ausen|exterieur|exterior|esterna|buiten|fresh|intake|aussenluft|venkovni/,
+  outdoor:/outdoor|outside|czerpni|(^|[\s_.-])(oda|out)([\s_.-]|$)|zewn|aussen|ausen|exterieur|exterior|esterna|buiten|fresh|intake|aussenluft|venkovni/,
   supply:/supply|nawiew|zuluft|pulsion|pulse|insufl|impuls|mandata|toevoer|tilluft|privod|(^|[\s_.-])sup([\s_.-]|$)/,
   extract:/extract|wywiew|abluft|reprise|extrac|ripresa|afvoer|fraluft|odtah|return|(^|[\s_.-])eta([\s_.-]|$)/,
   exhaust:/exhaust|wyrzut|fortluft|rejet|expuls|espuls|uitblaas|avluft|(^|[\s_.-])eha([\s_.-]|$)/,
 };
 // nastawy, limity i temperatury pomocnicze (GWC, nagrzewnica, kanał) to nie odczyt powietrza w urządzeniu
 const HRV_NOT_AIR = /set|target|required|manual|temporar|summer|winter|free|(^|[\s_.-])(min|max)([\s_.-]|$)|min_|max_|delta|comfort|coef|nominal|limit|heating|cooling|gwc|ground|preheat|heater|fpx|duct|ambient|room|limit/;
-const HRV_FLOW = /flow|przeplyw|volumenstrom|luftmenge|debit|caudal|portata|luchtdebiet|luftstrom|m3h|m3_h/;
+const HRV_FLOW = /flow|przeplyw|strumien|volumenstrom|luftmenge|debit|caudal|portata|luchtdebiet|luftstrom|m3h|m3_h/;
 const HRV_ALARM = /alarm|error|fault|blad|awaria|storung|fehler|defaut|fallo|guasto|storing|problem/;
 const HRV_FILTER = /filter|filtr/;
 // wiersze stanu, które integracje często oznaczają jako „diagnostic” — dla nich wyjątek od pomijania diagnostyki
 const hrvStatusText = t => /bypass|gwc|ground|erdwarm|(^|[\s_.-])ewt([\s_.-]|$)|geotherm|gruntow/.test(t) || HRV_FILTER.test(t) || HRV_ALARM.test(t);
+const hrvText = (r,registry) => fold(`${oid(r)} ${registry?.[r.id]?.translation_key || ''} ${r.entityName || ''} ${r.name}`).replace(/[³]/g,'3');
+// what each entity of a unit is: {outdoor, supply, …, mode, boost, away, bypass, gwc, filter: row; alarms, filter_alarms: [id]}
+const hrvFields = (list,registry) => {
+  const tk = r => String(registry?.[r.id]?.translation_key || '');
+  const text = r => hrvText(r,registry);
+  const plain = r => !registry?.[r.id]?.entity_category;
+  const temps = list.filter(r=>r.domain === 'sensor' && plain(r) && (r.attrs.device_class === 'temperature' || /°/.test(r.attrs.unit_of_measurement || '')) && !HRV_NOT_AIR.test(text(r)));
+  const air = {};
+  for (const key of ['outdoor','extract','exhaust','supply']) air[key] = temps.find(r=>!Object.values(air).includes(r) && HRV_AIR[key].test(text(r)));
+  // ThesslaGreen i inne: „exhaust” bez osobnego „extract” to powietrze wywiewane z pokoi (wywiew)
+  if (!air.extract && air.exhaust) { air.extract = air.exhaust; air.exhaust = undefined; }
+  const selects = list.filter(r=>r.domain === 'select' && plain(r));
+  const mode = selects.find(r=>['mode','operating_mode','operation_mode','ventilation_mode','work_mode'].includes(tk(r)))
+    || selects.find(r=>/(^|[\s_.-])(mode|operating[\s_.-]?mode|operation[\s_.-]?mode|ventilation[\s_.-]?mode|betriebsart|modus|tryb|tryb[\s_.-]?pracy|mode[\s_.-]?de[\s_.-]?fonctionnement)$/.test(fold(`${oid(r)}`)) && !/season|sezon|bypass|gwc|special|cfg|config|heater|filter|regen|panel|post/.test(text(r)));
+  const flows = list.filter(r=>r.domain === 'sensor' && plain(r) && HRV_FLOW.test(text(r)) && !/nominal|max|min|manual|temporar|coef|gwc|limit|set|change|flag|active|constant/.test(text(r)))
+    .sort((a,b)=>Number(/m.?3\s*\/\s*h|m³\/h/i.test(b.attrs.unit_of_measurement || '')) - Number(/m.?3\s*\/\s*h|m³\/h/i.test(a.attrs.unit_of_measurement || '')));
+  const supplyFlow = flows.find(r=>HRV_AIR.supply.test(text(r)));
+  const extractFlow = flows.find(r=>r !== supplyFlow && (HRV_AIR.extract.test(text(r)) || HRV_AIR.exhaust.test(text(r))));
+  const switches = list.filter(r=>r.domain === 'switch' && plain(r));
+  const boost = switches.find(r=>/boost|intensiv|turbo|party|stossluft|wietrzen|airing|max[\s_.-]?vent/.test(text(r)) && !/delay|time|flag/.test(text(r)));
+  const away = switches.find(r=>/(^|[\s_.-])away|nieobec|abwesen|absence|holiday|vacation|urlop|wyjazd|urlaub|vacances/.test(text(r)));
+  const status = list.filter(r=>['binary_sensor','sensor'].includes(r.domain) && hrvStatusText(text(r)));
+  const pickStatus = (re,not = /temperature|temperatur|min_|max_|coef|delta|regen|time|period|limit/) =>
+    status.find(r=>r.domain === 'binary_sensor' && re.test(text(r)) && !not.test(text(r)) && !HRV_ALARM.test(text(r)) && !HRV_FILTER.test(text(r)))
+    || status.find(r=>r.domain === 'sensor' && re.test(text(r)) && !not.test(text(r)) && r.attrs.device_class !== 'temperature' && !HRV_ALARM.test(text(r)));
+  const bypass = pickStatus(/bypass/);
+  const gwc = pickStatus(/gwc|ground|erdwarm|(^|[\s_.-])ewt([\s_.-]|$)|geotherm|gruntow/);
+  const filter = status.find(r=>r.domain === 'sensor' && HRV_FILTER.test(text(r)) && !HRV_ALARM.test(text(r)) && !/set|interval|reset|type|typ/.test(text(r)));
+  const alarms = status.filter(r=>r.domain === 'binary_sensor' && (HRV_ALARM.test(text(r)) || r.attrs.device_class === 'problem') && !HRV_FILTER.test(text(r))).map(r=>r.id);
+  const filterAlarms = status.filter(r=>r.domain === 'binary_sensor' && HRV_FILTER.test(text(r))).map(r=>r.id);
+  return {mode,boost,away,...air,supply_flow:supplyFlow,extract_flow:extractFlow,bypass,gwc,filter,alarms,filter_alarms:filterAlarms};
+};
 // rows: wiersze modelu (z `kind`), registry: hass.entities, devices: hass.devices → Map(device_id → opis karty)
 const findHrvDevices = (rows,registry,devices) => {
   const byDev = new Map();
@@ -3121,44 +3159,76 @@ const findHrvDevices = (rows,registry,devices) => {
     // ręcznie wybrana inna kategoria wentylatora (Wentylator, Światło, Inne) wyłącza rozpoznanie
     if (!chosen && fans.some(r=>r.kind && r.kind !== 'ventilation')) continue;
     const d = devices?.[dev] || {};
-    const tk = r => String(registry[r.id]?.translation_key || '');
-    const text = r => fold(`${oid(r)} ${tk(r)} ${r.entityName || ''} ${r.name}`).replace(/[³]/g,'3');
-    const plain = r => !registry[r.id]?.entity_category;
-    const temps = list.filter(r=>r.domain === 'sensor' && plain(r) && (r.attrs.device_class === 'temperature' || /°/.test(r.attrs.unit_of_measurement || '')) && !HRV_NOT_AIR.test(text(r)));
-    const air = {};
-    for (const key of ['outdoor','extract','exhaust','supply']) air[key] = temps.find(r=>!Object.values(air).includes(r) && HRV_AIR[key].test(text(r)));
-    // ThesslaGreen i inne: „exhaust” bez osobnego „extract” to powietrze wywiewane z pokoi (wywiew)
-    if (!air.extract && air.exhaust) { air.extract = air.exhaust; air.exhaust = undefined; }
-    const named = HRV_NAME.test(fold(`${d.name_by_user || ''} ${d.name || ''} ${d.model || ''} ${d.manufacturer || ''} ${fans.map(text).join(' ')}`));
-    const airCount = Object.values(air).filter(Boolean).length;
-    const selects = list.filter(r=>r.domain === 'select' && plain(r));
-    const mode = selects.find(r=>['mode','operating_mode','operation_mode','ventilation_mode','work_mode'].includes(tk(r)))
-      || selects.find(r=>/(^|[\s_.-])(mode|operating[\s_.-]?mode|operation[\s_.-]?mode|ventilation[\s_.-]?mode|betriebsart|modus|tryb|tryb[\s_.-]?pracy|mode[\s_.-]?de[\s_.-]?fonctionnement)$/.test(fold(`${oid(r)}`)) && !/season|sezon|bypass|gwc|special|cfg|config|heater|filter|regen|panel|post/.test(text(r)));
+    const {alarms,filter_alarms:filterAlarms,...ids} = hrvFields(list,registry), {mode} = ids;
+    const named = HRV_NAME.test(fold(`${d.name_by_user || ''} ${d.name || ''} ${d.model || ''} ${d.manufacturer || ''} ${fans.map(r=>hrvText(r,registry)).join(' ')}`));
+    const airCount = ['outdoor','supply','extract','exhaust'].filter(k=>ids[k]).length;
     if (!fans.length && !mode) continue;
-    if (!chosen && !(named && (airCount || fans.length)) && !(fans.length && airCount >= 2 && (air.supply || air.outdoor))) continue;
-    const flows = list.filter(r=>r.domain === 'sensor' && plain(r) && HRV_FLOW.test(text(r)) && !/nominal|max|min|manual|temporar|coef|gwc|limit|set|change|flag|active|constant/.test(text(r)))
-      .sort((a,b)=>Number(/m.?3\s*\/\s*h|m³\/h/i.test(b.attrs.unit_of_measurement || '')) - Number(/m.?3\s*\/\s*h|m³\/h/i.test(a.attrs.unit_of_measurement || '')));
-    const supplyFlow = flows.find(r=>HRV_AIR.supply.test(text(r)));
-    const extractFlow = flows.find(r=>r !== supplyFlow && (HRV_AIR.extract.test(text(r)) || HRV_AIR.exhaust.test(text(r))));
-    const switches = list.filter(r=>r.domain === 'switch' && plain(r));
-    const boost = switches.find(r=>/boost|intensiv|turbo|party|stossluft|wietrzen|airing|max[\s_.-]?vent/.test(text(r)) && !/delay|time|flag/.test(text(r)));
-    const away = switches.find(r=>/(^|[\s_.-])away|nieobec|abwesen|absence|holiday|vacation|urlop|wyjazd|urlaub|vacances/.test(text(r)));
-    const status = list.filter(r=>['binary_sensor','sensor'].includes(r.domain) && hrvStatusText(text(r)));
-    const pickStatus = (re,not = /temperature|temperatur|min_|max_|coef|delta|regen|time|period|limit/) =>
-      status.find(r=>r.domain === 'binary_sensor' && re.test(text(r)) && !not.test(text(r)) && !HRV_ALARM.test(text(r)) && !HRV_FILTER.test(text(r)))
-      || status.find(r=>r.domain === 'sensor' && re.test(text(r)) && !not.test(text(r)) && r.attrs.device_class !== 'temperature' && !HRV_ALARM.test(text(r)));
-    const bypass = pickStatus(/bypass/);
-    const gwc = pickStatus(/gwc|ground|erdwarm|(^|[\s_.-])ewt([\s_.-]|$)|geotherm|gruntow/);
-    const filter = status.find(r=>r.domain === 'sensor' && HRV_FILTER.test(text(r)) && !HRV_ALARM.test(text(r)) && !/set|interval|reset|type|typ/.test(text(r)));
-    const alarms = status.filter(r=>r.domain === 'binary_sensor' && (HRV_ALARM.test(text(r)) || r.attrs.device_class === 'problem') && !HRV_FILTER.test(text(r))).map(r=>r.id);
-    const filterAlarms = status.filter(r=>r.domain === 'binary_sensor' && HRV_FILTER.test(text(r))).map(r=>r.id);
+    if (!chosen && !(named && (airCount || fans.length)) && !(fans.length && airCount >= 2 && (ids.supply || ids.outdoor))) continue;
     const fan = fans.find(r=>r.kind === 'ventilation') || fans[0];
-    const ids = {mode,boost,away,outdoor:air.outdoor,supply:air.supply,extract:air.extract,exhaust:air.exhaust,supply_flow:supplyFlow,extract_flow:extractFlow,bypass,gwc,filter};
     out.set(dev,{type:'ventilation',name:d.name_by_user || d.name || '',entity:(fan || mode).id,
       ...Object.fromEntries(Object.entries(ids).filter(([,r])=>r).map(([k,r])=>[k,r.id])),
       ...(alarms.length ? {alarms} : {}),...(filterAlarms.length ? {filter_alarms:filterAlarms} : {}),
       rows:list.map(r=>r.id)});
   }
+  return out;
+};
+// #451: the same fields chosen in Settings, for units that are not a device in Home Assistant (Modbus, templates).
+// Saved as ui.ventilation: {'d:<device_id>' (found by Aura) | 'own1'…: {name?, hidden?, <role>: entity | 'none' | [entities]}}
+const HRV_GROUPS = [['Sterowanie',['entity','mode','boost','away']],['Powietrze',['outdoor','supply','extract','exhaust','supply_flow','extract_flow']],['Stan',['bypass','gwc','filter','filter_alarms','alarms']]];
+const HRV_ROLES = {entity:{label:'Wentylator'},mode:{label:'Tryb'},boost:{label:'Boost'},away:{label:'Nieobecność'},
+  outdoor:{label:'Powietrze zewnętrzne'},supply:{label:'Powietrze nawiewane'},extract:{label:'Powietrze wywiewane'},exhaust:{label:'Powietrze wyrzucane'},supply_flow:{label:'Przepływ nawiewu'},extract_flow:{label:'Przepływ wywiewu'},
+  bypass:{label:'Bypass'},gwc:{label:'GWC'},filter:{label:'Filtr'},filter_alarms:{label:'Wymiana filtra',many:true},alarms:{label:'Alarmy',many:true}};
+const HRV_MAX = 8, HRV_KEY = /^(?:d:[a-z0-9_-]{1,64}|own[1-9])$/i;
+const cleanHrvUnits = v => {
+  if (!isObj(v)) return undefined;
+  const ref = x => typeof x === 'string' && ENTITY_REF.test(x) && !x.includes('#'), out = {};
+  for (const [key,u] of Object.entries(v).slice(0,30)) {
+    if (!HRV_KEY.test(key) || !isObj(u)) continue;
+    const o = {};
+    if (typeof u.name === 'string' && u.name.trim()) o.name = u.name.trim().slice(0,40);
+    if (u.hidden === true) o.hidden = true;
+    for (const [role,{many}] of Object.entries(HRV_ROLES)) {
+      if (many ? Array.isArray(u[role]) : u[role] === 'none' && role !== 'entity' || ref(u[role])) o[role] = many ? [...new Set(u[role].filter(ref))].slice(0,30) : u[role];
+    }
+    if (Object.keys(o).length || key.startsWith('own')) out[key] = o;
+  }
+  return Object.keys(out).length ? out : undefined;
+};
+// beginnings of the identifier shared by the entities of one unit: fan.airpack_ventilation → airpack_ventilation, airpack
+const HRV_TAIL = /_(?:fan|ventilation|ventilator|unit|speed|control|mode|operating|operation|wentylator|wentylacja|sterowanie|bieg|predkosc|tryb|pracy|lufter|luftung|betriebsart)$/;
+const hrvStems = id => { const out = [String(id || '').split('.')[1] || '']; while (HRV_TAIL.test(out.at(-1))) out.push(out.at(-1).replace(HRV_TAIL,'')); return out.filter(Boolean); };
+// units found by Aura with the user's corrections, then units added by hand. A fan chosen by hand is not shown again by a found unit
+const hrvWithChoices = (auto,prefs,byId) => {
+  const P = isObj(prefs) ? prefs : {}, out = new Map(), claimed = new Set();
+  const make = (key,base) => {
+    const own = isObj(P[key]) ? P[key] : {}, spec = {...base};
+    for (const [role,{many}] of Object.entries(HRV_ROLES)) {
+      const v = own[role];
+      if (many ? Array.isArray(v) && !v.length : v === 'none' && role !== 'entity') delete spec[role];
+      else if (many ? Array.isArray(v) : typeof v === 'string' && v !== 'none' && (role !== 'entity' || byId.has(v))) spec[role] = v;
+    }
+    if (typeof own.name === 'string' && own.name) spec.name = spec.unit_name = own.name;
+    if (own.hidden === true) spec.hidden = true;
+    return spec;
+  };
+  const manual = [];
+  for (const key of Object.keys(P).filter(k=>/^own[1-9]$/.test(k)).sort()) {
+    const spec = make(key,{type:'ventilation',name:'',manual:true});
+    spec.entity ||= spec.mode;
+    if (!byId.has(spec.entity) || claimed.has(spec.entity)) continue;
+    claimed.add(spec.entity);
+    // a sensor of something else (a weather station outside) stays where it was; the unit's own ones are only on its card
+    const stem = hrvStems(spec.entity).at(-1), ids = Object.keys(HRV_ROLES).flatMap(role=>spec[role] || []);
+    spec.rows = ids.filter(id=>!/^(sensor|binary_sensor)\./.test(id) || id.split('.')[1].startsWith(`${stem}_`));
+    manual.push([key,spec]);
+  }
+  for (const [dev,base] of auto) {
+    const spec = make(`d:${dev}`,base);
+    if (base.rows.some(id=>claimed.has(id))) spec.hidden = spec.claimed = true;
+    if (!base.rows.includes(spec.entity)) spec.rows = [...base.rows,spec.entity];
+    out.set(dev,spec);
+  }
+  for (const [key,spec] of manual) out.set(key,spec);
   return out;
 };
 // ustawienia Aura w Home Assistant (dane użytkownika HA, wspólne dla jego urządzeń):
@@ -3649,6 +3719,7 @@ const PREF_CLEAN = {
     : id === 'kids_hide' ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && x && x.length <= 64) ? [...new Set(v)] : undefined)
     : ['kids_on','bins_in_events','home_weather','room_presence','room_presence_motion','room_scenes'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
     : id === 'servers' ? cleanServers(v)
+    : id === 'ventilation' ? cleanHrvUnits(v)
     : id === 'ma_user' ? (maUserOk(v) ? v : undefined)
     : id === 'heat_pump' ? (['on','off'].includes(v) ? v : undefined)
     : id.startsWith('heat_pump_') ? (HP_KEYS.includes(id.slice(10)) && typeof v === 'string' && (v === 'none' || ENTITY_REF.test(v) && !v.includes('#')) ? v : undefined)
@@ -3793,7 +3864,7 @@ const CAR_MAKERS = /^(tesla|bmw|mini|mercedes|volvo|kia|hyundai|renault|dacia|sk
 const SYSTEM_PLATFORMS = /^(systemmonitor|synology_dsm|unifi|unifiprotect|glances|nut|apcupsd|proxmoxve|hassio|unraid|opnsense|pfsense|fritz|fritzbox_callmonitor|asuswrt|netgear|tplink_omada|qnap|ipmi|snmp|octoprint|prusalink|bambu_lab|roborock|ecovacs|androidtv|androidtv_remote|webostv|samsungtv|braviatv|denonavr|sonos|plex|nvidia|hddtemp|rpi_power|raspberry_pi|cpuspeed|mobile_app)$/;
 // #388: odczuwalna, punkt rosy, wind chill z serwisu pogody to nie temperatura pokoju
 const WEATHER_PLATFORMS = /^(openweathermap|accuweather|met|met_eireann|metoffice|pirateweather|tomorrowio|open_meteo|openmeteo|buienradar|smhi|nws|meteo_france|meteoalarm|environment_canada|ipma|aemet|bom|weatherflow|weatherflow_cloud|weatherkit|weatherbit|climacell|darksky|knmi|dwd_weather|deutscher_wetterdienst|brightsky|meteoblue|yr|msweather|google_weather|meteo_lt|imgw|imgw_pib|irm_kmi|ambient_station|ecowitt_cloud|weather_underground|wunderground|nam_forecast)$/;
-const NOT_ROOM = /apparent|feels[\s_.]?like|odczuw|gefuhlt|ressenti|(^|[\s_.])dew|taupunkt|punkt[\s_.]?rosy|wind[\s_.]?chill|heat[\s_.]?index|battery|bateri|cpu|mcu|gpu|(^|[\s_.])soc([\s_.]|$)|process|nozzle|dysz|bed temp|chamber|komor|fridge|lodow|freezer|zamraz|oven|piekarn|water|(^|[\s_.])wod[ay]|boiler|bojler|kociol|outdoor|outside|zewn|exterior|external|floor|podlog|radiator|grzejnik|pipe|(^|[\s_.])rur|(^|[\s_.])flow|return|powrot|zasilani|inlet|outlet|_in_|_out_|setpoint|target|zadan|forecast|prognoz|(^|[\s_.])ema([\s_.]|$)|slope|offset|calibrat|kalibr|correction|korekt|internal|device temp|(^|[\s_.])chip|board|(^|[\s_.])nas([\s_.]|$)|router|(^|[\s_.])ups([\s_.]|$)|inverter|falownik|charger|ladowar|wall_connector|wall connector|(^|[\s_.])handle|pcba?([\s_.]|$)|printer|drukar|(^|[\s_.])ams([\s_.]|$)|(^|[\s_.])plug|socket|gniazd|relay|przekaz|(^|[\s_.])fan([\s_.]|$)|wentyl|(^|[\s_.])tv([\s_.]|$)|telewiz|konsol|console|amplitun|amplifier|receiver/;
+const NOT_ROOM = /czerpni|wyrzutni|nawiew|wywiew|apparent|feels[\s_.]?like|odczuw|gefuhlt|ressenti|(^|[\s_.])dew|taupunkt|punkt[\s_.]?rosy|wind[\s_.]?chill|heat[\s_.]?index|battery|bateri|cpu|mcu|gpu|(^|[\s_.])soc([\s_.]|$)|process|nozzle|dysz|bed temp|chamber|komor|fridge|lodow|freezer|zamraz|oven|piekarn|water|(^|[\s_.])wod[ay]|boiler|bojler|kociol|outdoor|outside|zewn|exterior|external|floor|podlog|radiator|grzejnik|pipe|(^|[\s_.])rur|(^|[\s_.])flow|return|powrot|zasilani|inlet|outlet|_in_|_out_|setpoint|target|zadan|forecast|prognoz|(^|[\s_.])ema([\s_.]|$)|slope|offset|calibrat|kalibr|correction|korekt|internal|device temp|(^|[\s_.])chip|board|(^|[\s_.])nas([\s_.]|$)|router|(^|[\s_.])ups([\s_.]|$)|inverter|falownik|charger|ladowar|wall_connector|wall connector|(^|[\s_.])handle|pcba?([\s_.]|$)|printer|drukar|(^|[\s_.])ams([\s_.]|$)|(^|[\s_.])plug|socket|gniazd|relay|przekaz|(^|[\s_.])fan([\s_.]|$)|wentyl|(^|[\s_.])tv([\s_.]|$)|telewiz|konsol|console|amplitun|amplifier|receiver/;
 // rodzaje coverów: tylko „shade” (roleta, zasłona, żaluzja, okiennica) trafia do zakładki Rolety i „otwórz wszystkie”
 // pola pełnej karty auta (#30) poza podstawowymi soc/power/range/charging
 // #371: statystyki ładowania auta (albo samej ładowarki) z gotowych czujników HA; Aura niczego nie dolicza poza średnim kosztem za kWh
@@ -5949,7 +6020,7 @@ class AuraDomu extends HTMLElement {
       }
       if (this.sharedArea('entities') && this.row(id)?.hidden || this.sharedArea('people')?.hidden?.includes(id)) continue;
       if (tab === 'home' && this.sharedArea('home') && (!this._hass?.states?.[id] || this.row(id)?.hidden || !this.row(id))) continue;
-      if (tab === 'climate' && this.climateFans().has(id)) continue;
+      if (tab === 'climate' && (this.climateFans().has(id) || this.row(id)?.hrv && this.hrvSpecs().some(d=>d.entity === id))) continue;
       if (tab === 'security' && this.securityActions()[id]) continue;
       const r = this.row(id), homeCamera = tab === 'home' && id.startsWith('camera.');
       if (homeCamera && r?.hidden) continue;
@@ -7773,6 +7844,7 @@ class AuraDomu extends HTMLElement {
     });
     this.root.addEventListener('submit', ev => {
       if (ev.target.matches?.('.ma-user-form')) { ev.preventDefault(); void this.pickMaUser(ev.target.querySelector('.ma-user-name')?.value); return; }
+      if (ev.target.matches?.('.hrv-name-form')) { ev.preventDefault(); this.hrvRename(ev.target.dataset.val,ev.target.querySelector('input')?.value); return; }
       if (ev.target.matches?.('.server-name-form')) { ev.preventDefault(); this.serverRename(ev.target.dataset.val,ev.target.querySelector('input')?.value); return; }
       if (!ev.target.matches('.energy-cost-form')) return;
       ev.preventDefault();
@@ -8124,8 +8196,9 @@ class AuraDomu extends HTMLElement {
     const hosts = new Set(rows.filter(r=>HOST_DOMAINS.has(r.domain)).map(r=>registry[r.id]?.device_id).filter(Boolean));
     for (const r of rows) if (r.domain === 'switch' && hosts.has(registry[r.id]?.device_id)) r.hosted = true;
     // #385: rekuperatory — encje urządzenia nie trafiają osobno do pokoju (wentylator, termostat, czujniki), tylko jako jedna karta
-    this.hrvDevs = findHrvDevices(rows,registry,devices);
-    for (const [dev,spec] of this.hrvDevs) for (const id of spec.rows) { const r = byId.get(id); if (r) r.hrv = dev; }
+    this.hrvAuto = findHrvDevices(rows,registry,devices);
+    this.hrvDevs = hrvWithChoices(this.hrvAuto,this.uiPrefs().ventilation,byId);
+    for (const [dev,spec] of this.hrvDevs) for (const id of spec.rows) { const r = byId.get(id); if (r && (!r.hrv || spec.manual)) r.hrv = dev; }
     const cycles = new Set(rows.filter(r=>['sensor','select','button'].includes(r.domain) && APPLIANCE_DATA.test(r.id.split('.')[1])).map(r=>registry[r.id]?.device_id).filter(Boolean));
     for (const r of rows) if (r.domain === 'binary_sensor' && ['door','window','opening'].includes(r.attrs.device_class)) {
       const e = registry[r.id], d = devices[e?.device_id], label = fold(`${r.name} ${d?.name_by_user || ''} ${d?.name || ''}`);
@@ -8264,7 +8337,7 @@ class AuraDomu extends HTMLElement {
     const p = kind === 'peak' ? this.peakPickOptions(id,true) : this.pickOptions(kind,id);
     if (!p) return '';
     const now = p.options.find(([v])=>v === p.value) || p.options[0];
-    return `<button class="pick ${cls}" data-act="pick" data-pick="${kind}"${id ? ` data-id="${escapeHTML(id)}"` : ''} aria-haspopup="dialog" aria-label="${escapeHTML(`${p.title}: ${now[1]}`)}">${now[2] ? `<i class="pick-ico">${now[2]}</i>` : ''}<span>${escapeHTML(now[1])}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
+    return `<button class="pick ${cls}" data-act="pick" data-pick="${kind}"${id ? ` data-id="${escapeHTML(id)}"` : ''} aria-haspopup="dialog" aria-label="${escapeHTML(`${p.title}: ${now[1]}`)}">${now[2] ? `<i class="pick-ico">${now[2]}</i>` : ''}<span>${escapeHTML(now[3] || now[1])}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
   }
   peakPickOptions(id,selectedOnly = false) {
     if (!Object.hasOwn(PEAK_KEYS,id)) return null;
@@ -8443,6 +8516,7 @@ class AuraDomu extends HTMLElement {
       if (id === 'todo_lists') return multi('Listy zakupów',this.pickerList(ents(r=>r.domain === 'todo')),10);
       if (id === 'task_lists') return multi('Listy zadań',this.pickerList(ents(r=>r.domain === 'todo')),10);
       if (id.startsWith('server|')) return this.serverPickOptions(id);
+      if (id.startsWith('hrv|')) return this.hrvPickOptions(id);
       if (id === 'quick') return multi('Szybkie akcje',this.pickerList(ents(r=>QUICK_DOMAINS.includes(r.domain) && !this.readOnly(r.id)),r=>this.displayText(r.roomName)),12);
       if (id === 'home_cams') return multi('Kamery w kafelku na Domu',this.allCams().map(row=>[row.id,this.labelFor(row)]));
       if (id === 'home_rooms') return multi('Pokoje na Domu',(this.allRooms || []).map(r=>[String(r.id),String(this.displayText(r.name || r.id))]),60);
@@ -8531,7 +8605,7 @@ class AuraDomu extends HTMLElement {
     }
     if (kind === 'tab_add' && tabKeyOk(id)) {
       const taken = new Set(this.tabCustom(id).add);
-      if (id === 'climate') for (const key of this.climateFans().keys()) taken.add(key);
+      if (id === 'climate') for (const key of [...this.climateFans().keys(),...this.hrvSpecs().map(d=>d.entity)]) taken.add(key);
       const rows = this.getModel().rows.filter(r=>!r.hidden && !taken.has(r.id))
         .sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b)));
       const opts = this.pickerList(rows,r=>[r.roomName && r.roomName !== T('Bez pokoju') ? this.displayText(r.roomName) : '',r.id].filter(Boolean).join(' · '));
@@ -11007,7 +11081,7 @@ class AuraDomu extends HTMLElement {
         cfg.cameras.push({entity:row.id,name:label});
         cams.push({entity:row.id,name:label === area.name ? area.name : `${label} · ${area.name}`});
       }
-      for (const spec of this.hrvDevs?.values() || []) if (area.rows.some(r=>r.id === spec.entity)) {
+      for (const spec of this.hrvDevs?.values() || []) if (!spec.hidden && area.rows.some(r=>r.id === spec.entity)) {
         const {rows:_rows,...device} = spec;
         (cfg.devices ||= []).push({...device,name:device.name || T('Rekuperator')});
       }
@@ -11336,7 +11410,7 @@ class AuraDomu extends HTMLElement {
 
   // wynik czujnika temperatury / wilgotności jako kandydata na odczyt pokoju; null = się nie nadaje
   climateSensorScore(row,kind,ctx) {
-    if (row.domain !== 'sensor' || row.attrs.device_class !== kind || row.vehicle) return null;
+    if (row.domain !== 'sensor' || row.attrs.device_class !== kind || row.vehicle || row.hrv) return null;
     const e = ctx.registry[row.id];
     if (!e || e.entity_category || e.hidden || e.hidden_by || e.disabled_by || SYSTEM_PLATFORMS.test(e.platform || '') || WEATHER_PLATFORMS.test(e.platform || '') || CHARGER_PLATFORMS.test(e.platform || '') || e.device_id && ctx.machines?.has(e.device_id)) return null;
     const dev = e.device_id ? ctx.devices[e.device_id] : null;
@@ -11355,7 +11429,7 @@ class AuraDomu extends HTMLElement {
 
   // zapas dla pokoju bez konfiguracji: pierwszy działający czujnik, który nie jest elektroniką ani wartością spoza pokoju
   isRoomTemp(row) {
-    if (row.domain !== 'sensor' || row.attrs.device_class !== 'temperature' || !available(row) || row.vehicle) return false;
+    if (row.domain !== 'sensor' || row.attrs.device_class !== 'temperature' || !available(row) || row.vehicle || row.hrv) return false;
     const e = this._hass?.entities?.[row.id];
     if (e?.entity_category || SYSTEM_PLATFORMS.test(e?.platform || '') || WEATHER_PLATFORMS.test(e?.platform || '')) return false;
     if (NOT_ROOM.test(fold(`${row.name} ${row.id.split('.')[1]}`))) return false;
@@ -12645,7 +12719,7 @@ class AuraDomu extends HTMLElement {
   climateMerged(prefs = this.effectiveTabPrefs(),base = Array.isArray(this.config?.hidden_tabs) ? this.config.hidden_tabs : []) {
     if (!this.tabAvailable('heating') || (typeof prefs.heating === 'boolean' ? prefs.heating : base.includes('heating'))) return false;
     return this.memo('climateMerged',()=>{
-      if (this.climateFans().size) return false;
+      if (this.climateFans().size || this.hrvSpecs().length) return false;
       const heat = new Set([...this.heatRooms().flatMap(r=>[r.climate,r.floor_climate]),this.heatCfg()?.source].filter(Boolean));
       return !this.getModel().rows.some(r=>r.domain === 'climate' && !r.vehicle && !r.hidden && !r.hrv && (this.isAC(r) || !heat.has(r.id)));
     });
@@ -15330,7 +15404,7 @@ class AuraDomu extends HTMLElement {
   // Pola z YAML / Ustawień (`type: ventilation`) wygrywają; brakujące uzupełnia rozpoznanie urządzenia HA wentylatora.
   ventilationCard(device) {
     const dev = this._hass?.entities?.[device.entity]?.device_id;
-    const auto = dev ? this.getModel() && this.hrvDevs?.get(dev) : null;
+    const auto = dev && !device.manual ? this.getModel() && this.hrvDevs?.get(dev) : null;
     const d = {...(auto || {}),...device};
     const main = this.row(d.entity);
     if (!main) return '';
@@ -15356,8 +15430,8 @@ class AuraDomu extends HTMLElement {
     const warn = (alarms.length ? `<small class="warn">${escapeHTML(`${T('Alarm')}: ${alarms.map(r=>this.labelFor(r)).join(', ')}`)}</small>` : '')
       + (filters.length ? `<small class="warn">${escapeHTML(T('Wymień filtr'))}</small>` : '');
     const busy = id => this.pending.has(id);
-    const toggleBtn = (r,label,glyph) => r && toggleDomains.has(r.domain) ? `<button class="mini" data-act="toggle" data-id="${escapeHTML(r.id)}" aria-pressed="${r.state === 'on'}" ${!['on','off'].includes(r.state) || busy(r.id) ? 'disabled' : ''}>${icon(glyph)}${escapeHTML(label)}</button>` : '';
-    const sf = Number(fan?.attrs.supported_features), speed = fan && on && (!Number.isFinite(sf) || (sf & 1) > 0);
+    const toggleBtn = (r,label,glyph) => r && toggleDomains.has(r.domain) && !this.readOnly(r.id) ? `<button class="mini" data-act="toggle" data-id="${escapeHTML(r.id)}" aria-pressed="${r.state === 'on'}" ${!['on','off'].includes(r.state) || busy(r.id) ? 'disabled' : ''}>${icon(glyph)}${escapeHTML(label)}</button>` : '';
+    const sf = Number(fan?.attrs.supported_features), speed = fan && on && !this.readOnly(fan.id) && (!Number.isFinite(sf) || (sf & 1) > 0);
     const speedBtn = (cmd,label,text) => `<button class="mini" data-act="hrv-speed" data-cmd="${cmd}" data-id="${escapeHTML(fan.id)}" aria-label="${escapeHTML(T(label))}" ${busy(`${fan.id}:${cmd}`) ? 'disabled' : ''}>${text}</button>`;
     const actions = toggleBtn(fan,T('Zasilanie'),'power')
       + (speed ? speedBtn('decrease_speed','Wolniej','−') + speedBtn('increase_speed','Szybciej','+') : '')
@@ -15365,7 +15439,7 @@ class AuraDomu extends HTMLElement {
       + `<button class="mini" data-act="details" data-ha="1" data-id="${escapeHTML(main.id)}">${icon('more')}${escapeHTML(T('Więcej'))}</button>`;
     const modePick = mode && available(mode) && !this.readOnly(mode.id) && Array.isArray(mode.attrs.options) && mode.attrs.options.length > 1
       ? `<div class="device-rows"><div><span>${escapeHTML(T('Tryb'))}</span>${this.pickButton('select','vrow-pick',mode.id)}</div></div>` : '';
-    const name = main.alias && main.domain === 'fan' ? this.displayText(main.alias) : d.name ? this.displayText(d.name) : T('Rekuperator');
+    const name = device.unit_name ? this.displayText(device.unit_name) : main.alias && main.domain === 'fan' ? this.displayText(main.alias) : d.name ? this.displayText(d.name) : T('Rekuperator');
     return `<article class="tile ventilation${on ? ' active' : ''}"><span class="label">${icon('fan')}${escapeHTML(name)}</span>
       <div class="card-body"><span class="big-value">${escapeHTML(big)}</span>${warn}${rows ? `<div class="device-rows">${rows}</div>` : ''}${modePick}<div class="device-actions">${actions}</div></div></article>`;
   }
@@ -15654,7 +15728,7 @@ class AuraDomu extends HTMLElement {
   // whole-house ventilation units: found by Aura, or added to a room as `type: ventilation` (also template entities without a device)
   hrvSpecs() {
     const m = this.getModel(), own = m.roomsCfg.flatMap(r=>listOf(r.devices)).filter(d=>d.type === 'ventilation' && this.row(d.entity)), out = new Map(own.map(d=>[d.entity,d]));
-    for (const {rows = [],...d} of this.hrvDevs?.values() || []) if (!out.has(d.entity) && !rows.some(id=>out.has(id)) && !this.row(d.entity)?.hidden) out.set(d.entity,d);
+    for (const {rows = [],...d} of this.hrvDevs?.values() || []) if (!d.hidden && !out.has(d.entity) && !rows.some(id=>out.has(id)) && !this.row(d.entity)?.hidden) out.set(d.entity,d);
     return [...out.values()];
   }
   // rooms of the merged tab by floor: rooms with heating get their thermostat, the others the temperature tile. Heating tiles keep
@@ -18686,6 +18760,113 @@ class AuraDomu extends HTMLElement {
     return {title,value:own === 'none' ? 'none' : typeof own === 'string' && rows.some(r=>r.id === own) ? own : '',
       options:[['',auto ? `${T('Automatycznie')} (${this.pickerNames([auto]).get(auto.id)})` : T('Nie wybrano')],...options.filter(([v])=>v !== auto?.id),...(auto ? [['none',T('Nie pokazuj')]] : [])],
       apply:v=>this.editServer(key,o=>{ if (v) o[role] = v; else delete o[role]; })};
+  }
+  /* Settings → Heating: ventilation units (#451) */
+  hrvPrefs() { const v = this.uiPrefs().ventilation; return isObj(v) ? v : {}; }
+  hrvList() {
+    this.getModel();
+    const P = this.hrvPrefs(), row = (key,auto,spec) => ({key,auto,own:isObj(P[key]) ? P[key] : {},spec,name:spec.unit_name || (auto ? auto.name : '') || T('Rekuperator'),hidden:spec.hidden === true});
+    const found = [...this.hrvAuto || []].filter(([dev])=>!this.hrvDevs.get(dev).claimed).map(([dev,auto])=>row(`d:${dev}`,auto,this.hrvDevs.get(dev)));
+    // a unit without a fan yet, or whose fan is gone, is not on Climate but stays here
+    const added = Object.keys(P).filter(k=>/^own[1-9]$/.test(k)).sort().map(key=>{ const own = isObj(P[key]) ? P[key] : {}; return row(key,null,this.hrvDevs.get(key) || {...Object.fromEntries(Object.entries(own).filter(([,v])=>v !== 'none')),unit_name:own.name}); });
+    return [...found,...added];
+  }
+  hrvFreeKey() { const P = this.hrvPrefs(); return Array.from({length:9},(_,i)=>`own${i + 1}`).find(k=>!P[k]) || ''; }
+  editHrv(key,change) {
+    if (!HRV_KEY.test(key)) return;
+    this.setPrefs(q=>{
+      const all = {...(isObj(q.ui.ventilation) ? q.ui.ventilation : {})}, next = {...(isObj(all[key]) ? all[key] : {})};
+      if (change(next) === null || !Object.keys(next).length && !key.startsWith('own')) delete all[key]; else all[key] = next;
+      if (Object.keys(all).length) q.ui.ventilation = all; else delete q.ui.ventilation;
+    });
+  }
+  hrvRename(key,value) { const name = String(value || '').trim().slice(0,40); this.editHrv(key,u=>{ if (name && name !== this.hrvList().find(x=>x.key === key)?.auto?.name) u.name = name; else delete u.name; }); }
+  hrvTile() {
+    const list = this.hrvList(), opened = this.hrvOpen ||= new Set(), act = (name,key,text,more = '') => `<button class="mini" data-act="${name}" data-val="${key}"${more}>${escapeHTML(text)}</button>`;
+    const rows = list.map(u=>{
+      const key = escapeHTML(u.key), name = escapeHTML(u.name), fixed = Object.keys(HRV_ROLES).some(r=>u.own[r] !== undefined), open = opened.has(u.key), main = u.spec.entity || u.spec.mode;
+      const pick = role => {
+        const {label,many} = HRV_ROLES[role], id = `hrv|${u.key}|${role}`, n = many && u.spec[role]?.length;
+        return `<div class="ui-pref"><p>${escapeHTML(T(label))}</p>${many ? `<button class="mini" data-act="pick" data-pick="ui" data-id="${escapeHTML(id)}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T(label)}: ${n ? `${T('Wybrane')}: ${n}` : T('Dodaj')}`)}">${escapeHTML(n ? `${T('Wybrane')}: ${n}` : `+ ${T('Dodaj')}`)}</button>` : this.pickButton('ui','hrv-pick',id)}</div>`;
+      };
+      const body = !open ? '' : `<form class="own-path hrv-name-form" data-val="${key}"><input class="ed-input" value="${name}" maxlength="40" autocomplete="off" aria-label="${escapeHTML(T('Nazwa'))}"><button type="submit" class="mini">${escapeHTML(T('Zapisz'))}</button></form>
+        ${main ? '' : `<p class="note-line">${escapeHTML(T('Wybierz wentylator albo tryb, a karta pojawi się w zakładce Klimat.'))}</p>`}
+        <div class="device-actions">${act('vent-match',key,T('Dobierz czujniki po nazwie'),main ? '' : ' disabled')}</div>
+        <div class="cost-sensors">${HRV_GROUPS.map(([title,roles])=>`<p class="note-line set-label">${escapeHTML(T(title))}</p>${roles.map(pick).join('')}`).join('')}</div>${u.auto && fixed ? `<div class="device-actions">${act('vent-reset',key,T('Przywróć automatyczne czujniki'))}</div>` : ''}`;
+      return `<div class="srv-set hrv-set"><div class="f1-row${u.hidden ? ' done' : ''}">${icon('fan')}<div><b>${name}</b><small>${escapeHTML(T(u.auto ? fixed ? 'Znaleziony sam, z Twoimi zmianami' : 'Znaleziony sam' : 'Dodany ręcznie'))}</small></div>
+        ${u.auto ? `<button class="toggle" data-act="vent-hide" data-val="${key}" aria-pressed="${!u.hidden}" aria-label="${escapeHTML(T(u.hidden ? 'Pokaż: {n}' : 'Ukryj: {n}',{n:u.name}))}">${icon('power')}</button>` : `<button class="round" data-act="vent-del" data-val="${key}" aria-label="${escapeHTML(T('Usuń: {n}',{n:u.name}))}">×</button>`}</div>
+        ${u.hidden ? '' : act('vent-fold',key,T(open ? 'Zwiń' : 'Czujniki i nazwa'),` aria-expanded="${open}"`) + body}</div>`;
+    }).join('');
+    return `<article class="tile wide-tile" id="hrv-settings"><span class="label">${icon('fan')}${escapeHTML(T('Rekuperatory'))}</span><div class="card-body"><p class="note-line">${escapeHTML(T('Tryb, temperatury powietrza, przepływy i filtr w jednej karcie w zakładce Klimat. Aura sama znajduje rekuperatory, które są urządzeniem w Home Assistant. Inne, np. z Modbusa, dodasz ręcznie, wybierając czujniki.'))}</p>
+      ${rows}<div class="device-actions"><button class="mini" data-act="vent-add" ${this.hrvFreeKey() && list.length < HRV_MAX ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj rekuperator'))}</button></div></div></article>`;
+  }
+  hrvAction(act,button) {
+    const key = button.dataset.val, opened = this.hrvOpen ||= new Set();
+    if (act === 'vent-fold') { if (!opened.delete(key)) opened.add(key); this.queue(); }
+    else if (act === 'vent-hide') this.editHrv(key,u=>{ if (u.hidden) delete u.hidden; else u.hidden = true; });
+    else if (act === 'vent-del') { opened.delete(key); this.editHrv(key,()=>null); }
+    else if (act === 'vent-reset') this.editHrv(key,u=>{ for (const role of Object.keys(HRV_ROLES)) delete u[role]; });
+    else if (act === 'vent-match') this.hrvMatch(key);
+    else if (act === 'vent-add') { const k = this.hrvFreeKey(); if (k) { opened.add(k); this.editHrv(k,()=>{}); } }
+    else return false;
+    return true;
+  }
+  // entities that begin like the fan (rekuperator_…) or share its device, without those of another unit
+  hrvNear(u) {
+    const main = u.spec.entity || u.spec.mode, R = this._hass?.entities || {}, dev = R[main]?.device_id, rows = this.getModel().rows;
+    if (!main) return [];
+    const free = rows.filter(r=>{
+      const e = R[r.id], other = r.hrv && r.hrv !== u.key && `d:${r.hrv}` !== u.key && !this.hrvDevs.get(r.hrv)?.hidden;
+      return !other && !e?.hidden && !e?.hidden_by && !e?.disabled_by;
+    });
+    const fans = new Set(rows.filter(r=>r.domain === 'fan').map(r=>oid(r)));
+    for (const stem of hrvStems(main)) {
+      // rekuperator_2_… belongs to fan.rekuperator_2, when there is one
+      const list = free.filter(r=>{ const o = oid(r), next = o.startsWith(`${stem}_`) && /^\d+(?=_|$)/.exec(o.slice(stem.length + 1)); return dev && R[r.id]?.device_id === dev || (o === stem || o.startsWith(`${stem}_`)) && !(next && fans.has(`${stem}_${next[0]}`)); });
+      if (list.some(r=>r.id !== main && !(dev && R[r.id]?.device_id === dev))) return list;
+      if (stem === hrvStems(main).at(-1)) return list;
+    }
+    return [];
+  }
+  // fills only empty fields; anything the user chose or turned off stays
+  hrvMatch(key) {
+    const u = this.hrvList().find(x=>x.key === key), found = {};
+    if (!u) return;
+    const fields = hrvFields(this.hrvNear(u),this._hass?.entities);
+    for (const [role,{many}] of Object.entries(HRV_ROLES)) {
+      const v = many ? fields[role] : fields[role]?.id;
+      if (role !== 'entity' && u.own[role] === undefined && !(many ? u.spec[role]?.length : u.spec[role]) && (many ? v?.length : v)) found[role] = many ? v.slice(0,30) : v;
+    }
+    const n = Object.values(found).flat().length;
+    if (n) this.editHrv(key,o=>{ Object.assign(o,found); });
+    this.toast(n ? T('Dobrane czujniki: {n}',{n}) : T('Nie ma więcej pasujących czujników.'));
+  }
+  hrvFits(r,role) {
+    const u = String(r.attrs.unit_of_measurement || '').trim(), dc = r.attrs.device_class || '', bin = r.domain === 'binary_sensor';
+    if (role === 'entity') return r.domain === 'fan';
+    if (role === 'mode') return ['select','input_select'].includes(r.domain);
+    if (role === 'boost' || role === 'away') return ['switch','input_boolean'].includes(r.domain);
+    if (role === 'alarms' || role === 'filter_alarms') return bin && ['','problem','safety','running','heat','cold'].includes(dc);
+    if (role === 'bypass' || role === 'gwc') return ['switch','input_boolean'].includes(r.domain) || bin && ['','opening','running','power','moving'].includes(dc) || r.domain === 'sensor' && (['','enum'].includes(dc) && ['','%'].includes(u));
+    if (r.domain !== 'sensor') return false;
+    if (role === 'filter') return ['','duration','timestamp','date','enum'].includes(dc) && (/^(%|s|min|h|d|w|m|y|wk|days?|dni)?$/i.test(u));
+    if (role === 'supply_flow' || role === 'extract_flow') return dc === 'volume_flow_rate' || /^(m³|m3|l|ft³)\/(h|min|s)$|^cfm$/i.test(u) || ['','%'].includes(u) && !dc && HRV_FLOW.test(hrvText(r,this._hass?.entities));
+    return dc === 'temperature' || /^°[CF]$/.test(u);
+  }
+  hrvPickOptions(id) {
+    const [,key,role] = id.split('|'), def = Object.hasOwn(HRV_ROLES,role) ? HRV_ROLES[role] : null, list = def ? this.hrvList() : [], u = list.find(x=>x.key === key);
+    if (!u) return null;
+    const value = r => available(r) ? this.stateText(r) : T('Brak odczytu'), now = u.spec[role], chosen = new Set(def.many ? now || [] : [now]);
+    // the fan of another unit is not offered, so one fan never gets two cards
+    const taken = role === 'entity' ? new Set(list.filter(x=>x !== u && !x.hidden).map(x=>x.spec.entity)) : new Set(), near = new Set(this.hrvNear(u).map(r=>r.id));
+    const rows = this.getModel().rows.filter(r=>chosen.has(r.id) || !r.hidden && !taken.has(r.id) && this.hrvFits(r,role)).sort((a,b)=>chosen.has(b.id) - chosen.has(a.id) || near.has(b.id) - near.has(a.id) || collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,400);
+    // the closed button has only the name, the list also the reading
+    const names = this.pickerNames(rows), options = this.pickerList(rows,value,false).map(([v,label])=>[v,label,undefined,names.get(v)]), title = `${u.name}: ${T(def.label)}`;
+    if (def.many) return {title,multi:true,options,selected:(now || []).filter(x=>rows.some(r=>r.id === x)),max:30,save:ids=>this.editHrv(key,o=>{ o[role] = ids; })};
+    const own = u.own[role], auto = u.auto?.[role] && this.row(u.auto[role]);
+    return {title,value:own === 'none' ? 'none' : typeof own === 'string' && rows.some(r=>r.id === own) ? own : '',
+      options:[['',auto ? `${T('Automatycznie')} (${this.pickerNames([auto]).get(auto.id)})` : T('Nie wybrano')],...options.filter(([v])=>v !== auto?.id),...(role === 'entity' ? [] : [['none',T('Nie pokazuj')]])],
+      apply:v=>this.editHrv(key,o=>{ if (v) o[role] = v; else delete o[role]; })};
   }
   footballHomeCard(row = this.sportHomeTeam()) {
     if (!row) return '';
@@ -21725,7 +21906,7 @@ class AuraDomu extends HTMLElement {
       ${assistVal === 'off' ? '' : line('Jak odpowiada',T('Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.'),`<div class="modes">${[['orb',T('Kula')],['ha',T('Okno Home Assistanta')]].map(([v,l])=>`<button class="preset" data-act="orb-assist-view" data-val="${v}" aria-pressed="${(this.uiPrefs().orb_assist_view === 'ha' ? 'ha' : 'orb') === v}">${escapeHTML(l)}</button>`).join('')}</div><p class="note-line${globalThis.isSecureContext === false ? ' warn' : ''}"${this.uiPrefs().orb_assist_view === 'ha' ? ' hidden' : ''}>${escapeHTML(T('Mikrofon w kuli wymaga bezpiecznego adresu (HTTPS). Bez niego otworzy się okno Assist z HA.'))}</p>`)}
       ${assistVal === 'off' || this.uiPrefs().orb_assist_view === 'ha' ? '' : this.voiceSettings()}</div></article>`;
     const homeSec = `${homeTile}${assistTile}${noticeTile}${homeData}${peopleTile}${calsTile}${binsTile}${weatherTile}${roomTile}${this.serverTile()}${this.homeTypeTile()}`;
-    const heatingSec = `${this.heatTabTile()}${this.heatSourceTile()}${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}`;
+    const heatingSec = `${this.heatTabTile()}${this.heatSourceTile()}${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}${this.hrvTile()}`;
     const addSecurityAction = this.tabAvailable('security') ? '' : this.securityActionAddButton();
     const devicesSec = `${devs}${this.bellCameraTile()}${this.camGateTile()}${this.camPtzTile()}${this.maUserTile()}${addSecurityAction ? tile('shield','Ochrona',`<div class="device-actions">${addSecurityAction}</div>`) : ''}${this.sportTile()}`;
     const advancedSec = `${aura}${gen}<div class="settings-bottom">${dash}${ha}</div>`;
@@ -23253,6 +23434,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'server-open') { const id = button.dataset.id; this.serverScroll = this.$('.aura-dialog').scrollTop; if (this.devicePopup(this.row(id))) this.openEditor({type:'devpop',id,back:'server'}); else this.details(id); return; }
     if (act === 'server-tab') { this.serverNow = button.dataset.val; this.renderEditor(); return; }
     if (act?.startsWith('server-') && this.serverAction(act,button)) return;
+    if (act?.startsWith('vent-') && this.hrvAction(act,button)) return;
     if (act === 'ed-close' && !this.editing?.saving) this.$('.aura-dialog').close();
     if (act === 'virtual-new') { this.openVirtualEditor('',button.dataset.val); return; }
     if (act === 'virtual-edit') { this.openVirtualEditor(button.dataset.val); return; }

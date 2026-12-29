@@ -23,6 +23,8 @@ Room tiles with temperature and light count (the bulb switches the whole room). 
 
 When a home has both, they share **one Climate tab**: rooms with their thermostats, air conditioning, fans, ventilation unit, then the boiler, heating mode and plan. The header shows the average temperature and which rooms are heating or cooling. On a phone each room is one row with − and +; tap its name for the full card. Prefer two tabs? **Settings → Heating → Where to show heating → Own tab**. If you hid one of the two tabs, nothing changes.
 
+A **ventilation unit** that is a device in Home Assistant is found automatically. Add another one, for example made of Modbus or template entities, in **Settings → Heating → Ventilation units**: choose its fan and tap **Match sensors by name**.
+
 Temperature and humidity of every room and all thermostats. **Air conditioners** get their own panel built from what the unit reports in HA: modes (Heat, Cool, Dry, Fan, Auto…), fan speed, vertical and horizontal swing, presets (Eco, Boost, Sleep…) and power. **Heating** shows the boiler (flame and flowing pipes while it heats), radiator circuits with valves and floor heating, **Auto / Comfort / Eco / Boost** modes (applied at once), gas used today and boiler run time from history. In a **flat without its own boiler** (radiator valves only) the tab shows just the rooms: an overview with the average temperature, rooms calling for heat and the coldest room, valve opening per room and the same modes for every room.
 
 | Climate | Heating |

@@ -23,6 +23,8 @@ Kafelki pokoi z temperaturą i liczbą świateł (żarówka zapala lub gasi cał
 
 Gdy dom ma jedno i drugie, są w **jednej zakładce Klimat**: pokoje z termostatami, klimatyzacja, wentylatory, rekuperator, a niżej kocioł, tryb i plan ogrzewania. Nagłówek pokazuje średnią temperaturę oraz pokoje, które grzeją lub chłodzą. Na telefonie pokój to jeden wiersz z − i +, a stuknięcie w nazwę otwiera pełną kartę. Wolisz dwie zakładki? **Ustawienia → Ogrzewanie → Gdzie pokazać ogrzewanie → Osobna zakładka**. Jeśli jedna z zakładek jest ukryta, nic się nie zmienia.
 
+**Rekuperator**, który jest urządzeniem w Home Assistant, Aura znajduje sama. Inny, np. złożony z encji Modbus albo szablonów, dodasz w **Ustawienia → Ogrzewanie → Rekuperatory**: wybierz jego wentylator i stuknij **Dobierz czujniki po nazwie**.
+
 Temperatura i wilgotność każdego pokoju i wszystkie termostaty. **Klimatyzacje** mają własny panel zbudowany z tego, co urządzenie podaje w HA: tryby (Grzej, Chłodź, Osusz, Wentylator, Auto…), nawiew, kierunek góra–dół i lewo–prawo, presety (Eco, Turbo, Sen…) i włącznik. **Ogrzewanie** pokazuje kocioł (płomień i przepływ w rurach, gdy grzeje), obiegi pokoi z zaworami i podłogówką, tryby **Auto / Komfort / Eco / Boost** (zmiana od razu po stuknięciu), gaz dziś i czas pracy kotła z historii. W **mieszkaniu bez własnego kotła** (same głowice grzejników) zakładka pokazuje tylko pokoje: przegląd ze średnią temperaturą, pokojami, które proszą o ciepło, i najchłodniejszym pokojem, otwarcie zaworu w każdym pokoju i te same tryby dla wszystkich pokoi.
 
 | Klimat | Ogrzewanie |
