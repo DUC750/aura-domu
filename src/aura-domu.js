@@ -2625,7 +2625,7 @@ const EN = {
   'Przeglądarka nie pozwala na schowek. Zaznacz YAML poniżej i skopiuj ręcznie.':'The browser blocks the clipboard. Select the YAML below and copy it manually.',
   // komunikaty i zdarzenia
   'Urządzenie nie przyjęło polecenia.':'The device rejected the command.','Odtwarzacz nie przyjął polecenia.':'The player rejected the command.','Nie udało się zmienić trybu.':'Could not change the mode.','Home Assistant nie przyjął polecenia.':'Home Assistant rejected the command.',
-  'Nie udało się zmienić jasności.':'Could not change the brightness.','Nie udało się zmienić koloru.':'Could not change the colour.','Barwa światła':'Colour temperature','Czerwony':'Red','Pomarańczowy':'Orange','Żółty':'Yellow','Zielony':'Green','Niebieski':'Blue','Fioletowy':'Purple','Szybkie poziomy jasności':'Quick brightness levels','Przyciski na kafelku i w oknie światła. Stuknij poziom, aby go usunąć.':'Buttons on the tile and in the light window. Tap a level to remove it.','Dodaj poziom':'Add level','Jasność od 1 do 100%':'Brightness from 1 to 100%','Podaj jasność od 1 do 100%.':'Enter a brightness from 1 to 100%.','Najwyżej {n} poziomów.':'At most {n} levels.','Nie udało się zapalić świateł':'Could not turn on the lights','Nie udało się zgasić świateł':'Could not turn off the lights','Nie udało się zgasić świateł.':'Could not turn off the lights.','Zgaszono {n}':'Turned off {n}',
+  'Nie udało się zmienić jasności.':'Could not change the brightness.','Nie udało się zmienić koloru.':'Could not change the colour.','Barwa światła':'Colour temperature','Efekt':'Effect','Nie udało się zmienić efektu.':'Could not change the effect.','Czerwony':'Red','Pomarańczowy':'Orange','Żółty':'Yellow','Zielony':'Green','Niebieski':'Blue','Fioletowy':'Purple','Szybkie poziomy jasności':'Quick brightness levels','Przyciski na kafelku i w oknie światła. Stuknij poziom, aby go usunąć.':'Buttons on the tile and in the light window. Tap a level to remove it.','Dodaj poziom':'Add level','Jasność od 1 do 100%':'Brightness from 1 to 100%','Podaj jasność od 1 do 100%.':'Enter a brightness from 1 to 100%.','Najwyżej {n} poziomów.':'At most {n} levels.','Nie udało się zapalić świateł':'Could not turn on the lights','Nie udało się zgasić świateł':'Could not turn off the lights','Nie udało się zgasić świateł.':'Could not turn off the lights.','Zgaszono {n}':'Turned off {n}',
   'Termostat nie przyjął temperatury.':'The thermostat rejected the temperature.','Nie udało się włączyć sceny.':'Could not activate the scene.','Suszenie zakończone':'Drying finished','Pranie zakończone':'Washing finished','Dzwonek do drzwi':'Doorbell',
   'Czujnik wykrył zdarzenie alarmowe':'A sensor detected an alarm event','Zarejestrowano naciśnięcie dzwonka':'The doorbell was pressed','Program dobiegł końca':'The program has finished',
   'Szybkie menu w pokojach':'Quick menu in rooms','Szybkie menu':'Quick menu','Włączone':'On','Dodaje ikony na kafelkach pokoi. Stuknij ikonę albo przytrzymaj żarówkę, aby otworzyć menu.':'Adds icons to room tiles. Tap an icon or hold the bulb to open the menu.','Słabo':'Dim','Średnio':'Medium','Jasno':'Bright','Do połowy':'Halfway','Cieplej':'Warmer','Chłodniej':'Cooler',
@@ -8469,6 +8469,12 @@ class AuraDomu extends HTMLElement {
       if (!list.length) return null;
       return {title:this.labelFor(sel),value:list.includes(sel.state) ? sel.state : '',options:[...(list.includes(sel.state) ? [] : [['',T('Wybierz')]]),...list.map(o=>[o,this.programLabel(sel,o)])]};
     }
+    if (kind === 'effect') {
+      const light = this.row(id), list = this.lightEffects(light);
+      if (!list.length || this.readOnly(id)) return null;
+      const now = list.includes(light.attrs.effect) ? light.attrs.effect : '';
+      return {title:T('Efekt'),value:now,back:`[data-pick=effect][data-id="${id}"]`,options:[...(now ? [] : [['',T('Wybierz')]]),...list.map(e=>[e,this.effectLabel(light,e)])]};
+    }
     if (kind === 'lang') {
       const installed = LANGUAGE_CATALOG?.filter(entry=>entry.code === this.lang || languageInstalled(entry)).map(entry=>entry.code) || langCodes();
       const pref = this.langPref();
@@ -8770,6 +8776,7 @@ class AuraDomu extends HTMLElement {
       const domain = pick.id.split('.')[0];
       if (['select','input_select'].includes(domain)) void this.call(pick.id,domain,'select_option',{entity_id:pick.id,option:val},'Nie udało się zmienić trybu.');
     }
+    if (pick.kind === 'effect' && val) void this.lightColor(pick.id,{effect:val},'Nie udało się zmienić efektu.');
     if (pick.kind === 'room') this.editEntity(pick.id,o=>{ if (val) o.room = val; else delete o.room; },true);
     if (pick.kind === 'media') {
       const sharedVisibility = this.sharedArea('entities') || this.activeSharedDraft()?.base?.enabled && this.activeSharedDraft().base.sections.entities;
@@ -11417,6 +11424,20 @@ class AuraDomu extends HTMLElement {
     }
     return out;
   }
+  // efekty światła (effect_list), np. świeca albo tęcza; tylko gdy encja zgłasza obsługę efektów (supported_features: 4)
+  lightEffects(row) {
+    const sf = Number(row?.attrs.supported_features), list = row?.domain === 'light' && row.state === 'on' && Array.isArray(row.attrs.effect_list) ? row.attrs.effect_list : [];
+    return Number.isFinite(sf) && !(sf & 4) ? [] : [...new Set(list.filter(e=>typeof e === 'string' && e))];
+  }
+  effectLabel(row,effect) {
+    if (effect === 'off') return T('Wył.');
+    const st = this._hass?.states?.[row.id];
+    try { const t = typeof this._hass?.formatEntityAttributeValue === 'function' && st ? this._hass.formatEntityAttributeValue(st,'effect',effect) : ''; if (typeof t === 'string' && t.trim() && t !== effect) return t; } catch {}
+    return cap(this.displayText(effect).replace(/_/g,' '));
+  }
+  lightEffectHTML(row) {
+    return this.lightEffects(row).length ? `<div class="pop-dim pop-effect"><span aria-hidden="true">${escapeHTML(T('Efekt'))}</span>${this.pickButton('effect','effect-pick',row.id)}</div>` : '';
+  }
   // #416: sceny w oknie światła: z tego samego pokoju (tak przypisuje je Hue) albo takie, które zawierają to światło.
   // Scena jeszcze nieużyta ma stan „unknown”, ale działa, więc odpada tylko „unavailable”
   lightScenes(row) {
@@ -11461,10 +11482,10 @@ class AuraDomu extends HTMLElement {
     const more = list.length > LIGHT_SCENES_MAX, all = this.lightScenesAll === key, shown = more && !all ? list.slice(0,LIGHT_SCENES_MAX) : list;
     return `<div class="light-scenes" role="group" aria-label="${escapeHTML(T('Sceny'))}"><span aria-hidden="true">${escapeHTML(T('Sceny'))}</span>${shown.map(s=>`<button class="mini" data-act="scene" data-id="${escapeHTML(s.id)}"${this.pending.has(s.id) ? ' disabled' : ''}>${icon(s.glyph)}${escapeHTML(s.name)}</button>`).join('')}${more ? `<button class="mini" data-act="light-scenes-all" data-id="${escapeHTML(key)}" aria-expanded="${all}">${escapeHTML(all ? T('Pokaż mniej') : T('Pokaż wszystkie ({n})',{n:list.length}))}</button>` : ''}</div>`;
   }
-  async lightColor(id,data) {
+  async lightColor(id,data,error = 'Nie udało się zmienić koloru.') {
     const row = this.row(id);
     if (!row || row.domain !== 'light' || this.readOnly(id)) return;
-    await this.call(id,'light','turn_on',{entity_id:id,...data},'Nie udało się zmienić koloru.');
+    await this.call(id,'light','turn_on',{entity_id:id,...data},error);
   }
   coverPresets(id) { const o = this.prefs().entities[id]; return isObj(o) && Array.isArray(o.presets) ? [...o.presets].sort((a,b)=>a - b) : COVER_PRESETS; }
   // group commands skip view-only devices: call() refuses the whole list when one of them is on it
@@ -14758,7 +14779,7 @@ class AuraDomu extends HTMLElement {
     // szybkie poziomy także przy zgaszonym świetle: stuknięcie zapala je od razu z tą jasnością
     if (d === 'light' && on) controls += this.lightLevelsHTML(row);
     // #376: barwa bieli i kolor tylko dla świateł, które je obsługują (supported_color_modes), i tylko gdy świeci
-    if (d === 'light' && on && isOn && !this.readOnly(row.id)) controls += this.lightColorHTML(row);
+    if (d === 'light' && on && isOn && !this.readOnly(row.id)) controls += this.lightColorHTML(row) + this.lightEffectHTML(row);
     // #416: sceny także przy zgaszonym świetle, bo scena je zapala
     if (d === 'light' && on && !this.readOnly(row.id)) controls += this.lightScenesHTML(row);
     if (run && on) controls = `<div class="pop-lock-btns"><button class="mini" data-act="scene" data-id="${id}" ${this.pending.has(row.id) ? 'disabled' : ''}>${icon('play')}${escapeHTML(T(d === 'scene' ? 'Włącz' : 'Uruchom'))}</button></div>`;
