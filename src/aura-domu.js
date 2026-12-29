@@ -1815,7 +1815,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .aura-dialog:has(.pop-cam){width:min(760px,calc(100vw / var(--aura-zoom,1) - 30px))}
 .cover-pos::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,var(--hot) 0 5px,transparent 6px),var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs)}
 .blind-tilt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;width:100%;font-size:12.5px;color:var(--muted)}.blind-tilt>span{flex:1 1 auto}.blind-tilt .cover-pos{flex:1 1 100%;width:100%}
-.blind-open{display:block;width:100%;padding:0;color:inherit;text-align:inherit;border-radius:12px}.blind-open.label{display:flex;font:inherit;font-size:13px}.blind-open:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.blind-open{display:block;width:100%;padding:0;color:inherit;text-align:inherit;border-radius:12px}.blind-open.label{display:flex;font:inherit;font-size:13px;font-weight:550}.blind-open:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* slats of a venetian blind, seen from the room: the plate turns around its axis (only transform changes), the thin line is its edge */
 .blind-shutter.turn{background:none;box-shadow:none}.blind-slats.turn{display:flex;flex-direction:column;inset:2px 3px 6px;background:none;opacity:1}
 .blind-slats.turn i{position:relative;flex:1 1 0;min-height:0}.blind-slats.turn i::before{content:'';position:absolute;left:0;right:0;top:calc(50% - .75px);height:1.5px;border-radius:1px;background:color-mix(in srgb,var(--ink) 48%,var(--low))}
@@ -8623,7 +8623,7 @@ class AuraDomu extends HTMLElement {
     }
     this.closePicker();
     // tylko wartość z aktualnej listy (pokój mógł w międzyczasie zniknąć), a ponowny wybór tego samego nic nie zapisuje
-    if (!p || (val === p.value && !p.clearCurrent) || !p.options.some(([v])=>v === val)) return;
+    if (!p || (val === p.value && !p.clearCurrent) || !p.options.some(([v])=>v === val) && !(pick.kind === 'devicon' && OWN_ICON_MDI.test(val))) return;
     if (p.apply) { p.apply(val); return; }
     if (pick.kind === 'person-device') this.setPrefs(q=>{
       const key = personDevicePref(pick.id);

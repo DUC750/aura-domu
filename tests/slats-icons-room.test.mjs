@@ -57,6 +57,13 @@ test('the icon picker offers mdi: icons and keeps one that is not on its list', 
   assert.match(c.pickButton('devicon', 'x', 'sensor.parcel'), /mdi:abacus/);
 });
 
+test('a typed mdi: name that is not on the list is saved, anything else is not', () => {
+  const c = sensor(), choose = v => { c.closePicker = () => {}; c.picking = {kind:'devicon', id:'sensor.parcel'}; c.choosePicked(v); return c.prefs().entities['sensor.parcel']?.icon; };
+  assert.equal(choose('mdi:abacus'), 'mdi:abacus');
+  assert.equal(choose('mdi:"><b>'), 'mdi:abacus');
+  assert.equal(choose(''), undefined);
+});
+
 test('a room with phones only is not called empty', () => {
   const c = cardWith(makeHass({language:'en', areas:[{id:'phones', name:'Mobile Devices'}],
     entities:[{id:'device_tracker.pixel', state:'home', area:'phones', platform:'mobile_app'}, {id:'sensor.pixel_ip', state:'x', area:'phones', category:'diagnostic'}]}),
