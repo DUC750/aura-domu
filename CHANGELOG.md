@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.31.0
+
+- **Boiler and heat pump side by side:** a home with both now gets a card for each on the Heating tab, with its own state, target temperature and use today. Choose it in Settings → Heating → Heat pump → Boiler and heat pump side by side, together with the thermostat and the sensors.
+- **Bins:** Home can remind you to put the bins out, the day before or on the day, at a time you choose. Turn it on in Settings → Home → Notices on Home. In Settings → Home → Bins you can also show the bins above the events in Calendar.
+- **Light effects:** the window of a light that is on now has an Effect field, for example Candle or Fire on Hue lamps. It appears by itself when the light reports effects.
+- **Robot lawn mower:** a mower now has a card with its state and Mow, Pause and Dock. It could not be tested on a real mower yet, so please tell us how it works for you.
+- **Device cards:** scenes, scripts and input buttons listed for a device now work as buttons on its card.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.30.0
 
 - **Calendar:** you can now add events from Aura. Tap Add event in the Calendar tab, or choose a day in the month view and tap Add. Enter the name, the calendar and the time, or All day; location and description are optional. It works with every calendar that Home Assistant can write to. Choose the usual calendar in Settings → Home → Calendars → Calendar for new events.
