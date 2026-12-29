@@ -822,6 +822,11 @@
       "chart-width-446.test.mjs",
       "history-tile-368.test.mjs"
     ],
+    "0.31.0 device card buttons, light effects, lawn mower (463, 464, 465)": [
+      "device-action-domains.test.mjs",
+      "light-effects.test.mjs",
+      "lawn-mower.test.mjs"
+    ],
     "0.31.0 bins reminder on Home and order in Calendar (466)": [
       "bins-reminder-466.test.mjs"
     ],

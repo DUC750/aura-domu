@@ -2205,6 +2205,7 @@ const glyphs = {
   steps:'M8.5 3.5c1.8 0 2.6 2 2.3 4.4-.3 2-1 3.2-2.3 3.2s-2-1.2-2.3-3.2C5.9 5.5 6.7 3.5 8.5 3.5z M6.6 13.5h3.8l-.3 2.6a1.6 1.6 0 0 1-3.2 0z M15.5 8c1.8 0 2.6 2 2.3 4.4-.3 2-1 3.2-2.3 3.2s-2-1.2-2.3-3.2c-.3-2.4.5-4.4 2.3-4.4z M13.6 18h3.8l-.3 1.6a1.6 1.6 0 0 1-3.2 0z',
   coffee:'M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16 M8 3.5c-.8 1 .8 2 0 3m3-3c-.8 1 .8 2 0 3m3-3c-.8 1 .8 2 0 3 M4 21h14',
   calendar:'M4 6.5h16v13.5H4z M4 10.5h16 M8.5 4v4.5m7-4.5v4.5 M8 14h2m3 0h2m-7 3h2',
+  mower:'M3 16V12a3 3 0 0 1 3-3h7.5a7.5 7.5 0 0 1 7.5 7h-1.2 M14.2 16H9.8 M9.8 16a2.8 2.8 0 1 1-5.6 0 2.8 2.8 0 0 1 5.6 0z M19.8 16a2.8 2.8 0 1 1-5.6 0 2.8 2.8 0 0 1 5.6 0z M8 9V6.5h4V9',
   vacuum:'M21.2 12a9.2 9.2 0 1 1-18.4 0 9.2 9.2 0 0 1 18.4 0z M5.2 9.5a7.6 7.6 0 0 1 13.6 0',
   washer:'M5.5 2.5h13a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2z M7 6h2 M17.2 14a5.2 5.2 0 1 1-10.4 0 5.2 5.2 0 0 1 10.4 0z', dryer:'M5.5 2.5h13a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2z M15 6h2',
   dishwasher:'M5.5 2.5h13a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2z M3.5 7.5h17 M11.2 14.5a2.2 4.2 0 1 1-4.4 0 2.2 4.2 0 0 1 4.4 0z',
@@ -2503,7 +2504,7 @@ const EN = {
   'Odtwórz / pauza':'Play / pause','Ciszej':'Volume down','Głośniej':'Volume up','Pełny':'Full','Tak':'Yes','Nie':'No',
   'Stan':'Status','Etap':'Stage','Pozostało':'Remaining','Postęp':'Progress','Koniec':'Ends','Warstwa':'Layer','Warstw':'Layers','Zadanie':'Job','Dysza':'Nozzle','Dysza · cel':'Nozzle · target','Stół':'Bed','Stół · cel':'Bed · target',
   'Filtr':'Filter','Porcje':'Portions','Wizyty dziś':'Visits today','Waga kota':'Cat weight','Czas wizyty':'Visit length','Użycia':'Uses','Ostatnia porcja':'Last portion','Bateria':'Battery','Pojemnik':'Bin','Zbiornik wody':'Water tank','Temperatura':'Temperature',
-  'Czyszczenie':'Clean','Sprzątaj':'Clean','Do stacji':'Dock','Moc ssania':'Suction','Odkurzacz nie przyjął polecenia.':'The vacuum rejected the command.','Pralka':'Washer','Suszarka':'Dryer','Zmywarka':'Dishwasher','Zmywanie zakończone':'Dishes done','Nakarm':'Feed','Wstrzymaj':'Pause','Wznów':'Resume','Zatrzymaj':'Stop','Światło':'Light',
+  'Czyszczenie':'Clean','Sprzątaj':'Clean','Do stacji':'Dock','Moc ssania':'Suction','Odkurzacz nie przyjął polecenia.':'The vacuum rejected the command.','Kosi':'Mowing','Koś':'Mow','Kosiarka nie przyjęła polecenia.':'The lawn mower rejected the command.','Pralka':'Washer','Suszarka':'Dryer','Zmywarka':'Dishwasher','Zmywanie zakończone':'Dishes done','Nakarm':'Feed','Wstrzymaj':'Pause','Wznów':'Resume','Zatrzymaj':'Stop','Światło':'Light',
   'Kosz pełny':'Dustbin full',
   // klimat i energia
   'wilgotność':'humidity','okno otwarte':'window open','Średnio {t} w {n}':'Average {t} across {n}','Brak odczytów temperatury':'No temperature readings','Na zewnątrz':'Outside','Pomieszczenia':'Rooms','Termostaty i klimatyzacja':'Thermostats and air conditioning',
@@ -2625,7 +2626,7 @@ const EN = {
   'Przeglądarka nie pozwala na schowek. Zaznacz YAML poniżej i skopiuj ręcznie.':'The browser blocks the clipboard. Select the YAML below and copy it manually.',
   // komunikaty i zdarzenia
   'Urządzenie nie przyjęło polecenia.':'The device rejected the command.','Odtwarzacz nie przyjął polecenia.':'The player rejected the command.','Nie udało się zmienić trybu.':'Could not change the mode.','Home Assistant nie przyjął polecenia.':'Home Assistant rejected the command.',
-  'Nie udało się zmienić jasności.':'Could not change the brightness.','Nie udało się zmienić koloru.':'Could not change the colour.','Barwa światła':'Colour temperature','Czerwony':'Red','Pomarańczowy':'Orange','Żółty':'Yellow','Zielony':'Green','Niebieski':'Blue','Fioletowy':'Purple','Szybkie poziomy jasności':'Quick brightness levels','Przyciski na kafelku i w oknie światła. Stuknij poziom, aby go usunąć.':'Buttons on the tile and in the light window. Tap a level to remove it.','Dodaj poziom':'Add level','Jasność od 1 do 100%':'Brightness from 1 to 100%','Podaj jasność od 1 do 100%.':'Enter a brightness from 1 to 100%.','Najwyżej {n} poziomów.':'At most {n} levels.','Nie udało się zapalić świateł':'Could not turn on the lights','Nie udało się zgasić świateł':'Could not turn off the lights','Nie udało się zgasić świateł.':'Could not turn off the lights.','Zgaszono {n}':'Turned off {n}',
+  'Nie udało się zmienić jasności.':'Could not change the brightness.','Nie udało się zmienić koloru.':'Could not change the colour.','Barwa światła':'Colour temperature','Efekt':'Effect','Nie udało się zmienić efektu.':'Could not change the effect.','Czerwony':'Red','Pomarańczowy':'Orange','Żółty':'Yellow','Zielony':'Green','Niebieski':'Blue','Fioletowy':'Purple','Szybkie poziomy jasności':'Quick brightness levels','Przyciski na kafelku i w oknie światła. Stuknij poziom, aby go usunąć.':'Buttons on the tile and in the light window. Tap a level to remove it.','Dodaj poziom':'Add level','Jasność od 1 do 100%':'Brightness from 1 to 100%','Podaj jasność od 1 do 100%.':'Enter a brightness from 1 to 100%.','Najwyżej {n} poziomów.':'At most {n} levels.','Nie udało się zapalić świateł':'Could not turn on the lights','Nie udało się zgasić świateł':'Could not turn off the lights','Nie udało się zgasić świateł.':'Could not turn off the lights.','Zgaszono {n}':'Turned off {n}',
   'Termostat nie przyjął temperatury.':'The thermostat rejected the temperature.','Nie udało się włączyć sceny.':'Could not activate the scene.','Suszenie zakończone':'Drying finished','Pranie zakończone':'Washing finished','Dzwonek do drzwi':'Doorbell',
   'Czujnik wykrył zdarzenie alarmowe':'A sensor detected an alarm event','Zarejestrowano naciśnięcie dzwonka':'The doorbell was pressed','Program dobiegł końca':'The program has finished',
   'Szybkie menu w pokojach':'Quick menu in rooms','Szybkie menu':'Quick menu','Włączone':'On','Dodaje ikony na kafelkach pokoi. Stuknij ikonę albo przytrzymaj żarówkę, aby otworzyć menu.':'Adds icons to room tiles. Tap an icon or hold the bulb to open the menu.','Słabo':'Dim','Średnio':'Medium','Jasno':'Bright','Do połowy':'Halfway','Cieplej':'Warmer','Chłodniej':'Cooler',
@@ -2853,7 +2854,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-f56db9a763065d9e.json","checksum":"f56db9a763065d9ed041e045549eb2d00f13b4f0940f7aded89ee2c7dfe43743"},{"code":"cs","name":"Čeština","filename":"language-cs-2609f80fa5445fc4.json","checksum":"2609f80fa5445fc40391726e38283c91205986c51c3276f1a82d40c4686acac5"},{"code":"da","name":"Dansk","filename":"language-da-c962a3fdfcae799a.json","checksum":"c962a3fdfcae799a06179eb07798086258cca2804a234f53fce3a390e779b37c"},{"code":"de","name":"Deutsch","filename":"language-de-9a7c20253e9f8237.json","checksum":"9a7c20253e9f82378d860d7c1680710679f2830d34f7867cf2066a85aef11fe9"},{"code":"el","name":"Ελληνικά","filename":"language-el-5e66065784d85201.json","checksum":"5e66065784d85201d26048326bff62fb7b2a4dbd33f6517cfeac07d5dc50f771"},{"code":"es","name":"Español","filename":"language-es-a162c243ce2335ad.json","checksum":"a162c243ce2335ad82409102cb27ececb64c05deb34bdb5b4079e8cc893dbae6"},{"code":"fr","name":"Français","filename":"language-fr-48df74dffeacdd75.json","checksum":"48df74dffeacdd75bc182477a43537fe283b91ef729774e81b49fd725da9b033"},{"code":"hu","name":"Magyar","filename":"language-hu-cadc411c5d6f1131.json","checksum":"cadc411c5d6f1131cf9e26a880cb879caee2126d3219e2163dccb201659ad34e"},{"code":"it","name":"Italiano","filename":"language-it-ec20db09466fb0c3.json","checksum":"ec20db09466fb0c3ef8ae37091ff312963ac0d3e01b693be850c68e61195e1ce"},{"code":"nl","name":"Nederlands","filename":"language-nl-d51c2d09eb4e3190.json","checksum":"d51c2d09eb4e319068cd113b245abcd50e377539b0d001e0e0c9483e3488cc89"},{"code":"pt","name":"Português","filename":"language-pt-44ca734f34653ac8.json","checksum":"44ca734f34653ac8cdfc1f76007d97b37508b9415e7e56b981ba36139157bce0"},{"code":"ro","name":"Română","filename":"language-ro-10af7c270f3f4d28.json","checksum":"10af7c270f3f4d2829e0befeaa9598bf90c56ed4aa7c1b7d6e9350a3f7f8192a"},{"code":"ru","name":"Русский","filename":"language-ru-392557e75a174b2e.json","checksum":"392557e75a174b2e8ff0bfb81c17369721159c82f995a9ba12bc85d6d0ec4d74"},{"code":"sk","name":"Slovenčina","filename":"language-sk-a2a049357d30af76.json","checksum":"a2a049357d30af762403d0ec0aaf4d834c2af63b6e216259cc5359a5540a3412"},{"code":"sv","name":"Svenska","filename":"language-sv-fdcf14355e5159d9.json","checksum":"fdcf14355e5159d9caee1fc100bd5357496dbcd428818b2fe98b3d6e4e439523"},{"code":"th","name":"ไทย","filename":"language-th-1c22d5541b4fc0c3.json","checksum":"1c22d5541b4fc0c3adfd79b725a07a7b5879f56c3836467acdb9cbfaea011900"},{"code":"uk","name":"Українська","filename":"language-uk-c18ce412eb3d2c3a.json","checksum":"c18ce412eb3d2c3a6a02a9c9aec13a013420473dd46f289491361b0e8c1eaf9c"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-d00d5db0d4098636.json","checksum":"d00d5db0d4098636f99686a9df7f5ad590f28166ed72379031f55a15135123fe"},{"code":"cs","name":"Čeština","filename":"language-cs-ef34433672d84356.json","checksum":"ef34433672d8435653544ffbb09ca6fb9e57a1ae0c0611404a19783313896d50"},{"code":"da","name":"Dansk","filename":"language-da-9cd3fed6d82826b3.json","checksum":"9cd3fed6d82826b3471ea8b4666f96985b497fb238ae72dab19ba8468b193d0a"},{"code":"de","name":"Deutsch","filename":"language-de-da81886e4e71d9d7.json","checksum":"da81886e4e71d9d7bc9584c2c44dd717144c438952baf102bba4dcd7ad8eba76"},{"code":"el","name":"Ελληνικά","filename":"language-el-827db75afe8895d4.json","checksum":"827db75afe8895d40dbff07ce29a8f16cc2415f7b5ce6233c896eb6677c01b24"},{"code":"es","name":"Español","filename":"language-es-6452104d3353568c.json","checksum":"6452104d3353568c4465c6788e3d24c5137f7e06574e953682d9521f03d13be9"},{"code":"fr","name":"Français","filename":"language-fr-c629f95754b89b8a.json","checksum":"c629f95754b89b8a73d7fd18be01b7ba9652e4bde4ea7bf6ae230ac21c70cf22"},{"code":"hu","name":"Magyar","filename":"language-hu-7ee19c114efe5143.json","checksum":"7ee19c114efe514310c33f8116fa7f8ddc7175d7228e9398be5dca92a1ef9bea"},{"code":"it","name":"Italiano","filename":"language-it-3996daeeb5085537.json","checksum":"3996daeeb5085537e31d078bb0f93e2c5237fe0f082673c28af67ef47f136c43"},{"code":"nl","name":"Nederlands","filename":"language-nl-901564a0551f6cba.json","checksum":"901564a0551f6cbace60bcc0424a0f0d63c8b7905826a4cfec6bfd7ee11c5862"},{"code":"pt","name":"Português","filename":"language-pt-36324b971cc1feb1.json","checksum":"36324b971cc1feb17eb29cd8aa158ffefafa88db1f2a596f8fe89d9af20e3d69"},{"code":"ro","name":"Română","filename":"language-ro-95238e788f86d826.json","checksum":"95238e788f86d8262b6cdad001d3e3135b5dd0aa12437746e245305783fbdfc0"},{"code":"ru","name":"Русский","filename":"language-ru-7874d66800203387.json","checksum":"7874d66800203387d6b20faf511f7805672e1ffd32f6ff6225095418a178e651"},{"code":"sk","name":"Slovenčina","filename":"language-sk-6eb9da0e03e77696.json","checksum":"6eb9da0e03e77696c474339c296a06f6c79f533457a555a666a05f9eacd4e5a0"},{"code":"sv","name":"Svenska","filename":"language-sv-9a147676483799ab.json","checksum":"9a147676483799ab4d7b34c864c8450f74682e2c703cbccb75979457e4114241"},{"code":"th","name":"ไทย","filename":"language-th-434359c284985744.json","checksum":"434359c2849857448ed9de5e19db42c3c75228698620ef5647f76247038ef6dd"},{"code":"uk","name":"Українська","filename":"language-uk-e48cbfa224cf04b2.json","checksum":"e48cbfa224cf04b2c9e5dbc0a17e38034103fd82cea1ba5325511a6a334f7856"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -2959,7 +2960,7 @@ const loc = () => I18N[LANG]?.locale || LANG_LOCALE[LANG] || 'en-GB';
 const setLang = lang => { if (lang === LANG) return; LANG = lang; pluralRules = null; number = nf(loc(),{maximumFractionDigits:1}); rateNumber = nf(loc(),{maximumFractionDigits:4}); };
 const labels = {light:'Światła',switch:'Przełączniki',climate:'Termostaty i klima',sensor:'Czujniki',binary_sensor:'Czujniki dwustanowe',weather:'Pogoda',media_player:'Multimedia',cover:'Rolety i bramy',fan:'Wentylatory',vacuum:'Odkurzacze',camera:'Kamery',lock:'Zamki',alarm_control_panel:'Alarmy',automation:'Automatyzacje',script:'Skrypty',scene:'Sceny',person:'Osoby',device_tracker:'Lokalizacja',update:'Aktualizacje',button:'Przyciski',event:'Zdarzenia',input_boolean:'Przełączniki pomocnicze',number:'Pola liczbowe',select:'Listy wyboru',humidifier:'Nawilżacze',water_heater:'Podgrzewacze wody',calendar:'Kalendarze',timer:'Minutniki',sun:'Słońce',counter:'Liczniki'};
 const glyphFor = {light:'light',switch:'power',climate:'thermo',sensor:'sensor',binary_sensor:'sensor',weather:'weather',fan:'fan',lock:'door',cover:'door',camera:'shield',alarm_control_panel:'shield',automation:'bolt',event:'bell',input_boolean:'power',humidifier:'water',water_heater:'water',update:'arrow',button:'power',sun:'sun',scene:'spark'};
-const stateLabels = {unavailable:'Niedostępne',unknown:'Nieznany stan',on:'Wł.',off:'Wył.',heat:'Grzanie',cool:'Chłodzenie',heat_cool:'Grzanie i chłodzenie',auto:'Auto',idle:'Bezczynne',heating:'Grzeje',cooling:'Chłodzi',dry:'Osuszanie',fan_only:'Nawiew',open:'Otwarte',closed:'Zamknięte',locked:'Zamknięty',unlocked:'Odblokowany',disarmed:'Rozbrojony',armed_home:'Uzbrojony w domu',armed_away:'Uzbrojony poza domem',armed_night:'Tryb nocny',triggered:'Alarm',playing:'Odtwarzanie',paused:'Wstrzymane',home:'W domu',not_home:'Poza domem',cloudy:'Pochmurno',partlycloudy:'Częściowe zachmurzenie',rainy:'Deszcz',pouring:'Ulewa',sunny:'Słonecznie','clear-night':'Pogodna noc',snowy:'Śnieg',fog:'Mgła',windy:'Wietrznie',docked:'W stacji',cleaning:'Sprząta',returning:'Wraca',active:'Aktywne',finished:'Zakończone',standby:'Czuwanie',online:'Online',offline:'Offline',excellent:'Doskonała',good:'Dobra',moderate:'Umiarkowana',fair:'Umiarkowana',poor:'Słaba',very_poor:'Bardzo słaba',finish:'Zakończony',failed:'Błąd',running:'Pracuje',printing:'Drukuje',prepare:'Przygotowanie',pause:'Pauza',ready:'Gotowe',error:'Błąd',opening:'Otwiera się',closing:'Zamyka się',locking:'Zamykanie',unlocking:'Otwieranie',jammed:'Zacięty',recording:'Nagrywa',streaming:'Na żywo'};
+const stateLabels = {unavailable:'Niedostępne',unknown:'Nieznany stan',on:'Wł.',off:'Wył.',heat:'Grzanie',cool:'Chłodzenie',heat_cool:'Grzanie i chłodzenie',auto:'Auto',idle:'Bezczynne',heating:'Grzeje',cooling:'Chłodzi',dry:'Osuszanie',fan_only:'Nawiew',open:'Otwarte',closed:'Zamknięte',locked:'Zamknięty',unlocked:'Odblokowany',disarmed:'Rozbrojony',armed_home:'Uzbrojony w domu',armed_away:'Uzbrojony poza domem',armed_night:'Tryb nocny',triggered:'Alarm',playing:'Odtwarzanie',paused:'Wstrzymane',home:'W domu',not_home:'Poza domem',cloudy:'Pochmurno',partlycloudy:'Częściowe zachmurzenie',rainy:'Deszcz',pouring:'Ulewa',sunny:'Słonecznie','clear-night':'Pogodna noc',snowy:'Śnieg',fog:'Mgła',windy:'Wietrznie',docked:'W stacji',cleaning:'Sprząta',mowing:'Kosi',returning:'Wraca',active:'Aktywne',finished:'Zakończone',standby:'Czuwanie',online:'Online',offline:'Offline',excellent:'Doskonała',good:'Dobra',moderate:'Umiarkowana',fair:'Umiarkowana',poor:'Słaba',very_poor:'Bardzo słaba',finish:'Zakończony',failed:'Błąd',running:'Pracuje',printing:'Drukuje',prepare:'Przygotowanie',pause:'Pauza',ready:'Gotowe',error:'Błąd',opening:'Otwiera się',closing:'Zamyka się',locking:'Zamykanie',unlocking:'Otwieranie',jammed:'Zacięty',recording:'Nagrywa',streaming:'Na żywo'};
 const alarmShort = {disarmed:'Rozbrojony',armed_home:'W domu',armed_away:'Poza domem',armed_night:'Noc',armed_vacation:'Urlop',armed_custom_bypass:'Uzbrojony',arming:'Uzbrajanie',pending:'Oczekuje',triggered:'Alarm!'};
 // kilka central albo sekcji alarmu (np. Jablotron: dom, garaż, obwód): wspólny stan do dużego napisu.
 // Alarm w którejkolwiek wygrywa, potem odliczanie i uzbrajanie; różne stany = „partial” (część uzbrojona).
@@ -5064,7 +5065,7 @@ const vacuumStatusLabels = new Map([
   ['charging','Ładowanie'], ['cleaning',stateLabels.cleaning], ['returning',stateLabels.returning],
   ['error',stateLabels.error], ['docked',stateLabels.docked], ['idle',stateLabels.idle], ['paused',stateLabels.paused],
 ]);
-const deviceGlyph = {ventilation:'fan',valve:'water',washer:'washer',dryer:'dryer',dishwasher:'dishwasher',coffee:'coffeemaker',oven:'fire',vacuum:'vacuum',purifier:'fan',printer:'device',pet_feeder:'device',litter_box:'device'};
+const deviceGlyph = {ventilation:'fan',valve:'water',washer:'washer',dryer:'dryer',dishwasher:'dishwasher',coffee:'coffeemaker',oven:'fire',vacuum:'vacuum',mower:'mower',purifier:'fan',printer:'device',pet_feeder:'device',litter_box:'device'};
 const deviceLabels = {door:'Drzwi',start_time:'Start',duration:'Czas trwania',status:'Stan',stage:'Etap',remaining:'Pozostało',progress:'Postęp',end_time:'Koniec',layer:'Warstwa',total_layers:'Warstw',task:'Zadanie',nozzle:'Dysza',nozzle_target:'Dysza · cel',bed:'Stół',bed_target:'Stół · cel',pm25:'PM2.5',filter:'Filtr',portions:'Porcje',visits:'Wizyty dziś',weight:'Waga kota',uses:'Użycia',last:'Ostatnia porcja',battery:'Bateria',bin_full:'Pojemnik',water_full:'Zbiornik wody',program:'Program',temperature:'Temperatura',entity:'Urządzenie'};
 const deviceActions = {clean:'Czyszczenie',feed:'Nakarm',pause:'Wstrzymaj',resume:'Wznów',stop:'Zatrzymaj',power:'Zasilanie',light:'Światło'};
 const HEADER_MODES = ['auto','full','compact','hidden'];
@@ -8470,6 +8471,12 @@ class AuraDomu extends HTMLElement {
       if (!list.length) return null;
       return {title:this.labelFor(sel),value:list.includes(sel.state) ? sel.state : '',options:[...(list.includes(sel.state) ? [] : [['',T('Wybierz')]]),...list.map(o=>[o,this.programLabel(sel,o)])]};
     }
+    if (kind === 'effect') {
+      const light = this.row(id), list = this.lightEffects(light);
+      if (!list.length || this.readOnly(id)) return null;
+      const now = list.includes(light.attrs.effect) ? light.attrs.effect : '';
+      return {title:T('Efekt'),value:now,back:`[data-pick=effect][data-id="${id}"]`,options:[...(now ? [] : [['',T('Wybierz')]]),...list.map(e=>[e,this.effectLabel(light,e)])]};
+    }
     if (kind === 'lang') {
       const installed = LANGUAGE_CATALOG?.filter(entry=>entry.code === this.lang || languageInstalled(entry)).map(entry=>entry.code) || langCodes();
       const pref = this.langPref();
@@ -8771,6 +8778,7 @@ class AuraDomu extends HTMLElement {
       const domain = pick.id.split('.')[0];
       if (['select','input_select'].includes(domain)) void this.call(pick.id,domain,'select_option',{entity_id:pick.id,option:val},'Nie udało się zmienić trybu.');
     }
+    if (pick.kind === 'effect' && val) void this.lightColor(pick.id,{effect:val},'Nie udało się zmienić efektu.');
     if (pick.kind === 'room') this.editEntity(pick.id,o=>{ if (val) o.room = val; else delete o.room; },true);
     if (pick.kind === 'media') {
       const sharedVisibility = this.sharedArea('entities') || this.activeSharedDraft()?.base?.enabled && this.activeSharedDraft().base.sections.entities;
@@ -11131,6 +11139,7 @@ class AuraDomu extends HTMLElement {
         }
         else if (row.domain === 'media_player') { if (!camDevs.has(registry[row.id]?.device_id)) cfg.media.push(item); }
         else if (row.domain === 'vacuum') (cfg.devices ||= []).push({type:'vacuum',name:item.name,entity:row.id});
+        else if (row.domain === 'lawn_mower') (cfg.devices ||= []).push({type:'mower',name:item.name,entity:row.id});
         // zawory (nawadnianie, zawór wody lub gazu): kafelek urządzenia z otwórz/zamknij na dwa stuknięcia
         else if (row.domain === 'valve') (cfg.devices ||= []).push({type:'valve',name:item.name,entity:row.id});
         else if (row.domain === 'cover') {
@@ -11290,7 +11299,7 @@ class AuraDomu extends HTMLElement {
     this.readingSettingsSensors?.add(id);
     return this.getModel().byId.get(id);
   }
-  canControl(row) { return Boolean(row) && ['light','switch','fan','input_boolean','cover','climate','media_player','lock','vacuum','humidifier','water_heater','valve','siren','button','input_button','scene','script','number','select','input_select'].includes(row.domain); }
+  canControl(row) { return Boolean(row) && ['light','switch','fan','input_boolean','cover','climate','media_player','lock','vacuum','lawn_mower','humidifier','water_heater','valve','siren','button','input_button','scene','script','number','select','input_select'].includes(row.domain); }
   securityKind(row) { return Boolean(row) && (['lock','alarm_control_panel','camera'].includes(row.domain) || row.domain === 'binary_sensor' && (securityClasses.has(row.attrs.device_class) || openingClasses.has(row.attrs.device_class))); }
   uiPrefs() { const u = this.prefs().ui; return isObj(u) ? u : {}; }
   // saves own tabs; settings from the bundle45 test build (ui.own_tabs) are written out to `own` once and removed,
@@ -11418,6 +11427,20 @@ class AuraDomu extends HTMLElement {
     }
     return out;
   }
+  // efekty światła (effect_list), np. świeca albo tęcza; tylko gdy encja zgłasza obsługę efektów (supported_features: 4)
+  lightEffects(row) {
+    const sf = Number(row?.attrs.supported_features), list = row?.domain === 'light' && row.state === 'on' && Array.isArray(row.attrs.effect_list) ? row.attrs.effect_list : [];
+    return Number.isFinite(sf) && !(sf & 4) ? [] : [...new Set(list.filter(e=>typeof e === 'string' && e))];
+  }
+  effectLabel(row,effect) {
+    if (effect === 'off') return T('Wył.');
+    const st = this._hass?.states?.[row.id];
+    try { const t = typeof this._hass?.formatEntityAttributeValue === 'function' && st ? this._hass.formatEntityAttributeValue(st,'effect',effect) : ''; if (typeof t === 'string' && t.trim() && t !== effect) return t; } catch {}
+    return cap(this.displayText(effect).replace(/_/g,' '));
+  }
+  lightEffectHTML(row) {
+    return this.lightEffects(row).length ? `<div class="pop-dim pop-effect"><span aria-hidden="true">${escapeHTML(T('Efekt'))}</span>${this.pickButton('effect','effect-pick',row.id)}</div>` : '';
+  }
   // #416: sceny w oknie światła: z tego samego pokoju (tak przypisuje je Hue) albo takie, które zawierają to światło.
   // Scena jeszcze nieużyta ma stan „unknown”, ale działa, więc odpada tylko „unavailable”
   lightScenes(row) {
@@ -11462,10 +11485,10 @@ class AuraDomu extends HTMLElement {
     const more = list.length > LIGHT_SCENES_MAX, all = this.lightScenesAll === key, shown = more && !all ? list.slice(0,LIGHT_SCENES_MAX) : list;
     return `<div class="light-scenes" role="group" aria-label="${escapeHTML(T('Sceny'))}"><span aria-hidden="true">${escapeHTML(T('Sceny'))}</span>${shown.map(s=>`<button class="mini" data-act="scene" data-id="${escapeHTML(s.id)}"${this.pending.has(s.id) ? ' disabled' : ''}>${icon(s.glyph)}${escapeHTML(s.name)}</button>`).join('')}${more ? `<button class="mini" data-act="light-scenes-all" data-id="${escapeHTML(key)}" aria-expanded="${all}">${escapeHTML(all ? T('Pokaż mniej') : T('Pokaż wszystkie ({n})',{n:list.length}))}</button>` : ''}</div>`;
   }
-  async lightColor(id,data) {
+  async lightColor(id,data,error = 'Nie udało się zmienić koloru.') {
     const row = this.row(id);
     if (!row || row.domain !== 'light' || this.readOnly(id)) return;
-    await this.call(id,'light','turn_on',{entity_id:id,...data},'Nie udało się zmienić koloru.');
+    await this.call(id,'light','turn_on',{entity_id:id,...data},error);
   }
   coverPresets(id) { const o = this.prefs().entities[id]; return isObj(o) && Array.isArray(o.presets) ? [...o.presets].sort((a,b)=>a - b) : COVER_PRESETS; }
   // group commands skip view-only devices: call() refuses the whole list when one of them is on it
@@ -14759,7 +14782,7 @@ class AuraDomu extends HTMLElement {
     // szybkie poziomy także przy zgaszonym świetle: stuknięcie zapala je od razu z tą jasnością
     if (d === 'light' && on) controls += this.lightLevelsHTML(row);
     // #376: barwa bieli i kolor tylko dla świateł, które je obsługują (supported_color_modes), i tylko gdy świeci
-    if (d === 'light' && on && isOn && !this.readOnly(row.id)) controls += this.lightColorHTML(row);
+    if (d === 'light' && on && isOn && !this.readOnly(row.id)) controls += this.lightColorHTML(row) + this.lightEffectHTML(row);
     // #416: sceny także przy zgaszonym świetle, bo scena je zapala
     if (d === 'light' && on && !this.readOnly(row.id)) controls += this.lightScenesHTML(row);
     if (run && on) controls = `<div class="pop-lock-btns"><button class="mini" data-act="scene" data-id="${id}" ${this.pending.has(row.id) ? 'disabled' : ''}>${icon('play')}${escapeHTML(T(d === 'scene' ? 'Włącz' : 'Uruchom'))}</button></div>`;
@@ -15519,13 +15542,15 @@ class AuraDomu extends HTMLElement {
   }
 
   // odkurzacz: stan, bateria, moc ssania; Sprzątaj / Wstrzymaj / Do stacji (usługi vacuum.*)
+  // kosiarka (lawn_mower.*) ma tę samą kartę: Koś / Wstrzymaj / Do stacji, inne nazwy usług i bity supported_features
   vacuumCard(device) {
     const row = this.row(device.entity);
     if (!row) return '';
     const a = row.attrs, id = escapeHTML(row.id), on = available(row);
     const bat = this.row(device.battery);
     const level = bat && available(bat) ? this.stateText(bat) : a.battery_level != null ? `${format(a.battery_level)}%` : null;
-    const busy = ['cleaning','returning'].includes(row.state);
+    const mower = row.domain === 'lawn_mower', working = mower ? 'mowing' : 'cleaning';
+    const busy = [working,'returning'].includes(row.state);
     const status = a.status ? String(a.status) : '';
     const statusLabel = vacuumStatusLabels.get(status.trim().toLowerCase());
     const bin = this.row(device.bin_full);
@@ -15544,9 +15569,10 @@ class AuraDomu extends HTMLElement {
     ].filter(Boolean).map(([k,v])=>`<div><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`).join('');
     const sf = Number(a.supported_features), can = bit => !Number.isFinite(sf) || (sf & bit) > 0;
     const cmd = (svc,label,glyph,ok = true) => `<button class="mini" data-act="vacuum" data-cmd="${svc}" data-id="${id}" ${!on || !ok || this.pending.has(`${row.id}:${svc}`) ? 'disabled' : ''}>${icon(glyph)}${escapeHTML(T(label))}</button>`;
-    const actions = (row.state === 'cleaning' ? (can(4) ? cmd('pause','Wstrzymaj','power') : '') : can(8192) ? cmd('start','Sprzątaj','arrow') : '')
-      + (can(16) ? cmd('return_to_base','Do stacji','home',row.state !== 'docked' && row.state !== 'returning') : '');
-    return `<article class="tile${busy ? ' active' : ''}"><span class="label">${icon('vacuum')}${escapeHTML(row.alias ? this.displayText(row.alias) : device.name ? this.displayText(device.name) : this.labelFor(row))}</span>
+    const [start,pause,dock] = mower ? [[1,'start_mowing','Koś'],[2,'pause'],[4,'dock']] : [[8192,'start','Sprzątaj'],[4,'pause'],[16,'return_to_base']];
+    const actions = (row.state === working ? (can(pause[0]) ? cmd(pause[1],'Wstrzymaj','power') : '') : can(start[0]) ? cmd(start[1],start[2],'arrow') : '')
+      + (can(dock[0]) ? cmd(dock[1],'Do stacji','home',row.state !== 'docked' && row.state !== 'returning') : '');
+    return `<article class="tile${busy ? ' active' : ''}"><span class="label">${icon(deviceGlyph[mower ? 'mower' : 'vacuum'])}${escapeHTML(row.alias ? this.displayText(row.alias) : device.name ? this.displayText(device.name) : this.labelFor(row))}</span>
       <div class="card-body"><span class="big-value">${escapeHTML(this.stateText(row))}</span>${binWarning}${rows ? `<div class="device-rows">${rows}</div>` : ''}${actions ? `<div class="device-actions">${actions}</div>` : ''}</div></article>`;
   }
 
@@ -15635,7 +15661,8 @@ class AuraDomu extends HTMLElement {
     return this.deviceCard(device,{detail:true});
   }
   deviceCard(device,{editing = false,preview = false,detail = false} = {}) {
-    if (device.type === 'vacuum') return this.vacuumCard(device);
+    // kosiarka bez encji lawn_mower (np. integracja wyłączona na zimę) zostaje zwykłą kartą ze `status`
+    if (device.type === 'vacuum' || device.type === 'mower' && this.row(device.entity)?.domain === 'lawn_mower') return this.vacuumCard(device);
     if (device.type === 'ventilation') return this.ventilationCard(device);
     const status = this.row(device.status) || this.row(device.entity);
     const main = this.row(device.entity);
@@ -15687,12 +15714,17 @@ class AuraDomu extends HTMLElement {
     const actions = [
       ...(main && powerDomains.has(main.domain) ? [{key:'entity',row:main,name:T('Zasilanie')}] : []),
       ...Object.entries(device).filter(([key,value])=>deviceActions[key] && typeof value === 'string' && !(appliance && ['stop','pause','resume'].includes(key) && !busy)).map(([key,id])=>({key,row:this.row(id),name:T(deviceActions[key])})),
-      ...listOf(device.switches).map(item=>({key:'switch',row:this.row(item.entity),name:item.name})),
+      ...listOf(device.switches).map(item=>{ const row = this.row(item.entity); return {key:'switch',row,name:item.name || this.labelFor(row)}; }),
     ].filter(a=>a.row).map(({key,row,name})=>{
       if (appliance && (viewOnly || this.readOnly(row.id))) return '';
       const id = escapeHTML(row.id), sure = appliance && key === 'stop';
       if (row.domain === 'button') return `<button class="mini${sure && this.lockArm === `confirm:${row.id}` ? ' arm' : ''}" data-act="press" data-id="${id}"${sure ? this.confirmAttrs(row.id) : ''} ${!available(row) || this.pending.has(row.id) ? 'disabled' : ''}>${icon('arrow')}${escapeHTML(sure ? this.confirmLabel(row.id,this.displayText(name)) : this.displayText(name))}</button>`;
       if (powerDomains.has(row.domain)) return `<button class="mini" data-act="toggle" data-id="${id}" aria-pressed="${row.state === 'on'}" ${!['on','off'].includes(row.state) || this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}${escapeHTML(this.displayText(name))}</button>`;
+      // scena, skrypt i przycisk pomocniczy: jedno uruchomienie; o drugie stuknięcie pyta samo „scene”, gdy encja ma potwierdzenie
+      if (['scene','script','input_button'].includes(row.domain) && !this.readOnly(row.id)) {
+        const ask = this.actionConfirm(row.id);
+        return `<button class="mini${ask && this.lockArm === `confirm:${row.id}` ? ' arm' : ''}" data-act="scene" data-id="${id}" ${!available(row) || this.pending.has(row.id) ? 'disabled' : ''}>${icon('play')}${escapeHTML(ask ? this.confirmLabel(row.id,this.displayText(name)) : this.displayText(name))}</button>`;
+      }
       return '';
     }).join('') + (valve ? this.valveButton(valve) : '') + (main && !appliance ? `<button class="mini" data-act="details" data-ha="1" data-id="${escapeHTML(main.id)}">${icon('more')}${escapeHTML(T('Więcej'))}</button>` : '');
     const glyph = device[VIRTUAL_DEVICE] ? device.icon : deviceGlyph[device.type] || (main?.domain === 'humidifier' ? 'water' : 'device');
@@ -24113,7 +24145,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'lock') void this.lockCmd(id,button.dataset.cmd);
     if (act === 'gate-open' && this.armTap(`${id}:open`)) void this.call(`${id}:open_cover`,'cover','open_cover',{entity_id:id},'Brama nie przyjęła polecenia.');
     if (act === 'hrv-speed' && ['increase_speed','decrease_speed'].includes(button.dataset.cmd)) void this.call(`${id}:${button.dataset.cmd}`,'fan',button.dataset.cmd,{entity_id:id},'Rekuperator nie przyjął polecenia.');
-    if (act === 'vacuum') void this.call(`${id}:${button.dataset.cmd}`,'vacuum',button.dataset.cmd,{entity_id:id},'Odkurzacz nie przyjął polecenia.');
+    if (act === 'vacuum') { const mower = id.startsWith('lawn_mower.'); void this.call(`${id}:${button.dataset.cmd}`,mower ? 'lawn_mower' : 'vacuum',button.dataset.cmd,{entity_id:id},mower ? 'Kosiarka nie przyjęła polecenia.' : 'Odkurzacz nie przyjął polecenia.'); }
     if (act === 'media-shortcut') void this.mediaCmd(id,button.dataset.cmd);
     if (act === 'media') void this.call(`${id}:${button.dataset.cmd}`,'media_player',button.dataset.cmd,{entity_id:id},'Odtwarzacz nie przyjął polecenia.');
     if (act === 'select') void this.call(id,'select','select_option',{entity_id:id,option:button.dataset.option},'Nie udało się zmienić trybu.');
