@@ -64,7 +64,8 @@ test('volume: a newer choice takes over and is not lost, a slow player gets fewe
   assert.ok(Math.max(...sent.map(x => x[1])) < .6, 'the first target was given up');
   const slow = setup({}, 500);
   await slow.c.playerVolume(id, 'volume_set', 60);
-  assert.ok(slow.sent.length <= 3); assert.equal(slow.sent.at(-1)[1], .6);
+  // one step takes at least 900 ms here (500 for the answer, 400 of pause), so 3 or 4 fit, by the timers of the computer; a quick player gets 6 or 7
+  assert.ok(slow.sent.length <= 4, String(slow.sent)); assert.equal(slow.sent.at(-1)[1], .6);
 });
 
 test('volume: a refused command stops the steps', async () => {
