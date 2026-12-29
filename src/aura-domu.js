@@ -3869,6 +3869,8 @@ const batteryLabels = new Set([EN,...(typeof LANGUAGE_BATTERY_LABELS === 'undefi
 // Przycisk, input_button i scena trzymają w stanie czas ostatniego użycia: `unknown` znaczy tylko „jeszcze nie użyty”
 // i dalej działa (https://www.home-assistant.io/integrations/button/). Dla reszty `unknown` jak `unavailable`
 const TIMESTAMP_STATE = new Set(['button','input_button','scene']);
+// a reading as a number; an empty state is no reading, not 0
+const numberOf = row => available(row) && String(row.state).trim() !== '' && Number.isFinite(Number(row.state)) ? Number(row.state) : null;
 const available = row => Boolean(row) && row.state !== 'unavailable' && (row.state !== 'unknown' || TIMESTAMP_STATE.has(row.domain ?? String(row.id).split('.')[0]));
 const securityReading = (row, closed, opened) => !row || row.state === 'unavailable' ? 'unavailable'
   : row.state === closed ? 'closed' : opened.includes(row.state) ? 'open' : 'unknown';
@@ -16329,8 +16331,8 @@ class AuraDomu extends HTMLElement {
   }
   watts(id) {
     const row = this.row(id), unit = fold(row?.attrs.unit_of_measurement || 'W');
-    if (!available(row) || !(unit in POWER_UNIT) || !Number.isFinite(Number(row.state))) return null;
-    return Number(row.state) * POWER_UNIT[unit];
+    const value = numberOf(row);
+    return value == null || !(unit in POWER_UNIT) ? null : value * POWER_UNIT[unit];
   }
   powerOf(p) {
     if (!p) return undefined;
@@ -16600,7 +16602,7 @@ class AuraDomu extends HTMLElement {
     if (this.evVal(ev.plugged_in)?.state === 'off') plugged = false;
     if (plugged === false) charging = false;
     else if (charging == null && power != null) charging = power > 50 ? true : power === 0 ? false : null;
-    return {name:ev.name,card:Boolean(ev.card) && ev.soc != null || Boolean(ev.statsOnly),charger:Boolean(ev.charger),soc:available(soc) && Number.isFinite(Number(soc.state)) ? Number(soc.state) : null,power,
+    return {name:ev.name,card:Boolean(ev.card) && ev.soc != null || Boolean(ev.statsOnly),charger:Boolean(ev.charger),soc:numberOf(soc),power,
       range:available(range) && Number.isFinite(Number(range.state)) ? format(range.state,range.attrs.unit_of_measurement || '') : null,charging,plugged};
   }
 
@@ -16635,7 +16637,7 @@ class AuraDomu extends HTMLElement {
     const once = list => { const seen = new Set(); return list.filter(({power:p})=>{ if (p?.skip) return false; const k = p?.from ? `${p.from}|${p.to}` : p?.rate; if (!k) return true; if (seen.has(k)) return false; seen.add(k); return true; }); };
     const solarSources = once(this.countedSolar(src));
     const solarAll = solarSources.map(x=>this.powerOf(x.power)), solar = total(solarAll);
-    const batteries = src.battery.map(b=>{ const soc = this.row(b.soc); return {skip:Boolean(b.power?.skip),power:this.powerOf(b.power),soc:available(soc) && Number.isFinite(Number(soc.state)) ? Number(soc.state) : null,capacity:b.capacity ?? (Number(this.row(b.capEntity)?.state) > 0 ? Number(this.row(b.capEntity).state) : null),name:soc ? this.labelFor(soc) : ''}; });
+    const batteries = src.battery.map(b=>{ const soc = this.row(b.soc); return {skip:Boolean(b.power?.skip),power:this.powerOf(b.power),soc:numberOf(soc),capacity:b.capacity ?? (Number(this.row(b.capEntity)?.state) > 0 ? Number(this.row(b.capEntity).state) : null),name:soc ? this.labelFor(soc) : ''}; });
     const battery = total(once(src.battery).map(b=>this.powerOf(b.power)));
     // Bilans z kilku liczników, które mierzą w innej chwili: mały minus (do 100 W albo 10% największego przepływu) to różnica
     // pomiaru, a dom nie oddaje prądu, więc 0. Większy minus zostaje, bo zwykle znaczy odwrócony kierunek czujnika
@@ -20427,10 +20429,11 @@ class AuraDomu extends HTMLElement {
     return [['auto','Auto','clock'],['comfort','Komfort','sun'],['eco','Eco','moon'],['boost','Boost','fire']].filter(([k])=>k !== 'auto' || (pr.includes('none') && pr.includes('eco')));
   }
   heatCurrent() {
+    const settable = rows => { const free = this.commandable(rows); return free.length ? free : rows; };
     const p = this.heatCfg(), M = this.heatModesCfg(), n = this.row(p.source);
     const near = (a,b) => Math.abs(Number(a) - Number(b)) < .05;
     if (this.heatSystem() === 'rooms') {
-      const rows = this.heatRooms().map(r=>this.row(r.climate)).filter(Boolean);
+      const rows = settable(this.heatRooms().map(r=>this.row(r.climate)).filter(Boolean));
       if (!rows.length) return null;
       const eco = row => (row.attrs.preset_modes || []).includes('eco') ? row.attrs.preset_mode === 'eco' : near(row.attrs.temperature,M.eco.rooms);
       if (rows.every(eco)) return 'eco';
@@ -20439,7 +20442,7 @@ class AuraDomu extends HTMLElement {
       return null;
     }
     if (!n) return null;
-    const others = this.heatRooms().filter(r=>r.climate !== p.source).map(r=>this.row(r.climate)).filter(Boolean);
+    const others = settable(this.heatRooms().filter(r=>r.climate !== p.source).map(r=>this.row(r.climate)).filter(Boolean));
     const all = t => others.length && others.every(row=>near(row.attrs.temperature,t));
     const pr = this.heatPresets(p.source);
     const ecoMain = pr.includes('eco') ? n.attrs.preset_mode === 'eco' : near(n.attrs.temperature,M.eco.main);
@@ -20469,7 +20472,9 @@ class AuraDomu extends HTMLElement {
   }
   // jedno stuknięcie przełącza tryb; notka pod przyciskami mówi, co zostało ustawione
   async heatMode(k) {
-    const [text,calls] = this.heatPlan(k);
+    const [text,plan] = this.heatPlan(k), calls = plan.filter(([,data])=>!this.readOnly(data.entity_id));
+    // every thermostat is view only: nothing was set, so no confirmation
+    if (plan.length && !calls.length) { this.toast(T('To urządzenie jest w Aurze tylko do podglądu.')); return; }
     let ok = true;
     for (const [service,data] of calls) ok = await this.call(`heat:${k}`,'climate',service,data,'Termostat nie przyjął zmiany.') && ok;
     if (ok) { this.heatDone = k; this.toast(T('{m} ustawiony',{m:text.split(':')[0]})); }
@@ -21297,7 +21302,7 @@ class AuraDomu extends HTMLElement {
     return `<article class="tile"><span class="label">${icon('thermo')}${T('Tryb ogrzewania')}</span><div class="card-body"><div class="modes">${modes}</div>${step}<p class="note-line">${escapeHTML(note)}</p></div></article>`;
   }
   // wspólna nastawa wszystkich termostatów: średnia obecnych nastaw, zaokrąglona do 0,5°
-  heatAllIds() { return [...new Set(this.heatRooms().map(r=>r.climate).filter(id=>available(this.row(id))))]; }
+  heatAllIds() { return [...new Set(this.heatRooms().map(r=>r.climate).filter(id=>available(this.row(id)) && !this.readOnly(id)))]; }
   heatAllNow() {
     const t = this.heatAllIds().map(id=>this.row(id)).filter(row=>row.state !== 'off').map(row=>Number(row.attrs.temperature)).filter(Number.isFinite);
     return t.length ? Math.round(t.reduce((a,b)=>a + b,0) / t.length * 2) / 2 : null;

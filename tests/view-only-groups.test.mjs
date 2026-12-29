@@ -87,3 +87,51 @@ test('header motion: a picture that failed to load is tried again, with a limit'
   d.liveHTML('media', ['play']);
   assert.match(d.liveHTML('media', ['play']), /scene-live/);
 });
+
+const warm = viewOnly => {
+  const climate = id => ({id, name:id, state:'heat', area:'living', attrs:{temperature:20, current_temperature:19, min_temp:5, max_temp:30, supported_features:1, hvac_modes:['heat', 'off']}});
+  const card = cardWith(makeHass({language:'en', areas:[{id:'living', name:'Living room'}], entities:[climate('climate.a'), climate('climate.b')]})), sent = [], toasts = [];
+  card._hass.callService = async (domain, service, data) => { sent.push([data.entity_id, data.temperature]); };
+  card.toast = text => toasts.push(text); card.queue = () => {};
+  card.readOnly = id => viewOnly.includes(id);
+  card.heatRooms = () => [{climate:'climate.a', name:'A'}, {climate:'climate.b', name:'B'}];
+  card.heatSystem = () => 'rooms';
+  return {card, sent, toasts};
+};
+
+test('heating: "All rooms" and the modes set the other thermostats and confirm it', async () => {
+  const {card, sent, toasts} = warm(['climate.b']);
+  card.heatAllT = 21.5;
+  await card.heatAllApply();
+  await card.heatMode('comfort');
+  assert.deepEqual(sent.map(([id]) => id), ['climate.a', 'climate.a']);
+  assert.equal(sent[0][1], 21.5);
+  assert.equal(card.heatDone, 'comfort');
+  assert.equal(toasts.length, 2);
+  assert.ok(toasts.every(text => !/view/i.test(text)), toasts.join());
+});
+
+test('heating: nothing is confirmed when every thermostat is view only', async () => {
+  const {card, sent, toasts} = warm(['climate.a', 'climate.b']);
+  assert.equal(card.heatAllNow(), null);
+  await card.heatMode('comfort');
+  assert.deepEqual([sent.length, card.heatDone, toasts.length], [0, undefined, 1]);
+});
+
+test('heating: the lit mode follows the thermostats that Aura can set', () => {
+  const {card} = warm(['climate.b']), comfort = card.heatModesCfg().comfort.rooms;
+  card._hass.states['climate.a'].attributes.temperature = comfort;
+  card._hass.states['climate.b'].attributes.temperature = comfort - 6;
+  card.invalidate();
+  assert.equal(card.heatCurrent(), 'comfort');
+  card.readOnly = () => false;
+  assert.equal(card.heatCurrent(), null);
+});
+
+test('energy: an empty state is no reading, not 0', () => {
+  const watts = state => cardWith(makeHass({entities:[{id:'sensor.p', state, attrs:{unit_of_measurement:'kW', device_class:'power'}}]})).watts('sensor.p');
+  assert.deepEqual(['', ' ', 'unavailable', 'abc', '0', '-1.5'].map(watts), [null, null, null, null, 0, -1500]);
+  const soc = state => cardWith(makeHass({entities:[{id:'sensor.soc', state, attrs:{unit_of_measurement:'%', device_class:'battery'}}, {id:'sensor.bat', state:'100', attrs:{unit_of_measurement:'W', device_class:'power'}}]}),
+    {energy_page:{battery_power:'sensor.bat', battery_soc:'sensor.soc'}}).energyNow().batteries[0].soc;
+  assert.deepEqual(['', '55'].map(soc), [null, 55]);
+});
