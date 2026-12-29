@@ -8080,8 +8080,11 @@ class AuraDomu extends HTMLElement {
     else if (!this.keepForm(container,value)) container.innerHTML = value;
     if (listTop) { const list = container.querySelector?.('.todo-scroll'); if (list && list.dataset.list === oldList.dataset.list) list.scrollTop = listTop; }
     let restored = null;
-    if (key) restored = [...container.querySelectorAll('[data-id]')].find(el => el.dataset.id === key && el.dataset.act === focus.dataset.act && el.dataset.step === focus.dataset.step && el.dataset.ring === focus.dataset.ring && el.dataset.tilt === focus.dataset.tilt);
-    else if (act) restored = [...container.querySelectorAll('[data-act]')].find(el => el.dataset.act === act && el.dataset.val === val && el.dataset.mode === focus.dataset.mode && el.dataset.tab === focus.dataset.tab);
+    // #476: one device has several buttons with the same data-act (Open, Stop, Close), so the command tells them apart.
+    // Buttons whose command or value follows the state of the device (on/off, next fan speed) carry a fixed data-focus instead
+    if (key) restored = [...container.querySelectorAll('[data-id]')].find(el => el.dataset.id === key && el.dataset.act === focus.dataset.act && el.dataset.step === focus.dataset.step && el.dataset.ring === focus.dataset.ring && el.dataset.tilt === focus.dataset.tilt
+      && (focus.dataset.focus ? el.dataset.focus === focus.dataset.focus : !el.dataset.focus && el.dataset.cmd === focus.dataset.cmd && el.dataset.val === focus.dataset.val && el.dataset.mode === focus.dataset.mode));
+    else if (act) restored = [...container.querySelectorAll('[data-act]')].find(el => el.dataset.act === act && el.dataset.val === val && el.dataset.cmd === focus.dataset.cmd && el.dataset.mode === focus.dataset.mode && el.dataset.tab === focus.dataset.tab);
     else if (hoursFocused) restored = container.querySelector('.hours');
     else if (chart) restored = [...container.querySelectorAll('[data-chart]')].find(el => el.dataset.chart === chart)?.querySelector('svg[tabindex]');
     if (restored?.disabled && typeof act === 'string' && act.startsWith('tab-tile-')) restored = restored.closest('.tile-edit-bar')?.querySelector('button:not([disabled])') || null;
@@ -8941,17 +8944,17 @@ class AuraDomu extends HTMLElement {
   mediaCard(m,pins,{editing = this.tabEdit === 'media',manage = true} = {}) {
     const row = m.row, id = escapeHTML(row.id), sf = Number(row.attrs.supported_features) || 0, has = bit=>(sf & bit) > 0, on = this.mediaOn(row), playing = row.state === 'playing';
     const writable = this.mediaWritable(row), audio = this.mediaStepTarget(row), vol = audio ? this.mediaVol(audio) : null;
-    const b = (cmd,label,glyph) => `<button class="round" data-act="media-shortcut" data-cmd="${cmd}" data-id="${id}" aria-label="${escapeHTML(T(label))}" ${this.pending.has(`${row.id}:${cmd}`) || !available(row) ? 'disabled' : ''}>${icon(glyph)}</button>`;
+    const b = (cmd,label,glyph,keep) => `<button class="round" data-act="media-shortcut" data-cmd="${cmd}" data-id="${id}"${keep ? ` data-focus="${keep}"` : ''} aria-label="${escapeHTML(T(label))}" ${this.pending.has(`${row.id}:${cmd}`) || !available(row) ? 'disabled' : ''}>${icon(glyph)}</button>`;
     const pinned = pins.includes(row.id), name = escapeHTML(this.labelFor(row));
     const command = on ? this.mediaPlayback(row) : '';
     const playback = writable && on ? [
       has(MF.prev) && b('media_previous_track','Poprzedni','prev'),
-      command && b(command,playing ? 'Wstrzymaj' : 'Graj',playing ? 'pause' : 'play'),
+      command && b(command,playing ? 'Wstrzymaj' : 'Graj',playing ? 'pause' : 'play','play'),
       has(MF.next) && b('media_next_track','Następny','next')
     ].filter(Boolean).join('') : '';
     const volume = audio ?
       `${b('volume_down','Ciszej','minus')}${vol != null ? `<span class="media-vol">${vol}%</span>` : ''}${b('volume_up','Głośniej','plus')}` : '';
-    const power = writable && has(on ? MF.off : MF.on) ? b(on ? 'turn_off' : 'turn_on',on ? 'Wyłącz' : 'Włącz','power') : '';
+    const power = writable && has(on ? MF.off : MF.on) ? b(on ? 'turn_off' : 'turn_on',on ? 'Wyłącz' : 'Włącz','power','power') : '';
     const controls = `${playback ? `<div class="media-ctl-group">${playback}</div>` : ''}${volume || power ? `<div class="media-ctl-group">${volume}${power}</div>` : ''}`;
     const pinLabel = escapeHTML(T(pinned ? 'Przypięte' : 'Przypnij do Domu'));
     const title = editing ? `<span class="entity-name">${name}</span>`
@@ -15516,7 +15519,7 @@ class AuraDomu extends HTMLElement {
     const work = (a.hvac_modes || []).filter(m=>m !== 'off'), back = this.acLast[row.id] && work.includes(this.acLast[row.id]) ? this.acLast[row.id] : work.find(m=>m === 'cool') || work[0];
     const canPower = (a.hvac_modes || []).includes('off') || has(128) && has(256) && sf;
     const pw = off ? (sf && has(256) ? ['turn_on','',''] : ['set_hvac_mode','hvac_mode',back]) : (sf && has(128) ? ['turn_off','',''] : ['set_hvac_mode','hvac_mode','off']);
-    return canPower && (pw[0] !== 'set_hvac_mode' || pw[2]) ? `<button class="toggle" data-act="ac" data-cmd="${pw[0]}"${pw[1] ? ` data-field="${pw[1]}" data-val="${escapeHTML(pw[2])}"` : ''} data-id="${id}" aria-pressed="${!off}" aria-label="${escapeHTML(T('Zasilanie'))}" ${dis(pw[0])}>${icon('power')}</button>` : '';
+    return canPower && (pw[0] !== 'set_hvac_mode' || pw[2]) ? `<button class="toggle" data-act="ac" data-cmd="${pw[0]}"${pw[1] ? ` data-field="${pw[1]}" data-val="${escapeHTML(pw[2])}"` : ''} data-id="${id}" data-focus="power" aria-pressed="${!off}" aria-label="${escapeHTML(T('Zasilanie'))}" ${dis(pw[0])}>${icon('power')}</button>` : '';
   }
   // klimatyzacja: przyciski powstają z tego, co HA podaje dla danej encji (tryby, nawiew, kierunki, presety)
   acControls(row) {
@@ -15531,10 +15534,10 @@ class AuraDomu extends HTMLElement {
       const cur = a[attr], i = list.indexOf(cur);
       if (list.length === 2 && list.every(v=>['on','off'].includes(v))) {
         const next = cur === 'on' ? 'off' : 'on';
-        return `<div class="ac-row"><span>${escapeHTML(T(label))}</span><button class="mini" data-act="ac" data-cmd="${svc}" data-field="${field}" data-val="${next}" data-id="${id}" aria-pressed="${cur === 'on'}" ${dis(svc)}>${escapeHTML(lab(cur))}</button></div>`;
+        return `<div class="ac-row"><span>${escapeHTML(T(label))}</span><button class="mini" data-act="ac" data-cmd="${svc}" data-field="${field}" data-val="${next}" data-id="${id}" data-focus="${field}" aria-pressed="${cur === 'on'}" ${dis(svc)}>${escapeHTML(lab(cur))}</button></div>`;
       }
       const prev = list[(i < 0 ? 0 : i - 1 + list.length) % list.length], nx = list[(i + 1) % list.length];
-      return `<div class="ac-row"><span>${escapeHTML(T(label))}</span><span class="ac-step"><button class="round" data-act="ac" data-cmd="${svc}" data-field="${field}" data-val="${escapeHTML(prev)}" data-id="${id}" aria-label="${escapeHTML(T('Poprzedni'))}" ${dis(svc)}>‹</button><b>${escapeHTML(lab(cur))}</b><button class="round" data-act="ac" data-cmd="${svc}" data-field="${field}" data-val="${escapeHTML(nx)}" data-id="${id}" aria-label="${escapeHTML(T('Następny'))}" ${dis(svc)}>›</button></span></div>`;
+      return `<div class="ac-row"><span>${escapeHTML(T(label))}</span><span class="ac-step"><button class="round" data-act="ac" data-cmd="${svc}" data-field="${field}" data-val="${escapeHTML(prev)}" data-id="${id}" data-focus="${field}-prev" aria-label="${escapeHTML(T('Poprzedni'))}" ${dis(svc)}>‹</button><b>${escapeHTML(lab(cur))}</b><button class="round" data-act="ac" data-cmd="${svc}" data-field="${field}" data-val="${escapeHTML(nx)}" data-id="${id}" data-focus="${field}-next" aria-label="${escapeHTML(T('Następny'))}" ${dis(svc)}>›</button></span></div>`;
     };
     const presets = has(16) && Array.isArray(a.preset_modes) && a.preset_modes.length ? `<div class="ac-row"><span>${escapeHTML(T('Tryb pracy'))}</span><span class="ac-presets">${a.preset_modes.map(pm=>`<button class="mini" data-act="ac" data-cmd="set_preset_mode" data-field="preset_mode" data-val="${escapeHTML(pm)}" data-id="${id}" aria-pressed="${a.preset_mode === pm}" ${dis('set_preset_mode')}>${escapeHTML(lab(pm))}</button>`).join('')}</span></div>` : '';
     return `<div class="ac-panel"><div class="ac-head"><div class="ac-modes">${modes}</div>${power}</div>
@@ -15592,7 +15595,7 @@ class AuraDomu extends HTMLElement {
       }),
     ].filter(Boolean).map(([k,v])=>`<div><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`).join('');
     const sf = Number(a.supported_features), can = bit => !Number.isFinite(sf) || (sf & bit) > 0;
-    const cmd = (svc,label,glyph,ok = true) => `<button class="mini" data-act="vacuum" data-cmd="${svc}" data-id="${id}" ${!on || !ok || this.pending.has(`${row.id}:${svc}`) ? 'disabled' : ''}>${icon(glyph)}${escapeHTML(T(label))}</button>`;
+    const cmd = (svc,label,glyph,ok = true) => `<button class="mini"${svc === dock[1] ? '' : ' data-focus="start"'} data-act="vacuum" data-cmd="${svc}" data-id="${id}" ${!on || !ok || this.pending.has(`${row.id}:${svc}`) ? 'disabled' : ''}>${icon(glyph)}${escapeHTML(T(label))}</button>`;
     const [start,pause,dock] = mower ? [[1,'start_mowing','Koś'],[2,'pause'],[4,'dock']] : [[8192,'start','Sprzątaj'],[4,'pause'],[16,'return_to_base']];
     const actions = (row.state === working ? (can(pause[0]) ? cmd(pause[1],'Wstrzymaj','power') : '') : can(start[0]) ? cmd(start[1],start[2],'arrow') : '')
       + (can(dock[0]) ? cmd(dock[1],'Do stacji','home',row.state !== 'docked' && row.state !== 'returning') : '');
@@ -15779,7 +15782,7 @@ class AuraDomu extends HTMLElement {
     const open = ['open','opening'].includes(row.state), cmd = open ? 'close_valve' : 'open_valve', sf = Number(row.attrs.supported_features);
     // supported_features: 1 = otwórz, 2 = zamknij (bez atrybutu: oba)
     if (Number.isFinite(sf) && sf > 0 && !(sf & (open ? 2 : 1))) return '';
-    return `<button class="mini${this.lockArm === `confirm:${row.id}` ? ' arm' : ''}" data-act="valve" data-cmd="${cmd}" data-id="${escapeHTML(row.id)}"${this.confirmAttrs(row.id)} aria-pressed="${open}" ${!available(row) || this.pending.has(row.id) ? 'disabled' : ''}>${icon('water')}${escapeHTML(this.confirmLabel(row.id,T(open ? 'Zamknij' : 'Otwórz')))}</button>`;
+    return `<button class="mini${this.lockArm === `confirm:${row.id}` ? ' arm' : ''}" data-focus="valve" data-act="valve" data-cmd="${cmd}" data-id="${escapeHTML(row.id)}"${this.confirmAttrs(row.id)} aria-pressed="${open}" ${!available(row) || this.pending.has(row.id) ? 'disabled' : ''}>${icon('water')}${escapeHTML(this.confirmLabel(row.id,T(open ? 'Zamknij' : 'Otwórz')))}</button>`;
   }
   // wybór programu i start (Home Connect: wybór w „wybranym programie”, start = ten sam program w „aktywnym programie”);
   // start tylko przy włączonym na urządzeniu zdalnym starcie (Fernstart), inaczej podpowiedź
