@@ -139,3 +139,15 @@ test('changing a label does not change visibility or a matching YAML rule', () =
   assert.equal(c.binCollections()[0].bins[0].col,'#abcdef');
   assert.equal(c.binCollections()[0].bins[0].icon,'tree');
 });
+
+test('every waste type has its own switch, so no type has to be opened first', () => {
+  const c = setup();
+  toggle(c,'Papier');
+  const html = editor(c), shown = [...html.matchAll(/data-act="bin-kind-visible" data-src="([^"]+)" aria-pressed="(\w+)" aria-label="([^"]+)"/g)];
+  assert.deepEqual(shown.map(m=>[m[1],m[2]]),types.map(t=>[t,String(t !== 'Papier')]));
+  assert.ok(shown.every(m=>m[3].length > m[1].length),'each switch says which type it belongs to');
+  assert.equal(html.match(/class="bin-line" data-off/g).length,1);
+  // a type added by hand is only a name and a colour, there is nothing to hide
+  c.setPrefs(p=>{ p.ui.bin_kinds = {szklo:{word:true}}; });
+  assert.equal([...editor(c).matchAll(/bin-kind-visible/g)].length,types.length);
+});

@@ -76,3 +76,17 @@ test('styl: przyklejone menu nie zmienia rozmiaru zakładek ani ich położenia 
   assert.match(css, /\.aura\[data-nav=top\]\[data-stuck\] \.top\{min-height:54px;margin-left:-14px;margin-right:-14px;padding:4px 14px;/);
   assert.match(css, /\.aura\[data-nav=top\]\[data-stuck\] \.top\{min-height:0;padding:6px 14px\}/);
 });
+
+test('sticky menu: what changed while it was stuck is measured as soon as it lets go', async () => {
+  const {c, attrs} = setup();
+  const fits = [];
+  c.fitHome = () => fits.push(attrs.has('data-stuck'));
+  c.setStuck(true);
+  c.setStuck(false);
+  await new Promise(done => setTimeout(done, 400));
+  assert.deepEqual(fits, [false], 'one measurement, after the menu is back to its size');
+  // stuck again before the menu settled: nothing is measured
+  c.setStuck(true); c.setStuck(false); c.setStuck(true);
+  await new Promise(done => setTimeout(done, 400));
+  assert.equal(fits.length, 1);
+});

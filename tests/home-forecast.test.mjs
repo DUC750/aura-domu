@@ -435,3 +435,34 @@ test('unchanged Home header text stays in place and the clock and date still adv
   assert.notEqual(tracked.get('.clock').text,clock);
   assert.notEqual(tracked.get('.date').text,date);
 });
+
+test('Home: the weather at the top can be hidden in Settings, and it comes back as it was', () => {
+  const hass = makeHass({
+    language: 'en',
+    entities: [{id:'weather.dom', name:'Weather', state:'sunny', attrs:{temperature:20, supported_features:1}}],
+  });
+  const c = cardWith(hass, {}), model = c.getModel();
+  c.queue = () => {};
+  const flag = val => { const btn = {dataset:{act:'ui-flag', key:'home_weather', val}, closest: sel => sel === 'button' ? btn : null}; c.click({target:btn, preventDefault(){}, stopPropagation(){}}); };
+  const look = () => {
+    c.overview(model.rows, []);
+    c.forecast = {daily: daysFromToday(5)};
+    c.snapshot.mood = 'calm';
+    return [Boolean(c.snapshot.weather), c.stageForecastHTML(false).length > 0, /tab-forecast/.test(c.tabEditTools('home', []))];
+  };
+  assert.deepEqual(look(), [true, true, true], 'visible without any choice');
+  let settings = '';
+  c.setHTML = (_, v) => { settings += v; };
+  c.renderSettings([], []);
+  assert.match(settings, /data-key="home_weather" data-val="true" aria-pressed="true"/);
+  assert.match(settings, /Weather at the top of Home/);
+  flag('false');
+  assert.deepEqual(look(), [false, false, false]);
+  assert.ok(c.weatherRow(), 'the Weather tab still has its source');
+  flag('true');
+  assert.deepEqual(look(), [true, true, true]);
+  // a forecast hidden earlier in Customise stays hidden
+  c.editTabTile('home', 'noforecast');
+  if (!c.tabCustom('home').noforecast) { const btn = {dataset:{act:'tab-forecast', val:'home'}, closest: sel => sel === 'button' ? btn : null}; c.click({target:btn, preventDefault(){}, stopPropagation(){}}); }
+  assert.deepEqual(look(), [true, false, true]);
+});

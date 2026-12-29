@@ -1528,7 +1528,8 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .bin-body{fill:var(--bin);fill-opacity:.85;stroke:currentColor}
 .bin-dot{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;flex:none;background:var(--bin);box-shadow:inset 0 -3px 6px #0004,0 0 0 2px color-mix(in srgb,var(--bin) 35%,transparent)}
 .bin-dot svg{width:17px;height:17px;color:#fff}.bin-dot ha-icon{--mdc-icon-size:17px;color:#fff;display:flex}
-.bin-kinds{display:grid;gap:10px}.bin-kind-pick{display:flex;flex-wrap:wrap;gap:8px}
+.bin-kinds{display:grid;gap:10px}.bin-kind-pick{display:grid;gap:8px;max-width:460px}.bin-line{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}.bin-line .bin-chip{min-width:0}.bin-line[data-off] .bin-chip{opacity:.55}
+.bin-see{flex:none;position:relative;width:54px;height:32px;border-radius:999px;border:1px solid var(--edge);background:var(--concave);box-shadow:var(--sunken-sm);cursor:pointer}.bin-see::before{content:'';position:absolute;inset:-6px}.bin-see::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--convex);box-shadow:var(--raised-xs);transition:left .2s}.bin-see[aria-pressed=true]{background:var(--accent)}.bin-see[aria-pressed=true]::after{left:25px}.aura[data-anim-off] .bin-see::after{transition:none}
 .bin-chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:3px 13px 3px 4px;border-radius:999px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs);font-size:12.5px;font-weight:500;color:var(--ink);cursor:pointer;max-width:100%}.bin-chip > span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bin-chip .bin-dot{width:28px;height:28px;box-shadow:inset 0 -2px 5px #0004,0 0 0 1px var(--edge)}.bin-chip .bin-dot svg{width:15px;height:15px}.bin-chip[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}
 .bin-kind-edit{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}.bin-kind-field{display:grid;gap:4px;flex:1 1 200px;min-width:0;max-width:340px}.bin-kind-field small{color:var(--muted);font-size:11.5px}.bin-kinds .ed-input{width:100%;min-width:0}
@@ -2372,6 +2373,7 @@ const EN = {
   'Wczytanie zmieni zapisane kafelki specjalne. Stuknij ponownie, aby potwierdzić.':'Restoring will change saved specialised tiles. Select again to confirm.',
   'Nie udało się zapisać wirtualnych urządzeń. Szkic został zachowany.':'Could not save virtual devices. Your draft was kept.',
   'Pokaż ten rodzaj odpadów':'Show this waste type',
+  'Pogoda na górze Domu':'Weather at the top of Home','Pogoda i prognoza obok zegara. Samą prognozę wyłączysz na Domu w „Dostosuj”.':'The weather and the forecast next to the clock. To hide only the forecast, use Customise on Home.','Widoczna':'Visible',
   'Lista':'List','Kalendarz: miesiąc':'Calendar: month','Poprzedni miesiąc':'Previous month','Następny miesiąc':'Next month','Brak wydarzeń tego dnia':'No events on this day','Widok kalendarza':'Calendar view',
   'Głośność':'Volume','Włącz dźwięk':'Unmute','Odtwarzanie losowe':'Shuffle','Powtarzanie wyłączone':'Repeat off','Powtarzaj wszystko':'Repeat all','Powtarzaj utwór':'Repeat one','Brak dostępnych elementów sterowania':'No controls available',
   'Wybierz ikonę':'Choose icon','Na pewno? Stuknij ponownie, aby usunąć':'Sure? Tap again to delete',
@@ -3644,7 +3646,7 @@ const PREF_CLEAN = {
     : id === 'quick_icons' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,g])=>ENTITY_REF.test(k) && QUICK_ICONS.some(([x])=>x === g)) ? v : undefined)
     : id === 'cal_hide' ? (typeof v === 'string' && v.length <= 200 ? v : undefined)
     : id === 'kids_hide' ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && x && x.length <= 64) ? [...new Set(v)] : undefined)
-    : ['kids_on','bins_in_events','room_presence','room_presence_motion','room_scenes'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
+    : ['kids_on','bins_in_events','home_weather','room_presence','room_presence_motion','room_scenes'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
     : id === 'servers' ? cleanServers(v)
     : id === 'ma_user' ? (maUserOk(v) ? v : undefined)
     : id === 'heat_pump' ? (['on','off'].includes(v) ? v : undefined)
@@ -5931,8 +5933,10 @@ class AuraDomu extends HTMLElement {
     return {...(c?.special ? {special:c.special} : {}),...(isObj(c?.size) ? {size:c.size} : {}),...(isObj(c?.titles) ? {titles:c.titles} : {}),order:Array.isArray(c?.order) ? [...c.order] : [],hide:Array.isArray(c?.hide) ? [...c.hide] : [],show:Array.isArray(c?.show) ? [...c.show] : [],add:Array.isArray(c?.add) ? [...c.add] : [],noarea:c?.noarea === true,noforecast:c?.noforecast === true,sep:Array.isArray(c?.sep) ? c.sep.filter(x=>isObj(x) && typeof x.id === 'string' && sepNameOk(x.name)) : []};
   }
   homeForecastOn() {
-    return !this.tabCustom('home').noforecast && this.config?.home_forecast !== false;
+    return this.homeWeatherOn() && !this.tabCustom('home').noforecast && this.config?.home_forecast !== false;
   }
+  // the weather line and the forecast at the top of Home; the Weather tab does not change
+  homeWeatherOn() { return this.uiPrefs().home_weather !== false; }
   resolveTabGroup(tab,baseItems,{includeAdd = false} = {}) {
     const tc = this.tabCustom(tab), items = [...baseItems];
     if (includeAdd) for (const id of tc.add) {
@@ -6969,7 +6973,7 @@ class AuraDomu extends HTMLElement {
     const resetLabel = tab === 'home' ? T('Przywróć układ kafelków') : OWN_TABS.includes(tab) ? T('Wyczyść zakładkę') : T('Przywróć domyślne');
     const tc = this.tabCustom(tab), changed = c => Boolean(c.order.length || c.hide.length || c.show.length || c.add.length || c.noarea || c.noforecast || c.size || (c.titles && Object.keys(c.titles).length));
     const hasCustom = changed(tc) || tab === 'climate' && this.heatInClimate() && changed(this.tabCustom('heating'));
-    const fcBtn = tab === 'home' && this.config?.home_forecast !== false ? `<button class="mini" data-act="tab-forecast" data-val="home" aria-pressed="${this.homeForecastOn()}">${icon('weather')}${escapeHTML(T('Prognoza na 5 dni'))}</button>` : '';
+    const fcBtn = tab === 'home' && this.homeWeatherOn() && this.config?.home_forecast !== false ? `<button class="mini" data-act="tab-forecast" data-val="home" aria-pressed="${this.homeForecastOn()}">${icon('weather')}${escapeHTML(T('Prognoza na 5 dni'))}</button>` : '';
     return `<div class="edit-tools">${OWN_TABS.includes(tab) && this.sharedArea('customTabs') ? `<p class="edit-hint">${escapeHTML(T('Podgląd tylko w tej sesji. Użyj zwykłych ustawień.'))}</p>` : ''}
       <div class="device-actions"><button class="mini" data-act="tab-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${OWN_TABS.includes(tab) && tc.sep.length < 20 ? `<button class="mini" data-act="own-sep-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj nagłówek'))}</button>` : ''}${fcBtn}${this.sectionReset(tab)}${tc.add.length && !OWN_TABS.includes(tab) ? `<button class="mini" data-act="tab-area" data-val="${escapeHTML(tab)}" aria-pressed="${!tc.noarea}">${icon('rooms')}${escapeHTML(T(tc.noarea ? 'Pokaż nazwy obszarów' : 'Ukryj nazwy obszarów'))}</button>` : ''}${(tc.special || hasCustom && !OWN_TABS.includes(tab)) ? `<button class="mini" data-act="tab-reset" data-val="${escapeHTML(tab)}">${icon('arrow')}${escapeHTML(resetLabel)}</button>` : ''}${this.heroSegment(tab)}</div>
       ${this.hiddenTileTools(tab,hiddenItems)}</div>`;
@@ -7859,7 +7863,8 @@ class AuraDomu extends HTMLElement {
       // odklejenie: margines wraca do odstępu sprzed przyklejenia w tym samym tempie, w jakim pasek rośnie, potem znika
       if (this.topGap != null) top.style.marginBottom = `${this.topGap}px`; else top.style.removeProperty('margin-bottom');
       root.toggleAttribute('data-stuck',false);
-      this.stuckTimer = setTimeout(()=>{ if (!root.hasAttribute('data-stuck')) top.style.removeProperty('margin-bottom'); },smooth ? 320 : 0);
+      // what changed while the menu was stuck (e.g. in Settings, scrolled down) is measured now, not seconds later
+      this.stuckTimer = setTimeout(()=>{ if (root.hasAttribute('data-stuck')) return; top.style.removeProperty('margin-bottom'); this.fitHome(); },smooth ? 320 : 0);
       return;
     }
     let next = top.nextElementSibling;
@@ -11800,7 +11805,7 @@ class AuraDomu extends HTMLElement {
     if (!statusRows.length) statusRows.push({tone:'ok',icon:'shield',title:T('Wszystko w porządku'),val:'OK',sub:T('Stan urządzeń i pomieszczeń')});
     const orbStatus = this.orbStatus();
     this.snapshot = {
-      brief:brief || T('Stan urządzeń i pomieszczeń'), statusRows, weather:this.homeWeatherOverview(weather), power, chips, mood:orbStatus?.mood || mood,
+      brief:brief || T('Stan urządzeń i pomieszczeń'), statusRows, weather:this.homeWeatherOn() ? this.homeWeatherOverview(weather) : '', power, chips, mood:orbStatus?.mood || mood,
       hue:orbStatus?.hue ?? (mood === 'alert' ? 6 : Math.round(210 + Math.min(1,Math.max(0,(avg - 16) / 6)) * 175) % 360),
       tempo:mood === 'alert' || orbStatus?.mood === 'alert' ? 1.6 : watts == null ? 6.5 : Math.round(Math.max(2.2,Math.min(6.5,6.5 - watts / 700)) * 4) / 4,
       caption:orbStatus?.caption || T({alert:'Uwaga',night:'Dom odpoczywa',active:'Dom pracuje',calm:'Spokojnie'}[mood]),
@@ -19210,15 +19215,15 @@ class AuraDomu extends HTMLElement {
     const list = this.binKindsList(), own = isObj(this.uiPrefs().bin_kinds) ? this.uiPrefs().bin_kinds : {};
     const pk = x => x.pkey || x.key, b = list.find(x=>x.src === this.binKindSel) || list.find(x=>pk(x) === this.binKindSel) || list[0];
     const hidden = new Set(this.uiPrefs().bin_hidden);
-    const chips = list.map(x=>`<button class="bin-chip" data-act="bin-kind-sel" data-src="${escapeHTML(x.src)}" data-val="${escapeHTML(pk(x))}" aria-pressed="${x === b}"><span class="bin-dot" style="--bin:${x.col}">${binGlyph(x)}</span><span>${escapeHTML(x.name)}${!x.added && x.name !== x.src ? ` · ${escapeHTML(x.src)}` : ''}</span></button>`).join('');
+    const see = x => x.added ? '' : `<button class="bin-see" data-act="bin-kind-visible" data-src="${escapeHTML(x.src)}" aria-pressed="${!hidden.has(x.src)}" aria-label="${escapeHTML(`${T('Pokaż ten rodzaj odpadów')}: ${x.name}`)}"></button>`;
+    const chips = list.map(x=>`<div class="bin-line"${hidden.has(x.src) ? ' data-off' : ''}><button class="bin-chip" data-act="bin-kind-sel" data-src="${escapeHTML(x.src)}" data-val="${escapeHTML(pk(x))}" aria-pressed="${x === b}"><span class="bin-dot" style="--bin:${x.col}">${binGlyph(x)}</span><span>${escapeHTML(x.name)}${!x.added && x.name !== x.src ? ` · ${escapeHTML(x.src)}` : ''}</span></button>${see(x)}</div>`).join('');
     const add = `<div class="ui-words bin-kind-add"><input class="ed-input bin-kind-new" maxlength="40" placeholder="${escapeHTML(T('Słowo z nazwy terminu, np. Bio'))}" aria-label="${escapeHTML(T('Dodaj rodzaj'))}"><button class="mini" data-act="bin-kind-add">+ ${escapeHTML(T('Dodaj rodzaj'))}</button></div>`;
     let edit = '';
     if (b) {
       const key = pk(b), o = isObj(own[key]) ? own[key] : null, orig = b.added ? key : this.binBase(b.src || b.name).name, n = escapeHTML(b.name), k = escapeHTML(key);
       const colName = (BIN_COLOURS.find(([c])=>c === String(o?.color || '').toLowerCase()) || [])[2];
       const cap1 = o?.word ? T('Słowo kluczowe: {n}',{n:key}) : T('W kalendarzu: {n}',{n:orig});
-      const show = b.added ? '' : `<button class="mini" data-act="bin-kind-visible" data-src="${escapeHTML(b.src)}" aria-pressed="${!hidden.has(b.src)}">${T('Pokaż ten rodzaj odpadów')} · ${T(hidden.has(b.src) ? 'Nie' : 'Tak')}</button>`;
-      edit = b.manual ? `<div class="bin-kind-edit">${show}</div>` : `<div class="bin-kind-edit">${show}<label class="bin-kind-field"><small>${escapeHTML(cap1)}${b.type && fold(b.type) !== fold(orig) ? ` · ${escapeHTML(cap(b.type))}` : ''}</small><input class="ed-input bin-kind-name" data-key="${k}" value="${escapeHTML(o?.name || '')}" placeholder="${escapeHTML(b.name)}" maxlength="40" aria-label="${escapeHTML(`${T('Nazwa')}: ${orig}`)}"></label>
+      edit = b.manual ? '' : `<div class="bin-kind-edit"><label class="bin-kind-field"><small>${escapeHTML(cap1)}${b.type && fold(b.type) !== fold(orig) ? ` · ${escapeHTML(cap(b.type))}` : ''}</small><input class="ed-input bin-kind-name" data-key="${k}" value="${escapeHTML(o?.name || '')}" placeholder="${escapeHTML(b.name)}" maxlength="40" aria-label="${escapeHTML(`${T('Nazwa')}: ${orig}`)}"></label>
       <button class="mini" style="--bin:${b.col}" data-act="pick" data-pick="ui" data-id="bincol:${k}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T('Kolor')}: ${n}`)}"><span class="bin-swatch"></span>${escapeHTML(colName ? cap(T(colName)) : T('Kolor'))}</button>
       <button class="mini" data-act="pick" data-pick="ui" data-id="binicon:${k}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T('Ikona')}: ${n}`)}">${binGlyph(b)}${escapeHTML(T('Ikona'))}</button>
       ${o || hidden.has(b.src) ? `<button class="mini" data-act="bin-kind-reset" data-val="${k}" data-src="${escapeHTML(b.src)}" aria-label="${escapeHTML(T('Przywróć: {n}',{n:b.name}))}">× ${escapeHTML(T(o?.word ? 'Usuń' : 'Przywróć domyślne'))}</button>` : ''}</div>`;
@@ -21573,7 +21578,8 @@ class AuraDomu extends HTMLElement {
     const weatherTile = `<article class="tile wide-tile"><span class="label">${icon('weather')}${T('Pogoda')}</span><div class="card-body">
       ${this.getModel().rows.some(r=>r.domain === 'weather') ? line('Źródło pogody',T('Prognoza dla zakładki Pogoda, Domu i Ogrzewania, np. inna stacja albo inny dostawca. Automatycznie: pierwsza dostępna pogoda z HA.'),pickBtn('weather_entity',single('weather_entity'))) : ''}
       ${line('Temperatura na zewnątrz','',pickBtn('outdoor_temp',single('outdoor_temp')))}
-      ${this.getModel().rows.some(r=>r.domain === 'weather') ? line('Wilgotność i wiatr na Domu',T('Pokazuje wilgotność i prędkość wiatru obok pogody na ekranie Domu, gdy encja pogody podaje te odczyty.'),`<div class="modes">${[[true,'Widoczne'],[false,'Ukryte']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="home_weather_details" data-val="${v}" aria-pressed="${this.homeWeatherDetailsOn() === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`) : ''}
+      ${this.getModel().rows.some(r=>r.domain === 'weather') ? line('Pogoda na górze Domu',T('Pogoda i prognoza obok zegara. Samą prognozę wyłączysz na Domu w „Dostosuj”.'),`<div class="modes">${[[true,'Widoczna'],[false,'Ukryta']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="home_weather" data-val="${v}" aria-pressed="${this.homeWeatherOn() === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`) : ''}
+      ${this.getModel().rows.some(r=>r.domain === 'weather') && this.homeWeatherOn() ? line('Wilgotność i wiatr na Domu',T('Pokazuje wilgotność i prędkość wiatru obok pogody na ekranie Domu, gdy encja pogody podaje te odczyty.'),`<div class="modes">${[[true,'Widoczne'],[false,'Ukryte']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="home_weather_details" data-val="${v}" aria-pressed="${this.homeWeatherDetailsOn() === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`) : ''}
       ${airStationLines}
       ${this.pollenCfg() === false ? '' : line('Pyłki z internetu',T('Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.'),`<div class="modes">${[[true,'Włączone'],[false,'Wyłączone']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="pollen_web" data-val="${v}" aria-pressed="${this.pollenWebOn() === v}">${icon(v ? 'tree' : 'power')}${T(l)}</button>`).join('')}</div>`)}</div></article>`;
     // komunikaty na Domu: źródła do wyłączenia i własne czujniki (np. poczta w skrzynce)
@@ -23360,7 +23366,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'orb-assist-view' && ['orb','ha'].includes(button.dataset.val)) { const v = button.dataset.val; this.setPrefs(q=>{ if (v === 'orb') delete q.ui.orb_assist_view; else q.ui.orb_assist_view = v; }); return; }
     if (act === 'orb-assist' && typeof button.dataset.val === 'string') { const v = button.dataset.val; this.setPrefs(q=>{ if (v === 'off') delete q.ui.orb_assist; else q.ui.orb_assist = v.slice(0,120); }); return; }
     if (act === 'home-rooms' && String(!this.tabCustom('home').hide.includes('home:rooms')) !== button.dataset.val) this.editTabTile('home',button.dataset.val === 'true' ? 'show' : 'hide','home:rooms');
-    if (act === 'ui-flag' && ['kids_on','persons_address','persons_map','bins_tab','heating_tab','bins_in_events','pets_hidden','pollen_web','home_weather_details','shopping_hide_done','tasks_hide_done','lights_window'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
+    if (act === 'ui-flag' && ['kids_on','persons_address','persons_map','bins_tab','heating_tab','bins_in_events','pets_hidden','pollen_web','home_weather','home_weather_details','shopping_hide_done','tasks_hide_done','lights_window'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
     if ((act === 'ui-move' || act === 'ui-del') && button.dataset.key === 'home_rooms') {
       const list = [...this.homeRoomPrefs()], i = list.indexOf(button.dataset.val), j = i + Number(button.dataset.dir || 0);
       if (i < 0) return;
