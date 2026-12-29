@@ -139,7 +139,7 @@ rooms:
 | `floor` | Floor name for grouping on the Rooms tab (zero-config: taken from the HA area's floor). |
 | `cameras` | `{entity, name, refresh}` — camera snapshot (refreshed every 30 s by default, or every `refresh` seconds, 5–300; global default in **Settings → Rooms and floors** or `camera_refresh: 10`); tap for the live view. Also in `security_page.cameras` as `entity`. |
 | `sensors` | `{entity, name, type, icon}` — `type`: `window`, `leak`, `motion`, `co`, `battery`, `pm`, `aq`. `icon` is any `mdi:` icon, e.g. `mdi:truck-delivery`. Without YAML: **Customise → the device → Icon**. |
-| `devices` | `{type, name, status, …}` — `type`: `washer`, `dryer`, `dishwasher`, `coffee`, `oven`, `vacuum`, `printer`, `purifier`, `pet_feeder`, `litter_box` (`vacuum` takes the `vacuum.*` entity and shows Clean / Pause / Dock as the robot supports them. Optional `bin_full: binary_sensor.…` shows a full-dustbin warning on the card when the sensor is `on`); any other entity fields (`remaining`, `progress`, `filter`…) are shown as rows; `switches`, `problems` and buttons (`pause`, `resume`, `stop`, `feed`, `clean`, `power`, `light`). `switches` (`[{entity, name}]`) and the buttons take a `switch`, `light`, `fan`, `input_boolean`, `button`, `input_button`, `scene` or `script`. |
+| `devices` | `{type, name, status, …}` — `type`: `washer`, `dryer`, `dishwasher`, `coffee`, `oven`, `vacuum`, `mower`, `printer`, `purifier`, `pet_feeder`, `litter_box` (`vacuum` takes the `vacuum.*` entity and shows Clean / Pause / Dock as the robot supports them. Optional `bin_full: binary_sensor.…` shows a full-dustbin warning on the card when the sensor is `on`; `mower` takes the `lawn_mower.*` entity and shows Mow / Pause / Dock in the same way); any other entity fields (`remaining`, `progress`, `filter`…) are shown as rows; `switches`, `problems` and buttons (`pause`, `resume`, `stop`, `feed`, `clean`, `power`, `light`). `switches` (`[{entity, name}]`) and the buttons take a `switch`, `light`, `fan`, `input_boolean`, `button`, `input_button`, `scene` or `script`. |
 
 Use `rows` on a device to add readings with an optional `label`. With no label, Aura uses the entity's name. Existing entity fields like `remaining` still work. Enum sensor states use the Home Assistant translation when available and keep their usual display otherwise.
 
@@ -157,7 +157,7 @@ Known built-in device fields (shown with a translated label or as action buttons
 | Group | Fields |
 |---|---|
 | Appliances (`washer`, `dryer`, `dishwasher`, `coffee`, `oven`) | `remaining`, `progress`, `end_time`, `start_time`, `duration`, `stage`, `program`, `temperature`, `door`, `water_full` |
-| Vacuum & purifier (`vacuum`, `purifier`) | `battery`, `bin_full`, `water_full`, `pm25`, `filter` |
+| Vacuum, mower & purifier (`vacuum`, `mower`, `purifier`) | `battery`, `bin_full`, `water_full`, `pm25`, `filter` |
 | 3D printer (`printer`) | `progress`, `remaining`, `layer`, `total_layers`, `task`, `nozzle`, `nozzle_target`, `bed`, `bed_target` |
 | Pets (`pet_feeder`, `litter_box`) | `portions`, `last`, `visits`, `weight`, `uses`, `battery`, `bin_full` |
 | Action buttons & lists | `pause`, `resume`, `stop`, `clean`, `feed`, `power`, `light`, `switches`, `problems`, `rows` (`[{entity, label}]`) |

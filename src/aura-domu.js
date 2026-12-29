@@ -2205,6 +2205,7 @@ const glyphs = {
   steps:'M8.5 3.5c1.8 0 2.6 2 2.3 4.4-.3 2-1 3.2-2.3 3.2s-2-1.2-2.3-3.2C5.9 5.5 6.7 3.5 8.5 3.5z M6.6 13.5h3.8l-.3 2.6a1.6 1.6 0 0 1-3.2 0z M15.5 8c1.8 0 2.6 2 2.3 4.4-.3 2-1 3.2-2.3 3.2s-2-1.2-2.3-3.2c-.3-2.4.5-4.4 2.3-4.4z M13.6 18h3.8l-.3 1.6a1.6 1.6 0 0 1-3.2 0z',
   coffee:'M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16 M8 3.5c-.8 1 .8 2 0 3m3-3c-.8 1 .8 2 0 3m3-3c-.8 1 .8 2 0 3 M4 21h14',
   calendar:'M4 6.5h16v13.5H4z M4 10.5h16 M8.5 4v4.5m7-4.5v4.5 M8 14h2m3 0h2m-7 3h2',
+  mower:'M3 16V12a3 3 0 0 1 3-3h7.5a7.5 7.5 0 0 1 7.5 7h-1.2 M14.2 16H9.8 M9.8 16a2.8 2.8 0 1 1-5.6 0 2.8 2.8 0 0 1 5.6 0z M19.8 16a2.8 2.8 0 1 1-5.6 0 2.8 2.8 0 0 1 5.6 0z M8 9V6.5h4V9',
   vacuum:'M21.2 12a9.2 9.2 0 1 1-18.4 0 9.2 9.2 0 0 1 18.4 0z M5.2 9.5a7.6 7.6 0 0 1 13.6 0',
   washer:'M5.5 2.5h13a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2z M7 6h2 M17.2 14a5.2 5.2 0 1 1-10.4 0 5.2 5.2 0 0 1 10.4 0z', dryer:'M5.5 2.5h13a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2z M15 6h2',
   dishwasher:'M5.5 2.5h13a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2z M3.5 7.5h17 M11.2 14.5a2.2 4.2 0 1 1-4.4 0 2.2 4.2 0 0 1 4.4 0z',
@@ -2503,7 +2504,7 @@ const EN = {
   'Odtwórz / pauza':'Play / pause','Ciszej':'Volume down','Głośniej':'Volume up','Pełny':'Full','Tak':'Yes','Nie':'No',
   'Stan':'Status','Etap':'Stage','Pozostało':'Remaining','Postęp':'Progress','Koniec':'Ends','Warstwa':'Layer','Warstw':'Layers','Zadanie':'Job','Dysza':'Nozzle','Dysza · cel':'Nozzle · target','Stół':'Bed','Stół · cel':'Bed · target',
   'Filtr':'Filter','Porcje':'Portions','Wizyty dziś':'Visits today','Waga kota':'Cat weight','Czas wizyty':'Visit length','Użycia':'Uses','Ostatnia porcja':'Last portion','Bateria':'Battery','Pojemnik':'Bin','Zbiornik wody':'Water tank','Temperatura':'Temperature',
-  'Czyszczenie':'Clean','Sprzątaj':'Clean','Do stacji':'Dock','Moc ssania':'Suction','Odkurzacz nie przyjął polecenia.':'The vacuum rejected the command.','Pralka':'Washer','Suszarka':'Dryer','Zmywarka':'Dishwasher','Zmywanie zakończone':'Dishes done','Nakarm':'Feed','Wstrzymaj':'Pause','Wznów':'Resume','Zatrzymaj':'Stop','Światło':'Light',
+  'Czyszczenie':'Clean','Sprzątaj':'Clean','Do stacji':'Dock','Moc ssania':'Suction','Odkurzacz nie przyjął polecenia.':'The vacuum rejected the command.','Kosi':'Mowing','Koś':'Mow','Kosiarka nie przyjęła polecenia.':'The lawn mower rejected the command.','Pralka':'Washer','Suszarka':'Dryer','Zmywarka':'Dishwasher','Zmywanie zakończone':'Dishes done','Nakarm':'Feed','Wstrzymaj':'Pause','Wznów':'Resume','Zatrzymaj':'Stop','Światło':'Light',
   'Kosz pełny':'Dustbin full',
   // klimat i energia
   'wilgotność':'humidity','okno otwarte':'window open','Średnio {t} w {n}':'Average {t} across {n}','Brak odczytów temperatury':'No temperature readings','Na zewnątrz':'Outside','Pomieszczenia':'Rooms','Termostaty i klimatyzacja':'Thermostats and air conditioning',
@@ -2958,7 +2959,7 @@ const loc = () => I18N[LANG]?.locale || LANG_LOCALE[LANG] || 'en-GB';
 const setLang = lang => { if (lang === LANG) return; LANG = lang; pluralRules = null; number = nf(loc(),{maximumFractionDigits:1}); rateNumber = nf(loc(),{maximumFractionDigits:4}); };
 const labels = {light:'Światła',switch:'Przełączniki',climate:'Termostaty i klima',sensor:'Czujniki',binary_sensor:'Czujniki dwustanowe',weather:'Pogoda',media_player:'Multimedia',cover:'Rolety i bramy',fan:'Wentylatory',vacuum:'Odkurzacze',camera:'Kamery',lock:'Zamki',alarm_control_panel:'Alarmy',automation:'Automatyzacje',script:'Skrypty',scene:'Sceny',person:'Osoby',device_tracker:'Lokalizacja',update:'Aktualizacje',button:'Przyciski',event:'Zdarzenia',input_boolean:'Przełączniki pomocnicze',number:'Pola liczbowe',select:'Listy wyboru',humidifier:'Nawilżacze',water_heater:'Podgrzewacze wody',calendar:'Kalendarze',timer:'Minutniki',sun:'Słońce',counter:'Liczniki'};
 const glyphFor = {light:'light',switch:'power',climate:'thermo',sensor:'sensor',binary_sensor:'sensor',weather:'weather',fan:'fan',lock:'door',cover:'door',camera:'shield',alarm_control_panel:'shield',automation:'bolt',event:'bell',input_boolean:'power',humidifier:'water',water_heater:'water',update:'arrow',button:'power',sun:'sun',scene:'spark'};
-const stateLabels = {unavailable:'Niedostępne',unknown:'Nieznany stan',on:'Wł.',off:'Wył.',heat:'Grzanie',cool:'Chłodzenie',heat_cool:'Grzanie i chłodzenie',auto:'Auto',idle:'Bezczynne',heating:'Grzeje',cooling:'Chłodzi',dry:'Osuszanie',fan_only:'Nawiew',open:'Otwarte',closed:'Zamknięte',locked:'Zamknięty',unlocked:'Odblokowany',disarmed:'Rozbrojony',armed_home:'Uzbrojony w domu',armed_away:'Uzbrojony poza domem',armed_night:'Tryb nocny',triggered:'Alarm',playing:'Odtwarzanie',paused:'Wstrzymane',home:'W domu',not_home:'Poza domem',cloudy:'Pochmurno',partlycloudy:'Częściowe zachmurzenie',rainy:'Deszcz',pouring:'Ulewa',sunny:'Słonecznie','clear-night':'Pogodna noc',snowy:'Śnieg',fog:'Mgła',windy:'Wietrznie',docked:'W stacji',cleaning:'Sprząta',returning:'Wraca',active:'Aktywne',finished:'Zakończone',standby:'Czuwanie',online:'Online',offline:'Offline',excellent:'Doskonała',good:'Dobra',moderate:'Umiarkowana',fair:'Umiarkowana',poor:'Słaba',very_poor:'Bardzo słaba',finish:'Zakończony',failed:'Błąd',running:'Pracuje',printing:'Drukuje',prepare:'Przygotowanie',pause:'Pauza',ready:'Gotowe',error:'Błąd',opening:'Otwiera się',closing:'Zamyka się',locking:'Zamykanie',unlocking:'Otwieranie',jammed:'Zacięty',recording:'Nagrywa',streaming:'Na żywo'};
+const stateLabels = {unavailable:'Niedostępne',unknown:'Nieznany stan',on:'Wł.',off:'Wył.',heat:'Grzanie',cool:'Chłodzenie',heat_cool:'Grzanie i chłodzenie',auto:'Auto',idle:'Bezczynne',heating:'Grzeje',cooling:'Chłodzi',dry:'Osuszanie',fan_only:'Nawiew',open:'Otwarte',closed:'Zamknięte',locked:'Zamknięty',unlocked:'Odblokowany',disarmed:'Rozbrojony',armed_home:'Uzbrojony w domu',armed_away:'Uzbrojony poza domem',armed_night:'Tryb nocny',triggered:'Alarm',playing:'Odtwarzanie',paused:'Wstrzymane',home:'W domu',not_home:'Poza domem',cloudy:'Pochmurno',partlycloudy:'Częściowe zachmurzenie',rainy:'Deszcz',pouring:'Ulewa',sunny:'Słonecznie','clear-night':'Pogodna noc',snowy:'Śnieg',fog:'Mgła',windy:'Wietrznie',docked:'W stacji',cleaning:'Sprząta',mowing:'Kosi',returning:'Wraca',active:'Aktywne',finished:'Zakończone',standby:'Czuwanie',online:'Online',offline:'Offline',excellent:'Doskonała',good:'Dobra',moderate:'Umiarkowana',fair:'Umiarkowana',poor:'Słaba',very_poor:'Bardzo słaba',finish:'Zakończony',failed:'Błąd',running:'Pracuje',printing:'Drukuje',prepare:'Przygotowanie',pause:'Pauza',ready:'Gotowe',error:'Błąd',opening:'Otwiera się',closing:'Zamyka się',locking:'Zamykanie',unlocking:'Otwieranie',jammed:'Zacięty',recording:'Nagrywa',streaming:'Na żywo'};
 const alarmShort = {disarmed:'Rozbrojony',armed_home:'W domu',armed_away:'Poza domem',armed_night:'Noc',armed_vacation:'Urlop',armed_custom_bypass:'Uzbrojony',arming:'Uzbrajanie',pending:'Oczekuje',triggered:'Alarm!'};
 // kilka central albo sekcji alarmu (np. Jablotron: dom, garaż, obwód): wspólny stan do dużego napisu.
 // Alarm w którejkolwiek wygrywa, potem odliczanie i uzbrajanie; różne stany = „partial” (część uzbrojona).
@@ -5063,7 +5064,7 @@ const vacuumStatusLabels = new Map([
   ['charging','Ładowanie'], ['cleaning',stateLabels.cleaning], ['returning',stateLabels.returning],
   ['error',stateLabels.error], ['docked',stateLabels.docked], ['idle',stateLabels.idle], ['paused',stateLabels.paused],
 ]);
-const deviceGlyph = {ventilation:'fan',valve:'water',washer:'washer',dryer:'dryer',dishwasher:'dishwasher',coffee:'coffeemaker',oven:'fire',vacuum:'vacuum',purifier:'fan',printer:'device',pet_feeder:'device',litter_box:'device'};
+const deviceGlyph = {ventilation:'fan',valve:'water',washer:'washer',dryer:'dryer',dishwasher:'dishwasher',coffee:'coffeemaker',oven:'fire',vacuum:'vacuum',mower:'mower',purifier:'fan',printer:'device',pet_feeder:'device',litter_box:'device'};
 const deviceLabels = {door:'Drzwi',start_time:'Start',duration:'Czas trwania',status:'Stan',stage:'Etap',remaining:'Pozostało',progress:'Postęp',end_time:'Koniec',layer:'Warstwa',total_layers:'Warstw',task:'Zadanie',nozzle:'Dysza',nozzle_target:'Dysza · cel',bed:'Stół',bed_target:'Stół · cel',pm25:'PM2.5',filter:'Filtr',portions:'Porcje',visits:'Wizyty dziś',weight:'Waga kota',uses:'Użycia',last:'Ostatnia porcja',battery:'Bateria',bin_full:'Pojemnik',water_full:'Zbiornik wody',program:'Program',temperature:'Temperatura',entity:'Urządzenie'};
 const deviceActions = {clean:'Czyszczenie',feed:'Nakarm',pause:'Wstrzymaj',resume:'Wznów',stop:'Zatrzymaj',power:'Zasilanie',light:'Światło'};
 const HEADER_MODES = ['auto','full','compact','hidden'];
@@ -11137,6 +11138,7 @@ class AuraDomu extends HTMLElement {
         }
         else if (row.domain === 'media_player') { if (!camDevs.has(registry[row.id]?.device_id)) cfg.media.push(item); }
         else if (row.domain === 'vacuum') (cfg.devices ||= []).push({type:'vacuum',name:item.name,entity:row.id});
+        else if (row.domain === 'lawn_mower') (cfg.devices ||= []).push({type:'mower',name:item.name,entity:row.id});
         // zawory (nawadnianie, zawór wody lub gazu): kafelek urządzenia z otwórz/zamknij na dwa stuknięcia
         else if (row.domain === 'valve') (cfg.devices ||= []).push({type:'valve',name:item.name,entity:row.id});
         else if (row.domain === 'cover') {
@@ -11296,7 +11298,7 @@ class AuraDomu extends HTMLElement {
     this.readingSettingsSensors?.add(id);
     return this.getModel().byId.get(id);
   }
-  canControl(row) { return Boolean(row) && ['light','switch','fan','input_boolean','cover','climate','media_player','lock','vacuum','humidifier','water_heater','valve','siren','button','input_button','scene','script','number','select','input_select'].includes(row.domain); }
+  canControl(row) { return Boolean(row) && ['light','switch','fan','input_boolean','cover','climate','media_player','lock','vacuum','lawn_mower','humidifier','water_heater','valve','siren','button','input_button','scene','script','number','select','input_select'].includes(row.domain); }
   securityKind(row) { return Boolean(row) && (['lock','alarm_control_panel','camera'].includes(row.domain) || row.domain === 'binary_sensor' && (securityClasses.has(row.attrs.device_class) || openingClasses.has(row.attrs.device_class))); }
   uiPrefs() { const u = this.prefs().ui; return isObj(u) ? u : {}; }
   // saves own tabs; settings from the bundle45 test build (ui.own_tabs) are written out to `own` once and removed,
@@ -15539,13 +15541,15 @@ class AuraDomu extends HTMLElement {
   }
 
   // odkurzacz: stan, bateria, moc ssania; Sprzątaj / Wstrzymaj / Do stacji (usługi vacuum.*)
+  // kosiarka (lawn_mower.*) ma tę samą kartę: Koś / Wstrzymaj / Do stacji, inne nazwy usług i bity supported_features
   vacuumCard(device) {
     const row = this.row(device.entity);
     if (!row) return '';
     const a = row.attrs, id = escapeHTML(row.id), on = available(row);
     const bat = this.row(device.battery);
     const level = bat && available(bat) ? this.stateText(bat) : a.battery_level != null ? `${format(a.battery_level)}%` : null;
-    const busy = ['cleaning','returning'].includes(row.state);
+    const mower = row.domain === 'lawn_mower', working = mower ? 'mowing' : 'cleaning';
+    const busy = [working,'returning'].includes(row.state);
     const status = a.status ? String(a.status) : '';
     const statusLabel = vacuumStatusLabels.get(status.trim().toLowerCase());
     const bin = this.row(device.bin_full);
@@ -15564,9 +15568,10 @@ class AuraDomu extends HTMLElement {
     ].filter(Boolean).map(([k,v])=>`<div><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`).join('');
     const sf = Number(a.supported_features), can = bit => !Number.isFinite(sf) || (sf & bit) > 0;
     const cmd = (svc,label,glyph,ok = true) => `<button class="mini" data-act="vacuum" data-cmd="${svc}" data-id="${id}" ${!on || !ok || this.pending.has(`${row.id}:${svc}`) ? 'disabled' : ''}>${icon(glyph)}${escapeHTML(T(label))}</button>`;
-    const actions = (row.state === 'cleaning' ? (can(4) ? cmd('pause','Wstrzymaj','power') : '') : can(8192) ? cmd('start','Sprzątaj','arrow') : '')
-      + (can(16) ? cmd('return_to_base','Do stacji','home',row.state !== 'docked' && row.state !== 'returning') : '');
-    return `<article class="tile${busy ? ' active' : ''}"><span class="label">${icon('vacuum')}${escapeHTML(row.alias ? this.displayText(row.alias) : device.name ? this.displayText(device.name) : this.labelFor(row))}</span>
+    const [start,pause,dock] = mower ? [[1,'start_mowing','Koś'],[2,'pause'],[4,'dock']] : [[8192,'start','Sprzątaj'],[4,'pause'],[16,'return_to_base']];
+    const actions = (row.state === working ? (can(pause[0]) ? cmd(pause[1],'Wstrzymaj','power') : '') : can(start[0]) ? cmd(start[1],start[2],'arrow') : '')
+      + (can(dock[0]) ? cmd(dock[1],'Do stacji','home',row.state !== 'docked' && row.state !== 'returning') : '');
+    return `<article class="tile${busy ? ' active' : ''}"><span class="label">${icon(deviceGlyph[mower ? 'mower' : 'vacuum'])}${escapeHTML(row.alias ? this.displayText(row.alias) : device.name ? this.displayText(device.name) : this.labelFor(row))}</span>
       <div class="card-body"><span class="big-value">${escapeHTML(this.stateText(row))}</span>${binWarning}${rows ? `<div class="device-rows">${rows}</div>` : ''}${actions ? `<div class="device-actions">${actions}</div>` : ''}</div></article>`;
   }
 
@@ -15655,7 +15660,8 @@ class AuraDomu extends HTMLElement {
     return this.deviceCard(device,{detail:true});
   }
   deviceCard(device,{editing = false,preview = false,detail = false} = {}) {
-    if (device.type === 'vacuum') return this.vacuumCard(device);
+    // kosiarka bez encji lawn_mower (np. integracja wyłączona na zimę) zostaje zwykłą kartą ze `status`
+    if (device.type === 'vacuum' || device.type === 'mower' && this.row(device.entity)?.domain === 'lawn_mower') return this.vacuumCard(device);
     if (device.type === 'ventilation') return this.ventilationCard(device);
     const status = this.row(device.status) || this.row(device.entity);
     const main = this.row(device.entity);
@@ -24138,7 +24144,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'lock') void this.lockCmd(id,button.dataset.cmd);
     if (act === 'gate-open' && this.armTap(`${id}:open`)) void this.call(`${id}:open_cover`,'cover','open_cover',{entity_id:id},'Brama nie przyjęła polecenia.');
     if (act === 'hrv-speed' && ['increase_speed','decrease_speed'].includes(button.dataset.cmd)) void this.call(`${id}:${button.dataset.cmd}`,'fan',button.dataset.cmd,{entity_id:id},'Rekuperator nie przyjął polecenia.');
-    if (act === 'vacuum') void this.call(`${id}:${button.dataset.cmd}`,'vacuum',button.dataset.cmd,{entity_id:id},'Odkurzacz nie przyjął polecenia.');
+    if (act === 'vacuum') { const mower = id.startsWith('lawn_mower.'); void this.call(`${id}:${button.dataset.cmd}`,mower ? 'lawn_mower' : 'vacuum',button.dataset.cmd,{entity_id:id},mower ? 'Kosiarka nie przyjęła polecenia.' : 'Odkurzacz nie przyjął polecenia.'); }
     if (act === 'media-shortcut') void this.mediaCmd(id,button.dataset.cmd);
     if (act === 'media') void this.call(`${id}:${button.dataset.cmd}`,'media_player',button.dataset.cmd,{entity_id:id},'Odtwarzacz nie przyjął polecenia.');
     if (act === 'select') void this.call(id,'select','select_option',{entity_id:id,option:button.dataset.option},'Nie udało się zmienić trybu.');
