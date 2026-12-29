@@ -833,6 +833,17 @@
     "0.31.0 boiler and heat pump side by side (461)": [
       "heating-boiler-and-pump-461.test.mjs"
     ],
+    "0.32.0 own tab picture fit": [
+      "own-tab-picture-fit.test.mjs"
+    ],
+    "0.32.0 cameras without a battery (468)": [
+      "no-battery-devices-468.test.mjs"
+    ],
+    "0.32.0 bins time, typed event text, incomplete chart days (469, 470, 471)": [
+      "bins-time-469.test.mjs",
+      "calendar-typing-471.test.mjs",
+      "history-tile-368.test.mjs"
+    ],
     "0.26.0 Climate and Heating in one tab, ventilation section (390, 451)": [
       "climate-heating-390.test.mjs",
       "heating-rooms.test.mjs"

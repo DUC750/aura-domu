@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.32.0
+
+- **Own tabs:** an own picture at the top can now be shown whole, so it is not cut on a wide screen. Choose Picture fit in the window of the tab: Whole picture or Fill the header. Saved tabs look as before.
+- **Bins reminder:** you can now type the whole time with a keyboard. Before, it was saved after the first digit.
+- **Calendar:** the text of a new event stays in place when a calendar becomes unavailable while you type.
+- **History charts:** a day with a few missing hours no longer disappears from the 7 and 30 day charts. Averages use the hours that exist, and an energy bar with missing hours is paler and says Incomplete day.
+- **Batteries:** mains-powered cameras that report they have no battery no longer cause a low battery warning.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.31.0
 
 - **Boiler and heat pump side by side:** a home with both now gets a card for each on the Heating tab, with its own state, target temperature and use today. Choose it in Settings → Heating → Heat pump → Boiler and heat pump side by side, together with the thermostat and the sensors.
