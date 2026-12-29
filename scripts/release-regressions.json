@@ -859,6 +859,16 @@
     ],
     "0.28.0 Energy header motion": [
       "header-motion.test.mjs"
+    ],
+    "0.28.1 weather at the top of Home": [
+      "home-forecast.test.mjs",
+      "sticky-top.test.mjs"
+    ],
+    "0.28.1 switch for every waste type": [
+      "bin-visibility.test.mjs"
+    ],
+    "0.28.1 group buttons skip view-only devices": [
+      "view-only-groups.test.mjs"
     ]
   },
   "translationKeys": [

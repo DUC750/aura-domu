@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.28.1
+
+- **Weather on Home:** you can now hide the weather and the forecast at the top of Home. Go to Settings → Weather → Weather at the top of Home. The Weather tab does not change.
+- **Bins:** every waste type now has its own switch in Settings, so it is easier to hide one you do not need.
+- **View-only devices:** buttons for a whole group of lights or blinds, and heating for all rooms, now skip devices you set to view only.
+- **Energy:** a battery sensor without a reading is no longer shown as 0.
+- **Header pictures:** a moving picture that could not load is tried again. The top of Home also takes its right size at once after you come back from Settings.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.28.0
 
 - **Slats of venetian blinds:** blinds that can tilt now have a Slats control on the Blinds tab and in the window of the blind, and the picture shows how the slats are turned. If the picture shows them wrong, choose 50% or 100% under Customise. Tap the picture or the name of any blind to open its window.
