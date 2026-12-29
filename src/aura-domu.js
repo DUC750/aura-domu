@@ -3084,6 +3084,8 @@ const APPLIANCE_END_KEYS = /^(program_finish_time|finish_time|end_time|program_e
 const APPLIANCE_LEFT_KEYS = /^(remaining_program_time|remaining_time|time_remaining|program_remaining_time)$/;
 const APPLIANCE_START_KEYS = /^(start_time|program_start_time|delayed_start_time|reserve_time)$/;
 const APPLIANCE_TOTAL_KEYS = /^(program_duration|duration|total_time|estimated_program_time|elapsed_time|elapsed_program_time)$/;
+// devices whose camera says it has no battery (Aarlo: battery_tech NotSupported): their battery sensor is only a placeholder 0%
+const noBatteryDevices = (states,registry) => new Set(Object.keys(states || {}).filter(id=>id.startsWith('camera.') && /^not[\s_-]*supported$/i.test(String(states[id]?.attributes?.battery_tech ?? ''))).map(id=>registry?.[id]?.device_id).filter(Boolean));
 const toggleDomains = new Set(['light','switch','fan','input_boolean']);
 // urządzenia z prostym włącz/wyłącz na kafelku urządzenia (nawilżacz: humidifier.turn_on/turn_off)
 const powerDomains = new Set([...toggleDomains,'humidifier']);
@@ -11743,18 +11745,26 @@ class AuraDomu extends HTMLElement {
   }
   allBatteries(rows) {
     const reg = this._hass?.entities || {}, phones = new Set(this.personCards().map(p=>p.battery).filter(Boolean));
+    const none = noBatteryDevices(this._hass?.states,reg);
     const energySoc = new Set((this.energySources()?.battery || []).map(b=>b.soc).filter(Boolean));
-    const ok = r=>!r.vehicle && !r.hidden && reg[r.id]?.platform !== 'mobile_app' && !reg[r.id]?.hidden && !reg[r.id]?.hidden_by && !phones.has(r.id) && !energySoc.has(r.id) && available(r);
+    const ok = r=>!r.vehicle && !r.hidden && reg[r.id]?.platform !== 'mobile_app' && !reg[r.id]?.hidden && !reg[r.id]?.hidden_by && !phones.has(r.id) && !energySoc.has(r.id) && !none.has(reg[r.id]?.device_id) && available(r);
     const pct = rows.filter(r=>r.domain === 'sensor' && r.attrs.device_class === 'battery' && /%/.test(r.attrs.unit_of_measurement || '') && ok(r) && Number.isFinite(Number(r.state)));
     // urządzenie z baterią w % już jest na liście, więc jego dodatkowy czujnik „słaba bateria” (np. Zigbee2MQTT) pomijamy
     const withPct = new Set(pct.map(r=>reg[r.id]?.device_id).filter(Boolean));
     const bin = rows.filter(r=>this.isBinBattery(r) && ['on','off'].includes(r.state) && ok(r) && !withPct.has(reg[r.id]?.device_id));
     return [...pct,...bin].sort((a,b)=>this.batteryRank(a) - this.batteryRank(b));
   }
+  // batteries of the Security tab: a list written in YAML stays as it is, the automatic one leaves out devices without a battery
+  securityBatteries(cfg) {
+    const list = listOf(cfg?.batteries), reg = this._hass?.entities || {};
+    if (this.config?.security_page || this.config?.security || !list.length) return list;
+    const none = noBatteryDevices(this._hass?.states,reg);
+    return none.size ? list.filter(i=>!none.has(reg[i.entity]?.device_id)) : list;
+  }
   lowBatteries(rows) {
     const cfg = this.securityConfig(), low = this.batteryLow();
     if (!cfg?.batteries) return this.allBatteries(rows).filter(r=>this.batteryWeak(r,low));
-    return listOf(cfg.batteries).map(i=>this.row(i.entity)).filter(r=>r && this.batteryWeak(r,low)).sort((a,b)=>this.batteryRank(a) - this.batteryRank(b));
+    return this.securityBatteries(cfg).map(i=>this.row(i.entity)).filter(r=>r && this.batteryWeak(r,low)).sort((a,b)=>this.batteryRank(a) - this.batteryRank(b));
   }
   // dym, czad, gaz i zalanie w całym domu (bez encji ukrytych w HA albo w Aurze), także spoza sekcji Ochrona
   lifeAlarms(rows) {
@@ -12491,7 +12501,7 @@ class AuraDomu extends HTMLElement {
   }
   hasBatteryDevice(id) {
     const reg = this._hass?.entities || {}, dev = reg[id]?.device_id;
-    if (!dev) return false;
+    if (!dev || noBatteryDevices(this._hass?.states,reg).has(dev)) return false;
     return this.getModel().rows.some(r=>reg[r.id]?.device_id === dev && (r.domain === 'sensor' && r.attrs.device_class === 'battery' || this.isBinBattery(r)));
   }
   alarmMuteEntity(row) {
@@ -14281,7 +14291,7 @@ class AuraDomu extends HTMLElement {
   // bateria urządzenia, do którego należy encja (czujnik baterii albo binarny „niska bateria”)
   deviceBatteryRow(id) {
     const reg = this._hass?.entities || {}, dev = reg[id]?.device_id;
-    if (!dev) return null;
+    if (!dev || noBatteryDevices(this._hass?.states,reg).has(dev)) return null;
     return this.getModel().rows.find(r=>reg[r.id]?.device_id === dev && available(r) && (r.domain === 'sensor' && r.attrs.device_class === 'battery' || this.isBinBattery(r))) || null;
   }
   // strefy HA do mapy: lista zmienia się rzadko, więc liczona raz na pół minuty, a nie przy każdej aktualizacji stanów
@@ -17777,7 +17787,7 @@ class AuraDomu extends HTMLElement {
     const security = this.securityConfig(), cfg = security || {}, actions = this.securityActions();
     const groupOf = key => listOf(cfg[key]).map(item=>({item,row:this.row(item.entity)}));
     const windows = this.securitySensorNames(groupOf('windows')), motion = this.securitySensorNames(groupOf('motion'));
-    const leaks = this.securitySensorNames(groupOf('leaks')), co = this.securitySensorNames(groupOf('co')), batteries = groupOf('batteries');
+    const leaks = this.securitySensorNames(groupOf('leaks')), co = this.securitySensorNames(groupOf('co')), batteries = this.securityBatteries(cfg).map(item=>({item,row:this.row(item.entity)}));
     const listed = new Set([...leaks,...co].map(({item})=>item.entity));
     const extra = this.securitySensorNames(this.lifeAlarms(this.getModel().rows).filter(r=>!listed.has(r.id)).map(row=>({item:{entity:row.id},row})));
     const alerts = [...[...leaks,...co].filter(({row})=>row?.state === 'on'),...extra];
