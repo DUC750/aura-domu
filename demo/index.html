@@ -104,8 +104,8 @@ put('sensor.zmywarka_status', 'running', {friendly_name: L('Zmywarka', 'Dishwash
 put('sensor.zmywarka_pozostalo', '38', {unit_of_measurement: 'min', friendly_name: L('Pozostało', 'Remaining')});
 put('sensor.zmywarka_postep', '55', {unit_of_measurement: '%', friendly_name: L('Postęp', 'Progress')});
 // --- kalendarze ---
-put('calendar.rodzina', 'off', {friendly_name: L('Rodzina', 'Family')});
-put('calendar.praca', 'off', {friendly_name: L('Praca', 'Work')});
+put('calendar.rodzina', 'off', {friendly_name: L('Rodzina', 'Family'), supported_features: 1});
+put('calendar.praca', 'off', {friendly_name: L('Praca', 'Work'), supported_features: 1});
 const atT = (days, h, m = 0) => { const t = new Date(); t.setDate(t.getDate() + days); t.setHours(h, m, 0, 0); return t.toISOString(); };
 const dayD = n => new Date(Date.now() + n * D).toLocaleDateString('en-CA');
 const cal = {
@@ -520,6 +520,7 @@ hass = {states: {}, entities: serverReg.entities, devices: serverReg.devices, ar
   connection: {subscribeMessage: async (cb, msg) => { setTimeout(() => cb(msg.type === 'frontend/subscribe_user_data' ? {value: account ? account.get() : q.has('own_tab') ? ownTabPrefs() : q.has('chips') ? chipPrefs : q.has('lights') ? {v: 1, ui: {lights_window: true}} : q.has('ptz') ? ptzPrefs : q.has('history') ? historyPrefs : q.has('kids') ? {v: 1, ui: {kids_on: true}} : undefined} : msg.type === 'persistent_notification/subscribe' ? {type:'current', notifications:{demo:{notification_id:'demo', ...data.notice, created_at:new Date(Date.now() - 5 * 6e4).toISOString()}}} : {forecast: msg.forecast_type === 'hourly' ? data.hourly : data.daily}), 30); return () => {}; }},
   callService: async (domain, service, data = {}) => {
     if (domain === 'taskmate') return kidsDemo(service, data);
+    if (domain === 'calendar' && service === 'create_event') return addEvent(data);
     const c = {};
     for (const id of ids(data.entity_id)) {
       const cur = hass.states[id]; if (!cur || domain === 'script') continue;
@@ -554,6 +555,10 @@ hass = {states: {}, entities: serverReg.entities, devices: serverReg.devices, ar
 el.setConfig({language: q.get('lang') || 'auto'});
 if (forcedTheme) el.themeMode = forcedTheme;
 let data, built, pending;
+function addEvent(e) {
+  const at = k => e[`${k}_date`] ? {date: e[`${k}_date`]} : {dateTime: new Date(e[`${k}_date_time`].replace(' ', 'T')).toISOString()};
+  (data.cal[e.entity_id] ||= []).push({summary: e.summary, location: e.location, start: at('start'), end: at('end')});
+}
 async function localize() {
   const lang = el.lang;
   if (pending?.lang === lang) return;

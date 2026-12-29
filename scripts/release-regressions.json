@@ -894,6 +894,9 @@
     ],
     "0.30.0 start page of this device (460)": [
       "idle-return.test.mjs"
+    ],
+    "0.30.0 add calendar events (459)": [
+      "calendar-add-459.test.mjs"
     ]
   },
   "translationKeys": [
