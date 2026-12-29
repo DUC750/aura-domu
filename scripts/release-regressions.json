@@ -882,6 +882,15 @@
     "0.29.0 position buttons and slats percentage": [
       "cover-presets-37.test.mjs",
       "cover-tilt.test.mjs"
+    ],
+    "0.29.1 extra status and buttons of a blind": [
+      "cover-extras.test.mjs"
+    ],
+    "0.29.1 name of a blind opens its window": [
+      "cover-tilt.test.mjs"
+    ],
+    "0.29.1 icons of Hue scenes": [
+      "light-scenes-416.test.mjs"
     ]
   },
   "translationKeys": [

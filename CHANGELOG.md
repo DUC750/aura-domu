@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.29.1
+
+- **Blinds with their own automation:** you can now show an extra status, for example "Paused until 15:05", and up to four extra buttons, for example the switch of your sun protection. Open the blind, tap the gear and choose Extra status and Extra buttons. No YAML needed.
+- **Blinds:** tapping the name of a blind opens its window again.
+- **Scenes of lights:** more names of Hue scenes get a fitting icon, for example Nachtlicht, Ruhephase and Natural light.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.29.0
 
 - **Ventilation units:** you can now add a ventilation unit in Settings → Heating → Ventilation units, also one without a device in Home Assistant, such as a Modbus unit. Choose its sensors, correct the ones Aura found, rename or hide a unit. No YAML needed.
