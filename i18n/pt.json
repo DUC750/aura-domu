@@ -1868,6 +1868,8 @@
     "Rozmiar kart „Teraz”": "Tamanho dos cartões «Agora»",
     "Kompaktowy": "Compacto",
     "Odświeżanie migawek kamer": "Atualização de instantâneos das câmaras",
+    "Aura wylicza sieć z domu, paneli i magazynu. Gdy zabraknie jednego z tych odczytów, zniknie też sieć. Pewniej jest dodać tu czujnik mocy (W) swojego licznika.": "O Aura calcula a rede a partir da casa, dos painéis e da bateria. Se faltar uma destas leituras, falta também a rede. É mais seguro adicionar aqui o sensor de potência (W) do seu contador.",
+    "Aura nie zna teraz mocy sieci. Dodaj tu czujnik mocy (W) swojego licznika.": "O Aura não conhece agora a potência da rede. Adicione aqui o sensor de potência (W) do seu contador.",
     "Brak odczytu ze źródła gazu": "Sem leitura da fonte de gás",
     "Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).": "O mosaico «Gás hoje» aparece quando o gás é adicionado no painel Energia do HA ou em energy_page (gas_today_kwh / gas_today_m3).",
     "Asystent głosowy": "Assistente de voz",

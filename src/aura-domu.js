@@ -2835,6 +2835,8 @@ const EN = {
   'Pyłki':'Pollen','Bardzo niski':'Very low','Bardzo wysoki':'Very high','Leszczyna':'Hazel','Olsza':'Alder','Brzoza':'Birch','Jesion':'Ash','Oliwka':'Olive','Trawy':'Grass','Żyto':'Rye','Bylica':'Mugwort','Ambrozja':'Ragweed','Zarodniki grzybów':'Mould spores','Drzewa':'Trees','Chwasty':'Weeds',
   'Najwięcej: {list}':'Most: {list}','jutro: {l}':'tomorrow: {l}','Dziś brak pylenia':'No pollen in the air today','Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.':'No pollen data. Open-Meteo provides it only for Europe and during the pollen season.',
   'Pyłki z internetu':'Pollen from the internet','Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.':'For the Weather tab, when Home Assistant has no pollen integration (e.g. DWD). Aura then sends the approximate home location from Home Assistant to Open-Meteo. Europe only, during the pollen season.',
+  'Aura wylicza sieć z domu, paneli i magazynu. Gdy zabraknie jednego z tych odczytów, zniknie też sieć. Pewniej jest dodać tu czujnik mocy (W) swojego licznika.':'Aura works out the grid from the home, solar and battery. If one of these readings is missing, the grid is missing too. It is safer to add the power sensor (W) of your meter here.',
+  'Aura nie zna teraz mocy sieci. Dodaj tu czujnik mocy (W) swojego licznika.':'Aura does not know the grid power now. Add the power sensor (W) of your meter here.',
   'Sieć – pobór (moc)':'Grid – import power','Sieć – oddawanie (moc)':'Grid – export power','Magazyn – rozładowanie (moc)':'Battery – discharge power','Magazyn – ładowanie (moc)':'Battery – charge power','Osobne czujniki: pobór i oddawanie':'Separate sensors: import and export','Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.':'For inverters that report import and export (or charge and discharge) as two positive sensors. Aura works out the difference itself, no helper sensors needed.','Uzbrojone {n}/{m}':'Armed {n}/{m}',
   'Centrala alarmowa':'Alarm panel','Rozbrój':'Disarm','Własny':'Custom','Zmienione przez: {n}':'Changed by: {n}','Kod wpiszesz w okienku. Aura go nie zapisuje.':'You enter the code in a small window. Aura does not save it.','Centrala alarmowa nie przyjęła polecenia.':'The alarm panel rejected the command.','Uzbrój: {n}':'Arm: {n}','Wpisz kod':'Enter the code','Wyczyść':'Clear','Usuń cyfrę':'Delete digit','Kod nie jest nigdzie zapisywany.':'The code is not saved anywhere.','Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.':'The alarm panel rejected the command. Check the code.',
   'Chipy':'Chips','Chipy: {n}':'Chips: {n}','Dodaj chip':'Add chip','Ukryj przy 0':'Hide at 0','Powyżej 0: „+” i kolor':'Above 0: “+” and colour','Chipy na kafelku (najwyżej 3)':'Chips on the tile (up to 3)','Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.':'Chips show the value of another entity below the value of this tile. They disappear without a reading.',
@@ -7758,7 +7760,7 @@ class AuraDomu extends HTMLElement {
         if (Object.hasOwn(draft,name) && typeof draft[name] === 'string') draft[name] = value;
         return;
       }
-      if (ev.target.matches('.own-icon-search')) { this.filterOwnIcons(); return; } if (ev.target.matches('.cover-pos')) ev.target.style.setProperty('--pos',ev.target.value); if (ev.target.matches('.dev-search')) { this.devQuery = ev.target.value; this.renderDevList(); } else if (ev.target.matches('.set-search')) { this.setQuery = ev.target.value; this.applySettingsSearch(); }
+      if (ev.target.matches('.own-icon-search')) { this.filterOwnIcons(); return; } if (ev.target.matches('.cover-pos')) this.coverSliderMoves(ev.target); if (ev.target.matches('.dev-search')) { this.devQuery = ev.target.value; this.renderDevList(); } else if (ev.target.matches('.set-search')) { this.setQuery = ev.target.value; this.applySettingsSearch(); }
       else if (ev.target.matches('.lights-search')) { this.lightQuery = ev.target.value; this.renderLights(); }
       else if (ev.target.matches('.setup-search')) { this.setupQuery = ev.target.value; this.renderSetupDiagnostics(); }
       if (ev.target.matches('.virtual-fields input') && this.editing?.type === 'virtual-device') {
@@ -10847,6 +10849,12 @@ class AuraDomu extends HTMLElement {
   // otwarcie jednym stuknięciem tylko wtedy, gdy na pewno nie jest to brama, drzwi, część auta ani nieznane urządzenie
   coverGuarded(row,item) { return !['shade','awning','window','damper'].includes(this.coverKindOf(row,item)); }
   // suwak pozycji tylko dla pewnej rolety (strona mogła powstać przed zmianą rozpoznania)
+  // the slider and the percentage of its caption follow the finger (slats, and the position in the window of a blind with slats)
+  coverSliderMoves(input) {
+    input.style.setProperty('--pos',input.value);
+    const caption = input.closest(input.dataset.tilt != null ? '.blind-tilt' : '.has-slider'), value = (input.dataset.tilt != null ? caption : caption?.previousElementSibling)?.querySelector?.(':scope > b');
+    if (value) value.textContent = `${input.value}%`;
+  }
   coverPos(id,position,tilt = false) {
     if (this.coverKindOf(this.row(id)) !== 'shade') { this.queue(); return; }
     if (tilt) { void this.call(`${id}:set_cover_tilt_position`,'cover','set_cover_tilt_position',{entity_id:id,tilt_position:position},'Roleta nie przyjęła polecenia.'); return; }
@@ -16975,6 +16983,11 @@ class AuraDomu extends HTMLElement {
     const sub = {grid:now.grid == null || Math.abs(now.grid) < 5 ? T('Sieć') : T(now.grid > 0 ? 'pobór z sieci' : 'oddawanie do sieci'),home:houseText(),solar:T('Fotowoltaika'),
       battery:now.soc != null ? `${format(now.soc)}% · ${T(now.battery == null || Math.abs(now.battery) < 5 ? 'Magazyn energii' : now.battery > 0 ? 'rozładowanie' : 'ładowanie')}` : T('Magazyn energii'),
       ev:(()=>{ const e = now.evCar; return e?.soc != null ? `${format(e.soc)}% · ${T(e.charging ? 'ładuje' : 'Samochód')}` : T('Samochód'); })()};
+    // a sensor is chosen but gives nothing now: say so, a dash alone looks like a fault of the picture
+    const dead = T('Brak odczytu');
+    if (now.grid === null) sub.grid = dead;
+    if (now.solar === null) sub.solar = dead;
+    if (now.battery === null) sub.battery = now.soc != null ? `${format(now.soc)}% · ${dead}` : dead;
     const cut = t => { const a = Array.from(t); return a.length > 14 ? `${a.slice(0,13).join('')}…` : t; };
     devs.forEach((d,i)=>{ name[`d${i}`] = d.name; sub[`d${i}`] = cut(this.displayText(d.name)); });
     const labels = {};
@@ -21818,7 +21831,10 @@ class AuraDomu extends HTMLElement {
       const sum = def.kwh ? this.usageEnergy() : null;
       // zużycie domu wskazane na czujnik sieci: przy panelach albo magazynie to dwie różne liczby
       const gridTwin = key === 'home_power' && (src.solar.length || src.battery.length) && list.some(id=>src.grid.some(g=>[g.power?.rate,g.power?.from,g.power?.to].includes(id)));
-      const note = more.length ? `<small>${escapeHTML(T('Aura dolicza też źródła z panelu Energia HA. Jeśli to samo urządzenie jest tu dwa razy, stuknij „Nie licz”.'))}</small>` : gridTwin ? `<small class="warn">${escapeHTML(T('To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.'))}</small>` : def.kwh ? `<small>${escapeHTML(sum ? `${T('Razem')}: ${[format(sum.kwh,'kWh'),sum.label].filter(Boolean).join(' · ')}${sum.skipped ? ` · ${T('pominięte (inny okres albo podwójne liczenie): {n}',{n:sum.skipped})}` : ''}` : own.length ? T('Brak odczytu') : T('Bez wyboru Aura szuka liczników miesięcznych (np. z taryfami) i je sumuje.'))}</small>` : def.note ? `<small>${escapeHTML(T(def.note))}</small>` : '';
+      // no grid sensor at all: say that the grid is only worked out, or that a sensor is needed
+      const gridHint = key === 'grid_power' && !list.length && !fromHA.grid_import_power.some(Boolean) && !fromHA.grid_export_power.some(Boolean) && (src.solar.length || src.battery.length)
+        ? this.energyNow()?.grid != null ? 'Aura wylicza sieć z domu, paneli i magazynu. Gdy zabraknie jednego z tych odczytów, zniknie też sieć. Pewniej jest dodać tu czujnik mocy (W) swojego licznika.' : 'Aura nie zna teraz mocy sieci. Dodaj tu czujnik mocy (W) swojego licznika.' : '';
+      const note = gridHint ? `<small>${escapeHTML(T(gridHint))}</small>` : more.length ? `<small>${escapeHTML(T('Aura dolicza też źródła z panelu Energia HA. Jeśli to samo urządzenie jest tu dwa razy, stuknij „Nie licz”.'))}</small>` : gridTwin ? `<small class="warn">${escapeHTML(T('To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.'))}</small>` : def.kwh ? `<small>${escapeHTML(sum ? `${T('Razem')}: ${[format(sum.kwh,'kWh'),sum.label].filter(Boolean).join(' · ')}${sum.skipped ? ` · ${T('pominięte (inny okres albo podwójne liczenie): {n}',{n:sum.skipped})}` : ''}` : own.length ? T('Brak odczytu') : T('Bez wyboru Aura szuka liczników miesięcznych (np. z taryfami) i je sumuje.'))}</small>` : def.note ? `<small>${escapeHTML(T(def.note))}</small>` : '';
       return `<div class="energy-key">${icon(def.glyph)}<div><b>${escapeHTML(T(def.label))}</b>${items || meterRows ? items + meterRows : `<small>—</small>`}${note}${meterNote}</div>${def.multi || own.length < def.max ? `<button class="mini" data-act="energy-add" data-key="${key}" aria-haspopup="dialog">${def.multi && own.length ? T('Edytuj') : `+ ${T('Dodaj')}`}</button>` : ''}</div>`;
     }).join('');
     const rateOptions = this.rateOptionsHTML();

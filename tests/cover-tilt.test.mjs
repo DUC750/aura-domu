@@ -157,3 +157,13 @@ test('the slats button moves to the open and the closed position that Home Assis
     assert.equal(JSON.stringify(card.calls), JSON.stringify([['cover', 'set_cover_tilt_position', {entity_id:['cover.venetian'], tilt_position:sent}]]));
   }
 });
+
+test('the percentage follows the finger while a slider is moved, without a command', () => {
+  const card = blind(255, {current_tilt_position:0}), b = {textContent:'0%'}, set = {};
+  const slider = tilt => ({value:'45', dataset:tilt ? {tilt:'set'} : {}, style:{setProperty:(k, v) => { set[k] = v; }},
+    closest:s => s === '.blind-tilt' && tilt ? {querySelector:() => b} : s === '.has-slider' && !tilt ? {previousElementSibling:{querySelector:() => b}} : null});
+  card.coverSliderMoves(slider(true));
+  assert.equal(b.textContent, '45%'); assert.equal(set['--pos'], '45');
+  b.textContent = '80%'; card.coverSliderMoves(slider(false)); assert.equal(b.textContent, '45%');
+  card.coverSliderMoves({value:'10', dataset:{}, style:{setProperty() {}}, closest:() => ({previousElementSibling:null})});
+});

@@ -1868,6 +1868,8 @@
     "Rozmiar kart „Teraz”": "Grootte van “Nu”-kaarten",
     "Kompaktowy": "Compact",
     "Odświeżanie migawek kamer": "Vernieuwen van camerasnapshots",
+    "Aura wylicza sieć z domu, paneli i magazynu. Gdy zabraknie jednego z tych odczytów, zniknie też sieć. Pewniej jest dodać tu czujnik mocy (W) swojego licznika.": "Aura berekent het net uit het huis, de zonnepanelen en de batterij. Ontbreekt een van deze metingen, dan ontbreekt ook het net. Het is zekerder om hier de vermogenssensor (W) van je meter toe te voegen.",
+    "Aura nie zna teraz mocy sieci. Dodaj tu czujnik mocy (W) swojego licznika.": "Aura kent het netvermogen nu niet. Voeg hier de vermogenssensor (W) van je meter toe.",
     "Brak odczytu ze źródła gazu": "Geen meting van gasbron",
     "Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).": "De tegel “Gas vandaag” verschijnt wanneer gas is toegevoegd in het Energie-dashboard van HA of in energy_page (gas_today_kwh / gas_today_m3).",
     "Asystent głosowy": "Spraakassistent",

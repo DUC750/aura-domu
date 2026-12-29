@@ -1946,6 +1946,8 @@
     "Rozmiar kart „Teraz”": "“Now” card size",
     "Kompaktowy": "Compact",
     "Odświeżanie migawek kamer": "Camera snapshot refresh",
+    "Aura wylicza sieć z domu, paneli i magazynu. Gdy zabraknie jednego z tych odczytów, zniknie też sieć. Pewniej jest dodać tu czujnik mocy (W) swojego licznika.": "Aura works out the grid from the home, solar and battery. If one of these readings is missing, the grid is missing too. It is safer to add the power sensor (W) of your meter here.",
+    "Aura nie zna teraz mocy sieci. Dodaj tu czujnik mocy (W) swojego licznika.": "Aura does not know the grid power now. Add the power sensor (W) of your meter here.",
     "Brak odczytu ze źródła gazu": "No reading from gas source",
     "Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).": "The “Gas today” tile appears when gas is added in the HA Energy dashboard or in energy_page (gas_today_kwh / gas_today_m3).",
     "Wybrane: {n}": "Chosen: {n}",

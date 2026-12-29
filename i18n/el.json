@@ -1868,6 +1868,8 @@
     "Rozmiar kart „Teraz”": "Μέγεθος καρτών «Τώρα»",
     "Kompaktowy": "Συμπαγές",
     "Odświeżanie migawek kamer": "Ανανέωση στιγμιοτύπων καμερών",
+    "Aura wylicza sieć z domu, paneli i magazynu. Gdy zabraknie jednego z tych odczytów, zniknie też sieć. Pewniej jest dodać tu czujnik mocy (W) swojego licznika.": "Το Aura υπολογίζει το δίκτυο από το σπίτι, τα φωτοβολταϊκά και την μπαταρία. Αν λείπει μία από αυτές τις ενδείξεις, λείπει και το δίκτυο. Είναι ασφαλέστερο να προσθέσετε εδώ τον αισθητήρα ισχύος (W) του μετρητή σας.",
+    "Aura nie zna teraz mocy sieci. Dodaj tu czujnik mocy (W) swojego licznika.": "Το Aura δεν γνωρίζει τώρα την ισχύ του δικτύου. Προσθέστε εδώ τον αισθητήρα ισχύος (W) του μετρητή σας.",
     "Brak odczytu ze źródła gazu": "Χωρίς ένδειξη από την πηγή αερίου",
     "Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).": "Το πλακίδιο «Αέριο σήμερα» εμφανίζεται όταν προστεθεί αέριο στον πίνακα Ενέργειας HA ή στο energy_page (gas_today_kwh / gas_today_m3).",
     "Asystent głosowy": "Φωνητικός βοηθός",

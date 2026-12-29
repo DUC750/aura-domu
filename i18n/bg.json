@@ -1793,6 +1793,8 @@
     "Rozmiar kart „Teraz”": "Размер на картите „Сега“",
     "Kompaktowy": "Компактен",
     "Odświeżanie migawek kamer": "Опресняване на снимките от камери",
+    "Aura wylicza sieć z domu, paneli i magazynu. Gdy zabraknie jednego z tych odczytów, zniknie też sieć. Pewniej jest dodać tu czujnik mocy (W) swojego licznika.": "Aura изчислява мрежата от дома, панелите и батерията. Ако липсва едно от тези показания, липсва и мрежата. По-сигурно е да добавите тук сензора за мощност (W) на вашия електромер.",
+    "Aura nie zna teraz mocy sieci. Dodaj tu czujnik mocy (W) swojego licznika.": "Aura в момента не знае мощността от мрежата. Добавете тук сензора за мощност (W) на вашия електромер.",
     "Brak odczytu ze źródła gazu": "Няма показания от източника на газ",
     "Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).": "Плочката „Газ днес“ се появява, когато газта е добавена в таблото Енергия на HA или в energy_page (gas_today_kwh / gas_today_m3).",
     "Wybrane: {n}": "Избрано: {n}",

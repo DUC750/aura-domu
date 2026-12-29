@@ -1868,6 +1868,8 @@
     "Rozmiar kart „Teraz”": "ขนาดการ์ด “ตอนนี้”",
     "Kompaktowy": "กะทัดรัด",
     "Odświeżanie migawek kamer": "การรีเฟรชภาพนิ่งของกล้อง",
+    "Aura wylicza sieć z domu, paneli i magazynu. Gdy zabraknie jednego z tych odczytów, zniknie też sieć. Pewniej jest dodać tu czujnik mocy (W) swojego licznika.": "Aura คำนวณไฟจากการไฟฟ้าจากบ้าน แผงโซลาร์ และแบตเตอรี่ หากค่าใดค่าหนึ่งหายไป ค่าไฟจากการไฟฟ้าก็จะหายไปด้วย ควรเพิ่มเซ็นเซอร์กำลังไฟ (W) ของมิเตอร์ที่นี่เพื่อความแน่นอน",
+    "Aura nie zna teraz mocy sieci. Dodaj tu czujnik mocy (W) swojego licznika.": "ตอนนี้ Aura ไม่ทราบกำลังไฟจากการไฟฟ้า เพิ่มเซ็นเซอร์กำลังไฟ (W) ของมิเตอร์ที่นี่",
     "Brak odczytu ze źródła gazu": "ไม่มีค่าที่อ่านได้จากแหล่งแก๊ส",
     "Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).": "ไทล์ “แก๊สวันนี้” จะแสดงเมื่อเพิ่มแก๊สในแดชบอร์ดพลังงานของ HA หรือใน energy_page (gas_today_kwh / gas_today_m3)",
     "Asystent głosowy": "ผู้ช่วยเสียง",

@@ -1869,6 +1869,8 @@
     "Rozmiar kart „Teraz”": "Dimensiunea cardurilor „Acum”",
     "Kompaktowy": "Compact",
     "Odświeżanie migawek kamer": "Reîmprospătarea capturilor camerelor",
+    "Aura wylicza sieć z domu, paneli i magazynu. Gdy zabraknie jednego z tych odczytów, zniknie też sieć. Pewniej jest dodać tu czujnik mocy (W) swojego licznika.": "Aura calculează rețeaua din casă, panouri și baterie. Dacă lipsește una dintre aceste citiri, lipsește și rețeaua. Este mai sigur să adăugați aici senzorul de putere (W) al contorului.",
+    "Aura nie zna teraz mocy sieci. Dodaj tu czujnik mocy (W) swojego licznika.": "Aura nu cunoaște acum puterea rețelei. Adăugați aici senzorul de putere (W) al contorului.",
     "Brak odczytu ze źródła gazu": "Fără citire de la sursa de gaz",
     "Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).": "Dala „Gaz azi” apare când gazul este adăugat în panoul Energie HA sau în energy_page (gas_today_kwh / gas_today_m3).",
     "Asystent głosowy": "Asistent vocal",

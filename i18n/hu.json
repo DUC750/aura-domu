@@ -1868,6 +1868,8 @@
     "Rozmiar kart „Teraz”": "A „Most” kártyák mérete",
     "Kompaktowy": "Kompakt",
     "Odświeżanie migawek kamer": "Kamera-pillanatképek frissítése",
+    "Aura wylicza sieć z domu, paneli i magazynu. Gdy zabraknie jednego z tych odczytów, zniknie też sieć. Pewniej jest dodać tu czujnik mocy (W) swojego licznika.": "Az Aura a hálózatot a ház, a napelemek és az akkumulátor adataiból számolja. Ha ezek közül egy hiányzik, a hálózat is hiányzik. Biztosabb, ha itt hozzáadod a mérőórád teljesítményérzékelőjét (W).",
+    "Aura nie zna teraz mocy sieci. Dodaj tu czujnik mocy (W) swojego licznika.": "Az Aura most nem ismeri a hálózati teljesítményt. Add hozzá itt a mérőórád teljesítményérzékelőjét (W).",
     "Brak odczytu ze źródła gazu": "Nincs adat a gázforrásból",
     "Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).": "A „Gáz ma” csempe akkor jelenik meg, ha a gáz szerepel a HA Energia irányítópultján vagy az energy_page alatt (gas_today_kwh / gas_today_m3).",
     "Asystent głosowy": "Hangasszisztens",

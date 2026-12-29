@@ -1833,6 +1833,8 @@
     "Rozmiar kart „Teraz”": "Storlek på ”Nu”-kort",
     "Kompaktowy": "Kompakt",
     "Odświeżanie migawek kamer": "Uppdatering av kamerabilder",
+    "Aura wylicza sieć z domu, paneli i magazynu. Gdy zabraknie jednego z tych odczytów, zniknie też sieć. Pewniej jest dodać tu czujnik mocy (W) swojego licznika.": "Aura räknar ut elnätet från hemmet, solcellerna och batteriet. Saknas ett av dessa värden saknas även elnätet. Det är säkrare att lägga till effektsensorn (W) från din elmätare här.",
+    "Aura nie zna teraz mocy sieci. Dodaj tu czujnik mocy (W) swojego licznika.": "Aura känner inte till elnätets effekt just nu. Lägg till effektsensorn (W) från din elmätare här.",
     "Brak odczytu ze źródła gazu": "Ingen avläsning från gaskälla",
     "Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).": "Kortet ”Gas i dag” visas när gas har lagts till i HA:s energipanel eller i energy_page (gas_today_kwh / gas_today_m3).",
     "Asystent głosowy": "Röstassistent",

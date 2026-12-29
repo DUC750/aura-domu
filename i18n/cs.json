@@ -1872,6 +1872,8 @@
     "Rozmiar kart „Teraz”": "Velikost karet „Nyní“",
     "Kompaktowy": "Kompaktní",
     "Odświeżanie migawek kamer": "Obnovování snímků kamer",
+    "Aura wylicza sieć z domu, paneli i magazynu. Gdy zabraknie jednego z tych odczytów, zniknie też sieć. Pewniej jest dodać tu czujnik mocy (W) swojego licznika.": "Aura vypočítává síť z domu, panelů a baterie. Když jeden z těchto údajů chybí, chybí i síť. Spolehlivější je přidat sem senzor výkonu (W) vašeho elektroměru.",
+    "Aura nie zna teraz mocy sieci. Dodaj tu czujnik mocy (W) swojego licznika.": "Aura teď nezná výkon ze sítě. Přidejte sem senzor výkonu (W) vašeho elektroměru.",
     "Brak odczytu ze źródła gazu": "Žádné čtení ze zdroje plynu",
     "Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).": "Dlaždice „Plyn dnes“ se zobrazí, když je plyn přidán v panelu Energie HA nebo v energy_page (gas_today_kwh / gas_today_m3).",
     "Asystent głosowy": "Hlasový asistent",
