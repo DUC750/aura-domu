@@ -9635,7 +9635,7 @@ class AuraDomu extends HTMLElement {
   ringOptions(kind,room) {
     if (kind === 'media') return this.mediaOptions(room);
     if (kind === 'light') {
-      const lights = this.roomLights(room), dims = lights.filter(r=>this.canDim(r)), lit = list=>list.filter(r=>r.state === 'on');
+      const lights = this.commandable(this.roomLights(room)), dims = lights.filter(r=>this.canDim(r)), lit = list=>list.filter(r=>r.state === 'on');
       if (!dims.length && lights.length < 2) return [];
       const levels = !dims.length ? [] : lights.length < 3 ? [25,50,100] : [50,100];
       const extra = levels.length ? levels.length + 1 : 2, more = lights.length > 6 - extra;
@@ -9653,7 +9653,7 @@ class AuraDomu extends HTMLElement {
       ];
     }
     if (kind === 'blinds') {
-      const all = this.ringShades(room);
+      const all = this.commandable(this.ringShades(room));
       const can = bit=>all.filter(r=>{ const sf = Number(r.attrs.supported_features); return !Number.isFinite(sf) || (sf & bit) > 0; });
       const opt = (key,cap,look,bit,cmd,data = {})=>{
         const list = can(bit);
@@ -9662,7 +9662,7 @@ class AuraDomu extends HTMLElement {
       return [...opt('open','Otwórz',{glyph:'chevUp'},1,'open_cover'),...opt('half','Do połowy',{text:'50%'},4,'set_cover_position',{position:50}),
         ...this.ringSlats(room,all),...opt('close','Zamknij',{glyph:'chevDown'},2,'close_cover'),...opt('stop','Zatrzymaj',{glyph:'square'},8,'stop_cover')];
     }
-    const row = kind === 'climate' ? this.ringClimates(room)[0] : null;
+    const row = kind === 'climate' ? this.commandable(this.ringClimates(room))[0] : null;
     if (!row) return [];
     return [{key:`up:${row.id}`,cap:T('Cieplej'),glyph:'chevUp',run:()=>this.stepTemp(row.id,1)},{key:`down:${row.id}`,cap:T('Chłodniej'),glyph:'chevDown',run:()=>this.stepTemp(row.id,-1)}];
   }
@@ -9688,7 +9688,7 @@ class AuraDomu extends HTMLElement {
       return {title,text:lights.length > 1 ? T('{on} z {n} wł.',{on:on.length,n:lights.length}) : T('Wł.')};
     }
     if (kind === 'blinds') { const list = this.ringShades(room); return {title,text:list.length === 1 ? this.stateText(list[0]) : this.shadesText(list)}; }
-    const list = this.ringClimates(room), row = list[0];
+    const list = this.commandable(this.ringClimates(room)), row = list[0];
     return {title:list.length > 1 ? this.labelFor(row) : title,text:row ? format(this.targets.get(row.id)?.value ?? row.attrs.temperature,this.tempUnit()) : '—'};
   }
   ringRoom(id) { return this.getModel().rooms.find(r=>r.id === id); }
@@ -11311,6 +11311,8 @@ class AuraDomu extends HTMLElement {
     await this.call(id,'light','turn_on',{entity_id:id,...data},'Nie udało się zmienić koloru.');
   }
   coverPresets(id) { const o = this.prefs().entities[id]; return isObj(o) && Array.isArray(o.presets) ? [...o.presets].sort((a,b)=>a - b) : COVER_PRESETS; }
+  // group commands skip view-only devices: call() refuses the whole list when one of them is on it
+  commandable(rows) { return rows.filter(row=>!this.readOnly(row.id)); }
   readOnly(id) { const o = this.prefs().entities[id]; return isObj(o) && o.readonly === true; }
 
   isLight(row) {
@@ -11807,7 +11809,7 @@ class AuraDomu extends HTMLElement {
       const roomsOn = [...new Set(lightsOn.map(row=>row.roomName).filter(name=>name !== T('Bez pokoju')))];
       const lightsBody = `<span class="value">${lights.some(available) ? lightsOnLabel(lightsOn.length) : '—'}</span><small>${T('{n} w pokojach',{n:plN(lights.length,'światło','światła','świateł')})}</small>
         ${roomsOn.length ? `<div class="tags">${roomsOn.slice(0,4).map(name=>`<span class="tag">${escapeHTML(this.displayText(name))}</span>`).join('')}</div>` : ''}
-        ${lightsOn.length ? `<button class="mini" data-act="all-off" ${this.pending.has('all-off') ? 'disabled' : ''}>${icon('power')}${T('Zgaś wszystkie')}</button>` : ''}`;
+        ${this.commandable(lightsOn).length ? `<button class="mini" data-act="all-off" ${this.pending.has('all-off') ? 'disabled' : ''}>${icon('power')}${T('Zgaś wszystkie')}</button>` : ''}`;
       return this.card('lights',lightsOn.length > 0,lightsBody,drawing('light'),true);
     };
     const energyCard = () => {
@@ -11889,7 +11891,7 @@ class AuraDomu extends HTMLElement {
     const coversCard = () => {
       const shadesOpen = cs.list.filter(r=>r.state !== 'closed').length;
       const coversBody = `<span class="value">${escapeHTML(cs.text.split(' · ').slice(1).join(' · ') || '—')}</span><small>${escapeHTML(T('{x} z {n}',{x:plN(shadesOpen,'otwarta','otwarte','otwartych'),n:cs.list.length}))}</small>
-        <div class="device-actions"><button class="mini" data-act="covers" data-cmd="open_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▲ ${T('Otwórz')}</button><button class="mini" data-act="covers" data-cmd="close_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▼ ${T('Zamknij')}</button></div>`;
+        ${this.commandable(cs.list).length ? `<div class="device-actions"><button class="mini" data-act="covers" data-cmd="open_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▲ ${T('Otwórz')}</button><button class="mini" data-act="covers" data-cmd="close_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▼ ${T('Zamknij')}</button></div>` : ''}`;
       return this.card('covers',shadesOpen > 0,coversBody,drawing('blinds'),true);
     };
     const footballTeam = this.tabVisible('football') && this.sportHomeTeam();
@@ -12215,7 +12217,7 @@ class AuraDomu extends HTMLElement {
   }
 
   roomTile(room) {
-    const {lights,on,text} = this.roomStatus(room);
+    const {lights,on,text} = this.roomStatus(room), bulb = this.commandable(lights).length > 0;
     const note = this.displayText(room.cfg?.subtitle || '');
     const glyph = roomIcon(room.name);
     const ig = this.igniteAt?.id === room.id && on > 0 ? this.igniteAt : null;
@@ -12236,10 +12238,10 @@ class AuraDomu extends HTMLElement {
     const roomLabel = [`${T('Otwórz')}: ${name}`,presenceLabel,noticeLabel].filter(Boolean).join(' · ');
     const inner = `<span class="label">${icon(glyph)}${name}</span><span class="room-info">${presenceChip}<span class="value">${escapeHTML(text)}${target != null ? `<small class="room-target"><span class="sep"> · </span>${escapeHTML(T('cel'))} ${escapeHTML(format(target,'°'))}</small>` : ''}</span>${noticeChip}${note ? `<span class="note">${escapeHTML(note)}</span>` : ''}</span>${drawing(roomTileArt(room.name,glyph),true)}`;
     // przy żarówce (przytrzymanie = menu świateł) pasek nie powtarza przycisku świateł
-    const stripKinds = lights.length ? kinds.filter(k=>k !== 'light') : kinds;
+    const stripKinds = bulb ? kinds.filter(k=>k !== 'light') : kinds;
     const strip = stripKinds.length ? `<div class="ring-strip">${stripKinds.map(kind=>`<button data-act="ring" data-ring="${kind}" data-id="${id}" data-on="${this.ringOn(kind,room)}" aria-haspopup="dialog" aria-label="${T('Szybkie menu')} · ${T(RING[kind].label)}: ${name}">${icon(RING[kind].glyph)}</button>`).join('')}</div>` : '';
-    if (!lights.length && strip) return `<article class="${cls}"><button class="room-hit" data-room="${id}" aria-label="${roomLabel}"></button>${inner}${strip}</article>`;
-    if (!lights.length) return `<button class="${cls}" data-room="${id}">${inner}<span class="arrow">${icon('arrow')}</span></button>`;
+    if (!bulb && strip) return `<article class="${cls}"><button class="room-hit" data-room="${id}" aria-label="${roomLabel}"></button>${inner}${strip}</article>`;
+    if (!bulb) return `<button class="${cls}" data-room="${id}">${inner}<span class="arrow">${icon('arrow')}</span></button>`;
     return `<article class="${cls}"${style}><button class="room-hit" data-room="${id}" aria-label="${roomLabel}"></button>${inner}${strip}<button class="bulb" data-act="room" data-id="${id}" ${kinds.includes('light') ? 'data-ring="light" ' : ''}aria-pressed="${on > 0}" aria-label="${T(on ? 'Zgaś światła' : 'Zapal światła')}: ${name}" ${this.pending.has(`room:${room.id}`) ? 'disabled' : ''}>${icon('light')}</button></article>`;
   }
 
@@ -13117,6 +13119,13 @@ class AuraDomu extends HTMLElement {
       ready.set(url,false);
       const file = new Image();
       file.onload = () => { ready.set(url,true); this.queue(); };
+      // no connection: up to 5 more tries, each after a longer pause (5 s to about 7 min)
+      file.onerror = () => {
+        const fails = this.liveFails ||= new Map(), n = fails.get(url) || 0;
+        if (n >= 5) return;
+        fails.set(url,n + 1);
+        setTimeout(()=>{ ready.delete(url); this.queue(); },5000 * 3 ** n);
+      };
       file.src = url;
     }
     return ready.get(url) ? sceneLive(key,this.theme === 'dark' ? 'dark' : 'light',tokens) : '';
@@ -14972,7 +14981,7 @@ class AuraDomu extends HTMLElement {
   // Shown only when supported_features reports tilt; a missing value counts as no tilt
   coverTilt(row,item,name) {
     const sf = Number(row.attrs.supported_features);
-    if (!available(row) || !(sf & (16 | 32 | 128)) || this.coverKindOf(row,item) !== 'shade') return '';
+    if (!available(row) || this.readOnly(row.id) || !(sf & (16 | 32 | 128)) || this.coverKindOf(row,item) !== 'shade') return '';
     const raw = row.attrs.current_tilt_position, known = raw != null && Number.isFinite(Number(raw));
     const tilt = known ? Math.max(0,Math.min(100,Math.round(Number(raw)))) : 50, id = escapeHTML(row.id);
     const b = (cmd,label) => `<button class="mini" data-act="cover" data-cmd="${cmd}" data-id="${id}" data-tilt="${cmd}" aria-label="${escapeHTML(`${T(label)} · ${T('Lamele')} · ${name}`)}" ${this.pending.has(`${row.id}:${cmd}`) ? 'disabled' : ''}>${escapeHTML(T(label))}</button>`;
@@ -14984,7 +14993,7 @@ class AuraDomu extends HTMLElement {
   blindTile(item,room = '') {
     const row = this.row(item.entity);
     if (!row) return '';
-    const a = row.attrs, id = escapeHTML(row.id), sf = Number(a.supported_features), can = bit => !Number.isFinite(sf) || (sf & bit) > 0, on = available(row);
+    const a = row.attrs, id = escapeHTML(row.id), sf = Number(a.supported_features), ro = this.readOnly(row.id), can = bit => !ro && (!Number.isFinite(sf) || (sf & bit) > 0), on = available(row);
     const known = a.current_position != null;
     const pos = known ? Math.max(0,Math.min(100,Number(a.current_position))) : row.state === 'closed' ? 0 : row.state === 'open' ? 100 : 50;
     const unsure = on && !known && row.state !== 'closed';
@@ -14997,12 +15006,12 @@ class AuraDomu extends HTMLElement {
     const presetRow = presets.length ? `<div class="blind-presets">${presets.map(p=>{ const armed = this.lockArm === `${row.id}:preset:${p}`; return `<button class="mini${known && Math.round(pos) === p ? ' on' : ''}${armed ? ' arm' : ''}" data-act="cover-preset" data-id="${id}" data-val="${p}" aria-label="${escapeHTML(armed ? T('Stuknij ponownie') : `${T('Pozycja')} ${p}%`)}" ${this.pending.has(`${row.id}:set_cover_position`) ? 'disabled' : ''}>${armed ? escapeHTML(T('Stuknij ponownie')) : `${p}%`}</button>`; }).join('')}</div>` : '';
     const moving = ['opening','closing'].includes(row.state);
     return `<article class="tile blind${on && pos > 0 ? ' active' : ''}${moving ? ' moving' : ''}${on ? '' : ' off'}"><button class="label blind-open" data-act="details" data-id="${id}" title="${id}">${icon('blinds')}<span>${escapeHTML(item.name ? this.displayText(item.name) : this.labelFor(row))}${room ? `<small>${escapeHTML(room)}</small>` : ''}</span></button>
-      <div class="card-body"><button class="blind-open" data-act="details" data-id="${id}" data-val="art" tabindex="-1" aria-hidden="true">${art}</button><span class="value">${escapeHTML(this.stateText(row))}</span><div class="blind-ctl${can(4) && on ? ' has-slider' : ''}">${slider}${can(1) ? b('open_cover','Otwórz','▲',!(row.state === 'open' && pos >= 100)) : ''}${can(8) ? b('stop_cover','Zatrzymaj','■',moving || !can(1) || !can(2)) : ''}${can(2) ? b('close_cover','Zamknij','▼',row.state !== 'closed') : ''}</div>${presetRow}${this.coverTilt(row,item,item.name ? this.displayText(item.name) : this.labelFor(row))}</div></article>`;
+      <div class="card-body"><button class="blind-open" data-act="details" data-id="${id}" data-val="art" tabindex="-1" aria-hidden="true">${art}</button><span class="value">${escapeHTML(this.stateText(row))}</span>${ro ? '' : `<div class="blind-ctl${can(4) && on ? ' has-slider' : ''}">${slider}${can(1) ? b('open_cover','Otwórz','▲',!(row.state === 'open' && pos >= 100)) : ''}${can(8) ? b('stop_cover','Zatrzymaj','■',moving || !can(1) || !can(2)) : ''}${can(2) ? b('close_cover','Zamknij','▼',row.state !== 'closed') : ''}</div>`}${presetRow}${this.coverTilt(row,item,item.name ? this.displayText(item.name) : this.labelFor(row))}</div></article>`;
   }
   renderCovers() {
     const cs = this.coverSummary();
     const shades = new Set(this.shadeRows().map(r=>r.id));
-    const any50 = this.shadeRows().some(r=>available(r) && (Number(r.attrs.supported_features) & 4));
+    const free = this.commandable(this.shadeRows()), any50 = free.some(r=>available(r) && (Number(r.attrs.supported_features) & 4));
     this.renderPageScene('covers','Pozycja',cs ? cap(this.shadesText(cs.list)) : T('Brak odczytu'),'',[
       ['blinds',cs ? plN(cs.list.length,'roleta','rolety','rolet') : '']
     ],Boolean(cs?.list.some(row=>row.state === 'open' || row.state === 'opening')));
@@ -15030,7 +15039,7 @@ class AuraDomu extends HTMLElement {
       blocks.push({key:'extra',label:'Dodatkowe kafelki',html:this.tabExtraBlock('covers',editing)});
       body = this.tabSections('covers',blocks);
     }
-    const head = `<div class="rooms-head"><button class="mini" data-act="covers" data-cmd="open_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▲ ${T('Otwórz wszystkie')}</button>${any50 ? `<button class="mini" data-act="covers" data-cmd="set_cover_position" data-val="50" ${this.pending.has('covers') ? 'disabled' : ''}>◐ 50%</button>` : ''}<button class="mini" data-act="covers" data-cmd="close_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▼ ${T('Zamknij wszystkie')}</button></div>${editing ? this.tabEditTools('covers',hidden) : ''}`;
+    const head = `${free.length || !shades.size ? `<div class="rooms-head"><button class="mini" data-act="covers" data-cmd="open_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▲ ${T('Otwórz wszystkie')}</button>${any50 ? `<button class="mini" data-act="covers" data-cmd="set_cover_position" data-val="50" ${this.pending.has('covers') ? 'disabled' : ''}>◐ 50%</button>` : ''}<button class="mini" data-act="covers" data-cmd="close_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▼ ${T('Zamknij wszystkie')}</button></div>` : ''}${editing ? this.tabEditTools('covers',hidden) : ''}`;
     this.setHTML('#covers-body',head + (body || `<p class="empty">${T('Brak rolet w konfiguracji pokoi.')}</p>`));
     this.popLag();
   }
@@ -18570,7 +18579,7 @@ class AuraDomu extends HTMLElement {
     for (const row of found) { const key = row.roomName || none; if (!rooms.has(key)) rooms.set(key,[]); rooms.get(key).push(row); }
     const list = [...rooms].sort(([a],[b])=>(a === none) - (b === none) || collator.compare(this.displayText(a),this.displayText(b)));
     // the button turns off every light of the home, so it is not shown next to a filtered list
-    const all = on && !words.length ? `<button class="mini" data-act="all-off" ${this.pending.has('all-off') ? 'disabled' : ''}>${icon('power')}${escapeHTML(T('Zgaś wszystkie'))}</button>` : '';
+    const all = this.commandable(lights).some(row=>row.state === 'on') && !words.length ? `<button class="mini" data-act="all-off" ${this.pending.has('all-off') ? 'disabled' : ''}>${icon('power')}${escapeHTML(T('Zgaś wszystkie'))}</button>` : '';
     return `<div class="lights-top"><span class="state-chip">${icon('light')}${escapeHTML(lights.some(available) ? lightsOnLabel(on) : T('Brak odczytu'))}</span>${all}</div>${
       list.map(([name,rows])=>`<p class="srv-sec">${escapeHTML(this.displayText(name))}</p><div class="entity-grid">${rows.sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b))).map(row=>this.lampTile({entity:row.id})).join('')}</div>`).join('') || `<p class="note-line">${escapeHTML(T('Brak wyników.'))}</p>`}`;
   }
@@ -23536,7 +23545,7 @@ class AuraDomu extends HTMLElement {
     }
     if (act === 'covers') {
       const bit = {open_cover:1,close_cover:2,set_cover_position:4}[button.dataset.cmd] || 0, cmd = button.dataset.cmd;
-      const list = this.shadeRows().filter(r=>{ const sf = Number(r.attrs.supported_features); return available(r) && (!bit || !Number.isFinite(sf) || (sf & bit) > 0); });
+      const list = this.commandable(this.shadeRows()).filter(r=>{ const sf = Number(r.attrs.supported_features); return available(r) && (!bit || !Number.isFinite(sf) || (sf & bit) > 0); });
       if (list.length) void this.call('covers','cover',cmd,{entity_id:list.map(r=>r.id),...(cmd === 'set_cover_position' ? {position:Number(button.dataset.val) || 50} : {})},'Rolety nie przyjęły polecenia.');
     }
     if (act === 'lock') void this.lockCmd(id,button.dataset.cmd);
@@ -23650,7 +23659,7 @@ class AuraDomu extends HTMLElement {
     const room = this.getModel().rooms.find(item=>item.id === id);
     const key = `room:${id}`;
     if (!room || this.pending.has(key)) return;
-    const lights = this.roomLights(room);
+    const lights = this.commandable(this.roomLights(room));
     if (!lights.length) return this.navigate('room',id);
     if (lights.some(r=>this.needsConfirm(r.id)) && !this.confirmTap(id,key)) return;
     const turnOn = !lights.some(row=>row.state === 'on');
@@ -23665,7 +23674,7 @@ class AuraDomu extends HTMLElement {
   }
 
   async allOff() {
-    const ids = this.getModel().rows.filter(row=>this.isLight(row) && row.state === 'on').map(row=>row.id);
+    const ids = this.commandable(this.getModel().rows).filter(row=>this.isLight(row) && row.state === 'on').map(row=>row.id);
     if (!ids.length || this.pending.has('all-off')) return;
     if (await this.call('all-off','homeassistant','turn_off',{entity_id:ids},'Nie udało się zgasić świateł.')) this.toast(T('Zgaszono {n}',{n:plN(ids.length,'światło','światła','świateł')}));
   }
