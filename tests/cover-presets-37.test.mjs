@@ -55,3 +55,15 @@ test('only blinds get the position buttons setting, not gates or doors', () => {
   c.editing = {type:'entity', id:'cover.drive_gate'}; c.renderEditor();
   assert.doesNotMatch(html['.aura-dialog'], /data-act="ed-preset"/);
 });
+
+test('position buttons are chosen in the editor: up to four, off again, and back to the default', () => {
+  const c = cardWith(makeHass({language:'en', entities:[
+    {id:'cover.left', name:'Left', state:'open', attrs:{current_position:50, supported_features:15, device_class:'shade'}}]}), {});
+  c.editing = {type:'entity', id:'cover.left'};
+  c.renderEditor = () => {};
+  const pick = val => { c.editorAction('ed-preset', val); return [...c.coverPresets('cover.left')].join(); };
+  assert.equal(pick('10'), '10,25,50,75');
+  assert.equal(pick('90'), '10,25,50,75');
+  assert.equal(pick('50'), '10,25,75');
+  assert.equal(pick('reset'), '25,50,75');
+});
