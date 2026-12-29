@@ -7570,6 +7570,7 @@ class AuraDomu extends HTMLElement {
     this.navLinksSig = null;
     this.navOrder = null;
     this.revealedTab = null;
+    this.zoomNow = null; // the new page has no --aura-zoom yet, applyScreen() has to set it again
     this.shadowRoot.innerHTML = `<style>${AURA_CSS}</style><main class="aura" data-theme="${this.resolveTheme()}">
       <div class="top-sentinel" aria-hidden="true"></div><header class="top"><button class="brand" data-go="home" aria-label="${T('Dom')}"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
         <circle cx="24" cy="27" r="6.5" fill="var(--hot)"/>

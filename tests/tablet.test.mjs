@@ -61,6 +61,22 @@ test('reset ekranu przywraca też górną część, skalę i karty', () => {
   clearTimeout(c.idleTimer);
 });
 
+test('the chosen size stays after the page is drawn again for another language', () => {
+  const {c} = card({}, {scale:'120'});
+  // each mount() makes a new page element with no styles of its own
+  const page = () => {
+    const vars = new Map(), any = new Proxy(function() {}, {get:(_, k)=>k === Symbol.toPrimitive ? ()=>'' : k === Symbol.iterator ? [][Symbol.iterator].bind([]) : any, apply:()=>any, set:()=>true});
+    return {vars, dataset:{}, style:{setProperty:(k, v)=>vars.set(k, v), removeProperty:k=>vars.delete(k)},
+      addEventListener() {}, removeAttribute() {}, toggleAttribute() {}, hasAttribute:()=>false, querySelector:()=>any, querySelectorAll:()=>[]};
+  };
+  c.observeTop = () => {};
+  c.shadowRoot.querySelector = sel => sel === 'main' ? page() : new Proxy(function() {}, {get:(_, k, me)=>k === Symbol.toPrimitive ? ()=>'' : me, apply:(_, me)=>me, set:()=>true});
+  for (let i = 0; i < 2; i++) {
+    c.mount(); c.applyScreen();
+    assert.equal(c.root.vars.get('--aura-zoom'), '1.2');
+  }
+});
+
 /* ---------- pomiar wysokości ---------- */
 // uproszczony układ: wszystko poza górną częścią ma stałą wysokość `rest`; legacy = wymiary bez skali (starszy WebView)
 function layout({w = 1244, h = 746, rest = 420, rows = 1, rowH = 220, stored = {}, legacy = false, bar = 0, content = [0, 0, 0]}) {
