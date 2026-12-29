@@ -100,7 +100,8 @@ test('volume: a player that reports late still reaches the chosen level, also af
 
 test('volume: a change made elsewhere wins, the rest of the steps is dropped', async () => {
   const {c, sent, set} = live([[id, .2, [id]]]), run = c.playerVolume(id, 'volume_set', 80);
-  await pause(600); set(id, e => { e[1] = .05; });
+  while (sent.length < 2) await pause(10);
+  await pause(100); set(id, e => { e[1] = .05; });
   const n = sent.length; await run;
   assert.ok(sent.length <= n + 1, String(sent)); assert.ok(sent.at(-1)[1] < 80, String(sent));
 });
@@ -124,4 +125,15 @@ test('volume: a player with coarse levels still reaches the chosen level, up and
     await c.playerVolume(id, 'volume_set', to);
     assert.equal(sent.at(-1)[1], to, `${from}-${to} by ${coarse}: ${sent}`);
   }
+});
+
+test('volume: the steps stay equal when the player answers unevenly, so the sound does not rush, slow down and rush again', async () => {
+  const {c, sent} = setup(), waits = [20, 320, 40, 260, 30, 400, 20], times = [];
+  let i = 0;
+  c._hass.callService = async (domain, service, data) => { times.push(Date.now()); sent.push(Math.round(data.volume_level * 100)); await pause(waits[i++ % waits.length]); };
+  await c.playerVolume(id, 'volume_set', 80);
+  const steps = sent.map((v, n) => v - (n ? sent[n - 1] : 20)).slice(1);
+  assert.equal(sent.at(-1), 80);
+  assert.ok(steps.length >= 3 && Math.max(...steps) - Math.min(...steps) <= 2, String(steps));
+  assert.ok(times.every((t, n) => !n || t - times[n - 1] >= 240), 'the player gets time between the steps');
 });

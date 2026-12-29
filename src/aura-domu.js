@@ -9495,8 +9495,9 @@ class AuraDomu extends HTMLElement {
     if (p && this.player === p && p.id === id) p.dlg.querySelector('[role=status]').textContent = ok ? '' : T('Odtwarzacz nie przyjął polecenia.');
     return ok;
   }
-  // a tap on the volume bar: the sound moves to the new level in small steps within at most 1.5 s, not in one jump.
-  // Every step waits for the player, so a slow one gets fewer, larger steps; a newer choice takes over from here
+  // a tap on the volume bar: the sound moves to the new level in equal steps within about 2.5 s, not in one jump.
+  // Every step waits for the player, so a slow one gets fewer, larger steps; a newer choice takes over from here.
+  // The steps are equal and not tied to the clock: catching up after a slow answer made the volume rush, slow down and rush again
   async playerVolume(id,cmd,target,member) {
     if (!Number.isFinite(target)) return;
     const onPage = this.isConnected, ramps = this.volRamps ||= new Map(), key = `${id}:${cmd}:${member || ''}`, before = ramps.get(id), ramp = {key,target};
@@ -9511,7 +9512,7 @@ class AuraDomu extends HTMLElement {
       const read = () => { const now = this.playerRow(id); return !now ? [] : cmd === 'volume_set' ? [now].map(r=>this.playerAudio(r) || r) : (this.playerGroup(now)?.volumes || []).filter(r=>member === 'all' || r.id === member); };
       const players = read(), ids = players.map(r=>r.id).join(), levels = players.map(r=>this.mediaVol(r));
       const from = (before?.key === key ? before.at : null) ?? (levels.length && levels.every(v=>v != null) ? levels.reduce((a,b)=>a + b,0) / levels.length : target);
-      const change = target - from, time = Math.min(1500,Math.abs(change) * 25), start = Date.now();
+      const change = target - from, cycles = this.volCycles ||= new Map();
       // somebody else took over (a remote, Home Assistant, a speaker joined or left the group): the rest of the steps is dropped.
       // A player reports late and rounds, so any level between the start and the last step is still ours, and
       // ahead of it by up to one coarse step (some players only have levels of 10 or 20%)
@@ -9525,16 +9526,21 @@ class AuraDomu extends HTMLElement {
         furthest = vols;
         return false;
       };
-      for (let part = 0; part < 1;) {
+      // how many steps fit in the time, from how long one takes with this player (known from the last time)
+      const fit = left => Math.max(1,Math.min(Math.ceil(Math.abs(left) / 3),Math.round(2400 / (cycles.get(id) || 350))));
+      let at = from, left = Math.abs(change) <= 5 ? 1 : fit(change);
+      for (let step = 0; left > 0; step++) {
         if (taken()) return;
         // the card is gone: it no longer hears about changes, so the last step comes at once
-        part = Math.abs(change) <= 5 || onPage && !this.isConnected ? 1 : Math.min(1,(Date.now() - start + 150) / time);
-        const value = part === 1 ? target : Math.round(from + change * part);
+        if (onPage && !this.isConnected) left = 1;
+        at = left === 1 ? target : at + (target - at) / left;
+        const value = Math.round(at), sent = Date.now(), old = read().map(r=>this.mediaVol(r)).join();
         if (await send(value) === false) return;
-        ramp.at = value;
+        ramp.at = value; left--;
         if (ramps.get(id) !== ramp) return;
-        if (part < 1) await new Promise(resolve=>setTimeout(resolve,150));
-        if (ramps.get(id) !== ramp) return;
+        // time for the player to act: 250 ms after it reported the step, 400 ms when it says nothing
+        for (let wait = 0; left > 0 && wait < 400 && (wait < 250 || read().map(r=>this.mediaVol(r)).join() === old); wait += 50) { await new Promise(resolve=>setTimeout(resolve,50)); if (ramps.get(id) !== ramp || taken()) return; }
+        if (left > 0 && !step) { cycles.set(id,Date.now() - sent); left = Math.min(left,fit(target - at)); }
       }
     } finally {
       if (ramps.get(id) === ramp) ramps.delete(id);
