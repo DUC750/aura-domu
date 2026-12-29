@@ -14039,7 +14039,7 @@ class AuraDomu extends HTMLElement {
     if (!cfg) return '';
     const buttons = listOf(cfg.switches).map(s=>({s,r:this.row(s.entity)})).filter(({r})=>r && !this.readOnly(r.id)).map(({s,r})=>{
       const id = escapeHTML(r.id), label = escapeHTML(s.name ? this.displayText(s.name) : this.labelFor(r)), busy = this.pending.has(r.id);
-      if (r.domain === 'button') return `<button class="mini" data-act="press" data-id="${id}" ${!available(r) || busy ? 'disabled' : ''}>${icon('arrow')}${label}</button>`;
+      if (r.domain === 'button') { const sure = this.needsConfirm(r.id); return `<button class="mini${sure && this.lockArm === `confirm:${r.id}` ? ' arm' : ''}" data-act="press" data-id="${id}"${sure ? this.confirmAttrs(r.id) : ''} ${!available(r) || busy ? 'disabled' : ''}>${icon('arrow')}${sure ? escapeHTML(this.confirmLabel(r.id,'')) || label : label}</button>`; }
       if (['switch','input_boolean'].includes(r.domain)) return `<button class="mini" data-act="toggle" data-id="${id}" aria-pressed="${r.state === 'on'}" ${!['on','off'].includes(r.state) || busy ? 'disabled' : ''}>${icon('power')}${label}</button>`;
       return '';
     }).join('');

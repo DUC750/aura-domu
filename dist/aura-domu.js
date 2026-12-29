@@ -824,6 +824,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .ring-face{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-sm);font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
 .ring-face svg{width:22px;height:22px}
 .ring-cap{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:100%;overflow:hidden;overflow-wrap:anywhere;font-size:12px;line-height:1.25;font-weight:500}
+.ring-cap:has(+.ring-state){-webkit-line-clamp:1}.ring-state{margin-top:-4px;font-size:11px;line-height:1.2;color:var(--muted)}
 .ring-item:active .ring-face{box-shadow:var(--sunken-sm)}
 .ring-item[aria-pressed=true] .ring-face{color:var(--accent);background:var(--concave);border-color:transparent;box-shadow:var(--sunken-sm),0 0 16px -2px color-mix(in srgb,var(--hot) 60%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--hot) 32%,transparent)}
 .ring-item[aria-pressed=true] .ring-cap{color:var(--accent)}
@@ -1819,6 +1820,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .cover-pos::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,var(--hot) 0 5px,transparent 6px),var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs)}
 .blind-tilt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;width:100%;font-size:12.5px;color:var(--muted)}.blind-tilt>span{flex:1 1 auto}.blind-tilt .cover-pos{flex:1 1 100%;width:100%}
 .blind-open{display:block;width:100%;padding:0;color:inherit;text-align:inherit;border-radius:12px}.blind-open.label{display:flex;font:inherit;font-size:13px;font-weight:550}.blind-open:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.blind-note{color:var(--muted);font-size:12.5px}.blind-extras{display:grid;gap:10px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--muted) 18%,transparent)}.blind-extras .mini{flex:1 1 140px}
 /* slats of a venetian blind, seen from the room: the plate turns around its axis (only transform changes), the thin line is its edge */
 .blind-shutter.turn{background:none;box-shadow:none}.blind-slats.turn{display:flex;flex-direction:column;inset:2px 3px 6px;background:none;opacity:1}
 .blind-slats.turn i{position:relative;flex:1 1 0;min-height:0}.blind-slats.turn i::before{content:'';position:absolute;left:0;right:0;top:calc(50% - .75px);height:1.5px;border-radius:1px;background:color-mix(in srgb,var(--ink) 48%,var(--low))}
@@ -2593,6 +2595,7 @@ const EN = {
   'Ukryj w Aura domu':'Hide in Aura domu','Pokaż w Aura domu':'Show in Aura domu','Nazwa w Aura domu':'Name in Aura domu','Kategoria':'Category','Pokój':'Room',
   'Roleta / zasłona':'Blind / curtain','Markiza':'Awning','Okno':'Window','Brama':'Gate','Garaż':'Garage','Drzwi':'Door','Przepustnica':'Damper','Inne':'Other','Samochód':'Car',
   'To nie jest samochód':'Not a car','To jest samochód':'This is a car','Strumień kamery':'Camera stream','Przywróć automat':'Reset to automatic','Szczegóły w Home Assistant':'Details in Home Assistant',
+  'Dodatkowy stan':'Extra status','Dodatkowe przyciski':'Extra buttons','Na przykład stan i przełącznik automatycznej osłony przed słońcem. Stan widać na kafelku, przyciski w okienku, a pierwszy przełącznik także w menu pokoju.':'For example the status and the switch of the automatic sun protection. The status shows on the tile, the buttons in the popup, and the first switch also in the room menu.',
   'Lamele są otwarte (poziomo) przy':'The slats are open (level) at','Zmień, gdy rysunek źle pokazuje lamele. Wybierz 50%, jeśli zamykają się w obie strony.':'Change this if the picture shows the slats wrong. Choose 50% if they close both ways.',
   'W tym pokoju są urządzenia z Home Assistant, których Aura nie pokazuje sama. Stuknij „Dostosuj”, aby dodać je jako kafelki.':'This room has Home Assistant devices that Aura does not show by itself. Tap “Customise” to add them as tiles.',
   'Rozpoznane: {k}':'Detected: {k}','„{n}” wygląda na lampę. Pokazać jako światło?':'“{n}” looks like a lamp. Show it as a light?','Pokazane jako światło. Zmienisz to w „Dostosuj”.':'Shown as a light. You can change this under “Customise”.','Przywrócono ustawienia automatyczne.':'Automatic settings restored.',
@@ -2846,7 +2849,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-c4c66c4cc56abb74.json","checksum":"c4c66c4cc56abb74485e3b70f92f92d61934be5069cd1bf9cb7233d7b65a490d"},{"code":"cs","name":"Čeština","filename":"language-cs-8230874562d9b6ea.json","checksum":"8230874562d9b6ea0f6c0390c499a7dff034f5cebdb83fe17bfdec45e7c91c86"},{"code":"da","name":"Dansk","filename":"language-da-39ad5a6d98ac889d.json","checksum":"39ad5a6d98ac889dde48963344fb10c2bb3d26ad0c4b5f964aec5ced66849c91"},{"code":"de","name":"Deutsch","filename":"language-de-585407b4d35ba7da.json","checksum":"585407b4d35ba7da37970b70d9a45ee454738575501004716d55fb2481acfc59"},{"code":"el","name":"Ελληνικά","filename":"language-el-9481447e7d0f3583.json","checksum":"9481447e7d0f3583c2314964017750081b2d6daf7af5acf5f25eaa45282bb914"},{"code":"es","name":"Español","filename":"language-es-a761efa45149c19d.json","checksum":"a761efa45149c19d27c87692676d41fe85e0aaba58f1397a354b13caed648700"},{"code":"fr","name":"Français","filename":"language-fr-5578d997081018a4.json","checksum":"5578d997081018a40fcb7aea07917f6dcb4a35d76562db4bc63b8b9c7eadd200"},{"code":"hu","name":"Magyar","filename":"language-hu-a8020f45cb43c9e0.json","checksum":"a8020f45cb43c9e070a1894bbed4a0d22a35c1166b1de0b8917f39bbefaa69c9"},{"code":"it","name":"Italiano","filename":"language-it-1681b7cf60d7db56.json","checksum":"1681b7cf60d7db56303d2d91f611f2606a7afeb9376eefb12df56b2f92efe30a"},{"code":"nl","name":"Nederlands","filename":"language-nl-4b485b1182524389.json","checksum":"4b485b1182524389597d5890973ca1e7d4b2853d53941d88e1f749973c9af433"},{"code":"pt","name":"Português","filename":"language-pt-9b732fa26e455d99.json","checksum":"9b732fa26e455d999ce38a7d9871264b15f7db5596e6d7920b90efb341f8546c"},{"code":"ro","name":"Română","filename":"language-ro-d3484c6594ee87bf.json","checksum":"d3484c6594ee87bf8f557a2770bd363f7697dabdae586a687ea2b1ce1da338fb"},{"code":"ru","name":"Русский","filename":"language-ru-6fda17499d694fdd.json","checksum":"6fda17499d694fddb832ae24852586073cadd668c00b16dff7fc345d95e3cb6b"},{"code":"sk","name":"Slovenčina","filename":"language-sk-b5d782e62dc6a34d.json","checksum":"b5d782e62dc6a34d27ddcc16bed540e028ff43428d19330806c8725cf9eb472a"},{"code":"sv","name":"Svenska","filename":"language-sv-84fbb9641bbcf4fb.json","checksum":"84fbb9641bbcf4fb0b900c40411dc6214b85276bbd99b9fafc59f124dd2b3ff2"},{"code":"th","name":"ไทย","filename":"language-th-7c3e58140f678d1b.json","checksum":"7c3e58140f678d1b2f5a75aecf4d7a97e5f9595e430242e04ef33d7b2d7054a0"},{"code":"uk","name":"Українська","filename":"language-uk-70834138822734b9.json","checksum":"70834138822734b9ef339bcda88ed1885b8b1ce29b1bee2f55f218695a86e1ef"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-31e2e2665d93dee9.json","checksum":"31e2e2665d93dee90f1a73f3fcb129183b1f844a5e3854578fe3e5673285985b"},{"code":"cs","name":"Čeština","filename":"language-cs-6af66daad786a1eb.json","checksum":"6af66daad786a1ebb7ca0be658aab9c78d73c1c9b87e247d2c0d5b3bab247897"},{"code":"da","name":"Dansk","filename":"language-da-8c6b764f72c2d264.json","checksum":"8c6b764f72c2d26448da2628f8d6c2c42e52a92c437d57631847e378aa32a6ed"},{"code":"de","name":"Deutsch","filename":"language-de-657147d3836936e6.json","checksum":"657147d3836936e67b8238e9128754c4c0f8aa2682b82658da2f52284ac9afd0"},{"code":"el","name":"Ελληνικά","filename":"language-el-5eb324ef20a9d854.json","checksum":"5eb324ef20a9d854516ee2fd7fccfa608087d5144d781d17244e1c477949bdb1"},{"code":"es","name":"Español","filename":"language-es-cd7b5fb44131ec9e.json","checksum":"cd7b5fb44131ec9e90ee611f400dc40ed97fd78277123ae4a2c759c49d6db357"},{"code":"fr","name":"Français","filename":"language-fr-6d68aa2537a6c735.json","checksum":"6d68aa2537a6c7355f8647d084faff3b0d21b7e8c074cc8aba4f048d2b694ddd"},{"code":"hu","name":"Magyar","filename":"language-hu-68f9060632e181ab.json","checksum":"68f9060632e181abec003fccd8d91e10d1f9a6ac4b301b699eb49964e687b9db"},{"code":"it","name":"Italiano","filename":"language-it-714ab637ee452e82.json","checksum":"714ab637ee452e82963ab080960665d6e8b2013461629b72f1274d3005dfd965"},{"code":"nl","name":"Nederlands","filename":"language-nl-f4f495117d2fc1f9.json","checksum":"f4f495117d2fc1f9169c8feabb766d818895d172ad9587825c536ac4b02cb2b9"},{"code":"pt","name":"Português","filename":"language-pt-2ac261d8a1856b63.json","checksum":"2ac261d8a1856b6379eecbb3a02585907228e768ea92222b51ed6c21ee838c52"},{"code":"ro","name":"Română","filename":"language-ro-aa4ed41bda9fa64e.json","checksum":"aa4ed41bda9fa64ea433946ef03b04327d5624909279360774002896ab6f929f"},{"code":"ru","name":"Русский","filename":"language-ru-25a7daa7ffd73ff0.json","checksum":"25a7daa7ffd73ff084733da3982e496dddf9e27ad5b6316868a123857e66a767"},{"code":"sk","name":"Slovenčina","filename":"language-sk-25f7563e58fcc772.json","checksum":"25f7563e58fcc772b6d74eacf41c3e8dcccfa07fdcae37483abf2234d875d39f"},{"code":"sv","name":"Svenska","filename":"language-sv-f3af1b8ee0ba5dca.json","checksum":"f3af1b8ee0ba5dca1b5f8affa736d5f596d22b27ffe6074128e71d759ba1af5a"},{"code":"th","name":"ไทย","filename":"language-th-38f6c06c9e72cf62.json","checksum":"38f6c06c9e72cf62944d83eb6aab754efc9a78bee14e8a4e2fb9b8039294a5b2"},{"code":"uk","name":"Українська","filename":"language-uk-99283fc561aae69d.json","checksum":"99283fc561aae69d90447fc5007edd96b2e4cc48882a9a325637882fd8cb88bf"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3258,6 +3261,8 @@ const prim = v => typeof v === 'boolean' || typeof v === 'number' && Number.isFi
 const LIGHT_LEVEL_MAX = 12;
 // #392: przyciski bramy, furtki albo garażu przy kamerze
 const PTZ_SCRIPTS = ['move','stop','preset','left','right','up','down','in','out'], PTZ_PRESETS_MAX = 8, PTZ_SPEEDS = [[25,'Ruch wolny'],[50,'Ruch średni'],[100,'Ruch szybki']];
+// status and buttons of a blind, e.g. of its automatic sun protection
+const COVER_SWITCH_MAX = 4, COVER_SWITCH_ID = /^(?:switch|input_boolean|button)\.[a-z0-9_]+$/, COVER_STATUS_ID = /^(?:sensor|binary_sensor|select|input_select|input_text)\.[a-z0-9_]+$/;
 const CAM_GATE_MAX = 3, CAM_GATE_ID = /^(?:button|input_button|script|switch|lock|cover)\.[a-z0-9_]+$/;
 // #376: tryby koloru HA i gotowe kolory w okienku światła (odcień 0–359)
 const LIGHT_COLOR_MODES = ['hs','xy','rgb','rgbw','rgbww'];
@@ -3270,7 +3275,9 @@ const PREF_FIELD = {
     : k === 'count' ? Number.isInteger(x) && x >= 1 && x <= PTZ_PRESETS_MAX : k === 'speed' ? PTZ_SPEEDS.some(([n])=>n === x) : k === 'split' && x === true),
   gates:v=>Array.isArray(v) && v.length <= CAM_GATE_MAX && v.every(x=>typeof x === 'string' && CAM_GATE_ID.test(x)) && new Set(v).size === v.length,
   levels:v=>Array.isArray(v) && v.length <= LIGHT_LEVEL_MAX && v.every(n=>Number.isInteger(n) && n >= 1 && n <= 100) && new Set(v).size === v.length,
-  hidden:v=>typeof v === 'boolean',vehicle:v=>typeof v === 'boolean',readonly:v=>typeof v === 'boolean',confirm:v=>typeof v === 'boolean',presets:v=>Array.isArray(v) && v.length <= 4 && v.every(n=>Number.isInteger(n) && n >= 0 && n <= 100),tilt_open:v=>v === 50 || v === 100,nosec:v=>typeof v === 'boolean',nolamp:v=>typeof v === 'boolean',batmute:v=>typeof v === 'boolean',power:v=>typeof v === 'string' && ENTITY_REF.test(v),icon:v=>securityActionIcon(v),name:v=>typeof v === 'string' && v.trim().length > 0 && v.length <= 60,
+  hidden:v=>typeof v === 'boolean',vehicle:v=>typeof v === 'boolean',readonly:v=>typeof v === 'boolean',confirm:v=>typeof v === 'boolean',presets:v=>Array.isArray(v) && v.length <= 4 && v.every(n=>Number.isInteger(n) && n >= 0 && n <= 100),tilt_open:v=>v === 50 || v === 100,cover_status:v=>typeof v === 'string' && COVER_STATUS_ID.test(v),
+  cover_switches:v=>Array.isArray(v) && v.length <= COVER_SWITCH_MAX && v.every(x=>typeof x === 'string' && COVER_SWITCH_ID.test(x)) && new Set(v).size === v.length,
+  nosec:v=>typeof v === 'boolean',nolamp:v=>typeof v === 'boolean',batmute:v=>typeof v === 'boolean',power:v=>typeof v === 'string' && ENTITY_REF.test(v),icon:v=>securityActionIcon(v),name:v=>typeof v === 'string' && v.trim().length > 0 && v.length <= 60,
   media_audio:v=>typeof v === 'string' && /^media_player\.[a-z0-9_]+$/.test(v),kind:v=>['shade','awning','window','gate','door','damper','other','light','fan','socket','tv','soundbar','speaker','radio','receiver'].includes(v),room:v=>typeof v === 'string' && v.length > 0 && v.length <= 64,
   temperature:v=>typeof v === 'string' && ENTITY_REF.test(v),humidity:v=>typeof v === 'string' && ENTITY_REF.test(v),
   room_notice:v=>typeof v === 'string' && /^binary_sensor\.[a-z0-9_]+$/.test(v),
@@ -3701,7 +3708,7 @@ const cleanEvCharge = v => {
 const maUserOk = v => typeof v === 'string' && v === v.trim() && v.length > 0 && v.length <= 100 && !/[\u0000-\u001f\u007f]/.test(v);
 const maUserUnknown = error => (error?.translation_key ?? error?.error?.translation_key) === 'invalid_username';
 const PREF_CLEAN = {
-  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','tilt_open','levels','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio','gates','ptz','camplayer']) : undefined,
+  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','tilt_open','cover_status','cover_switches','levels','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio','gates','ptz','camplayer']) : undefined,
   rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','room_notice','pos','hidden']) : undefined,
   cameras:(id,v)=>id.length <= 300 && typeof v === 'string' && /^camera\.[a-z0-9_]+$/.test(v) ? v : undefined,
   energy:(id,v)=>['grid_power','solar_power','battery_power','battery_soc','home_power','usage_energy','flow_devices','invert','skip',...SPLIT_POWER_KEYS].includes(id) ? (refList(v) ? v : undefined)
@@ -8598,6 +8605,8 @@ class AuraDomu extends HTMLElement {
       }};
     }
     if (kind === 'camgates') return this.camGateOptions(id);
+    if (kind === 'coverstatus') return this.coverStatusOptions(id);
+    if (kind === 'coverswitches') return this.coverSwitchOptions(id);
     if (kind === 'camptz') return this.camPtzOptions(id);
     if (kind === 'security_action') return {title:T('Dodaj akcję'),value:'',search:true,
       options:this.pickerList(this.securityActionCandidates(),r=>this.displayText(r.roomName))};
@@ -9750,7 +9759,7 @@ class AuraDomu extends HTMLElement {
         return list.length ? [{key,cap:T(cap),...look,run:()=>this.call(`ring:${room.id}:${cmd}`,'cover',cmd,{entity_id:list.map(r=>r.id),...data},'Rolety nie przyjęły polecenia.')}] : [];
       };
       return [...opt('open','Otwórz',{glyph:'chevUp'},1,'open_cover'),...opt('half','Do połowy',{text:'50%'},4,'set_cover_position',{position:50}),
-        ...this.ringSlats(room,all),...opt('close','Zamknij',{glyph:'chevDown'},2,'close_cover'),...opt('stop','Zatrzymaj',{glyph:'square'},8,'stop_cover')];
+        ...this.ringSlats(room,all),...opt('close','Zamknij',{glyph:'chevDown'},2,'close_cover'),...this.ringAuto(all),...opt('stop','Zatrzymaj',{glyph:'square'},8,'stop_cover')];
     }
     const row = kind === 'climate' ? this.commandable(this.ringClimates(room))[0] : null;
     if (!row) return [];
@@ -9764,6 +9773,14 @@ class AuraDomu extends HTMLElement {
     const target = r=>this.slatEnds(r)[on ? 'closed' : 'open'];
     return [{key:'slats',cap:T('Lamele'),glyph:'slats',on,run:()=>Promise.all([...new Set(list.map(target))].map(v=>
       this.call(`ring:${room.id}:tilt:${v}`,'cover','set_cover_tilt_position',{entity_id:list.filter(r=>target(r) === v).map(r=>r.id),tilt_position:v},'Rolety nie przyjęły polecenia.')))}];
+  }
+  // the first switch from `switches`, e.g. the automatic sun protection, with its own state (`status` can describe another switch).
+  // Only for a room with one blind that has these options
+  ringAuto(shades) {
+    const found = shades.map(row=>this.coverExtraCfg(row)).filter(Boolean);
+    const item = found.length === 1 && listOf(found[0].switches).find(s=>['switch','input_boolean'].includes(String(s.entity).split('.')[0])), row = item && this.row(item.entity);
+    if (!row || this.readOnly(row.id) || !['on','off'].includes(row.state)) return [];
+    return [{key:row.id,cap:item.name ? this.displayText(item.name) : this.labelFor(row),state:this.stateText(row),glyph:'sun',on:row.state === 'on',run:()=>this.toggle(row.id)}];
   }
   ringState(kind,room) {
     if (kind === 'media') {
@@ -9804,11 +9821,17 @@ class AuraDomu extends HTMLElement {
     if (!ring || !dlg?.open) return;
     const room = this.ringTarget(ring.kind,ring.id), list = room && (ring.kind === 'media' || this.roomMenu()) && ring.page === this.ui.page ? this.ringOptions(ring.kind,room) : [];
     if (!list.length) return this.closeRing();
-    const sig = JSON.stringify([this.lang,list.map(o=>[o.key,o.cap])]);
+    // captions and states change in place; only other buttons build the menu (and play its opening) again
+    const sig = JSON.stringify([this.lang,list.map(o=>o.key)]), face = o=>o.text ? escapeHTML(o.text) : icon(o.glyph);
+    if (sig === this.ringSig) dlg.querySelectorAll('.ring-item').forEach((b,i)=>{
+      const cap = b.querySelector('.ring-cap'), state = b.querySelector('.ring-state');
+      if (cap.textContent !== list[i].cap) { cap.textContent = list[i].cap; b.querySelector('.ring-face').innerHTML = face(list[i]); }
+      if (state && state.textContent !== list[i].state) state.textContent = list[i].state;
+    });
     if (sig !== this.ringSig) {
       const keep = this.shadowRoot.activeElement?.dataset?.val;
       this.ringSig = sig;
-      dlg.innerHTML = `<button class="ring-hub" data-act="ring-close"><small></small><strong></strong>${icon('cross')}</button>${list.map((o,i)=>`<button class="ring-item" data-act="ring-run" data-val="${escapeHTML(o.key)}" style="--i:${i}"><span class="ring-face">${o.text ? escapeHTML(o.text) : icon(o.glyph)}</span><span class="ring-cap">${escapeHTML(o.cap)}</span></button>`).join('')}`;
+      dlg.innerHTML = `<button class="ring-hub" data-act="ring-close"><small></small><strong></strong>${icon('cross')}</button>${list.map((o,i)=>`<button class="ring-item" data-act="ring-run" data-val="${escapeHTML(o.key)}" style="--i:${i}"><span class="ring-face">${face(o)}</span><span class="ring-cap">${escapeHTML(o.cap)}</span>${o.state ? `<small class="ring-state">${escapeHTML(o.state)}</small>` : ''}</button>`).join('')}`;
       this.placeRing();
       if (keep) [...dlg.querySelectorAll('.ring-item')].find(b=>b.dataset.val === keep)?.focus({preventScroll:true});
     }
@@ -10376,6 +10399,7 @@ class AuraDomu extends HTMLElement {
       ${rooms.length ? `<p class="note-line">${T('Pokój')}</p>${needs === 'room' ? hint('Wybierz pokój. Bez niego to urządzenie nie pojawi się na pulpicie.') : ''}${this.pickButton('room',`ed-room${needs === 'room' ? ' need' : ''}`,row.id)}` : ''}
       ${cover && this.coverKindOf(row) === 'shade' && (Number(row.attrs.supported_features) & 4) > 0 ? `<p class="note-line">${T('Przyciski pozycji na kafelku (najwyżej 4)')}</p><div class="modes">${COVER_PRESET_OPTIONS.map(n=>btn('ed-preset',`${n}%`,String(n),this.coverPresets(row.id).includes(n))).join('')}${Array.isArray(own.presets) ? btn('ed-preset',T('Domyślne'),'reset',false) : ''}</div>` : ''}
       ${cover && this.coverKindOf(row) === 'shade' && (Number(row.attrs.supported_features) & (16 | 32 | 128)) > 0 ? `<p class="note-line">${T('Lamele są otwarte (poziomo) przy')}</p><div class="modes">${[['',T('Automatycznie')],['50','50%'],['100','100%']].map(([v,l])=>btn('ed-tilt-open',l,v,String(own.tilt_open ?? '') === v)).join('')}</div><p class="note-line">${T('Zmień, gdy rysunek źle pokazuje lamele. Wybierz 50%, jeśli zamykają się w obie strony.')}</p>` : ''}
+      ${cover && this.coverKindOf(row) === 'shade' ? `<p class="note-line">${T('Dodatkowy stan')}</p>${this.coverExtraPick(row,'coverstatus')}<p class="note-line">${T('Dodatkowe przyciski')}</p>${this.coverExtraPick(row,'coverswitches')}<p class="note-line">${T('Na przykład stan i przełącznik automatycznej osłony przed słońcem. Stan widać na kafelku, przyciski w okienku, a pierwszy przełącznik także w menu pokoju.')}</p>` : ''}
       ${row.domain === 'light' && this.canDim(row) && !own.readonly ? this.lightLevelEditor(row,own) : ''}
       ${group ? `<p class="note-line">${T('Strumień kamery')}</p><div class="modes">${btn('ed-stream',T('Automatycznie'),'',!stream)}${group.options.map(o=>btn('ed-stream',this.row(o)?.name || o,o,stream === o)).join('')}</div>` : ''}
       ${row.domain === 'camera' ? `<p class="note-line">${T('Przyciski przy kamerze')}</p>${this.camGatePick(row.id)}
@@ -10873,6 +10897,7 @@ class AuraDomu extends HTMLElement {
     for (const key of ['lights','sockets','climate','media','sensors','cameras','covers']) {
       refs.push(...listOf(cfg[key]).map(item=>item.entity));
     }
+    for (const item of listOf(cfg.covers)) refs.push(item.status,...listOf(item.switches).map(s=>s.entity));
     for (const device of cfg.devices || []) {
       if (device[VIRTUAL_DEVICE]) refs.push(device.status,...device.rows.map(row=>row.entity));
       else for (const [key,value] of Object.entries(device)) {
@@ -13877,8 +13902,9 @@ class AuraDomu extends HTMLElement {
     const row = this.row(item.entity);
     if (!row || this.readOnly(row.id)) return this.entityTile(row,{...item,glyph:'blinds',toggle:false});
     const on = available(row), gate = ['gate','door'].includes(this.coverKindOf(row,item));
+    const st = this.coverKindOf(row,item) === 'shade' && this.row(this.coverExtraCfg(row,item)?.status), state = st ? `${this.stateText(row)} · ${this.stateText(st)}` : item.state;
     const extra = `<span class="entity-extra">${this.coverButtons(row,item)}</span>`;
-    return this.entityTile(row,{...item,glyph:gate ? 'door' : 'blinds',toggle:false,warn:item.warn ?? (!on || gate && row.state !== 'closed')},extra);
+    return this.entityTile(row,{...item,state,glyph:gate ? 'door' : 'blinds',toggle:false,warn:item.warn ?? (!on || gate && row.state !== 'closed')},extra);
   }
   // ▲ ■ ▼ bramy/rolety (kafelek i okienko Aura); brama otwiera się dopiero po drugim stuknięciu.
   // `labels`: w okienku przyciski mają podpis, a po pierwszym stuknięciu otwierania widać „Stuknij ponownie”, jak przy Odblokuj
@@ -13959,6 +13985,67 @@ class AuraDomu extends HTMLElement {
     this.shadowRoot?.querySelectorAll?.('.blind-slats[data-tt0]:not([data-lagged])').forEach(el=>{
       el.style.setProperty('--tlag',`${Math.min(0,Number(el.dataset.tt0) - now)}ms`); el.dataset.lagged = '';
     });
+  }
+  // `status` and `switches` of a blind from `rooms`: e.g. the state and the switches of its sun protection
+  coverExtraYaml(row,item) {
+    return [item,...this.getModel().roomsCfg.flatMap(r=>listOf(r.covers))].find(i=>i && i.entity === row.id && (i.status || i.switches)) || {};
+  }
+  // the choice in the device window goes first; a name from `rooms` stays with its switch
+  coverExtraCfg(row,item) {
+    const yaml = this.coverExtraYaml(row,item), own = this.prefs().entities[row.id] || {}, listed = listOf(yaml.switches);
+    const status = own.cover_status || yaml.status, switches = own.cover_switches ? own.cover_switches.map(id=>listed.find(s=>s.entity === id) || {entity:id}) : listed;
+    return status || switches.length ? {status,switches} : null;
+  }
+  coverPickRows(row,test) {
+    return this.getModel().rows.filter(r=>test.test(r.id) && !r.vehicle).sort((a,b)=>Number(b.roomName === row.roomName) - Number(a.roomName === row.roomName) || collator.compare(this.labelFor(a),this.labelFor(b)));
+  }
+  coverStatusOptions(id) {
+    const row = this.row(id);
+    if (row?.domain !== 'cover') return null;
+    const own = this.prefs().entities[id]?.cover_status, yaml = this.coverExtraYaml(row).status, list = this.pickerList(this.coverPickRows(row,COVER_STATUS_ID),r=>[available(r) ? this.stateText(r) : '',r.id].filter(Boolean).join(' · '),false);
+    if (own && !list.some(([v])=>v === own)) list.unshift([own,own]);
+    return {title:`${T('Dodatkowy stan')} · ${this.labelFor(row)}`,search:true,value:own || '',back:`[data-pick="coverstatus"][data-id="${id}"]`,
+      options:[['',yaml ? `${T('Z konfiguracji YAML')} (${yaml})` : T('Brak')],...list],
+      apply:val=>this.editEntity(id,o=>{ if (val) o.cover_status = val; else delete o.cover_status; })};
+  }
+  coverSwitchOptions(id) {
+    const row = this.row(id);
+    if (row?.domain !== 'cover') return null;
+    const listed = listOf(this.coverExtraYaml(row).switches), yaml = listed.map(s=>s.entity), first = [...yaml,...listOf(this.coverExtraCfg(row)?.switches).map(s=>s.entity)];
+    const rank = r=>{ const i = first.indexOf(r.id); return i < 0 ? first.length : i; };
+    const rows = this.coverPickRows(row,COVER_SWITCH_ID).filter(r=>!this.readOnly(r.id)).sort((a,b)=>rank(a) - rank(b)), known = new Set(rows.map(r=>r.id));
+    // the switches of this blind are at the top, with the name from `rooms` that is on their button
+    const named = new Map(listed.filter(s=>s.name).map(s=>[s.entity,this.displayText(s.name)]));
+    return {title:`${T('Dodatkowe przyciski')} · ${this.labelFor(row)}`,multi:true,search:true,max:COVER_SWITCH_MAX,back:`[data-pick="coverswitches"][data-id="${id}"]`,
+      options:this.pickerList(rows,r=>[r.roomName && this.displayText(r.roomName),r.id].filter(Boolean).join(' · '),false).map(([v,label])=>[v,named.has(v) ? `${named.get(v)} · ${label}` : label]),
+      selected:listOf(this.coverExtraCfg(row)?.switches).map(s=>s.entity).filter(x=>known.has(x)),
+      // switches from `rooms` keep their order, so one taken out and put back is where it was; the same list as in `rooms` is not stored,
+      // an empty one is only stored to hide the switches from `rooms`
+      save:picked=>this.editEntity(id,o=>{
+        const list = [...yaml.filter(x=>picked.includes(x)),...picked.filter(x=>!yaml.includes(x))];
+        if (list.join() === yaml.join()) delete o.cover_switches; else o.cover_switches = list;
+      })};
+  }
+  coverExtraPick(row,kind) {
+    const cfg = this.coverExtraCfg(row), list = kind === 'coverstatus' ? cfg?.status ? [{entity:cfg.status}] : [] : listOf(cfg?.switches), title = T(kind === 'coverstatus' ? 'Dodatkowy stan' : 'Dodatkowe przyciski');
+    const names = list.map(s=>{ const r = this.row(s.entity); return s.name ? this.displayText(s.name) : r ? this.labelFor(r) : s.entity; }).join(', ') || T('Brak');
+    return `<button class="pick" data-act="pick" data-pick="${kind}" data-id="${escapeHTML(row.id)}" aria-haspopup="dialog" aria-label="${escapeHTML(`${title}: ${names}`)}"><span>${escapeHTML(names)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
+  }
+  coverNote(row,item) {
+    const cfg = this.coverKindOf(row,item) === 'shade' ? this.coverExtraCfg(row,item) : null, st = cfg?.status && this.row(cfg.status);
+    return st ? `<small class="blind-note">${escapeHTML(this.stateText(st))}</small>` : '';
+  }
+  coverExtras(row,item) {
+    const cfg = this.coverKindOf(row,item) === 'shade' ? this.coverExtraCfg(row,item) : null;
+    if (!cfg) return '';
+    const buttons = listOf(cfg.switches).map(s=>({s,r:this.row(s.entity)})).filter(({r})=>r && !this.readOnly(r.id)).map(({s,r})=>{
+      const id = escapeHTML(r.id), label = escapeHTML(s.name ? this.displayText(s.name) : this.labelFor(r)), busy = this.pending.has(r.id);
+      if (r.domain === 'button') { const sure = this.needsConfirm(r.id); return `<button class="mini${sure && this.lockArm === `confirm:${r.id}` ? ' arm' : ''}" data-act="press" data-id="${id}"${sure ? this.confirmAttrs(r.id) : ''} ${!available(r) || busy ? 'disabled' : ''}>${icon('arrow')}${sure ? escapeHTML(this.confirmLabel(r.id,'')) || label : label}</button>`; }
+      if (['switch','input_boolean'].includes(r.domain)) return `<button class="mini" data-act="toggle" data-id="${id}" aria-pressed="${r.state === 'on'}" ${!['on','off'].includes(r.state) || busy ? 'disabled' : ''}>${icon('power')}${label}</button>`;
+      return '';
+    }).join('');
+    const note = this.coverNote(row,item);
+    return note || buttons ? `<div class="blind-extras">${note}${buttons ? `<div class="pop-lock-btns">${buttons}</div>` : ''}</div>` : '';
   }
   // tilt of the slats as 0 (closed) to 1 (open); null when the cover does not report it
   coverTiltAt(row,item) {
@@ -14557,7 +14644,7 @@ class AuraDomu extends HTMLElement {
       // two sliders look alike, so the position gets a caption too when there are slats
       const slats = this.coverTilt(row,item,name), caption = slats && slider ? `<div class="blind-tilt"><span>${escapeHTML(T('Pozycja'))}</span>${pos != null ? `<b>${Math.round(pos)}%</b>` : ''}</div>` : '';
       captioned = Boolean(caption) && pos != null;
-      controls = `${caption}${slider}${presetRow}<div class="pop-lock-btns pop-cover-btns">${this.coverButtons(row,item,true)}</div>${slats}`;
+      controls = `${caption}${slider}${presetRow}<div class="pop-lock-btns pop-cover-btns">${this.coverButtons(row,item,true)}</div>${slats}${this.coverExtras(row,item)}`;
     }
     const bat = this.deviceBatteryRow(row.id);
     const scene = lock ? 'lock' : row.attrs.device_class === 'garage' || kind === 'garage' ? 'garage' : row.attrs.device_class === 'gate' || kind === 'gate' ? 'gate' : gate ? 'door' : 'blind';
@@ -15102,7 +15189,7 @@ class AuraDomu extends HTMLElement {
     const presetRow = presets.length ? `<div class="blind-presets">${presets.map(p=>{ const armed = this.lockArm === `${row.id}:preset:${p}`; return `<button class="mini${known && Math.round(pos) === p ? ' on' : ''}${armed ? ' arm' : ''}" data-act="cover-preset" data-id="${id}" data-val="${p}" aria-label="${escapeHTML(armed ? T('Stuknij ponownie') : `${T('Pozycja')} ${p}%`)}" ${this.pending.has(`${row.id}:set_cover_position`) ? 'disabled' : ''}>${armed ? escapeHTML(T('Stuknij ponownie')) : `${p}%`}</button>`; }).join('')}</div>` : '';
     const moving = ['opening','closing'].includes(row.state);
     return `<article class="tile blind${on && pos > 0 ? ' active' : ''}${moving ? ' moving' : ''}${on ? '' : ' off'}"><button class="label blind-open" data-act="details" data-id="${id}" title="${id}">${icon('blinds')}<span>${escapeHTML(item.name ? this.displayText(item.name) : this.labelFor(row))}${room ? `<small>${escapeHTML(room)}</small>` : ''}</span></button>
-      <div class="card-body"><button class="blind-open" data-act="details" data-id="${id}" data-val="art" tabindex="-1" aria-hidden="true">${art}</button><span class="value">${escapeHTML(this.stateText(row))}</span>${ro ? '' : `<div class="blind-ctl${can(4) && on ? ' has-slider' : ''}">${slider}${can(1) ? b('open_cover','Otwórz','▲',!(row.state === 'open' && pos >= 100)) : ''}${can(8) ? b('stop_cover','Zatrzymaj','■',moving || !can(1) || !can(2)) : ''}${can(2) ? b('close_cover','Zamknij','▼',row.state !== 'closed') : ''}</div>`}${presetRow}${this.coverTilt(row,item,item.name ? this.displayText(item.name) : this.labelFor(row))}</div></article>`;
+      <div class="card-body"><button class="blind-open" data-act="details" data-id="${id}" data-val="art" tabindex="-1" aria-hidden="true">${art}</button><span class="value">${escapeHTML(this.stateText(row))}</span>${this.coverNote(row,item)}${ro ? '' : `<div class="blind-ctl${can(4) && on ? ' has-slider' : ''}">${slider}${can(1) ? b('open_cover','Otwórz','▲',!(row.state === 'open' && pos >= 100)) : ''}${can(8) ? b('stop_cover','Zatrzymaj','■',moving || !can(1) || !can(2)) : ''}${can(2) ? b('close_cover','Zamknij','▼',row.state !== 'closed') : ''}</div>`}${presetRow}${this.coverTilt(row,item,item.name ? this.displayText(item.name) : this.labelFor(row))}</div></article>`;
   }
   renderCovers() {
     const cs = this.coverSummary();

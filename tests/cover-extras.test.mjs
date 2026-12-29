@@ -200,3 +200,12 @@ test('the switches of the blind are at the top of the list with their names, als
   assert.equal(list[0][0], 'switch.shade_auto');
   assert.match(list[0][1], /^Automatic · /);
 });
+
+test('a button asks for a second tap only when `confirm_toggles` covers it', () => {
+  const card = home(extras), resume = () => controls(card).match(/<button[^>]*button\.shade_resume[^>]*>.*?<\/button>/)[0];
+  assert.doesNotMatch(resume(), /data-confirm/);
+  card.config.confirm_toggles = ['button.shade_resume'];
+  assert.match(resume(), /data-confirm="1"[^>]*>.*Resume now/); assert.doesNotMatch(resume(), /data-armed/);
+  card.lockArm = 'confirm:button.shade_resume';
+  assert.match(resume(), /class="mini arm"[^>]*data-armed="1"[^>]*>.*Stuknij ponownie/);
+});
