@@ -10061,7 +10061,7 @@ class AuraDomu extends HTMLElement {
       requestAnimationFrame(()=>this.$('.ed-level-new')?.focus?.({preventScroll:true}));
     }
     if (act === 'ed-tilt-open') this.editEntity(id,o=>{ if (val) o.tilt_open = Number(val); else delete o.tilt_open; });
-    if (act === 'ed-preset') this.editEntity(id,o=>{ const n = Number(button.dataset.val), cur = Array.isArray(o.presets) ? o.presets : [...COVER_PRESETS]; if (button.dataset.val === 'reset') { delete o.presets; return; } const next = cur.includes(n) ? cur.filter(x=>x !== n) : cur.length >= 4 ? cur : [...cur,n]; o.presets = next.sort((a,b)=>a - b); });
+    if (act === 'ed-preset') this.editEntity(id,o=>{ const n = Number(val), cur = Array.isArray(o.presets) ? o.presets : [...COVER_PRESETS]; if (val === 'reset') { delete o.presets; return; } const next = cur.includes(n) ? cur.filter(x=>x !== n) : cur.length >= 4 ? cur : [...cur,n]; o.presets = next.sort((a,b)=>a - b); });
     if (['ed-chip-zero','ed-chip-warn','ed-chip-del','ed-chip-up'].includes(act)) this.editTilePresentation(id,o=>{
       const list = Array.isArray(o.chips) ? o.chips.map(c=>({...c})) : [], i = Number(val);
       if (!list[i]) return;
