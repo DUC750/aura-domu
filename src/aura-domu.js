@@ -2504,7 +2504,7 @@ const EN = {
   'Odtwórz / pauza':'Play / pause','Ciszej':'Volume down','Głośniej':'Volume up','Pełny':'Full','Tak':'Yes','Nie':'No',
   'Stan':'Status','Etap':'Stage','Pozostało':'Remaining','Postęp':'Progress','Koniec':'Ends','Warstwa':'Layer','Warstw':'Layers','Zadanie':'Job','Dysza':'Nozzle','Dysza · cel':'Nozzle · target','Stół':'Bed','Stół · cel':'Bed · target',
   'Filtr':'Filter','Porcje':'Portions','Wizyty dziś':'Visits today','Waga kota':'Cat weight','Czas wizyty':'Visit length','Użycia':'Uses','Ostatnia porcja':'Last portion','Bateria':'Battery','Pojemnik':'Bin','Zbiornik wody':'Water tank','Temperatura':'Temperature',
-  'Czyszczenie':'Clean','Sprzątaj':'Clean','Do stacji':'Dock','Moc ssania':'Suction','Odkurzacz nie przyjął polecenia.':'The vacuum rejected the command.','Kosi':'Mowing','Koś':'Mow','Kosiarka nie przyjęła polecenia.':'The lawn mower rejected the command.','Pralka':'Washer','Suszarka':'Dryer','Zmywarka':'Dishwasher','Zmywanie zakończone':'Dishes done','Nakarm':'Feed','Wstrzymaj':'Pause','Wznów':'Resume','Zatrzymaj':'Stop','Światło':'Light',
+  'Czyszczenie':'Clean','Sprzątaj':'Clean','Do stacji':'Dock','Moc ssania':'Suction','Znajdź robota':'Find robot','Odkurzacz nie przyjął polecenia.':'The vacuum rejected the command.','Kosi':'Mowing','Koś':'Mow','Kosiarka nie przyjęła polecenia.':'The lawn mower rejected the command.','Pralka':'Washer','Suszarka':'Dryer','Zmywarka':'Dishwasher','Zmywanie zakończone':'Dishes done','Nakarm':'Feed','Wstrzymaj':'Pause','Wznów':'Resume','Zatrzymaj':'Stop','Światło':'Light',
   'Kosz pełny':'Dustbin full',
   // klimat i energia
   'wilgotność':'humidity','okno otwarte':'window open','Średnio {t} w {n}':'Average {t} across {n}','Brak odczytów temperatury':'No temperature readings','Na zewnątrz':'Outside','Pomieszczenia':'Rooms','Termostaty i klimatyzacja':'Thermostats and air conditioning',
@@ -3088,7 +3088,7 @@ const toggleDomains = new Set(['light','switch','fan','input_boolean']);
 // urządzenia z prostym włącz/wyłącz na kafelku urządzenia (nawilżacz: humidifier.turn_on/turn_off)
 const powerDomains = new Set([...toggleDomains,'humidifier']);
 // stuknięcie kafelka otwiera okienko Aura zamiast okna HA (devicePopup)
-const POPUP_DOMAINS = new Set(['lock','cover','camera','person','device_tracker','light','switch','fan','input_boolean','sensor','binary_sensor','scene','script','button','input_button']);
+const POPUP_DOMAINS = new Set(['lock','cover','vacuum','camera','person','device_tracker','light','switch','fan','input_boolean','sensor','binary_sensor','scene','script','button','input_button']);
 // integracje z lokalizatorami i klapkami dla zwierząt: bez wyboru w Ustawieniach Aura pokazuje ich zwierzęta na zakładce Osoby
 const PET_PLATFORMS = ['tractive','surepetcare','weenect'];
 const oid = row => row.id.split('.').slice(1).join('.');
@@ -8476,6 +8476,12 @@ class AuraDomu extends HTMLElement {
       const now = list.includes(light.attrs.effect) ? light.attrs.effect : '';
       return {title:T('Efekt'),value:now,back:`[data-pick=effect][data-id="${id}"]`,options:[...(now ? [] : [['',T('Wybierz')]]),...list.map(e=>[e,this.effectLabel(light,e)])]};
     }
+    if (kind === 'suction') {
+      const robot = this.row(id), list = this.vacuumSpeeds(robot);
+      if (!list.length || this.readOnly(id)) return null;
+      const now = list.includes(robot.attrs.fan_speed) ? robot.attrs.fan_speed : '';
+      return {title:T('Moc ssania'),value:now,back:`[data-pick=suction][data-id="${id}"]`,options:[...(now ? [] : [['',T('Wybierz')]]),...list.map(s=>[s,this.vacuumSpeedLabel(robot,s)])]};
+    }
     if (kind === 'lang') {
       const installed = LANGUAGE_CATALOG?.filter(entry=>entry.code === this.lang || languageInstalled(entry)).map(entry=>entry.code) || langCodes();
       const pref = this.langPref();
@@ -8778,6 +8784,7 @@ class AuraDomu extends HTMLElement {
       if (['select','input_select'].includes(domain)) void this.call(pick.id,domain,'select_option',{entity_id:pick.id,option:val},'Nie udało się zmienić trybu.');
     }
     if (pick.kind === 'effect' && val) void this.lightColor(pick.id,{effect:val},'Nie udało się zmienić efektu.');
+    if (pick.kind === 'suction' && val) void this.call(`${pick.id}:set_fan_speed`,'vacuum','set_fan_speed',{entity_id:pick.id,fan_speed:val},'Odkurzacz nie przyjął polecenia.');
     if (pick.kind === 'room') this.editEntity(pick.id,o=>{ if (val) o.room = val; else delete o.room; },true);
     if (pick.kind === 'media') {
       const sharedVisibility = this.sharedArea('entities') || this.activeSharedDraft()?.base?.enabled && this.activeSharedDraft().base.sections.entities;
@@ -14010,8 +14017,8 @@ class AuraDomu extends HTMLElement {
       : lockBtn('unlock',armed ? 'Stuknij ponownie' : 'Odblokuj',['unlocked','open'].includes(st),armed ? ' arm' : '') + lockBtn('lock','Zablokuj',st === 'locked')
         + (canOpen ? lockBtn('open',armedOpen ? 'Stuknij ponownie' : 'Otwórz',st === 'open',armedOpen ? ' arm' : '') : '');
   }
-  // Okienko Aura zamiast okna „więcej informacji” HA: zamki, bramy i rolety, kamery, osoby, a także światła, przełączniki,
-  // czujniki, sceny i skrypty. Termostaty, odtwarzacze, odkurzacze, alarm i reszta mają w HA więcej, niż pokazałoby okienko,
+  // Okienko Aura zamiast okna „więcej informacji” HA: zamki, bramy i rolety, odkurzacze, kamery, osoby, a także światła, przełączniki,
+  // czujniki, sceny i skrypty. Termostaty, odtwarzacze, alarm i reszta mają w HA więcej, niż pokazałoby okienko,
   // więc tam zostaje okno HA. `popups: false` w YAML wraca do okna HA wszędzie; encje tylko do podglądu też idą do HA
   devicePopup(row) {
     if (!row || this.config?.popups === false || this.readOnly(row.id)) return false;
@@ -14766,6 +14773,24 @@ class AuraDomu extends HTMLElement {
     return `<div class="pop-spark" aria-hidden="true"><svg viewBox="0 0 300 70" preserveAspectRatio="none"><path class="area" d="${line}L300 70L0 70Z"/><path class="line" d="${line}"/></svg><small class="ps-max">${escapeHTML(n(max))}</small><small class="ps-min">${escapeHTML(n(min))}</small><small class="ps-span">24 h</small></div>`;
   }
   // okienko domyślne: światło, przełącznik, wentylator, czujnik, scena, skrypt, przycisk
+  // okienko odkurzacza: te same polecenia co na karcie, moc ssania i „Znajdź robota”; każda część tylko wtedy, gdy robot ją obsługuje
+  vacuumParts(row) {
+    const on = available(row), a = row.attrs, id = escapeHTML(row.id), name = this.labelFor(row), ro = this.readOnly(row.id);
+    const tone = !on || row.state === 'error' ? 'bad' : ['cleaning','returning'].includes(row.state) ? 'busy' : '';
+    const buttons = on && !ro ? this.vacuumButtons(row) + (this.vacuumCan(row,512,false) ? this.vacuumButton(row,'locate','Znajdź robota','bell') : '') : '';
+    const speed = on && !ro && this.vacuumSpeeds(row).length ? `<div class="pop-dim pop-suction"><span aria-hidden="true">${escapeHTML(T('Moc ssania'))}</span>${this.pickButton('suction','suction-pick',row.id)}</div>` : '';
+    const bat = this.deviceBatteryRow(row.id);
+    return {
+      head:this.popHead(this.prefs().entities[row.id]?.icon || 'vacuum',tone,name,this.popRoom(row,name)),
+      state:this.popState(this.stateText(row),tone),
+      controls:buttons || speed ? `<div class="pop-controls">${buttons ? `<div class="pop-lock-btns">${buttons}</div>` : ''}${speed}</div>` : !on ? `<p class="note-line">${escapeHTML(T('Urządzenie jest niedostępne.'))}</p>` : null,
+      info:this.popRows([
+        [T('Ostatnia zmiana'),this.popWhen(Date.parse(this._hass?.states?.[row.id]?.last_changed || ''))],
+        bat && bat.id !== row.id ? [T('Bateria'),this.batteryText(bat),this.batteryWeak(bat)] : a.battery_level != null && [T('Bateria'),`${format(a.battery_level)}%`],
+      ].filter(r=>r && r[1])),
+      actions:this.popActions(row),
+    };
+  }
   genericParts(row) {
     const on = available(row), d = row.domain, id = escapeHTML(row.id), name = this.labelFor(row), isOn = row.state === 'on';
     const toggle = toggleDomains.has(d) && ['on','off'].includes(row.state), run = ['scene','script','button','input_button'].includes(d);
@@ -14806,6 +14831,7 @@ class AuraDomu extends HTMLElement {
     if (row.domain === 'camera') return this.cameraParts(row);
     if (['person','device_tracker'].includes(row.domain)) return this.personParts(row);
     if (['lock','cover'].includes(row.domain)) return this.deviceParts(row);
+    if (row.domain === 'vacuum') return this.vacuumParts(row);
     return this.genericParts(row);
   }
   renderPopup() {
@@ -15540,12 +15566,31 @@ class AuraDomu extends HTMLElement {
     return this.entityTile(row,{...item,glyph:'film',toggle:false},extra);
   }
 
+  // VacuumEntityFeature: 4 pauza, 16 do stacji, 32 moc ssania, 512 znajdź, 8192 start. Encja bez supported_features: `unknown`
+  vacuumCan(row,bit,unknown = true) { const sf = Number(row.attrs.supported_features); return Number.isFinite(sf) ? (sf & bit) > 0 : unknown; }
+  vacuumSpeeds(row) {
+    const list = row?.domain === 'vacuum' && available(row) && this.vacuumCan(row,32) && Array.isArray(row.attrs.fan_speed_list) ? row.attrs.fan_speed_list : [];
+    return [...new Set(list.filter(s=>typeof s === 'string' && s))];
+  }
+  // nazwa mocy ssania od integracji (HA ją tłumaczy); bez tłumaczenia „max_plus” → „Max plus”
+  vacuumSpeedLabel(row,speed) {
+    const st = this._hass?.states?.[row.id];
+    try { const t = typeof this._hass?.formatEntityAttributeValue === 'function' && st ? this._hass.formatEntityAttributeValue(st,'fan_speed',speed) : ''; if (typeof t === 'string' && t.trim() && t !== speed) return t; } catch {}
+    return speed === 'off' ? T('Wył.') : cap(this.displayText(speed).replace(/_/g,' '));
+  }
+  vacuumButton(row,svc,label,glyph,ok = true) {
+    return `<button class="mini" data-act="vacuum" data-cmd="${svc}" data-id="${escapeHTML(row.id)}" ${!available(row) || !ok || this.pending.has(`${row.id}:${svc}`) ? 'disabled' : ''}>${icon(glyph)}${escapeHTML(T(label))}</button>`;
+  }
+  vacuumButtons(row) {
+    return (row.state === 'cleaning' ? (this.vacuumCan(row,4) ? this.vacuumButton(row,'pause','Wstrzymaj','power') : '') : this.vacuumCan(row,8192) ? this.vacuumButton(row,'start','Sprzątaj','arrow') : '')
+      + (this.vacuumCan(row,16) ? this.vacuumButton(row,'return_to_base','Do stacji','home',row.state !== 'docked' && row.state !== 'returning') : '');
+  }
   // odkurzacz: stan, bateria, moc ssania; Sprzątaj / Wstrzymaj / Do stacji (usługi vacuum.*)
   // kosiarka (lawn_mower.*) ma tę samą kartę: Koś / Wstrzymaj / Do stacji, inne nazwy usług i bity supported_features
   vacuumCard(device) {
     const row = this.row(device.entity);
     if (!row) return '';
-    const a = row.attrs, id = escapeHTML(row.id), on = available(row);
+    const a = row.attrs, id = escapeHTML(row.id);
     const bat = this.row(device.battery);
     const level = bat && available(bat) ? this.stateText(bat) : a.battery_level != null ? `${format(a.battery_level)}%` : null;
     const mower = row.domain === 'lawn_mower', working = mower ? 'mowing' : 'cleaning';
@@ -15566,12 +15611,10 @@ class AuraDomu extends HTMLElement {
         return [label || (key ? T(deviceLabels[key]) : this.labelFor(r)),text];
       }),
     ].filter(Boolean).map(([k,v])=>`<div><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`).join('');
-    const sf = Number(a.supported_features), can = bit => !Number.isFinite(sf) || (sf & bit) > 0;
-    const cmd = (svc,label,glyph,ok = true) => `<button class="mini" data-act="vacuum" data-cmd="${svc}" data-id="${id}" ${!on || !ok || this.pending.has(`${row.id}:${svc}`) ? 'disabled' : ''}>${icon(glyph)}${escapeHTML(T(label))}</button>`;
-    const [start,pause,dock] = mower ? [[1,'start_mowing','Koś'],[2,'pause'],[4,'dock']] : [[8192,'start','Sprzątaj'],[4,'pause'],[16,'return_to_base']];
-    const actions = (row.state === working ? (can(pause[0]) ? cmd(pause[1],'Wstrzymaj','power') : '') : can(start[0]) ? cmd(start[1],start[2],'arrow') : '')
-      + (can(dock[0]) ? cmd(dock[1],'Do stacji','home',row.state !== 'docked' && row.state !== 'returning') : '');
-    return `<article class="tile${busy ? ' active' : ''}"><span class="label">${icon(deviceGlyph[mower ? 'mower' : 'vacuum'])}${escapeHTML(row.alias ? this.displayText(row.alias) : device.name ? this.displayText(device.name) : this.labelFor(row))}</span>
+    const title = escapeHTML(row.alias ? this.displayText(row.alias) : device.name ? this.displayText(device.name) : this.labelFor(row));
+    const mow = (svc,label,glyph,bit,ok = true) => this.vacuumCan(row,bit) ? this.vacuumButton(row,svc,label,glyph,ok) : '';
+    const actions = !mower ? this.vacuumButtons(row) : (row.state === working ? mow('pause','Wstrzymaj','power',2) : mow('start_mowing','Koś','arrow',1)) + mow('dock','Do stacji','home',4,row.state !== 'docked' && row.state !== 'returning');
+    return `<article class="tile${busy ? ' active' : ''}">${mower ? `<span class="label">${icon(deviceGlyph.mower)}${title}</span>` : `<button class="label blind-open" data-act="details" data-id="${id}" title="${id}">${icon(deviceGlyph.vacuum)}<span>${title}</span></button>`}
       <div class="card-body"><span class="big-value">${escapeHTML(this.stateText(row))}</span>${binWarning}${rows ? `<div class="device-rows">${rows}</div>` : ''}${actions ? `<div class="device-actions">${actions}</div>` : ''}</div></article>`;
   }
 
