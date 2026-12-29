@@ -1,12 +1,12 @@
-// Aura domu — karta Home Assistanta · v0.28.1
+// Aura domu — karta Home Assistanta · v0.29.0
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.28.1 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.29.0 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 // shown in Settings, so everyone can see which file the browser really uses
-const AURA_VERSION = '0.28.1';
+const AURA_VERSION = '0.29.0';
 const AURA_CSS = `
 
 
@@ -2835,6 +2835,8 @@ const EN = {
   'Pyłki':'Pollen','Bardzo niski':'Very low','Bardzo wysoki':'Very high','Leszczyna':'Hazel','Olsza':'Alder','Brzoza':'Birch','Jesion':'Ash','Oliwka':'Olive','Trawy':'Grass','Żyto':'Rye','Bylica':'Mugwort','Ambrozja':'Ragweed','Zarodniki grzybów':'Mould spores','Drzewa':'Trees','Chwasty':'Weeds',
   'Najwięcej: {list}':'Most: {list}','jutro: {l}':'tomorrow: {l}','Dziś brak pylenia':'No pollen in the air today','Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.':'No pollen data. Open-Meteo provides it only for Europe and during the pollen season.',
   'Pyłki z internetu':'Pollen from the internet','Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.':'For the Weather tab, when Home Assistant has no pollen integration (e.g. DWD). Aura then sends the approximate home location from Home Assistant to Open-Meteo. Europe only, during the pollen season.',
+  'Aura wylicza sieć z domu, paneli i magazynu. Gdy zabraknie jednego z tych odczytów, zniknie też sieć. Pewniej jest dodać tu czujnik mocy (W) swojego licznika.':'Aura works out the grid from the home, solar and battery. If one of these readings is missing, the grid is missing too. It is safer to add the power sensor (W) of your meter here.',
+  'Aura nie zna teraz mocy sieci. Dodaj tu czujnik mocy (W) swojego licznika.':'Aura does not know the grid power now. Add the power sensor (W) of your meter here.',
   'Sieć – pobór (moc)':'Grid – import power','Sieć – oddawanie (moc)':'Grid – export power','Magazyn – rozładowanie (moc)':'Battery – discharge power','Magazyn – ładowanie (moc)':'Battery – charge power','Osobne czujniki: pobór i oddawanie':'Separate sensors: import and export','Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.':'For inverters that report import and export (or charge and discharge) as two positive sensors. Aura works out the difference itself, no helper sensors needed.','Uzbrojone {n}/{m}':'Armed {n}/{m}',
   'Centrala alarmowa':'Alarm panel','Rozbrój':'Disarm','Własny':'Custom','Zmienione przez: {n}':'Changed by: {n}','Kod wpiszesz w okienku. Aura go nie zapisuje.':'You enter the code in a small window. Aura does not save it.','Centrala alarmowa nie przyjęła polecenia.':'The alarm panel rejected the command.','Uzbrój: {n}':'Arm: {n}','Wpisz kod':'Enter the code','Wyczyść':'Clear','Usuń cyfrę':'Delete digit','Kod nie jest nigdzie zapisywany.':'The code is not saved anywhere.','Centrala alarmowa nie przyjęła polecenia. Sprawdź kod.':'The alarm panel rejected the command. Check the code.',
   'Chipy':'Chips','Chipy: {n}':'Chips: {n}','Dodaj chip':'Add chip','Ukryj przy 0':'Hide at 0','Powyżej 0: „+” i kolor':'Above 0: “+” and colour','Chipy na kafelku (najwyżej 3)':'Chips on the tile (up to 3)','Chipy pokazują wartość innej encji pod wartością tego kafelka. Bez odczytu znikają.':'Chips show the value of another entity below the value of this tile. They disappear without a reading.',
@@ -2844,7 +2846,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-e76a4bb11d5289ff.json","checksum":"e76a4bb11d5289ff4f87ce9cccea1e5de1f3dc32bef5bde9b40878b6b4dfeee3"},{"code":"cs","name":"Čeština","filename":"language-cs-61485b2d8e2ec029.json","checksum":"61485b2d8e2ec0293d7c7277ec376d8f5495a54a361b170db9f178a9afe9f965"},{"code":"da","name":"Dansk","filename":"language-da-72986c469f54e44a.json","checksum":"72986c469f54e44a8a3f29af975cdce64d052b11e2dfeed5eb4fe0761b99634f"},{"code":"de","name":"Deutsch","filename":"language-de-e2f46a13f56e44cc.json","checksum":"e2f46a13f56e44ccc410b5af387021411b7729251a9c2729a4894bdd581fc981"},{"code":"el","name":"Ελληνικά","filename":"language-el-0694cf3ca1cae742.json","checksum":"0694cf3ca1cae7429b1167adfd5f6474876d2f8d424b08d43567072767c871d6"},{"code":"es","name":"Español","filename":"language-es-10cccbb748ce76a1.json","checksum":"10cccbb748ce76a135112a1f5a6c792060a83ba8e822dab06446ade7f7d140ee"},{"code":"fr","name":"Français","filename":"language-fr-82a2f44439c32ba4.json","checksum":"82a2f44439c32ba40e34cfa2f6d51b7b2d012d4cef6217e7d391d7f8908ea87c"},{"code":"hu","name":"Magyar","filename":"language-hu-ed6c730f121f7264.json","checksum":"ed6c730f121f72644ec533b6345891cc1f30faccf19f61462709c448103f2fd6"},{"code":"it","name":"Italiano","filename":"language-it-4ccc7b6e60a408e3.json","checksum":"4ccc7b6e60a408e32147b560b24357b229086ab81cb40dd25c6205718e62f559"},{"code":"nl","name":"Nederlands","filename":"language-nl-ba3266622634377f.json","checksum":"ba3266622634377f46ffe807a83b7547f2e441618f49406a9a8e688f3fe292fc"},{"code":"pt","name":"Português","filename":"language-pt-51159503657adb21.json","checksum":"51159503657adb2159e12eccb6f2c2cb7d00217251ea30f54839f1cfcbe0dcb0"},{"code":"ro","name":"Română","filename":"language-ro-d53e533a7ee1ac9a.json","checksum":"d53e533a7ee1ac9a51da3aef9a8da77a388a6214b91cf5354a8c43482f6a707f"},{"code":"ru","name":"Русский","filename":"language-ru-9ced636ae6f8139f.json","checksum":"9ced636ae6f8139fef1755a6e8d1a973e3ef8bf263cf457b669a875024446621"},{"code":"sk","name":"Slovenčina","filename":"language-sk-253bbf9960ba2d93.json","checksum":"253bbf9960ba2d93c537f47c6f8f14a373c3041c0b967b2d82eda654bda3ea8e"},{"code":"sv","name":"Svenska","filename":"language-sv-fa185106803ecda7.json","checksum":"fa185106803ecda7b3e4e88fe7e8fe258c0831ad3d471a856f90ea7c453ee15c"},{"code":"th","name":"ไทย","filename":"language-th-1f680cdacf2daddd.json","checksum":"1f680cdacf2daddd099c1959c7e83fc832590d10220dd822f7b5cd8df719fc70"},{"code":"uk","name":"Українська","filename":"language-uk-c3c8196abad1fc79.json","checksum":"c3c8196abad1fc79de24927a7f682446adc52fcc096d5a76981a29847d5866bc"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-c4c66c4cc56abb74.json","checksum":"c4c66c4cc56abb74485e3b70f92f92d61934be5069cd1bf9cb7233d7b65a490d"},{"code":"cs","name":"Čeština","filename":"language-cs-8230874562d9b6ea.json","checksum":"8230874562d9b6ea0f6c0390c499a7dff034f5cebdb83fe17bfdec45e7c91c86"},{"code":"da","name":"Dansk","filename":"language-da-39ad5a6d98ac889d.json","checksum":"39ad5a6d98ac889dde48963344fb10c2bb3d26ad0c4b5f964aec5ced66849c91"},{"code":"de","name":"Deutsch","filename":"language-de-585407b4d35ba7da.json","checksum":"585407b4d35ba7da37970b70d9a45ee454738575501004716d55fb2481acfc59"},{"code":"el","name":"Ελληνικά","filename":"language-el-9481447e7d0f3583.json","checksum":"9481447e7d0f3583c2314964017750081b2d6daf7af5acf5f25eaa45282bb914"},{"code":"es","name":"Español","filename":"language-es-a761efa45149c19d.json","checksum":"a761efa45149c19d27c87692676d41fe85e0aaba58f1397a354b13caed648700"},{"code":"fr","name":"Français","filename":"language-fr-5578d997081018a4.json","checksum":"5578d997081018a40fcb7aea07917f6dcb4a35d76562db4bc63b8b9c7eadd200"},{"code":"hu","name":"Magyar","filename":"language-hu-a8020f45cb43c9e0.json","checksum":"a8020f45cb43c9e070a1894bbed4a0d22a35c1166b1de0b8917f39bbefaa69c9"},{"code":"it","name":"Italiano","filename":"language-it-1681b7cf60d7db56.json","checksum":"1681b7cf60d7db56303d2d91f611f2606a7afeb9376eefb12df56b2f92efe30a"},{"code":"nl","name":"Nederlands","filename":"language-nl-4b485b1182524389.json","checksum":"4b485b1182524389597d5890973ca1e7d4b2853d53941d88e1f749973c9af433"},{"code":"pt","name":"Português","filename":"language-pt-9b732fa26e455d99.json","checksum":"9b732fa26e455d999ce38a7d9871264b15f7db5596e6d7920b90efb341f8546c"},{"code":"ro","name":"Română","filename":"language-ro-d3484c6594ee87bf.json","checksum":"d3484c6594ee87bf8f557a2770bd363f7697dabdae586a687ea2b1ce1da338fb"},{"code":"ru","name":"Русский","filename":"language-ru-6fda17499d694fdd.json","checksum":"6fda17499d694fddb832ae24852586073cadd668c00b16dff7fc345d95e3cb6b"},{"code":"sk","name":"Slovenčina","filename":"language-sk-b5d782e62dc6a34d.json","checksum":"b5d782e62dc6a34d27ddcc16bed540e028ff43428d19330806c8725cf9eb472a"},{"code":"sv","name":"Svenska","filename":"language-sv-84fbb9641bbcf4fb.json","checksum":"84fbb9641bbcf4fb0b900c40411dc6214b85276bbd99b9fafc59f124dd2b3ff2"},{"code":"th","name":"ไทย","filename":"language-th-7c3e58140f678d1b.json","checksum":"7c3e58140f678d1b2f5a75aecf4d7a97e5f9595e430242e04ef33d7b2d7054a0"},{"code":"uk","name":"Українська","filename":"language-uk-70834138822734b9.json","checksum":"70834138822734b9ef339bcda88ed1885b8b1ce29b1bee2f55f218695a86e1ef"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -7759,7 +7761,7 @@ class AuraDomu extends HTMLElement {
         if (Object.hasOwn(draft,name) && typeof draft[name] === 'string') draft[name] = value;
         return;
       }
-      if (ev.target.matches('.own-icon-search')) { this.filterOwnIcons(); return; } if (ev.target.matches('.cover-pos')) ev.target.style.setProperty('--pos',ev.target.value); if (ev.target.matches('.dev-search')) { this.devQuery = ev.target.value; this.renderDevList(); } else if (ev.target.matches('.set-search')) { this.setQuery = ev.target.value; this.applySettingsSearch(); }
+      if (ev.target.matches('.own-icon-search')) { this.filterOwnIcons(); return; } if (ev.target.matches('.cover-pos')) this.coverSliderMoves(ev.target); if (ev.target.matches('.dev-search')) { this.devQuery = ev.target.value; this.renderDevList(); } else if (ev.target.matches('.set-search')) { this.setQuery = ev.target.value; this.applySettingsSearch(); }
       else if (ev.target.matches('.lights-search')) { this.lightQuery = ev.target.value; this.renderLights(); }
       else if (ev.target.matches('.setup-search')) { this.setupQuery = ev.target.value; this.renderSetupDiagnostics(); }
       if (ev.target.matches('.virtual-fields input') && this.editing?.type === 'virtual-device') {
@@ -10142,7 +10144,7 @@ class AuraDomu extends HTMLElement {
       requestAnimationFrame(()=>this.$('.ed-level-new')?.focus?.({preventScroll:true}));
     }
     if (act === 'ed-tilt-open') this.editEntity(id,o=>{ if (val) o.tilt_open = Number(val); else delete o.tilt_open; });
-    if (act === 'ed-preset') this.editEntity(id,o=>{ const n = Number(button.dataset.val), cur = Array.isArray(o.presets) ? o.presets : [...COVER_PRESETS]; if (button.dataset.val === 'reset') { delete o.presets; return; } const next = cur.includes(n) ? cur.filter(x=>x !== n) : cur.length >= 4 ? cur : [...cur,n]; o.presets = next.sort((a,b)=>a - b); });
+    if (act === 'ed-preset') this.editEntity(id,o=>{ const n = Number(val), cur = Array.isArray(o.presets) ? o.presets : [...COVER_PRESETS]; if (val === 'reset') { delete o.presets; return; } const next = cur.includes(n) ? cur.filter(x=>x !== n) : cur.length >= 4 ? cur : [...cur,n]; o.presets = next.sort((a,b)=>a - b); });
     if (['ed-chip-zero','ed-chip-warn','ed-chip-del','ed-chip-up'].includes(act)) this.editTilePresentation(id,o=>{
       const list = Array.isArray(o.chips) ? o.chips.map(c=>({...c})) : [], i = Number(val);
       if (!list[i]) return;
@@ -10848,6 +10850,12 @@ class AuraDomu extends HTMLElement {
   // otwarcie jednym stuknięciem tylko wtedy, gdy na pewno nie jest to brama, drzwi, część auta ani nieznane urządzenie
   coverGuarded(row,item) { return !['shade','awning','window','damper'].includes(this.coverKindOf(row,item)); }
   // suwak pozycji tylko dla pewnej rolety (strona mogła powstać przed zmianą rozpoznania)
+  // the slider and the percentage of its caption follow the finger (slats, and the position in the window of a blind with slats)
+  coverSliderMoves(input) {
+    input.style.setProperty('--pos',input.value);
+    const caption = input.closest(input.dataset.tilt != null ? '.blind-tilt' : '.has-slider'), value = (input.dataset.tilt != null ? caption : caption?.previousElementSibling)?.querySelector?.(':scope > b');
+    if (value) value.textContent = `${input.value}%`;
+  }
   coverPos(id,position,tilt = false) {
     if (this.coverKindOf(this.row(id)) !== 'shade') { this.queue(); return; }
     if (tilt) { void this.call(`${id}:set_cover_tilt_position`,'cover','set_cover_tilt_position',{entity_id:id,tilt_position:position},'Roleta nie przyjęła polecenia.'); return; }
@@ -16976,6 +16984,11 @@ class AuraDomu extends HTMLElement {
     const sub = {grid:now.grid == null || Math.abs(now.grid) < 5 ? T('Sieć') : T(now.grid > 0 ? 'pobór z sieci' : 'oddawanie do sieci'),home:houseText(),solar:T('Fotowoltaika'),
       battery:now.soc != null ? `${format(now.soc)}% · ${T(now.battery == null || Math.abs(now.battery) < 5 ? 'Magazyn energii' : now.battery > 0 ? 'rozładowanie' : 'ładowanie')}` : T('Magazyn energii'),
       ev:(()=>{ const e = now.evCar; return e?.soc != null ? `${format(e.soc)}% · ${T(e.charging ? 'ładuje' : 'Samochód')}` : T('Samochód'); })()};
+    // a sensor is chosen but gives nothing now: say so, a dash alone looks like a fault of the picture
+    const dead = T('Brak odczytu');
+    if (now.grid === null) sub.grid = dead;
+    if (now.solar === null) sub.solar = dead;
+    if (now.battery === null) sub.battery = now.soc != null ? `${format(now.soc)}% · ${dead}` : dead;
     const cut = t => { const a = Array.from(t); return a.length > 14 ? `${a.slice(0,13).join('')}…` : t; };
     devs.forEach((d,i)=>{ name[`d${i}`] = d.name; sub[`d${i}`] = cut(this.displayText(d.name)); });
     const labels = {};
@@ -21819,7 +21832,10 @@ class AuraDomu extends HTMLElement {
       const sum = def.kwh ? this.usageEnergy() : null;
       // zużycie domu wskazane na czujnik sieci: przy panelach albo magazynie to dwie różne liczby
       const gridTwin = key === 'home_power' && (src.solar.length || src.battery.length) && list.some(id=>src.grid.some(g=>[g.power?.rate,g.power?.from,g.power?.to].includes(id)));
-      const note = more.length ? `<small>${escapeHTML(T('Aura dolicza też źródła z panelu Energia HA. Jeśli to samo urządzenie jest tu dwa razy, stuknij „Nie licz”.'))}</small>` : gridTwin ? `<small class="warn">${escapeHTML(T('To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.'))}</small>` : def.kwh ? `<small>${escapeHTML(sum ? `${T('Razem')}: ${[format(sum.kwh,'kWh'),sum.label].filter(Boolean).join(' · ')}${sum.skipped ? ` · ${T('pominięte (inny okres albo podwójne liczenie): {n}',{n:sum.skipped})}` : ''}` : own.length ? T('Brak odczytu') : T('Bez wyboru Aura szuka liczników miesięcznych (np. z taryfami) i je sumuje.'))}</small>` : def.note ? `<small>${escapeHTML(T(def.note))}</small>` : '';
+      // no grid sensor at all: say that the grid is only worked out, or that a sensor is needed
+      const gridHint = key === 'grid_power' && !list.length && !fromHA.grid_import_power.some(Boolean) && !fromHA.grid_export_power.some(Boolean) && (src.solar.length || src.battery.length)
+        ? this.energyNow()?.grid != null ? 'Aura wylicza sieć z domu, paneli i magazynu. Gdy zabraknie jednego z tych odczytów, zniknie też sieć. Pewniej jest dodać tu czujnik mocy (W) swojego licznika.' : 'Aura nie zna teraz mocy sieci. Dodaj tu czujnik mocy (W) swojego licznika.' : '';
+      const note = gridHint ? `<small>${escapeHTML(T(gridHint))}</small>` : more.length ? `<small>${escapeHTML(T('Aura dolicza też źródła z panelu Energia HA. Jeśli to samo urządzenie jest tu dwa razy, stuknij „Nie licz”.'))}</small>` : gridTwin ? `<small class="warn">${escapeHTML(T('To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.'))}</small>` : def.kwh ? `<small>${escapeHTML(sum ? `${T('Razem')}: ${[format(sum.kwh,'kWh'),sum.label].filter(Boolean).join(' · ')}${sum.skipped ? ` · ${T('pominięte (inny okres albo podwójne liczenie): {n}',{n:sum.skipped})}` : ''}` : own.length ? T('Brak odczytu') : T('Bez wyboru Aura szuka liczników miesięcznych (np. z taryfami) i je sumuje.'))}</small>` : def.note ? `<small>${escapeHTML(T(def.note))}</small>` : '';
       return `<div class="energy-key">${icon(def.glyph)}<div><b>${escapeHTML(T(def.label))}</b>${items || meterRows ? items + meterRows : `<small>—</small>`}${note}${meterNote}</div>${def.multi || own.length < def.max ? `<button class="mini" data-act="energy-add" data-key="${key}" aria-haspopup="dialog">${def.multi && own.length ? T('Edytuj') : `+ ${T('Dodaj')}`}</button>` : ''}</div>`;
     }).join('');
     const rateOptions = this.rateOptionsHTML();
@@ -24048,7 +24064,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.28.1 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.29.0 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

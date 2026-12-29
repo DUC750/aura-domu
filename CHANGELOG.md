@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.29.0
+
+- **Ventilation units:** you can now add a ventilation unit in Settings → Heating → Ventilation units, also one without a device in Home Assistant, such as a Modbus unit. Choose its sensors, correct the ones Aura found, rename or hide a unit. No YAML needed.
+- **Volume:** the volume bar now changes the sound in equal steps with a short pause between them, so it no longer rushes, slows down and rushes again.
+- **Energy:** the picture now says "No reading" when a grid, solar or battery sensor gives no value. Settings → Energy sensors tells you when Aura only works out the grid from the other sensors, and when it needs the sensor of your meter.
+- **Blinds:** the position buttons can be chosen again in the window of a blind. The percentage next to the Slats slider changes while you move it.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.28.1
 
 - **Weather on Home:** you can now hide the weather and the forecast at the top of Home. Go to Settings → Home → Weather → Weather at the top of Home. The Weather tab does not change.

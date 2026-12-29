@@ -869,6 +869,19 @@
     ],
     "0.28.1 group buttons skip view-only devices": [
       "view-only-groups.test.mjs"
+    ],
+    "0.29.0 ventilation units in Settings": [
+      "ventilation-settings-451.test.mjs"
+    ],
+    "0.29.0 equal volume steps": [
+      "media-cover-volume.test.mjs"
+    ],
+    "0.29.0 energy sensor without a reading": [
+      "energy-no-reading.test.mjs"
+    ],
+    "0.29.0 position buttons and slats percentage": [
+      "cover-presets-37.test.mjs",
+      "cover-tilt.test.mjs"
     ]
   },
   "translationKeys": [
