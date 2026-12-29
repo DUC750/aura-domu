@@ -441,6 +441,8 @@
     "{n} wł. światło": "เปิดไฟอยู่ {n} ดวง",
     "Nie udało się zmienić koloru.": "เปลี่ยนสีไม่สำเร็จ",
     "Barwa światła": "อุณหภูมิสี",
+    "Efekt": "เอฟเฟกต์",
+    "Nie udało się zmienić efektu.": "เปลี่ยนเอฟเฟกต์ไม่สำเร็จ",
     "Czerwony": "แดง",
     "Pomarańczowy": "ส้ม",
     "Żółty": "เหลือง",

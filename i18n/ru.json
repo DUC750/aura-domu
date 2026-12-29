@@ -444,6 +444,8 @@
     "{n} wł. światło": "вкл. светильников: {n}",
     "Nie udało się zmienić koloru.": "Не удалось изменить цвет.",
     "Barwa światła": "Цветовая температура",
+    "Efekt": "Эффект",
+    "Nie udało się zmienić efektu.": "Не удалось изменить эффект.",
     "Czerwony": "Красный",
     "Pomarańczowy": "Оранжевый",
     "Żółty": "Жёлтый",

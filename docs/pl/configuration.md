@@ -137,7 +137,7 @@ Więcej przykładów:
 |---|---|
 | `id`, `name`, `subtitle` | Identyfikator (adres `#pokoje/id`), nazwa i podpis. |
 | `temperature`, `humidity` | Czujnik albo `climate.*` (bierze `current_temperature`), albo `encja#atrybut`. |
-| `lights` | `{entity, name, type}` — `type: fan` = pokazane, ale nieliczone jako światło. |
+| `lights` | `{entity, name, type}` — `type: fan` = pokazane, ale nieliczone jako światło. Okienko włączonego światła ma też jego efekty (`effect_list`), jeśli podaje je Home Assistant. |
 | `sockets` | `{entity, name, power}` — gniazdka: włącz / wyłącz i pobór mocy (`power` albo czujnik mocy tego samego urządzenia). Bez tej opcji Aura dodaje gniazdka znalezione w obszarze HA o tym samym id albo nazwie (bez tych już wpisanych w `rooms`); `sockets: []` to wyłącza. |
 | `climate` | `{entity, name, note}` — termostaty i klimatyzacje. |
 | `media` | `{entity, name, volume_entity, speaker}` — odtwórz / pauza i głośność. |
