@@ -2,7 +2,7 @@
 
 ## 0.28.1
 
-- **Weather on Home:** you can now hide the weather and the forecast at the top of Home. Go to Settings → Weather → Weather at the top of Home. The Weather tab does not change.
+- **Weather on Home:** you can now hide the weather and the forecast at the top of Home. Go to Settings → Home → Weather → Weather at the top of Home. The Weather tab does not change.
 - **Bins:** every waste type now has its own switch in Settings, so it is easier to hide one you do not need.
 - **View-only devices:** buttons for a whole group of lights or blinds, and heating for all rooms, now skip devices you set to view only.
 - **Energy:** a battery sensor without a reading is no longer shown as 0.
