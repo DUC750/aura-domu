@@ -178,7 +178,7 @@ test('more icons: any mdi icon by name or an own picture from /local, drawn by H
   assert.equal(c.editing.icon, '/local/icons/garden.png');
   c.editorAction('ed-owntab-heroimg');
   c.editorAction('ed-owntab-save');
-  assert.deepEqual(plain(c.ownTabs().own1), {icon:'/local/icons/garden.png', hero:'/local/garden.jpg'});
+  assert.deepEqual(plain(c.ownTabs().own1), {icon:'/local/icons/garden.png', hero:'/local/garden.jpg',hero_fit:'whole'});
   inputs['.own-icon-img'].value = 'https://tracker.example/x.png';
   c.editing = {type:'owntab', key:'own1', icon:'spark'};
   c.editorAction('ed-owntab-img');
