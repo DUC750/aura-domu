@@ -167,3 +167,10 @@ test('the percentage follows the finger while a slider is moved, without a comma
   b.textContent = '80%'; card.coverSliderMoves(slider(false)); assert.equal(b.textContent, '45%');
   card.coverSliderMoves({value:'10', dataset:{}, style:{setProperty() {}}, closest:() => ({previousElementSibling:null})});
 });
+
+test('the name of a blind can be tapped: `.label` turns taps off for plain captions, so the button turns them on again', async () => {
+  const css = await (await import('node:fs/promises')).readFile(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  assert.match(tile(blind(255, {current_tilt_position:0})), /<button class="label blind-open" data-act="details"/);
+  assert.match(css, /\n\.label\{[^}]*pointer-events:none/);
+  assert.match(css, /\.blind-open\.label\{pointer-events:auto/);
+});

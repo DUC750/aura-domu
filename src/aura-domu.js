@@ -1819,7 +1819,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .aura-dialog:has(.pop-cam){width:min(760px,calc(100vw / var(--aura-zoom,1) - 30px))}
 .cover-pos::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,var(--hot) 0 5px,transparent 6px),var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs)}
 .blind-tilt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;width:100%;font-size:12.5px;color:var(--muted)}.blind-tilt>span{flex:1 1 auto}.blind-tilt .cover-pos{flex:1 1 100%;width:100%}
-.blind-open{display:block;width:100%;padding:0;color:inherit;text-align:inherit;border-radius:12px}.blind-open.label{display:flex;font:inherit;font-size:13px;font-weight:550}.blind-open:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.blind-open{display:block;width:100%;padding:0;color:inherit;text-align:inherit;border-radius:12px}.blind-open.label{pointer-events:auto;display:flex;font:inherit;font-size:13px;font-weight:550}.blind-open:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .blind-note{color:var(--muted);font-size:12.5px}.blind-extras{display:grid;gap:10px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--muted) 18%,transparent)}.blind-extras .mini{flex:1 1 140px}
 /* slats of a venetian blind, seen from the room: the plate turns around its axis (only transform changes), the thin line is its edge */
 .blind-shutter.turn{background:none;box-shadow:none}.blind-slats.turn{display:flex;flex-direction:column;inset:2px 3px 6px;background:none;opacity:1}
