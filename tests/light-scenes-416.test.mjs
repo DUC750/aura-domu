@@ -76,6 +76,20 @@ test('names are escaped and the usual Hue scenes get their icon', () => {
   assert.equal(run("presetIcon('Rano')"), 'sunrise');
 });
 
+test('German Hue scene names get their icon, and similar words do not', () => {
+  const {run} = loadCard();
+  const icons = {Nachtlicht:'moon', Nachts:'moon', 'Schläfrig':'moon', Ruhephase:'bed', Rest:'bed', 'Natürliches Licht':'leaf', 'Natuerliches Licht':'leaf', 'Natural light':'leaf',
+    Aktivieren:'sun', 'Festliche Stimmung':'star', 'Rosiger Schimmer':'heart',
+    // as before
+    Hell:'sun', 'Energie tanken':'sun', Gedimmt:'moon', Entspannen:'sofa', Lesen:'paper', Konzentrieren:'light', Energize:'sun', Dimmed:'moon',
+    // the word is only a part of another one
+    Weihnachten:'spark', Deaktivieren:'spark', Restaurant:'spark', Everest:'spark'};
+  for (const [name, glyph] of Object.entries(icons)) {
+    assert.equal(run(`lightSceneIcon(${JSON.stringify(name)})`), glyph, name);
+    assert.ok(run(`glyphs[${JSON.stringify(glyph)}]`), glyph);
+  }
+});
+
 // The Hue integration: the light of a room/zone has is_hue_group and the list of its lamps, and shares its device with the scenes
 const hue = (lampArea, group = {}) => {
   const h = makeHass({language:'en',

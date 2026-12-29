@@ -4034,7 +4034,7 @@ function roomIcon(name) {
   return roomIconStyles.find(([matches]) => matches.some(re => re.test(plain)))?.[1] || 'rooms';
 }
 // #416: icons of the scenes in the light window; names of the usual Hue scenes first, then the same rules as the quick actions on Home
-const LIGHT_SCENE_ICONS = [[/zachod|sunset|dusk|zmierzch|abendrot|sonnenuntergang|coucher|tramonto|atardecer/,'sunrise'],[/read|czyt|lese|lectur|lettura|lezen/,'paper'],[/focus|concentr|koncentr|konzentr|work|praca/,'light'],[/energ|bright|jasn|hell|dzien|daylight/,'sun'],[/nightlight|dimm|przyciem|gedimmt/,'moon'],[/relaks|entspann|detente|ontspan|cozy|przytul/,'sofa'],[/tropic|tropik|forest|spring|wiosn|savanna|las(?![a-z])/,'leaf'],[/fire|ogni|candle|swiec|kamin|komin/,'fire'],[/party|imprez/,'sound']];
+const LIGHT_SCENE_ICONS = [[/zachod|sunset|dusk|zmierzch|abendrot|sonnenuntergang|coucher|tramonto|atardecer/,'sunrise'],[/read|czyt|lese|lectur|lettura|lezen/,'paper'],[/focus|concentr|koncentr|konzentr|work|praca/,'light'],[/energ|bright|jasn|hell|dzien|daylight|(?:^|[^a-z])aktivier/,'sun'],[/nightlight|dimm|przyciem|gedimmt|(?:^|[^a-z])nacht|schlafrig/,'moon'],[/ruhephase|(?:^|[^a-z])rest$/,'bed'],[/relaks|entspann|detente|ontspan|cozy|przytul/,'sofa'],[/tropic|tropik|forest|spring|wiosn|savanna|las(?![a-z])|natue?rliches licht|natural light/,'leaf'],[/fire|ogni|candle|swiec|kamin|komin/,'fire'],[/party|imprez/,'sound'],[/festlich/,'star'],[/rosig/,'heart']];
 function lightSceneIcon(name) {
   const plain = fold(name);
   return LIGHT_SCENE_ICONS.find(([match])=>match.test(plain))?.[1] || presetIcon(name);
