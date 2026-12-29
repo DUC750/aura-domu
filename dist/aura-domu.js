@@ -1520,7 +1520,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 
 /* ---------- zakładka Kosze ---------- */
 .bins-next{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;min-height:220px}
-.bins-next .card-body{justify-content:center}#calendar-bins .bins-next + .bin-rows{margin-top:14px}#calendar-bins{display:block;margin-top:8px}
+.bins-next .card-body{justify-content:center}#calendar-bins .bins-next + .bin-rows{margin-top:14px}#calendar-bins{display:block;margin-top:8px}#calendar-bins:has(+ #calendar-body){margin:0 0 24px}.bins-time{width:auto;min-height:36px;flex:none}.notice[data-kind=bins] .notice-txt b{white-space:normal!important;overflow:visible;display:block}
 .bin-art{display:flex;align-items:flex-end;gap:10px;padding:6px 6px 0 10px}
 .bin-art svg{width:86px;height:auto;overflow:visible;color:var(--ink)}
 .bins-next .bin-art svg{animation:bob 3.2s ease-in-out infinite}
@@ -2477,7 +2477,7 @@ const EN = {
   'Status domu':'Home status','Aktualny czas':'Current time','Pokaż zdarzenie lub stan domu':'Show event or home status','Pobór prądu':'Power draw','Zamknij podgląd':'Close preview','Zamknij podgląd zdarzenia':'Close event preview',
   'Sceny':'Scenes','Teraz':'Now','Wszystkie pokoje':'All rooms','Ostatnie zdarzenia':'Recent events','Przełącz pokój':'Switch room','Zamknij':'Close',
   'Spokojnej nocy':'Good night','Dzień dobry':'Good morning','Miłego popołudnia':'Good afternoon','Dobry wieczór':'Good evening','Bez pokoju':'No room',
-  'Wykryto alarm':'Alarm detected','wł.':'on','grzeje':'heating','Kosze dziś':'Bins today','Kosze jutro':'Bins tomorrow','Światła':'Lights','Ogrzewanie pracuje':'Heating is on','Stan urządzeń i pomieszczeń':'Devices and rooms',
+  'Wykryto alarm':'Alarm detected','wł.':'on','grzeje':'heating','Kosze dziś':'Bins today','Kosze jutro':'Bins tomorrow','Wystaw kosze: {n}':'Put the bins out: {n}','Odbiór':'Collection','Kosze do wystawienia':'Bins to put out','Komunikat zostaje na Domu, aż go zamkniesz.':'The notice stays on Home until you close it.','Kiedy przypomnieć o koszach':'When to remind about the bins','Dzień przed odbiorem':'The day before collection','W dniu odbioru':'On collection day','Co wyżej w Kalendarzu':'What comes first in Calendar','Wydarzenia':'Events','Światła':'Lights','Ogrzewanie pracuje':'Heating is on','Stan urządzeń i pomieszczeń':'Devices and rooms',
   'Uwaga':'Attention','Dom odpoczywa':'Home is resting','Dom pracuje':'Home is busy','Spokojnie':'All calm',
   '{n} w pokojach':'{n} in rooms','światło':'light','światła':'lights','świateł':'lights','Zgaś wszystkie':'Turn all off','Zapal wszystkie':'Turn all on','tanio':'cheap','średnio':'average','drogo':'expensive','Brak czujnika mocy':'No power sensor',
   'czujnik':'sensor','czujniki':'sensors','czujników':'sensors','Okna zamknięte':'Windows closed','Pozostałe okna zamknięte':'Other windows closed','Brak odczytu okien':'No window readings','Brak odczytu':'No reading','i {n} więcej':'and {n} more',
@@ -2853,7 +2853,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-a40df2c5b82f6e20.json","checksum":"a40df2c5b82f6e205ca0251746b0ab3d5acd6ec4425745f6e254f6af41116647"},{"code":"cs","name":"Čeština","filename":"language-cs-7b5d25c845daed49.json","checksum":"7b5d25c845daed491342661425d9f0ab0e72fe016a80dfa6fa6a60effb3e0704"},{"code":"da","name":"Dansk","filename":"language-da-53f028ff2f76f084.json","checksum":"53f028ff2f76f0841717946bdc4a238374d47b89de548ec155da7fc4c7235245"},{"code":"de","name":"Deutsch","filename":"language-de-9e222903263f0978.json","checksum":"9e222903263f097812f2c8143e5f0b7a92016023d3f6824d11e890c4c0f4d641"},{"code":"el","name":"Ελληνικά","filename":"language-el-2c475a29d54ccf90.json","checksum":"2c475a29d54ccf90702569a27ac8f96d0f46c3b3bed787bd1de0661c435e8b9a"},{"code":"es","name":"Español","filename":"language-es-8963ee2cf48afdf7.json","checksum":"8963ee2cf48afdf7d52a3d43b726d39eede955fbc99f474922d99c6fec0892fe"},{"code":"fr","name":"Français","filename":"language-fr-85bcd3defaf4e5af.json","checksum":"85bcd3defaf4e5af72870dcc38ca242f3a42a9bc5e3b4b772bec57cbca07512a"},{"code":"hu","name":"Magyar","filename":"language-hu-c39c2b192beec1e8.json","checksum":"c39c2b192beec1e8b5c5892341ba12fa56e045fbe8336156bfafd8ad79f53991"},{"code":"it","name":"Italiano","filename":"language-it-2b6fa25fde454f78.json","checksum":"2b6fa25fde454f786740911bd9c48eb1a49e9af27db404edf8ed3f048da46817"},{"code":"nl","name":"Nederlands","filename":"language-nl-fde73184695be8fd.json","checksum":"fde73184695be8fd34af4d8b1433bebba88deddadb31c8b51c90df75c9518c78"},{"code":"pt","name":"Português","filename":"language-pt-cb793a8ce1d53b68.json","checksum":"cb793a8ce1d53b681faa94563b01ef05618f721506dfd12813ef60abb5138559"},{"code":"ro","name":"Română","filename":"language-ro-d5cec8afed695a90.json","checksum":"d5cec8afed695a9082c430fbb77700c0c1d84925c929cca0e080e3ba292b4154"},{"code":"ru","name":"Русский","filename":"language-ru-351db223945c98f3.json","checksum":"351db223945c98f39a6d5d14f11b23745e2ba628b890618e1afc594240d71c2e"},{"code":"sk","name":"Slovenčina","filename":"language-sk-0000532329bb7180.json","checksum":"0000532329bb7180a126926ab9abd1de7dc7453e983ed9befaeeeadb67848f64"},{"code":"sv","name":"Svenska","filename":"language-sv-29ee03ba822d1af0.json","checksum":"29ee03ba822d1af0bcccc7a00845fb30b16bc6790d5b4747026781df150e00b4"},{"code":"th","name":"ไทย","filename":"language-th-0b9857b4ac678a3c.json","checksum":"0b9857b4ac678a3c5ddfd711cf80b4a42f70c0444e4517e0284664d82c3ac930"},{"code":"uk","name":"Українська","filename":"language-uk-46a44fe9f631b52d.json","checksum":"46a44fe9f631b52d04f9bc5ee2e210caf23a0e0dac6e34d2f606de5b09ce50dd"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-f56db9a763065d9e.json","checksum":"f56db9a763065d9ed041e045549eb2d00f13b4f0940f7aded89ee2c7dfe43743"},{"code":"cs","name":"Čeština","filename":"language-cs-2609f80fa5445fc4.json","checksum":"2609f80fa5445fc40391726e38283c91205986c51c3276f1a82d40c4686acac5"},{"code":"da","name":"Dansk","filename":"language-da-c962a3fdfcae799a.json","checksum":"c962a3fdfcae799a06179eb07798086258cca2804a234f53fce3a390e779b37c"},{"code":"de","name":"Deutsch","filename":"language-de-9a7c20253e9f8237.json","checksum":"9a7c20253e9f82378d860d7c1680710679f2830d34f7867cf2066a85aef11fe9"},{"code":"el","name":"Ελληνικά","filename":"language-el-5e66065784d85201.json","checksum":"5e66065784d85201d26048326bff62fb7b2a4dbd33f6517cfeac07d5dc50f771"},{"code":"es","name":"Español","filename":"language-es-a162c243ce2335ad.json","checksum":"a162c243ce2335ad82409102cb27ececb64c05deb34bdb5b4079e8cc893dbae6"},{"code":"fr","name":"Français","filename":"language-fr-48df74dffeacdd75.json","checksum":"48df74dffeacdd75bc182477a43537fe283b91ef729774e81b49fd725da9b033"},{"code":"hu","name":"Magyar","filename":"language-hu-cadc411c5d6f1131.json","checksum":"cadc411c5d6f1131cf9e26a880cb879caee2126d3219e2163dccb201659ad34e"},{"code":"it","name":"Italiano","filename":"language-it-ec20db09466fb0c3.json","checksum":"ec20db09466fb0c3ef8ae37091ff312963ac0d3e01b693be850c68e61195e1ce"},{"code":"nl","name":"Nederlands","filename":"language-nl-d51c2d09eb4e3190.json","checksum":"d51c2d09eb4e319068cd113b245abcd50e377539b0d001e0e0c9483e3488cc89"},{"code":"pt","name":"Português","filename":"language-pt-44ca734f34653ac8.json","checksum":"44ca734f34653ac8cdfc1f76007d97b37508b9415e7e56b981ba36139157bce0"},{"code":"ro","name":"Română","filename":"language-ro-10af7c270f3f4d28.json","checksum":"10af7c270f3f4d2829e0befeaa9598bf90c56ed4aa7c1b7d6e9350a3f7f8192a"},{"code":"ru","name":"Русский","filename":"language-ru-392557e75a174b2e.json","checksum":"392557e75a174b2e8ff0bfb81c17369721159c82f995a9ba12bc85d6d0ec4d74"},{"code":"sk","name":"Slovenčina","filename":"language-sk-a2a049357d30af76.json","checksum":"a2a049357d30af762403d0ec0aaf4d834c2af63b6e216259cc5359a5540a3412"},{"code":"sv","name":"Svenska","filename":"language-sv-fdcf14355e5159d9.json","checksum":"fdcf14355e5159d9caee1fc100bd5357496dbcd428818b2fe98b3d6e4e439523"},{"code":"th","name":"ไทย","filename":"language-th-1c22d5541b4fc0c3.json","checksum":"1c22d5541b4fc0c3adfd79b725a07a7b5879f56c3836467acdb9cbfaea011900"},{"code":"uk","name":"Українська","filename":"language-uk-c18ce412eb3d2c3a.json","checksum":"c18ce412eb3d2c3a6a02a9c9aec13a013420473dd46f289491361b0e8c1eaf9c"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3052,7 +3052,7 @@ const APPLIANCE_DONE = {dryer:'Suszenie zakończone',dishwasher:'Zmywanie zakoń
 const NOTICE_QUIET = /^(off|none|idle|0|false|closed|standby|ok|no|nein|brak|keine|\[\]|)$/;
 const NOTICE_ALERT = /^(smoke|gas|carbon_monoxide|moisture|safety|tamper|heat)$/;
 const NOTICE_WARN = /^(problem|door|window|garage_door|opening|lock|cold|vibration)$/;
-const NOTICE_OFF = ['updates','done_keep','battery','silent'];
+const NOTICE_OFF = ['updates','done_keep','battery','silent','bins'];
 // stan urządzenia AGD w trakcie programu: kasuje zapamiętany koniec poprzedniego
 const NOTICE_RUNNING = /^(run|running|in_use|inuse|washing|drying|rinse|rinsing|spin|spinning|heating|delayedstart|delayed_start|delayed|pause|paused|program_running|active|busy|starting|on)$/;
 const NOTICE_MDI = /^[a-z]+:[a-z0-9-]+$/;
@@ -3731,7 +3731,7 @@ const PREF_CLEAN = {
     : id === 'cal_hide' ? (typeof v === 'string' && v.length <= 200 ? v : undefined)
     : id === 'cal_add' ? (typeof v === 'string' && /^calendar\.[a-z0-9_]+$/.test(v) ? v : undefined)
     : id === 'kids_hide' ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && x && x.length <= 64) ? [...new Set(v)] : undefined)
-    : ['kids_on','bins_in_events','home_weather','room_presence','room_presence_motion','room_scenes'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
+    : ['kids_on','bins_in_events','bins_on_top','home_weather','room_presence','room_presence_motion','room_scenes'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
     : id === 'servers' ? cleanServers(v)
     : id === 'ventilation' ? cleanHrvUnits(v)
     : id === 'ma_user' ? (maUserOk(v) ? v : undefined)
@@ -3747,6 +3747,8 @@ const PREF_CLEAN = {
     : id === 'silent_hours' ? ([12,24,48].includes(v) ? v : undefined)
     : id === 'camera_refresh' ? (CAM_REFRESH_TIMES.includes(v) ? v : undefined)
     : id === 'stopped_min' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,x])=>ENTITY_REF.test(k) && STOP_MINUTES.includes(x)) ? v : undefined)
+    : id === 'notice_bins_day' ? (['before','same'].includes(v) ? v : undefined)
+    : id === 'notice_bins_at' ? (typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? v : undefined)
     : id === 'notice_done_min' ? ([0,15,30,60].includes(v) ? v : undefined)
     : id === 'heat_hide' || id === 'heat_show' ? (Array.isArray(v) && v.every(x=>HEAT_TILES.includes(x)) ? [...new Set(v)] : undefined)
     : id === 'bins_today_until' ? (v === 'all' || typeof v === 'string' && /^([01]?\d|2[0-3]):[0-5]\d$/.test(v) ? v : undefined)
@@ -7885,6 +7887,7 @@ class AuraDomu extends HTMLElement {
     this.root.addEventListener('input', ev => { if (ev.target.closest?.('.cal-form')) { const err = this.$('.special-error'); if (err) err.hidden = true; } });
     this.root.addEventListener('change', ev => {
       if (ev.target.closest?.('.cal-form')) { if (this.editing?.type === 'calevent' && ['d0','t0'].includes(ev.target.name)) this.calStartMoved(this.editing); return; }
+      if (ev.target.matches('.bins-time') && /^([01]\d|2[0-3]):[0-5]\d/.test(ev.target.value)) { const t = ev.target.value.slice(0,5); this.setPrefs(q=>{ q.ui.notice_bins_at = t; }); }
       if (ev.target.matches('.hp-time') && /^\d\d:\d\d/.test(ev.target.value)) { const o = this.hpTarget(ev.target.dataset.room || ''); if (o && HP_SLOTS.some(([f,t])=>[f,t].includes(ev.target.dataset.k))) { o[ev.target.dataset.k] = ev.target.value.slice(0,5); const n = [...this.$('.aura-dialog').querySelectorAll('[data-hp-note]')].find(x=>x.dataset.hpNote === (ev.target.dataset.room || '')); if (n) n.textContent = this.hpNote(o); } return; }
       if (ev.target.matches('.voice-id')) { const o = this.voiceChoice(); if (o) this.setVoiceChoice({...o,v:ev.target.value.trim(),custom:true}); return; }
       if (ev.target.matches('.ed-name')) { const v = ev.target.value.trim(); this.editTilePresentation(ev.target.dataset.id,o=>{ if (v) o.name = v; else delete o.name; },true); return; }
@@ -12435,6 +12438,18 @@ class AuraDomu extends HTMLElement {
     const c = Number(this.noticeCfg().done_minutes);
     return this.noticeCfg().done_minutes != null && Number.isFinite(c) && c >= 0 && c <= 1440 ? Math.round(c) : 30;
   }
+  // #466 bins to put out: from the chosen time on the day before the collection (or on its day) until it is dismissed or over
+  binsNoticeDay() { return this.uiPrefs().notice_bins_day === 'same' ? 'same' : 'before'; }
+  binsNoticeAt() { return this.uiPrefs().notice_bins_at || (this.binsNoticeDay() === 'same' ? '07:00' : '19:00'); }
+  binsNotices(seen,now) {
+    clearTimeout(this.binsNoticeTimer);
+    if (!this.noticeOn('bins') || !this.tabVisible('bins')) return [];
+    const [h,m] = this.binsNoticeAt().split(':').map(Number), left = h * 60 + m - this.minuteOfDay(now), before = this.binsNoticeDay() === 'before';
+    // nothing changes in HA at that time, so Aura looks again by itself (at midnight too)
+    if (this.isConnected) this.binsNoticeTimer = setTimeout(()=>this.queue(),(left > 0 ? left : 1440 - this.minuteOfDay(now)) * 6e4 + 1000);
+    return this.binCollections().filter(d=>before ? d.n === 0 || d.n === 1 && left <= 0 : d.n === 0 && left <= 0).map(d=>({d,key:`bins:${d.k}`})).filter(x=>!seen.has(x.key))
+      .map(({d,key})=>({key,glyph:'bin',title:T('Wystaw kosze: {n}',{n:andList(d.bins.map(b=>b.adj))}),text:`${T('Odbiór')}: ${this.binRel(d.n)}`,at:now,kind:'bins',sev:'warn',go:this.binsInCalendar() ? 'calendar' : 'bins',dismiss:true}));
+  }
   // własne komunikaty: YAML (encja albo {entity, text}) i wybór z Ustawień
   noticeEntities() {
     const yaml = (Array.isArray(this.noticeCfg().entities) ? this.noticeCfg().entities : []).map(e=>typeof e === 'string' ? {entity:e} : isObj(e) && typeof e.entity === 'string' ? e : null).filter(Boolean);
@@ -12655,10 +12670,11 @@ class AuraDomu extends HTMLElement {
         if (!seen.has(key)) out.push({key,glyph:'sensor',title:`${cap(plN(silent.length,'milczący czujnik','milczące czujniki','milczących czujników'))} · ${T('ponad {n} godz.',{n:hrs})}`,text:few(silent.map(x=>x.row)),at:first,kind:'silent',sev:'warn',go:'security',dismiss:true});
       }
     }
+    out.push(...this.binsNotices(seen,now));
     for (const e of this.noticeEntities()) out.push(...this.ownNotices(e,seen,since));
     // kolejność w trzech stopniach bez ustawiania: alarm, ostrzeżenie, informacja; w stopniu wg rodzaju, potem najnowsze.
     // Długo otwarte okno i słaba bateria to ostrzeżenie, komunikat HA i koniec programu to informacja, własne źródło wg severity.
-    const level = n => ({alert:0,warn:1}[n.sev || (n.kind === 'open' ? 'warn' : '')] ?? 2), rank = {open:0,stopped:1,battery:2,silent:3,ha:4,done:5,updates:6,own:7};
+    const level = n => ({alert:0,warn:1}[n.sev || (n.kind === 'open' ? 'warn' : '')] ?? 2), rank = {open:0,stopped:1,bins:2,battery:3,silent:4,ha:5,done:6,updates:7,own:8};
     return out.sort((a,b)=>level(a) - level(b) || rank[a.kind] - rank[b.kind] || b.at - a.at);
   }
   // własne źródło: włącznik/pomocnik (gdy włączony), czujnik z tekstem w stanie albo lista w atrybucie
@@ -19623,6 +19639,9 @@ class AuraDomu extends HTMLElement {
     const body = list.length ? (({next,per})=>`${next}${per}`)(this.binParts(list))
       : `<p class="empty">${T(src?.calendar && (this.binBusy || !this.binCalAt) ? 'Wczytuję harmonogram odbiorów…' : 'Kalendarz nie ma żadnych przyszłych odbiorów.')}</p>`;
     this.setHTML('#calendar-bins',this.block('Kosze','bin',body));
+    // the order is chosen in Settings; the element itself moves, so screen readers and the keyboard follow it
+    const events = this.$('#calendar-body'), bins = this.$('#calendar-bins'), top = this.uiPrefs().bins_on_top === true;
+    if (events?.before && bins && (events.previousElementSibling === bins) !== top) top ? events.before(bins) : events.after(bins);
   }
 
   /* ---------- zakładka Kalendarz (kalendarze HA: Google, CalDAV, lokalny…) ---------- */
@@ -22079,6 +22098,7 @@ class AuraDomu extends HTMLElement {
       ${line('Ukryj wydarzenia ze słowami',T('Np. urodziny, spotkanie. Oddziel przecinkami. Wydarzenie z którymkolwiek słowem w nazwie nie pokaże się w Aurze.'),`<div class="ui-words"><input class="ed-input cal-hide" value="${escapeHTML(U.cal_hide || '')}" maxlength="200" aria-label="${escapeHTML(T('Ukryj wydarzenia ze słowami'))}"><button class="mini" data-act="cal-hide-save">${T('Zapisz')}</button></div>`)}</div></article>`;
     const binsTile = `<article class="tile wide-tile"><span class="label">${icon('bin')}${T('Kosze')}</span><div class="card-body">
       ${this.tabVisible('bins') && this.tabVisible('calendar') ? line('Gdzie pokazać kosze',T('Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.'),`<div class="modes">${[[false,'W zakładce Kalendarz'],[true,'Osobna zakładka']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="bins_tab" data-val="${v}" aria-pressed="${!this.binsInCalendar() === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`) : ''}
+      ${this.binsInCalendar() ? line('Co wyżej w Kalendarzu','',`<div class="modes">${[[false,'Wydarzenia'],[true,'Kosze']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="bins_on_top" data-val="${v}" aria-pressed="${(U.bins_on_top === true) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`) : ''}
       ${line('Kalendarze koszy',`${strList(U.bins_calendar).length ? T('Wybrane: {n}',{n:names(strList(U.bins_calendar),entLabel,'')}) : T('Automatycznie')}. ${T('Zwykle wystarczy jeden. Kilka wybierz tylko, gdy gmina ma osobny kalendarz dla każdego kosza.')}`,pickBtn('bins_calendar',T('Wybierz kalendarze')))}
       ${line('Dzisiejszy odbiór',T('Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.'),`<div class="modes">${['all','09:00','12:00','15:00'].map(v=>{ const cur = this.binTodayUntil(), on = v === 'all' ? cur == null : cur === Number(v.slice(0,2)) * 60; return `<button class="preset" data-act="bin-today" data-val="${v}" aria-pressed="${on}">${escapeHTML(v === 'all' ? T('Cały dzień') : T('do {t}',{t:v}))}</button>`; }).join('')}</div>`)}
       ${this.binKindsPref(line)}</div></article>`;
@@ -22097,6 +22117,7 @@ class AuraDomu extends HTMLElement {
     // komunikaty na Domu: źródła do wyłączenia i własne czujniki (np. poczta w skrzynce)
     const noticeSrc = [['ha','bell','Komunikaty Home Assistanta',T('Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.')],
       ['open','door','Długo otwarte okna i drzwi',T('Po {n} min otwarcia',{n:this.noticeMinutes()})],['battery','battery','Słabe baterie',T('Poniżej {n}% · wszystkie urządzenia z baterią',{n:this.batteryLow()})],['silent','sensor','Milczące czujniki',T('Czujnik na baterii nie zgłosił się ponad {n} godz.',{n:this.silentHours()})],['done','wash','Koniec programu AGD',T('Pralka, suszarka, zmywarka, ekspres, piekarnik')],['stopped','plug','Urządzenie przestało pracować',T('Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas')],
+      ...(this.binSource() && this.tabVisible('bins') ? [['bins','bin','Kosze do wystawienia',T('Komunikat zostaje na Domu, aż go zamkniesz.')]] : []),
       ...(this._hass?.user?.is_admin ? [['updates','settings','Aktualizacje',T('Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.')]] : [])];
     // własne komunikaty: każdy z przyciskiem ważności (Info → Ostrzeżenie → Ważne); bez wyboru pokazuje stopień automatyczny
     const SEV = {info:['Informacja','spark'],warn:['Ostrzeżenie','bell'],alert:['Ważne','bell']};
@@ -22115,6 +22136,7 @@ class AuraDomu extends HTMLElement {
       <div class="card-list">${noticeSrc.map(([k,g,l,n])=>{ const on = this.noticeOn(k); return `<div class="f1-row${on ? '' : ' done'}">${icon(g)}<div><b>${escapeHTML(T(l))}</b><small>${escapeHTML(n)}</small></div><button class="toggle" data-act="notice-src" data-val="${k}" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Ukryj: {n}' : 'Pokaż: {n}',{n:T(l)}))}">${icon('power')}</button></div>`; }).join('')}</div>
       ${line('Próg słabej baterii',T('Dla chipa i komunikatu na Domu (bez YAML).'),`<div class="modes">${[10,15,20,25].map(n=>`<button class="mini" data-act="bat-low" data-val="${n}" aria-pressed="${this.batteryLow() === n}">${n}%</button>`).join('')}</div>`)}
       ${line('Czas ciszy czujnika',T('Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.'),`<div class="modes">${[12,24,48].map(n=>`<button class="mini" data-act="silent-hrs" data-val="${n}" aria-pressed="${this.silentHours() === n}">${escapeHTML(T('{n} godz.',{n}))}</button>`).join('')}</div>`)}
+      ${this.noticeOn('bins') && this.binSource() && this.tabVisible('bins') ? line('Kiedy przypomnieć o koszach','',`<div class="modes">${[['before','Dzień przed odbiorem'],['same','W dniu odbioru']].map(([v,l])=>`<button class="mini" data-act="bins-day" data-val="${v}" aria-pressed="${this.binsNoticeDay() === v}">${escapeHTML(T(l))}</button>`).join('')}<input class="ed-input bins-time" type="time" value="${escapeHTML(this.binsNoticeAt())}" aria-label="${escapeHTML(`${T('Kiedy przypomnieć o koszach')}: ${T('Godzina')}`)}"></div>`) : ''}
       ${line('Czas komunikatu AGD',T('Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.'),`<div class="modes">${[[15,T('{n} min',{n:15})],[30,T('{n} min',{n:30})],[60,T('{n} godz.',{n:1})],[0,T('Do zamknięcia')]].map(([n,lbl])=>`<button class="mini" data-act="done-min" data-val="${n}" aria-pressed="${this.doneMinutes() === n}">${escapeHTML(lbl)}</button>`).join('')}</div>`)}
       ${line('Urządzenia, które mają stale pracować',T('Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.'),`${stopRows ? `<div class="card-list">${stopRows}</div>` : `<p class="note-line">${escapeHTML(T('Brak'))}</p>`}${pickBtn('stop_devices',strList(U.stop_devices).length ? T('Edytuj') : `+ ${T('Dodaj')}`)}`)}
       ${line('Własne komunikaty',T('Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.'),`${ownSev ? `<div class="card-list">${ownSev}</div>` : `<p class="note-line">${escapeHTML(T('Brak'))}</p>`}${pickBtn('notice_entities',strList(U.notice_entities).length ? T('Edytuj') : `+ ${T('Dodaj')}`)}`)}</div></article>`;
@@ -23877,13 +23899,14 @@ class AuraDomu extends HTMLElement {
       this.setPrefs(q=>{ q.ui.notice_sev = {...(isObj(q.ui.notice_sev) ? q.ui.notice_sev : {}),[id]:next}; });
     }
     if (act === 'notice-ha' && button.dataset.val === '/config/updates') { if (this.editing?.type === 'notices') this.$('.aura-dialog')?.close?.(); this.openHaPage('/config/updates'); }
-    if (act === 'notice-src' && ['ha','open','done','done_keep','updates','battery','silent','stopped'].includes(button.dataset.val)) { const k = button.dataset.val, on = this.noticeOn(k); this.setPrefs(q=>{ q.ui[`notice_${k}`] = !on; }); }
+    if (act === 'notice-src' && ['ha','open','done','done_keep','updates','battery','silent','stopped','bins'].includes(button.dataset.val)) { const k = button.dataset.val, on = this.noticeOn(k); this.setPrefs(q=>{ q.ui[`notice_${k}`] = !on; }); }
     if (act === 'bat-low' && [10,15,20,25].includes(Number(button.dataset.val))) this.setPrefs(q=>{ q.ui.battery_low = Number(button.dataset.val); });
     if (act === 'stop-min' && ENTITY_REF.test(button.dataset.val || '')) {
       const id = button.dataset.val, i = STOP_MINUTES.indexOf(Number(button.dataset.min)), next = STOP_MINUTES[(i + 1) % STOP_MINUTES.length];
       this.setPrefs(q=>{ q.ui.stopped_min = {...(isObj(q.ui.stopped_min) ? q.ui.stopped_min : {}),[id]:next}; });
     }
     if (act === 'silent-hrs' && [12,24,48].includes(Number(button.dataset.val))) this.setPrefs(q=>{ q.ui.silent_hours = Number(button.dataset.val); });
+    if (act === 'bins-day' && ['before','same'].includes(button.dataset.val)) this.setPrefs(q=>{ if (button.dataset.val === 'same') q.ui.notice_bins_day = 'same'; else delete q.ui.notice_bins_day; });
     if (act === 'done-min' && [0,15,30,60].includes(Number(button.dataset.val))) this.setPrefs(q=>{ q.ui.notice_done_min = Number(button.dataset.val); delete q.ui.notice_done_keep; });
     if (act === 'bin-today') this.setPrefs(q=>{ q.ui.bins_today_until = button.dataset.val; });
     if (act === 'air-station' && ['air_station','air_station2'].includes(button.dataset.key)) this.setPrefs(q=>{ if (button.dataset.val) q.ui[button.dataset.key] = button.dataset.val; else delete q.ui[button.dataset.key]; });
@@ -23893,7 +23916,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'orb-assist-view' && ['orb','ha'].includes(button.dataset.val)) { const v = button.dataset.val; this.setPrefs(q=>{ if (v === 'orb') delete q.ui.orb_assist_view; else q.ui.orb_assist_view = v; }); return; }
     if (act === 'orb-assist' && typeof button.dataset.val === 'string') { const v = button.dataset.val; this.setPrefs(q=>{ if (v === 'off') delete q.ui.orb_assist; else q.ui.orb_assist = v.slice(0,120); }); return; }
     if (act === 'home-rooms' && String(!this.tabCustom('home').hide.includes('home:rooms')) !== button.dataset.val) this.editTabTile('home',button.dataset.val === 'true' ? 'show' : 'hide','home:rooms');
-    if (act === 'ui-flag' && ['kids_on','persons_address','persons_map','bins_tab','heating_tab','bins_in_events','pets_hidden','pollen_web','home_weather','home_weather_details','shopping_hide_done','tasks_hide_done','lights_window'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
+    if (act === 'ui-flag' && ['kids_on','persons_address','persons_map','bins_tab','heating_tab','bins_in_events','bins_on_top','pets_hidden','pollen_web','home_weather','home_weather_details','shopping_hide_done','tasks_hide_done','lights_window'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
     if ((act === 'ui-move' || act === 'ui-del') && button.dataset.key === 'home_rooms') {
       const list = [...this.homeRoomPrefs()], i = list.indexOf(button.dataset.val), j = i + Number(button.dataset.dir || 0);
       if (i < 0) return;
