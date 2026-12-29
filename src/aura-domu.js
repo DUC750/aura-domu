@@ -1,12 +1,12 @@
-// Aura domu — karta Home Assistanta · v0.29.1
+// Aura domu — karta Home Assistanta · v0.30.0
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.29.1 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.30.0 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 // shown in Settings, so everyone can see which file the browser really uses
-const AURA_VERSION = '0.29.1';
+const AURA_VERSION = '0.30.0';
 const AURA_CSS = `
 
 
@@ -1550,7 +1550,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .bin-row > div{flex:1;min-width:0}
 .bin-row b{display:block;font-weight:550;font-size:13.5px}
 .bin-row small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
-.cal-view{margin:0 0 14px}.cal-month{display:grid;gap:12px;width:100%;min-width:0}.cal-month-head{display:flex;align-items:center;gap:10px}.cal-month-title{margin:0;flex:1;text-align:center;font-size:17px;font-weight:600;letter-spacing:-.01em}.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal-wd{text-align:center;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding-bottom:2px;overflow:hidden;text-overflow:clip;white-space:nowrap}.cal-cell{display:grid;justify-items:center;align-content:start;gap:4px;min-width:0;min-height:52px;padding:5px 1px 6px;border:0;border-radius:14px;background:none;color:inherit;font:inherit;cursor:pointer}.cal-cell b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:15px;font-weight:500}.cal-cell.out{opacity:.42}.cal-cell.today b{background:var(--accent);color:#fff}.cal-cell[aria-pressed=true]{background:var(--concave);box-shadow:var(--sunken-sm)}.cal-cell-dots{display:flex;align-items:center;gap:3px;min-height:7px}.cal-cell-dots .cal-dot{width:6px;height:6px;box-shadow:none}.cal-cell-dots small{font-size:10px;line-height:1;color:var(--muted)}.cal-day{border-top:1px solid var(--edge);padding-top:12px}.cal-day-title{margin:0 0 6px;font-weight:600}.overview>.cal-month-card,.tile-edit-item:has(.cal-month-card){grid-column:1 / -1}.overview .cal-month-card .card-body{width:100%}@media(min-width:760px){.cal-cell{min-height:64px}.cal-cell b{font-size:16px}}@media(max-width:420px){.cal-grid{gap:2px}.cal-cell{min-height:44px;border-radius:11px}.cal-cell b{width:24px;height:24px;font-size:14px}.cal-wd{font-size:10.5px;letter-spacing:0}}
+.cal-view{margin:0 0 14px}.cal-month{display:grid;gap:12px;width:100%;min-width:0}.cal-month-head{display:flex;align-items:center;gap:10px}.cal-month-title{margin:0;flex:1;text-align:center;font-size:17px;font-weight:600;letter-spacing:-.01em}.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal-wd{text-align:center;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding-bottom:2px;overflow:hidden;text-overflow:clip;white-space:nowrap}.cal-cell{display:grid;justify-items:center;align-content:start;gap:4px;min-width:0;min-height:52px;padding:5px 1px 6px;border:0;border-radius:14px;background:none;color:inherit;font:inherit;cursor:pointer}.cal-cell b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:15px;font-weight:500}.cal-cell.out{opacity:.42}.cal-cell.today b{background:var(--accent);color:#fff}.cal-cell[aria-pressed=true]{background:var(--concave);box-shadow:var(--sunken-sm)}.cal-cell-dots{display:flex;align-items:center;gap:3px;min-height:7px}.cal-cell-dots .cal-dot{width:6px;height:6px;box-shadow:none}.cal-cell-dots small{font-size:10px;line-height:1;color:var(--muted)}.cal-day{border-top:1px solid var(--edge);padding-top:12px}.cal-day-title{margin:0;font-weight:600}.cal-day-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:34px;margin:0 0 6px}.cal-view .cal-add{margin-left:auto}.cal-form{display:grid;gap:14px;margin-top:14px}.cal-form>label,.cal-form .cal-when{display:grid;gap:6px;min-width:0}.cal-form small{font-size:12.5px;color:var(--muted)}.cal-form .ed-input{font-size:16px;min-width:0;min-height:46px}.cal-form textarea{resize:vertical}.cal-when>div{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px}.cal-when.all>div{grid-template-columns:minmax(0,1fr)}.cal-form + .special-error{margin:14px 0 0;color:var(--bad);font-weight:500}.overview>.cal-month-card,.tile-edit-item:has(.cal-month-card){grid-column:1 / -1}.overview .cal-month-card .card-body{width:100%}@media(min-width:760px){.cal-cell{min-height:64px}.cal-cell b{font-size:16px}}@media(max-width:420px){.cal-grid{gap:2px}.cal-cell{min-height:44px;border-radius:11px}.cal-cell b{width:24px;height:24px;font-size:14px}.cal-wd{font-size:10.5px;letter-spacing:0}}
 .kids{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
 .kid{--kc:color-mix(in srgb,var(--k) 62%,var(--ink));display:grid;gap:14px;padding:20px;border-radius:26px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-sm);min-width:0}
 .kid h3,.kid p{margin:0}.kid b{font-weight:600;color:var(--ink);overflow-wrap:anywhere}.kid small{display:block;margin:0;color:var(--muted);font-size:13px;line-height:1.35;overflow-wrap:anywhere}
@@ -2391,6 +2391,8 @@ const EN = {
   'Własna zakładka':'Custom tab','Własne zakładki':'Custom tabs','Dodaj zakładkę':'Add tab','Nowa zakładka':'New tab','Usuń zakładkę':'Delete tab','Utwórz':'Create',
   'Czujnik stanu kuli':'Orb status sensor','Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.':'Custom sensor (for example sensor.home_status with state OK, WARNING, ERROR) that controls the orb colour, caption and details when tapped.',
   'Dzisiejszy ruch z kamer':'Today’s camera motion','Dziś bez wykrytego ruchu.':'No motion detected today.',
+  'Data':'Date','Godzina':'Time','Dodaj wydarzenie':'Add event','Nowe wydarzenie':'New event','Nazwa wydarzenia':'Event name','Początek wydarzenia':'Starts','Koniec wydarzenia':'Ends','Miejsce (opcjonalnie)':'Location (optional)','Opis (opcjonalnie)':'Description (optional)','Wpisz nazwę wydarzenia.':'Enter the event name.','Koniec musi być po początku.':'The end must be after the start.','Nie udało się dodać wydarzenia. Sprawdź ten kalendarz w Home Assistant.':'Could not add the event. Check this calendar in Home Assistant.','Kalendarz dla nowych wydarzeń':'Calendar for new events','Ten kalendarz jest zaznaczony, gdy dodajesz wydarzenie w Aurze.':'This calendar is selected when you add an event in Aura.','Home Assistant nie pozwala dodawać wydarzeń do żadnego z pokazanych kalendarzy.':'Home Assistant does not allow adding events to any of the calendars shown.',
+  'Strona startowa':'Start page','Tę zakładkę Aura pokazuje po otwarciu na tym urządzeniu i po powrocie bez dotyku.':'Aura shows this tab when you open it on this device, and when it returns by itself after a while without a touch.',
   'Powrót na Dom':'Return to Home','Po tym czasie bez dotyku Aura wraca na Dom, także z innego pulpitu otwartego skrótem z menu Aury. Nie przerywa kamery, alarmu ani niezapisanych zmian.':'After this time without a touch, Aura returns to Home, also from another dashboard opened with a shortcut in the Aura menu. It does not interrupt a camera, an alarm or unsaved changes.','Miejsce w menu':'Place in the menu','Na końcu':'At the end','Skrót stoi zaraz za wybraną zakładką.':'The shortcut comes right after the chosen tab.',
   'Skróty do innych pulpitów HA':'Shortcuts to other HA dashboards','Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.':'Buttons in the Aura menu that open other Home Assistant pages (for example /lovelace/0 or /music-assistant). Saved to your HA account.','Dodaj skrót':'Add shortcut','Skrót do pulpitu HA':'HA dashboard shortcut','Nowy skrót w menu':'New menu shortcut','Skrót w menu':'Menu shortcut','Przycisk otwierający inny pulpit lub stronę Home Assistant':'Button that opens another Home Assistant dashboard or page','Np. Music Assistant':'For example Music Assistant','Nazwa skrótu':'Shortcut name','Ścieżka w Home Assistant':'Home Assistant path','Wpisz nazwę skrótu.':'Enter a shortcut name.','Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.':'Enter a Home Assistant path starting with /, for example /lovelace/0.',
   'COP':'COP',
@@ -3724,6 +3726,7 @@ const PREF_CLEAN = {
     : ['bins_calendar','outdoor_temp','energy_tile','greeting_entity','weather_entity','orb_status_entity'].includes(id) ? (typeof v === 'string' && ENTITY_REF.test(v) ? v : undefined)
     : id === 'quick_icons' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,g])=>ENTITY_REF.test(k) && QUICK_ICONS.some(([x])=>x === g)) ? v : undefined)
     : id === 'cal_hide' ? (typeof v === 'string' && v.length <= 200 ? v : undefined)
+    : id === 'cal_add' ? (typeof v === 'string' && /^calendar\.[a-z0-9_]+$/.test(v) ? v : undefined)
     : id === 'kids_hide' ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && x && x.length <= 64) ? [...new Set(v)] : undefined)
     : ['kids_on','bins_in_events','home_weather','room_presence','room_presence_motion','room_scenes'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
     : id === 'servers' ? cleanServers(v)
@@ -5339,7 +5342,7 @@ const screenOptions = {
   theme:['auto','light','dark'], lang:langCodes(), nav:['top','side','bottom'], 'nav-style':['standard','icons'], anim:['on','idle','off'],
   header:HEADER_MODES, scale:SCALES.map(String), 'home-cols':HOME_COLS, 'page-cols':HOME_COLS, 'now-compact':['on','off'], clock:['12','24'],
   roommenu:['on','off'], kiosk:['on','off'], saver:['off',...SAVER_TIMES.map(String)], 'saver-style':[...SAVER_STYLES,'aura'],
-  'saver-calendar':['on','off'], 'saver-bins':['on','off'], return:['off',...RETURN_TIMES.map(String)],
+  'saver-calendar':['on','off'], 'saver-bins':['on','off'], return:['off',...RETURN_TIMES.map(String)], start:['home',...Object.keys(tabNames)],
   sechero:Object.keys(heroSizes), camlive:['on','off'], 'calendar-details-hidden':['true','false'], 'calendar-view':['list','month','kids'],
   ...Object.fromEntries(resizableHeroTabs.map(k=>['hero-size:'+k,Object.keys(heroSizes)])),
 };
@@ -7448,12 +7451,21 @@ class AuraDomu extends HTMLElement {
     if (ed?.type === 'devpop') return String(ed.id || '').startsWith('camera.') || Boolean(dlg.querySelector('video,iframe,ha-camera-stream'));
     return !['appliance','lights','server','alarmpad'].includes(ed?.type);
   }
+  // the tab Aura opens with on this device; Home unless another one is chosen
+  startPage() { try { const v = localStorage.getItem('aura-domu:start'); return Object.hasOwn(tabNames,v || '') ? v : 'home'; } catch { return 'home'; } }
+  // the same tab as the menu shows it now: Bins may live in Calendar and Heating in Climate, a hidden tab means Home
+  startTab() {
+    const v = this.startPage();
+    if (v === 'home' || !this.tabVisible(v)) return 'home';
+    return v === 'bins' && this.binsInCalendar() ? 'calendar' : v === 'heating' && this.heatInClimate() ? 'climate' : v;
+  }
   returnHome() {
     if (!this.isConnected) return;
     if (this.returnBlocked()) { this.armReturn(); return; }
     const dlg = this.$('.aura-dialog');
     if (dlg?.open) dlg.close();
-    if (this.ui.page !== 'home') this.navigate('home');
+    const page = this.startTab();
+    if (this.ui.page !== page) this.navigate(page);
   }
   armSaver() {
     clearTimeout(this.saverTimer);
@@ -7734,7 +7746,7 @@ class AuraDomu extends HTMLElement {
     this.saverKey = null;
     if (this.saverOn) { this.saverOn = false; clearInterval(this.saverClock); this.armSaver(); }
     // Enter w polu kreatora drużyn: jak „Dalej”, bez wysyłania formularza (to przeładowałoby stronę)
-    this.root.addEventListener('submit', ev => { if (ev.target.matches?.('.special-form') && this.editing?.type === 'special') { ev.preventDefault(); this.editorAction('ed-special-save'); return; } if (ev.target.closest?.('.pin-form')) { ev.preventDefault(); void this.alarmSend(); return; } if (ev.target.closest?.('.level-form')) { ev.preventDefault(); this.editorAction('ed-level-add',''); return; } if (ev.target.closest?.('.todo-form')) { ev.preventDefault(); const inp = this.$('.todo-new'), v = String(inp?.value || '').trim().slice(0,200); if (v) { inp.value = ''; void this.todoDo('add_item',{item:v}); } return; } if (ev.target.closest?.('.tab-name-form')) { ev.preventDefault(); (this.$('[data-act=ed-tabname]') || this.$('[data-act=ed-owntab-save]') || this.$('[data-act=ed-menulink-save]') || this.$('[data-act=ed-ownsep-save]') || this.$('[data-act=ed-sectitle-save]'))?.click(); return; } if (!ev.target.closest?.('.tt-form')) return; ev.preventDefault(); this.$('[data-act=tt-next]')?.click(); });
+    this.root.addEventListener('submit', ev => { if (ev.target.matches?.('.special-form') && this.editing?.type === 'special') { ev.preventDefault(); this.editorAction('ed-special-save'); return; } if (ev.target.closest?.('.cal-form')) { ev.preventDefault(); if (this.editing?.type === 'calevent') this.editorAction('ed-cal-save'); return; } if (ev.target.closest?.('.pin-form')) { ev.preventDefault(); void this.alarmSend(); return; } if (ev.target.closest?.('.level-form')) { ev.preventDefault(); this.editorAction('ed-level-add',''); return; } if (ev.target.closest?.('.todo-form')) { ev.preventDefault(); const inp = this.$('.todo-new'), v = String(inp?.value || '').trim().slice(0,200); if (v) { inp.value = ''; void this.todoDo('add_item',{item:v}); } return; } if (ev.target.closest?.('.tab-name-form')) { ev.preventDefault(); (this.$('[data-act=ed-tabname]') || this.$('[data-act=ed-owntab-save]') || this.$('[data-act=ed-menulink-save]') || this.$('[data-act=ed-ownsep-save]') || this.$('[data-act=ed-sectitle-save]'))?.click(); return; } if (!ev.target.closest?.('.tt-form')) return; ev.preventDefault(); this.$('[data-act=tt-next]')?.click(); });
     // górny pasek na komputerze: kółko myszy przewija zakładki w poziomie, strzałki pokazują się, gdy coś jest schowane
     // nasłuch na całej karcie (pasek bywa budowany od nowa po zmianie zakładek)
     this.root.addEventListener('wheel', ev => {
@@ -7858,7 +7870,10 @@ class AuraDomu extends HTMLElement {
       ev.preventDefault();
       this.saveEnergyCostConfig(new FormData(ev.target));
     });
+    // typing hides the message under the form; the form itself is not redrawn
+    this.root.addEventListener('input', ev => { if (ev.target.closest?.('.cal-form')) { const err = this.$('.special-error'); if (err) err.hidden = true; } });
     this.root.addEventListener('change', ev => {
+      if (ev.target.closest?.('.cal-form')) { if (this.editing?.type === 'calevent' && ['d0','t0'].includes(ev.target.name)) this.calStartMoved(this.editing); return; }
       if (ev.target.matches('.hp-time') && /^\d\d:\d\d/.test(ev.target.value)) { const o = this.hpTarget(ev.target.dataset.room || ''); if (o && HP_SLOTS.some(([f,t])=>[f,t].includes(ev.target.dataset.k))) { o[ev.target.dataset.k] = ev.target.value.slice(0,5); const n = [...this.$('.aura-dialog').querySelectorAll('[data-hp-note]')].find(x=>x.dataset.hpNote === (ev.target.dataset.room || '')); if (n) n.textContent = this.hpNote(o); } return; }
       if (ev.target.matches('.voice-id')) { const o = this.voiceChoice(); if (o) this.setVoiceChoice({...o,v:ev.target.value.trim(),custom:true}); return; }
       if (ev.target.matches('.ed-name')) { const v = ev.target.value.trim(); this.editTilePresentation(ev.target.dataset.id,o=>{ if (v) o.name = v; else delete o.name; },true); return; }
@@ -8524,6 +8539,7 @@ class AuraDomu extends HTMLElement {
         const options = this.calendarOptions(ents(r=>r.domain === 'calendar'));
         return id === 'calendars' ? multi('Kalendarze',options) : multi('Kalendarze koszy',options,10);
       }
+      if (id === 'cal_add') return {title:T('Kalendarz dla nowych wydarzeń'),value:U.cal_add || '',options:[['',T('Automatycznie')],...this.calWritable().map(x=>[x.entity,this.calName(x)])]};
       if (id === 'notice_entities') return multi('Własne komunikaty',this.pickerList(ents(r=>['binary_sensor','input_boolean','switch'].includes(r.domain) || ['sensor','input_text','input_select'].includes(r.domain) && (!Number.isFinite(Number(r.state)) && !r.attrs.device_class || NOTICE_ATTRS.some(k=>Array.isArray(r.attrs[k])))),r=>[r.roomName && this.displayText(r.roomName),this.stateText(r)].filter(Boolean).join(' · ')));
       if (id === 'stop_devices') return multi('Urządzenia, które mają stale pracować',this.pickerList(ents(r=>r.domain === 'sensor' && (r.attrs.device_class === 'power' || Object.hasOwn(POWER_UNIT,fold(r.attrs.unit_of_measurement || ''))))
         ,r=>[r.roomName && this.displayText(r.roomName),available(r) ? fmtW(this.watts(r.id)) : T('Brak odczytu')].filter(Boolean).join(' · ')));
@@ -10000,6 +10016,7 @@ class AuraDomu extends HTMLElement {
     }
     if (ed.type === 'virtual-device' || ed.type === 'virtual-backup') { void this.virtualEditorAction(act,val); return; }
     if (ed.type === 'alarmpad') { this.alarmPadAction(act,val); return; }
+    if (ed.type === 'calevent') { void this.calEditorAction(act,val); return; }
     if (ed.type === 'securityAction') {
       if (!this.securityActions()[id]) return;
       if (act === 'ed-sec-action-confirm' || act === 'ed-sec-action-icon' || act === 'ed-sec-action-save') {
@@ -10228,6 +10245,7 @@ class AuraDomu extends HTMLElement {
     if (ed.type === 'virtual-device' || ed.type === 'virtual-backup') { this.renderVirtualEditor(ed,foot); return; }
     if (ed.type === 'teamtracker') { this.setHTML('.aura-dialog',this.ttDialog()); return; }
     if (ed.type === 'todo') { this.renderTodo(); return; }
+    if (ed.type === 'calevent') { this.setHTML('.aura-dialog',this.calDialog(ed)); return; }
     if (ed.type === 'lights') { this.renderLights(); return; }
     if (ed.type === 'server') { this.setHTML('.aura-dialog',this.serverDialog()); return; }
     if (ed.type === 'heatplan') { this.setHTML('.aura-dialog',this.hpDialog()); return; }
@@ -19853,7 +19871,95 @@ class AuraDomu extends HTMLElement {
     const total = this.calIds().length, warn = data?.failed ? `<p class="note-line">${escapeHTML(T('Brak odczytu: {n} z {m} kalendarzy',{n:data.failed,m:total}))}</p>` : '';
     const list = !data ? `<p class="empty">${T('Wczytuję kalendarz.')}</p>` : evs.length ? `<div class="bin-rows cal-list">${evs.map(ev=>this.calRow(ev,hidden,sel)).join('')}</div>` : `<p class="empty">${T('Brak wydarzeń tego dnia')}</p>`;
     const nav = `<div class="cal-month-head"><button class="round" data-act="cal-month" data-val="-1" aria-label="${escapeHTML(T('Poprzedni miesiąc'))}">‹</button><h3 class="cal-month-title" aria-live="polite">${escapeHTML(title)}</h3><button class="round" data-act="cal-month" data-val="1" aria-label="${escapeHTML(T('Następny miesiąc'))}">›</button>${ym === today.slice(0,7) ? '' : `<button class="mini" data-act="cal-month" data-val="0">${escapeHTML(T('Dziś'))}</button>`}</div>`;
-    return `<div class="cal-month">${nav}<div class="cal-grid" role="group" aria-label="${escapeHTML(title)}">${heads}${cells}</div>${warn}<div class="cal-day"><p class="cal-day-title">${escapeHTML(dayTitle)}</p>${list}</div></div>`;
+    return `<div class="cal-month">${nav}<div class="cal-grid" role="group" aria-label="${escapeHTML(title)}">${heads}${cells}</div>${warn}<div class="cal-day"><div class="cal-day-head"><p class="cal-day-title">${escapeHTML(dayTitle)}</p>${this.calWritable().length && this.tabEdit !== this.ui.page ? `<button class="mini" data-act="cal-add" data-val="${sel}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T('Dodaj wydarzenie')} · ${dayTitle}`)}">+ ${escapeHTML(T('Dodaj'))}</button>` : ''}</div>${list}</div></div>`;
+  }
+  /* ---------- #459: add an event (calendar.create_event) ---------- */
+  calName(x) { return this.displayText(x.name || this.row(x.entity)?.name || x.entity); }
+  // calendars shown in Aura that Home Assistant can add to (feature 1); view-only ones and waste schedules are left out
+  calWritable() { return this.calIds().filter(x=>!x.collection && available(this._hass?.states?.[x.entity]) && (Number(this._hass.states[x.entity].attributes?.supported_features) & 1) && !this.readOnly(x.entity)); }
+  calDefault() { const list = this.calWritable(); return list.find(x=>x.entity === this.uiPrefs().cal_add) || list[0] || null; }
+  calStep(k,n) { const [y,m,d] = k.split('-').map(Number); return new Date(Date.UTC(y,m - 1,d + n)).toISOString().slice(0,10); }
+  // starts at the next full hour today, at 10:00 on another day; one hour long. All times are in the Home Assistant time zone
+  openCalAdd(day = '') {
+    const cal = this.calDefault();
+    if (!cal) return;
+    const today = this.dayKey(Date.now()), d = /^\d{4}-\d{2}-\d{2}$/.test(day) ? day : today;
+    const from = Date.parse(`${d}T00:00:00Z`) + (d === today ? Math.floor(this.minuteOfDay() / 60) + 1 : 10) * 36e5;
+    const a = new Date(from).toISOString(), b = new Date(from + 36e5).toISOString();
+    this.openEditor({type:'calevent',draft:{cal:cal.entity,summary:'',all:false,d0:a.slice(0,10),t0:a.slice(11,16),d1:b.slice(0,10),t1:b.slice(11,16),location:'',description:''}});
+    requestAnimationFrame(()=>this.$('.aura-dialog [name=summary]')?.focus?.({preventScroll:true}));
+  }
+  calDialog(ed) {
+    const o = ed.draft, busy = ed.saving ? ' disabled' : '', cals = this.calWritable();
+    const field = (name,type,label,more = '') => `<input class="ed-input" name="${name}" type="${type}" value="${escapeHTML(o[name])}" aria-label="${escapeHTML(label)}"${more}${busy}>`;
+    const when = (label,d,t) => `<div class="cal-when${o.all ? ' all' : ''}"><small>${escapeHTML(T(label))}</small><div>${field(d,'date',`${T(label)}: ${T('Data')}`,' required')}${o.all ? '' : field(t,'time',`${T(label)}: ${T('Godzina')}`,' required')}</div></div>`;
+    return `<h2>${escapeHTML(T('Nowe wydarzenie'))}</h2><form class="cal-form" novalidate>
+      <label><small>${escapeHTML(T('Nazwa wydarzenia'))}</small>${field('summary','text',T('Nazwa wydarzenia'),' maxlength="200" autocomplete="off" enterkeyhint="done"')}</label>
+      ${cals.length > 1 ? `<div class="modes" role="group" aria-label="${escapeHTML(T('Kalendarz'))}">${cals.map(x=>`<button type="button" class="preset" data-act="ed-cal-pick" data-val="${escapeHTML(x.entity)}" aria-pressed="${x.entity === o.cal}"${busy}><i class="cal-dot" style="--c:${this.calColor({cal:x,ci:this.calIds().indexOf(x)})}"></i>${escapeHTML(this.calName(x))}</button>`).join('')}</div>` : ''}
+      <div class="modes"><button type="button" class="preset" data-act="ed-cal-all" aria-pressed="${o.all}"${busy}>${icon('calendar')}${escapeHTML(T('Cały dzień'))}</button></div>
+      ${when('Początek wydarzenia','d0','t0')}${when('Koniec wydarzenia','d1','t1')}
+      <label><small>${escapeHTML(T('Miejsce (opcjonalnie)'))}</small>${field('location','text',T('Miejsce (opcjonalnie)'),' maxlength="200" autocomplete="off" enterkeyhint="done"')}</label>
+      <label><small>${escapeHTML(T('Opis (opcjonalnie)'))}</small><textarea class="ed-input" name="description" rows="2" maxlength="2000"${busy}>${escapeHTML(o.description)}</textarea></label>
+      <button type="submit" hidden></button></form>
+      ${ed.error ? `<p class="special-error" role="alert" tabindex="-1">${escapeHTML(ed.error)}</p>` : ''}
+      <div class="ed-actions"><button class="mini" data-act="ed-cal-save"${busy}>${escapeHTML(T(ed.saving ? 'Chwilę…' : 'Zapisz'))}</button><button class="mini" data-act="ed-close"${busy}>${escapeHTML(T('Zamknij'))}</button></div>`;
+  }
+  // typed values live in the fields until a button needs them, so a redraw never interrupts typing
+  calCapture(ed) { this.$('.aura-dialog')?.querySelectorAll('.cal-form [name]').forEach(el=>{ if (Object.hasOwn(ed.draft,el.name)) ed.draft[el.name] = String(el.value); }); }
+  calMs(d,t) { return Date.parse(`${d}T${t || '00:00'}:00Z`); }
+  // a moved start takes the end with it, so the event keeps its length
+  calStartMoved(ed) {
+    const o = ed.draft, was = this.calMs(o.d0,o.t0), el = n => this.$(`.aura-dialog .cal-form [name=${n}]`);
+    const d0 = el('d0')?.value, t0 = o.all ? o.t0 : el('t0')?.value, d1 = el('d1')?.value, t1 = o.all ? o.t1 : el('t1')?.value;
+    const now = this.calMs(d0,t0), end = this.calMs(d1,t1) + now - was;
+    if (!t0 || !t1 || !Number.isFinite(end)) return;
+    const next = new Date(end).toISOString();
+    el('d1').value = next.slice(0,10);
+    if (!o.all) el('t1').value = next.slice(11,16);
+    this.calCapture(ed);
+  }
+  calEventError(o) {
+    if (!o.summary.trim()) return 'Wpisz nazwę wydarzenia.';
+    const a = this.calMs(o.d0,o.all ? '' : o.t0 || 'x'), b = this.calMs(o.d1,o.all ? '' : o.t1 || 'x');
+    return Number.isFinite(a) && Number.isFinite(b) && (o.all ? b >= a : b > a) ? '' : 'Koniec musi być po początku.';
+  }
+  // the end of an all-day event is exclusive in Home Assistant
+  calEventData(o) {
+    const data = {entity_id:o.cal,summary:o.summary.trim()};
+    if (o.all) Object.assign(data,{start_date:o.d0,end_date:this.calStep(o.d1,1)});
+    else Object.assign(data,{start_date_time:`${o.d0} ${o.t0}:00`,end_date_time:`${o.d1} ${o.t1}:00`});
+    for (const k of ['location','description']) if (o[k].trim()) data[k] = o[k].trim();
+    return data;
+  }
+  async calEditorAction(act,val) {
+    const ed = this.editing, o = ed.draft;
+    if (ed.saving) return;
+    this.calCapture(ed);
+    const show = () => { if (this.editing === ed) { delete this.signatures['.aura-dialog']; this.renderEditor(); } };
+    if (act === 'ed-cal-pick' && this.calWritable().some(x=>x.entity === val)) { o.cal = val; ed.error = ''; show(); return; }
+    if (act === 'ed-cal-all') { o.all = !o.all; ed.error = ''; if (this.calMs(o.d1,'') < this.calMs(o.d0,'')) o.d1 = o.d0; show(); return; }
+    if (act !== 'ed-cal-save') return;
+    const wrong = this.calEventError(o);
+    ed.error = wrong ? T(wrong) : '';
+    if (wrong) { show(); this.$('.special-error')?.focus?.(); return; }
+    ed.saving = true; show();
+    const failed = 'Nie udało się dodać wydarzenia. Sprawdź ten kalendarz w Home Assistant.';
+    const ok = this.calWritable().some(x=>x.entity === o.cal) && await this.call(`calevent:${o.cal}`,'calendar','create_event',this.calEventData(o),failed);
+    ed.saving = false;
+    if (!ok) { ed.error = T(failed); show(); this.$('.special-error')?.focus?.(); return; }
+    if (this.editing === ed) this.$('.aura-dialog')?.close();
+    if (this.calView() === 'month' || this.ui.page === 'home') { this.calMonth = o.d0.slice(0,7); this.calSel = o.d0; }
+    this.toast(T('Dodano: {n}',{n:`${o.summary.trim()} · ${cap(this.binDate(o.d0,{weekday:'short',day:'numeric',month:'short'}))}`}));
+    this.calRefresh();
+    // online calendars (Google, CalDAV) show a new event a moment later
+    clearTimeout(this.calLater); this.calLater = setTimeout(()=>{ if (this.isConnected) this.calRefresh(); },6000);
+  }
+  // read all calendars again; the old lists stay on screen until the new ones arrive
+  calRefresh() {
+    this.calAt = 0;
+    for (const m of this.calMonths?.values() || []) m.at = 0;
+    for (const e of this.tileCalendars?.values() || []) e.at = 0;
+    this.queue();
   }
   // Home: full-width "Calendar: month" card (off by default, turned on in Settings → Home cards or with the Home gear)
   calendarMonthCard() {
@@ -19998,7 +20104,7 @@ class AuraDomu extends HTMLElement {
     // #211: List / Month; the month grid loads its own range, the 14/60-day list stays as it was
     const month = this.calView() === 'month' && this.calIds().length > 0;
     const toggle = this.calIds().length ? `<div class="modes cal-view" role="group" aria-label="${escapeHTML(T('Widok kalendarza'))}">${[['list','Lista','bullets'],['month','Miesiąc','calendar'],...(this.kidsOn() ? [['kids','Dzieci','kids']] : [])]
-      .map(([v,l,g])=>`<button class="preset" data-act="cal-view" data-val="${v}" aria-pressed="${this.calView() === v}">${icon(g)}${escapeHTML(T(l))}</button>`).join('')}</div>` : '';
+      .map(([v,l,g])=>`<button class="preset" data-act="cal-view" data-val="${v}" aria-pressed="${this.calView() === v}">${icon(g)}${escapeHTML(T(l))}</button>`).join('')}${!editing && this.calView() !== 'kids' && this.calWritable().length ? `<button class="preset cal-add" data-act="cal-add" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj wydarzenie'))}</button>` : ''}</div>` : '';
     const kids = this.calView() === 'kids';
     const monthBody = () => kids ? `${head}${toggle}${this.kidsHTML()}${extra}` : `${head}${toggle}<article class="tile wide-tile cal-month-tile"><div class="card-body">${this.calMonthHTML()}</div></article>${extra}`;
     // the Kids view without any calendar in HA: the picture shows today's tasks
@@ -21768,8 +21874,11 @@ class AuraDomu extends HTMLElement {
       <div class="device-actions"><button class="mini${this.lockArm === 'screen-reset' ? ' arm' : ''}" data-act="screen-reset">${icon('arrow')}${T(this.lockArm === 'screen-reset' ? 'Stuknij ponownie' : 'Przywróć domyślne')}</button></div>
       <p class="note-line">${T('Gdy ekran wygląda źle, a Ustawień nie widać: dopisz #reset na końcu adresu pulpitu.')}</p>`);
     // dawny jeden kafelek „Ten ekran” podzielony na trzy (te same ustawienia, ten sam zapis na urządzeniu)
+    const startNow = this.startTab();
     const menuTile = tile('rooms','Menu i ekran Domu',`<p class="note-line set-label">${T('Menu')}</p><div class="modes">${navBtn('top','Górne','arrow')}${navBtn('side','Boczne','rooms')}${navBtn('bottom','Dolne','more')}</div>
       <p class="note-line set-label">${T('Wygląd menu')}</p><div class="modes">${[['standard','Standardowy','rooms'],['icons','Tylko ikony','spark']].map(([k,l,g])=>`<button class="preset" data-act="nav-style" data-mode="${k}" aria-pressed="${navStyle === k}">${icon(g)}${T(l)}</button>`).join('')}</div>
+      <p class="note-line set-label">${T('Strona startowa')}</p><div class="modes" role="group" aria-label="${escapeHTML(T('Strona startowa'))}">${['home',...this.tabOrder().filter(k=>this.tabVisible(k) && !(k === 'bins' && this.binsInCalendar()) && !(k === 'heating' && this.heatInClimate()))].map(k=>`<button class="preset" data-act="start-page" data-mode="${k}" aria-pressed="${startNow === k}">${escapeHTML(k === 'home' ? T('Dom') : this.tabLabel(k))}</button>`).join('')}</div>
+      <p class="note-line">${T('Tę zakładkę Aura pokazuje po otwarciu na tym urządzeniu i po powrocie bez dotyku.')}</p>
       <p class="note-line set-label">${T('Szybkie menu w pokojach')}</p><div class="modes">${['on','off'].map(k=>`<button class="preset" data-act="room-menu" data-mode="${k}" aria-pressed="${this.roomMenu() === (k === 'on')}">${icon(k === 'on' ? 'spark' : 'power')}${T(k === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>
       <p class="note-line">${T('Dodaje ikony na kafelkach pokoi. Stuknij ikonę albo przytrzymaj żarówkę, aby otworzyć menu.')}</p>
       <p class="note-line set-label">${T('Górna część Domu (zegar i kula)')}</p><div class="modes">${head('auto','Dopasuj do ekranu','spark')}${head('full','Duża','sun')}${head('compact','Mała','more')}${head('hidden','Ukryta','power')}</div>
@@ -21870,6 +21979,7 @@ class AuraDomu extends HTMLElement {
       ${line('Mapa w okienku osoby',T('Mapa z OpenStreetMap po stuknięciu w osobę. Domyślnie dopiero po „Pokaż mapę”, bo pulpit mogą widzieć goście.'),`<div class="modes">${[[false,'Po „Pokaż mapę”'],[true,'Od razu']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="persons_map" data-val="${v}" aria-pressed="${this.personMapAuto() === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`)}</div></article>`;
     const calsTile = `<article class="tile wide-tile"><span class="label">${icon('calendar')}${T('Kalendarze')}</span><div class="card-body">
       ${line('Kalendarze',names(strList(U.calendars),entLabel,'Wszystkie kalendarze'),pickBtn('calendars',T('Wybierz kalendarze')))}
+      ${!this.calIds().length ? '' : this.calWritable().length ? line('Kalendarz dla nowych wydarzeń',T('Ten kalendarz jest zaznaczony, gdy dodajesz wydarzenie w Aurze.'),pickBtn('cal_add',this.calName(this.calDefault()))) : line('Kalendarz dla nowych wydarzeń',T('Home Assistant nie pozwala dodawać wydarzeń do żadnego z pokazanych kalendarzy.'),'')}
       ${this.config?.calendar !== false && this.binSource()?.calendars.length ? line('Odbiory odpadów wśród wydarzeń','',`<div class="modes">${[[true,'Włączone'],[false,'Wyłączone']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="bins_in_events" data-val="${v}" aria-pressed="${(U.bins_in_events === true) === v}">${T(l)}</button>`).join('')}</div>`) : ''}
       ${this.kidsPref(line)}
       ${line('Ukryj wydarzenia ze słowami',T('Np. urodziny, spotkanie. Oddziel przecinkami. Wydarzenie z którymkolwiek słowem w nazwie nie pokaże się w Aurze.'),`<div class="ui-words"><input class="ed-input cal-hide" value="${escapeHTML(U.cal_hide || '')}" maxlength="200" aria-label="${escapeHTML(T('Ukryj wydarzenia ze słowami'))}"><button class="mini" data-act="cal-hide-save">${T('Zapisz')}</button></div>`)}</div></article>`;
@@ -23162,7 +23272,7 @@ class AuraDomu extends HTMLElement {
   /* ---------- nawigacja ---------- */
   // ustawienia tego ekranu (motyw, język, menu, animacje, zakładki) wracają do domyślnych; ustawienia konta HA bez zmian
   resetScreen() {
-    for (const k of ['theme','lang','nav','nav-style','anim','tabs','taborder','header','scale','home-cols','page-cols','now-compact','cards','roommenu','mediapins','kiosk','saver','saver-style','saver-calendar','saver-bins','return']) try { localStorage.removeItem(`aura-domu:${k}`); } catch {}
+    for (const k of ['theme','lang','nav','nav-style','anim','tabs','taborder','header','scale','home-cols','page-cols','now-compact','cards','roommenu','mediapins','kiosk','saver','saver-style','saver-calendar','saver-bins','return','start']) try { localStorage.removeItem(`aura-domu:${k}`); } catch {}
     this.pageHeroSizes = undefined;
     for (const page of resizableHeroTabs) {
       try { localStorage.removeItem(`aura-domu:hero-size:${page}`); } catch {}
@@ -23193,6 +23303,11 @@ class AuraDomu extends HTMLElement {
     if (page == null) return;
     let area = '';
     if (page === 'rooms' && sub) { page = 'room'; area = sub; }
+    // opened without a tab in the address: the start page of this device (an address with a tab always wins)
+    if (initial && !hash && !this.haEditing()) {
+      const start = this.startPage();
+      if (start !== 'home') { page = start; try { history.replaceState(history.state,'',`#${pages[start]}`); } catch {} }
+    }
     if (page === this.ui.page && area === this.ui.area) return;
     this.stopSectionEnter();
     this.playEnter = true;
@@ -23317,6 +23432,7 @@ class AuraDomu extends HTMLElement {
     }
     if (['kid-done','kid-claim','kid-ok','kid-no'].includes(act)) { void this.kidAct(act,button.dataset); return; }
     if (act === 'cal-month') { this.calShift(Number(button.dataset.val) || 0); return; }
+    if (act === 'cal-add') { this.openCalAdd(button.dataset.val || (this.calView() === 'month' && this.calSel) || ''); return; }
     if (act === 'cal-day') {
       if (/^\d{4}-\d{2}-\d{2}$/.test(button.dataset.val || '')) { this.calSel = button.dataset.val; this.queue(); }
       return;
@@ -23378,6 +23494,11 @@ class AuraDomu extends HTMLElement {
       // czas spoza listy (z YAML) nie da się zapisać na urządzeniu — wtedy usuwamy wybór i wraca YAML
       try { if (v === 'off' || SAVER_TIMES.includes(Number(v))) localStorage.setItem('aura-domu:saver',v); else localStorage.removeItem('aura-domu:saver'); } catch {}
       this.armSaver();
+      this.queue();
+    }
+    if (act === 'start-page') {
+      const v = button.dataset.mode;
+      try { if (Object.hasOwn(tabNames,v)) localStorage.setItem('aura-domu:start',v); else localStorage.removeItem('aura-domu:start'); } catch {}
       this.queue();
     }
     if (act === 'return-time') {
@@ -24171,7 +24292,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.29.1 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.30.0 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

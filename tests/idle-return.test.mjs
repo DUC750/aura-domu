@@ -82,3 +82,67 @@ test('Settings show the version of the Aura file itself', () => {
   assert.equal(run('AURA_VERSION'), src.match(/· v(\d+\.\d+\.\d+)/)[1]);
   assert.match(src, /row\('Wersja Aury',AURA_VERSION\)/);
 });
+
+// the start page of this device (#460)
+function opened(stored = {}, hash = '') {
+  const k = loadCard();
+  for (const [key, v] of Object.entries(stored)) k.storage.set(`aura-domu:${key}`, v);
+  const c = new k.AuraDomu(), urls = [];
+  c.config = {}; c._hass = makeHass({}); c.render = c.queue = c.stopSectionEnter = () => {};
+  c.haEditing = () => false;
+  k.location.hash = hash;
+  Object.assign(k.run('typeof history === "undefined" ? (globalThis.history = {}) : history'), {replaceState: (_state, _title, url) => { urls.push(url); }});
+  return {...k, c, urls};
+}
+
+test('start page: Home unless this device has another tab chosen', () => {
+  for (const start of [undefined, 'home', 'nope', 'toString', '']) {
+    const {c, urls} = opened(start === undefined ? {} : {start});
+    c.fromHash(true);
+    assert.equal(c.ui.page, 'home', String(start)); assert.deepEqual(urls, []);
+  }
+  const {c, urls} = opened({start: 'weather'});
+  c.fromHash(true);
+  assert.equal(c.ui.page, 'weather'); assert.deepEqual(urls, ['#pogoda']);
+});
+
+test('start page: an address with a tab wins, Home stays reachable, editing the dashboard is left alone', () => {
+  const link = opened({start: 'weather'}, '#energia');
+  link.c.fromHash(true);
+  assert.equal(link.c.ui.page, 'energy');
+  const back = opened({start: 'weather'});
+  back.c.ui.page = 'energy'; back.c.fromHash();
+  assert.equal(back.c.ui.page, 'home', 'the Back button to Home');
+  const edit = opened({start: 'weather'});
+  edit.c.haEditing = () => true; edit.c.fromHash(true);
+  assert.equal(edit.c.ui.page, 'home'); assert.deepEqual(edit.urls, []);
+});
+
+test('start page: the return without a touch goes there, a hidden tab means Home', () => {
+  const k = card({return: '60', start: 'weather'});
+  k.c.tabVisible = () => true;
+  k.c.returnHome(); k.c.returnHome();
+  assert.deepEqual(k.went, ['weather']);
+  k.c.tabVisible = () => false;
+  k.c.returnHome(); k.c.returnHome();
+  assert.deepEqual(k.went, ['weather', 'home']);
+});
+
+test('start page: Bins inside Calendar and Heating inside Climate open the shared tab', () => {
+  for (const [start, check, page] of [['bins', 'binsInCalendar', 'calendar'], ['heating', 'heatInClimate', 'climate']]) {
+    const {c} = opened({start});
+    c.tabVisible = () => true;
+    c[check] = () => true; assert.equal(c.startTab(), page);
+    c[check] = () => false; assert.equal(c.startTab(), start);
+  }
+});
+
+test('start page: chosen in Settings, Home clears it, the screen reset and the backup know it', () => {
+  const {c, storage, run} = opened();
+  const tap = mode => { const button = {dataset: {act: 'start-page', mode}, closest: () => null}; c.click({target: {closest: q => q === 'button' ? button : null}, preventDefault() {}, stopPropagation() {}}); };
+  tap('weather'); assert.equal(storage.get('aura-domu:start'), 'weather');
+  tap('home'); assert.equal(storage.has('aura-domu:start'), false);
+  assert.equal(run("screenOptions.start.includes('weather') && screenOptions.start.includes('home') && !screenOptions.start.includes('settings')"), true);
+  const src = readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  assert.match(src.slice(src.indexOf('  resetScreen() {')).slice(0, 400), /'start'/);
+});

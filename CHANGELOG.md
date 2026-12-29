@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.30.0
+
+- **Calendar:** you can now add events from Aura. Tap Add event in the Calendar tab, or choose a day in the month view and tap Add. Enter the name, the calendar and the time, or All day; location and description are optional. It works with every calendar that Home Assistant can write to. Choose the usual calendar in Settings → Home → Calendars → Calendar for new events.
+- **Start page:** choose which tab Aura opens with in Settings → Menu and Home screen → Start page, for example Weather. Every device has its own choice, and Return to Home goes back to it too.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.29.1
 
 - **Blinds with their own automation:** you can now show an extra status, for example "Paused until 15:05", and up to four extra buttons, for example the switch of your sun protection. Open the blind, tap the gear and choose Extra status and Extra buttons. No YAML needed.
