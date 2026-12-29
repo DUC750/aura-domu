@@ -35,7 +35,7 @@ Temperatura i wilgotność każdego pokoju i wszystkie termostaty. **Klimatyzacj
 |---|
 | ![](../screenshots/pl/heating-flat.webp) |
 
-Opcjonalny kafelek **pompy ciepła** pokazuje jednostkę zewnętrzną, stan pracy oraz dostępne odczyty, np. moc, modulację, temperaturę zasilania i powrotu, ciepłą wodę, zużycie energii, uzysk ciepła, COP, odszranianie i usterki. Włącz go w **Ustawienia → Pompa ciepła** i wskaż odpowiednie czujniki.
+Opcjonalny kafelek **pompy ciepła** pokazuje jednostkę zewnętrzną, stan pracy oraz dostępne odczyty, np. moc, modulację, temperaturę zasilania i powrotu, ciepłą wodę, zużycie energii, uzysk ciepła, COP, odszranianie i usterki. Włącz go w **Ustawienia → Pompa ciepła** i wskaż odpowiednie czujniki. Gdy masz też kocioł, oba źródła mogą stać obok siebie, każde ze swoim stanem, temperaturą i zużyciem dziś.
 
 ## Rolety
 

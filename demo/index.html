@@ -234,7 +234,7 @@ sens('sensor.prad_dzis', 9.8, 'kWh', 'energy', L('Prąd dziś', 'Electricity tod
 if (q.has('history')) put('sensor.prad_dzis', 9.8, {unit_of_measurement: 'kWh', device_class: 'energy', state_class: 'total_increasing', friendly_name: L('Prąd dziś', 'Electricity today')});
 sens('sensor.gaz_dzis', 18.4, 'kWh', 'energy', L('Gaz dziś', 'Gas today'));
 // ?heat_pump: pompa ciepła (#78) z przykładowymi danymi na zakładce Ogrzewanie
-if (q.has('heat_pump')) {
+if (q.has('heat_pump') || q.has('heat_both')) {
   put('sensor.pc_stan', 'heating', {device_class: 'enum', friendly_name: L('Pompa ciepła Stan', 'Heat pump Status', 'Pompa ciepła', 'Stan')});
   sens('sensor.pc_moc', 1450, 'W', 'power', L('Pompa ciepła Moc', 'Heat pump Power', 'Pompa ciepła', 'Moc'));
   sens('sensor.pc_modulacja', 46, '%', undefined, L('Pompa ciepła Modulacja', 'Heat pump Modulation', 'Pompa ciepła', 'Modulacja'));
@@ -247,6 +247,14 @@ if (q.has('heat_pump')) {
   bin('binary_sensor.pc_odszranianie', false, undefined, L('Pompa ciepła Odszranianie', 'Heat pump Defrost', 'Pompa ciepła', 'Odszranianie'));
   bin('binary_sensor.pc_grzalka', false, undefined, L('Pompa ciepła Grzałka', 'Heat pump Backup heater', 'Pompa ciepła', 'Grzałka elektryczna'));
   bin('binary_sensor.pc_usterka', false, 'problem', L('Pompa ciepła Usterka', 'Heat pump Fault', 'Pompa ciepła', 'Usterka'));
+}
+// ?heat_both: a gas boiler and a heat pump side by side (#461)
+if (q.has('heat_both')) {
+  clim('climate.pompa', L('Termostat pompy ciepła', 'Heat pump thermostat'), 21.4, 22, 'heating');
+  bin('binary_sensor.palnik', false, undefined, L('Palnik', 'Burner'));
+  sens('sensor.palnik_modulacja', 0, '%', undefined, L('Modulacja palnika', 'Burner modulation'));
+  sens('sensor.kociol_temp', 38, '°C', 'temperature', L('Temperatura kotła', 'Boiler temperature'));
+  sens('sensor.kociol_cwu', 52, '°C', 'temperature', L('Ciepła woda z kotła', 'Boiler hot water'));
 }
 sens('sensor.gaz_m3', 1.7, 'm³', 'gas', L('Gaz dziś m³', 'Gas today m³', 'Gaz dziś', 'm³'));
 sens('sensor.woda_wczoraj', 210, 'L', 'water', L('Woda wczoraj', 'Water yesterday'));
@@ -365,7 +373,7 @@ const config = {
   climate: [{entity: 'climate.salon', name: L('Termostat · salon', 'Thermostat · living room', 'Termostat', 'Salon')}, {entity: 'climate.sypialnia_klima', name: L('Klimatyzacja · sypialnia', 'Air conditioner · bedroom', 'Klimatyzacja', 'Sypialnia')}],
   // ?heating=rooms: mieszkanie bez kotła (same głowice), do zrzutu ekranu zakładki Ogrzewanie w mieszkaniu
   // ?heat_tab: Ogrzewanie jako osobna zakładka (zrzuty ekranu); bez tego jest w zakładce Klimat
-  heating_page: {own_tab: q.has('heat_tab'), ...(q.get('heating') === 'rooms' ? {system: 'rooms'} : {}), ...(q.get('heat_hide') ? {hide_tiles: q.get('heat_hide').split(',')} : {}), ...(q.has('boiler_control') ? {boiler: 'switch.kociol', boiler_control: true} : {}), source: 'climate.salon', source_name: L('Termostat', 'Thermostat'), ...(q.get('heat_pump') === 'auto' ? {heat_pump: {}} : q.has('heat_pump') ? {heat_pump: {status: 'sensor.pc_stan', power: 'sensor.pc_moc', modulation: 'sensor.pc_modulacja', flow_temp: 'sensor.pc_zasilanie', return_temp: 'sensor.pc_powrot', flow_target: 'sensor.pc_zasilanie_zadane', hot_water: 'water_heater.pc_cwu', energy_today: 'sensor.pc_prad_dzis', heat_today: 'sensor.pc_cieplo_dzis', defrost: 'binary_sensor.pc_odszranianie', aux_heater: 'binary_sensor.pc_grzalka', fault: 'binary_sensor.pc_usterka'}} : {boiler_name: L('Kocioł', 'Boiler')}), comfort: {main: 22, rooms: 21.5}, eco: {rooms: 18}, boost: 1,
+  heating_page: {own_tab: q.has('heat_tab'), ...(q.get('heating') === 'rooms' ? {system: 'rooms'} : {}), ...(q.get('heat_hide') ? {hide_tiles: q.get('heat_hide').split(',')} : {}), ...(q.has('boiler_control') ? {boiler: 'switch.kociol', boiler_control: true} : {}), source: 'climate.salon', source_name: L('Termostat', 'Thermostat'), ...(q.get('heat_pump') === 'auto' ? {heat_pump: {}} : q.has('heat_pump') || q.has('heat_both') ? {heat_pump: {status: 'sensor.pc_stan', power: 'sensor.pc_moc', modulation: 'sensor.pc_modulacja', flow_temp: 'sensor.pc_zasilanie', return_temp: 'sensor.pc_powrot', flow_target: 'sensor.pc_zasilanie_zadane', hot_water: 'water_heater.pc_cwu', energy_today: 'sensor.pc_prad_dzis', heat_today: 'sensor.pc_cieplo_dzis', defrost: 'binary_sensor.pc_odszranianie', aux_heater: 'binary_sensor.pc_grzalka', fault: 'binary_sensor.pc_usterka'}} : {boiler_name: L('Kocioł', 'Boiler')}), comfort: {main: 22, rooms: 21.5}, eco: {rooms: 18}, boost: 1,
     rooms: q.has('no_rooms') ? [] : [{name: L('Salon', 'Living room'), climate: 'climate.salon', sub: L('Termostat', 'Thermostat'), humidity: 'sensor.salon_wilgotnosc'}, {name: L('Kuchnia', 'Kitchen'), climate: 'climate.kuchnia_glowica', humidity: 'sensor.kuchnia_wilgotnosc'}, {name: L('Pokój dziecka', "Kids' room"), climate: 'climate.dziecko_glowica', humidity: 'sensor.dziecko_wilgotnosc'}]},
   energy_page: {...(q.has('split_power') ? {grid_import_power: 'sensor.falownik_pobor', grid_export_power: 'sensor.falownik_oddawanie', battery_charge_power: 'sensor.falownik_ladowanie', battery_discharge_power: 'sensor.falownik_rozladowanie'} : {}), power: 'sensor.dom_moc', ev: [{name: L('Auto', 'Car', 'Samochód'), soc: 'sensor.auto_bateria', power: 'sensor.auto_ladowanie_moc', range: 'sensor.auto_zasieg', charging: 'binary_sensor.auto_laduje'}], el_today: 'sensor.prad_dzis', ...(q.has('heat_pump') ? {} : {gas_today_kwh: 'sensor.gaz_dzis', gas_today_m3: 'sensor.gaz_m3'}), water_yday: 'sensor.woda_wczoraj',
     devices: [{name: L('Pralka', 'Washer'), today: 'sensor.pralka_energia', power: 'sensor.pralka_moc'}, {name: L('Lodówka', 'Fridge'), today: 'sensor.lodowka_energia'}]},
@@ -448,6 +456,7 @@ const kidsDemo = (service, d) => {
 };
 const ptzPrefs = {v: 1, entities: {'camera.wejscie': {ptz: {move: 'script.kamera_ruch', stop: 'script.kamera_stop', preset: 'script.kamera_pozycja', count: 3}}}};
 // ?account: Settings are kept like on a Home Assistant account (until the browser tab is closed), so a reload can be checked
+const bothPrefs = {v: 1, ui: {heat_pump: 'on', heat_pump_boiler: 'both', heat_pump_climate: 'climate.pompa', heat_pump_on_w: '150', heat_boiler_burner: 'binary_sensor.palnik', heat_boiler_modulation: 'sensor.palnik_modulacja', heat_boiler_temp: 'sensor.kociol_temp', heat_boiler_hot_water: 'sensor.kociol_cwu', heat_boiler_gas_today: 'sensor.gaz_dzis'}};
 const account = q.has('account') ? {get: () => JSON.parse(sessionStorage.getItem('aura-demo-account') || 'null') || undefined, set: v => sessionStorage.setItem('aura-demo-account', JSON.stringify(v))} : null;
 // ?server: a server with virtual machines for the Server card (?server=2: three servers, one of them off). Invented data.
 const serverReg = {entities: {}, devices: {}}, serverStates = window.serverDemo = {};
@@ -517,7 +526,7 @@ hass = {states: {}, entities: serverReg.entities, devices: serverReg.devices, ar
     return {[msg.entity_ids[0]]: pts};
   },
   callApi: async (method, path) => { const id = String(path).match(/^calendars\/([^?]+)/)?.[1]; return id ? (data.cal[id] || []) : []; },
-  connection: {subscribeMessage: async (cb, msg) => { setTimeout(() => cb(msg.type === 'frontend/subscribe_user_data' ? {value: account ? account.get() : q.has('own_tab') ? ownTabPrefs() : q.has('chips') ? chipPrefs : q.has('lights') ? {v: 1, ui: {lights_window: true}} : q.has('ptz') ? ptzPrefs : q.has('history') ? historyPrefs : q.has('kids') ? {v: 1, ui: {kids_on: true}} : undefined} : msg.type === 'persistent_notification/subscribe' ? {type:'current', notifications:{demo:{notification_id:'demo', ...data.notice, created_at:new Date(Date.now() - 5 * 6e4).toISOString()}}} : {forecast: msg.forecast_type === 'hourly' ? data.hourly : data.daily}), 30); return () => {}; }},
+  connection: {subscribeMessage: async (cb, msg) => { setTimeout(() => cb(msg.type === 'frontend/subscribe_user_data' ? {value: account ? account.get() : q.has('heat_both') ? bothPrefs : q.has('own_tab') ? ownTabPrefs() : q.has('chips') ? chipPrefs : q.has('lights') ? {v: 1, ui: {lights_window: true}} : q.has('ptz') ? ptzPrefs : q.has('history') ? historyPrefs : q.has('kids') ? {v: 1, ui: {kids_on: true}} : undefined} : msg.type === 'persistent_notification/subscribe' ? {type:'current', notifications:{demo:{notification_id:'demo', ...data.notice, created_at:new Date(Date.now() - 5 * 6e4).toISOString()}}} : {forecast: msg.forecast_type === 'hourly' ? data.hourly : data.daily}), 30); return () => {}; }},
   callService: async (domain, service, data = {}) => {
     if (domain === 'taskmate') return kidsDemo(service, data);
     if (domain === 'calendar' && service === 'create_event') return addEvent(data);

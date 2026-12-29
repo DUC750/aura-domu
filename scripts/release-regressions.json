@@ -822,6 +822,9 @@
       "chart-width-446.test.mjs",
       "history-tile-368.test.mjs"
     ],
+    "0.31.0 boiler and heat pump side by side (461)": [
+      "heating-boiler-and-pump-461.test.mjs"
+    ],
     "0.26.0 Climate and Heating in one tab, ventilation section (390, 451)": [
       "climate-heating-390.test.mjs",
       "heating-rooms.test.mjs"

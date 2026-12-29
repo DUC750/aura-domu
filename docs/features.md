@@ -35,7 +35,7 @@ Temperature and humidity of every room and all thermostats. **Air conditioners**
 |---|
 | ![](screenshots/heating-flat.webp) |
 
-An optional **heat pump** tile shows the outdoor unit, operating status and available readings such as power, modulation, flow and return temperatures, hot water, electricity and heat today, COP, defrost and faults. Enable it in **Settings → Heat pump** and select the relevant sensors.
+An optional **heat pump** tile shows the outdoor unit, operating status and available readings such as power, modulation, flow and return temperatures, hot water, electricity and heat today, COP, defrost and faults. Enable it in **Settings → Heat pump** and select the relevant sensors. With a boiler as well, both can stand side by side, each with its own state, target temperature and use today.
 
 ## Blinds
 
