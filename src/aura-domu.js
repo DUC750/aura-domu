@@ -2391,6 +2391,7 @@ const EN = {
   'Własna zakładka':'Custom tab','Własne zakładki':'Custom tabs','Dodaj zakładkę':'Add tab','Nowa zakładka':'New tab','Usuń zakładkę':'Delete tab','Utwórz':'Create',
   'Czujnik stanu kuli':'Orb status sensor','Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.':'Custom sensor (for example sensor.home_status with state OK, WARNING, ERROR) that controls the orb colour, caption and details when tapped.',
   'Dzisiejszy ruch z kamer':'Today’s camera motion','Dziś bez wykrytego ruchu.':'No motion detected today.',
+  'Strona startowa':'Start page','Tę zakładkę Aura pokazuje po otwarciu na tym urządzeniu i po powrocie bez dotyku.':'Aura shows this tab when you open it on this device, and when it returns by itself after a while without a touch.',
   'Powrót na Dom':'Return to Home','Po tym czasie bez dotyku Aura wraca na Dom, także z innego pulpitu otwartego skrótem z menu Aury. Nie przerywa kamery, alarmu ani niezapisanych zmian.':'After this time without a touch, Aura returns to Home, also from another dashboard opened with a shortcut in the Aura menu. It does not interrupt a camera, an alarm or unsaved changes.','Miejsce w menu':'Place in the menu','Na końcu':'At the end','Skrót stoi zaraz za wybraną zakładką.':'The shortcut comes right after the chosen tab.',
   'Skróty do innych pulpitów HA':'Shortcuts to other HA dashboards','Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.':'Buttons in the Aura menu that open other Home Assistant pages (for example /lovelace/0 or /music-assistant). Saved to your HA account.','Dodaj skrót':'Add shortcut','Skrót do pulpitu HA':'HA dashboard shortcut','Nowy skrót w menu':'New menu shortcut','Skrót w menu':'Menu shortcut','Przycisk otwierający inny pulpit lub stronę Home Assistant':'Button that opens another Home Assistant dashboard or page','Np. Music Assistant':'For example Music Assistant','Nazwa skrótu':'Shortcut name','Ścieżka w Home Assistant':'Home Assistant path','Wpisz nazwę skrótu.':'Enter a shortcut name.','Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.':'Enter a Home Assistant path starting with /, for example /lovelace/0.',
   'COP':'COP',
@@ -5339,7 +5340,7 @@ const screenOptions = {
   theme:['auto','light','dark'], lang:langCodes(), nav:['top','side','bottom'], 'nav-style':['standard','icons'], anim:['on','idle','off'],
   header:HEADER_MODES, scale:SCALES.map(String), 'home-cols':HOME_COLS, 'page-cols':HOME_COLS, 'now-compact':['on','off'], clock:['12','24'],
   roommenu:['on','off'], kiosk:['on','off'], saver:['off',...SAVER_TIMES.map(String)], 'saver-style':[...SAVER_STYLES,'aura'],
-  'saver-calendar':['on','off'], 'saver-bins':['on','off'], return:['off',...RETURN_TIMES.map(String)],
+  'saver-calendar':['on','off'], 'saver-bins':['on','off'], return:['off',...RETURN_TIMES.map(String)], start:['home',...Object.keys(tabNames)],
   sechero:Object.keys(heroSizes), camlive:['on','off'], 'calendar-details-hidden':['true','false'], 'calendar-view':['list','month','kids'],
   ...Object.fromEntries(resizableHeroTabs.map(k=>['hero-size:'+k,Object.keys(heroSizes)])),
 };
@@ -7448,12 +7449,21 @@ class AuraDomu extends HTMLElement {
     if (ed?.type === 'devpop') return String(ed.id || '').startsWith('camera.') || Boolean(dlg.querySelector('video,iframe,ha-camera-stream'));
     return !['appliance','lights','server','alarmpad'].includes(ed?.type);
   }
+  // the tab Aura opens with on this device; Home unless another one is chosen
+  startPage() { try { const v = localStorage.getItem('aura-domu:start'); return Object.hasOwn(tabNames,v || '') ? v : 'home'; } catch { return 'home'; } }
+  // the same tab as the menu shows it now: Bins may live in Calendar and Heating in Climate, a hidden tab means Home
+  startTab() {
+    const v = this.startPage();
+    if (v === 'home' || !this.tabVisible(v)) return 'home';
+    return v === 'bins' && this.binsInCalendar() ? 'calendar' : v === 'heating' && this.heatInClimate() ? 'climate' : v;
+  }
   returnHome() {
     if (!this.isConnected) return;
     if (this.returnBlocked()) { this.armReturn(); return; }
     const dlg = this.$('.aura-dialog');
     if (dlg?.open) dlg.close();
-    if (this.ui.page !== 'home') this.navigate('home');
+    const page = this.startTab();
+    if (this.ui.page !== page) this.navigate(page);
   }
   armSaver() {
     clearTimeout(this.saverTimer);
@@ -21747,8 +21757,11 @@ class AuraDomu extends HTMLElement {
       <div class="device-actions"><button class="mini${this.lockArm === 'screen-reset' ? ' arm' : ''}" data-act="screen-reset">${icon('arrow')}${T(this.lockArm === 'screen-reset' ? 'Stuknij ponownie' : 'Przywróć domyślne')}</button></div>
       <p class="note-line">${T('Gdy ekran wygląda źle, a Ustawień nie widać: dopisz #reset na końcu adresu pulpitu.')}</p>`);
     // dawny jeden kafelek „Ten ekran” podzielony na trzy (te same ustawienia, ten sam zapis na urządzeniu)
+    const startNow = this.startTab();
     const menuTile = tile('rooms','Menu i ekran Domu',`<p class="note-line set-label">${T('Menu')}</p><div class="modes">${navBtn('top','Górne','arrow')}${navBtn('side','Boczne','rooms')}${navBtn('bottom','Dolne','more')}</div>
       <p class="note-line set-label">${T('Wygląd menu')}</p><div class="modes">${[['standard','Standardowy','rooms'],['icons','Tylko ikony','spark']].map(([k,l,g])=>`<button class="preset" data-act="nav-style" data-mode="${k}" aria-pressed="${navStyle === k}">${icon(g)}${T(l)}</button>`).join('')}</div>
+      <p class="note-line set-label">${T('Strona startowa')}</p><div class="modes" role="group" aria-label="${escapeHTML(T('Strona startowa'))}">${['home',...this.tabOrder().filter(k=>this.tabVisible(k) && !(k === 'bins' && this.binsInCalendar()) && !(k === 'heating' && this.heatInClimate()))].map(k=>`<button class="preset" data-act="start-page" data-mode="${k}" aria-pressed="${startNow === k}">${escapeHTML(k === 'home' ? T('Dom') : this.tabLabel(k))}</button>`).join('')}</div>
+      <p class="note-line">${T('Tę zakładkę Aura pokazuje po otwarciu na tym urządzeniu i po powrocie bez dotyku.')}</p>
       <p class="note-line set-label">${T('Szybkie menu w pokojach')}</p><div class="modes">${['on','off'].map(k=>`<button class="preset" data-act="room-menu" data-mode="${k}" aria-pressed="${this.roomMenu() === (k === 'on')}">${icon(k === 'on' ? 'spark' : 'power')}${T(k === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>
       <p class="note-line">${T('Dodaje ikony na kafelkach pokoi. Stuknij ikonę albo przytrzymaj żarówkę, aby otworzyć menu.')}</p>
       <p class="note-line set-label">${T('Górna część Domu (zegar i kula)')}</p><div class="modes">${head('auto','Dopasuj do ekranu','spark')}${head('full','Duża','sun')}${head('compact','Mała','more')}${head('hidden','Ukryta','power')}</div>
@@ -23141,7 +23154,7 @@ class AuraDomu extends HTMLElement {
   /* ---------- nawigacja ---------- */
   // ustawienia tego ekranu (motyw, język, menu, animacje, zakładki) wracają do domyślnych; ustawienia konta HA bez zmian
   resetScreen() {
-    for (const k of ['theme','lang','nav','nav-style','anim','tabs','taborder','header','scale','home-cols','page-cols','now-compact','cards','roommenu','mediapins','kiosk','saver','saver-style','saver-calendar','saver-bins','return']) try { localStorage.removeItem(`aura-domu:${k}`); } catch {}
+    for (const k of ['theme','lang','nav','nav-style','anim','tabs','taborder','header','scale','home-cols','page-cols','now-compact','cards','roommenu','mediapins','kiosk','saver','saver-style','saver-calendar','saver-bins','return','start']) try { localStorage.removeItem(`aura-domu:${k}`); } catch {}
     this.pageHeroSizes = undefined;
     for (const page of resizableHeroTabs) {
       try { localStorage.removeItem(`aura-domu:hero-size:${page}`); } catch {}
@@ -23172,6 +23185,11 @@ class AuraDomu extends HTMLElement {
     if (page == null) return;
     let area = '';
     if (page === 'rooms' && sub) { page = 'room'; area = sub; }
+    // opened without a tab in the address: the start page of this device (an address with a tab always wins)
+    if (initial && !hash && !this.haEditing()) {
+      const start = this.startPage();
+      if (start !== 'home') { page = start; try { history.replaceState(history.state,'',`#${pages[start]}`); } catch {} }
+    }
     if (page === this.ui.page && area === this.ui.area) return;
     this.stopSectionEnter();
     this.playEnter = true;
@@ -23357,6 +23375,11 @@ class AuraDomu extends HTMLElement {
       // czas spoza listy (z YAML) nie da się zapisać na urządzeniu — wtedy usuwamy wybór i wraca YAML
       try { if (v === 'off' || SAVER_TIMES.includes(Number(v))) localStorage.setItem('aura-domu:saver',v); else localStorage.removeItem('aura-domu:saver'); } catch {}
       this.armSaver();
+      this.queue();
+    }
+    if (act === 'start-page') {
+      const v = button.dataset.mode;
+      try { if (Object.hasOwn(tabNames,v)) localStorage.setItem('aura-domu:start',v); else localStorage.removeItem('aura-domu:start'); } catch {}
       this.queue();
     }
     if (act === 'return-time') {

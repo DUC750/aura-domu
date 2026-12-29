@@ -2080,6 +2080,8 @@
     "Co się otwiera po stuknięciu kafelka.": "Vad som öppnas när du trycker på rutan.",
     "Zakładka Pokoje": "Fliken Rum",
     "Okno ze wszystkimi światłami": "Fönster med alla lampor",
+    "Strona startowa": "Startsida",
+    "Tę zakładkę Aura pokazuje po otwarciu na tym urządzeniu i po powrocie bez dotyku.": "Aura visar den här fliken när du öppnar den på den här enheten och när den själv går tillbaka efter en stund utan beröring.",
     "Powrót na Dom": "Tillbaka till Hem",
     "Po tym czasie bez dotyku Aura wraca na Dom, także z innego pulpitu otwartego skrótem z menu Aury. Nie przerywa kamery, alarmu ani niezapisanych zmian.": "Efter den här tiden utan beröring går Aura tillbaka till Hem, även från en annan HA-panel som öppnats med en genväg i Aura-menyn. En kamera, ett larm eller osparade ändringar avbryts inte.",
     "Miejsce w menu": "Plats i menyn",

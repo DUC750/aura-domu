@@ -891,6 +891,9 @@
     ],
     "0.29.1 icons of Hue scenes": [
       "light-scenes-416.test.mjs"
+    ],
+    "0.30.0 start page of this device (460)": [
+      "idle-return.test.mjs"
     ]
   },
   "translationKeys": [
