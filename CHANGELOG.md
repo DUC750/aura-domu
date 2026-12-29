@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.28.0
+
+- **Slats of venetian blinds:** blinds that can tilt now have a Slats control on the Blinds tab and in the window of the blind, and the picture shows how the slats are turned. If the picture shows them wrong, choose 50% or 100% under Customise. Tap the picture or the name of any blind to open its window.
+- **Icons:** you can now give a device an `mdi:` icon. Open the device, tap the gear and choose Icon, or type the name of the icon. The `icon` option of room sensors in YAML works too.
+- **Screen size:** the size you chose in Settings stays after a restart, also when Aura starts in another language.
+- **Energy:** the picture at the top of the tab now shows power flowing from the grid to your home. It moves faster when your home uses more.
+- **Rooms:** a room that has only phones or other hidden entities now says how many it has, and tells you how to add them as tiles.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.27.0
 
 - **Moving header pictures:** the picture at the top of a tab now moves when something really happens there. For example, Media moves when something plays, Rooms when a light is on, Climate when a fan runs or the air conditioner cools, Security when protection is on, Blinds while a blind opens or closes, and Bins when a collection is near. The clock in Calendar shows the real time of your home. The pictures stay still when animations are off.

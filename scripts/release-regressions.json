@@ -846,6 +846,19 @@
     "0.27.0 volume steps and heating state": [
       "media-cover-volume.test.mjs",
       "climate-heating-390.test.mjs"
+    ],
+    "0.28.0 slats of venetian blinds": [
+      "cover-tilt.test.mjs",
+      "slats-icons-room.test.mjs"
+    ],
+    "0.28.0 mdi icons and rooms with only hidden entities": [
+      "slats-icons-room.test.mjs"
+    ],
+    "0.28.0 screen size after a language change": [
+      "tablet.test.mjs"
+    ],
+    "0.28.0 Energy header motion": [
+      "header-motion.test.mjs"
     ]
   },
   "translationKeys": [
