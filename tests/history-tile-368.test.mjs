@@ -38,7 +38,7 @@ test('#368 picker, settings validation, sharing and safe rendering',()=>{
 
 test('#368 hourly means preserve missing periods, nulls and real zeros',async ()=>{
   const {run,card} = setup();
-  const data = await run('chartData')({callWS:async m=>{
+  const data = await run('chartData')({config:{time_zone:'UTC'},callWS:async m=>{
     assert.equal(m.type,'recorder/statistics_during_period');
     assert.deepEqual([...m.types],['mean']);
     return {[entity]:[0,1,3,4,5].map(i=>({start:i*hour,mean:i===4 ? null : i}))};
@@ -51,7 +51,7 @@ test('#368 hourly means preserve missing periods, nulls and real zeros',async ()
 
 test('#368 use recorder change for reset-aware consumption and mark incomplete days (#470)',async ()=>{
   const {run,card} = setup();
-  const data = await run('chartData')({callWS:async m=>{
+  const data = await run('chartData')({config:{time_zone:'UTC'},callWS:async m=>{
     assert.deepEqual([...m.types],['change']);
     return {[entity]:Array.from({length:48},(_,i)=>({start:i*hour,change:i===26 ? null : 0.5}))};
   }},entity,'30d',true,720*hour);
@@ -65,7 +65,7 @@ test('#368 use recorder change for reset-aware consumption and mark incomplete d
 
 test('#368 history fallback weights state duration and preserves unavailable intervals',async ()=>{
   const {run} = setup();
-  const data = await run('chartData')({callWS:async m=>{
+  const data = await run('chartData')({config:{time_zone:'UTC'},callWS:async m=>{
     if (m.type.startsWith('recorder/')) return {};
     assert.equal(m.type,'history/history_during_period');
     return {[entity]:[{lu:3600,s:'10'},{lc:4500,s:'20'},{lu:7200,s:'unavailable'},{lu:10800,s:'0'}]};
@@ -90,7 +90,7 @@ test('#368 duplicate tiles share a request and late responses cannot cross accou
 
 test('#470 a daily mean uses the hours that exist, and a late last hour is asked for again',async ()=>{
   const {run,card} = setup();
-  const load = skip => run('chartData')({callWS:async ()=>({[entity]:Array.from({length:168},(_,i)=>({start:i*hour,mean:i%24 < 12 ? 10 : 20})).filter((_,i)=>!skip(i))})},entity,'7d',false,168*hour);
+  const load = skip => run('chartData')({config:{time_zone:'UTC'},callWS:async ()=>({[entity]:Array.from({length:168},(_,i)=>({start:i*hour,mean:i%24 < 12 ? 10 : 20})).filter((_,i)=>!skip(i))})},entity,'7d',false,168*hour);
   const night = await load(i=>i%24 < 6);
   assert.equal(night.points.filter(Number.isFinite).length,7);
   assert.ok(Math.abs(night.points[0] - (6*10 + 12*20)/18) < 1e-9);

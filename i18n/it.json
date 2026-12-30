@@ -2176,7 +2176,14 @@
     "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "Una scheda mostra insieme stanze, climatizzazione e riscaldamento.",
     "Rysunek w zakładce Klimat": "Immagine nella scheda Clima",
     "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "Automatico: riscaldamento, oppure il climatizzatore quando il riscaldamento è spento e il clima raffredda.",
-    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Clima e Riscaldamento ora sono in una sola scheda. Puoi ripristinare due schede separate nelle Impostazioni."
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Clima e Riscaldamento ora sono in una sola scheda. Puoi ripristinare due schede separate nelle Impostazioni.",
+    "Zamknięte całkowicie": "Completamente chiuso",
+    "Domknij": "Chiudi del tutto",
+    "Zamknięta z prześwitem": "Chiusa con fessure di luce",
+    "Użyj obecnej pozycji: {n}%": "Usa la posizione attuale: {n}%",
+    "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "Per le tapparelle che lasciano fessure di luce quando sono chiuse. Aura mostra allora “Chiuso”, il pulsante di chiusura ferma la tapparella in questa posizione e “Chiudi del tutto” la chiude fino in fondo.",
+    "Dodatkowe odczyty": "Altre letture",
+    "Mniej": "Meno"
   },
   "demo": {
     "Sufit": "Plafoniera",

@@ -2177,7 +2177,14 @@
     "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "O singură filă arată împreună camerele, aerul condiționat și încălzirea.",
     "Rysunek w zakładce Klimat": "Imaginea din fila Climă",
     "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "Automat: încălzire sau aer condiționat, când încălzirea este oprită și aerul condiționat răcește.",
-    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Climă și Încălzire sunt acum într-o singură filă. Puteți reveni la două file separate din Setări."
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Climă și Încălzire sunt acum într-o singură filă. Puteți reveni la două file separate din Setări.",
+    "Zamknięte całkowicie": "Închis complet",
+    "Domknij": "Închide complet",
+    "Zamknięta z prześwitem": "Închis cu fante de lumină",
+    "Użyj obecnej pozycji: {n}%": "Folosește poziția actuală: {n}%",
+    "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "Pentru rulourile care lasă fante de lumină când sunt închise. Aura arată atunci „Închis”, butonul de închidere oprește ruloul în această poziție, iar „Închide complet” îl închide până la capăt.",
+    "Dodatkowe odczyty": "Valori suplimentare",
+    "Mniej": "Mai puțin"
   },
   "demo": {
     "Sufit": "Plafonieră",

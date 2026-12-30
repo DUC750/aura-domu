@@ -2176,7 +2176,14 @@
     "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "Ein Reiter zeigt Räume, Klimaanlage und Heizung zusammen.",
     "Rysunek w zakładce Klimat": "Bild im Reiter Klima",
     "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "Automatisch: Heizung oder die Klimaanlage, wenn die Heizung ausgeschaltet ist und die Klimaanlage kühlt.",
-    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Klima und Heizung sind jetzt in einem Reiter. Zwei getrennte Reiter lassen sich in den Einstellungen wiederherstellen."
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Klima und Heizung sind jetzt in einem Reiter. Zwei getrennte Reiter lassen sich in den Einstellungen wiederherstellen.",
+    "Zamknięte całkowicie": "Ganz geschlossen",
+    "Domknij": "Ganz schließen",
+    "Zamknięta z prześwitem": "Geschlossen mit Lichtschlitzen",
+    "Użyj obecnej pozycji: {n}%": "Aktuelle Position verwenden: {n} %",
+    "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "Für Rollläden, die geschlossen noch Lichtschlitze haben. Aura zeigt dann „Geschlossen“, die Schließen-Taste hält den Rollladen an dieser Position an und „Ganz schließen“ schließt ihn vollständig.",
+    "Dodatkowe odczyty": "Weitere Messwerte",
+    "Mniej": "Weniger"
   },
   "demo": {
     "Sufit": "Deckenlicht",

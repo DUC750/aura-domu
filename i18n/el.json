@@ -2176,7 +2176,14 @@
     "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "Μία καρτέλα δείχνει μαζί δωμάτια, κλιματισμό και θέρμανση.",
     "Rysunek w zakładce Klimat": "Εικόνα στην καρτέλα Κλίμα",
     "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "Αυτόματα: θέρμανση ή κλιματιστικό, όταν η θέρμανση είναι κλειστή και ο κλιματισμός ψύχει.",
-    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Το Κλίμα και η Θέρμανση είναι πλέον σε μία καρτέλα. Μπορείτε να επαναφέρετε δύο ξεχωριστές καρτέλες στις Ρυθμίσεις."
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Το Κλίμα και η Θέρμανση είναι πλέον σε μία καρτέλα. Μπορείτε να επαναφέρετε δύο ξεχωριστές καρτέλες στις Ρυθμίσεις.",
+    "Zamknięte całkowicie": "Εντελώς κλειστό",
+    "Domknij": "Κλείσιμο εντελώς",
+    "Zamknięta z prześwitem": "Κλειστό με χαραμάδες",
+    "Użyj obecnej pozycji: {n}%": "Χρήση της τρέχουσας θέσης: {n}%",
+    "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "Για ρολά που αφήνουν χαραμάδες όταν είναι κλειστά. Το Aura δείχνει τότε «Κλειστό», το κουμπί κλεισίματος σταματά το ρολό σε αυτή τη θέση και το «Κλείσιμο εντελώς» το κλείνει ως το τέλος.",
+    "Dodatkowe odczyty": "Επιπλέον μετρήσεις",
+    "Mniej": "Λιγότερο"
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

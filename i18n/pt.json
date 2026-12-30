@@ -2176,7 +2176,14 @@
     "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "Um separador mostra as divisões, o ar condicionado e o aquecimento em conjunto.",
     "Rysunek w zakładce Klimat": "Imagem no separador Climatização",
     "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "Automático: aquecimento, ou o ar condicionado quando o aquecimento está desligado e o ar condicionado arrefece.",
-    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Climatização e Aquecimento estão agora num só separador. Pode repor os dois separadores nas Definições."
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Climatização e Aquecimento estão agora num só separador. Pode repor os dois separadores nas Definições.",
+    "Zamknięte całkowicie": "Totalmente fechado",
+    "Domknij": "Fechar totalmente",
+    "Zamknięta z prześwitem": "Fechado com frestas de luz",
+    "Użyj obecnej pozycji: {n}%": "Usar a posição atual: {n}%",
+    "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "Para estores que deixam frestas de luz quando fechados. O Aura mostra então “Fechado”, o botão de fechar para o estore nesta posição e “Fechar totalmente” fecha-o até ao fim.",
+    "Dodatkowe odczyty": "Leituras adicionais",
+    "Mniej": "Menos"
   },
   "demo": {
     "Sufit": "Luz do teto",

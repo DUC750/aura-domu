@@ -2149,6 +2149,13 @@
     "Odczuwalna": "Feels like",
     "Porywy wiatru": "Wind gusts",
     "Ukryj niedostępne wiersze": "Hide unavailable rows",
-    "Wybierz": "Choose"
+    "Wybierz": "Choose",
+    "Zamknięte całkowicie": "Fully closed",
+    "Domknij": "Close fully",
+    "Zamknięta z prześwitem": "Closed with light gaps",
+    "Użyj obecnej pozycji: {n}%": "Use the current position: {n}%",
+    "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "For blinds that leave light gaps when closed. Aura then shows “Closed”, the close button stops the blind at this position, and “Close fully” closes it all the way.",
+    "Dodatkowe odczyty": "Extra readings",
+    "Mniej": "Less"
   }
 }

@@ -2180,7 +2180,14 @@
     "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "Одна вкладка показує кімнати, кондиціонер та опалення разом.",
     "Rysunek w zakładce Klimat": "Малюнок у вкладці «Клімат»",
     "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "Автоматично: опалення, а коли воно вимкнене й кондиціонер охолоджує, — кондиціонер.",
-    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Клімат і Опалення тепер в одній вкладці. Повернути дві окремі вкладки можна в Налаштуваннях."
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Клімат і Опалення тепер в одній вкладці. Повернути дві окремі вкладки можна в Налаштуваннях.",
+    "Zamknięte całkowicie": "Повністю зачинено",
+    "Domknij": "Закрити повністю",
+    "Zamknięta z prześwitem": "Зачинена з просвітами",
+    "Użyj obecnej pozycji: {n}%": "Використати поточне положення: {n}%",
+    "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "Для ролет, які в зачиненому стані залишають просвіти. Тоді Aura показує «Зачинено», кнопка закриття зупиняє ролету в цьому положенні, а «Закрити повністю» закриває її до кінця.",
+    "Dodatkowe odczyty": "Додаткові показники",
+    "Mniej": "Менше"
   },
   "demo": {
     "Sufit": "Стельове світло",

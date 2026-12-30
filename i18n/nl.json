@@ -2176,7 +2176,14 @@
     "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "Eén tabblad toont kamers, airconditioning en verwarming samen.",
     "Rysunek w zakładce Klimat": "Afbeelding in het tabblad Klimaat",
     "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "Automatisch: verwarming, of de airco wanneer de verwarming uit staat en de airco koelt.",
-    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Klimaat en Verwarming staan nu in één tabblad. Twee aparte tabbladen zet je terug in Instellingen."
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Klimaat en Verwarming staan nu in één tabblad. Twee aparte tabbladen zet je terug in Instellingen.",
+    "Zamknięte całkowicie": "Helemaal dicht",
+    "Domknij": "Helemaal sluiten",
+    "Zamknięta z prześwitem": "Gesloten met lichtspleten",
+    "Użyj obecnej pozycji: {n}%": "Huidige positie gebruiken: {n}%",
+    "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "Voor rolluiken die gesloten nog lichtspleten hebben. Aura toont dan ‘Dicht’, de sluitknop stopt het rolluik op deze positie en ‘Helemaal sluiten’ sluit het volledig.",
+    "Dodatkowe odczyty": "Extra metingen",
+    "Mniej": "Minder"
   },
   "demo": {
     "Sufit": "Plafondlamp",

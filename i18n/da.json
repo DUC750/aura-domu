@@ -2176,7 +2176,14 @@
     "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "Én fane viser rum, aircondition og varme samlet.",
     "Rysunek w zakładce Klimat": "Billede i fanen Klima",
     "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "Automatisk: varme, eller klimaanlægget når varmen er slukket og klimaanlægget køler.",
-    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Klima og Opvarmning er nu samlet i én fane. Du kan få to separate faner tilbage i Indstillinger."
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Klima og Opvarmning er nu samlet i én fane. Du kan få to separate faner tilbage i Indstillinger.",
+    "Zamknięte całkowicie": "Helt lukket",
+    "Domknij": "Luk helt",
+    "Zamknięta z prześwitem": "Lukket med lyssprækker",
+    "Użyj obecnej pozycji: {n}%": "Brug den nuværende position: {n}%",
+    "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "Til skodder, der har lyssprækker, når de er lukket. Aura viser så “Lukket”, lukkeknappen stopper skodden i denne position, og “Luk helt” lukker den helt.",
+    "Dodatkowe odczyty": "Ekstra målinger",
+    "Mniej": "Mindre"
   },
   "demo": {
     "Sufit": "Loftlys",

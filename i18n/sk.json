@@ -2180,7 +2180,14 @@
     "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "Jedna karta ukazuje miestnosti, klimatizáciu aj kúrenie spolu.",
     "Rysunek w zakładce Klimat": "Obrázok na karte Klíma",
     "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "Automaticky: kúrenie, a keď je vypnuté a klimatizácia chladí, klimatizácia.",
-    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Klíma a Kúrenie sú teraz na jednej karte. Dve samostatné karty vrátite v Nastaveniach."
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "Klíma a Kúrenie sú teraz na jednej karte. Dve samostatné karty vrátite v Nastaveniach.",
+    "Zamknięte całkowicie": "Úplne zatvorené",
+    "Domknij": "Zavrieť úplne",
+    "Zamknięta z prześwitem": "Zatvorená s medzerami",
+    "Użyj obecnej pozycji: {n}%": "Použiť aktuálnu polohu: {n} %",
+    "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "Pre rolety, ktoré po zatvorení nechávajú medzery. Aura vtedy ukazuje „Zatvorené“, tlačidlo zatvorenia zastaví roletu v tejto polohe a „Zavrieť úplne“ ju zatvorí až na doraz.",
+    "Dodatkowe odczyty": "Ďalšie údaje",
+    "Mniej": "Menej"
   },
   "demo": {
     "Sufit": "Stropné svetlo",

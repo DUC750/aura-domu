@@ -2176,7 +2176,14 @@
     "Jedna zakładka pokazuje pokoje, klimatyzację i ogrzewanie razem.": "แท็บเดียวแสดงห้อง เครื่องปรับอากาศ และระบบทำความร้อนด้วยกัน",
     "Rysunek w zakładce Klimat": "รูปภาพในแท็บอุณหภูมิ",
     "Automatycznie: ogrzewanie, a gdy jest wyłączone i klimatyzacja chłodzi, klimatyzator.": "อัตโนมัติ: ระบบทำความร้อน หรือเครื่องปรับอากาศเมื่อปิดระบบทำความร้อนและเครื่องปรับอากาศกำลังทำความเย็น",
-    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "อุณหภูมิและระบบทำความร้อนอยู่ในแท็บเดียวกันแล้ว คุณกลับไปใช้สองแท็บแยกกันได้ในการตั้งค่า"
+    "Klimat i Ogrzewanie są teraz w jednej zakładce. Dwie osobne zakładki przywrócisz w Ustawieniach.": "อุณหภูมิและระบบทำความร้อนอยู่ในแท็บเดียวกันแล้ว คุณกลับไปใช้สองแท็บแยกกันได้ในการตั้งค่า",
+    "Zamknięte całkowicie": "ปิดสนิท",
+    "Domknij": "ปิดให้สนิท",
+    "Zamknięta z prześwitem": "ปิดแบบมีช่องแสง",
+    "Użyj obecnej pozycji: {n}%": "ใช้ตำแหน่งปัจจุบัน: {n}%",
+    "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "สำหรับม่านม้วนที่ยังมีช่องแสงเมื่อปิด Aura จะแสดงว่า “ปิดอยู่” ปุ่มปิดจะหยุดม่านที่ตำแหน่งนี้ และ “ปิดให้สนิท” จะปิดจนสุด",
+    "Dodatkowe odczyty": "ค่าเพิ่มเติม",
+    "Mniej": "น้อยลง"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",
