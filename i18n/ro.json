@@ -579,6 +579,8 @@
     "Do stacji": "La stație",
     "Moc ssania": "Putere de aspirare",
     "Znajdź robota": "Găsește robotul",
+    "Sprzątaj wybrane ({n})": "Curăță selecția ({n})",
+    "Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.": "Pentru a alege camere aici, asociază-le cu zone în setările aspiratorului din Home Assistant.",
     "Kosz pełny": "Recipientul de praf este plin",
     "Odkurzacz nie przyjął polecenia.": "Aspiratorul a respins comanda.",
     "Kosi": "Tunde iarba",

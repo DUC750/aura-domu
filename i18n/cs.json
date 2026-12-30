@@ -582,6 +582,8 @@
     "Do stacji": "Do stanice",
     "Moc ssania": "Sací výkon",
     "Znajdź robota": "Najít robota",
+    "Sprzątaj wybrane ({n})": "Uklidit vybrané ({n})",
+    "Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.": "Chcete-li zde vybírat místnosti, přiřaďte je k oblastem v nastavení vysavače v Home Assistantu.",
     "Kosz pełny": "Zásobník na prach je plný",
     "Odkurzacz nie przyjął polecenia.": "Robotický vysavač příkaz nepřijal.",
     "Kosi": "Seká",

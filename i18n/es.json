@@ -618,6 +618,8 @@
     "Do stacji": "A la base",
     "Moc ssania": "Succión",
     "Znajdź robota": "Buscar robot",
+    "Sprzątaj wybrane ({n})": "Limpiar selección ({n})",
+    "Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.": "Para elegir habitaciones aquí, asígnalas a áreas en los ajustes de la aspiradora en Home Assistant.",
     "Kosz pełny": "Depósito de polvo lleno",
     "Odkurzacz nie przyjął polecenia.": "El aspirador rechazó el comando.",
     "Kosi": "Cortando el césped",

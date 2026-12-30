@@ -692,6 +692,8 @@
     "Do stacji": "Докинг станция",
     "Moc ssania": "Смукателна мощност",
     "Znajdź robota": "Намери робота",
+    "Sprzątaj wybrane ({n})": "Почисти избраните ({n})",
+    "Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.": "За да избирате стаи тук, свържете ги със зони в настройките на прахосмукачката в Home Assistant.",
     "Odkurzacz nie przyjął polecenia.": "Прахосмукачката отхвърли командата.",
     "Kosi": "Коси",
     "Koś": "Започни косене",
