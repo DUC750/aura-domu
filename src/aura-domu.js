@@ -7784,6 +7784,7 @@ class AuraDomu extends HTMLElement {
     this.root.addEventListener('focusout', ev => {
       if (ev.target.matches?.('.bins-time')) this.saveBinsTime(ev.target.value);
       if (this.peakSettingsPending && ev.target.matches?.(SETTINGS_TYPING)) { this.peakSettingsPending = false; this.queue(); }
+      if (this.hpDialogPending && ev.target.matches?.('.hp-time')) { this.hpDialogPending = false; this.queue(); }
       if (!this.navOpen) return;
       const nav = this.$('.nav');
       if (nav?.contains(ev.target) && !nav.contains(ev.relatedTarget)) { this.navOpen = false; this.queue(); }
@@ -10021,6 +10022,7 @@ class AuraDomu extends HTMLElement {
   }
   openEditor(what) {
     this.editing = what;
+    this.hpDialogPending = false;
     if (what?.type === 'batteries') this.batDlgAll = Boolean(what.all);
     delete this.signatures['.aura-dialog'];
     this.renderEditor();
@@ -10275,7 +10277,14 @@ class AuraDomu extends HTMLElement {
     if (ed.type === 'calevent') { this.renderCalDialog(ed); return; }
     if (ed.type === 'lights') { this.renderLights(); return; }
     if (ed.type === 'server') { this.setHTML('.aura-dialog',this.serverDialog()); return; }
-    if (ed.type === 'heatplan') { this.setHTML('.aura-dialog',this.hpDialog()); return; }
+    if (ed.type === 'heatplan') {
+      const html = this.hpDialog(), focus = this.shadowRoot?.activeElement;
+      if (this.signatures['.aura-dialog'] === html) { this.hpDialogPending = false; return; }
+      if (!this.hpBusy && focus?.matches?.('.hp-time') && dlg.contains(focus)) { this.hpDialogPending = true; return; }
+      this.hpDialogPending = false;
+      this.setHTML('.aura-dialog',html);
+      return;
+    }
     if (ed.type === 'alarmpad') { this.setHTML('.aura-dialog',this.alarmPadDialog()); return; }
     if (ed.type === 'appliance') {
       const more = `<button class="mini" data-act="ed-ha" data-val="${escapeHTML(ed.id)}">${escapeHTML(T('Szczegóły w Home Assistant'))}</button>`;
