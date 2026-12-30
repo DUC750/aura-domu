@@ -28,7 +28,7 @@ function setup() {
     element.renderPlayer = () => {};
     return element;
   };
-  return {style:scroller.style, card};
+  return {style:scroller.style, card, run};
 }
 
 test('leaving the dashboard restores the exact overflow declaration after the media player opens', () => {
@@ -67,5 +67,22 @@ test('the last player to close restores the shared scroll container in either or
     assert.equal(style.overflowY, 'hidden');
     cards[order[1]].disconnectedCallback();
     assert.equal(style.overflowY, 'auto');
+  }
+});
+
+test('a search from a touch screen leaves the text field, so the keyboard does not cover the results', () => {
+  for (const coarse of [true,false]) {
+    const {card, run} = setup();
+    run(`globalThis.matchMedia = query => ({matches:query === '(pointer:coarse)' && ${coarse}})`);
+    const c = card(), commands = [];
+    let focused = 0;
+    c.playerLibraryCommand = cmd => { commands.push(cmd); };
+    c.openPlayer('media_player.tv');
+    c.player.library = {query:''};
+    c.player.dlg.onsubmit({preventDefault() {},stopPropagation() {},target:{querySelector:selector=>selector === 'input' ? {value:'Band'}
+      : selector === '[type=submit]' ? {focus() { focused++; }} : null}});
+    assert.equal(c.player.library.query,'Band');
+    assert.deepEqual(commands,['search']);
+    assert.equal(focused,coarse ? 1 : 0);
   }
 });

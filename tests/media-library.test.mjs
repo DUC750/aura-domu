@@ -338,3 +338,56 @@ test('the size of the covers is chosen per device: hidden shows no picture, medi
   c._hass = {states:{}};
   assert.equal(proto.libraryCoversSetting.call(c),'','no player with a media library: no setting');
 });
+
+test('search results get a heading per kind, a list of one kind and the other lists get none', () => {
+  const {c,rows,run} = setup();
+  const proto = run('customElements.get("aura-domu")').prototype, parse = run('mediaLibraryResult');
+  const node = () => ({innerHTML:'',querySelector:()=>null}), children = [node(),node(),node()];
+  c.playerChoices = ()=>[];
+  c.$ = ()=>null;
+  const show = (mode,result) => {
+    const library = {mode,path:[],items:parse(mode,mode === 'search' ? {result} : {title:'Folder',children:result}).items,shown:50,loaded:true,query:'x'};
+    children[2].mediaLibraryHtml = undefined;
+    proto.renderPlayerLibrary.call(c,rows.get(first),{library,dlg:{toggleAttribute(){}},
+      libraryView:{childElementCount:3,children,contains:()=>false,querySelector:()=>null}},{browse:true,play:true,types:[]});
+    return children[2].innerHTML;
+  };
+  const headings = html => [...html.matchAll(/<h3 class="mp-library-group">([^<]*)<\/h3>/g)].map(m=>m[1]);
+  const mixed = [
+    item('Band',{media_class:'artist',media_content_id:'spotify--x://artist/1'}),
+    item('Album 1',{media_class:'album',media_content_id:'library://album/1'}),
+    item('Album 2',{media_class:'album',media_content_id:'library://album/2'}),
+    item('Station',{media_class:'music',media_content_id:'library://radio/1'}),
+    item('Book',{media_class:'directory',media_content_id:'storytel://audiobook/1'}),
+  ];
+  const html = show('search',mixed), names = run('MEDIA_FAVOURITES'), t = run('T');
+  assert.deepEqual(headings(html),['artist','album','radio','audiobook'].map(k=>t(names[k])));
+  assert.equal(html.match(/<ul>/g).length,4);
+  assert.equal(html.match(/<\/ul>/g).length,4);
+  assert.doesNotMatch(html,/<ul>\s*<\/ul>/);
+  assert.match(html,/data-library-cmd="play" data-val="4"/,'the buttons keep the position in the whole list');
+  assert.deepEqual(headings(show('search',mixed.slice(1,3))),[]);
+  assert.deepEqual(headings(show('browse',mixed)),[]);
+  assert.deepEqual(headings(show('search',[item('File',{media_class:'constructor'}),mixed[1]])),[t(names.album)]);
+  assert.match(show('search',[mixed[1],item('File',{media_class:'app'})]),/<\/ul><ul><li[^>]*>\s*<span>File/,'an entry of an unknown kind leaves the group before it');
+});
+
+test('next and add are icon buttons that keep their full name, open and play stay written out', () => {
+  const {c,rows,run} = setup();
+  const proto = run('customElements.get("aura-domu")').prototype, t = run('T');
+  const node = () => ({innerHTML:'',querySelector:()=>null}), children = [node(),node(),node()];
+  c.playerChoices = ()=>[];
+  c.$ = ()=>null;
+  const items = run('mediaLibraryResult')('search',{result:[item('Album "1"',{can_expand:true})]}).items;
+  proto.renderPlayerLibrary.call(c,rows.get(first),{library:{mode:'search',path:[],items,shown:50,loaded:true,query:'x'},dlg:{toggleAttribute(){}},
+    libraryView:{childElementCount:3,children,contains:()=>false,querySelector:()=>null}},{browse:true,play:true,enqueue:true,types:[]});
+  const buttons = Object.fromEntries([...children[2].innerHTML.matchAll(/<button ([^>]*data-library-cmd="(\w+)"[^>]*)>(.*?)<\/button>/gs)].map(m=>[m[2],{attrs:m[1],body:m[3]}]));
+  assert.equal(buttons.expand.body,t('Otwórz'));
+  assert.equal(buttons.play.body,t('Graj'));
+  for (const [cmd,label] of [['next','Odtwórz jako następny'],['add','Dodaj do kolejki']]) {
+    assert.match(buttons[cmd].body,/^<svg/);
+    assert.ok(buttons[cmd].attrs.includes(`title="${t(label)}"`));
+    assert.ok(buttons[cmd].attrs.includes(`aria-label="${t(label)} · Album &quot;1&quot;"`));
+    assert.match(buttons[cmd].attrs,/data-val="0"/);
+  }
+});
