@@ -99,7 +99,7 @@ if (q.has('ventilation')) {
   u('binary_sensor.rekuperator_alarm', 'off', 'Alarm', 'Alarm');
   u('binary_sensor.rekuperator_error', 'off', 'Błąd', 'Error');
 }
-put('vacuum.robot', 'docked', {friendly_name: L('Robot sprzątający', 'Robot vacuum'), battery_level: 100, fan_speed: 'standard', supported_features: 8192 | 4 | 16 | 32 | 64});
+put('vacuum.robot', 'docked', {friendly_name: L('Robot sprzątający', 'Robot vacuum'), battery_level: 100, fan_speed: 'standard', fan_speed_list: ['quiet', 'standard', 'turbo', 'max'], supported_features: 8192 | 4 | 16 | 32 | 64 | 512});
 put('sensor.zmywarka_status', 'running', {friendly_name: L('Zmywarka', 'Dishwasher')});
 put('sensor.zmywarka_pozostalo', '38', {unit_of_measurement: 'min', friendly_name: L('Pozostało', 'Remaining')});
 put('sensor.zmywarka_postep', '55', {unit_of_measurement: '%', friendly_name: L('Postęp', 'Progress')});
@@ -561,7 +561,7 @@ hass = {states: {}, entities: serverReg.entities, devices: serverReg.devices, ar
         c[id] = {state: target === 'disarmed' ? 'disarmed' : 'arming', attributes: {changed_by: 'Demo'}};
         if (target !== 'disarmed') setTimeout(() => update({[id]: {state: target}}), 3000);
       }
-      if (domain === 'vacuum') c[id] = {state: {start: 'cleaning', pause: 'paused', return_to_base: 'returning'}[service] || cur.state};
+      if (domain === 'vacuum') c[id] = {state: {start: 'cleaning', pause: 'paused', return_to_base: 'returning'}[service] || cur.state, ...(service === 'set_fan_speed' && {attributes: {fan_speed: data.fan_speed}})};
       if (domain === 'media_player' && service === 'media_play_pause') c[id] = {state: cur.state === 'playing' ? 'paused' : 'playing'};
     }
     update(c);
