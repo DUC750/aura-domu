@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.36.0
+
+- **Finish setting up:** when Aura finds devices without a room, a new tile at the top of Settings shows how many there are. Open it and choose a room for each device, or hide it, without leaving Aura. Only administrators see it, and it disappears when every device has its place. It works when Aura takes the rooms from Home Assistant, not with rooms written in YAML.
+- **Settings → Home** is now a short list of topics, such as Cards, Rooms, People, Calendars and Bins, with the current choice under each name. Tap a topic to open it. All settings are still there, and the search opens the right topic for you.
+- **Where a setting is saved:** tiles in Settings now say whether the choice is kept on this device, in your account or in the shared dashboard configuration.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.35.0
 
 - **Robot vacuum window:** tap the name of the robot to open its Aura window, with start, pause and dock, the suction level and Find robot. Only the things your robot supports are shown.

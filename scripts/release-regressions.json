@@ -844,6 +844,13 @@
       "calendar-typing-471.test.mjs",
       "history-tile-368.test.mjs"
     ],
+    "0.36.0 start help and the Home topics in Settings (452)": [
+      "setup-diagnostics.test.mjs",
+      "settings-folds.test.mjs"
+    ],
+    "0.36.0 where a setting is saved (452, 488)": [
+      "settings-saved-where.test.mjs"
+    ],
     "0.35.0 robot vacuum window and rooms (462, 467, 487)": [
       "vacuum-window.test.mjs",
       "vacuum-rooms.test.mjs"
