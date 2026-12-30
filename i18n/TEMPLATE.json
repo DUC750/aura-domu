@@ -802,6 +802,8 @@
     "Do stacji": "Dock",
     "Moc ssania": "Suction",
     "Znajdź robota": "Find robot",
+    "W oknie robota": "In the robot window",
+    "Pokoje jako przyciski": "Rooms as buttons",
     "Sprzątaj wybrane ({n})": "Clean selected ({n})",
     "Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.": "To choose rooms here, assign them to areas in the settings of the vacuum in Home Assistant.",
     "Odkurzacz nie przyjął polecenia.": "The vacuum rejected the command.",

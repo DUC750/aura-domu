@@ -617,6 +617,8 @@
     "Do stacji": "Dokkolás",
     "Moc ssania": "Szívóerő",
     "Znajdź robota": "Robot keresése",
+    "W oknie robota": "A robot ablakában",
+    "Pokoje jako przyciski": "Helyiségek gombként",
     "Sprzątaj wybrane ({n})": "Kijelöltek takarítása ({n})",
     "Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.": "Ha itt szeretnél helyiségeket választani, rendeld őket területekhez a porszívó beállításaiban a Home Assistantban.",
     "Kosz pełny": "A portartály megtelt",

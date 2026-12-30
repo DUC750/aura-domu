@@ -644,6 +644,8 @@
     "Do stacji": "На базу",
     "Moc ssania": "Всмоктування",
     "Znajdź robota": "Знайти робота",
+    "W oknie robota": "У вікні робота",
+    "Pokoje jako przyciski": "Кімнати як кнопки",
     "Sprzątaj wybrane ({n})": "Прибрати вибрані ({n})",
     "Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.": "Щоб вибирати кімнати тут, прив’яжіть їх до зон у налаштуваннях пилососа в Home Assistant.",
     "Kosz pełny": "Контейнер для пилу заповнений",
