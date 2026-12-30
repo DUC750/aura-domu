@@ -66,7 +66,7 @@ test('Ustawienia: trzy duże kafelki podzielone w tych samych sekcjach, wszystki
   const out = render(), secs = sections(out);
   assert.deepEqual(labels(secs.energy).slice(0, 4), ['Czujniki energii', 'Liczniki dzienne', 'Cena prądu', 'Szczyt mocy']);
   assert.match(secs.appearance, /Ten ekran[\s\S]*Menu i ekran Domu[\s\S]*Wygaszacz i animacje[\s\S]*Zakładki w menu/);
-  assert.match(secs.home, /Karty na Domu[\s\S]*Komunikaty na Domu[\s\S]*>Dom i domownicy<[\s\S]*>Osoby<[\s\S]*>Kalendarze<[\s\S]*>Kosze<[\s\S]*>Pogoda<[\s\S]*Pokoje i piętra/);
+  assert.match(secs.home, /Karty na Domu[\s\S]*Pokoje i piętra[\s\S]*>Dom i domownicy<[\s\S]*>Osoby<[\s\S]*>Kalendarze<[\s\S]*>Kosze<[\s\S]*>Pogoda<[\s\S]*Komunikaty na Domu/);
   assert.match(secs.energy, />Czujniki energii<[\s\S]*>Liczniki dzienne<[\s\S]*>Cena prądu<[\s\S]*>Szczyt mocy</);
   // kafelki: każdy przycisk z dawnych dużych kafelków jest w swojej sekcji
   const tileOf = (body, name) => body.split('<article').find(t => t.includes(`${name}</span>`)) || '';
@@ -187,4 +187,24 @@ test('bulk fold toggle updates the saved sections and leaves an active search al
   assert.equal(c.setOpen.size,0);
   assert.equal(button.hidden,false);
   assert.equal(button.textContent,'Expand all');
+});
+
+test('Home settings are a list of topics: closed at first, an open one stays open after a redraw', () => {
+  const {c, render} = setup();
+  const home = () => sections(render()).home;
+  const topics = [...home().matchAll(/<details class="settings-topic" data-topic="([a-z]+)"( open)?>/g)];
+  assert.deepEqual(topics.map(m => m[1]).slice(0, 5), ['cards', 'rooms', 'home', 'people', 'calendars']);
+  assert.ok(topics.every(m => !m[2]));
+  assert.equal((home().match(/<article class="tile/g) || []).length, topics.length);
+  c.topicOpen.add('people');
+  assert.match(home(), /data-topic="people" open>/);
+  assert.match(home(), /data-topic="rooms">[\s\S]*?<small>Widoczne: 2\/2<\/small>/);
+});
+
+test('People in Settings say that a shared configuration is used', () => {
+  const {c} = setup();
+  c.sharedArea = area => area === 'people' ? {} : undefined;
+  assert.match(c.savedWhere(false, true, 'people'), /Wspólna konfiguracja pulpitu/);
+  assert.doesNotMatch(c.savedWhere(false, true, 'people'), /Moje konto|To urządzenie/);
+  assert.doesNotMatch(c.savedWhere(false, true), /Wspólna/);
 });

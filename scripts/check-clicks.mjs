@@ -146,12 +146,13 @@ async function sweep(name, tab, fold = null) {
   const where = `${name} #${tab || 'home'}${fold ? ` ${fold}` : ''}`;
   await open(name, tab.startsWith('wlasna') ? '&own_tab' : '', tab, async page => {
     for (const h of await page.evaluate(health)) await report(page, where, `on opening ${tab || 'home'}: ${h}`);
-    const unfold = async () => { if (fold) { await page.evaluate(key => { window.auraDemo.el.shadowRoot.querySelector(`details[data-fold="${key}"]`).open = true; }, fold); await settle(page); } };
+    const unfold = async () => { if (fold) { await page.evaluate(key => { window.auraDemo.el.shadowRoot.querySelectorAll(`details[data-fold="${key}"], details[data-fold="${key}"] .settings-topic`).forEach(d => { d.open = true; }); }, fold); await settle(page); } };
     await unfold();
     const first = await state(page), buttons = await page.evaluate(markButtons, fold || 'page');
     if (!buttons.length) await report(page, where, `no buttons on ${tab || 'home'}`);
     for (const button of buttons) {
       if (!await clickOne(page, where, button, 'page')) continue;
+      if (button.tag === 'SUMMARY') await unfold(); // a click on a heading closes it together with its buttons
       let now = await state(page);
       if (now.dialogs) {
         // one level deeper: the buttons of the window, then it must close with Escape
@@ -175,7 +176,7 @@ const click = async (page, sel) => { await btn(page, sel).click(); clicks++; awa
 const reload = async page => { await page.waitForTimeout(1200); await page.start({keep: true}); };
 // like opening Aura on another device: only the Home Assistant account survives, nothing kept in this browser
 const otherDevice = async page => { await page.waitForTimeout(1200); await page.evaluate(() => localStorage.clear()); await page.start({keep: true}); };
-const fold = (page, key) => page.evaluate(k => { window.auraDemo.el.shadowRoot.querySelector(`details[data-fold="${k}"]`).open = true; }, key);
+const fold = (page, key) => page.evaluate(k => { window.auraDemo.el.shadowRoot.querySelectorAll(`details[data-fold="${k}"], details[data-fold="${k}"] .settings-topic`).forEach(d => { d.open = true; }); }, key);
 const SCENARIOS = {
   'a light switches on and off': ['', 'pokoje/salon', async page => {
     const on = () => page.evaluate(() => window.auraDemo.el._hass.states['light.salon_sufit'].state);

@@ -41,7 +41,7 @@ test('Ustawienia: 7 sekcji w ustalonej kolejności (bez rzędu skrótów) oraz w
   assert.deepEqual(Object.keys(secs), ['appearance', 'home', 'energy', 'heating', 'devices', 'diagnostics', 'advanced']);
   assert.match(secs.appearance, /settings-language[\s\S]*lang-pick/);
   assert.match(secs.appearance, />Wygląd<\/h2>[\s\S]*Ten ekran[\s\S]*Kalendarz[\s\S]*Zakładki w menu/);
-  assert.match(secs.home, />Dom<\/h2>[\s\S]*Karty na Domu[\s\S]*Komunikaty na Domu[\s\S]*Dom i domownicy[\s\S]*Pokoje i piętra[\s\S]*Rodzaj domu/);
+  assert.match(secs.home, />Dom<\/h2>[\s\S]*Karty na Domu[\s\S]*Pokoje i piętra[\s\S]*Dom i domownicy[\s\S]*Komunikaty na Domu[\s\S]*Rodzaj domu/);
   assert.match(secs.energy, />Energia<\/h2>[\s\S]*Czujniki energii[\s\S]*Cena prądu/);
   assert.match(secs.heating, />Ogrzewanie<\/h2>[\s\S]*Kafelki w zakładce Ogrzewanie[\s\S]*Temperatura domu/);
   assert.match(secs.devices, />Urządzenia<\/h2>[\s\S]*Urządzenia w Aura[\s\S]*Sport/);

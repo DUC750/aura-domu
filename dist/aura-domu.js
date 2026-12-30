@@ -60,6 +60,15 @@ const AURA_CSS = `
 .settings-sum::-webkit-details-marker{display:none}
 .settings-sum .settings-sec-head{margin:0;grid-column:1}
 .settings-sum::after{content:"";grid-column:2;grid-row:1 / span 2;width:9px;height:9px;margin-inline-end:4px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.settings-topics{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.settings-topic>summary{display:grid;grid-template-columns:42px minmax(0,1fr) 14px;gap:12px;align-items:center;min-height:62px;padding:9px 18px 9px 10px;box-sizing:border-box;border-radius:20px;background:var(--convex);box-shadow:var(--raised-xs);color:var(--ink);cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.settings-topic>summary::-webkit-details-marker{display:none}
+.settings-topic>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.settings-topic[open]>summary{box-shadow:var(--sunken-sm)}.settings-topic[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.settings-topic>summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.settings-topic>summary i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--convex);box-shadow:var(--raised-xs);color:var(--accent)}.settings-topic>summary svg{width:19px;height:19px}
+.settings-topic>summary b,.settings-topic>summary small{display:block}.settings-topic>summary b{font-size:15px;font-weight:600}.settings-topic>summary small{margin-top:2px;color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.settings-topic>.tile{margin-top:10px}.settings-layout:not(.searching) .settings-topic>.tile>.label{display:none}.settings-topic.search-miss{display:none}
 .search.setup-search{flex:none;width:100%;padding:0 12px}
 .setup-diagnostic-results{display:grid;gap:8px;min-width:0;overflow-wrap:anywhere}
 .setup-diagnostic-results details{padding:9px 12px;border-radius:12px;background:var(--concave)}
@@ -7928,6 +7937,11 @@ class AuraDomu extends HTMLElement {
       const fold = ev.target;
       if (fold?.matches?.('details.language-manager')) {
         this.rememberLanguageManager(fold);
+        return;
+      }
+      if (fold?.matches?.('details.settings-topic') && !this.setQuery) {
+        const topics = this.topicOpen || (this.topicOpen = new Set());
+        if (fold.open) topics.add(fold.dataset.topic); else topics.delete(fold.dataset.topic);
         return;
       }
       if (!fold?.matches?.('details.settings-fold') || this.setQuery) return;
@@ -22409,7 +22423,7 @@ class AuraDomu extends HTMLElement {
   // Where a Settings tile saves: always the same short text right below its title.
   // Without the account store everything stays in this browser, so the label says so.
   savedWhere(device,account,area = '') {
-    const parts = [device && (area && this.sharedArea(area) ? 'Wspólna konfiguracja pulpitu' : 'To urządzenie'),account && (this.ensureStore().status === 'synced' ? 'Moje konto' : 'To urządzenie')].filter(Boolean);
+    const parts = [device && (area && this.sharedArea(area) ? 'Wspólna konfiguracja pulpitu' : 'To urządzenie'),account && (!device && area && this.sharedArea(area) ? 'Wspólna konfiguracja pulpitu' : this.ensureStore().status === 'synced' ? 'Moje konto' : 'To urządzenie')].filter(Boolean);
     return `<small class="saved-where">${[...new Set(parts)].map(text=>escapeHTML(T(text))).join(' · ')}</small>`;
   }
   renderSettings(rooms,rows) {
@@ -22554,7 +22568,7 @@ class AuraDomu extends HTMLElement {
       return `<div class="ui-pref"><p>${escapeHTML(heading)}</p><button class="mini" data-act="pick" data-pick="person-device" data-id="${escapeHTML(p.row.id)}" aria-haspopup="dialog" aria-label="${escapeHTML(`${heading}: ${choice}`)}">${escapeHTML(choice)}</button></div>`;
     }).join('');
     // dawny kafelek „Dom i domownicy” podzielony według tematu (te same ustawienia i zapis)
-    const peopleTile = `<article class="tile wide-tile" data-words="${escapeHTML(T('rodzina, mieszkańcy, lokalizacja, kot, pies'))}"><span class="label">${icon('person')}${T('Osoby')}</span>${this.savedWhere(false,true)}<div class="card-body">
+    const peopleTile = `<article class="tile wide-tile" data-words="${escapeHTML(T('rodzina, mieszkańcy, lokalizacja, kot, pies'))}"><span class="label">${icon('person')}${T('Osoby')}</span>${this.savedWhere(false,true,'people')}<div class="card-body">
       ${line('Domownicy',names(strList(U.people),entLabel,'Wszystkie osoby z Home Assistant'),pickBtn('people',T('Wybierz osoby')))}
       ${personDeviceLines}
       ${line('Zwierzęta',T('Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.'),`${pickBtn('pets',strList(U.pets).length ? names(strList(U.pets),entLabel,'') : T('Wybierz zwierzęta'))}<div class="modes">${[[false,'Widoczne'],[true,'Ukryte']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="pets_hidden" data-val="${v}" aria-pressed="${(U.pets_hidden === true) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`)}
@@ -22730,7 +22744,23 @@ class AuraDomu extends HTMLElement {
       ${line('Przytrzymaj kulę',T('Przytrzymaj kulę, żeby porozmawiać z asystentem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.'),`<div class="modes">${[['off',T('Wyłączone')],['preferred',T('Asystent domyślny')],...pipes.map(p=>[p.id,p.name])].map(([v,l])=>`<button class="preset" data-act="orb-assist" data-val="${escapeHTML(v)}" aria-pressed="${assistVal === v}">${escapeHTML(l)}</button>`).join('')}</div>`)}
       ${assistVal === 'off' ? '' : line('Jak odpowiada',T('Kula: sama słucha, pulsuje, gdy mówisz, i odpowiada głosem, bez okna. Okno Home Assistanta: Assist z HA.'),`<div class="modes">${[['orb',T('Kula')],['ha',T('Okno Home Assistanta')]].map(([v,l])=>`<button class="preset" data-act="orb-assist-view" data-val="${v}" aria-pressed="${(this.uiPrefs().orb_assist_view === 'ha' ? 'ha' : 'orb') === v}">${escapeHTML(l)}</button>`).join('')}</div><p class="note-line${globalThis.isSecureContext === false ? ' warn' : ''}"${this.uiPrefs().orb_assist_view === 'ha' ? ' hidden' : ''}>${escapeHTML(T('Mikrofon w kuli wymaga bezpiecznego adresu (HTTPS). Bez niego otworzy się okno Assist z HA.'))}</p>`)}
       ${assistVal === 'off' || this.uiPrefs().orb_assist_view === 'ha' ? '' : this.voiceSettings()}</div></article>`;
-    const homeSec = `${homeTile}${assistTile}${noticeTile}${homeData}${peopleTile}${calsTile}${binsTile}${weatherTile}${roomTile}${this.serverTile()}${this.homeTypeTile()}`;
+    // Home has many settings: a short list of topics with their state; a tap unfolds one tile
+    const topics = this.topicOpen || (this.topicOpen = new Set());
+    const topic = (key,label,glyph,info,body) => body ? `<details class="settings-topic" data-topic="${key}"${topics.has(key) ? ' open' : ''}><summary><i>${icon(glyph)}</i><span><b>${escapeHTML(T(label))}</b>${info ? `<small>${escapeHTML(info)}</small>` : ''}</span></summary>${body}</details>` : '';
+    const noticesOn = noticeSrc.filter(([k])=>this.noticeOn(k)).length, serverNames = this.serverList(true).map(x=>x.name).join(', ');
+    const homeSec = `<div class="settings-topics">${[
+      topic('cards','Karty na Domu','rooms',`${T('Widoczne')}: ${homeOn}/${homeList.length}`,homeTile),
+      topic('rooms','Pokoje i piętra','rooms',`${T('Widoczne')}: ${roomsOn}/${roomList.length}`,roomTile),
+      topic('home','Dom i domownicy','home',['Szybkie akcje','Listy zakupów','Powitanie'].map(x=>T(x)).join(', '),homeData),
+      topic('people','Osoby','person',names(strList(U.people),entLabel,'Wszystkie osoby z Home Assistant'),peopleTile),
+      topic('calendars','Kalendarze','calendar',names(strList(U.calendars),entLabel,'Wszystkie kalendarze'),calsTile),
+      topic('bins','Kosze','bin',names(strList(U.bins_calendar),entLabel,'Automatycznie'),binsTile),
+      topic('weather','Pogoda','weather',this.getModel().rows.some(r=>r.domain === 'weather') ? single('weather_entity') : '',weatherTile),
+      topic('notices','Komunikaty na Domu','bell',`${T('Włączone')}: ${noticesOn}/${noticeSrc.length}`,noticeTile),
+      topic('assist','Asystent głosowy','spark',assistVal === 'off' ? T('Wyłączone') : assistVal === 'preferred' ? T('Asystent domyślny') : pipes.find(p=>p.id === assistVal)?.name || '',assistTile),
+      topic('servers','Serwery','device',serverNames || T('Brak'),this.serverTile()),
+      topic('type','Rodzaj domu','home',this.heatCfg() ? T(this.heatSystem() === 'rooms' ? 'Mieszkanie bez kotła' : 'Dom z kotłem') : '',this.homeTypeTile()),
+    ].join('')}</div>`;
     const heatingSec = `${this.heatTabTile()}${this.heatSourceTile()}${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}${this.hrvTile()}`;
     const addSecurityAction = this.tabAvailable('security') ? '' : this.securityActionAddButton();
     const devicesSec = `${devs}${this.bellCameraTile()}${this.camGateTile()}${this.camPtzTile()}${this.maUserTile()}${addSecurityAction ? tile('shield','Ochrona',`<div class="device-actions">${addSecurityAction}</div>`,'',this.savedWhere(false,true)) : ''}${this.sportTile()}`;
@@ -22797,6 +22827,9 @@ class AuraDomu extends HTMLElement {
     const expand = sections.some(section=>!section.open);
     this.setOpen = new Set(expand ? sections.map(section=>section.dataset.fold) : []);
     for (const section of sections) section.open = expand;
+    const topics = [...this.shadowRoot.querySelectorAll('#settings-body details.settings-topic')];
+    this.topicOpen = new Set(expand ? topics.map(topic=>topic.dataset.topic) : []);
+    for (const topic of topics) topic.open = expand;
     this.updateSettingsFoldButton();
   }
 
@@ -22823,6 +22856,8 @@ class AuraDomu extends HTMLElement {
       for (const tile of sec.querySelectorAll('article.tile')) {
         const show = !on || secHit || hit(tile), parts = [...tile.querySelectorAll('.ui-pref')];
         tile.classList.toggle('search-miss',!show);
+        const topic = tile.closest?.('details.settings-topic');
+        if (topic) { topic.classList.toggle('search-miss',!show); topic.open = on ? show && !secHit : Boolean(this.topicOpen?.has(topic.dataset.topic)); }
         // lange Kacheln: nur passende Zeilen, außer der Titel passt schon
         const narrow = show && on && !secHit && parts.length && !hit(tile.querySelector('.label')) && parts.some(hit);
         for (const part of parts) part.classList.toggle('search-miss',Boolean(narrow) && !hit(part));
