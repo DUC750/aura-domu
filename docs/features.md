@@ -136,7 +136,7 @@ pets:                          # optional; default: pet trackers found in HA. pe
 
 ## Media
 
-A dedicated Media tab with a player dialog for supported speakers, soundbars, radios and receivers. See artwork and playback progress, seek, adjust volume or mute, and control shuffle and repeat when supported by the player. Controls adapt to the capabilities reported by Home Assistant.
+A dedicated Media tab with a player dialog for supported speakers, soundbars, radios and receivers. See artwork and playback progress, seek, adjust volume or mute, and control shuffle and repeat when supported by the player. Controls adapt to the capabilities reported by Home Assistant. In a room, tapping the name of a player opens the same window.
 
 **Browse and play.** Open a device on **Media** and select **Media library**. Use **Player** to switch devices while browsing. Aura discovers compatible players from Home Assistant. If available, open a folder, search for a title, artist, album, playlist, station or podcast, and choose **Play**. Search results of several kinds are listed under headings such as **Albums** and **Tracks**. The media source and player determine the categories, search results and formats. A player with queue support also offers **Play next** and **Add to queue**. A player without library support can still use its usual controls. Covers and logos are shown when Home Assistant supplies them. A symbol stays in place of a picture the page cannot load safely, for example an `http` address while Home Assistant is open over `https`, and for logos from the public radio directory. Choose their size, or hide them, in **Settings → This screen → Media covers**. The choice also applies to the picture in the player; each device remembers its own choice.
 
