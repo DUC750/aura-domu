@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.33.0
+
+- **Blinds closed with light gaps:** some outdoor blinds are closed at, for example, 19% and still let some light in. Turn on Closed with light gaps in the window of the blind (Settings → Devices in Aura), and Aura shows it as closed there. The close button stops at this position, and the new Close fully button closes it all the way.
+- **History charts:** the 7 and 30 day charts now show calendar days, from midnight to midnight. Today is paler, because it is not over yet.
+- **Ventilation units:** you can add extra readings to the card, for example a preheater temperature or the season. Match sensors by name no longer puts a sensor you already chose into a second field.
+- **Numbers** follow the number format in your Home Assistant profile.
+- **Keyboard:** the focus stays on the button you chose when a device reports a change, and on the time in the heating plan while you type.
+- **Sport:** long team names in Fixtures are shown in full on a phone.
+- **Screensaver and battery:** the screensaver now follows the Animations setting. With Stop after 2 minutes it moves for two minutes and then rests; only the clock and the readings change. Before, it kept moving all the time, which could drain the battery of a wall tablet without a charger.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.32.0
 
 - **Own tabs:** an own picture at the top can now be shown whole, so it is not cut on a wide screen. Choose Picture fit in the window of the tab: Whole picture or Fill the header. Saved tabs look as before.

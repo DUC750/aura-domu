@@ -844,6 +844,25 @@
       "calendar-typing-471.test.mjs",
       "history-tile-368.test.mjs"
     ],
+    "0.33.0 blinds closed with light gaps (479)": [
+      "cover-gap-479.test.mjs"
+    ],
+    "0.33.0 calendar days in charts (474)": [
+      "chart-days-474.test.mjs"
+    ],
+    "0.33.0 number format of the profile (477)": [
+      "number-format-477.test.mjs"
+    ],
+    "0.33.0 keyboard focus (473, 476)": [
+      "focus-restore-476.test.mjs",
+      "heatplan-time-473.test.mjs"
+    ],
+    "0.33.0 screensaver rests": [
+      "saver-rest.test.mjs"
+    ],
+    "0.33.0 ventilation extra readings (451)": [
+      "ventilation-settings-451.test.mjs"
+    ],
     "0.26.0 Climate and Heating in one tab, ventilation section (390, 451)": [
       "climate-heating-390.test.mjs",
       "heating-rooms.test.mjs"
