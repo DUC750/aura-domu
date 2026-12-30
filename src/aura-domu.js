@@ -1018,7 +1018,7 @@ button.srv-box:active,button.srv-row:active{box-shadow:var(--sunken-sm)}
 .block-head h2 svg{width:20px;height:20px;color:var(--accent)}
 @media(max-width:600px){.block-head{flex-wrap:wrap}}
 .block-head .room-covers{display:flex;flex-wrap:wrap;gap:8px}
-@media(max-width:600px){.block-head .room-covers{display:grid;grid-template-columns:1fr 1fr;width:100%}.block-head .room-covers .mini{min-height:40px;justify-content:center;text-align:center}}
+@media(max-width:600px){.block-head .room-covers{display:grid;grid-template-columns:1fr 1fr;width:100%}.block-head .room-covers .mini{min-height:40px;justify-content:center;text-align:center}.block-head .room-covers .mini:last-child:nth-child(odd){grid-column:1/-1}}
 .block-head .count{color:var(--muted);font-size:12px;font-weight:400;letter-spacing:0}
 .entity-extra{display:flex;align-items:center;gap:6px;margin-right:12px;flex:none}
 .entity-extra .round{width:34px;height:34px;font-size:13px}
@@ -2197,7 +2197,7 @@ const glyphs = {
   play:'M8 5.5v13l11-6.5z', pause:'M8 5h3v14H8z M13 5h3v14h-3z', stop:'M7 7h10v10H7z', prev:'M7 5v14 M18 6l-9 6 9 6z', next:'M17 5v14 M6 6l9 6-9 6z', minus:'M6 12h12', plus:'M6 12h12 M12 6v12',
   pin:'M9 3h6l-1 6 3 3v2H7v-2l3-3z M12 14v7', pen:'M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z M14 6.5l3.5 3.5', eye:'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z M12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
   tune:'M4 7h9 M17 7h3 M15 5v4 M4 12h3 M11 12h9 M9 10v4 M4 17h11 M19 17h1 M17 15v4', pylon:'M12 3 7.5 21 M12 3l4.5 18 M9 8h6 M6 6h12 M8.4 13h7.2 M8.4 13l8.1 8 M15.6 13l-8.1 8',
-  chevUp:'M6 14l6-6 6 6', chevDown:'M6 10l6 6 6-6', square:'M7.5 7.5h9v9h-9z', cross:'M7 7l10 10 M17 7 7 17',
+  chevUp:'M6 14l6-6 6 6', chevDown:'M6 10l6 6 6-6', downEnd:'M6 7l6 6 6-6 M6 18h12', square:'M7.5 7.5h9v9h-9z', cross:'M7 7l10 10 M17 7 7 17',
   car:'M5 14.5l1.6-4.3A2 2 0 0 1 8.5 9h7a2 2 0 0 1 1.9 1.2L19 14.5 M4 14.5h16v3.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V17H7v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z M7.5 15.8h.01 M16.5 15.8h.01',
   battery:'M4 8h13a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z M20 10.5v3 M6.5 11v2 M9.5 11v2',
   more:'M6.6 12a1.4 1.4 0 1 1-2.8 0 1.4 1.4 0 0 1 2.8 0z M13.4 12a1.4 1.4 0 1 1-2.8 0 1.4 1.4 0 0 1 2.8 0z M20.2 12a1.4 1.4 0 1 1-2.8 0 1.4 1.4 0 0 1 2.8 0z',
@@ -9843,7 +9843,7 @@ class AuraDomu extends HTMLElement {
     if (kind === 'blinds') return this.ringShades(room).some(r=>r.state !== 'closed');
     return this.ringClimates(room).slice(0,1).some(r=>['heating','cooling'].includes(r.attrs.hvac_action));
   }
-  // najwyżej 6 opcji: {key, cap, glyph albo text, on?, run}
+  // najwyżej 6 opcji (rolety z lamelami, automatyką i prześwitem: 7): {key, cap, glyph albo text, on?, run}
   ringOptions(kind,room) {
     if (kind === 'media') return this.mediaOptions(room);
     if (kind === 'light') {
@@ -9871,8 +9871,11 @@ class AuraDomu extends HTMLElement {
         const list = can(bit);
         return list.length ? [{key,cap:T(cap),...look,run:()=>this.call(`ring:${room.id}:${cmd}`,'cover',cmd,{entity_id:list.map(r=>r.id),...data},'Rolety nie przyjęły polecenia.')}] : [];
       };
+      // #479 a room with a blind closed with light gaps: every blind down to the end
+      const down = can(2), full = down.some(r=>r.gap) ? [{key:'full',cap:T('Domknij'),glyph:'downEnd',
+        run:()=>this.call(`ring:${room.id}:close_fully`,'cover','close_cover',{entity_id:down.map(r=>r.id)},'Rolety nie przyjęły polecenia.',true)}] : [];
       return [...opt('open','Otwórz',{glyph:'chevUp'},1,'open_cover'),...opt('half','Do połowy',{text:'50%'},4,'set_cover_position',{position:50}),
-        ...this.ringSlats(room,all),...opt('close','Zamknij',{glyph:'chevDown'},2,'close_cover'),...this.ringAuto(all),...opt('stop','Zatrzymaj',{glyph:'square'},8,'stop_cover')];
+        ...this.ringSlats(room,all),...opt('close','Zamknij',{glyph:'chevDown'},2,'close_cover'),...full,...this.ringAuto(all),...opt('stop','Zatrzymaj',{glyph:'square'},8,'stop_cover')];
     }
     const row = kind === 'climate' ? this.commandable(this.ringClimates(room))[0] : null;
     if (!row) return [];
@@ -9881,7 +9884,7 @@ class AuraDomu extends HTMLElement {
   // #479 a room with two or more blinds: the same commands next to the heading on the page of the room
   roomCoverButtons(room) {
     if (this.commandable(this.ringShades(room)).length < 2) return '';
-    const look = {open:['▲','Otwórz wszystkie','open_cover'],half:['◐','50%','set_cover_position'],close:['▼','Zamknij wszystkie','close_cover'],stop:['■','Zatrzymaj','stop_cover']};
+    const look = {open:['▲','Otwórz wszystkie','open_cover'],half:['◐','50%','set_cover_position'],close:['▼','Zamknij wszystkie','close_cover'],full:['▼▼','Domknij','close_fully'],stop:['■','Zatrzymaj','stop_cover']};
     const btns = this.ringOptions('blinds',room).filter(o=>look[o.key]).map(({key})=>{ const [sign,label,cmd] = look[key];
       return `<button class="mini" data-act="room-covers" data-id="${escapeHTML(room.id)}" data-cmd="${key}" ${this.pending.has(`ring:${room.id}:${cmd}`) ? 'disabled' : ''}><span aria-hidden="true">${sign}</span> ${escapeHTML(T(label))}</button>`; });
     return btns.length ? `<span class="room-covers" role="group" aria-label="${escapeHTML(T('Rolety'))}">${btns.join('')}</span>` : '';
@@ -24322,7 +24325,7 @@ class AuraDomu extends HTMLElement {
       if (cmd === 'close_fully') { if (row?.gap) void this.call(`${id}:${cmd}`,'cover','close_cover',{entity_id:id},'Roleta nie przyjęła polecenia.',true); return; }
       void this.call(`${id}:${cmd}`,'cover',cmd,{entity_id:id},'Roleta nie przyjęła polecenia.');
     }
-    if (act === 'room-covers' && ['open','half','close','stop'].includes(button.dataset.cmd)) {
+    if (act === 'room-covers' && ['open','half','close','full','stop'].includes(button.dataset.cmd)) {
       const room = this.getModel().rooms.find(r=>String(r.id) === id);
       if (room) this.ringOptions('blinds',room).find(o=>o.key === button.dataset.cmd)?.run();
     }

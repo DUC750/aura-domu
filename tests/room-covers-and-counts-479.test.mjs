@@ -69,3 +69,16 @@ test('room page: Close stops each blind at its own light gap, and view-only blin
   const sent = JSON.parse(JSON.stringify(c.calls.map(x => [x[1], x[2]])));
   assert.deepEqual(sent, [['close_cover',{entity_id:['cover.b']}],['set_cover_position',{entity_id:'cover.a', position:19}]]);
 });
+
+test('Close fully: only with a light gap in the room, in the round menu and on the page, and it goes down to the end', () => {
+  const c = home([cov('cover.a'), cov('cover.b'), cov('cover.c'), cov('cover.garage', 100, {device_class:'garage'})]);
+  const keys = () => [...c.ringOptions('blinds', room(c))].map(o => o.key);
+  assert.deepEqual(keys(), ['open','half','close','stop']);
+  c.setPrefs(p => { p.entities['cover.a'] = {closed_at:19}; p.entities['cover.c'] = {readonly:true}; });
+  assert.deepEqual(keys(), ['open','half','close','full','stop']);
+  assert.match(c.roomCoverButtons(room(c)), /data-cmd="full"[^>]*>.*?Domknij/);
+  tap(c, 'full');
+  assert.deepEqual(JSON.parse(JSON.stringify(c.calls.map(x => x.slice(0, 3)))), [['cover','close_cover',{entity_id:['cover.a','cover.b']}]]);
+  c.setPrefs(p => { p.entities['cover.a'] = {closed_at:19, readonly:true}; delete p.entities['cover.c']; });
+  assert.deepEqual(keys(), ['open','half','close','stop']);
+});
