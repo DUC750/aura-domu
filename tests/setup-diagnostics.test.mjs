@@ -123,3 +123,52 @@ test('incomplete registries do not imply an unsupported or unassigned entity', (
   assert.deepEqual(ids(findings.unsupported),[]);
   assert.deepEqual(ids(findings.offline),['sensor.offline']);
 });
+
+const placeHass = (extra = {}) => makeHass({
+  areas:[{id:'office',name:'Office'},{id:'spare',name:'Spare'}],
+  devices:[{id:'plug'}],
+  entities:[
+    {id:'light.placed',area:'office'},
+    {id:'switch.plug',device:'plug',attrs:{device_class:'outlet'}},
+    {id:'light.plug_led',device:'plug'},
+    {id:'light.loose'},
+  ],...extra,
+});
+
+test('the start help lists devices without a room once per device, for administrators only', () => {
+  const hass = placeHass(), c = cardWith(hass);
+  hass.user = {...hass.user,id:hass.user?.id || 'u1',is_admin:true};
+  c.invalidate?.(); c.model = null; c.getModel();
+  const groups = c.setupUnplaced();
+  assert.equal(groups.length,2);
+  const plug = groups.find(g=>g.key === 'plug');
+  assert.deepEqual([...plug.ids].sort(),['light.plug_led','switch.plug']);
+  const guest = placeHass(), g = cardWith(guest);
+  guest.user = {...guest.user,id:'u2',is_admin:false};
+  g.model = null; g.getModel();
+  assert.equal(g.setupUnplaced().length,0);
+});
+
+test('choosing a room in the start help places every entity of the device and can be corrected or hidden', () => {
+  const hass = placeHass(), c = cardWith(hass);
+  hass.user = {...hass.user,id:hass.user?.id || 'u1',is_admin:true};
+  c.model = null; c.getModel();
+  const pick = value => { const p = c.pickOptions('setup_place','plug'); assert.ok(p.options.some(([v])=>v === value)); p.apply(value); clearTimeout(c.prefsTimer); c.model = null; c.getModel(); };
+  pick('spare');
+  assert.equal(c.row('switch.plug').room,'spare');
+  assert.equal(c.row('light.plug_led').room,'spare');
+  assert.deepEqual(Array.from(c.setupUnplaced(),g=>g.key),['light.loose']);
+  assert.equal(c.pickOptions('setup_place','plug').value,'spare');
+  pick('@hide');
+  assert.equal(c.row('switch.plug').hidden,true);
+  pick('');
+  assert.equal(c.setupUnplaced().length,2);
+  assert.equal(c.prefs().entities['switch.plug'],undefined);
+});
+
+test('rooms written in YAML never show the start help', () => {
+  const hass = placeHass(), c = cardWith(hass,{rooms:[{id:'office',name:'Office',lights:['light.placed']}]});
+  hass.user = {...hass.user,id:hass.user?.id || 'u1',is_admin:true};
+  c.model = null; c.getModel();
+  assert.equal(c.setupUnplaced().length,0);
+});

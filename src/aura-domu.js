@@ -15,6 +15,16 @@ const AURA_CSS = `
 .settings-shortcut svg{width:18px;height:18px}
 .settings-shortcut[aria-current=page]{background:var(--concave);box-shadow:var(--sunken-sm);color:var(--accent)}
 /* Suche in den Einstellungen: filtert Kacheln und Zeilen nach Stichwort */
+.setup-help{margin:0 0 16px}#setup-help[hidden]{display:none}
+.setup-sum{display:grid;grid-template-columns:42px minmax(0,1fr) 20px;gap:12px;align-items:center;width:100%;min-height:62px;padding:10px 14px 10px 12px;border-radius:18px;box-shadow:var(--sunken-sm);color:var(--ink);text-align:left}
+.setup-sum b,.setup-sum small{display:block}.setup-sum b{font-size:15px;font-weight:600}.setup-sum small{margin-top:2px;color:var(--muted);font-size:12.5px;line-height:1.35}
+.setup-sum svg{width:20px;height:20px;color:var(--muted);transition:transform .25s}.setup-sum[aria-expanded=true] svg{transform:rotate(180deg)}
+.setup-count{display:grid;place-items:center;min-width:42px;height:42px;border-radius:21px;background:var(--convex);box-shadow:var(--raised-xs);color:var(--accent);font-style:normal;font-size:16px;font-weight:600}
+.setup-place{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));width:100%;max-width:none;gap:9px 14px;margin:0;padding:0;list-style:none}
+.setup-place li{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,auto);gap:10px;align-items:center;min-height:56px;padding:6px 8px 6px 14px;border-radius:16px;box-shadow:var(--sunken-sm)}
+.setup-place b{font-size:14px;font-weight:500;overflow-wrap:anywhere}.setup-place .mini{min-height:44px;max-width:170px;color:var(--accent);text-align:left}.setup-place .mini.done{color:var(--muted)}
+.setup-ico{display:grid;color:var(--accent)}.setup-ico svg{width:20px;height:20px}
+@media(max-width:360px){.setup-place li{grid-template-columns:24px minmax(0,1fr);padding:12px 12px 12px 14px}.setup-place .mini{grid-column:2;justify-self:start;max-width:100%}}
 .settings-search{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;max-width:520px}
 .settings-search label{position:relative;display:block;flex:1 1 200px;min-width:0}
 .settings-search [data-act="settings-fold-all"][hidden]{display:none}
@@ -2475,6 +2485,10 @@ const EN = {
   'Wyniki na podstawie danych widocznych dla tego konta.':'Results use the data visible to this account.',
   'Szukaj w diagnozie…':'Search diagnostics…',
   'Obszary w Home Assistant':'Areas in Home Assistant',
+  'Dokończ ustawianie':'Finish setting up','Urządzenia bez pokoju':'Devices without a room','Nie widać ich w pokojach. Wybierz im miejsce.':'They are not shown in the rooms. Choose a place for them.',
+  'Wybierz pokój, a urządzenie od razu się w nim pojawi. Niepotrzebne możesz ukryć.':'Choose a room and the device appears there right away. You can hide the ones you do not need.',
+  'Najpierw dodaj pokoje w Home Assistancie. Tam nazywają się obszary.':'Add rooms in Home Assistant first. They are called areas there.',
+  'Gotowe. Wszystkie urządzenia mają swoje miejsce.':'Done. Every device has its place.','Ukryj tę pomoc':'Hide this help','Pokaż pomoc „Dokończ ustawianie”':'Show the “Finish setting up” help',
   'Pokoje bez wykrytych encji':'Rooms without discovered entities',
   'Przypisz do pokoju obsługiwaną i widoczną encję.':'Assign a supported, visible entity to the room.',
   'Encje bez pokoju':'Entities without a room',
@@ -3771,7 +3785,7 @@ const PREF_CLEAN = {
     : id === 'cal_hide' ? (typeof v === 'string' && v.length <= 200 ? v : undefined)
     : id === 'cal_add' ? (typeof v === 'string' && /^calendar\.[a-z0-9_]+$/.test(v) ? v : undefined)
     : id === 'kids_hide' ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && x && x.length <= 64) ? [...new Set(v)] : undefined)
-    : ['kids_on','bins_in_events','bins_on_top','home_weather','room_presence','room_presence_motion','room_scenes'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
+    : ['kids_on','setup_help','bins_in_events','bins_on_top','home_weather','room_presence','room_presence_motion','room_scenes'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
     : id === 'servers' ? cleanServers(v)
     : id === 'ventilation' ? cleanHrvUnits(v)
     : id === 'ma_user' ? (maUserOk(v) ? v : undefined)
@@ -7837,7 +7851,7 @@ class AuraDomu extends HTMLElement {
       <section id="f1" class="inner" hidden data-hero-size="${this.pageHeroSize('f1')}">${this.pageHeroHeading('f1','Formuła 1')}<div class="heat-top" id="f1-pills"></div><div id="f1-body"></div></section>
       <section id="football" class="inner" hidden data-hero-size="${this.pageHeroSize('football')}">${this.pageHeroHeading('football','Piłka nożna')}<div class="heat-top" id="football-pills"></div><div id="football-body"></div></section>
       ${OWN_TABS.map(k=>`<section id="${k}" class="inner own-tab" hidden data-hero-size="${this.pageHeroSize(k)}">${this.pageHeroHeading(k,'Własna zakładka')}<div id="${k}-hero"></div><div id="${k}-body"></div></section>`).join('')}
-      <section id="settings" class="inner" hidden data-hero-size="${this.pageHeroSize('settings')}">${this.pageHeroHeading('settings','Ustawienia')}${pageScene('settings')}<div id="settings-hero-tools"></div><div class="settings-search" role="search"><label>${icon('search')}<input class="ed-input set-search" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="${escapeHTML(T('Szukaj w ustawieniach…'))}" aria-label="${escapeHTML(T('Szukaj w ustawieniach…'))}"></label><button type="button" class="mini" data-act="settings-fold-all" aria-controls="settings-body">${T('Rozwiń wszystko')}</button><p class="note-line set-empty" aria-live="polite" hidden><span>${T('Nie ma takiego ustawienia.')}</span><button class="mini" data-act="set-search-devices">${icon('device')}${T('Szukaj wśród urządzeń')}</button></p></div><div id="settings-body"></div></section>
+      <section id="settings" class="inner" hidden data-hero-size="${this.pageHeroSize('settings')}">${this.pageHeroHeading('settings','Ustawienia')}${pageScene('settings')}<div id="settings-hero-tools"></div><div id="setup-help"></div><div class="settings-search" role="search"><label>${icon('search')}<input class="ed-input set-search" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="${escapeHTML(T('Szukaj w ustawieniach…'))}" aria-label="${escapeHTML(T('Szukaj w ustawieniach…'))}"></label><button type="button" class="mini" data-act="settings-fold-all" aria-controls="settings-body">${T('Rozwiń wszystko')}</button><p class="note-line set-empty" aria-live="polite" hidden><span>${T('Nie ma takiego ustawienia.')}</span><button class="mini" data-act="set-search-devices">${icon('device')}${T('Szukaj wśród urządzeń')}</button></p></div><div id="settings-body"></div></section>
       <div id="draft-slot"></div><div class="nav-scrim" hidden></div><section class="voice-pop" aria-label="${T('Asystent głosowy')}" hidden><button class="round pop-x" data-act="voice-stop" aria-label="${escapeHTML(T('Zamknij'))}" title="${escapeHTML(T('Zamknij'))}">${icon('cross')}</button><div class="pop-head"><span class="pop-ico vp-ico">${icon('mic')}</span><div><h2>${T('Asystent głosowy')}</h2><p class="ed-sub vp-phase"></p></div></div><p class="vp-heard" hidden></p><div class="pop-state vp-reply" aria-live="polite"></div></section><div class="toast" role="status" hidden></div><dialog class="aura-dialog" aria-label="Aura"></dialog><dialog class="pick-dialog" aria-labelledby="pick-title"></dialog><dialog class="ring-dialog"></dialog><dialog class="demo-dialog"><h2></h2><p></p><form method="dialog"><button class="quiet">${T('Zamknij')}</button></form></dialog>
     </main><div class="saver" hidden></div>`;
     this.root = this.shadowRoot.querySelector('main');
@@ -8563,6 +8577,7 @@ class AuraDomu extends HTMLElement {
         ? this.specialPickerOptions(ed.kind,id,ed.draft) : null;
     }
     if (kind === 'virtual-device') return this.virtualPickOptions(id);
+    if (kind === 'setup_place') return this.setupPlaceOptions(id);
     if (kind === 'person-device') {
       const p = this.personCards().find(p=>p.row.id === id);
       if (!p?.devicePicker) return null;
@@ -11204,6 +11219,71 @@ class AuraDomu extends HTMLElement {
       check(this.uiPrefs()[key] || this.config?.[key],label,row=>!domain || row.domain === domain,'home');
     }
     return findings;
+  }
+
+  // Devices Aura finds but cannot place: one row per device, so a plug with several entities is chosen once
+  setupUnplaced() {
+    return this.memo('setup-unplaced',()=>{
+      const found = this._hass?.user?.is_admin ? this.setupFindings()?.unassigned || [] : [];
+      const model = this.getModel(), registry = this._hass?.entities || {}, groups = new Map();
+      for (const {id,label} of found) {
+        const device = registry[id]?.device_id, key = device || id;
+        if (groups.has(key)) { groups.get(key).count++; continue; }
+        const dev = this._hass.devices?.[device];
+        const ids = device ? model.rows.filter(r=>registry[r.id]?.device_id === device && r.room === '__unassigned' && this.autoRoomEntity(r,registry)).map(r=>r.id) : [id];
+        groups.set(key,{key,count:1,label,device:dev?.name_by_user || dev?.name || '',glyph:glyphFor[id.split('.')[0]] || 'device',ids});
+      }
+      return [...groups.values()].map(g=>({...g,label:g.count > 1 && g.device || g.label}));
+    });
+  }
+  // rows placed a moment ago stay on the open list with their room, so a wrong choice can be corrected at once
+  setupPlaceRows() {
+    const open = this.setupUnplaced(), keys = new Set(open.map(g=>g.key)), E = this.layoutPrefs('entities');
+    const done = [...(this.setupPlaced?.values() || [])].filter(g=>!keys.has(g.key) && (E[g.ids[0]]?.room != null || E[g.ids[0]]?.hidden));
+    return [...open,...done].sort((a,b)=>collator.compare(a.label,b.label) || collator.compare(a.key,b.key));
+  }
+  setupRoomList() {
+    const m = this.getModel();
+    return [...m.roomsCfg,...(this.auto?.spare || []).filter(r=>!m.roomsCfg.some(x=>String(x.id) === String(r.id)))].sort((a,b)=>collator.compare(String(a.name),String(b.name)));
+  }
+  setupPlaceOptions(key) {
+    const row = this.setupPlaceRows().find(g=>g.key === key);
+    if (!row) return null;
+    const own = this.layoutPrefs('entities')[row.ids[0]] || {}, rooms = this.setupRoomList();
+    const value = own.hidden ? '@hide' : rooms.some(r=>String(r.id) === String(own.room)) ? String(own.room) : '';
+    return {title:row.label,value,back:`#setup-help [data-id="${key.replace(/["\\]/g,'')}"]`,
+      options:[['',T('Wybierz pokój…')],...rooms.map(r=>[String(r.id),String(this.displayText(r.name || r.id))]),['@hide',T('Ukryj w Aura domu')]],
+      apply:val=>{
+        (this.setupPlaced || (this.setupPlaced = new Map())).set(key,row);
+        for (const id of row.ids) this.editEntity(id,o=>{
+          delete o.room; delete o.hidden;
+          if (val === '@hide') o.hidden = true; else if (val) o.room = val;
+        },true);
+      }};
+  }
+  canPlaceDevices() {
+    const draft = this.activeSharedDraft();
+    if (draft?.sections.entities) return true;
+    return !this.sharedArea('entities') && !(draft?.base?.enabled && draft.base.sections.entities);
+  }
+  renderSetupHelp() {
+    if (!this.$('#setup-help')) return;
+    const waiting = this.uiPrefs().setup_help === false || !this._hass?.user?.is_admin || !this.canPlaceDevices() ? [] : this.setupUnplaced();
+    const rows = this.setupHelpOpen && this.uiPrefs().setup_help !== false && this.canPlaceDevices() ? this.setupPlaceRows() : waiting;
+    if (!rows.length) return this.setHTML('#setup-help','');
+    const E = this.layoutPrefs('entities'), rooms = this.setupRoomList(), keys = new Set(waiting.map(g=>g.key));
+    const shown = this.setupHelpAll ? rows : rows.slice(0,8);
+    const line = g=>{
+      const own = E[g.ids[0]] || {}, room = rooms.find(r=>String(r.id) === String(own.room)), done = !keys.has(g.key);
+      const text = done ? `✓ ${own.hidden ? T('Ukryte') : this.displayText(room?.name || own.room)}` : T('Wybierz pokój…');
+      return `<li><i class="setup-ico">${icon(g.glyph)}</i><b>${escapeHTML(g.label)}</b><button class="mini${done ? ' done' : ''}" data-act="pick" data-pick="setup_place" data-id="${escapeHTML(g.key)}" aria-haspopup="dialog" aria-label="${escapeHTML(`${g.label}: ${text}`)}">${escapeHTML(text)}</button></li>`;
+    };
+    const list = !this.setupHelpOpen ? '' : !rooms.length
+      ? `<p class="note-line">${escapeHTML(T('Najpierw dodaj pokoje w Home Assistancie. Tam nazywają się obszary.'))}</p><div class="device-actions"><button class="mini" data-act="ha-nav" data-to="/config/areas/dashboard">${escapeHTML(T('Obszary w Home Assistant'))}</button></div>`
+      : `<p class="note-line" role="status">${escapeHTML(T(waiting.length ? 'Wybierz pokój, a urządzenie od razu się w nim pojawi. Niepotrzebne możesz ukryć.' : 'Gotowe. Wszystkie urządzenia mają swoje miejsce.'))}</p><ul class="setup-place">${shown.map(line).join('')}</ul>${rows.length > shown.length ? `<div class="device-actions"><button class="mini" data-act="setup-help-all">${escapeHTML(T('Pokaż wszystkie ({n})',{n:rows.length}))}</button></div>` : ''}`;
+    this.setHTML('#setup-help',`<article class="tile wide-tile setup-help"><span class="label">${icon('home')}${escapeHTML(T('Dokończ ustawianie'))}</span><div class="card-body">
+      <button class="setup-sum" data-act="setup-help-open" aria-expanded="${Boolean(this.setupHelpOpen)}"><i class="setup-count">${waiting.length ? number.format(waiting.length) : '✓'}</i><span><b>${escapeHTML(T('Urządzenia bez pokoju'))}</b><small>${escapeHTML(T('Nie widać ich w pokojach. Wybierz im miejsce.'))}</small></span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      ${list}<div class="device-actions"><button class="mini" data-act="ui-flag" data-key="setup_help" data-val="false">${escapeHTML(T('Ukryj tę pomoc'))}</button></div></div></article>`);
   }
 
   renderSetupDiagnostics() {
@@ -22658,7 +22738,7 @@ class AuraDomu extends HTMLElement {
       <input type="search" class="search setup-search" aria-label="${escapeHTML(T('Szukaj w diagnozie…'))}" placeholder="${escapeHTML(T('Szukaj w diagnozie…'))}">
       <div id="setup-diagnostic-results" class="setup-diagnostic-results"></div>
       <div class="device-actions">${admin ? `<button class="mini" data-act="ha-nav" data-to="/config/areas/dashboard">${escapeHTML(T('Obszary w Home Assistant'))}</button>` : ''}
-        <button class="mini" data-act="setup-settings" data-val="devices">${escapeHTML(T('Urządzenia'))}</button></div>`);
+        <button class="mini" data-act="setup-settings" data-val="devices">${escapeHTML(T('Urządzenia'))}</button>${admin && this.uiPrefs().setup_help === false ? `<button class="mini" data-act="ui-flag" data-key="setup_help" data-val="true">${escapeHTML(T('Pokaż pomoc „Dokończ ustawianie”'))}</button>` : ''}</div>`);
     const settingsHTML = `<div class="cards settings-layout">
       ${section('appearance','Wygląd','sun',appearance,state('appearance'))}
       ${section('home','Dom','home',homeSec,state('home'))}
@@ -22684,6 +22764,7 @@ class AuraDomu extends HTMLElement {
       if (box) box.value = this.devQuery || '';
       if (setup) setup.value = this.setupQuery || '';
     }
+    this.renderSetupHelp();
     this.renderDevList();
     this.applySettingsSearch();
     if (scrollBoxes) this.restoreScrollPositions(scrollBoxes);
@@ -22732,6 +22813,8 @@ class AuraDomu extends HTMLElement {
     };
     const hit = el => { const t = text(el); return words.every(w=>t.includes(w)); };
     layout.classList.toggle('searching',on);
+    const help = this.$('#setup-help');
+    if (help) help.hidden = on;
     let found = 0;
     for (const sec of layout.querySelectorAll('[data-settings-section]')) {
       const secHit = on && hit(sec.querySelector('.settings-sec-head'));
@@ -24309,7 +24392,13 @@ class AuraDomu extends HTMLElement {
     if (act === 'orb-assist-view' && ['orb','ha'].includes(button.dataset.val)) { const v = button.dataset.val; this.setPrefs(q=>{ if (v === 'orb') delete q.ui.orb_assist_view; else q.ui.orb_assist_view = v; }); return; }
     if (act === 'orb-assist' && typeof button.dataset.val === 'string') { const v = button.dataset.val; this.setPrefs(q=>{ if (v === 'off') delete q.ui.orb_assist; else q.ui.orb_assist = v.slice(0,120); }); return; }
     if (act === 'home-rooms' && String(!this.tabCustom('home').hide.includes('home:rooms')) !== button.dataset.val) this.editTabTile('home',button.dataset.val === 'true' ? 'show' : 'hide','home:rooms');
-    if (act === 'ui-flag' && ['kids_on','persons_address','persons_map','bins_tab','heating_tab','bins_in_events','bins_on_top','pets_hidden','pollen_web','home_weather','home_weather_details','shopping_hide_done','tasks_hide_done','lights_window'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
+    if (act === 'setup-help-open') { this.setupHelpOpen = !this.setupHelpOpen; if (!this.setupHelpOpen) { this.setupPlaced = null; this.setupHelpAll = false; } this.renderSetupHelp(); }
+    if (act === 'setup-help-all') { this.setupHelpAll = true; this.renderSetupHelp(); }
+    if (act === 'ui-flag' && ['kids_on','setup_help','persons_address','persons_map','bins_tab','heating_tab','bins_in_events','bins_on_top','pets_hidden','pollen_web','home_weather','home_weather_details','shopping_hide_done','tasks_hide_done','lights_window'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
+    if (act === 'ui-flag' && button.dataset.key === 'setup_help') {
+      this.renderSetupHelp();
+      if (button.dataset.val === 'true') { const sum = this.$('#setup-help .setup-sum'); sum?.scrollIntoView({block:'center'}); sum?.focus({preventScroll:true}); }
+    }
     if ((act === 'ui-move' || act === 'ui-del') && button.dataset.key === 'home_rooms') {
       const list = [...this.homeRoomPrefs()], i = list.indexOf(button.dataset.val), j = i + Number(button.dataset.dir || 0);
       if (i < 0) return;

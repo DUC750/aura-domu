@@ -15,6 +15,16 @@ const AURA_CSS = `
 .settings-shortcut svg{width:18px;height:18px}
 .settings-shortcut[aria-current=page]{background:var(--concave);box-shadow:var(--sunken-sm);color:var(--accent)}
 /* Suche in den Einstellungen: filtert Kacheln und Zeilen nach Stichwort */
+.setup-help{margin:0 0 16px}#setup-help[hidden]{display:none}
+.setup-sum{display:grid;grid-template-columns:42px minmax(0,1fr) 20px;gap:12px;align-items:center;width:100%;min-height:62px;padding:10px 14px 10px 12px;border-radius:18px;box-shadow:var(--sunken-sm);color:var(--ink);text-align:left}
+.setup-sum b,.setup-sum small{display:block}.setup-sum b{font-size:15px;font-weight:600}.setup-sum small{margin-top:2px;color:var(--muted);font-size:12.5px;line-height:1.35}
+.setup-sum svg{width:20px;height:20px;color:var(--muted);transition:transform .25s}.setup-sum[aria-expanded=true] svg{transform:rotate(180deg)}
+.setup-count{display:grid;place-items:center;min-width:42px;height:42px;border-radius:21px;background:var(--convex);box-shadow:var(--raised-xs);color:var(--accent);font-style:normal;font-size:16px;font-weight:600}
+.setup-place{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));width:100%;max-width:none;gap:9px 14px;margin:0;padding:0;list-style:none}
+.setup-place li{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,auto);gap:10px;align-items:center;min-height:56px;padding:6px 8px 6px 14px;border-radius:16px;box-shadow:var(--sunken-sm)}
+.setup-place b{font-size:14px;font-weight:500;overflow-wrap:anywhere}.setup-place .mini{min-height:44px;max-width:170px;color:var(--accent);text-align:left}.setup-place .mini.done{color:var(--muted)}
+.setup-ico{display:grid;color:var(--accent)}.setup-ico svg{width:20px;height:20px}
+@media(max-width:360px){.setup-place li{grid-template-columns:24px minmax(0,1fr);padding:12px 12px 12px 14px}.setup-place .mini{grid-column:2;justify-self:start;max-width:100%}}
 .settings-search{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;max-width:520px}
 .settings-search label{position:relative;display:block;flex:1 1 200px;min-width:0}
 .settings-search [data-act="settings-fold-all"][hidden]{display:none}
@@ -2475,6 +2485,10 @@ const EN = {
   'Wyniki na podstawie danych widocznych dla tego konta.':'Results use the data visible to this account.',
   'Szukaj w diagnozie…':'Search diagnostics…',
   'Obszary w Home Assistant':'Areas in Home Assistant',
+  'Dokończ ustawianie':'Finish setting up','Urządzenia bez pokoju':'Devices without a room','Nie widać ich w pokojach. Wybierz im miejsce.':'They are not shown in the rooms. Choose a place for them.',
+  'Wybierz pokój, a urządzenie od razu się w nim pojawi. Niepotrzebne możesz ukryć.':'Choose a room and the device appears there right away. You can hide the ones you do not need.',
+  'Najpierw dodaj pokoje w Home Assistancie. Tam nazywają się obszary.':'Add rooms in Home Assistant first. They are called areas there.',
+  'Gotowe. Wszystkie urządzenia mają swoje miejsce.':'Done. Every device has its place.','Ukryj tę pomoc':'Hide this help','Pokaż pomoc „Dokończ ustawianie”':'Show the “Finish setting up” help',
   'Pokoje bez wykrytych encji':'Rooms without discovered entities',
   'Przypisz do pokoju obsługiwaną i widoczną encję.':'Assign a supported, visible entity to the room.',
   'Encje bez pokoju':'Entities without a room',
@@ -2874,7 +2888,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-e1b204aa1397f4d8.json","checksum":"e1b204aa1397f4d835860882a60207c1d81c795961b098451a289568bb8eca16"},{"code":"cs","name":"Čeština","filename":"language-cs-5ba567403d135669.json","checksum":"5ba567403d1356692a4fb2be14b3ba241eff553ff5394c40261471ee00661c47"},{"code":"da","name":"Dansk","filename":"language-da-c7f5a1d9f689d27e.json","checksum":"c7f5a1d9f689d27e9b323bf583c14520a03fc9cdfffc2748c8586b8291418ba1"},{"code":"de","name":"Deutsch","filename":"language-de-c883b1cc813aaf77.json","checksum":"c883b1cc813aaf77d07d18defcd8b0f28e31291d8709f4a84eb6ecd7e9705677"},{"code":"el","name":"Ελληνικά","filename":"language-el-ba5569d84233309a.json","checksum":"ba5569d84233309ad2a9bfe85ad8385091b0b42d3a4b6fcc2c0525449e6e3cf8"},{"code":"es","name":"Español","filename":"language-es-3abf33fd536b6d9f.json","checksum":"3abf33fd536b6d9f8a00adc5a080f206fd283344d2a7df98fbbb8f8e05293d57"},{"code":"fr","name":"Français","filename":"language-fr-90b258e11a5a4d13.json","checksum":"90b258e11a5a4d1331da9a1dd86e877e5ab0badce8d23a462a0d6703986cdff0"},{"code":"hu","name":"Magyar","filename":"language-hu-1332958108bc0ddf.json","checksum":"1332958108bc0ddfa9a63ca93f00c6591f423d8e1a3270ad815a16e44014991c"},{"code":"it","name":"Italiano","filename":"language-it-1b8362323a94b33f.json","checksum":"1b8362323a94b33f99e14e991376f668a05efa3cff114bae1b94364627f27b11"},{"code":"nl","name":"Nederlands","filename":"language-nl-69be4edd002aea3e.json","checksum":"69be4edd002aea3e9079b5c1fd054adce00590a2a7149b52d22bd6442c7a6d20"},{"code":"pt","name":"Português","filename":"language-pt-a13423cca5019cd1.json","checksum":"a13423cca5019cd146a9e590b091618c32665ae1d14ab8cacb3e1bae12cc2f67"},{"code":"ro","name":"Română","filename":"language-ro-176bea70adcdcbce.json","checksum":"176bea70adcdcbce7b19d721b4bd84d0ede6d584661b53e722ddc37bbc7bc747"},{"code":"ru","name":"Русский","filename":"language-ru-6c6ac43f30e314c2.json","checksum":"6c6ac43f30e314c28cb2574da33133ad107e8881bd0d8a28fa603fe2d9eb5c77"},{"code":"sk","name":"Slovenčina","filename":"language-sk-fef95ed2484d6ecb.json","checksum":"fef95ed2484d6ecb00763dd49a63192a17b292f91e78224ec9ea0ba958361dd4"},{"code":"sv","name":"Svenska","filename":"language-sv-27bd9af5c7b81dfe.json","checksum":"27bd9af5c7b81dfe087975c13fb243fdf026278632f01184be974f4254cb8457"},{"code":"th","name":"ไทย","filename":"language-th-e49e898de119019d.json","checksum":"e49e898de119019d84524d8f7903bfb6876b272aaaf8aa1bc6277a9005661be2"},{"code":"uk","name":"Українська","filename":"language-uk-65415205d55fb4fd.json","checksum":"65415205d55fb4fd0fe741ad4222d3dc357e24a0b2a4495766e7c703b10d1842"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-2ba70ca881542b0c.json","checksum":"2ba70ca881542b0cbb7b362eb0d30e89fc115041ebb989b06ec1defea3c18319"},{"code":"cs","name":"Čeština","filename":"language-cs-67cbae70e064aee8.json","checksum":"67cbae70e064aee8874504ade9f534b09809ec8759e18759483eb2d63a41a087"},{"code":"da","name":"Dansk","filename":"language-da-1ec51c47102ebb66.json","checksum":"1ec51c47102ebb665965cd898eb6a00b119f90c8ac7e3d3efd746e788539476d"},{"code":"de","name":"Deutsch","filename":"language-de-4d85f4c64ddc9020.json","checksum":"4d85f4c64ddc90207098047cef37f777d8d8db8fb254126932d10e13e8a6b1a6"},{"code":"el","name":"Ελληνικά","filename":"language-el-d3839b13e03648b5.json","checksum":"d3839b13e03648b5e1f027ddf35cdb77a50ddbb4399bfb72fd0ac42a43d99e24"},{"code":"es","name":"Español","filename":"language-es-ea1b98452214fb66.json","checksum":"ea1b98452214fb663fa6c1aa5dd180fe4aec9572ac92385562fc07fe3a232b9e"},{"code":"fr","name":"Français","filename":"language-fr-5a2d84f1a162ad43.json","checksum":"5a2d84f1a162ad435979d9324a230b2db3144ee9cc7273f334ef72ce1760252e"},{"code":"hu","name":"Magyar","filename":"language-hu-c70b56c2f658d550.json","checksum":"c70b56c2f658d5504eff9a73d7b40409cf20e6582719e540abfb3546f5dfc9d8"},{"code":"it","name":"Italiano","filename":"language-it-421842dfd9ca9e7b.json","checksum":"421842dfd9ca9e7b5712d8e6533d444ff6fe00a31c4eb219e040f3e38fd9ed39"},{"code":"nl","name":"Nederlands","filename":"language-nl-9bc5d85dcc917596.json","checksum":"9bc5d85dcc917596202a928fc041e6183105f31083e894f722c2a29e45044f14"},{"code":"pt","name":"Português","filename":"language-pt-0404b7d0a3dcb95a.json","checksum":"0404b7d0a3dcb95a4803a667997acf1882f4ad2a6203792afcf1b87bd34d5aae"},{"code":"ro","name":"Română","filename":"language-ro-2a4d69c3d30efc42.json","checksum":"2a4d69c3d30efc42a333fcc2d74a65952f22b39af98aaf126a24b8484675698a"},{"code":"ru","name":"Русский","filename":"language-ru-00d4a2299c41abd3.json","checksum":"00d4a2299c41abd3a6ad24ddcb1ed65dd8976b55125ac091537d723c0860fad2"},{"code":"sk","name":"Slovenčina","filename":"language-sk-20e4244ea073682d.json","checksum":"20e4244ea073682d0c2cc7bfd7a8db54880081a29f5dcb7f869317c2f5ae56e7"},{"code":"sv","name":"Svenska","filename":"language-sv-4e1bc6a5cc35872a.json","checksum":"4e1bc6a5cc35872a37f8dd67cec580673c9e9d7460026b8b31228aa2bf9d18e1"},{"code":"th","name":"ไทย","filename":"language-th-a19623680aeaf1c9.json","checksum":"a19623680aeaf1c977cb7c582ad9a5802315e0f5ae61e66a9a6fc649ed696d0f"},{"code":"uk","name":"Українська","filename":"language-uk-1c70d8e2f8fb0f40.json","checksum":"1c70d8e2f8fb0f409388ffe3fc4fab3ba05b4dbd02f964cc4b1ad97b5895cb91"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3772,7 +3786,7 @@ const PREF_CLEAN = {
     : id === 'cal_hide' ? (typeof v === 'string' && v.length <= 200 ? v : undefined)
     : id === 'cal_add' ? (typeof v === 'string' && /^calendar\.[a-z0-9_]+$/.test(v) ? v : undefined)
     : id === 'kids_hide' ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && x && x.length <= 64) ? [...new Set(v)] : undefined)
-    : ['kids_on','bins_in_events','bins_on_top','home_weather','room_presence','room_presence_motion','room_scenes'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
+    : ['kids_on','setup_help','bins_in_events','bins_on_top','home_weather','room_presence','room_presence_motion','room_scenes'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
     : id === 'servers' ? cleanServers(v)
     : id === 'ventilation' ? cleanHrvUnits(v)
     : id === 'ma_user' ? (maUserOk(v) ? v : undefined)
@@ -7838,7 +7852,7 @@ class AuraDomu extends HTMLElement {
       <section id="f1" class="inner" hidden data-hero-size="${this.pageHeroSize('f1')}">${this.pageHeroHeading('f1','Formuła 1')}<div class="heat-top" id="f1-pills"></div><div id="f1-body"></div></section>
       <section id="football" class="inner" hidden data-hero-size="${this.pageHeroSize('football')}">${this.pageHeroHeading('football','Piłka nożna')}<div class="heat-top" id="football-pills"></div><div id="football-body"></div></section>
       ${OWN_TABS.map(k=>`<section id="${k}" class="inner own-tab" hidden data-hero-size="${this.pageHeroSize(k)}">${this.pageHeroHeading(k,'Własna zakładka')}<div id="${k}-hero"></div><div id="${k}-body"></div></section>`).join('')}
-      <section id="settings" class="inner" hidden data-hero-size="${this.pageHeroSize('settings')}">${this.pageHeroHeading('settings','Ustawienia')}${pageScene('settings')}<div id="settings-hero-tools"></div><div class="settings-search" role="search"><label>${icon('search')}<input class="ed-input set-search" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="${escapeHTML(T('Szukaj w ustawieniach…'))}" aria-label="${escapeHTML(T('Szukaj w ustawieniach…'))}"></label><button type="button" class="mini" data-act="settings-fold-all" aria-controls="settings-body">${T('Rozwiń wszystko')}</button><p class="note-line set-empty" aria-live="polite" hidden><span>${T('Nie ma takiego ustawienia.')}</span><button class="mini" data-act="set-search-devices">${icon('device')}${T('Szukaj wśród urządzeń')}</button></p></div><div id="settings-body"></div></section>
+      <section id="settings" class="inner" hidden data-hero-size="${this.pageHeroSize('settings')}">${this.pageHeroHeading('settings','Ustawienia')}${pageScene('settings')}<div id="settings-hero-tools"></div><div id="setup-help"></div><div class="settings-search" role="search"><label>${icon('search')}<input class="ed-input set-search" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="${escapeHTML(T('Szukaj w ustawieniach…'))}" aria-label="${escapeHTML(T('Szukaj w ustawieniach…'))}"></label><button type="button" class="mini" data-act="settings-fold-all" aria-controls="settings-body">${T('Rozwiń wszystko')}</button><p class="note-line set-empty" aria-live="polite" hidden><span>${T('Nie ma takiego ustawienia.')}</span><button class="mini" data-act="set-search-devices">${icon('device')}${T('Szukaj wśród urządzeń')}</button></p></div><div id="settings-body"></div></section>
       <div id="draft-slot"></div><div class="nav-scrim" hidden></div><section class="voice-pop" aria-label="${T('Asystent głosowy')}" hidden><button class="round pop-x" data-act="voice-stop" aria-label="${escapeHTML(T('Zamknij'))}" title="${escapeHTML(T('Zamknij'))}">${icon('cross')}</button><div class="pop-head"><span class="pop-ico vp-ico">${icon('mic')}</span><div><h2>${T('Asystent głosowy')}</h2><p class="ed-sub vp-phase"></p></div></div><p class="vp-heard" hidden></p><div class="pop-state vp-reply" aria-live="polite"></div></section><div class="toast" role="status" hidden></div><dialog class="aura-dialog" aria-label="Aura"></dialog><dialog class="pick-dialog" aria-labelledby="pick-title"></dialog><dialog class="ring-dialog"></dialog><dialog class="demo-dialog"><h2></h2><p></p><form method="dialog"><button class="quiet">${T('Zamknij')}</button></form></dialog>
     </main><div class="saver" hidden></div>`;
     this.root = this.shadowRoot.querySelector('main');
@@ -8564,6 +8578,7 @@ class AuraDomu extends HTMLElement {
         ? this.specialPickerOptions(ed.kind,id,ed.draft) : null;
     }
     if (kind === 'virtual-device') return this.virtualPickOptions(id);
+    if (kind === 'setup_place') return this.setupPlaceOptions(id);
     if (kind === 'person-device') {
       const p = this.personCards().find(p=>p.row.id === id);
       if (!p?.devicePicker) return null;
@@ -11205,6 +11220,71 @@ class AuraDomu extends HTMLElement {
       check(this.uiPrefs()[key] || this.config?.[key],label,row=>!domain || row.domain === domain,'home');
     }
     return findings;
+  }
+
+  // Devices Aura finds but cannot place: one row per device, so a plug with several entities is chosen once
+  setupUnplaced() {
+    return this.memo('setup-unplaced',()=>{
+      const found = this._hass?.user?.is_admin ? this.setupFindings()?.unassigned || [] : [];
+      const model = this.getModel(), registry = this._hass?.entities || {}, groups = new Map();
+      for (const {id,label} of found) {
+        const device = registry[id]?.device_id, key = device || id;
+        if (groups.has(key)) { groups.get(key).count++; continue; }
+        const dev = this._hass.devices?.[device];
+        const ids = device ? model.rows.filter(r=>registry[r.id]?.device_id === device && r.room === '__unassigned' && this.autoRoomEntity(r,registry)).map(r=>r.id) : [id];
+        groups.set(key,{key,count:1,label,device:dev?.name_by_user || dev?.name || '',glyph:glyphFor[id.split('.')[0]] || 'device',ids});
+      }
+      return [...groups.values()].map(g=>({...g,label:g.count > 1 && g.device || g.label}));
+    });
+  }
+  // rows placed a moment ago stay on the open list with their room, so a wrong choice can be corrected at once
+  setupPlaceRows() {
+    const open = this.setupUnplaced(), keys = new Set(open.map(g=>g.key)), E = this.layoutPrefs('entities');
+    const done = [...(this.setupPlaced?.values() || [])].filter(g=>!keys.has(g.key) && (E[g.ids[0]]?.room != null || E[g.ids[0]]?.hidden));
+    return [...open,...done].sort((a,b)=>collator.compare(a.label,b.label) || collator.compare(a.key,b.key));
+  }
+  setupRoomList() {
+    const m = this.getModel();
+    return [...m.roomsCfg,...(this.auto?.spare || []).filter(r=>!m.roomsCfg.some(x=>String(x.id) === String(r.id)))].sort((a,b)=>collator.compare(String(a.name),String(b.name)));
+  }
+  setupPlaceOptions(key) {
+    const row = this.setupPlaceRows().find(g=>g.key === key);
+    if (!row) return null;
+    const own = this.layoutPrefs('entities')[row.ids[0]] || {}, rooms = this.setupRoomList();
+    const value = own.hidden ? '@hide' : rooms.some(r=>String(r.id) === String(own.room)) ? String(own.room) : '';
+    return {title:row.label,value,back:`#setup-help [data-id="${key.replace(/["\\]/g,'')}"]`,
+      options:[['',T('Wybierz pokój…')],...rooms.map(r=>[String(r.id),String(this.displayText(r.name || r.id))]),['@hide',T('Ukryj w Aura domu')]],
+      apply:val=>{
+        (this.setupPlaced || (this.setupPlaced = new Map())).set(key,row);
+        for (const id of row.ids) this.editEntity(id,o=>{
+          delete o.room; delete o.hidden;
+          if (val === '@hide') o.hidden = true; else if (val) o.room = val;
+        },true);
+      }};
+  }
+  canPlaceDevices() {
+    const draft = this.activeSharedDraft();
+    if (draft?.sections.entities) return true;
+    return !this.sharedArea('entities') && !(draft?.base?.enabled && draft.base.sections.entities);
+  }
+  renderSetupHelp() {
+    if (!this.$('#setup-help')) return;
+    const waiting = this.uiPrefs().setup_help === false || !this._hass?.user?.is_admin || !this.canPlaceDevices() ? [] : this.setupUnplaced();
+    const rows = this.setupHelpOpen && this.uiPrefs().setup_help !== false && this.canPlaceDevices() ? this.setupPlaceRows() : waiting;
+    if (!rows.length) return this.setHTML('#setup-help','');
+    const E = this.layoutPrefs('entities'), rooms = this.setupRoomList(), keys = new Set(waiting.map(g=>g.key));
+    const shown = this.setupHelpAll ? rows : rows.slice(0,8);
+    const line = g=>{
+      const own = E[g.ids[0]] || {}, room = rooms.find(r=>String(r.id) === String(own.room)), done = !keys.has(g.key);
+      const text = done ? `✓ ${own.hidden ? T('Ukryte') : this.displayText(room?.name || own.room)}` : T('Wybierz pokój…');
+      return `<li><i class="setup-ico">${icon(g.glyph)}</i><b>${escapeHTML(g.label)}</b><button class="mini${done ? ' done' : ''}" data-act="pick" data-pick="setup_place" data-id="${escapeHTML(g.key)}" aria-haspopup="dialog" aria-label="${escapeHTML(`${g.label}: ${text}`)}">${escapeHTML(text)}</button></li>`;
+    };
+    const list = !this.setupHelpOpen ? '' : !rooms.length
+      ? `<p class="note-line">${escapeHTML(T('Najpierw dodaj pokoje w Home Assistancie. Tam nazywają się obszary.'))}</p><div class="device-actions"><button class="mini" data-act="ha-nav" data-to="/config/areas/dashboard">${escapeHTML(T('Obszary w Home Assistant'))}</button></div>`
+      : `<p class="note-line" role="status">${escapeHTML(T(waiting.length ? 'Wybierz pokój, a urządzenie od razu się w nim pojawi. Niepotrzebne możesz ukryć.' : 'Gotowe. Wszystkie urządzenia mają swoje miejsce.'))}</p><ul class="setup-place">${shown.map(line).join('')}</ul>${rows.length > shown.length ? `<div class="device-actions"><button class="mini" data-act="setup-help-all">${escapeHTML(T('Pokaż wszystkie ({n})',{n:rows.length}))}</button></div>` : ''}`;
+    this.setHTML('#setup-help',`<article class="tile wide-tile setup-help"><span class="label">${icon('home')}${escapeHTML(T('Dokończ ustawianie'))}</span><div class="card-body">
+      <button class="setup-sum" data-act="setup-help-open" aria-expanded="${Boolean(this.setupHelpOpen)}"><i class="setup-count">${waiting.length ? number.format(waiting.length) : '✓'}</i><span><b>${escapeHTML(T('Urządzenia bez pokoju'))}</b><small>${escapeHTML(T('Nie widać ich w pokojach. Wybierz im miejsce.'))}</small></span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      ${list}<div class="device-actions"><button class="mini" data-act="ui-flag" data-key="setup_help" data-val="false">${escapeHTML(T('Ukryj tę pomoc'))}</button></div></div></article>`);
   }
 
   renderSetupDiagnostics() {
@@ -22659,7 +22739,7 @@ class AuraDomu extends HTMLElement {
       <input type="search" class="search setup-search" aria-label="${escapeHTML(T('Szukaj w diagnozie…'))}" placeholder="${escapeHTML(T('Szukaj w diagnozie…'))}">
       <div id="setup-diagnostic-results" class="setup-diagnostic-results"></div>
       <div class="device-actions">${admin ? `<button class="mini" data-act="ha-nav" data-to="/config/areas/dashboard">${escapeHTML(T('Obszary w Home Assistant'))}</button>` : ''}
-        <button class="mini" data-act="setup-settings" data-val="devices">${escapeHTML(T('Urządzenia'))}</button></div>`);
+        <button class="mini" data-act="setup-settings" data-val="devices">${escapeHTML(T('Urządzenia'))}</button>${admin && this.uiPrefs().setup_help === false ? `<button class="mini" data-act="ui-flag" data-key="setup_help" data-val="true">${escapeHTML(T('Pokaż pomoc „Dokończ ustawianie”'))}</button>` : ''}</div>`);
     const settingsHTML = `<div class="cards settings-layout">
       ${section('appearance','Wygląd','sun',appearance,state('appearance'))}
       ${section('home','Dom','home',homeSec,state('home'))}
@@ -22685,6 +22765,7 @@ class AuraDomu extends HTMLElement {
       if (box) box.value = this.devQuery || '';
       if (setup) setup.value = this.setupQuery || '';
     }
+    this.renderSetupHelp();
     this.renderDevList();
     this.applySettingsSearch();
     if (scrollBoxes) this.restoreScrollPositions(scrollBoxes);
@@ -22733,6 +22814,8 @@ class AuraDomu extends HTMLElement {
     };
     const hit = el => { const t = text(el); return words.every(w=>t.includes(w)); };
     layout.classList.toggle('searching',on);
+    const help = this.$('#setup-help');
+    if (help) help.hidden = on;
     let found = 0;
     for (const sec of layout.querySelectorAll('[data-settings-section]')) {
       const secHit = on && hit(sec.querySelector('.settings-sec-head'));
@@ -24310,7 +24393,13 @@ class AuraDomu extends HTMLElement {
     if (act === 'orb-assist-view' && ['orb','ha'].includes(button.dataset.val)) { const v = button.dataset.val; this.setPrefs(q=>{ if (v === 'orb') delete q.ui.orb_assist_view; else q.ui.orb_assist_view = v; }); return; }
     if (act === 'orb-assist' && typeof button.dataset.val === 'string') { const v = button.dataset.val; this.setPrefs(q=>{ if (v === 'off') delete q.ui.orb_assist; else q.ui.orb_assist = v.slice(0,120); }); return; }
     if (act === 'home-rooms' && String(!this.tabCustom('home').hide.includes('home:rooms')) !== button.dataset.val) this.editTabTile('home',button.dataset.val === 'true' ? 'show' : 'hide','home:rooms');
-    if (act === 'ui-flag' && ['kids_on','persons_address','persons_map','bins_tab','heating_tab','bins_in_events','bins_on_top','pets_hidden','pollen_web','home_weather','home_weather_details','shopping_hide_done','tasks_hide_done','lights_window'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
+    if (act === 'setup-help-open') { this.setupHelpOpen = !this.setupHelpOpen; if (!this.setupHelpOpen) { this.setupPlaced = null; this.setupHelpAll = false; } this.renderSetupHelp(); }
+    if (act === 'setup-help-all') { this.setupHelpAll = true; this.renderSetupHelp(); }
+    if (act === 'ui-flag' && ['kids_on','setup_help','persons_address','persons_map','bins_tab','heating_tab','bins_in_events','bins_on_top','pets_hidden','pollen_web','home_weather','home_weather_details','shopping_hide_done','tasks_hide_done','lights_window'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
+    if (act === 'ui-flag' && button.dataset.key === 'setup_help') {
+      this.renderSetupHelp();
+      if (button.dataset.val === 'true') { const sum = this.$('#setup-help .setup-sum'); sum?.scrollIntoView({block:'center'}); sum?.focus({preventScroll:true}); }
+    }
     if ((act === 'ui-move' || act === 'ui-del') && button.dataset.key === 'home_rooms') {
       const list = [...this.homeRoomPrefs()], i = list.indexOf(button.dataset.val), j = i + Number(button.dataset.dir || 0);
       if (i < 0) return;
