@@ -706,12 +706,18 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .mp-library-tools:empty{display:none}
 .mp-library-tools .mini{min-height:44px;max-width:100%;white-space:normal;text-align:start}
 .mp-library-tools input{flex:1;min-width:0;min-height:44px;border:1px solid var(--edge);border-radius:12px;padding:8px 12px;background:var(--low);color:var(--ink);font:inherit;font-size:16px}
-.mp-library-tools [type=submit]{width:44px;justify-content:center;padding:0}
-.mp-library-tools [type=submit] svg{width:18px;height:18px}
+.mp-library-tools :is([type=submit],.mp-library-icon){width:44px;justify-content:center;padding:0}
+.mp-library-tools :is([type=submit],.mp-library-icon) svg{width:18px;height:18px}
 .mp-library-entry{margin-bottom:14px}
 .mp-library ul{padding:0;margin:8px 0;list-style:none}
+.mp-library-group{margin:18px 0 0;font-size:15px;font-weight:600}
 .mp-library-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--edge)}
 .mp-library-item > span{min-width:0;flex:1 1 11rem}
+.mp-library-art{display:grid;place-items:center;flex:none;width:48px;height:48px;overflow:hidden;border-radius:10px;background:var(--concave);color:var(--muted)}
+.mp-library-art img{width:100%;height:100%;object-fit:cover}
+.mp-library-art svg{width:22px;height:22px}
+.mp-library-art[data-size="small"]{width:32px;height:32px;border-radius:8px}.mp-library-art[data-size="small"] svg{width:16px;height:16px}
+.mp-library-art[data-size="large"]{width:96px;height:96px;border-radius:14px}.mp-library-art[data-size="large"] svg{width:36px;height:36px}
 .mp-library-item small{display:block;color:var(--accent)}
 .mp-library-item[aria-current=true]{font-weight:600}
 .mp-group{margin-top:16px}
@@ -721,15 +727,15 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .mp-remote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:19rem;margin:12px auto 0}
 .mp-remote button[data-val=input]{grid-column:1 / -1}
 .media-player[data-tv] .mp-panel{grid-template-columns:minmax(0,1fr);gap:10px}
-.media-player[data-tv] .mp-panel:has(.mp-art){grid-template-columns:64px minmax(0,1fr)}
-.media-player[data-tv] .mp-art{width:64px;margin:0}
+.media-player[data-tv] .mp-panel:has(.mp-art){grid-template-columns:var(--cover-tv,64px) minmax(0,1fr)}
+.media-player[data-tv] .mp-art{width:var(--cover-tv,64px);margin:0}
 .media-player[data-tv] .mp-info{text-align:start}
 .media-player[data-tv] .mp-keys{justify-content:flex-start;margin-top:8px}
 .media-player[data-tv] .mp-keys .mp-main{width:44px;height:44px}
 .media-player[data-tv] .mp-rail{margin-top:5px}
 .mp-remote button{min-height:44px;white-space:normal;justify-content:center;text-align:center;overflow-wrap:anywhere}
 .media-player[data-tv] .mp-remote{margin:0 auto 14px}
-.media-player[data-tv][data-compact] .mp-panel:has(.mp-art){grid-template-columns:52px minmax(0,1fr);gap:12px}
+.media-player[data-tv][data-compact] .mp-panel:has(.mp-art){grid-template-columns:var(--cover-compact,52px) minmax(0,1fr);gap:12px}
 .mp-remote [data-val=up]{grid-column:2;grid-row:1}
 .mp-remote [data-val=back],.mp-remote [data-val=home],.mp-remote [data-val=menu]{grid-row:4}
 .mp-remote [data-val=input]{grid-row:5}
@@ -738,7 +744,9 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .mp-remote [data-val=right]{grid-column:3;grid-row:2}
 .mp-remote [data-val=down]{grid-column:2;grid-row:3}
 .mp-choice button{width:100%;min-width:0;min-height:44px;padding:6px;border:1px solid var(--edge);border-radius:12px;background:var(--low);color:var(--ink);font:inherit}
-.mp-panel{display:grid;grid-template-columns:42% minmax(0,1fr);gap:28px;align-items:center}
+.mp-panel[data-cover=small]{--cover:26%;--cover-phone:min(30vw,15dvh,120px);--cover-compact:40px;--cover-tv:48px}
+.mp-panel[data-cover=large]{--cover:50%;--cover-phone:min(80vw,38dvh,330px);--cover-compact:80px;--cover-tv:104px}
+.mp-panel{display:grid;grid-template-columns:var(--cover,42%) minmax(0,1fr);gap:28px;align-items:center}
 .mp-art{aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:20px;background:var(--concave);box-shadow:var(--raised-sm);color:var(--muted)}
 .mp-art svg{width:34%}
 .mp-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -767,20 +775,21 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .media-player [aria-pressed=true]{color:var(--accent);background:var(--concave);box-shadow:var(--sunken-sm),0 0 0 1px var(--accent)}
 .media-player [data-one]::after{content:'1';position:absolute;right:-3px;bottom:-3px;font-size:11px;line-height:16px;width:16px;border-radius:50%;background:var(--ink);color:var(--base)}
 .media-player[data-compact]{width:min(440px,93vw);padding:18px}
-.media-player[data-compact]:not([data-tv]) .mp-panel{grid-template-columns:52px minmax(0,1fr);gap:16px}
-.media-player[data-compact] .mp-art{width:52px;border-radius:16px}
+.media-player[data-compact]:not([data-tv]) .mp-panel{grid-template-columns:var(--cover-compact,52px) minmax(0,1fr);gap:16px}
+.media-player[data-compact] .mp-art{width:var(--cover-compact,52px);border-radius:16px}
 .media-player[data-compact] .mp-info{text-align:start}
 .media-player[data-compact] h2{font-size:20px}
 @media(max-width:640px){
   .media-player{padding:18px;width:min(94vw,420px)}
   .mp-panel{grid-template-columns:100%;gap:16px}
-  .mp-art{width:min(54vw,26dvh,225px);margin:auto}
+  .mp-art{width:var(--cover-phone,min(54vw,26dvh,225px));margin:auto}
   .mp-info{text-align:center}
   .mp-info h2{font-size:22px}
   .mp-keys{gap:6px}
   .mp-keys .round{width:38px;height:38px}
   .mp-keys .mp-main{width:50px;height:50px}
 }
+.media-player .mp-panel.mp-panel[data-cover=hidden]{grid-template-columns:minmax(0,1fr)}
 .media-card{display:grid;gap:10px;min-width:0;padding:14px 14px 12px;border-radius:22px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-sm)}
 .media-card[data-playing=true]{background:linear-gradient(90deg,var(--wash),transparent 70%),var(--convex)}
 .media-card[data-playing=true] .entity-icon{color:var(--accent)}
@@ -2194,7 +2203,7 @@ const glyphs = {
   plug:'M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4',
   tv:'M3 6h18v12H3z M8 21h8 M12 18v3', speaker:'M7 3h10v18H7z M12 15.5a2.5 2.5 0 1 0 0 .1 M12 7.5h.01', soundbar:'M2 10h20v5H2z M6 12.5h.01 M10 12.5h.01 M14 12.5h.01 M18 12.5h.01 M5 17h2 M17 17h2',
   radio:'M4 9h16v11H4z M8 9l9-5 M8 14.5a2 2 0 1 0 0 .1 M14 13h3 M14 16h3', receiver:'M3 8h18v9H3z M7.5 12.5a2 2 0 1 0 0 .1 M12 11h6 M12 14h4 M5 17v2 M19 17v2', mediaOther:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M10 9v6l5-3z',
-  play:'M8 5.5v13l11-6.5z', pause:'M8 5h3v14H8z M13 5h3v14h-3z', stop:'M7 7h10v10H7z', prev:'M7 5v14 M18 6l-9 6 9 6z', next:'M17 5v14 M6 6l9 6-9 6z', minus:'M6 12h12', plus:'M6 12h12 M12 6v12',
+  play:'M8 5.5v13l11-6.5z', pause:'M8 5h3v14H8z M13 5h3v14h-3z', stop:'M7 7h10v10H7z', prev:'M7 5v14 M18 6l-9 6 9 6z', next:'M17 5v14 M6 6l9 6-9 6z', playnext:'M4 6h16 M4 12h7 M4 18h7 M15 11v8l6-4z', minus:'M6 12h12', plus:'M6 12h12 M12 6v12',
   pin:'M9 3h6l-1 6 3 3v2H7v-2l3-3z M12 14v7', pen:'M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z M14 6.5l3.5 3.5', eye:'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z M12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
   tune:'M4 7h9 M17 7h3 M15 5v4 M4 12h3 M11 12h9 M9 10v4 M4 17h11 M19 17h1 M17 15v4', pylon:'M12 3 7.5 21 M12 3l4.5 18 M9 8h6 M6 6h12 M8.4 13h7.2 M8.4 13l8.1 8 M15.6 13l-8.1 8',
   chevUp:'M6 14l6-6 6 6', chevDown:'M6 10l6 6 6-6', downEnd:'M6 7l6 6 6-6 M6 18h12', square:'M7.5 7.5h9v9h-9z', cross:'M7 7l10 10 M17 7 7 17',
@@ -2692,6 +2701,7 @@ const EN = {
   'Magazyn: plus to rozładowanie. Sieć: plus to pobór. Gdy czujnik liczy odwrotnie, stuknij ⇅.':'Battery: plus means discharging. Grid: plus means power from the grid. If a sensor counts the other way, tap ⇅.',
   'Kolejność pokoi':'Room order',
   'Ustaw kolejność pokoi na każdym piętrze. Zapis: Twoje konto HA.':'Set the order of rooms on each floor. Saved to your HA account.',
+  'Okładki multimediów':'Media covers',
   'Konto Music Assistant':'Music Assistant account','Ulubione w bibliotece multimediów pokażą listę tego konta. Wpisz nazwę użytkownika z Music Assistant, może być inna niż w Home Assistant. Bez wyboru lista jest taka jak dotąd. Zapis: Twoje konto HA.':'Favourites in the media library will show the list of this account. Enter the username from Music Assistant, it can differ from the one in Home Assistant. Without a choice the list stays as before. Saved to your HA account.','Sprawdzam konto…':'Checking the account…','Ulubione pokazują teraz konto „{name}”.':'Favourites now show the account “{name}”.','Music Assistant nie zna konta „{name}”. Sprawdź nazwę: {path}.':'Music Assistant does not know the account “{name}”. Check the name: {path}.','Nie udało się sprawdzić konta. Sprawdź nazwę i czy Music Assistant działa.':'Could not check the account. Check the name and whether Music Assistant is running.',
   'Obrazek auta':'Car picture','Obrazek na karcie auta na zakładce Energia. Wgraj plik do folderu www w Home Assistant i wpisz jego ścieżkę. Najlepiej auto z boku na przezroczystym tle. Zapis: Twoje konto HA.':'The picture on the car card on the Energy tab. Put the file in the www folder of Home Assistant and enter its path. A side view of the car on a transparent background works best. Saved to your HA account.','Nie znaleziono obrazka. Sprawdź ścieżkę i nazwę pliku.':'Picture not found. Check the path and the file name.',
   'Obrazek na górze':'Picture at the top','Własny obrazek w ciemnym motywie':'Own picture in the dark theme','Wtopiony w tło':'Blended in','Dopasowanie obrazka':'Picture fit','Cały obrazek':'Whole picture','Wypełnij nagłówek':'Fill the header','Bez zmian':'As it is',
@@ -2861,7 +2871,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-d205810bd69883c6.json","checksum":"d205810bd69883c6be42ab634134691470402f38f6c563fb7b1bc58261d3a769"},{"code":"cs","name":"Čeština","filename":"language-cs-c7239c8392f99b20.json","checksum":"c7239c8392f99b207a321ec0ccdbc7db274b382c96301af71f860be7d5423b40"},{"code":"da","name":"Dansk","filename":"language-da-cb5d7355dadf9bb3.json","checksum":"cb5d7355dadf9bb30016688a04d0e4f0a765267e383b900d85eb65b590404149"},{"code":"de","name":"Deutsch","filename":"language-de-0de9e9a2b04060d0.json","checksum":"0de9e9a2b04060d0f3e04f8bf043b62419b314a1f12ec072b750a77b0381fafa"},{"code":"el","name":"Ελληνικά","filename":"language-el-218dcf69ff3e01ef.json","checksum":"218dcf69ff3e01ef855e5ab27b2f9d71434df93eee1fad61ccff17a169387555"},{"code":"es","name":"Español","filename":"language-es-3fc44158cc3e9442.json","checksum":"3fc44158cc3e9442eaeae6cce844b54c59bed66213a47c2ac181de3bfbdcb368"},{"code":"fr","name":"Français","filename":"language-fr-813a0fa37c130328.json","checksum":"813a0fa37c130328817a04c9054054b56c4d1011cdc14b26bb9784b001007200"},{"code":"hu","name":"Magyar","filename":"language-hu-136daa86d1480b23.json","checksum":"136daa86d1480b232febdc7783f07137edff9a94d94454a102f6b00f059f5f82"},{"code":"it","name":"Italiano","filename":"language-it-42f42d8989f5ad03.json","checksum":"42f42d8989f5ad03b05551d6fef5339d6da7605513e827e0098c9cf8966cf39b"},{"code":"nl","name":"Nederlands","filename":"language-nl-2c482210baa70a3c.json","checksum":"2c482210baa70a3c285f5f39c865ff3482ef5e751ddaf9317cdcef642dc7a1a6"},{"code":"pt","name":"Português","filename":"language-pt-95142a47efed6323.json","checksum":"95142a47efed63231343243cbcb4858b37c9d854b671144edfd2462a35364d86"},{"code":"ro","name":"Română","filename":"language-ro-305f5984e86cbc41.json","checksum":"305f5984e86cbc41d7120418d42709b0a8383a7f9b60a1ecd0d5d3bfed5a0f57"},{"code":"ru","name":"Русский","filename":"language-ru-c7897eb1001bb016.json","checksum":"c7897eb1001bb016de8a8d4a694952af646d28c0e76aee4dfa02acd7355bb540"},{"code":"sk","name":"Slovenčina","filename":"language-sk-c4cc66dfe65d2eb7.json","checksum":"c4cc66dfe65d2eb7d5c5ba3036e8b6b023eed50f81a2248297c2741727a3bf89"},{"code":"sv","name":"Svenska","filename":"language-sv-589404ac43fd49d0.json","checksum":"589404ac43fd49d01f0b8b295bf27408d65761855a21d8a98bfc808e3bff9a46"},{"code":"th","name":"ไทย","filename":"language-th-5dd88c57b49b482a.json","checksum":"5dd88c57b49b482ae52041a237b34fe48157d36f77d183c6d879057faac3812f"},{"code":"uk","name":"Українська","filename":"language-uk-da06de49fd8a0e4c.json","checksum":"da06de49fd8a0e4c62fc68a3f0b9c5b7f7c61c879a7e0a56d429513bbcf3a40d"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-97b7f5793e51f47c.json","checksum":"97b7f5793e51f47ccc18b74a00c7f245aec6dfb12bf99c7d2b93267b2bb5b2ed"},{"code":"cs","name":"Čeština","filename":"language-cs-cc459b56b76c5d17.json","checksum":"cc459b56b76c5d176ec86c81a12ab6a3ab63cea0d83f3ae5f8f88e532e60c2fe"},{"code":"da","name":"Dansk","filename":"language-da-2583cde3a1527b29.json","checksum":"2583cde3a1527b2995382d8ee717d603456242d4846a2c83ab3f6ff7367a866c"},{"code":"de","name":"Deutsch","filename":"language-de-a883b0fd9c128ef8.json","checksum":"a883b0fd9c128ef80362252a8e7ded8034602764913679bcbaa1787ccaa291df"},{"code":"el","name":"Ελληνικά","filename":"language-el-2cca2e36acb0ae0d.json","checksum":"2cca2e36acb0ae0dfca6780a6b3ab82d296c3046bff6b1b9cf44919f7ac6ef07"},{"code":"es","name":"Español","filename":"language-es-498760fde6a3afe0.json","checksum":"498760fde6a3afe0416a1bef7fa29afb731f31fe8d1886689c0b8a211db4a0a3"},{"code":"fr","name":"Français","filename":"language-fr-2d631cb302a7f6a7.json","checksum":"2d631cb302a7f6a7bd2aa7d9901d6d5b668d3b91f199936a3fa19daa13ebd802"},{"code":"hu","name":"Magyar","filename":"language-hu-960ee1f1030e9506.json","checksum":"960ee1f1030e9506549770d41b2b9d671f78ce7d0461f7937fb79c799245bcbb"},{"code":"it","name":"Italiano","filename":"language-it-207dfecac3c9b779.json","checksum":"207dfecac3c9b77946692ee38cd8857e1c39395bf1ac6e44a74c1fa01bbd4586"},{"code":"nl","name":"Nederlands","filename":"language-nl-e83303c66f1b9cb9.json","checksum":"e83303c66f1b9cb9a090fa7cf2ca774f528db18dfbb66d08430c29f66847dc20"},{"code":"pt","name":"Português","filename":"language-pt-067cbff2d3903c0f.json","checksum":"067cbff2d3903c0f4327c655ed577aa835604c65d17220639804d89de359e45e"},{"code":"ro","name":"Română","filename":"language-ro-8c157e60ccd1bf3a.json","checksum":"8c157e60ccd1bf3aa401e38402717a779b2488e95189810c766f1c0210f346c7"},{"code":"ru","name":"Русский","filename":"language-ru-671d9641124e8900.json","checksum":"671d9641124e8900697315b99b07ddd3ee40a7cb8f75efe428d923876cf1e16a"},{"code":"sk","name":"Slovenčina","filename":"language-sk-847654e334427c3e.json","checksum":"847654e334427c3e944674bf436031c323a756a58a6c29fb632436ebfba59e0c"},{"code":"sv","name":"Svenska","filename":"language-sv-651ab4188ef0adcc.json","checksum":"651ab4188ef0adcce92b7242977924571da9c00f6f7c1227d3d2434f3b24879d"},{"code":"th","name":"ไทย","filename":"language-th-44f4db8304f0dad7.json","checksum":"44f4db8304f0dad74c4451a3791d6caff8b1fdf5bb6dfe916ec1ad3a234681d0"},{"code":"uk","name":"Українська","filename":"language-uk-51deb4957a12faa7.json","checksum":"51deb4957a12faa7b5c433b108dfe8cde374649dcc1289a24c7501c95419766b"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -5141,6 +5151,24 @@ const MEDIA_LABEL = {tv:'Telewizor',soundbar:'Soundbar',speaker:'Głośnik',radi
 const MEDIA_GLYPH = {tv:'tv',soundbar:'soundbar',speaker:'speaker',radio:'radio',receiver:'receiver',other:'mediaOther'};
 const MF = {pause:1,seek:2,volume:4,mute:8,prev:16,next:32,on:128,off:256,vstep:1024,source:2048,stop:4096,play:16384,shuffle:32768,sound:65536,repeat:262144,group:524288,playMedia:512,browse:131072,enqueue:2097152,search:4194304};
 const MEDIA_FAVOURITES = {track:'Utwory',playlist:'Playlisty',radio:'Radio',album:'Albumy',artist:'Artyści',podcast:'Podcasty',audiobook:'Audiobooki'};
+// Pictures in the media library. Left out: http pictures on an https page (the browser blocks them), HA paths that need
+// a login (an <img> sends none, HA would count a failed login), and logos of the public radio directory: anyone can enter
+// their address, and one server with an expired certificate is enough for the HA app to drop the whole page.
+const RADIO_DIRECTORY = /^(radiobrowser|media-source):\/\/(radio\/|radio_browser)/;
+function libraryPicture(url,id) {
+  const pic = safePic(url);
+  if (!pic || RADIO_DIRECTORY.test(id || '')) return '';
+  if (/^http:/i.test(pic)) return location.protocol === 'https:' ? '' : pic;
+  return /^\/api\//.test(pic) && !/[?&](token|authSig)=/.test(pic) ? '' : pic;
+}
+const LIBRARY_COVERS = {hidden:'Ukryty', small:'Mały', medium:'Średni', large:'Duży'};
+const libraryGlyph = item => item.type === 'radio' || RADIO_DIRECTORY.test(item.id || '') || /^library:\/\/radio\//.test(item.id || '') ? 'radio' : 'sound';
+// Search results: which heading an entry belongs to. Music Assistant names the type in its ID, because HA has no class
+// for radio and audiobooks; for other players the media class is enough. '' = no heading.
+const libraryGroup = entry => {
+  const type = /^[a-z0-9_-]+:\/\/([a-z]+)\//i.exec(entry?.media_content_id || '')?.[1];
+  return [type,entry?.media_class].find(key=>Object.hasOwn(MEDIA_FAVOURITES,key || '')) || '';
+};
 function mediaLibraryResult(mode,data,mediaType) {
   const title = typeof data?.title === 'string' ? data.title : '';
   let entries, normalize;
@@ -5150,20 +5178,22 @@ function mediaLibraryResult(mode,data,mediaType) {
     if (!queueId) throw new Error('Invalid queue response');
     entries = Array.isArray(data.queue_items) ? data.queue_items : [current,data.next_item];
     const items = entries.filter(entry=>typeof entry?.name === 'string').map(entry=>({
-      title:entry.name,queueId:typeof entry.queue_item_id === 'string' ? entry.queue_item_id : '',
+      title:entry.name,id:entry.media_item?.uri,picture:libraryPicture(entry.media_item?.image,entry.media_item?.uri),
+      queueId:typeof entry.queue_item_id === 'string' ? entry.queue_item_id : '',
       current:entry === current || Boolean(current?.queue_item_id && entry.queue_item_id === current.queue_item_id),
     }));
     return {title,items,queueId,size:entries.length};
   }
   if (mode === 'favourites') {
     entries = data?.items;
-    normalize = entry=>({title:entry?.name,id:entry?.uri,type:mediaType,canPlay:true});
+    normalize = entry=>({title:entry?.name,id:entry?.uri,type:mediaType,picture:libraryPicture(entry?.image,entry?.uri),canPlay:true});
   } else {
     entries = mode === 'search' ? (data?.result ?? data?.children ?? data) : data?.children;
     // BrowseMedia can omit children for an empty container.
     if (mode === 'browse' && entries == null && title && data.can_expand != null) entries = [];
     normalize = entry=>({title:entry?.title,id:entry?.media_content_id,type:entry?.media_content_type,
-      canPlay:entry?.can_play === true,canExpand:entry?.can_expand === true});
+      picture:libraryPicture(entry?.thumbnail,entry?.media_content_id),canPlay:entry?.can_play === true,canExpand:entry?.can_expand === true,
+      ...(mode === 'search' && libraryGroup(entry) ? {group:libraryGroup(entry)} : {})});
   }
   if (!Array.isArray(entries)) throw new Error('Invalid media response');
   const items = entries.map(normalize).filter(item=>typeof item.title === 'string' && item.title.trim()).map(item=>{
@@ -5397,7 +5427,7 @@ const billRoll = (start,end,today) => {
 // Kopia ekranu obejmuje tylko ustawienia, bez pamięci podręcznej i danych konta.
 const screenOptions = {
   theme:['auto','light','dark'], lang:langCodes(), nav:['top','side','bottom'], 'nav-style':['standard','icons'], anim:['on','idle','off'],
-  header:HEADER_MODES, scale:SCALES.map(String), 'home-cols':HOME_COLS, 'page-cols':HOME_COLS, 'now-compact':['on','off'], clock:['12','24'],
+  header:HEADER_MODES, scale:SCALES.map(String), 'home-cols':HOME_COLS, 'page-cols':HOME_COLS, 'now-compact':['on','off'], 'media-covers':['hidden','small','medium','large'], clock:['12','24'],
   roommenu:['on','off'], kiosk:['on','off'], saver:['off',...SAVER_TIMES.map(String)], 'saver-style':[...SAVER_STYLES,'aura'],
   'saver-calendar':['on','off'], 'saver-bins':['on','off'], return:['off',...RETURN_TIMES.map(String)], start:['home',...Object.keys(tabNames)],
   sechero:Object.keys(heroSizes), camlive:['on','off'], 'calendar-details-hidden':['true','false'], 'calendar-view':['list','month','kids'],
@@ -6020,6 +6050,12 @@ class AuraDomu extends HTMLElement {
     try { v = localStorage.getItem('aura-domu:page-cols'); } catch {}
     const ok = x => x != null && x !== '' && typeof x !== 'boolean' && HOME_COLS.includes(String(x));
     return ok(v) ? String(v) : ok(this.config?.page_columns) ? String(this.config.page_columns) : 'auto';
+  }
+  // covers in the media library: the size is remembered by this device
+  libraryCovers() {
+    let v = null;
+    try { v = localStorage.getItem('aura-domu:media-covers'); } catch {}
+    return Object.hasOwn(LIBRARY_COVERS,v || '') ? v : 'medium';
   }
   nowCompact() {
     let v = null;
@@ -9061,6 +9097,8 @@ class AuraDomu extends HTMLElement {
       ev.stopPropagation();
       if (!ev.isComposing && player.library) {
         player.library.query = ev.target.querySelector('input').value;
+        // the on-screen keyboard would cover the results: leave the field on touch screens
+        if (matchMedia('(pointer:coarse)').matches) ev.target.querySelector('[type=submit]')?.focus({preventScroll:true});
         void this.playerLibraryCommand('search');
       }
     };
@@ -9118,7 +9156,7 @@ class AuraDomu extends HTMLElement {
     }
     p.dlg.close();
     p.dlg.remove();
-    const origin = p.origin?.isConnected ? p.origin : this.$(':is(.media-open,.media-chip)[data-id="'+(p.originId || p.id)+'"]');
+    const origin = p.origin?.isConnected ? p.origin : this.$(':is([data-act="media-open"],.media-chip)[data-id="'+(p.originId || p.id)+'"]');
     origin?.focus({preventScroll:true});
   }
   // Polecenia i ich parametry wynikają z bieżącego stanu, również w chwili kliknięcia.
@@ -9207,6 +9245,12 @@ class AuraDomu extends HTMLElement {
     return `<article class="tile wide-tile" id="ma-user-settings"><span class="label">${icon('film')}${label}</span><div class="card-body"><p class="note-line">${escapeHTML(T('Ulubione w bibliotece multimediów pokażą listę tego konta. Wpisz nazwę użytkownika z Music Assistant, może być inna niż w Home Assistant. Bez wyboru lista jest taka jak dotąd. Zapis: Twoje konto HA.'))}</p>
       <form class="own-path ma-user-form"><input class="ed-input ma-user-name" value="${escapeHTML(check?.name ?? own)}" maxlength="100" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="${label}"><button type="button" class="mini" data-act="ma-user" aria-pressed="${Boolean(own)}">${escapeHTML(T('Użyj'))}</button>${own ? `<button type="button" class="mini" data-act="ma-user-reset">${escapeHTML(T('Domyślne'))}</button>` : ''}</form>
       <p class="note-line" role="status">${escapeHTML(check?.text || '')}</p></div></article>`;
+  }
+  libraryCoversSetting() {
+    const {states = {}} = this._hass || {};
+    if (!this.maSpeakers().length && !Object.keys(states).some(id=>id.startsWith('media_player.') && states[id]?.attributes?.supported_features & (MF.browse | MF.search))) return '';
+    const size = this.libraryCovers();
+    return `<p class="note-line set-label">${escapeHTML(T('Okładki multimediów'))}</p><div class="modes">${Object.entries(LIBRARY_COVERS).map(([k,l])=>`<button type="button" class="preset" data-act="media-covers" data-mode="${k}" aria-pressed="${size === k}">${escapeHTML(T(l))}</button>`).join('')}</div>`;
   }
   setMaUser(name) {
     this.maUserCheck = null;
@@ -9423,6 +9467,7 @@ class AuraDomu extends HTMLElement {
     view.hidden = !library;
     if (!library) return;
     const button = (cmd,label,val,pressed,context) => `<button class="mini" type="button" data-library-cmd="${cmd}"${val == null ? '' : ' data-val="'+escapeHTML(val)+'"'}${pressed == null ? '' : ' aria-pressed="'+pressed+'"'}${context ? ' aria-label="'+escapeHTML(T(label)+' · '+context)+'"' : ''}>${escapeHTML(T(label))}</button>`;
+    const iconButton = (cmd,label,glyph,val,context) => `<button class="mini mp-library-icon" type="button" data-library-cmd="${cmd}" data-val="${val}" title="${escapeHTML(T(label))}" aria-label="${escapeHTML(T(label)+' · '+context)}">${icon(glyph)}</button>`;
     const switcher = this.playerChoices(row,{}).some(choice=>choice.cmd === 'switch_player');
     const tools = `<div class="mp-library-tools">${button('close','Zamknij bibliotekę')}${switcher ?
       `<button class="mini" type="button" data-cmd="player_choice" data-val="switch_player" aria-haspopup="dialog">${escapeHTML(T('Odtwarzacz'))}</button>` : ''}
@@ -9449,19 +9494,27 @@ class AuraDomu extends HTMLElement {
     if (input && input.value !== library.query) input.value = library.query;
     const filters = library.mode === 'favourites' ? `<div class="mp-library-tools">${features.types.map(type=>
       button('favourites',MEDIA_FAVOURITES[type],type,library.mediaType === type)).join('')}</div>` : '';
-    const items = library.items.slice(0,library.shown).map((item,i)=>`<li class="mp-library-item"${item.current ? ' aria-current="true"' : ''}>
-      <span>${escapeHTML(item.title)}${item.current ? `<small>${escapeHTML(T('Teraz odtwarzane'))}</small>` : ''}</span>
+    // a list without any picture (folders, simple players) stays a plain text list
+    const size = this.libraryCovers(), pictures = size !== 'hidden' && library.items.some(item=>item.picture);
+    const art = item => pictures ? `<div class="mp-library-art" data-size="${size}">${item.picture ? mediaArt([item.picture],'',libraryGlyph(item)).replace('<img','<img loading="lazy"') : icon(libraryGlyph(item))}</div>` : '';
+    const shown = library.items.slice(0,library.shown);
+    // search results of more than one kind: a heading wherever the kind changes
+    const grouped = library.mode === 'search' && new Set(shown.map(item=>item.group || '')).size > 1;
+    const heading = (item,i) => grouped && item.group !== shown[i - 1]?.group ? `${i ? '</ul>' : ''}${item.group ? `<h3 class="mp-library-group">${escapeHTML(T(MEDIA_FAVOURITES[item.group]))}</h3>` : ''}${i ? '<ul>' : ''}` : '';
+    const rows = shown.map((item,i)=>`${i ? heading(item,i) : ''}<li class="mp-library-item"${item.current ? ' aria-current="true"' : ''}>
+      ${art(item)}<span>${escapeHTML(item.title)}${item.current ? `<small>${escapeHTML(T('Teraz odtwarzane'))}</small>` : ''}</span>
       <div class="mp-library-tools">${features.browse && item.canExpand ? button('expand','Otwórz',i,null,item.title) : ''}
       ${features.play && item.canPlay ? button('play','Graj',i,null,item.title) : ''}
-      ${features.enqueue && item.canPlay ? button('next','Odtwórz jako następny',i,null,item.title)+button('add','Dodaj do kolejki',i,null,item.title) : ''}
+      ${features.enqueue && item.canPlay ? iconButton('next','Odtwórz jako następny','playnext',i,item.title)+iconButton('add','Dodaj do kolejki','plus',i,item.title) : ''}
       ${features.jump && item.queueId && !item.current ? button('jump','Graj',i,null,item.title) : ''}</div></li>`).join('');
+    const items = rows && `${heading(shown[0],0)}<ul>${rows}</ul>`;
     const message = library.request || library.resolving && !library.mode ? T('Wczytywanie multimediów…') : typeof library.error === 'string' ? library.error : library.error ? T('Nie udało się wczytać multimediów.')
       : !library.mode ? T('Ten odtwarzacz nie udostępnia biblioteki multimediów.') : library.loaded && !items ? T('Brak danych') : '';
     update(results,`${filters}<div class="mp-library-tools">${library.mode === 'browse' && library.path.length ? button('back','Wstecz') : ''}
       ${library.mode === 'queue' && !library.request ? button('refresh','Odśwież') : ''}</div>
       <div role="status">${escapeHTML(message)}</div>
       ${library.title && !library.request ? `<strong>${escapeHTML(library.title)}</strong>` : ''}
-      ${items && !library.request ? `<ul>${items}</ul>` : ''}
+      ${items && !library.request ? items : ''}
       ${!library.request && library.items.length > library.shown ? button('more','Więcej') : ''}
       ${!library.request && library.more ? button('page','Dalej') : ''}`);
     if (focus && !active.isConnected) {
@@ -9718,10 +9771,11 @@ class AuraDomu extends HTMLElement {
       ? `<button class="mini" data-library-cmd="open">${escapeHTML(T('Biblioteka multimediów'))}</button>` : '';
     const favoriteButton = libraryFeatures.favorite
       ? `<button class="mini" data-library-cmd="favorite">${escapeHTML(T('Dodaj utwór do ulubionych'))}</button>` : '';
-    const html = `${picture && !compact && type !== 'tv' ? mediaArt(pictures,'mp-backart') : ''}
+    const cover = this.libraryCovers();
+    const html = `${picture && cover !== 'hidden' && !compact && type !== 'tv' ? mediaArt(pictures,'mp-backart') : ''}
       <div class="mp-head"><div class="mp-name" id="mp-name">${device}${escapeHTML(this.labelFor(row))}</div>${button('close','Zamknij','cross')}</div>
       ${libraryButton || favoriteButton ? `<div class="mp-library-tools mp-library-entry">${libraryButton}${favoriteButton}</div>` : ''}
-      ${remote}<div class="mp-panel">${type !== 'tv' || picture ? `<div class="mp-art">${device}${picture ? mediaArt(pictures) : ''}</div>` : ''}
+      ${remote}<div class="mp-panel" data-cover="${cover}">${cover !== 'hidden' && (type !== 'tv' || picture) ? `<div class="mp-art">${device}${picture ? mediaArt(pictures) : ''}</div>` : ''}
       <div class="mp-info"><small>${escapeHTML(stl(row.state))}</small>
       ${title ? `<h2>${escapeHTML(title)}</h2>` : ''}${artist ? `<div class="mp-artist">${escapeHTML(artist)}</div>` : ''}
       ${!controllable ? `<div class="mp-artist">${T('Brak dostępnych elementów sterowania')}</div>` : ''}
@@ -13534,7 +13588,7 @@ class AuraDomu extends HTMLElement {
     const warn = item.warn ?? (!available(row) || (row.domain === 'binary_sensor' && row.state === 'on' && (criticalClasses.has(row.attrs.device_class) || row.attrs.device_class === 'problem')));
     const glyph = this.prefs().entities[row.id]?.icon || (securityActionIcon(item.icon) ? item.icon : '') || item.glyph || (item.type && sensorGlyph[item.type]) || classGlyph(row) || glyphFor[row.domain];
     const off = !available(row), levels = row.domain === 'light' && !ro ? this.lightLevelsHTML(row) : '';
-    return `<article class="entity${dimmable ? ' has-dim' : ''}${levels ? ' has-levels' : ''}${item.tileClass ? ' ' + item.tileClass : ''}" data-on="${isOn}" data-warn="${Boolean(warn) && !off}" data-off="${off}"><button class="entity-main" data-act="details" data-id="${item.open ? escapeHTML(item.open) : id}" title="${id}">
+    return `<article class="entity${dimmable ? ' has-dim' : ''}${levels ? ' has-levels' : ''}${item.tileClass ? ' ' + item.tileClass : ''}" data-on="${isOn}" data-warn="${Boolean(warn) && !off}" data-off="${off}"><button class="entity-main" data-act="${item.player ? 'media-open' : 'details'}" data-id="${item.open ? escapeHTML(item.open) : id}"${item.player ? ' aria-haspopup="dialog"' : ''} title="${id}">
       <span class="entity-icon">${anyIcon(glyph)}</span><span class="entity-text"><span class="entity-name">${label}</span><span class="entity-state">${escapeHTML(item.state || this.stateText(row))}</span>${item.chips || ''}</span></button>
       ${extra}${canToggle ? `<button class="toggle" data-act="toggle" data-id="${id}" aria-label="${T('Zasilanie')} · ${label}" aria-pressed="${row.state === 'on'}" ${this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}</button>` : ''}
       ${dimmable ? `<input class="dim" type="range" min="1" max="100" value="${Math.round(row.attrs.brightness / 2.55)}" data-id="${id}" aria-label="${T('Jasność')} · ${label}">` : ''}${levels}</article>`;
@@ -15670,7 +15724,9 @@ class AuraDomu extends HTMLElement {
     const extra = live ? `<span class="entity-extra">
         ${item.speaker || row.attrs.supported_features == null || row.attrs.supported_features & 1 ? `<button class="round" data-act="media" data-cmd="media_play_pause" data-id="${id}" aria-label="${T('Odtwórz / pauza')}">${row.state === 'playing' ? '❚❚' : '▶'}</button>` : ''}
         <button class="round" data-act="media" data-cmd="volume_down" data-id="${vid}" aria-label="${T('Ciszej')}">−</button><button class="round" data-act="media" data-cmd="volume_up" data-id="${vid}" aria-label="${T('Głośniej')}">+</button></span>` : '';
-    return this.entityTile(row,{...item,glyph:'film',toggle:false},extra);
+    // the same window as on Media; a player hidden there and `popups: false` keep the Home Assistant window
+    const player = this.config?.popups !== false && this.mediaRows().some(m=>m.row.id === row.id && !m.hidden);
+    return this.entityTile(row,{...item,glyph:'film',toggle:false,player},extra);
   }
 
   // odkurzacz: stan, bateria, moc ssania; Sprzątaj / Wstrzymaj / Do stacji (usługi vacuum.*)
@@ -22202,7 +22258,7 @@ class AuraDomu extends HTMLElement {
       <p class="note-line set-label">${T('Zegar')}</p><div class="modes">${[['auto','Jak w Home Assistant'],['24','24 h'],['12','12 h (AM/PM)']].map(([k,l])=>`<button class="preset" data-act="clock-mode" data-mode="${k}" aria-pressed="${this.clockMode() === k}">${icon('clock')}${escapeHTML(T(l))}</button>`).join('')}</div>
       <p class="note-line set-label">${T('Pełny ekran (bez paska i menu Home Assistanta)')}</p><div class="modes">${['on','off'].map(k=>`<button class="preset" data-act="kiosk-mode" data-mode="${k}" aria-pressed="${this.kioskOn() === (k === 'on')}">${icon(k === 'on' ? 'spark' : 'power')}${T(k === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>
       <p class="note-line">${T('Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.')}</p>
-      ${zoomable ? `<p class="note-line set-label">${T('Wielkość wszystkiego na ekranie')}</p><div class="modes">${SCALES.map(n=>`<button class="preset" data-act="screen-scale" data-mode="${n}" aria-pressed="${scaleNow === n}">${n}%</button>`).join('')}</div>` : ''}
+      ${zoomable ? `<p class="note-line set-label">${T('Wielkość wszystkiego na ekranie')}</p><div class="modes">${SCALES.map(n=>`<button class="preset" data-act="screen-scale" data-mode="${n}" aria-pressed="${scaleNow === n}">${n}%</button>`).join('')}</div>` : ''}${this.libraryCoversSetting()}
       <div class="device-actions"><button class="mini${this.lockArm === 'screen-reset' ? ' arm' : ''}" data-act="screen-reset">${icon('arrow')}${T(this.lockArm === 'screen-reset' ? 'Stuknij ponownie' : 'Przywróć domyślne')}</button></div>
       <p class="note-line">${T('Gdy ekran wygląda źle, a Ustawień nie widać: dopisz #reset na końcu adresu pulpitu.')}</p>`);
     // dawny jeden kafelek „Ten ekran” podzielony na trzy (te same ustawienia, ten sam zapis na urządzeniu)
@@ -23607,7 +23663,7 @@ class AuraDomu extends HTMLElement {
   /* ---------- nawigacja ---------- */
   // ustawienia tego ekranu (motyw, język, menu, animacje, zakładki) wracają do domyślnych; ustawienia konta HA bez zmian
   resetScreen() {
-    for (const k of ['theme','lang','nav','nav-style','anim','tabs','taborder','header','scale','home-cols','page-cols','now-compact','cards','roommenu','mediapins','kiosk','saver','saver-style','saver-calendar','saver-bins','return','start']) try { localStorage.removeItem(`aura-domu:${k}`); } catch {}
+    for (const k of ['theme','lang','nav','nav-style','anim','tabs','taborder','header','scale','home-cols','page-cols','now-compact','media-covers','cards','roommenu','mediapins','kiosk','saver','saver-style','saver-calendar','saver-bins','return','start']) try { localStorage.removeItem(`aura-domu:${k}`); } catch {}
     this.pageHeroSizes = undefined;
     for (const page of resizableHeroTabs) {
       try { localStorage.removeItem(`aura-domu:hero-size:${page}`); } catch {}
@@ -24074,6 +24130,10 @@ class AuraDomu extends HTMLElement {
     }
     if ((act === 'home-cols' || act === 'page-cols') && HOME_COLS.includes(button.dataset.mode)) {
       try { localStorage.setItem(`aura-domu:${act}`,button.dataset.mode); } catch {}
+      this.queue();
+    }
+    if (act === 'media-covers' && Object.hasOwn(LIBRARY_COVERS,button.dataset.mode)) {
+      try { localStorage.setItem('aura-domu:media-covers',button.dataset.mode); } catch {}
       this.queue();
     }
     if (act === 'now-compact' && ['on','off'].includes(button.dataset.mode)) {
