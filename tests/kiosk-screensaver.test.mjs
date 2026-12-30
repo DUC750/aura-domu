@@ -143,7 +143,7 @@ test('wygaszacz: nie zasłania alarmu ani edycji pulpitu, dotyk (wake) go zamyka
   c.wake();
   assert.equal(c.saverOn, false);
   assert.equal(el.hidden, true);
-  clearTimeout(c.saverTimer); clearTimeout(c.idleTimer); clearInterval(c.saverClock);
+  clearTimeout(c.saverTimer); clearTimeout(c.idleTimer); clearInterval(c.saverClock); clearTimeout(c.saverRest);
 });
 
 test('wygaszacz zamyka tylko okno odtwarzacza, bez poleceń do urządzenia', () => {
@@ -177,7 +177,7 @@ test('wygaszacz zamyka tylko okno odtwarzacza, bez poleceń do urządzenia', () 
     assert.deepEqual(calls, []);
   } finally {
     clearTimeout(c.saverTimer);
-    clearInterval(c.saverClock);
+    clearInterval(c.saverClock); clearTimeout(c.saverRest);
   }
 });
 
@@ -191,7 +191,7 @@ test('wygaszacz: czarny ekran nie pokazuje zegara', () => {
   assert.equal(el.dataset.style, 'black');
   assert.equal(el.innerHTML, '');
   c.showSaver(false);
-  clearTimeout(c.saverTimer); clearInterval(c.saverClock);
+  clearTimeout(c.saverTimer); clearInterval(c.saverClock); clearTimeout(c.saverRest);
 });
 
 test('reset ekranu usuwa też pełny ekran i wygaszacz', () => {
@@ -216,7 +216,7 @@ test('wygaszacz: dzwonek zamyka go także poza zakładką Dom', () => {
   c.observeEvents(prev, next);
   assert.equal(c.saverOn, false);
   assert.equal(el.hidden, true);
-  clearTimeout(c.saverTimer); clearTimeout(c.idleTimer); clearInterval(c.saverClock);
+  clearTimeout(c.saverTimer); clearTimeout(c.idleTimer); clearInterval(c.saverClock); clearTimeout(c.saverRest);
 });
 
 test('wygaszacz: wybór 4 stylów (Kula i orbita, Stacja i pogoda, Horyzont, Minimalny) i ich renderowanie', () => {
@@ -255,7 +255,7 @@ test('wygaszacz: wybór 4 stylów (Kula i orbita, Stacja i pogoda, Horyzont, Min
     c.$ = sel => sel === '.saver' ? el : null;
     c.ui = {page:'settings'};
     c.showSaver(true);
-    clearTimeout(c.saverTimer); clearInterval(c.saverClock);
+    clearTimeout(c.saverTimer); clearInterval(c.saverClock); clearTimeout(c.saverRest);
     c.unsubscribeForecast();
     return el;
   };
@@ -366,7 +366,7 @@ test('wygaszacz: ochrona OLED we wszystkich stylach i brak resetu DOM/animacji o
   assert.equal(nodes['.saver-status'].textContent, 'Dom pracuje · 1 wł.');
   assert.match(nodes['.saver-aura'].style.transform, /^translate\(/);
   c.showSaver(false);
-  clearTimeout(c.saverTimer); clearInterval(c.saverClock);
+  clearTimeout(c.saverTimer); clearInterval(c.saverClock); clearTimeout(c.saverRest);
 });
 
 test('screen saver agenda is opt-in, uses cached sources and keeps private details out', () => {
@@ -407,7 +407,7 @@ test('screen saver requests enabled sources on opening, never for the black styl
   const loads = [];
   c.loadCalendar = () => loads.push('calendar');
   c.loadBinCalendar = () => loads.push('bins');
-  t.after(() => { clearTimeout(c.saverTimer); clearInterval(c.saverClock); });
+  t.after(() => { clearTimeout(c.saverTimer); clearInterval(c.saverClock); clearTimeout(c.saverRest); });
   c.showSaver(true);
   assert.deepEqual(loads,[]);
   c.showSaver(false);

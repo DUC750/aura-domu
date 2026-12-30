@@ -172,7 +172,29 @@ test('Settings → Heating has the tile, with a row for every field', () => {
   const {c, act} = make({ui:{ventilation:{own1:FIELDS}}});
   act('vent-fold', 'own1');
   const html = c.hrvTile();
-  assert.equal(html.match(/data-id="hrv\|own1\|/g).length, 15);
+  assert.equal(html.match(/data-id="hrv\|own1\|/g).length, 16);
   assert.match(html, /Chosen: 2|Selected: 2/);
   assert.doesNotMatch(html, /undefined|null|\[object/);
+});
+
+test('matching by name does not put a sensor into a second field', () => {
+  const twice = {id:'sensor.rekuperator_temperatura_wyrzutnia', state:'21.8', name:'Temperatura wyrzutnia', attrs:deg, noRegistry:true};
+  const {prefs, act} = make({entities:[...unit(), twice], ui:{ventilation:{own1:{entity:'fan.rekuperator', extract:twice.id}}}});
+  act('vent-match', 'own1');
+  assert.equal(prefs.ui.ventilation.own1.extract, twice.id);
+  assert.equal(prefs.ui.ventilation.own1.exhaust, undefined);
+});
+
+test('a filter sensor in % without a device class can be chosen, and extra readings get their own rows', () => {
+  const more = [{id:'sensor.rekuperator_zuzycie_filtrow', state:'37', name:'Zużycie filtrów', attrs:{unit_of_measurement:'%'}, noRegistry:true},
+    {id:'sensor.rekuperator_temperatura_fpx', state:'1.5', name:'Temperatura za FPX', attrs:deg, noRegistry:true}, {id:'select.rekuperator_sezon', state:'Zima', name:'Sezon', attrs:{options:['Lato','Zima']}, noRegistry:true}];
+  const {c, prefs, pick, specs} = make({entities:[...unit(), ...more], ui:{ventilation:{own1:{entity:'fan.rekuperator'}}}});
+  assert.ok(pick('own1', 'filter').options.some(([v]) => v === more[0].id));
+  pick('own1', 'filter').apply(more[0].id);
+  pick('own1', 'extra').save([more[1].id, more[2].id]);
+  assert.deepEqual(plain(prefs.ui.ventilation.own1.extra), [more[1].id, more[2].id]);
+  const html = c.ventilationCard(specs()[0]);
+  assert.match(html, /Temperatura za FPX<\/span><b>1[.,]5/);
+  assert.match(html, /Sezon<\/span><b>Zima/);
+  assert.match(html, /Filter<\/span><b>37/);
 });

@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.34.0
+
+- **Heat pump:** choose the compressor and the hot water valve in Settings → Heating → Heat pump, and Aura shows whether the pump is on standby, heats the hot water or heats the home. There is also a choice for valves that work the other way round. A pump known only by its power now shows standby when it does nothing.
+- **Blinds in a room:** a room with two or more blinds has buttons to open all, move them to 50%, close all and stop. Gates and garage doors never move with them. When a blind in the room is closed with light gaps, there is also Close fully, here and in the quick room menu.
+- **People and Blinds:** a tile hidden on the tab is no longer counted in the header of that tab.
+- **Media library:** covers and logos next to the titles, and search results grouped into artists, albums, tracks and more. On a phone the keyboard closes after a search, so the results are visible. Choose the size of the covers, or hide them, in Settings → Appearance → This screen → Media covers.
+- **Media in rooms:** a tap on the name of a player in a room now opens the Aura player, the same as on Media.
+- Thank you all for your suggestions, reports and fixes!
+
+## 0.33.0
+
+- **Blinds closed with light gaps:** some outdoor blinds are closed at, for example, 19% and still let some light in. Turn on Closed with light gaps in the window of the blind (Settings → Devices in Aura), and Aura shows it as closed there. The close button stops at this position, and the new Close fully button closes it all the way.
+- **History charts:** the 7 and 30 day charts now show calendar days, from midnight to midnight. Today is paler, because it is not over yet.
+- **Ventilation units:** you can add extra readings to the card, for example a preheater temperature or the season. Match sensors by name no longer puts a sensor you already chose into a second field.
+- **Numbers** follow the number format in your Home Assistant profile.
+- **Keyboard:** the focus stays on the button you chose when a device reports a change, and on the time in the heating plan while you type.
+- **Sport:** long team names in Fixtures are shown in full on a phone.
+- **Screensaver and battery:** the screensaver now follows the Animations setting. With Stop after 2 minutes it moves for two minutes and then rests; only the clock and the readings change. Before, it kept moving all the time, which could drain the battery of a wall tablet without a charger.
+- Thank you all for your suggestions, reports and fixes!
+
+## 0.32.0
+
+- **Own tabs:** an own picture at the top can now be shown whole, so it is not cut on a wide screen. Choose Picture fit in the window of the tab: Whole picture or Fill the header. Saved tabs look as before.
+- **Bins reminder:** you can now type the whole time with a keyboard. Before, it was saved after the first digit.
+- **Calendar:** the text of a new event stays in place when a calendar becomes unavailable while you type.
+- **History charts:** a day with a few missing hours no longer disappears from the 7 and 30 day charts. Averages use the hours that exist, and an energy bar with missing hours is paler and says Incomplete day.
+- **Batteries:** mains-powered cameras that report they have no battery no longer cause a low battery warning.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.31.0
 
 - **Boiler and heat pump side by side:** a home with both now gets a card for each on the Heating tab, with its own state, target temperature and use today. Choose it in Settings → Heating → Heat pump → Boiler and heat pump side by side, together with the thermostat and the sensors.

@@ -62,6 +62,6 @@ test('a focused text field outside Settings does not hold back the Settings redr
 test('the card source holds the selector list and the focusout handler uses it', async () => {
   const {readFileSync} = await import('node:fs');
   const src = readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
-  assert.match(src, /const SETTINGS_TYPING = 'textarea, input:not\(\[type\]\), input\[type="text"\], input\[type="search"\], input\[type="number"\], input\[type="email"\], input\[type="url"\], \[data-peak-field\]';/);
+  assert.match(src, /const SETTINGS_TYPING = 'textarea, input:not\(\[type\]\), input\[type="text"\], input\[type="search"\], input\[type="number"\], input\[type="email"\], input\[type="url"\], \[data-peak-field\], \.bins-time';/);
   assert.match(src, /this\.peakSettingsPending && ev\.target\.matches\?\.\(SETTINGS_TYPING\)\) \{ this\.peakSettingsPending = false; this\.queue\(\); \}/);
 });

@@ -833,6 +833,50 @@
     "0.31.0 boiler and heat pump side by side (461)": [
       "heating-boiler-and-pump-461.test.mjs"
     ],
+    "0.32.0 own tab picture fit": [
+      "own-tab-picture-fit.test.mjs"
+    ],
+    "0.32.0 cameras without a battery (468)": [
+      "no-battery-devices-468.test.mjs"
+    ],
+    "0.32.0 bins time, typed event text, incomplete chart days (469, 470, 471)": [
+      "bins-time-469.test.mjs",
+      "calendar-typing-471.test.mjs",
+      "history-tile-368.test.mjs"
+    ],
+    "0.34.0 heat pump standby, hot water and home (481)": [
+      "heat-pump-mode-481.test.mjs"
+    ],
+    "0.34.0 all blinds of a room and hidden tiles in counts (479)": [
+      "room-covers-and-counts-479.test.mjs"
+    ],
+    "0.34.0 media library covers and groups (483, 485)": [
+      "media-library.test.mjs",
+      "media-range.test.mjs",
+      "media-scroll-cleanup.test.mjs"
+    ],
+    "0.34.0 the Aura player from a room (484)": [
+      "media-room-player.test.mjs"
+    ],
+    "0.33.0 blinds closed with light gaps (479)": [
+      "cover-gap-479.test.mjs"
+    ],
+    "0.33.0 calendar days in charts (474)": [
+      "chart-days-474.test.mjs"
+    ],
+    "0.33.0 number format of the profile (477)": [
+      "number-format-477.test.mjs"
+    ],
+    "0.33.0 keyboard focus (473, 476)": [
+      "focus-restore-476.test.mjs",
+      "heatplan-time-473.test.mjs"
+    ],
+    "0.33.0 screensaver rests": [
+      "saver-rest.test.mjs"
+    ],
+    "0.33.0 ventilation extra readings (451)": [
+      "ventilation-settings-451.test.mjs"
+    ],
     "0.26.0 Climate and Heating in one tab, ventilation section (390, 451)": [
       "climate-heating-390.test.mjs",
       "heating-rooms.test.mjs"
