@@ -141,3 +141,37 @@ test('#94 pkt 10: komunikat „milczący czujnik” na Domu, próg 12/24/48 h i 
   assert.equal(notes.length, 1);
   assert.match(notes[0].title, /ponad 12 godz\./);
 });
+
+test('#489: a robot in its dock is not a silent sensor, and any silent battery can be muted from the notice', () => {
+  const hass = makeHass({
+    areas:[{id:'kitchen', name:'Kuchnia'}],
+    devices:[{id:'d_robot', area:'kitchen', name:'Roy'}, {id:'d_leak', area:'kitchen', name:'Zalanie'}],
+    entities:[
+      {id:'vacuum.roy', name:'Roy', state:'docked', attrs:{}, device:'d_robot', area:'kitchen'},
+      {id:'sensor.roy_battery', name:'Roy bateria', state:'100', attrs:{device_class:'battery', unit_of_measurement:'%'}, device:'d_robot', area:'kitchen'},
+      {id:'sensor.leak_battery', name:'Zalanie bateria', state:'90', attrs:{device_class:'battery', unit_of_measurement:'%'}, device:'d_leak', area:'kitchen'},
+    ],
+  });
+  for (const id of ['vacuum.roy','sensor.roy_battery','sensor.leak_battery']) hass.states[id].last_reported = agoHours(30);
+  const c = cardWith(hass, {});
+  c.queue = () => {};
+  tap(c, 'notice-src', {val:'silent'});
+  const ids = () => c.silentSensors(c.getModel().rows).map(x => x.row.id);
+  assert.deepEqual([...ids()], ['sensor.leak_battery']);
+
+  // the notice opens the battery list, where the silent sensor has its Mute button although it is not low
+  const note = c.noticeList(c.getModel().rows).find(n => n.kind === 'silent');
+  assert.equal(note.act, 'battery-list');
+  const dialog = () => { let html = ''; const set = c.setHTML; c.setHTML = (_, h) => { html = h; }; c.editing = {type:'batteries'}; c.$ = () => ({open:true,querySelector:() => null}); c.renderEditor(); c.setHTML = set; return html; };
+  assert.match(dialog(), /data-act="ed-batmute" data-val="sensor\.leak_battery" aria-pressed="false"/);
+  assert.doesNotMatch(dialog(), /data-val="sensor\.roy_battery"/);
+  c.editEntity('sensor.leak_battery', o => { o.batmute = true; });
+  assert.deepEqual([...ids()], []);
+  assert.match(dialog(), /data-val="sensor\.leak_battery" aria-pressed="true"/);
+
+  // a robot that got stuck away from its dock is still reported
+  hass.states['vacuum.roy'].state = 'error'; c.model = null;
+  c.editEntity('sensor.leak_battery', o => { delete o.batmute; });
+  const stuck = cardWith(hass, {}); stuck.queue = () => {}; tap(stuck, 'notice-src', {val:'silent'});
+  assert.ok(stuck.silentSensors(stuck.getModel().rows).some(x => x.row.id === 'sensor.roy_battery'));
+});

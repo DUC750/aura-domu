@@ -10578,15 +10578,16 @@ class AuraDomu extends HTMLElement {
     if (ed.type === 'batteries') {
       const rows = this.getModel().rows, thr = this.batteryLow(), mode = this.batteryChipMode();
       const all = this.allBatteries(rows), weak = all.filter(r=>this.batteryWeak(r,thr));
-      const showAll = Boolean(this.batDlgAll || mode === 'all' && !weak.length), shown = showAll ? all : weak;
+      const silentAt = new Map((this.noticeOn('silent') ? this.silentSensors(rows,Date.now(),true) : []).map(x=>[x.row.id,x.at])), silent = all.filter(r=>silentAt.has(r.id) && !weak.includes(r));
+      const showAll = Boolean(this.batDlgAll || mode === 'all' && !weak.length), shown = showAll ? all : [...weak,...silent];
       const names = this.batteryNames(all,true);
       const line = r => {
-        const isLow = this.isBinBattery(r) ? r.state === 'on' : Math.round(Number(r.state)) < thr, muted = isLow && this.batteryMuted(r.id);
-        return `<div class="bat-line" data-warn="${isLow}" data-muted="${muted}">${icon('battery')}<span><b>${escapeHTML(names.get(r.id))}</b><small>${escapeHTML(`${this.batteryText(r)} · ${this.displayText(r.roomName || this.haAreaName(r.id))}`)}</small></span>${isLow ? `<button class="mini" data-act="ed-batmute" data-val="${escapeHTML(r.id)}" aria-pressed="${muted}">${icon('eye')}${T(muted ? 'Wyciszona' : 'Wycisz')}</button>` : ''}</div>`;
+        const isLow = this.isBinBattery(r) ? r.state === 'on' : Math.round(Number(r.state)) < thr, at = silentAt.get(r.id), can = isLow || at > 0, muted = can && this.batteryMuted(r.id);
+        return `<div class="bat-line" data-warn="${isLow}" data-muted="${muted}">${icon('battery')}<span><b>${escapeHTML(names.get(r.id))}</b><small>${escapeHTML([this.batteryText(r),this.displayText(r.roomName || this.haAreaName(r.id)),at ? T('Kontakt {t}',{t:this.when(at)}) : ''].filter(Boolean).join(' · '))}</small></span>${can ? `<button class="mini" data-act="ed-batmute" data-val="${escapeHTML(r.id)}" aria-pressed="${muted}">${icon('eye')}${T(muted ? 'Wyciszona' : 'Wycisz')}</button>` : ''}</div>`;
       };
-      const toggleAll = all.length > weak.length ? `<div class="modes"><button class="mini" data-act="ed-batall" aria-pressed="${showAll}">${icon('battery')}${escapeHTML(showAll ? T('Pokaż tylko słabe') : T('Pokaż wszystkie ({n})',{n:all.length}))}</button></div>` : '';
-      this.setHTML('.aura-dialog',`<h2>${T(showAll ? 'Baterie' : 'Słabe baterie')}</h2><p class="ed-sub">${escapeHTML(showAll ? T('Wszystkie ({n}) · próg {p}%',{n:all.length,p:thr}) : T('Poniżej {n}%',{n:thr}))}</p>
-        ${shown.length ? `<div class="bat-list">${shown.map(line).join('')}</div>${weak.length ? `<p class="note-line">${T('Wyciszona bateria nie liczy się do chipa na ekranie głównym. Nadal widać ją w zakładce Ochrona.')}</p>` : ''}` : `<p class="note-line">${T(all.length ? 'Wszystkie baterie są naładowane.' : 'Brak czujników baterii.')}</p>`}${toggleAll}
+      const toggleAll = all.length > weak.length + silent.length ? `<div class="modes"><button class="mini" data-act="ed-batall" aria-pressed="${showAll}">${icon('battery')}${escapeHTML(showAll ? T('Pokaż tylko słabe') : T('Pokaż wszystkie ({n})',{n:all.length}))}</button></div>` : '';
+      this.setHTML('.aura-dialog',`<h2>${T(showAll || silent.length ? 'Baterie' : 'Słabe baterie')}</h2><p class="ed-sub">${escapeHTML(showAll ? T('Wszystkie ({n}) · próg {p}%',{n:all.length,p:thr}) : T('Poniżej {n}%',{n:thr}))}</p>
+        ${shown.length ? `<div class="bat-list">${shown.map(line).join('')}</div>${weak.length || silent.length ? `<p class="note-line">${T('Wyciszona bateria nie liczy się do chipa na ekranie głównym. Nadal widać ją w zakładce Ochrona.')}</p>` : ''}` : `<p class="note-line">${T(all.length ? 'Wszystkie baterie są naładowane.' : 'Brak czujników baterii.')}</p>`}${toggleAll}
         <p class="note-line">${T('Próg słabej baterii')}</p><div class="modes">${[10,15,20,25].map(n=>`<button class="preset" data-act="ed-batlow" data-val="${n}" aria-pressed="${thr === n}">${n}%</button>`).join('')}</div>
         <p class="note-line">${T('Ekran główny')}</p><div class="modes">${btn('ed-batchip',T('Tylko gdy słabe'),'',mode === 'auto','bolt')}${btn('ed-batchip',T('Zawsze (wszystkie)'),'all',mode === 'all','battery')}${btn('ed-batchip',T('Ukryty'),'off',mode === 'off','power')}</div>
         ${foot('')}`);
@@ -12821,12 +12822,17 @@ class AuraDomu extends HTMLElement {
     for (const id of Object.keys(memo)) if (!picked.has(id)) delete memo[id];
     return {list:out.sort((a,b)=>a.at - b.at),soon};
   }
-  silentSensors(rows,now = Date.now()) {
-    const limit = this.silentHours() * 36e5, reg = this._hass?.entities || {}, done = new Set(), out = [];
+  // robot vacuums and mowers that rest in their dock: nothing changes there, so no new report is normal (#489)
+  dockedDevices(rows) {
+    const reg = this._hass?.entities || {};
+    return new Set(rows.filter(r=>['vacuum','lawn_mower'].includes(r.domain) && ['docked','charging'].includes(r.state)).map(r=>reg[r.id]?.device_id).filter(Boolean));
+  }
+  silentSensors(rows,now = Date.now(),withMuted = false) {
+    const limit = this.silentHours() * 36e5, reg = this._hass?.entities || {}, docked = this.dockedDevices(rows), done = new Set(), out = [];
     for (const r of this.allBatteries(rows)) {
-      if (this.batteryMuted(r.id)) continue;
+      if (!withMuted && this.batteryMuted(r.id)) continue;
       const dev = reg[r.id]?.device_id, key = dev ? `dev:${dev}` : r.id;
-      if (done.has(key)) continue;
+      if (done.has(key) || docked.has(dev)) continue;
       done.add(key);
       const at = this.deviceReportedAt(r.id);
       if (at > 0 && now - at >= limit) out.push({row:r,at});
@@ -12981,7 +12987,7 @@ class AuraDomu extends HTMLElement {
       if (silent.length) {
         const first = silent[0].at;
         const key = `silent:${hrs}:${hashText(silent.map(x=>`${x.row.id}@${Math.floor(x.at / 36e5)}`).join('|'))}`;
-        if (!seen.has(key)) out.push({key,glyph:'sensor',title:`${cap(plN(silent.length,'milczący czujnik','milczące czujniki','milczących czujników'))} · ${T('ponad {n} godz.',{n:hrs})}`,text:few(silent.map(x=>x.row)),at:first,kind:'silent',sev:'warn',go:'security',dismiss:true});
+        if (!seen.has(key)) out.push({key,glyph:'sensor',title:`${cap(plN(silent.length,'milczący czujnik','milczące czujniki','milczących czujników'))} · ${T('ponad {n} godz.',{n:hrs})}`,text:few(silent.map(x=>x.row)),at:first,kind:'silent',sev:'warn',act:'battery-list',dismiss:true});
       }
     }
     out.push(...this.binsNotices(seen,now));
