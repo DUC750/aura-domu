@@ -2152,6 +2152,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .saver-time small{font-size:.36em;font-weight:400;letter-spacing:0}
 .saver-colon{color:var(--accent);animation:saver-pulse 2.6s ease-in-out infinite}
 @keyframes saver-pulse{50%{opacity:.4}}
+.saver[data-still] :not(.saver-hint){animation-play-state:paused!important}.saver[data-still] :is(.saver-colon,.smoke){animation:none!important}
 .saver-oled-rule{width:min(160px,36vw);height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 52%,transparent),transparent)}
 .saver-oled-meta{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-size:clamp(14px,1.8vw,18px);color:var(--muted)}
 .saver-oled-meta .wx-ico{width:24px;height:24px}
@@ -5946,7 +5947,7 @@ class AuraDomu extends HTMLElement {
     document.removeEventListener('visibilitychange',this.onVisibility);
     clearTimeout(this.idleTimer);
     clearTimeout(this.returnTimer);
-    clearTimeout(this.saverTimer); clearInterval(this.saverClock); this.saverOn = false; this.saverKey = null;
+    clearTimeout(this.saverTimer); clearTimeout(this.saverRest); clearInterval(this.saverClock); this.saverOn = false; this.saverKey = null;
     const saver = this.$('.saver'); if (saver) saver.hidden = true;
     (this.kioskRecheck || []).forEach(clearTimeout); this.kioskRecheck = null;
     this.applyKiosk();
@@ -7517,6 +7518,14 @@ class AuraDomu extends HTMLElement {
     const page = this.startTab();
     if (this.ui.page !== page) this.navigate(page);
   }
+  // the screensaver is outside .aura, so it follows the Animations setting by itself: still at once when they are off, after the
+  // same time as the rest when they stop without a touch. Endless motion drains the battery of a wall tablet
+  restSaver() {
+    clearTimeout(this.saverRest);
+    const el = this.$('.saver'), mode = this.animMode();
+    el?.toggleAttribute?.('data-still',Boolean(this.saverOn) && mode === 'off');
+    if (this.saverOn && mode === 'idle') this.saverRest = setTimeout(()=>{ if (this.saverOn) { el?.toggleAttribute?.('data-still',true); this.setIdle(true); } },this.idleDelay());
+  }
   armSaver() {
     clearTimeout(this.saverTimer);
     const ms = this.saverDelay();
@@ -7533,6 +7542,7 @@ class AuraDomu extends HTMLElement {
     this.saverOn = Boolean(on);
     if (!on) this.saverKey = null;
     if (el) el.hidden = !on;
+    this.restSaver();
     if (on && this.player) this.closePlayer();
     if (on) {
       if (this.saverStyle() !== 'black' && this._hass?.connected !== false) {
