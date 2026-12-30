@@ -844,6 +844,13 @@
       "calendar-typing-471.test.mjs",
       "history-tile-368.test.mjs"
     ],
+    "0.35.0 robot vacuum window and rooms (462, 467, 487)": [
+      "vacuum-window.test.mjs",
+      "vacuum-rooms.test.mjs"
+    ],
+    "0.35.0 other words in the Settings search (452, 486)": [
+      "settings-search-words.test.mjs"
+    ],
     "0.34.0 heat pump standby, hot water and home (481)": [
       "heat-pump-mode-481.test.mjs"
     ],

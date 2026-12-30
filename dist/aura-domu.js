@@ -1,12 +1,12 @@
-// Aura domu — karta Home Assistanta · v0.34.0
+// Aura domu — karta Home Assistanta · v0.35.0
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.34.0 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.35.0 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 // shown in Settings, so everyone can see which file the browser really uses
-const AURA_VERSION = '0.34.0';
+const AURA_VERSION = '0.35.0';
 const AURA_CSS = `
 
 
@@ -1801,6 +1801,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .pop-map .pm-attr{position:absolute;right:8px;bottom:6px;padding:1px 6px;border-radius:6px;font-size:10px;background:color-mix(in srgb,var(--base) 80%,transparent);color:var(--muted)}
 .pop-nomap{display:flex;align-items:center;gap:8px;margin:0 0 14px}.pop-map-off{display:grid;place-items:center;align-content:center;gap:8px;height:150px;text-align:center;padding:0 16px}.pop-map-off small{font-size:11px;color:var(--muted)}.pop-nomap svg{width:16px;height:16px;flex:none}.aura-dialog a.mini{text-decoration:none;color:inherit}.pop-ico.person-ava{overflow:hidden;font-weight:600;font-size:18px;border:2px solid var(--tc)}.pop-ico.person-ava img{width:100%;height:100%;object-fit:cover}
 .aura-dialog:has(.pop-map){width:min(560px,calc(100vw / var(--aura-zoom,1) - 30px))}
+.vac-rooms{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.vac-rooms>span{flex:1 0 100%;font-size:13px;color:var(--muted)}.vac-rooms .mini{min-height:44px}.vac-rooms .mini[aria-pressed=true]{color:var(--accent);background:var(--concave);border-color:transparent;box-shadow:var(--sunken-sm)}
 .pop-cam{position:relative;aspect-ratio:16/9;margin:14px 0 16px;border-radius:16px;overflow:hidden;background:#000;box-shadow:var(--sunken-sm)}
 .pop-cam iframe,.pop-cam img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
 .cam-moves{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px;margin-bottom:14px}.cam-moves>span{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-width:0}.cam-moves .round{width:44px;height:44px;flex:none}.cam-moves svg{width:20px;height:20px}.cam-moves [aria-disabled=true]{opacity:.5}.cam-moves [data-hold]{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.cam-moves [data-hold]:active{color:var(--accent);box-shadow:var(--sunken-sm)}.cam-moves+.cam-hold-note{max-width:none;margin:-4px 0 14px;text-align:center}.cam-presets{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:16px}.cam-presets .mini{min-height:44px}.cam-moves [data-val=left] svg{transform:rotate(-90deg)}.cam-moves [data-val=right] svg{transform:rotate(90deg)}
@@ -2518,7 +2519,7 @@ const EN = {
   'Odtwórz / pauza':'Play / pause','Ciszej':'Volume down','Głośniej':'Volume up','Pełny':'Full','Tak':'Yes','Nie':'No',
   'Stan':'Status','Etap':'Stage','Pozostało':'Remaining','Postęp':'Progress','Koniec':'Ends','Warstwa':'Layer','Warstw':'Layers','Zadanie':'Job','Dysza':'Nozzle','Dysza · cel':'Nozzle · target','Stół':'Bed','Stół · cel':'Bed · target',
   'Filtr':'Filter','Porcje':'Portions','Wizyty dziś':'Visits today','Waga kota':'Cat weight','Czas wizyty':'Visit length','Użycia':'Uses','Ostatnia porcja':'Last portion','Bateria':'Battery','Pojemnik':'Bin','Zbiornik wody':'Water tank','Temperatura':'Temperature',
-  'Czyszczenie':'Clean','Sprzątaj':'Clean','Do stacji':'Dock','Moc ssania':'Suction','Odkurzacz nie przyjął polecenia.':'The vacuum rejected the command.','Kosi':'Mowing','Koś':'Mow','Kosiarka nie przyjęła polecenia.':'The lawn mower rejected the command.','Pralka':'Washer','Suszarka':'Dryer','Zmywarka':'Dishwasher','Zmywanie zakończone':'Dishes done','Nakarm':'Feed','Wstrzymaj':'Pause','Wznów':'Resume','Zatrzymaj':'Stop','Światło':'Light',
+  'Czyszczenie':'Clean','Sprzątaj':'Clean','Do stacji':'Dock','Moc ssania':'Suction','Znajdź robota':'Find robot','Sprzątaj wybrane ({n})':'Clean selected ({n})','W oknie robota':'In the robot window','Pokoje jako przyciski':'Rooms as buttons','Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.':'To choose rooms here, assign them to areas in the settings of the vacuum in Home Assistant.','Odkurzacz nie przyjął polecenia.':'The vacuum rejected the command.','Kosi':'Mowing','Koś':'Mow','Kosiarka nie przyjęła polecenia.':'The lawn mower rejected the command.','Pralka':'Washer','Suszarka':'Dryer','Zmywarka':'Dishwasher','Zmywanie zakończone':'Dishes done','Nakarm':'Feed','Wstrzymaj':'Pause','Wznów':'Resume','Zatrzymaj':'Stop','Światło':'Light',
   'Kosz pełny':'Dustbin full',
   // klimat i energia
   'wilgotność':'humidity','okno otwarte':'window open','Średnio {t} w {n}':'Average {t} across {n}','Brak odczytów temperatury':'No temperature readings','Na zewnątrz':'Outside','Pomieszczenia':'Rooms','Termostaty i klimatyzacja':'Thermostats and air conditioning',
@@ -2620,6 +2621,7 @@ const EN = {
   'W tym pokoju są urządzenia z Home Assistant, których Aura nie pokazuje sama. Stuknij „Dostosuj”, aby dodać je jako kafelki.':'This room has Home Assistant devices that Aura does not show by itself. Tap “Customise” to add them as tiles.',
   'Rozpoznane: {k}':'Detected: {k}','„{n}” wygląda na lampę. Pokazać jako światło?':'“{n}” looks like a lamp. Show it as a light?','Pokazane jako światło. Zmienisz to w „Dostosuj”.':'Shown as a light. You can change this under “Customise”.','Przywrócono ustawienia automatyczne.':'Automatic settings restored.',
   'Urządzenia w Aura':'Devices in Aura','Wyszukaj urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. W pokoju to samo zrobisz przyciskiem „Dostosuj”.':'Search for a device to hide it or change its name, category or room. In a room, use the Customise button.',
+  'tryb ciemny, tryb nocny, rozmiar tekstu, rozmiar czcionki, powiększenie, kiosk, tablet na ścianie':'dark mode, night mode, text size, font size, zoom, kiosk, wall tablet','nawigacja, pasek boczny, strona domyślna, układ':'navigation, sidebar, default page, landing page, layout','uśpienie, bezczynność, czuwanie, wypalanie ekranu':'screensaver, sleep, standby, idle, timeout, burn-in','powiadomienia, alerty, ostrzeżenia':'notifications, alerts, warnings','rodzina, mieszkańcy, lokalizacja, kot, pies':'family, residents, location, cat, dog','śmieci, odpady, recykling, wywóz':'trash, garbage, rubbish, waste, recycling','obszary, strefy':'areas, zones','fotowoltaika, energia słoneczna, bateria, licznik':'photovoltaics, solar power, battery, meter','taryfa, koszt, rachunek':'tariff, cost, bill','kopia zapasowa, eksport, import, przywracanie':'backup, export, import, restore',
   'Rozwiń wszystko':'Expand all','Zwiń wszystko':'Collapse all',
   'Szukaj urządzenia…':'Search devices…','Szukaj w ustawieniach…':'Search settings…','Szukaj ikony…':'Search icons…','Nie ma takiego ustawienia.':'No matching setting.','Szukaj wśród urządzeń':'Search devices instead','Zmienione':'Changed','Ukryte':'Hidden','Do sprawdzenia':'To check',
   'ukryte':'hidden','nazwa':'name','kategoria':'category','samochód':'car',
@@ -2871,7 +2873,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-97b7f5793e51f47c.json","checksum":"97b7f5793e51f47ccc18b74a00c7f245aec6dfb12bf99c7d2b93267b2bb5b2ed"},{"code":"cs","name":"Čeština","filename":"language-cs-cc459b56b76c5d17.json","checksum":"cc459b56b76c5d176ec86c81a12ab6a3ab63cea0d83f3ae5f8f88e532e60c2fe"},{"code":"da","name":"Dansk","filename":"language-da-2583cde3a1527b29.json","checksum":"2583cde3a1527b2995382d8ee717d603456242d4846a2c83ab3f6ff7367a866c"},{"code":"de","name":"Deutsch","filename":"language-de-a883b0fd9c128ef8.json","checksum":"a883b0fd9c128ef80362252a8e7ded8034602764913679bcbaa1787ccaa291df"},{"code":"el","name":"Ελληνικά","filename":"language-el-2cca2e36acb0ae0d.json","checksum":"2cca2e36acb0ae0dfca6780a6b3ab82d296c3046bff6b1b9cf44919f7ac6ef07"},{"code":"es","name":"Español","filename":"language-es-498760fde6a3afe0.json","checksum":"498760fde6a3afe0416a1bef7fa29afb731f31fe8d1886689c0b8a211db4a0a3"},{"code":"fr","name":"Français","filename":"language-fr-2d631cb302a7f6a7.json","checksum":"2d631cb302a7f6a7bd2aa7d9901d6d5b668d3b91f199936a3fa19daa13ebd802"},{"code":"hu","name":"Magyar","filename":"language-hu-960ee1f1030e9506.json","checksum":"960ee1f1030e9506549770d41b2b9d671f78ce7d0461f7937fb79c799245bcbb"},{"code":"it","name":"Italiano","filename":"language-it-207dfecac3c9b779.json","checksum":"207dfecac3c9b77946692ee38cd8857e1c39395bf1ac6e44a74c1fa01bbd4586"},{"code":"nl","name":"Nederlands","filename":"language-nl-e83303c66f1b9cb9.json","checksum":"e83303c66f1b9cb9a090fa7cf2ca774f528db18dfbb66d08430c29f66847dc20"},{"code":"pt","name":"Português","filename":"language-pt-067cbff2d3903c0f.json","checksum":"067cbff2d3903c0f4327c655ed577aa835604c65d17220639804d89de359e45e"},{"code":"ro","name":"Română","filename":"language-ro-8c157e60ccd1bf3a.json","checksum":"8c157e60ccd1bf3aa401e38402717a779b2488e95189810c766f1c0210f346c7"},{"code":"ru","name":"Русский","filename":"language-ru-671d9641124e8900.json","checksum":"671d9641124e8900697315b99b07ddd3ee40a7cb8f75efe428d923876cf1e16a"},{"code":"sk","name":"Slovenčina","filename":"language-sk-847654e334427c3e.json","checksum":"847654e334427c3e944674bf436031c323a756a58a6c29fb632436ebfba59e0c"},{"code":"sv","name":"Svenska","filename":"language-sv-651ab4188ef0adcc.json","checksum":"651ab4188ef0adcce92b7242977924571da9c00f6f7c1227d3d2434f3b24879d"},{"code":"th","name":"ไทย","filename":"language-th-44f4db8304f0dad7.json","checksum":"44f4db8304f0dad74c4451a3791d6caff8b1fdf5bb6dfe916ec1ad3a234681d0"},{"code":"uk","name":"Українська","filename":"language-uk-51deb4957a12faa7.json","checksum":"51deb4957a12faa7b5c433b108dfe8cde374649dcc1289a24c7501c95419766b"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-41b18534a348934f.json","checksum":"41b18534a348934f7a24533a67a6fe59137561773552958e3c0013d00d2b83ee"},{"code":"cs","name":"Čeština","filename":"language-cs-13f6f120f85e192b.json","checksum":"13f6f120f85e192b99aaf0a234fb242aff5c5e6528d65a568c178d3c317122a2"},{"code":"da","name":"Dansk","filename":"language-da-c3a2c527a3d225b6.json","checksum":"c3a2c527a3d225b6ca62e5825119333bbd5d61e368b2b1ebaae08b64e10f7cdf"},{"code":"de","name":"Deutsch","filename":"language-de-062399340b02eae8.json","checksum":"062399340b02eae84741d2a0c3333ae84588c92aea9c749f64b02ee2115c5004"},{"code":"el","name":"Ελληνικά","filename":"language-el-d4c006293a764a83.json","checksum":"d4c006293a764a830de180769a09da699c6439771b2b7f42ec5c0ede6c8be60d"},{"code":"es","name":"Español","filename":"language-es-ddf45bbce8294c68.json","checksum":"ddf45bbce8294c682cb088fc0c69b7d422fa1ac3c2cf536e67096cf6e361b486"},{"code":"fr","name":"Français","filename":"language-fr-6bb9480e92e383c8.json","checksum":"6bb9480e92e383c8c42c473c4fe18a9a8e1801bde432e145220d9ce9f136d5d4"},{"code":"hu","name":"Magyar","filename":"language-hu-823e0b2234210cd5.json","checksum":"823e0b2234210cd5bc255c354c7c5f3314e381c6701b197383c3a409072c3a22"},{"code":"it","name":"Italiano","filename":"language-it-2817763fc428cc22.json","checksum":"2817763fc428cc22d06bcd8d727623c1dc6d7104577d61ce44937a3f9b23bedd"},{"code":"nl","name":"Nederlands","filename":"language-nl-99ea25d71c51324e.json","checksum":"99ea25d71c51324e7a5df2dc92c9f182da0798f67353359c2974b44f016022e5"},{"code":"pt","name":"Português","filename":"language-pt-d211123fadbe2726.json","checksum":"d211123fadbe272682764d1b6f39a56daf0c3335cfb499c69ce4e885aafe2d98"},{"code":"ro","name":"Română","filename":"language-ro-8561b3b6b53c8818.json","checksum":"8561b3b6b53c8818560192af47c86afe315b7991d11d207a40aba4cf25ca2260"},{"code":"ru","name":"Русский","filename":"language-ru-8c6ed58614148195.json","checksum":"8c6ed5861414819597c74a00f713f43cf4ab7e3384281a0a938360170e18012e"},{"code":"sk","name":"Slovenčina","filename":"language-sk-1f8e9a83b13f3dce.json","checksum":"1f8e9a83b13f3dceaa6d4faf2b777aabdf5dd6b2f51fc5d86278100acb81e166"},{"code":"sv","name":"Svenska","filename":"language-sv-027eece9f889147b.json","checksum":"027eece9f889147bc2f353018af0f60298263c03a0aec0064a7caeb0007a1625"},{"code":"th","name":"ไทย","filename":"language-th-22ba37ec729584e7.json","checksum":"22ba37ec729584e77aac7e71e8ad0de17003527e1e5548f3d222efa2cbef2e5c"},{"code":"uk","name":"Українська","filename":"language-uk-d40d34901b65696d.json","checksum":"d40d34901b65696de36b04790c04f34de3d8f3d34e09fc040f1107bf0544b28a"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3115,7 +3117,7 @@ const toggleDomains = new Set(['light','switch','fan','input_boolean']);
 // urządzenia z prostym włącz/wyłącz na kafelku urządzenia (nawilżacz: humidifier.turn_on/turn_off)
 const powerDomains = new Set([...toggleDomains,'humidifier']);
 // stuknięcie kafelka otwiera okienko Aura zamiast okna HA (devicePopup)
-const POPUP_DOMAINS = new Set(['lock','cover','camera','person','device_tracker','light','switch','fan','input_boolean','sensor','binary_sensor','scene','script','button','input_button']);
+const POPUP_DOMAINS = new Set(['lock','cover','vacuum','camera','person','device_tracker','light','switch','fan','input_boolean','sensor','binary_sensor','scene','script','button','input_button']);
 // integracje z lokalizatorami i klapkami dla zwierząt: bez wyboru w Ustawieniach Aura pokazuje ich zwierzęta na zakładce Osoby
 const PET_PLATFORMS = ['tractive','surepetcare','weenect'];
 const oid = row => row.id.split('.').slice(1).join('.');
@@ -3306,7 +3308,7 @@ const PREF_FIELD = {
     : k === 'count' ? Number.isInteger(x) && x >= 1 && x <= PTZ_PRESETS_MAX : k === 'speed' ? PTZ_SPEEDS.some(([n])=>n === x) : k === 'split' && x === true),
   gates:v=>Array.isArray(v) && v.length <= CAM_GATE_MAX && v.every(x=>typeof x === 'string' && CAM_GATE_ID.test(x)) && new Set(v).size === v.length,
   levels:v=>Array.isArray(v) && v.length <= LIGHT_LEVEL_MAX && v.every(n=>Number.isInteger(n) && n >= 1 && n <= 100) && new Set(v).size === v.length,
-  hidden:v=>typeof v === 'boolean',vehicle:v=>typeof v === 'boolean',readonly:v=>typeof v === 'boolean',confirm:v=>typeof v === 'boolean',presets:v=>Array.isArray(v) && v.length <= 4 && v.every(n=>Number.isInteger(n) && n >= 0 && n <= 100),tilt_open:v=>v === 50 || v === 100,closed_at:v=>coverGapOk(v),cover_status:v=>typeof v === 'string' && COVER_STATUS_ID.test(v),
+  hidden:v=>typeof v === 'boolean',vehicle:v=>typeof v === 'boolean',readonly:v=>typeof v === 'boolean',confirm:v=>typeof v === 'boolean',robot_rooms:v=>v === false,presets:v=>Array.isArray(v) && v.length <= 4 && v.every(n=>Number.isInteger(n) && n >= 0 && n <= 100),tilt_open:v=>v === 50 || v === 100,closed_at:v=>coverGapOk(v),cover_status:v=>typeof v === 'string' && COVER_STATUS_ID.test(v),
   cover_switches:v=>Array.isArray(v) && v.length <= COVER_SWITCH_MAX && v.every(x=>typeof x === 'string' && COVER_SWITCH_ID.test(x)) && new Set(v).size === v.length,
   nosec:v=>typeof v === 'boolean',nolamp:v=>typeof v === 'boolean',batmute:v=>typeof v === 'boolean',power:v=>typeof v === 'string' && ENTITY_REF.test(v),icon:v=>securityActionIcon(v),name:v=>typeof v === 'string' && v.trim().length > 0 && v.length <= 60,
   media_audio:v=>typeof v === 'string' && /^media_player\.[a-z0-9_]+$/.test(v),kind:v=>['shade','awning','window','gate','door','damper','other','light','fan','socket','tv','soundbar','speaker','radio','receiver'].includes(v),room:v=>typeof v === 'string' && v.length > 0 && v.length <= 64,
@@ -3750,7 +3752,7 @@ const cleanEvCharge = v => {
 const maUserOk = v => typeof v === 'string' && v === v.trim() && v.length > 0 && v.length <= 100 && !/[\u0000-\u001f\u007f]/.test(v);
 const maUserUnknown = error => (error?.translation_key ?? error?.error?.translation_key) === 'invalid_username';
 const PREF_CLEAN = {
-  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','tilt_open','closed_at','cover_status','cover_switches','levels','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio','gates','ptz','camplayer']) : undefined,
+  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','tilt_open','closed_at','cover_status','cover_switches','levels','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio','gates','ptz','camplayer','robot_rooms']) : undefined,
   rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','room_notice','pos','hidden']) : undefined,
   cameras:(id,v)=>id.length <= 300 && typeof v === 'string' && /^camera\.[a-z0-9_]+$/.test(v) ? v : undefined,
   energy:(id,v)=>['grid_power','solar_power','battery_power','battery_soc','home_power','usage_energy','flow_devices','invert','skip',...SPLIT_POWER_KEYS].includes(id) ? (refList(v) ? v : undefined)
@@ -8585,6 +8587,12 @@ class AuraDomu extends HTMLElement {
       const now = list.includes(light.attrs.effect) ? light.attrs.effect : '';
       return {title:T('Efekt'),value:now,back:`[data-pick=effect][data-id="${id}"]`,options:[...(now ? [] : [['',T('Wybierz')]]),...list.map(e=>[e,this.effectLabel(light,e)])]};
     }
+    if (kind === 'suction') {
+      const robot = this.row(id), list = this.vacuumSpeeds(robot);
+      if (!list.length || this.readOnly(id)) return null;
+      const now = list.includes(robot.attrs.fan_speed) ? robot.attrs.fan_speed : '';
+      return {title:T('Moc ssania'),value:now,back:`[data-pick=suction][data-id="${id}"]`,options:[...(now ? [] : [['',T('Wybierz')]]),...list.map(s=>[s,this.vacuumSpeedLabel(robot,s)])]};
+    }
     if (kind === 'lang') {
       const installed = LANGUAGE_CATALOG?.filter(entry=>entry.code === this.lang || languageInstalled(entry)).map(entry=>entry.code) || langCodes();
       const pref = this.langPref();
@@ -8887,6 +8895,7 @@ class AuraDomu extends HTMLElement {
       if (['select','input_select'].includes(domain)) void this.call(pick.id,domain,'select_option',{entity_id:pick.id,option:val},'Nie udało się zmienić trybu.');
     }
     if (pick.kind === 'effect' && val) void this.lightColor(pick.id,{effect:val},'Nie udało się zmienić efektu.');
+    if (pick.kind === 'suction' && val) void this.call(`${pick.id}:set_fan_speed`,'vacuum','set_fan_speed',{entity_id:pick.id,fan_speed:val},'Odkurzacz nie przyjął polecenia.');
     if (pick.kind === 'room') this.editEntity(pick.id,o=>{ if (val) o.room = val; else delete o.room; },true);
     if (pick.kind === 'media') {
       const sharedVisibility = this.sharedArea('entities') || this.activeSharedDraft()?.base?.enabled && this.activeSharedDraft().base.sections.entities;
@@ -10339,6 +10348,7 @@ class AuraDomu extends HTMLElement {
     }
     if (act === 'ed-camplayer' && this.row(id)?.domain === 'camera' && ['','yes','no'].includes(val)) this.setCamPlayer(id,val);
     if (act === 'ed-kind') this.editEntity(id,o=>{ if (val) o.kind = val; else delete o.kind; });
+    if (act === 'ed-robot' && val === 'robot_rooms') { this.vacPick = null; this.editEntity(id,o=>{ if (o[val] === false) delete o[val]; else o[val] = false; }); }
     if (act === 'ed-ro') this.editEntity(id,o=>{ if (o.readonly) delete o.readonly; else o.readonly = true; });
     if (act === 'ed-level-del') this.editEntity(id,o=>{ const cur = Array.isArray(o.levels) ? o.levels : this.lightLevels(this.row(id)); o.levels = cur.filter(n=>n !== Number(val)); });
     if (act === 'ed-level-reset') this.editEntity(id,o=>{ delete o.levels; });
@@ -10602,6 +10612,7 @@ class AuraDomu extends HTMLElement {
       ${cover && this.coverKindOf(row) === 'shade' && (Number(row.attrs.supported_features) & 4) > 0 ? `<p class="note-line">${T('Przyciski pozycji na kafelku (najwyżej 4)')}</p><div class="modes">${COVER_PRESET_OPTIONS.map(n=>btn('ed-preset',`${n}%`,String(n),this.coverPresets(row.id).includes(n))).join('')}${Array.isArray(own.presets) ? btn('ed-preset',T('Domyślne'),'reset',false) : ''}</div>${this.coverGapEditor(row,own)}` : ''}
       ${cover && this.coverKindOf(row) === 'shade' && (Number(row.attrs.supported_features) & (16 | 32 | 128)) > 0 ? `<p class="note-line">${T('Lamele są otwarte (poziomo) przy')}</p><div class="modes">${[['',T('Automatycznie')],['50','50%'],['100','100%']].map(([v,l])=>btn('ed-tilt-open',l,v,String(own.tilt_open ?? '') === v)).join('')}</div><p class="note-line">${T('Zmień, gdy rysunek źle pokazuje lamele. Wybierz 50%, jeśli zamykają się w obie strony.')}</p>` : ''}
       ${cover && this.coverKindOf(row) === 'shade' ? `<p class="note-line">${T('Dodatkowy stan')}</p>${this.coverExtraPick(row,'coverstatus')}<p class="note-line">${T('Dodatkowe przyciski')}</p>${this.coverExtraPick(row,'coverswitches')}<p class="note-line">${T('Na przykład stan i przełącznik automatycznej osłony przed słońcem. Stan widać na kafelku, przyciski w okienku, a pierwszy przełącznik także w menu pokoju.')}</p>` : ''}
+      ${this.vacuumEditor(row,btn)}
       ${row.domain === 'light' && this.canDim(row) && !own.readonly ? this.lightLevelEditor(row,own) : ''}
       ${group ? `<p class="note-line">${T('Strumień kamery')}</p><div class="modes">${btn('ed-stream',T('Automatycznie'),'',!stream)}${group.options.map(o=>btn('ed-stream',this.row(o)?.name || o,o,stream === o)).join('')}</div>` : ''}
       ${row.domain === 'camera' ? `<p class="note-line">${T('Przyciski przy kamerze')}</p>${this.camGatePick(row.id)}
@@ -14197,8 +14208,8 @@ class AuraDomu extends HTMLElement {
       : lockBtn('unlock',armed ? 'Stuknij ponownie' : 'Odblokuj',['unlocked','open'].includes(st),armed ? ' arm' : '') + lockBtn('lock','Zablokuj',st === 'locked')
         + (canOpen ? lockBtn('open',armedOpen ? 'Stuknij ponownie' : 'Otwórz',st === 'open',armedOpen ? ' arm' : '') : '');
   }
-  // Okienko Aura zamiast okna „więcej informacji” HA: zamki, bramy i rolety, kamery, osoby, a także światła, przełączniki,
-  // czujniki, sceny i skrypty. Termostaty, odtwarzacze, odkurzacze, alarm i reszta mają w HA więcej, niż pokazałoby okienko,
+  // Okienko Aura zamiast okna „więcej informacji” HA: zamki, bramy i rolety, odkurzacze, kamery, osoby, a także światła, przełączniki,
+  // czujniki, sceny i skrypty. Termostaty, odtwarzacze, alarm i reszta mają w HA więcej, niż pokazałoby okienko,
   // więc tam zostaje okno HA. `popups: false` w YAML wraca do okna HA wszędzie; encje tylko do podglądu też idą do HA
   devicePopup(row) {
     if (!row || this.config?.popups === false || this.readOnly(row.id)) return false;
@@ -14953,6 +14964,25 @@ class AuraDomu extends HTMLElement {
     return `<div class="pop-spark" aria-hidden="true"><svg viewBox="0 0 300 70" preserveAspectRatio="none"><path class="area" d="${line}L300 70L0 70Z"/><path class="line" d="${line}"/></svg><small class="ps-max">${escapeHTML(n(max))}</small><small class="ps-min">${escapeHTML(n(min))}</small><small class="ps-span">24 h</small></div>`;
   }
   // okienko domyślne: światło, przełącznik, wentylator, czujnik, scena, skrypt, przycisk
+  // okienko odkurzacza: te same polecenia co na karcie, moc ssania i „Znajdź robota”; każda część tylko wtedy, gdy robot ją obsługuje
+  vacuumParts(row) {
+    const on = available(row), a = row.attrs, id = escapeHTML(row.id), name = this.labelFor(row), ro = this.readOnly(row.id);
+    const tone = !on || row.state === 'error' ? 'bad' : ['cleaning','returning'].includes(row.state) ? 'busy' : '';
+    const rooms = this.vacuumRooms(row), picked = this.vacuumPicked(row,rooms).length;
+    const buttons = on && !ro ? this.vacuumButtons(row,picked) + (this.vacuumCan(row,512,false) ? this.vacuumButton(row,'locate','Znajdź robota','bell') : '') : '';
+    const speed = on && !ro && this.vacuumSpeeds(row).length ? `<div class="pop-dim pop-suction"><span aria-hidden="true">${escapeHTML(T('Moc ssania'))}</span>${this.pickButton('suction','suction-pick',row.id)}</div>` : '';
+    const bat = this.deviceBatteryRow(row.id);
+    return {
+      head:this.popHead(this.prefs().entities[row.id]?.icon || 'vacuum',tone,name,this.popRoom(row,name)),
+      state:this.popState(this.stateText(row),tone),
+      controls:buttons || speed ? `<div class="pop-controls">${this.vacuumRoomsHTML(row,rooms)}${buttons ? `<div class="pop-lock-btns">${buttons}</div>` : ''}${speed}</div>` : !on ? `<p class="note-line">${escapeHTML(T('Urządzenie jest niedostępne.'))}</p>` : null,
+      info:this.popRows([
+        [T('Ostatnia zmiana'),this.popWhen(Date.parse(this._hass?.states?.[row.id]?.last_changed || ''))],
+        bat && bat.id !== row.id ? [T('Bateria'),this.batteryText(bat),this.batteryWeak(bat)] : a.battery_level != null && [T('Bateria'),`${format(a.battery_level)}%`],
+      ].filter(r=>r && r[1])),
+      actions:this.popActions(row),
+    };
+  }
   genericParts(row) {
     const on = available(row), d = row.domain, id = escapeHTML(row.id), name = this.labelFor(row), isOn = row.state === 'on';
     const toggle = toggleDomains.has(d) && ['on','off'].includes(row.state), run = ['scene','script','button','input_button'].includes(d);
@@ -14993,6 +15023,7 @@ class AuraDomu extends HTMLElement {
     if (row.domain === 'camera') return this.cameraParts(row);
     if (['person','device_tracker'].includes(row.domain)) return this.personParts(row);
     if (['lock','cover'].includes(row.domain)) return this.deviceParts(row);
+    if (row.domain === 'vacuum') return this.vacuumParts(row);
     return this.genericParts(row);
   }
   renderPopup() {
@@ -15729,12 +15760,98 @@ class AuraDomu extends HTMLElement {
     return this.entityTile(row,{...item,glyph:'film',toggle:false,player},extra);
   }
 
+  // VacuumEntityFeature: 4 pauza, 16 do stacji, 32 moc ssania, 512 znajdź, 8192 start. Encja bez supported_features: `unknown`
+  vacuumCan(row,bit,unknown = true) { const sf = Number(row.attrs.supported_features); return Number.isFinite(sf) ? (sf & bit) > 0 : unknown; }
+  vacuumSpeeds(row) {
+    const list = row?.domain === 'vacuum' && available(row) && this.vacuumCan(row,32) && Array.isArray(row.attrs.fan_speed_list) ? row.attrs.fan_speed_list : [];
+    return [...new Set(list.filter(s=>typeof s === 'string' && s))];
+  }
+  // nazwa mocy ssania od integracji (HA ją tłumaczy); bez tłumaczenia „max_plus” → „Max plus”
+  vacuumSpeedLabel(row,speed) {
+    const st = this._hass?.states?.[row.id];
+    try { const t = typeof this._hass?.formatEntityAttributeValue === 'function' && st ? this._hass.formatEntityAttributeValue(st,'fan_speed',speed) : ''; if (typeof t === 'string' && t.trim() && t !== speed) return t; } catch {}
+    return speed === 'off' ? T('Wył.') : cap(this.displayText(speed).replace(/_/g,' '));
+  }
+  vacuumButton(row,svc,label,glyph,ok = true) {
+    return `<button class="mini"${['return_to_base','dock','locate'].includes(svc) ? '' : ' data-focus="start"'} data-act="vacuum" data-cmd="${svc}" data-id="${escapeHTML(row.id)}" ${!available(row) || !ok || this.pending.has(`${row.id}:${svc}`) ? 'disabled' : ''}>${icon(glyph)}${escapeHTML(T(label))}</button>`;
+  }
+  // encje tego samego urządzenia HA co odkurzacz
+  vacuumSiblings(row,domain) {
+    const reg = this._hass?.entities || {}, dev = reg[row.id]?.device_id;
+    return dev ? Object.values(reg).filter(e=>e?.device_id === dev && e.entity_id?.startsWith(`${domain}.`) && !e.hidden && !e.hidden_by && !e.disabled_by) : [];
+  }
+  // nazwa wybranej mapy (piętra), gdy robot ma ich kilka
+  vacuumFloor(row) {
+    const s = this._hass?.states?.[this.vacuumSiblings(row,'select').find(e=>['selected_map','active_map'].includes(e.translation_key))?.entity_id]?.state;
+    return s && !['unknown','unavailable'].includes(s) ? s : '';
+  }
+  // przypisanie pokoi robota do obszarów HA jest w opcjach encji; czytane przy otwarciu okna i najwyżej raz na minutę
+  vacuumOptions(id) {
+    const memo = this.vacOpts ||= new Map(), who = this._hass?.user?.id ?? '', conn = this._hass?.connection, last = memo.get(id), same = last && last.who === who && last.conn === conn;
+    if (same && (last.busy || Date.now() - last.at < 60000) || typeof this._hass?.callWS !== 'function') return same ? last.data : undefined;
+    const now = {who,conn,at:Date.now(),busy:true,data:same ? last.data : undefined};
+    memo.set(id,now);
+    void (async () => {
+      let data = null;
+      try { const e = await this._hass.callWS({type:'config/entity_registry/get',entity_id:id}); if (e) data = e.options?.vacuum || {}; } catch {}
+      now.busy = false; now.data = data;
+      if (memo.get(id) === now) this.queue();
+    })();
+    return now.data;
+  }
+  // pokoje do wyboru: obszary HA z pokojami wybranej mapy. null: robot tego nie umie, dane jeszcze się ładują albo wszystkie przypisane pokoje są na innym piętrze; pusta lista: brak przypisania
+  vacuumRooms(row) {
+    if (!available(row) || this.readOnly(row.id) || !this.vacuumCan(row,16384,false)) return null;
+    const opt = this.vacuumOptions(row.id);
+    if (!opt) return null;
+    const segs = new Map((Array.isArray(opt.last_seen_segments) ? opt.last_seen_segments : []).map(x=>[String(x?.id),x])), floor = fold(this.vacuumFloor(row)), known = floor && [...segs.values()].some(x=>fold(x.group) === floor);
+    const all = Object.entries(isObj(opt.area_mapping) ? opt.area_mapping : {}).map(([area,ids])=>({area,name:this._hass?.areas?.[area]?.name,segs:strList(ids)})).filter(r=>r.name && r.segs.length);
+    const here = all.filter(r=>r.segs.some(x=>!known || !segs.get(x)?.group || fold(segs.get(x).group) === floor));
+    return here.length || !all.length ? here : null;
+  }
+  // wybór tylko na postoju: w czasie sprzątania, pauzy i powrotu robot kończy poprzednie zadanie
+  vacuumPicked(row,rooms = this.vacuumRooms(row)) {
+    if (!rooms?.length || !['docked','idle'].includes(row.state)) return [];
+    const set = this.vacPick?.id === row.id ? this.vacPick.set : null;
+    return set ? rooms.filter(r=>set.has(r.area)) : [];
+  }
+  pickVacuumRoom(id,area) {
+    const row = this.row(id), rooms = row && this.vacuumRooms(row);
+    if (!rooms?.some(r=>r.area === area) || !['docked','idle'].includes(row.state)) return;
+    if (this.vacPick?.id !== id) this.vacPick = {id,set:new Set()};
+    const set = this.vacPick.set;
+    if (!set.delete(area)) set.add(area);
+    this.queue();
+  }
+  async cleanVacuumRooms(id) {
+    const row = this.row(id), areas = row ? this.vacuumPicked(row).map(r=>r.area) : [];
+    if (!areas.length || this.pending.has(`${id}:clean_area`)) return;
+    if (await this.call(`${id}:clean_area`,'vacuum','clean_area',{entity_id:id,cleaning_area_id:areas},'Odkurzacz nie przyjął polecenia.') && this.vacPick?.id === id) { this.vacPick = null; this.queue(); }
+  }
+  // przyciski pokoi można ukryć w „Dostosuj”
+  vacuumShowsRooms(row) { return this.prefs().entities[row.id]?.robot_rooms !== false; }
+  vacuumEditor(row,btn) {
+    if (row.domain !== 'vacuum' || this.readOnly(row.id) || !this.vacuumCan(row,16384,false)) return '';
+    return `<p class="note-line">${T('W oknie robota')}</p><div class="modes">${btn('ed-robot',T('Pokoje jako przyciski'),'robot_rooms',this.vacuumShowsRooms(row))}</div>`;
+  }
+  vacuumRoomsHTML(row,rooms) {
+    if (!rooms || !this.vacuumShowsRooms(row)) return '';
+    if (!rooms.length) return `<p class="note-line vac-setup">${escapeHTML(T('Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.'))}</p>`;
+    if (!['docked','idle'].includes(row.state)) return '';
+    const on = new Set(this.vacuumPicked(row,rooms).map(r=>r.area));
+    return `<div class="vac-rooms" role="group" aria-label="${escapeHTML(T('Pokoje'))}"><span aria-hidden="true">${escapeHTML(T('Pokoje'))}</span>${rooms.map(r=>`<button class="mini" data-act="vac-room" data-id="${escapeHTML(row.id)}" data-val="${escapeHTML(r.area)}" aria-pressed="${on.has(r.area)}">${on.has(r.area) ? icon('check') : ''}${escapeHTML(this.displayText(r.name))}</button>`).join('')}</div>`;
+  }
+  vacuumButtons(row,picked = 0) {
+    if (picked) return `<button class="mini on" data-focus="start" data-act="vacuum" data-cmd="clean_area" data-id="${escapeHTML(row.id)}"${this.pending.has(`${row.id}:clean_area`) ? ' disabled' : ''}>${icon('arrow')}${escapeHTML(T('Sprzątaj wybrane ({n})',{n:picked}))}</button>`;
+    return (row.state === 'cleaning' ? (this.vacuumCan(row,4) ? this.vacuumButton(row,'pause','Wstrzymaj','power') : '') : this.vacuumCan(row,8192) ? this.vacuumButton(row,'start','Sprzątaj','arrow') : '')
+      + (this.vacuumCan(row,16) ? this.vacuumButton(row,'return_to_base','Do stacji','home',row.state !== 'docked' && row.state !== 'returning') : '');
+  }
   // odkurzacz: stan, bateria, moc ssania; Sprzątaj / Wstrzymaj / Do stacji (usługi vacuum.*)
   // kosiarka (lawn_mower.*) ma tę samą kartę: Koś / Wstrzymaj / Do stacji, inne nazwy usług i bity supported_features
   vacuumCard(device) {
     const row = this.row(device.entity);
     if (!row) return '';
-    const a = row.attrs, id = escapeHTML(row.id), on = available(row);
+    const a = row.attrs, id = escapeHTML(row.id);
     const bat = this.row(device.battery);
     const level = bat && available(bat) ? this.stateText(bat) : a.battery_level != null ? `${format(a.battery_level)}%` : null;
     const mower = row.domain === 'lawn_mower', working = mower ? 'mowing' : 'cleaning';
@@ -15755,12 +15872,10 @@ class AuraDomu extends HTMLElement {
         return [label || (key ? T(deviceLabels[key]) : this.labelFor(r)),text];
       }),
     ].filter(Boolean).map(([k,v])=>`<div><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`).join('');
-    const sf = Number(a.supported_features), can = bit => !Number.isFinite(sf) || (sf & bit) > 0;
-    const cmd = (svc,label,glyph,ok = true) => `<button class="mini"${svc === dock[1] ? '' : ' data-focus="start"'} data-act="vacuum" data-cmd="${svc}" data-id="${id}" ${!on || !ok || this.pending.has(`${row.id}:${svc}`) ? 'disabled' : ''}>${icon(glyph)}${escapeHTML(T(label))}</button>`;
-    const [start,pause,dock] = mower ? [[1,'start_mowing','Koś'],[2,'pause'],[4,'dock']] : [[8192,'start','Sprzątaj'],[4,'pause'],[16,'return_to_base']];
-    const actions = (row.state === working ? (can(pause[0]) ? cmd(pause[1],'Wstrzymaj','power') : '') : can(start[0]) ? cmd(start[1],start[2],'arrow') : '')
-      + (can(dock[0]) ? cmd(dock[1],'Do stacji','home',row.state !== 'docked' && row.state !== 'returning') : '');
-    return `<article class="tile${busy ? ' active' : ''}"><span class="label">${icon(deviceGlyph[mower ? 'mower' : 'vacuum'])}${escapeHTML(row.alias ? this.displayText(row.alias) : device.name ? this.displayText(device.name) : this.labelFor(row))}</span>
+    const title = escapeHTML(row.alias ? this.displayText(row.alias) : device.name ? this.displayText(device.name) : this.labelFor(row));
+    const mow = (svc,label,glyph,bit,ok = true) => this.vacuumCan(row,bit) ? this.vacuumButton(row,svc,label,glyph,ok) : '';
+    const actions = !mower ? this.vacuumButtons(row) : (row.state === working ? mow('pause','Wstrzymaj','power',2) : mow('start_mowing','Koś','arrow',1)) + mow('dock','Do stacji','home',4,row.state !== 'docked' && row.state !== 'returning');
+    return `<article class="tile${busy ? ' active' : ''}">${mower ? `<span class="label">${icon(deviceGlyph.mower)}${title}</span>` : `<button class="label blind-open" data-act="details" data-id="${id}" title="${id}">${icon(deviceGlyph.vacuum)}<span>${title}</span></button>`}
       <div class="card-body"><span class="big-value">${escapeHTML(this.stateText(row))}</span>${binWarning}${rows ? `<div class="device-rows">${rows}</div>` : ''}${actions ? `<div class="device-actions">${actions}</div>` : ''}</div></article>`;
   }
 
@@ -22236,7 +22351,8 @@ class AuraDomu extends HTMLElement {
     const here = location.pathname;
     const mode = (key,label,glyph) => `<button class="preset" data-act="theme-mode" data-mode="${key}" aria-pressed="${this.themeMode === key}">${icon(glyph)}${T(label)}</button>`;
     const row = (k,v) => `<div><span>${escapeHTML(T(k))}</span><b>${escapeHTML(v)}</b></div>`;
-    const tile = (glyph,title,body) => `<article class="tile"><span class="label">${icon(glyph)}${escapeHTML(T(title))}</span><div class="card-body">${body}</div></article>`;
+    // words: other names people look for, never shown, only read by the Settings search (translated like any text)
+    const tile = (glyph,title,body,words = '') => `<article class="tile"${words ? ` data-words="${escapeHTML(words)}"` : ''}><span class="label">${icon(glyph)}${escapeHTML(T(title))}</span><div class="card-body">${body}</div></article>`;
     const navNow = this.navMode(), navStyle = this.navIcons() ? 'icons' : 'standard';
     const navBtn = (key,label,glyph) => `<button class="preset" data-act="nav-mode" data-mode="${key}" aria-pressed="${navNow === key}">${icon(glyph)}${T(label)}</button>`;
     const animNow = this.animMode();
@@ -22260,7 +22376,7 @@ class AuraDomu extends HTMLElement {
       <p class="note-line">${T('Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.')}</p>
       ${zoomable ? `<p class="note-line set-label">${T('Wielkość wszystkiego na ekranie')}</p><div class="modes">${SCALES.map(n=>`<button class="preset" data-act="screen-scale" data-mode="${n}" aria-pressed="${scaleNow === n}">${n}%</button>`).join('')}</div>` : ''}${this.libraryCoversSetting()}
       <div class="device-actions"><button class="mini${this.lockArm === 'screen-reset' ? ' arm' : ''}" data-act="screen-reset">${icon('arrow')}${T(this.lockArm === 'screen-reset' ? 'Stuknij ponownie' : 'Przywróć domyślne')}</button></div>
-      <p class="note-line">${T('Gdy ekran wygląda źle, a Ustawień nie widać: dopisz #reset na końcu adresu pulpitu.')}</p>`);
+      <p class="note-line">${T('Gdy ekran wygląda źle, a Ustawień nie widać: dopisz #reset na końcu adresu pulpitu.')}</p>`,T('tryb ciemny, tryb nocny, rozmiar tekstu, rozmiar czcionki, powiększenie, kiosk, tablet na ścianie'));
     // dawny jeden kafelek „Ten ekran” podzielony na trzy (te same ustawienia, ten sam zapis na urządzeniu)
     const startNow = this.startTab();
     const menuTile = tile('rooms','Menu i ekran Domu',`<p class="note-line set-label">${T('Menu')}</p><div class="modes">${navBtn('top','Górne','arrow')}${navBtn('side','Boczne','rooms')}${navBtn('bottom','Dolne','more')}</div>
@@ -22274,7 +22390,7 @@ class AuraDomu extends HTMLElement {
       <p class="note-line set-label">${T('Kolumny na Domu')}</p><div class="modes">${HOME_COLS.map(k=>`<button class="preset" data-act="home-cols" data-mode="${k}" aria-pressed="${colsNow === k}">${k === 'auto' ? `${icon('spark')}${T('Automatycznie')}` : k}</button>`).join('')}</div>
       <p class="note-line">${T('Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.')}</p>
       <p class="note-line set-label">${T('Kolumny na pozostałych zakładkach')}</p><div class="modes">${HOME_COLS.map(k=>`<button class="preset" data-act="page-cols" data-mode="${k}" aria-pressed="${pageColsNow === k}">${k === 'auto' ? `${icon('spark')}${T('Automatycznie')}` : k}</button>`).join('')}</div>
-      <p class="note-line">${T('Dotyczy Pokoi, widoku pokoju i siatek kafelków na szerokim ekranie.')}</p>`);
+      <p class="note-line">${T('Dotyczy Pokoi, widoku pokoju i siatek kafelków na szerokim ekranie.')}</p>`,T('nawigacja, pasek boczny, strona domyślna, układ'));
     const saverTile = tile('moon','Wygaszacz i animacje',`<p class="note-line set-label">${T('Animacje')}</p><div class="modes">${anim('on','Zawsze','spark')}${anim('idle',this.idleDelay() < 6e4 ? T('Stop po {n} s bez dotyku',{n:Math.round(this.idleDelay() / 1000)}) : T('Stop po {n} min bez dotyku',{n:number.format(this.idleDelay() / 6e4)}),'clock')}${anim('off','Wyłączone','power')}</div>
       <p class="note-line set-label">${T('Wygaszacz ekranu')}</p><div class="modes">${saverBtns}</div>
       <div class="modes">${[['clock','Kula i orbita','spark'],['station','Stacja i pogoda','weather'],['horizon','Horyzont','home'],['oled','Minimalny','clock'],['black','Czarny ekran','moon']].map(([k,l,g])=>`<button class="preset" data-act="saver-style" data-mode="${k}" aria-pressed="${this.saverStyle() === k}">${icon(g)}${T(l)}</button>`).join('')}</div>
@@ -22282,7 +22398,7 @@ class AuraDomu extends HTMLElement {
       ${this.saverStyle() === 'black' ? '' : [['calendar','Kalendarz',this.calIds().length],['bins','Kosze',this.tabVisible('bins')]].filter(([, ,source])=>source).map(([key,label])=>`<p class="note-line set-label">${T(label)}</p><div class="modes" role="group" aria-label="${escapeHTML(T(label))}">${['on','off'].map(mode=>`<button class="preset" data-act="saver-info" data-key="${key}" data-mode="${mode}" aria-pressed="${this.saverInfoOn(key) === (mode === 'on')}">${T(mode === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>`).join('')}
       <div class="device-actions"><button class="mini" data-act="saver-test">${icon('moon')}${T('Pokaż teraz')}</button></div>
       <p class="note-line set-label">${T('Powrót na Dom')}</p><div class="modes" role="group" aria-label="${escapeHTML(T('Powrót na Dom'))}">${[0,...RETURN_TIMES].map(n=>`<button class="preset" data-act="return-time" data-mode="${n || 'off'}" aria-pressed="${this.returnDelay() === n * 1000}">${icon(n ? 'home' : 'power')}${escapeHTML(n ? saverLabel(n) : T('Wyłączony'))}</button>`).join('')}</div>
-      <p class="note-line">${T('Po tym czasie bez dotyku Aura wraca na Dom, także z innego pulpitu otwartego skrótem z menu Aury. Nie przerywa kamery, alarmu ani niezapisanych zmian.')}</p>`);
+      <p class="note-line">${T('Po tym czasie bez dotyku Aura wraca na Dom, także z innego pulpitu otwartego skrótem z menu Aury. Nie przerywa kamery, alarmu ani niezapisanych zmian.')}</p>`,T('uśpienie, bezczynność, czuwanie, wypalanie ekranu'));
     const dash = tile('rooms','Pulpit',`<div class="device-rows">${row('Pokoje',String(rooms.length))}${row('Światła',String(lights))}${row('Urządzenia',String(devices))}</div>
       <p class="note-line">${T(admin ? 'Pokoje i urządzenia zmieniasz w konfiguracji karty (lista „rooms”).' : 'Pulpit może zmieniać tylko administrator.')}</p>
       <div class="device-actions">${admin ? `<button class="mini" data-act="ha-nav" data-to="${escapeHTML(here)}?disable_km&edit=1">${icon('arrow')}${T('Edytuj pulpit')}</button>` : ''}<button class="mini" data-act="ha-nav" data-to="${escapeHTML(here)}?disable_km">${icon('arrow')}${T('Pokaż menu HA')}</button></div>`);
@@ -22359,7 +22475,7 @@ class AuraDomu extends HTMLElement {
       return `<div class="ui-pref"><p>${escapeHTML(heading)}</p><button class="mini" data-act="pick" data-pick="person-device" data-id="${escapeHTML(p.row.id)}" aria-haspopup="dialog" aria-label="${escapeHTML(`${heading}: ${choice}`)}">${escapeHTML(choice)}</button></div>`;
     }).join('');
     // dawny kafelek „Dom i domownicy” podzielony według tematu (te same ustawienia i zapis)
-    const peopleTile = `<article class="tile wide-tile"><span class="label">${icon('person')}${T('Osoby')}</span><div class="card-body">
+    const peopleTile = `<article class="tile wide-tile" data-words="${escapeHTML(T('rodzina, mieszkańcy, lokalizacja, kot, pies'))}"><span class="label">${icon('person')}${T('Osoby')}</span><div class="card-body">
       ${line('Domownicy',names(strList(U.people),entLabel,'Wszystkie osoby z Home Assistant'),pickBtn('people',T('Wybierz osoby')))}
       ${personDeviceLines}
       ${line('Zwierzęta',T('Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.'),`${pickBtn('pets',strList(U.pets).length ? names(strList(U.pets),entLabel,'') : T('Wybierz zwierzęta'))}<div class="modes">${[[false,'Widoczne'],[true,'Ukryte']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="pets_hidden" data-val="${v}" aria-pressed="${(U.pets_hidden === true) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`)}
@@ -22371,7 +22487,7 @@ class AuraDomu extends HTMLElement {
       ${this.config?.calendar !== false && this.binSource()?.calendars.length ? line('Odbiory odpadów wśród wydarzeń','',`<div class="modes">${[[true,'Włączone'],[false,'Wyłączone']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="bins_in_events" data-val="${v}" aria-pressed="${(U.bins_in_events === true) === v}">${T(l)}</button>`).join('')}</div>`) : ''}
       ${this.kidsPref(line)}
       ${line('Ukryj wydarzenia ze słowami',T('Np. urodziny, spotkanie. Oddziel przecinkami. Wydarzenie z którymkolwiek słowem w nazwie nie pokaże się w Aurze.'),`<div class="ui-words"><input class="ed-input cal-hide" value="${escapeHTML(U.cal_hide || '')}" maxlength="200" aria-label="${escapeHTML(T('Ukryj wydarzenia ze słowami'))}"><button class="mini" data-act="cal-hide-save">${T('Zapisz')}</button></div>`)}</div></article>`;
-    const binsTile = `<article class="tile wide-tile"><span class="label">${icon('bin')}${T('Kosze')}</span><div class="card-body">
+    const binsTile = `<article class="tile wide-tile" data-words="${escapeHTML(T('śmieci, odpady, recykling, wywóz'))}"><span class="label">${icon('bin')}${T('Kosze')}</span><div class="card-body">
       ${this.tabVisible('bins') && this.tabVisible('calendar') ? line('Gdzie pokazać kosze',T('Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.'),`<div class="modes">${[[false,'W zakładce Kalendarz'],[true,'Osobna zakładka']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="bins_tab" data-val="${v}" aria-pressed="${!this.binsInCalendar() === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`) : ''}
       ${this.binsInCalendar() ? line('Co wyżej w Kalendarzu','',`<div class="modes">${[[false,'Wydarzenia'],[true,'Kosze']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="bins_on_top" data-val="${v}" aria-pressed="${(U.bins_on_top === true) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`) : ''}
       ${line('Kalendarze koszy',`${strList(U.bins_calendar).length ? T('Wybrane: {n}',{n:names(strList(U.bins_calendar),entLabel,'')}) : T('Automatycznie')}. ${T('Zwykle wystarczy jeden. Kilka wybierz tylko, gdy gmina ma osobny kalendarz dla każdego kosza.')}`,pickBtn('bins_calendar',T('Wybierz kalendarze')))}
@@ -22407,7 +22523,7 @@ class AuraDomu extends HTMLElement {
       const r = this.row(d.id), name = entLabel(d.id);
       return `<div class="f1-row">${icon('plug')}<div><b>${escapeHTML(name)}</b><small>${escapeHTML(r && available(r) ? fmtW(this.watts(d.id)) : T('Brak odczytu'))}</small></div><button class="mini" data-act="stop-min" data-val="${escapeHTML(d.id)}" data-min="${d.min}" aria-label="${escapeHTML(T('Czas postoju: {n}',{n:name}))}">${escapeHTML(minLabel(d.min))}</button></div>`;
     }).join('');
-    const noticeTile = `<article class="tile wide-tile"><span class="label">${icon('bell')}${T('Komunikaty na Domu')}</span><div class="card-body"><p class="note-line">${T('Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.')}</p>
+    const noticeTile = `<article class="tile wide-tile" data-words="${escapeHTML(T('powiadomienia, alerty, ostrzeżenia'))}"><span class="label">${icon('bell')}${T('Komunikaty na Domu')}</span><div class="card-body"><p class="note-line">${T('Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.')}</p>
       <div class="card-list">${noticeSrc.map(([k,g,l,n])=>{ const on = this.noticeOn(k); return `<div class="f1-row${on ? '' : ' done'}">${icon(g)}<div><b>${escapeHTML(T(l))}</b><small>${escapeHTML(n)}</small></div><button class="toggle" data-act="notice-src" data-val="${k}" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Ukryj: {n}' : 'Pokaż: {n}',{n:T(l)}))}">${icon('power')}</button></div>`; }).join('')}</div>
       ${line('Próg słabej baterii',T('Dla chipa i komunikatu na Domu (bez YAML).'),`<div class="modes">${[10,15,20,25].map(n=>`<button class="mini" data-act="bat-low" data-val="${n}" aria-pressed="${this.batteryLow() === n}">${n}%</button>`).join('')}</div>`)}
       ${line('Czas ciszy czujnika',T('Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.'),`<div class="modes">${[12,24,48].map(n=>`<button class="mini" data-act="silent-hrs" data-val="${n}" aria-pressed="${this.silentHours() === n}">${escapeHTML(T('{n} godz.',{n}))}</button>`).join('')}</div>`)}
@@ -22448,9 +22564,9 @@ class AuraDomu extends HTMLElement {
     }).join('');
     const rateOptions = this.rateOptionsHTML();
     const solarNightOn = this.prefs().energy?.solar_zero_at_night === true;
-    const energyTile = `<article class="tile wide-tile"><span class="label">${icon('bolt')}${T('Czujniki energii')}</span><div class="card-body"><p class="note-line">${T('Wybierz czujniki mocy, gdy panel Energia w HA ich nie ma. Możesz dodać kilka instalacji PV i magazynów. Zapis: Twoje konto HA.')}</p><p class="note-line">${T('Aura liczy: dom = sieć + panele + magazyn, chyba że wybierzesz własny czujnik poboru domu. Wybrane tu czujniki mają pierwszeństwo przed panelem Energia HA.')}</p>${energyRows.includes('data-act="energy-flip"') ? `<p class="note-line">${T('Magazyn: plus to rozładowanie. Sieć: plus to pobór. Gdy czujnik liczy odwrotnie, stuknij ⇅.')}</p>` : ''}<div class="card-list">${energyRows}</div>${splitUsed ? '' : `<div class="device-actions"><button class="mini" data-act="energy-split" aria-pressed="${splitOpen}">${icon('pylon')}${T('Osobne czujniki: pobór i oddawanie')}</button></div>`}${splitOpen ? `<p class="note-line">${T('Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.')}</p>` : ''}<div class="ui-pref"><p>${escapeHTML(T('Falownik wyłącza się w nocy'))}<small>${escapeHTML(T('Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.'))}</small></p><div class="modes">${[[false,'Wył.'],[true,'Wł.']].map(([v,l])=>`<button class="preset" data-act="solar-night" data-val="${v}" aria-pressed="${solarNightOn === v}">${escapeHTML(T(l))}</button>`).join('')}</div></div><div class="ui-pref"><p>${escapeHTML(T('Diagram przepływu energii'))}<small>${escapeHTML(T('Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.'))}</small></p><div class="modes">${[[false,'Wył.'],[true,'Wł.']].map(([v,l])=>`<button class="preset" data-act="flow-diagram" data-val="${v}" aria-pressed="${this.flowDiagramOn() === v}">${escapeHTML(T(l))}</button>`).join('')}</div></div></div></article>`;
+    const energyTile = `<article class="tile wide-tile" data-words="${escapeHTML(T('fotowoltaika, energia słoneczna, bateria, licznik'))}"><span class="label">${icon('bolt')}${T('Czujniki energii')}</span><div class="card-body"><p class="note-line">${T('Wybierz czujniki mocy, gdy panel Energia w HA ich nie ma. Możesz dodać kilka instalacji PV i magazynów. Zapis: Twoje konto HA.')}</p><p class="note-line">${T('Aura liczy: dom = sieć + panele + magazyn, chyba że wybierzesz własny czujnik poboru domu. Wybrane tu czujniki mają pierwszeństwo przed panelem Energia HA.')}</p>${energyRows.includes('data-act="energy-flip"') ? `<p class="note-line">${T('Magazyn: plus to rozładowanie. Sieć: plus to pobór. Gdy czujnik liczy odwrotnie, stuknij ⇅.')}</p>` : ''}<div class="card-list">${energyRows}</div>${splitUsed ? '' : `<div class="device-actions"><button class="mini" data-act="energy-split" aria-pressed="${splitOpen}">${icon('pylon')}${T('Osobne czujniki: pobór i oddawanie')}</button></div>`}${splitOpen ? `<p class="note-line">${T('Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.')}</p>` : ''}<div class="ui-pref"><p>${escapeHTML(T('Falownik wyłącza się w nocy'))}<small>${escapeHTML(T('Po zachodzie słońca traktuj niedostępny czujnik PV jako 0 W, żeby wyliczyć pobór domu.'))}</small></p><div class="modes">${[[false,'Wył.'],[true,'Wł.']].map(([v,l])=>`<button class="preset" data-act="solar-night" data-val="${v}" aria-pressed="${solarNightOn === v}">${escapeHTML(T(l))}</button>`).join('')}</div></div><div class="ui-pref"><p>${escapeHTML(T('Diagram przepływu energii'))}<small>${escapeHTML(T('Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.'))}</small></p><div class="modes">${[[false,'Wył.'],[true,'Wł.']].map(([v,l])=>`<button class="preset" data-act="flow-diagram" data-val="${v}" aria-pressed="${this.flowDiagramOn() === v}">${escapeHTML(T(l))}</button>`).join('')}</div></div></div></article>`;
     // cena prądu i szczyt mocy: osobne kafelki zamiast końcówki „Czujników energii”
-    const priceTile = `<article class="tile wide-tile"><span class="label">${icon('bolt')}${T('Cena prądu')}</span><div class="card-body">${rateOptions}<p>${T('Wykres cen prądu')}</p><p class="note-line">${T('Ceny na dziś i jutro z Nord Pool, Octopus Energy, Energi Data Service, ENTSO-e, Amber i podobnych integracji. Wykres pojawia się na zakładce Energia.')}</p>${this.pickButton('price','price-pick')}</div></article>`;
+    const priceTile = `<article class="tile wide-tile" data-words="${escapeHTML(T('taryfa, koszt, rachunek'))}"><span class="label">${icon('bolt')}${T('Cena prądu')}</span><div class="card-body">${rateOptions}<p>${T('Wykres cen prądu')}</p><p class="note-line">${T('Ceny na dziś i jutro z Nord Pool, Octopus Energy, Energi Data Service, ENTSO-e, Amber i podobnych integracji. Wykres pojawia się na zakładce Energia.')}</p>${this.pickButton('price','price-pick')}</div></article>`;
     const peakTile = `<article class="tile wide-tile"><span class="label">${icon('pylon')}${T('Szczyt mocy')}</span><div class="card-body">${this.peakSettingsHTML()}</div></article>`;
     const flat = (this.allRooms || []).map(c=>({id:String(c.id),name:c.name || c.id,cfg:c})).filter(r=>r.id !== '__unassigned');
     const floorKeys = [...new Set(flat.map(r=>String(r.cfg?.floor ?? '')))];
@@ -22478,7 +22594,7 @@ class AuraDomu extends HTMLElement {
     const presenceModes = presenceOn && hasMotion ? `<div class="modes">${[[false,'Tylko obecność','person'],[true,'Ruch i obecność','sensor']].map(([v,l,g])=>`<button class="preset" data-act="room-presence-motion" data-val="${v}" aria-pressed="${presMotion === v}">${icon(g)}${escapeHTML(T(l))}</button>`).join('')}</div>` : '';
     const camSecNow = this.cameraRefreshSec();
     const camRefreshRow = line('Odświeżanie migawek kamer','',`<div class="modes">${CAM_REFRESH_TIMES.map(n=>`<button class="preset" data-act="cam-refresh" data-val="${n}" aria-pressed="${camSecNow === n}">${escapeHTML(T('{n} s',{n}))}</button>`).join('')}</div>`);
-    const roomTile = roomList.length ? `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Pokoje i piętra')}</span><div class="card-body"><p class="note-line">${T('Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.')}</p><div class="card-list">${roomRows}${groupRow}${scenesRow}${presenceRow}</div>${presenceModes}${camRefreshRow}</div></article>` : '';
+    const roomTile = roomList.length ? `<article class="tile wide-tile" data-words="${escapeHTML(T('obszary, strefy'))}"><span class="label">${icon('rooms')}${T('Pokoje i piętra')}</span><div class="card-body"><p class="note-line">${T('Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.')}</p><div class="card-list">${roomRows}${groupRow}${scenesRow}${presenceRow}</div>${presenceModes}${camRefreshRow}</div></article>` : '';
     // gotowa konfiguracja: to, co karta teraz pokazuje, jako YAML do skopiowania (karta nie zapisuje pulpitu sama)
     const eff = this.effective(), m = this.getModel();
     const yaml = `type: custom:aura-domu\n${toYaml(eff)}`;
@@ -22490,7 +22606,7 @@ class AuraDomu extends HTMLElement {
       ${this.showGen ? `<pre class="gen-yaml">${escapeHTML(yaml)}</pre>` : ''}</div></article>`;
     this.genYaml = yaml;
     const store = this.ensureStore(), own = prefsCount(store.user), home = prefsCount(store.system);
-    const aura = `<article class="tile wide-tile"><span class="label">${icon('settings')}${T('Ustawienia Aura domu')}</span><div class="card-body">
+    const aura = `<article class="tile wide-tile" data-words="${escapeHTML(T('kopia zapasowa, eksport, import, przywracanie'))}"><span class="label">${icon('settings')}${T('Ustawienia Aura domu')}</span><div class="card-body">
       <div class="device-rows">${row('Zapis',T(store.status === 'synced' ? 'Twoje konto HA · wszystkie Twoje urządzenia' : 'Tylko ta przeglądarka'))}${row('Twoje zmiany',String(own))}${home ? row('Domyślne dla domu',String(home)) : ''}</div>
       <p class="note-line">${T('Ukryte, przemianowane i ręcznie wybrane urządzenia zapisują się na Twoim koncie Home Assistanta i działają na każdym Twoim urządzeniu. Kopia przenosi je na inne konto, np. tabletu na ścianie. Karta nie zmienia niczego w Home Assistant.')}</p>
       <p class="note-line">${T('Aktualizacja Aura domu zachowuje ustawienia z tej karty i konfigurację YAML pulpitu. Nadpisuje tylko plik aura-domu.js, więc nie zmieniaj go ręcznie.')}</p>
@@ -22584,7 +22700,7 @@ class AuraDomu extends HTMLElement {
     if (fold) fold.open = true;
   }
   // Suche in den Einstellungen: zeigt nur Kacheln (und in langen Kacheln nur Zeilen), deren Text alle Wörter enthält.
-  // Sucht im angezeigten Text, also in jeder Sprache; Groß-/Kleinschreibung und Akzente zählen nicht.
+  // Sucht im angezeigten Text und in `data-words` (inne nazwy, też przetłumaczone), also in jeder Sprache; Groß-/Kleinschreibung und Akzente zählen nicht.
   updateSettingsFoldButton() {
     const button = this.$('[data-act="settings-fold-all"]');
     if (!button) return;
@@ -22614,7 +22730,7 @@ class AuraDomu extends HTMLElement {
       const copy = el.cloneNode(true);
       copy.querySelectorAll('.dev-list,.setup-diagnostic-results,.language-manager .card-list,svg').forEach(x=>x.remove());
       const extra = [...copy.querySelectorAll('[aria-label],[title],[placeholder]')].map(x=>[x.getAttribute('aria-label'),x.getAttribute('title'),x.getAttribute('placeholder')].join(' '));
-      return norm(`${copy.textContent} ${copy.getAttribute?.('aria-label') || ''} ${extra.join(' ')}`);
+      return norm(`${copy.textContent} ${copy.getAttribute?.('data-words') || ''} ${copy.getAttribute?.('aria-label') || ''} ${extra.join(' ')}`);
     };
     const hit = el => { const t = text(el); return words.every(w=>t.includes(w)); };
     layout.classList.toggle('searching',on);
@@ -24398,7 +24514,9 @@ class AuraDomu extends HTMLElement {
     if (act === 'lock') void this.lockCmd(id,button.dataset.cmd);
     if (act === 'gate-open' && this.armTap(`${id}:open`)) void this.call(`${id}:open_cover`,'cover','open_cover',{entity_id:id},'Brama nie przyjęła polecenia.');
     if (act === 'hrv-speed' && ['increase_speed','decrease_speed'].includes(button.dataset.cmd)) void this.call(`${id}:${button.dataset.cmd}`,'fan',button.dataset.cmd,{entity_id:id},'Rekuperator nie przyjął polecenia.');
-    if (act === 'vacuum') { const mower = id.startsWith('lawn_mower.'); void this.call(`${id}:${button.dataset.cmd}`,mower ? 'lawn_mower' : 'vacuum',button.dataset.cmd,{entity_id:id},mower ? 'Kosiarka nie przyjęła polecenia.' : 'Odkurzacz nie przyjął polecenia.'); }
+    if (act === 'vacuum' && button.dataset.cmd === 'clean_area') void this.cleanVacuumRooms(id);
+    else if (act === 'vacuum') { const mower = id.startsWith('lawn_mower.'); void this.call(`${id}:${button.dataset.cmd}`,mower ? 'lawn_mower' : 'vacuum',button.dataset.cmd,{entity_id:id},mower ? 'Kosiarka nie przyjęła polecenia.' : 'Odkurzacz nie przyjął polecenia.'); }
+    if (act === 'vac-room') this.pickVacuumRoom(id,button.dataset.val);
     if (act === 'media-shortcut') void this.mediaCmd(id,button.dataset.cmd);
     if (act === 'media') void this.call(`${id}:${button.dataset.cmd}`,'media_player',button.dataset.cmd,{entity_id:id},'Odtwarzacz nie przyjął polecenia.');
     if (act === 'select') void this.call(id,'select','select_option',{entity_id:id,option:button.dataset.option},'Nie udało się zmienić trybu.');
@@ -24710,7 +24828,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.34.0 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.35.0 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

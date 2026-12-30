@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.35.0
+
+- **Robot vacuum window:** tap the name of the robot to open its Aura window, with start, pause and dock, the suction level and Find robot. Only the things your robot supports are shown.
+- **Clean chosen rooms:** choose one or more rooms in that window and tap Clean selected. It works with robots that can clean by area in Home Assistant. Assign the rooms to areas once in the settings of the vacuum in Home Assistant; until then, Aura shows a hint. You can hide the room buttons with the gear in the window.
+- **Search in Settings** now also knows other common words, in every language. For example, dark mode, text size, trash, tariff or backup take you to the right place.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.34.0
 
 - **Heat pump:** choose the compressor and the hot water valve in Settings → Heating → Heat pump, and Aura shows whether the pump is on standby, heats the hot water or heats the home. There is also a choice for valves that work the other way round. A pump known only by its power now shows standby when it does nothing.
