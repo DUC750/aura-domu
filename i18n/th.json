@@ -1353,6 +1353,7 @@
     "Własny tekst": "ข้อความที่กำหนดเอง",
     "Bez tekstu": "ไม่มีข้อความ",
     "Wpisz tekst nagłówka": "ป้อนข้อความส่วนหัว",
+    "Okładki multimediów": "ภาพปกสื่อ",
     "Konto Music Assistant": "บัญชี Music Assistant",
     "Ulubione w bibliotece multimediów pokażą listę tego konta. Wpisz nazwę użytkownika z Music Assistant, może być inna niż w Home Assistant. Bez wyboru lista jest taka jak dotąd. Zapis: Twoje konto HA.": "รายการโปรดในคลังสื่อจะแสดงรายการของบัญชีนี้ ใส่ชื่อผู้ใช้จาก Music Assistant ซึ่งอาจต่างจากชื่อใน Home Assistant หากไม่เลือก รายการจะเหมือนเดิม บันทึกในบัญชี HA ของคุณ",
     "Sprawdzam konto…": "กำลังตรวจสอบบัญชี…",

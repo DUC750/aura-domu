@@ -1353,6 +1353,7 @@
     "Własny tekst": "Texte personnalisé",
     "Bez tekstu": "Sans texte",
     "Wpisz tekst nagłówka": "Saisir le texte de l’en-tête",
+    "Okładki multimediów": "Pochettes des médias",
     "Konto Music Assistant": "Compte Music Assistant",
     "Ulubione w bibliotece multimediów pokażą listę tego konta. Wpisz nazwę użytkownika z Music Assistant, może być inna niż w Home Assistant. Bez wyboru lista jest taka jak dotąd. Zapis: Twoje konto HA.": "Les favoris de la médiathèque afficheront la liste de ce compte. Saisissez le nom d’utilisateur de Music Assistant, il peut être différent de celui de Home Assistant. Sans choix, la liste reste comme avant. Enregistré dans votre compte HA.",
     "Sprawdzam konto…": "Vérification du compte…",

@@ -1466,6 +1466,7 @@
     "Własny tekst": "Власний текст",
     "Bez tekstu": "Без тексту",
     "Wpisz tekst nagłówka": "Введіть текст шапки",
+    "Okładki multimediów": "Обкладинки медіа",
     "Konto Music Assistant": "Обліковий запис Music Assistant",
     "Ulubione w bibliotece multimediów pokażą listę tego konta. Wpisz nazwę użytkownika z Music Assistant, może być inna niż w Home Assistant. Bez wyboru lista jest taka jak dotąd. Zapis: Twoje konto HA.": "Обране в медіатеці покаже список цього облікового запису. Введіть ім’я користувача з Music Assistant, воно може відрізнятися від імені в Home Assistant. Без вибору список залишається таким, як раніше. Зберігається у вашому обліковому записі HA.",
     "Sprawdzam konto…": "Перевірка облікового запису…",
