@@ -844,6 +844,20 @@
       "calendar-typing-471.test.mjs",
       "history-tile-368.test.mjs"
     ],
+    "0.34.0 heat pump standby, hot water and home (481)": [
+      "heat-pump-mode-481.test.mjs"
+    ],
+    "0.34.0 all blinds of a room and hidden tiles in counts (479)": [
+      "room-covers-and-counts-479.test.mjs"
+    ],
+    "0.34.0 media library covers and groups (483, 485)": [
+      "media-library.test.mjs",
+      "media-range.test.mjs",
+      "media-scroll-cleanup.test.mjs"
+    ],
+    "0.34.0 the Aura player from a room (484)": [
+      "media-room-player.test.mjs"
+    ],
     "0.33.0 blinds closed with light gaps (479)": [
       "cover-gap-479.test.mjs"
     ],
