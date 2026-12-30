@@ -15,9 +15,13 @@ const node = (html, words = '') => {
   const textContent = unescape(html.replace(/<[^>]*>/g, ' '));
   return {textContent, words, classList: classes(), querySelector: () => null, querySelectorAll: () => [],
     getAttribute: k => k === 'data-words' ? words : null,
-    cloneNode() { return this; }};
+    // the search reads a copy and removes parts of it first
+    cloneNode() {
+      const labels = selector => selector.includes('.saved-where') ? [...html.matchAll(/<small class="saved-where">[^<]*<\/small>/g)] : [];
+      return {...this, querySelectorAll(selector) { return labels(selector).map(([label]) => ({remove: () => { this.textContent = unescape(html.replace(label, '').replace(/<[^>]*>/g, ' ')); }})); }};
+    }};
 };
-const setup = language => {
+const setup = (language, labels = true) => {
   const hass = makeHass({
     language,
     areas: [{id: 'salon', name: 'Salon'}],
@@ -25,6 +29,8 @@ const setup = language => {
   });
   const c = cardWith(hass, {rooms: [{id: 'salon', name: 'Salon', lights: ['light.salon']}]});
   c.queue = () => {};
+  c.ensureStore().status = 'synced';
+  if (!labels) c.savedWhere = () => '';
   let html = '';
   c.setHTML = (sel, v) => { if (sel === '#settings-body') html = v; };
   const m = c.getModel();
@@ -70,4 +76,13 @@ test('Settings search: the words stay invisible and an unknown word still finds 
   assert.ok(tiles.every(t => !/night mode|landing page|rubbish/.test(t.textContent)));
   assert.equal(find('zzzz').length, 0);
   assert.equal(empty.hidden, false);
+});
+
+test('Settings search: the label with the place of saving does not change what is found', () => {
+  for (const [language, query, label] of [['en', 'device', 'This device'], ['en', 'my account', 'My account'], ['de', 'Mein Konto', 'Mein Konto'], ['de', 'dieses Gerät', 'Dieses Gerät']]) {
+    const withLabels = setup(language), without = setup(language, false);
+    const found = ({tiles, find}) => { const hits = find(query); return tiles.map((t, i) => hits.includes(t) ? i : -1).filter(i => i >= 0); };
+    assert.ok(withLabels.tiles.filter(t => t.textContent.includes(label)).length > 3, `${language}: ${label}`);
+    assert.deepEqual(found(withLabels), found(without), `${language}: ${query}`);
+  }
 });
