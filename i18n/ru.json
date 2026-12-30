@@ -581,6 +581,8 @@
     "Do stacji": "На базу",
     "Moc ssania": "Мощность всасывания",
     "Znajdź robota": "Найти робота",
+    "Sprzątaj wybrane ({n})": "Убрать выбранные ({n})",
+    "Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.": "Чтобы выбирать комнаты здесь, привяжите их к пространствам в настройках пылесоса в Home Assistant.",
     "Kosz pełny": "Пылесборник заполнен",
     "Odkurzacz nie przyjął polecenia.": "Пылесос не принял команду.",
     "Kosi": "Косит",

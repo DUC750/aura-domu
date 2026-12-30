@@ -578,6 +578,8 @@
     "Do stacji": "Στη βάση",
     "Moc ssania": "Ισχύς αναρρόφησης",
     "Znajdź robota": "Εύρεση ρομπότ",
+    "Sprzątaj wybrane ({n})": "Καθαρισμός επιλεγμένων ({n})",
+    "Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.": "Για να επιλέγετε δωμάτια εδώ, αντιστοιχίστε τα σε περιοχές στις ρυθμίσεις της σκούπας στο Home Assistant.",
     "Kosz pełny": "Ο κάδος σκόνης είναι γεμάτος",
     "Odkurzacz nie przyjął polecenia.": "Η ηλεκτρική σκούπα απέρριψε την εντολή.",
     "Kosi": "Κουρεύει",

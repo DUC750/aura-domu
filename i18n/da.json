@@ -578,6 +578,8 @@
     "Do stacji": "Til ladestation",
     "Moc ssania": "Sugestyrke",
     "Znajdź robota": "Find robotten",
+    "Sprzątaj wybrane ({n})": "Rengør valgte ({n})",
+    "Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.": "Tildel rummene til områder i støvsugerens indstillinger i Home Assistant for at vælge rum her.",
     "Kosz pełny": "Støvbeholderen er fuld",
     "Odkurzacz nie przyjął polecenia.": "Robotstøvsugeren afviste kommandoen.",
     "Kosi": "Klipper",

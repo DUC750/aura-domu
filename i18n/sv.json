@@ -543,6 +543,8 @@
     "Do stacji": "Till dockningsstationen",
     "Moc ssania": "Sugkraft",
     "Znajdź robota": "Hitta roboten",
+    "Sprzątaj wybrane ({n})": "Städa valda ({n})",
+    "Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.": "Koppla rummen till områden i dammsugarens inställningar i Home Assistant för att välja rum här.",
     "Kosz pełny": "Dammbehållaren är full",
     "Odkurzacz nie przyjął polecenia.": "Dammsugaren tog inte emot kommandot.",
     "Kosi": "Klipper",

@@ -578,6 +578,8 @@
     "Do stacji": "กลับแท่น",
     "Moc ssania": "แรงดูด",
     "Znajdź robota": "ค้นหาหุ่นยนต์",
+    "Sprzątaj wybrane ({n})": "ทำความสะอาดที่เลือก ({n})",
+    "Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.": "หากต้องการเลือกห้องที่นี่ ให้กำหนดห้องให้กับพื้นที่ในการตั้งค่าเครื่องดูดฝุ่นใน Home Assistant",
     "Kosz pełny": "กล่องเก็บฝุ่นเต็ม",
     "Odkurzacz nie przyjął polecenia.": "หุ่นยนต์ดูดฝุ่นไม่รับคำสั่ง",
     "Kosi": "กำลังตัดหญ้า",

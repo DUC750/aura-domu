@@ -578,6 +578,8 @@
     "Do stacji": "Alla base",
     "Moc ssania": "Aspirazione",
     "Znajdź robota": "Trova robot",
+    "Sprzątaj wybrane ({n})": "Pulisci selezionate ({n})",
+    "Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.": "Per scegliere le stanze qui, assegnale alle aree nelle impostazioni dell’aspirapolvere in Home Assistant.",
     "Kosz pełny": "Contenitore della polvere pieno",
     "Odkurzacz nie przyjął polecenia.": "Il robot aspirapolvere ha rifiutato il comando.",
     "Kosi": "In funzione",

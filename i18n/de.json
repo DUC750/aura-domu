@@ -447,6 +447,8 @@
     "Do stacji": "Zur Ladestation",
     "Moc ssania": "Saugleistung",
     "Znajdź robota": "Roboter suchen",
+    "Sprzątaj wybrane ({n})": "Auswahl reinigen ({n})",
+    "Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.": "Um hier Räume zu wählen, ordne sie in den Einstellungen des Saugroboters in Home Assistant den Bereichen zu.",
     "Kosz pełny": "Staubbehälter voll",
     "Odkurzacz nie przyjął polecenia.": "Der Saugroboter hat den Befehl abgelehnt.",
     "Kosi": "Mäht",

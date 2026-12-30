@@ -1801,6 +1801,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .pop-map .pm-attr{position:absolute;right:8px;bottom:6px;padding:1px 6px;border-radius:6px;font-size:10px;background:color-mix(in srgb,var(--base) 80%,transparent);color:var(--muted)}
 .pop-nomap{display:flex;align-items:center;gap:8px;margin:0 0 14px}.pop-map-off{display:grid;place-items:center;align-content:center;gap:8px;height:150px;text-align:center;padding:0 16px}.pop-map-off small{font-size:11px;color:var(--muted)}.pop-nomap svg{width:16px;height:16px;flex:none}.aura-dialog a.mini{text-decoration:none;color:inherit}.pop-ico.person-ava{overflow:hidden;font-weight:600;font-size:18px;border:2px solid var(--tc)}.pop-ico.person-ava img{width:100%;height:100%;object-fit:cover}
 .aura-dialog:has(.pop-map){width:min(560px,calc(100vw / var(--aura-zoom,1) - 30px))}
+.vac-rooms{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.vac-rooms>span{flex:1 0 100%;font-size:13px;color:var(--muted)}.vac-rooms .mini{min-height:44px}.vac-rooms .mini[aria-pressed=true]{color:var(--accent);background:var(--concave);border-color:transparent;box-shadow:var(--sunken-sm)}
 .pop-cam{position:relative;aspect-ratio:16/9;margin:14px 0 16px;border-radius:16px;overflow:hidden;background:#000;box-shadow:var(--sunken-sm)}
 .pop-cam iframe,.pop-cam img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
 .cam-moves{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px;margin-bottom:14px}.cam-moves>span{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-width:0}.cam-moves .round{width:44px;height:44px;flex:none}.cam-moves svg{width:20px;height:20px}.cam-moves [aria-disabled=true]{opacity:.5}.cam-moves [data-hold]{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.cam-moves [data-hold]:active{color:var(--accent);box-shadow:var(--sunken-sm)}.cam-moves+.cam-hold-note{max-width:none;margin:-4px 0 14px;text-align:center}.cam-presets{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:16px}.cam-presets .mini{min-height:44px}.cam-moves [data-val=left] svg{transform:rotate(-90deg)}.cam-moves [data-val=right] svg{transform:rotate(90deg)}
@@ -2518,7 +2519,7 @@ const EN = {
   'Odtwórz / pauza':'Play / pause','Ciszej':'Volume down','Głośniej':'Volume up','Pełny':'Full','Tak':'Yes','Nie':'No',
   'Stan':'Status','Etap':'Stage','Pozostało':'Remaining','Postęp':'Progress','Koniec':'Ends','Warstwa':'Layer','Warstw':'Layers','Zadanie':'Job','Dysza':'Nozzle','Dysza · cel':'Nozzle · target','Stół':'Bed','Stół · cel':'Bed · target',
   'Filtr':'Filter','Porcje':'Portions','Wizyty dziś':'Visits today','Waga kota':'Cat weight','Czas wizyty':'Visit length','Użycia':'Uses','Ostatnia porcja':'Last portion','Bateria':'Battery','Pojemnik':'Bin','Zbiornik wody':'Water tank','Temperatura':'Temperature',
-  'Czyszczenie':'Clean','Sprzątaj':'Clean','Do stacji':'Dock','Moc ssania':'Suction','Znajdź robota':'Find robot','Odkurzacz nie przyjął polecenia.':'The vacuum rejected the command.','Kosi':'Mowing','Koś':'Mow','Kosiarka nie przyjęła polecenia.':'The lawn mower rejected the command.','Pralka':'Washer','Suszarka':'Dryer','Zmywarka':'Dishwasher','Zmywanie zakończone':'Dishes done','Nakarm':'Feed','Wstrzymaj':'Pause','Wznów':'Resume','Zatrzymaj':'Stop','Światło':'Light',
+  'Czyszczenie':'Clean','Sprzątaj':'Clean','Do stacji':'Dock','Moc ssania':'Suction','Znajdź robota':'Find robot','Sprzątaj wybrane ({n})':'Clean selected ({n})','Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.':'To choose rooms here, assign them to areas in the settings of the vacuum in Home Assistant.','Odkurzacz nie przyjął polecenia.':'The vacuum rejected the command.','Kosi':'Mowing','Koś':'Mow','Kosiarka nie przyjęła polecenia.':'The lawn mower rejected the command.','Pralka':'Washer','Suszarka':'Dryer','Zmywarka':'Dishwasher','Zmywanie zakończone':'Dishes done','Nakarm':'Feed','Wstrzymaj':'Pause','Wznów':'Resume','Zatrzymaj':'Stop','Światło':'Light',
   'Kosz pełny':'Dustbin full',
   // klimat i energia
   'wilgotność':'humidity','okno otwarte':'window open','Średnio {t} w {n}':'Average {t} across {n}','Brak odczytów temperatury':'No temperature readings','Na zewnątrz':'Outside','Pomieszczenia':'Rooms','Termostaty i klimatyzacja':'Thermostats and air conditioning',
@@ -14963,13 +14964,14 @@ class AuraDomu extends HTMLElement {
   vacuumParts(row) {
     const on = available(row), a = row.attrs, id = escapeHTML(row.id), name = this.labelFor(row), ro = this.readOnly(row.id);
     const tone = !on || row.state === 'error' ? 'bad' : ['cleaning','returning'].includes(row.state) ? 'busy' : '';
-    const buttons = on && !ro ? this.vacuumButtons(row) + (this.vacuumCan(row,512,false) ? this.vacuumButton(row,'locate','Znajdź robota','bell') : '') : '';
+    const rooms = this.vacuumRooms(row), picked = this.vacuumPicked(row,rooms).length;
+    const buttons = on && !ro ? this.vacuumButtons(row,picked) + (this.vacuumCan(row,512,false) ? this.vacuumButton(row,'locate','Znajdź robota','bell') : '') : '';
     const speed = on && !ro && this.vacuumSpeeds(row).length ? `<div class="pop-dim pop-suction"><span aria-hidden="true">${escapeHTML(T('Moc ssania'))}</span>${this.pickButton('suction','suction-pick',row.id)}</div>` : '';
     const bat = this.deviceBatteryRow(row.id);
     return {
       head:this.popHead(this.prefs().entities[row.id]?.icon || 'vacuum',tone,name,this.popRoom(row,name)),
       state:this.popState(this.stateText(row),tone),
-      controls:buttons || speed ? `<div class="pop-controls">${buttons ? `<div class="pop-lock-btns">${buttons}</div>` : ''}${speed}</div>` : !on ? `<p class="note-line">${escapeHTML(T('Urządzenie jest niedostępne.'))}</p>` : null,
+      controls:buttons || speed ? `<div class="pop-controls">${this.vacuumRoomsHTML(row,rooms)}${buttons ? `<div class="pop-lock-btns">${buttons}</div>` : ''}${speed}</div>` : !on ? `<p class="note-line">${escapeHTML(T('Urządzenie jest niedostępne.'))}</p>` : null,
       info:this.popRows([
         [T('Ostatnia zmiana'),this.popWhen(Date.parse(this._hass?.states?.[row.id]?.last_changed || ''))],
         bat && bat.id !== row.id ? [T('Bateria'),this.batteryText(bat),this.batteryWeak(bat)] : a.battery_level != null && [T('Bateria'),`${format(a.battery_level)}%`],
@@ -15769,7 +15771,68 @@ class AuraDomu extends HTMLElement {
   vacuumButton(row,svc,label,glyph,ok = true) {
     return `<button class="mini"${['return_to_base','dock','locate'].includes(svc) ? '' : ' data-focus="start"'} data-act="vacuum" data-cmd="${svc}" data-id="${escapeHTML(row.id)}" ${!available(row) || !ok || this.pending.has(`${row.id}:${svc}`) ? 'disabled' : ''}>${icon(glyph)}${escapeHTML(T(label))}</button>`;
   }
-  vacuumButtons(row) {
+  // encje tego samego urządzenia HA co odkurzacz
+  vacuumSiblings(row,domain) {
+    const reg = this._hass?.entities || {}, dev = reg[row.id]?.device_id;
+    return dev ? Object.values(reg).filter(e=>e?.device_id === dev && e.entity_id?.startsWith(`${domain}.`) && !e.hidden && !e.hidden_by && !e.disabled_by) : [];
+  }
+  // nazwa wybranej mapy (piętra), gdy robot ma ich kilka
+  vacuumFloor(row) {
+    const s = this._hass?.states?.[this.vacuumSiblings(row,'select').find(e=>['selected_map','active_map'].includes(e.translation_key))?.entity_id]?.state;
+    return s && !['unknown','unavailable'].includes(s) ? s : '';
+  }
+  // przypisanie pokoi robota do obszarów HA jest w opcjach encji; czytane przy otwarciu okna i najwyżej raz na minutę
+  vacuumOptions(id) {
+    const memo = this.vacOpts ||= new Map(), who = this._hass?.user?.id ?? '', conn = this._hass?.connection, last = memo.get(id), same = last && last.who === who && last.conn === conn;
+    if (same && (last.busy || Date.now() - last.at < 60000) || typeof this._hass?.callWS !== 'function') return same ? last.data : undefined;
+    const now = {who,conn,at:Date.now(),busy:true,data:same ? last.data : undefined};
+    memo.set(id,now);
+    void (async () => {
+      let data = null;
+      try { const e = await this._hass.callWS({type:'config/entity_registry/get',entity_id:id}); if (e) data = e.options?.vacuum || {}; } catch {}
+      now.busy = false; now.data = data;
+      if (memo.get(id) === now) this.queue();
+    })();
+    return now.data;
+  }
+  // pokoje do wyboru: obszary HA z pokojami wybranej mapy. null: robot tego nie umie, dane jeszcze się ładują albo wszystkie przypisane pokoje są na innym piętrze; pusta lista: brak przypisania
+  vacuumRooms(row) {
+    if (!available(row) || this.readOnly(row.id) || !this.vacuumCan(row,16384,false)) return null;
+    const opt = this.vacuumOptions(row.id);
+    if (!opt) return null;
+    const segs = new Map((Array.isArray(opt.last_seen_segments) ? opt.last_seen_segments : []).map(x=>[String(x?.id),x])), floor = fold(this.vacuumFloor(row)), known = floor && [...segs.values()].some(x=>fold(x.group) === floor);
+    const all = Object.entries(isObj(opt.area_mapping) ? opt.area_mapping : {}).map(([area,ids])=>({area,name:this._hass?.areas?.[area]?.name,segs:strList(ids)})).filter(r=>r.name && r.segs.length);
+    const here = all.filter(r=>r.segs.some(x=>!known || !segs.get(x)?.group || fold(segs.get(x).group) === floor));
+    return here.length || !all.length ? here : null;
+  }
+  // wybór tylko na postoju: w czasie sprzątania, pauzy i powrotu robot kończy poprzednie zadanie
+  vacuumPicked(row,rooms = this.vacuumRooms(row)) {
+    if (!rooms?.length || !['docked','idle'].includes(row.state)) return [];
+    const set = this.vacPick?.id === row.id ? this.vacPick.set : null;
+    return set ? rooms.filter(r=>set.has(r.area)) : [];
+  }
+  pickVacuumRoom(id,area) {
+    const row = this.row(id), rooms = row && this.vacuumRooms(row);
+    if (!rooms?.some(r=>r.area === area) || !['docked','idle'].includes(row.state)) return;
+    if (this.vacPick?.id !== id) this.vacPick = {id,set:new Set()};
+    const set = this.vacPick.set;
+    if (!set.delete(area)) set.add(area);
+    this.queue();
+  }
+  async cleanVacuumRooms(id) {
+    const row = this.row(id), areas = row ? this.vacuumPicked(row).map(r=>r.area) : [];
+    if (!areas.length || this.pending.has(`${id}:clean_area`)) return;
+    if (await this.call(`${id}:clean_area`,'vacuum','clean_area',{entity_id:id,cleaning_area_id:areas},'Odkurzacz nie przyjął polecenia.') && this.vacPick?.id === id) { this.vacPick = null; this.queue(); }
+  }
+  vacuumRoomsHTML(row,rooms) {
+    if (!rooms) return '';
+    if (!rooms.length) return `<p class="note-line vac-setup">${escapeHTML(T('Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.'))}</p>`;
+    if (!['docked','idle'].includes(row.state)) return '';
+    const on = new Set(this.vacuumPicked(row,rooms).map(r=>r.area));
+    return `<div class="vac-rooms" role="group" aria-label="${escapeHTML(T('Pokoje'))}"><span aria-hidden="true">${escapeHTML(T('Pokoje'))}</span>${rooms.map(r=>`<button class="mini" data-act="vac-room" data-id="${escapeHTML(row.id)}" data-val="${escapeHTML(r.area)}" aria-pressed="${on.has(r.area)}">${on.has(r.area) ? icon('check') : ''}${escapeHTML(this.displayText(r.name))}</button>`).join('')}</div>`;
+  }
+  vacuumButtons(row,picked = 0) {
+    if (picked) return `<button class="mini on" data-focus="start" data-act="vacuum" data-cmd="clean_area" data-id="${escapeHTML(row.id)}"${this.pending.has(`${row.id}:clean_area`) ? ' disabled' : ''}>${icon('arrow')}${escapeHTML(T('Sprzątaj wybrane ({n})',{n:picked}))}</button>`;
     return (row.state === 'cleaning' ? (this.vacuumCan(row,4) ? this.vacuumButton(row,'pause','Wstrzymaj','power') : '') : this.vacuumCan(row,8192) ? this.vacuumButton(row,'start','Sprzątaj','arrow') : '')
       + (this.vacuumCan(row,16) ? this.vacuumButton(row,'return_to_base','Do stacji','home',row.state !== 'docked' && row.state !== 'returning') : '');
   }
@@ -24440,7 +24503,9 @@ class AuraDomu extends HTMLElement {
     if (act === 'lock') void this.lockCmd(id,button.dataset.cmd);
     if (act === 'gate-open' && this.armTap(`${id}:open`)) void this.call(`${id}:open_cover`,'cover','open_cover',{entity_id:id},'Brama nie przyjęła polecenia.');
     if (act === 'hrv-speed' && ['increase_speed','decrease_speed'].includes(button.dataset.cmd)) void this.call(`${id}:${button.dataset.cmd}`,'fan',button.dataset.cmd,{entity_id:id},'Rekuperator nie przyjął polecenia.');
-    if (act === 'vacuum') { const mower = id.startsWith('lawn_mower.'); void this.call(`${id}:${button.dataset.cmd}`,mower ? 'lawn_mower' : 'vacuum',button.dataset.cmd,{entity_id:id},mower ? 'Kosiarka nie przyjęła polecenia.' : 'Odkurzacz nie przyjął polecenia.'); }
+    if (act === 'vacuum' && button.dataset.cmd === 'clean_area') void this.cleanVacuumRooms(id);
+    else if (act === 'vacuum') { const mower = id.startsWith('lawn_mower.'); void this.call(`${id}:${button.dataset.cmd}`,mower ? 'lawn_mower' : 'vacuum',button.dataset.cmd,{entity_id:id},mower ? 'Kosiarka nie przyjęła polecenia.' : 'Odkurzacz nie przyjął polecenia.'); }
+    if (act === 'vac-room') this.pickVacuumRoom(id,button.dataset.val);
     if (act === 'media-shortcut') void this.mediaCmd(id,button.dataset.cmd);
     if (act === 'media') void this.call(`${id}:${button.dataset.cmd}`,'media_player',button.dataset.cmd,{entity_id:id},'Odtwarzacz nie przyjął polecenia.');
     if (act === 'select') void this.call(id,'select','select_option',{entity_id:id,option:button.dataset.option},'Nie udało się zmienić trybu.');
