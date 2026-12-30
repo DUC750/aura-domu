@@ -1310,6 +1310,7 @@
     "Własny tekst": "Egen text",
     "Bez tekstu": "Ingen text",
     "Wpisz tekst nagłówka": "Ange text för sidhuvudet",
+    "Okładki multimediów": "Medieomslag",
     "Konto Music Assistant": "Music Assistant-konto",
     "Ulubione w bibliotece multimediów pokażą listę tego konta. Wpisz nazwę użytkownika z Music Assistant, może być inna niż w Home Assistant. Bez wyboru lista jest taka jak dotąd. Zapis: Twoje konto HA.": "Favoriter i mediebiblioteket visar listan för det här kontot. Skriv användarnamnet från Music Assistant, det kan skilja sig från namnet i Home Assistant. Utan val är listan som tidigare. Sparas i ditt HA-konto.",
     "Sprawdzam konto…": "Kontrollerar kontot…",

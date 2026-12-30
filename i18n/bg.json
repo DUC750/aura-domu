@@ -1544,6 +1544,7 @@
     "Magazyn: plus to rozładowanie. Sieć: plus to pobór. Gdy czujnik liczy odwrotnie, stuknij ⇅.": "Батерия: плюс значи разреждане. Мрежа: плюс значи мощност от мрежата. Ако сензор брои обратно, докоснете ⇅.",
     "Kolejność pokoi": "Ред на стаите",
     "Ustaw kolejność pokoi na każdym piętrze. Zapis: Twoje konto HA.": "Задайте реда на стаите на всеки етаж. Записано във вашия HA акаунт.",
+    "Okładki multimediów": "Обложки на мултимедията",
     "Konto Music Assistant": "Акаунт в Music Assistant",
     "Ulubione w bibliotece multimediów pokażą listę tego konta. Wpisz nazwę użytkownika z Music Assistant, może być inna niż w Home Assistant. Bez wyboru lista jest taka jak dotąd. Zapis: Twoje konto HA.": "Любимите в медийната библиотека ще показват списъка на този акаунт. Въведете потребителското име от Music Assistant, то може да е различно от това в Home Assistant. Без избор списъкът остава както досега. Записва се във вашия HA акаунт.",
     "Sprawdzam konto…": "Проверка на акаунта…",

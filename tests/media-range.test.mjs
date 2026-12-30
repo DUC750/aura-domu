@@ -62,3 +62,26 @@ test('active ranges stop accepting commands when access or capabilities change',
     }
   }
 });
+
+test('the chosen cover size also applies to the player: hidden removes the picture, its frame and the backdrop', () => {
+  const id = 'media_player.radio';
+  const h = makeHass({entities:[{id,state:'playing',attrs:{media_title:'Song',media_artist:'Band',entity_picture:'/api/media_player_proxy/x',supported_features:1}}]});
+  const c = cardWith(h), row = c.row(id);
+  c.playerRow = () => row;
+  const show = size => {
+    c.libraryCovers = () => size;
+    const dlg = {toggleAttribute(){},querySelector(){return null;}};
+    c.player = {id,dlg};
+    c.renderPlayer();
+    return dlg.innerHTML;
+  };
+  for (const size of ['small','medium','large']) {
+    const html = show(size);
+    assert.ok(html.includes(`<div class="mp-panel" data-cover="${size}"><div class="mp-art">`));
+    assert.match(html,/mp-backart/);
+  }
+  const hidden = show('hidden');
+  assert.match(hidden,/data-cover="hidden"/);
+  assert.doesNotMatch(hidden,/class="mp-art"|mp-backart|media_player_proxy/);
+  assert.match(hidden,/Song/);
+});

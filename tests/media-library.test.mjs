@@ -271,3 +271,70 @@ test('existing media settings survive backup and restore, and a library session 
   assert.deepEqual(restored.entities[first],existing.entities[first]);
   assert.deepEqual(restored.screen.mediapins,[first]);
 });
+
+test('library pictures come from HA, and addresses the page cannot load safely are left out', () => {
+  const {run} = setup(), parse = run('mediaLibraryResult');
+  const cover = 'https://i.scdn.co/image/cover';
+  const picture = (thumbnail,id = 'library://album/1') =>
+    parse('search',{result:[item('Album',{thumbnail,media_content_id:id})]}).items[0].picture;
+  assert.equal(picture(cover),cover);
+  assert.equal(picture('/local/logo.png'),'/local/logo.png');
+  assert.equal(picture('/api/media_player_proxy/media_player.a?token=x'),'/api/media_player_proxy/media_player.a?token=x');
+  assert.equal(picture('/api/image_proxy/a?authSig=x'),'/api/image_proxy/a?authSig=x');
+  for (const url of [null,undefined,'','javascript:alert(1)','data:image/png;base64,AA','//example.test/a.png',
+    '/api/brands/integration/tts/logo.png']) assert.equal(picture(url),'',String(url));
+  assert.equal(picture(cover,'radiobrowser://radio/1'),'');
+  assert.equal(picture(cover,'media-source://radio_browser/1'),'');
+  assert.equal(picture(cover,'media-source://media_source/local/a.mp3'),cover);
+  assert.equal(parse('favourites',{items:[{name:'Station',uri:'library://radio/1',image:cover}]},'radio').items[0].picture,cover);
+  assert.equal(parse('queue',{queue_id:'q',queue_items:[{name:'Song',queue_item_id:'1',media_item:{uri:'library://track/1',image:cover}}]})
+    .items[0].picture,cover);
+  const http = 'http://192.0.2.1:8095/imageproxy/a';
+  run('location.protocol = "http:"');
+  assert.equal(picture(http),http);
+  run('location.protocol = "https:"');
+  assert.equal(picture(http),'');
+});
+
+test('a list with pictures keeps one column for them, a list without pictures stays text only', () => {
+  const {c,rows,run} = setup();
+  const render = run('customElements.get("aura-domu")').prototype.renderPlayerLibrary;
+  const node = () => ({innerHTML:'',querySelector:()=>null}), children = [node(),node(),node()];
+  c.playerChoices = ()=>[];
+  c.$ = ()=>null;
+  const library = {mode:'browse',path:[],items:[],shown:50,loaded:true,query:''};
+  const p = {library,dlg:{toggleAttribute(){}},libraryView:{childElementCount:3,children,contains:()=>false,querySelector:()=>null}};
+  const html = items => { library.items = items; render.call(c,rows.get(first),p,{browse:true,play:true,types:[]}); return children[2].innerHTML; };
+  assert.doesNotMatch(html([{title:'Artists',canExpand:true}]),/mp-library-art/);
+  const mixed = html([{title:'Cover',picture:'https://example.test/a.png?x="1"',canPlay:true},{title:'None',id:'library://radio/5',canPlay:true}]);
+  assert.equal(mixed.match(/class="mp-library-art"/g).length,2);
+  assert.equal(mixed.match(/<img /g).length,1);
+  assert.match(mixed,/loading="lazy"[^>]*data-media-art data-glyph="sound"[^>]*src="https:\/\/example\.test\/a\.png\?x=&quot;1&quot;"/);
+});
+
+test('the size of the covers is chosen per device: hidden shows no picture, medium is the default', () => {
+  const {c,rows,run} = setup();
+  const proto = run('customElements.get("aura-domu")').prototype;
+  const node = () => ({innerHTML:'',querySelector:()=>null}), children = [node(),node(),node()];
+  c.playerChoices = ()=>[];
+  c.$ = ()=>null;
+  const library = {mode:'browse',path:[],items:[{title:'Cover',picture:'https://example.test/a.png',canPlay:true}],shown:50,loaded:true,query:''};
+  const p = {library,dlg:{toggleAttribute(){}},libraryView:{childElementCount:3,children,contains:()=>false,querySelector:()=>null}};
+  const html = size => { c.libraryCovers = ()=>size; proto.renderPlayerLibrary.call(c,rows.get(first),p,{browse:true,play:true,types:[]}); return children[2].innerHTML; };
+  for (const size of ['small','medium','large']) assert.match(html(size),new RegExp('class="mp-library-art" data-size="'+size+'"'));
+  assert.doesNotMatch(html('hidden'),/mp-library-art|<img/);
+  delete c.libraryCovers;
+  const read = value => { run('localStorage.setItem("aura-domu:media-covers",'+JSON.stringify(value)+')'); return proto.libraryCovers.call(c); };
+  assert.equal(proto.libraryCovers.call(c),'medium');
+  assert.equal(read('small'),'small');
+  assert.equal(read('hidden'),'hidden');
+  assert.equal(read('constructor'),'medium');
+  c.libraryCovers = ()=>'small';
+  c.maSpeakers = ()=>[first];
+  const setting = proto.libraryCoversSetting.call(c);
+  assert.equal(setting.match(/data-act="media-covers"/g).length,4);
+  assert.match(setting,/data-mode="small" aria-pressed="true"/);
+  c.maSpeakers = ()=>[];
+  c._hass = {states:{}};
+  assert.equal(proto.libraryCoversSetting.call(c),'','no player with a media library: no setting');
+});

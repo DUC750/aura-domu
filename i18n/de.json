@@ -1122,6 +1122,7 @@
     "Własny tekst": "Eigener Text",
     "Bez tekstu": "Ohne Text",
     "Wpisz tekst nagłówka": "Kopfzeilentext eingeben",
+    "Okładki multimediów": "Medien-Cover",
     "Konto Music Assistant": "Music-Assistant-Konto",
     "Ulubione w bibliotece multimediów pokażą listę tego konta. Wpisz nazwę użytkownika z Music Assistant, może być inna niż w Home Assistant. Bez wyboru lista jest taka jak dotąd. Zapis: Twoje konto HA.": "Die Favoriten in der Medienbibliothek zeigen die Liste dieses Kontos. Gib den Benutzernamen aus Music Assistant ein, er kann anders sein als in Home Assistant. Ohne Auswahl bleibt die Liste wie bisher. Gespeichert in deinem HA-Konto.",
     "Sprawdzam konto…": "Konto wird geprüft…",

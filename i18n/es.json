@@ -1400,6 +1400,7 @@
     "Własny tekst": "Texto personalizado",
     "Bez tekstu": "Sin texto",
     "Wpisz tekst nagłówka": "Introduce el texto del encabezado",
+    "Okładki multimediów": "Carátulas multimedia",
     "Konto Music Assistant": "Cuenta de Music Assistant",
     "Ulubione w bibliotece multimediów pokażą listę tego konta. Wpisz nazwę użytkownika z Music Assistant, może być inna niż w Home Assistant. Bez wyboru lista jest taka jak dotąd. Zapis: Twoje konto HA.": "Los favoritos de la biblioteca multimedia mostrarán la lista de esta cuenta. Escribe el nombre de usuario de Music Assistant, puede ser distinto del de Home Assistant. Si no eliges nada, la lista sigue como antes. Se guarda en tu cuenta de HA.",
     "Sprawdzam konto…": "Comprobando la cuenta…",
