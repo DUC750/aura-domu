@@ -1017,6 +1017,8 @@ button.srv-box:active,button.srv-row:active{box-shadow:var(--sunken-sm)}
 .block-head h2{display:flex;align-items:center;gap:9px;font-weight:500;font-size:21px;letter-spacing:-.04em}
 .block-head h2 svg{width:20px;height:20px;color:var(--accent)}
 @media(max-width:600px){.block-head{flex-wrap:wrap}}
+.block-head .room-covers{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:600px){.block-head .room-covers{display:grid;grid-template-columns:1fr 1fr;width:100%}.block-head .room-covers .mini{min-height:40px;justify-content:center;text-align:center}}
 .block-head .count{color:var(--muted);font-size:12px;font-weight:400;letter-spacing:0}
 .entity-extra{display:flex;align-items:center;gap:6px;margin-right:12px;flex:none}
 .entity-extra .round{width:34px;height:34px;font-size:13px}
@@ -6078,6 +6080,11 @@ class AuraDomu extends HTMLElement {
   }
   // the weather line and the forecast at the top of Home; the Weather tab does not change
   homeWeatherOn() { return this.uiPrefs().home_weather !== false; }
+  // #479 what the header of a tab counts: without the tiles hidden on this tab (all of them hidden: everything, as before)
+  tabCounted(tab,list,key) {
+    const hide = new Set(this.tabCustom(tab).hide), left = list.filter(x=>!hide.has(key(x)));
+    return left.length ? left : list;
+  }
   resolveTabGroup(tab,baseItems,{includeAdd = false} = {}) {
     const tc = this.tabCustom(tab), items = [...baseItems];
     if (includeAdd) for (const id of tc.add) {
@@ -9870,6 +9877,14 @@ class AuraDomu extends HTMLElement {
     const row = kind === 'climate' ? this.commandable(this.ringClimates(room))[0] : null;
     if (!row) return [];
     return [{key:`up:${row.id}`,cap:T('Cieplej'),glyph:'chevUp',run:()=>this.stepTemp(row.id,1)},{key:`down:${row.id}`,cap:T('Chłodniej'),glyph:'chevDown',run:()=>this.stepTemp(row.id,-1)}];
+  }
+  // #479 a room with two or more blinds: the same commands next to the heading on the page of the room
+  roomCoverButtons(room) {
+    if (this.commandable(this.ringShades(room)).length < 2) return '';
+    const look = {open:['▲','Otwórz wszystkie','open_cover'],half:['◐','50%','set_cover_position'],close:['▼','Zamknij wszystkie','close_cover'],stop:['■','Zatrzymaj','stop_cover']};
+    const btns = this.ringOptions('blinds',room).filter(o=>look[o.key]).map(({key})=>{ const [sign,label,cmd] = look[key];
+      return `<button class="mini" data-act="room-covers" data-id="${escapeHTML(room.id)}" data-cmd="${key}" ${this.pending.has(`ring:${room.id}:${cmd}`) ? 'disabled' : ''}><span aria-hidden="true">${sign}</span> ${escapeHTML(T(label))}</button>`; });
+    return btns.length ? `<span class="room-covers" role="group" aria-label="${escapeHTML(T('Rolety'))}">${btns.join('')}</span>` : '';
   }
   // slats: one button that opens and closes them; more than a fifth open counts as open
   ringSlats(room,shades) {
@@ -15249,13 +15264,13 @@ class AuraDomu extends HTMLElement {
     return `<article class="tile person-card${home ? ' active' : ''}" data-away="${!home}"><span class="label">${icon('person')}${escapeHTML([this.personWhere(row),since].filter(Boolean).join(' '))}</span><div class="card-body">${head}${lines.length ? `<div class="person-lines">${lines.join('')}</div>` : ''}${health}</div></article>`;
   }
   renderPersons() {
-    const list = this.personCards(), athome = list.filter(p=>this.atHome(p.row)).length;
+    const list = this.personCards(), counted = this.tabCounted('persons',list,p=>`per:${p.row.id}`), athome = counted.filter(p=>this.atHome(p.row)).length;
     // `persons_header`: auto (domyślnie) — liczba osób w domu i imiona (osobno w domu i poza domem, przy wielu skrócone);
     // summary — sama liczba; none — bez obrazka na górze. Miejsce każdej osoby jest na jej karcie.
     const mode = ['auto','summary','none'].includes(this.config?.persons_header) ? this.config.persons_header : 'auto';
     const names = group => group.length > 3 ? `${group.slice(0,2).map(p=>p.name).join(', ')} +${group.length - 2}` : group.map(p=>p.name).join(', ');
-    const home = list.filter(p=>this.atHome(p.row)), away = list.filter(p=>!this.atHome(p.row));
-    this.renderPageScene('persons','Osoby',T('W domu {n}/{m}',{n:athome,m:list.length}),'',mode === 'auto' ? [['home',home.length ? T('W domu: {n}',{n:names(home)}) : ''],['pin',away.length ? T('Poza domem: {n}',{n:names(away)}) : '','away']] : [],athome > 0);
+    const home = counted.filter(p=>this.atHome(p.row)), away = counted.filter(p=>!this.atHome(p.row));
+    this.renderPageScene('persons','Osoby',T('W domu {n}/{m}',{n:athome,m:counted.length}),'',mode === 'auto' ? [['home',home.length ? T('W domu: {n}',{n:names(home)}) : ''],['pin',away.length ? T('Poza domem: {n}',{n:names(away)}) : '','away']] : [],athome > 0);
     this.sceneMotion('persons',away.some(p=>available(p.row)) && 'away',away.some(p=>p.row.state === 'not_home') && 'road');
     const editing = this.tabEdit === 'persons';
     const g = this.tabGridItems('persons',list.map(p=>({key:`per:${p.row.id}`,label:p.name,html:this.personCard(p)})),'cards person-cards',{includeAdd:true,editing});
@@ -15377,7 +15392,7 @@ class AuraDomu extends HTMLElement {
       <div class="card-body"><button class="blind-open" data-act="details" data-id="${id}" data-val="art" tabindex="-1" aria-hidden="true">${art}</button><span class="value">${escapeHTML(this.stateText(row))}</span>${this.coverNote(row,item)}${ro ? '' : `<div class="blind-ctl${can(4) && on ? ' has-slider' : ''}">${slider}${can(1) ? b('open_cover','Otwórz','▲',!(row.state === 'open' && pos >= 100)) : ''}${can(8) ? b('stop_cover','Zatrzymaj','■',moving || !can(1) || !can(2)) : ''}${can(2) ? b('close_cover','Zamknij','▼',row.state !== 'closed') : ''}</div>`}${presetRow}${this.coverFully(row)}${this.coverTilt(row,item,item.name ? this.displayText(item.name) : this.labelFor(row))}</div></article>`;
   }
   renderCovers() {
-    const cs = this.coverSummary();
+    const all = this.coverSummary(), cs = all && {list:this.tabCounted('covers',all.list,r=>`cov:${r.id}`)};
     const shades = new Set(this.shadeRows().map(r=>r.id));
     const free = this.commandable(this.shadeRows()), any50 = free.some(r=>available(r) && (Number(r.attrs.supported_features) & 4));
     this.renderPageScene('covers','Pozycja',cs ? cap(this.shadesText(cs.list)) : T('Brak odczytu'),'',[
@@ -15497,7 +15512,7 @@ class AuraDomu extends HTMLElement {
       const allBtn = lights.length ? `<button class="mini" data-act="room" data-id="${escapeHTML(room.id)}" aria-pressed="${on > 0}" ${this.pending.has(`room:${room.id}`) ? 'disabled' : ''}>${icon('power')}${T(on ? 'Zgaś wszystkie' : 'Zapal wszystkie')}</button>` : '';
       const editing = Boolean(this.editMode), tab = `room:${room.id}`;
       const sections = this.roomTileSections(room), other = sections.pop();
-      body += sections.map(section=>this.renderRoomGrid(room,section,editing,section.id === 'lights' ? allBtn : '')).join('');
+      body += sections.map(section=>this.renderRoomGrid(room,section,editing,section.id === 'lights' ? allBtn : section.id === 'covers' ? this.roomCoverButtons(room) : '')).join('');
       body += this.block('Kamery','shield',this.cams(listOf(cfg.cameras)));
       body += this.renderRoomGrid(room,other,editing);
       const devices = (cfg.devices || []).filter(device=>!device[VIRTUAL_DEVICE]).map(device=>this.deviceCard(device)).join('');
@@ -24306,6 +24321,10 @@ class AuraDomu extends HTMLElement {
       if (cmd === 'stop_cover') this.popHold(id);
       if (cmd === 'close_fully') { if (row?.gap) void this.call(`${id}:${cmd}`,'cover','close_cover',{entity_id:id},'Roleta nie przyjęła polecenia.',true); return; }
       void this.call(`${id}:${cmd}`,'cover',cmd,{entity_id:id},'Roleta nie przyjęła polecenia.');
+    }
+    if (act === 'room-covers' && ['open','half','close','stop'].includes(button.dataset.cmd)) {
+      const room = this.getModel().rooms.find(r=>String(r.id) === id);
+      if (room) this.ringOptions('blinds',room).find(o=>o.key === button.dataset.cmd)?.run();
     }
     if (act === 'covers') {
       const bit = {open_cover:1,close_cover:2,set_cover_position:4}[button.dataset.cmd] || 0, cmd = button.dataset.cmd;
