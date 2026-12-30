@@ -706,10 +706,11 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .mp-library-tools:empty{display:none}
 .mp-library-tools .mini{min-height:44px;max-width:100%;white-space:normal;text-align:start}
 .mp-library-tools input{flex:1;min-width:0;min-height:44px;border:1px solid var(--edge);border-radius:12px;padding:8px 12px;background:var(--low);color:var(--ink);font:inherit;font-size:16px}
-.mp-library-tools [type=submit]{width:44px;justify-content:center;padding:0}
-.mp-library-tools [type=submit] svg{width:18px;height:18px}
+.mp-library-tools :is([type=submit],.mp-library-icon){width:44px;justify-content:center;padding:0}
+.mp-library-tools :is([type=submit],.mp-library-icon) svg{width:18px;height:18px}
 .mp-library-entry{margin-bottom:14px}
 .mp-library ul{padding:0;margin:8px 0;list-style:none}
+.mp-library-group{margin:18px 0 0;font-size:15px;font-weight:600}
 .mp-library-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--edge)}
 .mp-library-item > span{min-width:0;flex:1 1 11rem}
 .mp-library-art{display:grid;place-items:center;flex:none;width:48px;height:48px;overflow:hidden;border-radius:10px;background:var(--concave);color:var(--muted)}
@@ -2202,7 +2203,7 @@ const glyphs = {
   plug:'M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4',
   tv:'M3 6h18v12H3z M8 21h8 M12 18v3', speaker:'M7 3h10v18H7z M12 15.5a2.5 2.5 0 1 0 0 .1 M12 7.5h.01', soundbar:'M2 10h20v5H2z M6 12.5h.01 M10 12.5h.01 M14 12.5h.01 M18 12.5h.01 M5 17h2 M17 17h2',
   radio:'M4 9h16v11H4z M8 9l9-5 M8 14.5a2 2 0 1 0 0 .1 M14 13h3 M14 16h3', receiver:'M3 8h18v9H3z M7.5 12.5a2 2 0 1 0 0 .1 M12 11h6 M12 14h4 M5 17v2 M19 17v2', mediaOther:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M10 9v6l5-3z',
-  play:'M8 5.5v13l11-6.5z', pause:'M8 5h3v14H8z M13 5h3v14h-3z', stop:'M7 7h10v10H7z', prev:'M7 5v14 M18 6l-9 6 9 6z', next:'M17 5v14 M6 6l9 6-9 6z', minus:'M6 12h12', plus:'M6 12h12 M12 6v12',
+  play:'M8 5.5v13l11-6.5z', pause:'M8 5h3v14H8z M13 5h3v14h-3z', stop:'M7 7h10v10H7z', prev:'M7 5v14 M18 6l-9 6 9 6z', next:'M17 5v14 M6 6l9 6-9 6z', playnext:'M4 6h16 M4 12h7 M4 18h7 M15 11v8l6-4z', minus:'M6 12h12', plus:'M6 12h12 M12 6v12',
   pin:'M9 3h6l-1 6 3 3v2H7v-2l3-3z M12 14v7', pen:'M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z M14 6.5l3.5 3.5', eye:'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z M12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
   tune:'M4 7h9 M17 7h3 M15 5v4 M4 12h3 M11 12h9 M9 10v4 M4 17h11 M19 17h1 M17 15v4', pylon:'M12 3 7.5 21 M12 3l4.5 18 M9 8h6 M6 6h12 M8.4 13h7.2 M8.4 13l8.1 8 M15.6 13l-8.1 8',
   chevUp:'M6 14l6-6 6 6', chevDown:'M6 10l6 6 6-6', downEnd:'M6 7l6 6 6-6 M6 18h12', square:'M7.5 7.5h9v9h-9z', cross:'M7 7l10 10 M17 7 7 17',
@@ -5161,6 +5162,12 @@ function libraryPicture(url,id) {
 }
 const LIBRARY_COVERS = {hidden:'Ukryty', small:'Mały', medium:'Średni', large:'Duży'};
 const libraryGlyph = item => item.type === 'radio' || RADIO_DIRECTORY.test(item.id || '') || /^library:\/\/radio\//.test(item.id || '') ? 'radio' : 'sound';
+// Search results: which heading an entry belongs to. Music Assistant names the type in its ID, because HA has no class
+// for radio and audiobooks; for other players the media class is enough. '' = no heading.
+const libraryGroup = entry => {
+  const type = /^[a-z0-9_-]+:\/\/([a-z]+)\//i.exec(entry?.media_content_id || '')?.[1];
+  return [type,entry?.media_class].find(key=>Object.hasOwn(MEDIA_FAVOURITES,key || '')) || '';
+};
 function mediaLibraryResult(mode,data,mediaType) {
   const title = typeof data?.title === 'string' ? data.title : '';
   let entries, normalize;
@@ -5184,7 +5191,8 @@ function mediaLibraryResult(mode,data,mediaType) {
     // BrowseMedia can omit children for an empty container.
     if (mode === 'browse' && entries == null && title && data.can_expand != null) entries = [];
     normalize = entry=>({title:entry?.title,id:entry?.media_content_id,type:entry?.media_content_type,
-      picture:libraryPicture(entry?.thumbnail,entry?.media_content_id),canPlay:entry?.can_play === true,canExpand:entry?.can_expand === true});
+      picture:libraryPicture(entry?.thumbnail,entry?.media_content_id),canPlay:entry?.can_play === true,canExpand:entry?.can_expand === true,
+      ...(mode === 'search' && libraryGroup(entry) ? {group:libraryGroup(entry)} : {})});
   }
   if (!Array.isArray(entries)) throw new Error('Invalid media response');
   const items = entries.map(normalize).filter(item=>typeof item.title === 'string' && item.title.trim()).map(item=>{
@@ -9088,6 +9096,8 @@ class AuraDomu extends HTMLElement {
       ev.stopPropagation();
       if (!ev.isComposing && player.library) {
         player.library.query = ev.target.querySelector('input').value;
+        // the on-screen keyboard would cover the results: leave the field on touch screens
+        if (matchMedia('(pointer:coarse)').matches) ev.target.querySelector('[type=submit]')?.focus({preventScroll:true});
         void this.playerLibraryCommand('search');
       }
     };
@@ -9456,6 +9466,7 @@ class AuraDomu extends HTMLElement {
     view.hidden = !library;
     if (!library) return;
     const button = (cmd,label,val,pressed,context) => `<button class="mini" type="button" data-library-cmd="${cmd}"${val == null ? '' : ' data-val="'+escapeHTML(val)+'"'}${pressed == null ? '' : ' aria-pressed="'+pressed+'"'}${context ? ' aria-label="'+escapeHTML(T(label)+' · '+context)+'"' : ''}>${escapeHTML(T(label))}</button>`;
+    const iconButton = (cmd,label,glyph,val,context) => `<button class="mini mp-library-icon" type="button" data-library-cmd="${cmd}" data-val="${val}" title="${escapeHTML(T(label))}" aria-label="${escapeHTML(T(label)+' · '+context)}">${icon(glyph)}</button>`;
     const switcher = this.playerChoices(row,{}).some(choice=>choice.cmd === 'switch_player');
     const tools = `<div class="mp-library-tools">${button('close','Zamknij bibliotekę')}${switcher ?
       `<button class="mini" type="button" data-cmd="player_choice" data-val="switch_player" aria-haspopup="dialog">${escapeHTML(T('Odtwarzacz'))}</button>` : ''}
@@ -9485,19 +9496,24 @@ class AuraDomu extends HTMLElement {
     // a list without any picture (folders, simple players) stays a plain text list
     const size = this.libraryCovers(), pictures = size !== 'hidden' && library.items.some(item=>item.picture);
     const art = item => pictures ? `<div class="mp-library-art" data-size="${size}">${item.picture ? mediaArt([item.picture],'',libraryGlyph(item)).replace('<img','<img loading="lazy"') : icon(libraryGlyph(item))}</div>` : '';
-    const items = library.items.slice(0,library.shown).map((item,i)=>`<li class="mp-library-item"${item.current ? ' aria-current="true"' : ''}>
+    const shown = library.items.slice(0,library.shown);
+    // search results of more than one kind: a heading wherever the kind changes
+    const grouped = library.mode === 'search' && new Set(shown.map(item=>item.group || '')).size > 1;
+    const heading = (item,i) => grouped && item.group !== shown[i - 1]?.group ? `${i ? '</ul>' : ''}${item.group ? `<h3 class="mp-library-group">${escapeHTML(T(MEDIA_FAVOURITES[item.group]))}</h3>` : ''}${i ? '<ul>' : ''}` : '';
+    const rows = shown.map((item,i)=>`${i ? heading(item,i) : ''}<li class="mp-library-item"${item.current ? ' aria-current="true"' : ''}>
       ${art(item)}<span>${escapeHTML(item.title)}${item.current ? `<small>${escapeHTML(T('Teraz odtwarzane'))}</small>` : ''}</span>
       <div class="mp-library-tools">${features.browse && item.canExpand ? button('expand','Otwórz',i,null,item.title) : ''}
       ${features.play && item.canPlay ? button('play','Graj',i,null,item.title) : ''}
-      ${features.enqueue && item.canPlay ? button('next','Odtwórz jako następny',i,null,item.title)+button('add','Dodaj do kolejki',i,null,item.title) : ''}
+      ${features.enqueue && item.canPlay ? iconButton('next','Odtwórz jako następny','playnext',i,item.title)+iconButton('add','Dodaj do kolejki','plus',i,item.title) : ''}
       ${features.jump && item.queueId && !item.current ? button('jump','Graj',i,null,item.title) : ''}</div></li>`).join('');
+    const items = rows && `${heading(shown[0],0)}<ul>${rows}</ul>`;
     const message = library.request || library.resolving && !library.mode ? T('Wczytywanie multimediów…') : typeof library.error === 'string' ? library.error : library.error ? T('Nie udało się wczytać multimediów.')
       : !library.mode ? T('Ten odtwarzacz nie udostępnia biblioteki multimediów.') : library.loaded && !items ? T('Brak danych') : '';
     update(results,`${filters}<div class="mp-library-tools">${library.mode === 'browse' && library.path.length ? button('back','Wstecz') : ''}
       ${library.mode === 'queue' && !library.request ? button('refresh','Odśwież') : ''}</div>
       <div role="status">${escapeHTML(message)}</div>
       ${library.title && !library.request ? `<strong>${escapeHTML(library.title)}</strong>` : ''}
-      ${items && !library.request ? `<ul>${items}</ul>` : ''}
+      ${items && !library.request ? items : ''}
       ${!library.request && library.items.length > library.shown ? button('more','Więcej') : ''}
       ${!library.request && library.more ? button('page','Dalej') : ''}`);
     if (focus && !active.isConnected) {
