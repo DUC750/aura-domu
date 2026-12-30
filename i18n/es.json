@@ -618,6 +618,8 @@
     "Do stacji": "A la base",
     "Moc ssania": "Succión",
     "Znajdź robota": "Buscar robot",
+    "W oknie robota": "En la ventana del robot",
+    "Pokoje jako przyciski": "Habitaciones como botones",
     "Sprzątaj wybrane ({n})": "Limpiar selección ({n})",
     "Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.": "Para elegir habitaciones aquí, asígnalas a áreas en los ajustes de la aspiradora en Home Assistant.",
     "Kosz pełny": "Depósito de polvo lleno",

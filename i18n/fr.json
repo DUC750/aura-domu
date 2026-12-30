@@ -578,6 +578,8 @@
     "Do stacji": "Base",
     "Moc ssania": "Aspiration",
     "Znajdź robota": "Localiser le robot",
+    "W oknie robota": "Dans la fenêtre du robot",
+    "Pokoje jako przyciski": "Pièces sous forme de boutons",
     "Sprzątaj wybrane ({n})": "Nettoyer la sélection ({n})",
     "Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.": "Pour choisir des pièces ici, associez-les à des zones dans les paramètres de l’aspirateur dans Home Assistant.",
     "Kosz pełny": "Bac à poussière plein",

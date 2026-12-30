@@ -578,6 +578,8 @@
     "Do stacji": "Στη βάση",
     "Moc ssania": "Ισχύς αναρρόφησης",
     "Znajdź robota": "Εύρεση ρομπότ",
+    "W oknie robota": "Στο παράθυρο του ρομπότ",
+    "Pokoje jako przyciski": "Δωμάτια ως κουμπιά",
     "Sprzątaj wybrane ({n})": "Καθαρισμός επιλεγμένων ({n})",
     "Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.": "Για να επιλέγετε δωμάτια εδώ, αντιστοιχίστε τα σε περιοχές στις ρυθμίσεις της σκούπας στο Home Assistant.",
     "Kosz pełny": "Ο κάδος σκόνης είναι γεμάτος",

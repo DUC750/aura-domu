@@ -2519,7 +2519,7 @@ const EN = {
   'Odtwórz / pauza':'Play / pause','Ciszej':'Volume down','Głośniej':'Volume up','Pełny':'Full','Tak':'Yes','Nie':'No',
   'Stan':'Status','Etap':'Stage','Pozostało':'Remaining','Postęp':'Progress','Koniec':'Ends','Warstwa':'Layer','Warstw':'Layers','Zadanie':'Job','Dysza':'Nozzle','Dysza · cel':'Nozzle · target','Stół':'Bed','Stół · cel':'Bed · target',
   'Filtr':'Filter','Porcje':'Portions','Wizyty dziś':'Visits today','Waga kota':'Cat weight','Czas wizyty':'Visit length','Użycia':'Uses','Ostatnia porcja':'Last portion','Bateria':'Battery','Pojemnik':'Bin','Zbiornik wody':'Water tank','Temperatura':'Temperature',
-  'Czyszczenie':'Clean','Sprzątaj':'Clean','Do stacji':'Dock','Moc ssania':'Suction','Znajdź robota':'Find robot','Sprzątaj wybrane ({n})':'Clean selected ({n})','Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.':'To choose rooms here, assign them to areas in the settings of the vacuum in Home Assistant.','Odkurzacz nie przyjął polecenia.':'The vacuum rejected the command.','Kosi':'Mowing','Koś':'Mow','Kosiarka nie przyjęła polecenia.':'The lawn mower rejected the command.','Pralka':'Washer','Suszarka':'Dryer','Zmywarka':'Dishwasher','Zmywanie zakończone':'Dishes done','Nakarm':'Feed','Wstrzymaj':'Pause','Wznów':'Resume','Zatrzymaj':'Stop','Światło':'Light',
+  'Czyszczenie':'Clean','Sprzątaj':'Clean','Do stacji':'Dock','Moc ssania':'Suction','Znajdź robota':'Find robot','Sprzątaj wybrane ({n})':'Clean selected ({n})','W oknie robota':'In the robot window','Pokoje jako przyciski':'Rooms as buttons','Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.':'To choose rooms here, assign them to areas in the settings of the vacuum in Home Assistant.','Odkurzacz nie przyjął polecenia.':'The vacuum rejected the command.','Kosi':'Mowing','Koś':'Mow','Kosiarka nie przyjęła polecenia.':'The lawn mower rejected the command.','Pralka':'Washer','Suszarka':'Dryer','Zmywarka':'Dishwasher','Zmywanie zakończone':'Dishes done','Nakarm':'Feed','Wstrzymaj':'Pause','Wznów':'Resume','Zatrzymaj':'Stop','Światło':'Light',
   'Kosz pełny':'Dustbin full',
   // klimat i energia
   'wilgotność':'humidity','okno otwarte':'window open','Średnio {t} w {n}':'Average {t} across {n}','Brak odczytów temperatury':'No temperature readings','Na zewnątrz':'Outside','Pomieszczenia':'Rooms','Termostaty i klimatyzacja':'Thermostats and air conditioning',
@@ -3306,7 +3306,7 @@ const PREF_FIELD = {
     : k === 'count' ? Number.isInteger(x) && x >= 1 && x <= PTZ_PRESETS_MAX : k === 'speed' ? PTZ_SPEEDS.some(([n])=>n === x) : k === 'split' && x === true),
   gates:v=>Array.isArray(v) && v.length <= CAM_GATE_MAX && v.every(x=>typeof x === 'string' && CAM_GATE_ID.test(x)) && new Set(v).size === v.length,
   levels:v=>Array.isArray(v) && v.length <= LIGHT_LEVEL_MAX && v.every(n=>Number.isInteger(n) && n >= 1 && n <= 100) && new Set(v).size === v.length,
-  hidden:v=>typeof v === 'boolean',vehicle:v=>typeof v === 'boolean',readonly:v=>typeof v === 'boolean',confirm:v=>typeof v === 'boolean',presets:v=>Array.isArray(v) && v.length <= 4 && v.every(n=>Number.isInteger(n) && n >= 0 && n <= 100),tilt_open:v=>v === 50 || v === 100,closed_at:v=>coverGapOk(v),cover_status:v=>typeof v === 'string' && COVER_STATUS_ID.test(v),
+  hidden:v=>typeof v === 'boolean',vehicle:v=>typeof v === 'boolean',readonly:v=>typeof v === 'boolean',confirm:v=>typeof v === 'boolean',robot_rooms:v=>v === false,presets:v=>Array.isArray(v) && v.length <= 4 && v.every(n=>Number.isInteger(n) && n >= 0 && n <= 100),tilt_open:v=>v === 50 || v === 100,closed_at:v=>coverGapOk(v),cover_status:v=>typeof v === 'string' && COVER_STATUS_ID.test(v),
   cover_switches:v=>Array.isArray(v) && v.length <= COVER_SWITCH_MAX && v.every(x=>typeof x === 'string' && COVER_SWITCH_ID.test(x)) && new Set(v).size === v.length,
   nosec:v=>typeof v === 'boolean',nolamp:v=>typeof v === 'boolean',batmute:v=>typeof v === 'boolean',power:v=>typeof v === 'string' && ENTITY_REF.test(v),icon:v=>securityActionIcon(v),name:v=>typeof v === 'string' && v.trim().length > 0 && v.length <= 60,
   media_audio:v=>typeof v === 'string' && /^media_player\.[a-z0-9_]+$/.test(v),kind:v=>['shade','awning','window','gate','door','damper','other','light','fan','socket','tv','soundbar','speaker','radio','receiver'].includes(v),room:v=>typeof v === 'string' && v.length > 0 && v.length <= 64,
@@ -3750,7 +3750,7 @@ const cleanEvCharge = v => {
 const maUserOk = v => typeof v === 'string' && v === v.trim() && v.length > 0 && v.length <= 100 && !/[\u0000-\u001f\u007f]/.test(v);
 const maUserUnknown = error => (error?.translation_key ?? error?.error?.translation_key) === 'invalid_username';
 const PREF_CLEAN = {
-  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','tilt_open','closed_at','cover_status','cover_switches','levels','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio','gates','ptz','camplayer']) : undefined,
+  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','tilt_open','closed_at','cover_status','cover_switches','levels','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio','gates','ptz','camplayer','robot_rooms']) : undefined,
   rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','room_notice','pos','hidden']) : undefined,
   cameras:(id,v)=>id.length <= 300 && typeof v === 'string' && /^camera\.[a-z0-9_]+$/.test(v) ? v : undefined,
   energy:(id,v)=>['grid_power','solar_power','battery_power','battery_soc','home_power','usage_energy','flow_devices','invert','skip',...SPLIT_POWER_KEYS].includes(id) ? (refList(v) ? v : undefined)
@@ -10346,6 +10346,7 @@ class AuraDomu extends HTMLElement {
     }
     if (act === 'ed-camplayer' && this.row(id)?.domain === 'camera' && ['','yes','no'].includes(val)) this.setCamPlayer(id,val);
     if (act === 'ed-kind') this.editEntity(id,o=>{ if (val) o.kind = val; else delete o.kind; });
+    if (act === 'ed-robot' && val === 'robot_rooms') { this.vacPick = null; this.editEntity(id,o=>{ if (o[val] === false) delete o[val]; else o[val] = false; }); }
     if (act === 'ed-ro') this.editEntity(id,o=>{ if (o.readonly) delete o.readonly; else o.readonly = true; });
     if (act === 'ed-level-del') this.editEntity(id,o=>{ const cur = Array.isArray(o.levels) ? o.levels : this.lightLevels(this.row(id)); o.levels = cur.filter(n=>n !== Number(val)); });
     if (act === 'ed-level-reset') this.editEntity(id,o=>{ delete o.levels; });
@@ -10609,6 +10610,7 @@ class AuraDomu extends HTMLElement {
       ${cover && this.coverKindOf(row) === 'shade' && (Number(row.attrs.supported_features) & 4) > 0 ? `<p class="note-line">${T('Przyciski pozycji na kafelku (najwyżej 4)')}</p><div class="modes">${COVER_PRESET_OPTIONS.map(n=>btn('ed-preset',`${n}%`,String(n),this.coverPresets(row.id).includes(n))).join('')}${Array.isArray(own.presets) ? btn('ed-preset',T('Domyślne'),'reset',false) : ''}</div>${this.coverGapEditor(row,own)}` : ''}
       ${cover && this.coverKindOf(row) === 'shade' && (Number(row.attrs.supported_features) & (16 | 32 | 128)) > 0 ? `<p class="note-line">${T('Lamele są otwarte (poziomo) przy')}</p><div class="modes">${[['',T('Automatycznie')],['50','50%'],['100','100%']].map(([v,l])=>btn('ed-tilt-open',l,v,String(own.tilt_open ?? '') === v)).join('')}</div><p class="note-line">${T('Zmień, gdy rysunek źle pokazuje lamele. Wybierz 50%, jeśli zamykają się w obie strony.')}</p>` : ''}
       ${cover && this.coverKindOf(row) === 'shade' ? `<p class="note-line">${T('Dodatkowy stan')}</p>${this.coverExtraPick(row,'coverstatus')}<p class="note-line">${T('Dodatkowe przyciski')}</p>${this.coverExtraPick(row,'coverswitches')}<p class="note-line">${T('Na przykład stan i przełącznik automatycznej osłony przed słońcem. Stan widać na kafelku, przyciski w okienku, a pierwszy przełącznik także w menu pokoju.')}</p>` : ''}
+      ${this.vacuumEditor(row,btn)}
       ${row.domain === 'light' && this.canDim(row) && !own.readonly ? this.lightLevelEditor(row,own) : ''}
       ${group ? `<p class="note-line">${T('Strumień kamery')}</p><div class="modes">${btn('ed-stream',T('Automatycznie'),'',!stream)}${group.options.map(o=>btn('ed-stream',this.row(o)?.name || o,o,stream === o)).join('')}</div>` : ''}
       ${row.domain === 'camera' ? `<p class="note-line">${T('Przyciski przy kamerze')}</p>${this.camGatePick(row.id)}
@@ -15824,8 +15826,14 @@ class AuraDomu extends HTMLElement {
     if (!areas.length || this.pending.has(`${id}:clean_area`)) return;
     if (await this.call(`${id}:clean_area`,'vacuum','clean_area',{entity_id:id,cleaning_area_id:areas},'Odkurzacz nie przyjął polecenia.') && this.vacPick?.id === id) { this.vacPick = null; this.queue(); }
   }
+  // przyciski pokoi można ukryć w „Dostosuj”
+  vacuumShowsRooms(row) { return this.prefs().entities[row.id]?.robot_rooms !== false; }
+  vacuumEditor(row,btn) {
+    if (row.domain !== 'vacuum' || this.readOnly(row.id) || !this.vacuumCan(row,16384,false)) return '';
+    return `<p class="note-line">${T('W oknie robota')}</p><div class="modes">${btn('ed-robot',T('Pokoje jako przyciski'),'robot_rooms',this.vacuumShowsRooms(row))}</div>`;
+  }
   vacuumRoomsHTML(row,rooms) {
-    if (!rooms) return '';
+    if (!rooms || !this.vacuumShowsRooms(row)) return '';
     if (!rooms.length) return `<p class="note-line vac-setup">${escapeHTML(T('Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.'))}</p>`;
     if (!['docked','idle'].includes(row.state)) return '';
     const on = new Set(this.vacuumPicked(row,rooms).map(r=>r.area));

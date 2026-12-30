@@ -57,6 +57,14 @@ test('view only: no rooms and no request', async () => {
   assert.equal(c.vacPick, undefined);
 });
 
+test('the room buttons can be hidden in Customise', async () => {
+  const {c, controls} = await setup(), prefs = {}; c.prefs = () => ({entities:{'vacuum.robot':prefs}});
+  const editor = () => c.vacuumEditor(c.row('vacuum.robot'), (act, label, val, on) => `[${act} ${label} ${val} ${on}]`);
+  assert.match(editor(), /\[ed-robot Rooms as buttons robot_rooms true\]/); assert.match(controls(), /vac-room/);
+  prefs.robot_rooms = false;
+  assert.match(editor(), /robot_rooms false/); assert.doesNotMatch(controls(), /vac-room|assign them/); assert.match(controls(), /data-cmd="start"/);
+});
+
 test('keyboard: the focus moves from Clean selected to Pause, both are the start button of the window', async () => {
   const picked = await setup(); picked.c.pickVacuumRoom('vacuum.robot', 'kitchen');
   const button = (html, cmd) => html.match(new RegExp(`<button[^>]*data-cmd="${cmd}"[^>]*>`))?.[0] || '';

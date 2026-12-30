@@ -578,6 +578,8 @@
     "Do stacji": "Naar station",
     "Moc ssania": "Zuigkracht",
     "Znajdź robota": "Robot zoeken",
+    "W oknie robota": "In het venster van de robot",
+    "Pokoje jako przyciski": "Kamers als knoppen",
     "Sprzątaj wybrane ({n})": "Selectie reinigen ({n})",
     "Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.": "Koppel de kamers aan ruimtes in de instellingen van de stofzuiger in Home Assistant om ze hier te kiezen.",
     "Kosz pełny": "Stofreservoir vol",

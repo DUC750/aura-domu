@@ -578,6 +578,8 @@
     "Do stacji": "Regressar à base",
     "Moc ssania": "Sucção",
     "Znajdź robota": "Localizar robô",
+    "W oknie robota": "Na janela do robô",
+    "Pokoje jako przyciski": "Divisões como botões",
     "Sprzątaj wybrane ({n})": "Limpar selecionadas ({n})",
     "Aby wybierać pokoje, przypisz je do obszarów w ustawieniach odkurzacza w Home Assistant.": "Para escolher divisões aqui, associe-as a áreas nas definições do aspirador no Home Assistant.",
     "Kosz pełny": "Depósito de pó cheio",
