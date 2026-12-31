@@ -31,8 +31,9 @@ test('room indicator uses the binary-sensor picker and persists a removable pers
   card.editMode = true;
   const picker = card.pickOptions('room_notice','office');
   assert.equal(picker.value,'');
-  assert.deepEqual(Array.from(picker.options,([id])=>id).sort(),['',leakSensor,windowSensor]);
-  select(card,'office','sensor.humidity');
+  assert.deepEqual(Array.from(picker.options,([id])=>id).sort(),['',leakSensor,windowSensor,'sensor.humidity']);
+  assert.equal(picker.options.at(-1)[0],leakSensor,'sensors of other rooms come last');
+  select(card,'office','light.office');
   assert.equal(card.roomPrefs('office').room_notice,undefined);
 
   card.setPrefs(p=>{ p.rooms.office = {pos:2}; });
@@ -45,7 +46,7 @@ test('room indicator uses the binary-sensor picker and persists a removable pers
   restored.toast = () => {};
   assert.equal(restored.importPrefs(reopened.backupText()),true);
   assert.equal(restored.roomPrefs('office').room_notice,windowSensor);
-  restored.setPrefs(p=>{ p.rooms.office.room_notice = 'sensor.humidity'; });
+  restored.setPrefs(p=>{ p.rooms.office.room_notice = 'light.office'; });
   assert.equal(restored.roomPrefs('office').room_notice,undefined);
   select(reopened,'office','');
   const saved = cardWith(hass,config,{storage});
@@ -80,4 +81,26 @@ test('room indicator uses the escaped HA name and follows each configured sensor
   }
   select(card,'kitchen','');
   assert.doesNotMatch(markup('kitchen'),chip);
+});
+
+test('room indicator always shows the name and value of a chosen normal sensor (#493)', () => {
+  const salt = 'sensor.salt', hass = makeHass({
+    areas:[{id:'tech',name:'Technika'}],
+    entities:[
+      {id:'sensor.tech_temp',area:'tech',state:'20.5',attrs:{device_class:'temperature',unit_of_measurement:'°C'}},
+      {id:salt,name:'Softener <salt>',area:'tech',state:'62',attrs:{unit_of_measurement:'%'}},
+    ],
+  });
+  const card = cardWith(hass,config), markup = () => card.roomTile(room(card,'tech'));
+  assert.doesNotMatch(markup(),/room-notice/);
+  select(card,'tech',salt);
+  assert.equal(card.roomPrefs('tech').room_notice,salt);
+  assert.match(markup(),/20\.5/);
+  assert.match(markup(),/room-reading" title="Softener &lt;salt&gt;: 62\s?%"/);
+  assert.match(markup(),/<span>Softener &lt;salt&gt;<\/span><b>62\s?%<\/b>/);
+  const states = card._hass.states;
+  card.hass = {...card._hass,states:{...states,[salt]:{...states[salt],state:'unavailable'}}};
+  assert.match(markup(),/<b>—<\/b>/);
+  card.hass = {...card._hass,states:Object.fromEntries(Object.entries(states).filter(([id])=>id !== salt))};
+  assert.doesNotMatch(markup(),/room-notice/);
 });

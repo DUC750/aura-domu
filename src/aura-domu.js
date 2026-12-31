@@ -506,6 +506,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .room .room-notice{display:flex;width:max-content;max-width:100%;box-sizing:border-box;margin-top:4px;padding:3px 6px}
 .room-notice svg{flex:none}
 .room-notice span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.room-reading span{flex:0 1 auto;min-width:0}.room-reading b{flex:0 0 auto;max-width:65%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bulb{position:absolute;top:9px;right:9px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--muted);background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs);transition:color .25s,box-shadow .25s,background .25s}
 .bulb svg{width:19px;height:19px}
 .bulb:hover{color:var(--accent)}
@@ -3342,7 +3343,7 @@ const PREF_FIELD = {
   nosec:v=>typeof v === 'boolean',nolamp:v=>typeof v === 'boolean',batmute:v=>typeof v === 'boolean',power:v=>typeof v === 'string' && ENTITY_REF.test(v),icon:v=>securityActionIcon(v),name:v=>typeof v === 'string' && v.trim().length > 0 && v.length <= 60,
   media_audio:v=>typeof v === 'string' && /^media_player\.[a-z0-9_]+$/.test(v),kind:v=>['shade','awning','window','gate','door','damper','other','light','fan','socket','tv','soundbar','speaker','radio','receiver'].includes(v),room:v=>typeof v === 'string' && v.length > 0 && v.length <= 64,
   temperature:v=>typeof v === 'string' && ENTITY_REF.test(v),humidity:v=>typeof v === 'string' && ENTITY_REF.test(v),
-  room_notice:v=>typeof v === 'string' && /^binary_sensor\.[a-z0-9_]+$/.test(v),
+  room_notice:v=>typeof v === 'string' && /^(?:binary_)?sensor\.[a-z0-9_]+$/.test(v),
   pos:v=>Number.isInteger(v) && v >= 0 && v < 1000,
   // #188: dodatkowe chipy na dodanym kafelku: najwyżej 3, {e: encja, zero: ukryj przy 0, warn: „+” i ciepły kolor powyżej 0}
   chips:v=>Array.isArray(v) && v.length <= 3 && v.every(c=>isObj(c) && typeof c.e === 'string' && ENTITY_REF.test(c.e) && !c.e.includes('#')
@@ -8831,9 +8832,10 @@ class AuraDomu extends HTMLElement {
     if (kind === 'room_notice' && this.ui.page === 'room' && String(this.ui.area) === id && this.editMode) {
       const {rooms,rows} = this.getModel();
       if (!rooms.some(room=>String(room.id) === id)) return null;
-      const sensors = rows.filter(r=>r.domain === 'binary_sensor');
+      const sensors = rows.filter(r=>r.domain === 'binary_sensor' || r.domain === 'sensor');
       return {title:T('Wskaźnik na kafelku pokoju'),value:this.roomPrefs(id).room_notice || '',
-        back:'#room [data-kind=room_notice]',search:true,options:[['',T('Brak')],...this.pickerList(sensors,r=>r.id)],
+        // sensors of this room first
+        back:'#room [data-kind=room_notice]',search:true,options:[['',T('Brak')],...[true,false].flatMap(own=>this.pickerList(sensors.filter(r=>(String(r.room) === id) === own),r=>r.id))],
         apply:value=>this.setPrefs(p=>this.editLayoutEntry(p.rooms,id,room=>{
           if (value) room.room_notice = value; else delete room.room_notice;
         }))};
@@ -12713,8 +12715,12 @@ class AuraDomu extends HTMLElement {
     const sensor = this.row(this.roomPrefs(room.id).room_notice);
     const noticeLabel = sensor?.domain === 'binary_sensor' && sensor.state === 'on' && this._hass?.connected !== false
       ? escapeHTML(String(sensor.attrs.friendly_name || '').trim() || sensor.name) : '';
-    const noticeChip = noticeLabel ? `<span class="state-chip room-notice" title="${noticeLabel}">${icon('bell')}<span>${noticeLabel}</span></span>` : '';
-    const roomLabel = [`${T('Otwórz')}: ${name}`,presenceLabel,noticeLabel].filter(Boolean).join(' · ');
+    // #493: a normal sensor (salt level, CO₂, power) always shows its name and value
+    const reading = sensor?.domain === 'sensor' ? {name:escapeHTML(this.labelFor(sensor)),value:escapeHTML(available(sensor) ? this.stateText(sensor) : '—')} : null;
+    const readingLabel = reading ? `${reading.name}: ${reading.value}` : '';
+    const noticeChip = noticeLabel ? `<span class="state-chip room-notice" title="${noticeLabel}">${icon('bell')}<span>${noticeLabel}</span></span>`
+      : reading ? `<span class="state-chip room-notice room-reading" title="${readingLabel}">${icon(classGlyph(sensor) || 'sensor')}<span>${reading.name}</span><b>${reading.value}</b></span>` : '';
+    const roomLabel = [`${T('Otwórz')}: ${name}`,presenceLabel,noticeLabel,readingLabel].filter(Boolean).join(' · ');
     const inner = `<span class="label">${icon(glyph)}${name}</span><span class="room-info">${presenceChip}<span class="value">${escapeHTML(text)}${target != null ? `<small class="room-target"><span class="sep"> · </span>${escapeHTML(T('cel'))} ${escapeHTML(format(target,'°'))}</small>` : ''}</span>${noticeChip}${note ? `<span class="note">${escapeHTML(note)}</span>` : ''}</span>${drawing(roomTileArt(room.name,glyph),true)}`;
     // przy żarówce (przytrzymanie = menu świateł) pasek nie powtarza przycisku świateł
     const stripKinds = bulb ? kinds.filter(k=>k !== 'light') : kinds;
