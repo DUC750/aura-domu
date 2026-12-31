@@ -844,6 +844,17 @@
       "calendar-typing-471.test.mjs",
       "history-tile-368.test.mjs"
     ],
+    "0.37.0 a gate asks when a sensor reports something (491)": [
+      "gate-check-491.test.mjs"
+    ],
+    "0.37.0 None removes all buttons, robots in the dock are not silent (489, 490)": [
+      "camera-gates-392.test.mjs",
+      "readability-94.test.mjs"
+    ],
+    "0.37.0 calendar details and the start tab in Settings (452)": [
+      "settings-folds.test.mjs",
+      "idle-return.test.mjs"
+    ],
     "0.36.0 start help and the Home topics in Settings (452)": [
       "setup-diagnostics.test.mjs",
       "settings-folds.test.mjs"

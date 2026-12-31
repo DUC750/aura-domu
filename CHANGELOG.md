@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.37.0
+
+- **Check before the gate moves:** choose sensors for your gate or garage door, for example a person or a car seen by the camera. When one of them detects something or has no reading, Aura shows what it is and moves the gate only after you confirm twice. Choose the sensors in Customise → the gate → Check before the gate moves. It is only a warning in Aura and does not replace the photocells of the gate.
+- **Buttons on a camera and on a blind:** the list now has "None" at the top, which removes all buttons with one tap.
+- **Silent sensors:** a robot resting in its dock is no longer reported as a silent sensor, and you can mute any silent battery from the notice.
+- **Settings:** "Hide event details" is now under Home → Calendars, next to the other calendar choices. "Return to Home" is now called "Return to the start tab", because it goes to the tab you chose as Start page. Your choices stay as they were.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.36.0
 
 - **Finish setting up:** when Aura finds devices without a room, a new tile at the top of Settings shows how many there are. Open it and choose a room for each device, or hide it, without leaving Aura. Only administrators see it, and it disappears when every device has its place. It works when Aura takes the rooms from Home Assistant, not with rooms written in YAML.
