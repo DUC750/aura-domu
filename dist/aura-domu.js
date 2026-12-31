@@ -670,6 +670,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .history-plot svg{display:block;width:100%;height:100%;overflow:visible;fill:currentColor;color:var(--accent);cursor:pointer;touch-action:manipulation}
 .history-plot svg:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
 .history-plot rect.part{fill-opacity:.42}
+.history-plot line.part{stroke-dasharray:3 4}.history-plot path.part{stroke-width:9;stroke-opacity:.6;stroke-linecap:round}
 .history-grid{fill:none;stroke:color-mix(in srgb,var(--muted) 26%,transparent)}
 .history-times{grid-column:2;position:relative;height:16px;container-type:inline-size;white-space:nowrap}
 .history-times span{position:absolute;transform:translateX(-50%)}
@@ -2357,7 +2358,8 @@ const EN = {
   'Szczegóły':'Details',
   'Konserwacja':'Maintenance',
 
-  'Wartość średnia':'Mean','Niepełny dzień':'Incomplete day',
+  'Wartość średnia':'Mean','Niepełny dzień':'Incomplete day','Niepełny odcinek':'Incomplete interval',
+  'Odczyt co':'A reading every','Bieżący, niepełny odcinek':'Current, incomplete interval',
   'Zmiana':'Change',
   'Zakres czasu':'Time range',
   'Historia i statystyki':'History and statistics',
@@ -2906,7 +2908,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-044628becaae84b8.json","checksum":"044628becaae84b8974b6fd98735b4f0d4044d5f25ea2b53b3627273e422b78b"},{"code":"cs","name":"Čeština","filename":"language-cs-c08b03b062b5e354.json","checksum":"c08b03b062b5e35478ad8b92a83199f50b3f77f19ad3a275f4ba8b3de15ecc12"},{"code":"da","name":"Dansk","filename":"language-da-540a93913046b414.json","checksum":"540a93913046b414820d90951029143c68c1f56d7ecbdab677f8b3f2836bbe6c"},{"code":"de","name":"Deutsch","filename":"language-de-9962125362fb45c7.json","checksum":"9962125362fb45c7e3f907e855194e9817cd59e3d61bf41ad199a5ee075a948d"},{"code":"el","name":"Ελληνικά","filename":"language-el-eb0358943dcf5e49.json","checksum":"eb0358943dcf5e49ed38a868f28d5292c216cfb503f504f0521820373c074112"},{"code":"es","name":"Español","filename":"language-es-b2df63d598375433.json","checksum":"b2df63d5983754337bde73774a5893fcc112dc22f6cf1e39911df12842b080cc"},{"code":"fr","name":"Français","filename":"language-fr-1e5dce11858259f4.json","checksum":"1e5dce11858259f49e6f1ab242fbc26fcddd0dd2056ff2904f11573bf1c6bb1e"},{"code":"hu","name":"Magyar","filename":"language-hu-61a58a8a5fd90b5b.json","checksum":"61a58a8a5fd90b5b1f6c76f2254b1ea8a64932055eea503ce60d5a7d60e9f78f"},{"code":"it","name":"Italiano","filename":"language-it-6a1397e329e4daa8.json","checksum":"6a1397e329e4daa85f3d5d4c6fc4d7d1a421bb9931c0e509b73b8cfc3b1ff226"},{"code":"nl","name":"Nederlands","filename":"language-nl-5b3902708eb9ff7d.json","checksum":"5b3902708eb9ff7d99e4ef4695fed4a8c0f3994c171a45ea344817849025af65"},{"code":"pt","name":"Português","filename":"language-pt-4768543cd3757df7.json","checksum":"4768543cd3757df75973a3806c0e2a119e707bbc01f7f83bc5441fc0ae7d3cc4"},{"code":"ro","name":"Română","filename":"language-ro-38833adad057adfe.json","checksum":"38833adad057adfe78554e07c1caa92c2e9b0fc21b6fd27330d95e1d32bf727f"},{"code":"ru","name":"Русский","filename":"language-ru-5a5aa6abce8a291d.json","checksum":"5a5aa6abce8a291d6b2b6ac41b00a72a8cbfe0c3a2f214d4a0c53a73a10ef5b1"},{"code":"sk","name":"Slovenčina","filename":"language-sk-5684bf4569a90b83.json","checksum":"5684bf4569a90b8308e58e3cdcb0072fb79d4b8298fae6aa1f3e1750907f6a0b"},{"code":"sv","name":"Svenska","filename":"language-sv-cec72d7c430a3fa7.json","checksum":"cec72d7c430a3fa761a68decb6f541d4b610a92ef1156fd7af517a2d12502c23"},{"code":"th","name":"ไทย","filename":"language-th-6890a0892129a1a6.json","checksum":"6890a0892129a1a642a49ad1eeba1d456216fcd7661c331ce66d0d2b25fd6f82"},{"code":"uk","name":"Українська","filename":"language-uk-8c28f93aa364ec3e.json","checksum":"8c28f93aa364ec3ea36c5f4260f7d0708487c02023c18a52392ece8b7727e498"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-a55a05dc4f9b3ef5.json","checksum":"a55a05dc4f9b3ef5a451e9dc8f8b54984d434fd028b282961443e3d1d216f7a9"},{"code":"cs","name":"Čeština","filename":"language-cs-66d07158dc439325.json","checksum":"66d07158dc4393255f56698d86124948fba96fb1d00c8a2f765c0530c42b9ed6"},{"code":"da","name":"Dansk","filename":"language-da-2e112e6c0c06dd54.json","checksum":"2e112e6c0c06dd54bce62fece81ea79d62e86bbb9a41ed1632caa5e353044618"},{"code":"de","name":"Deutsch","filename":"language-de-1ac1430f9564b072.json","checksum":"1ac1430f9564b072673cfab53488cb3dd3878b45e4ad492a32d32f9ce355531e"},{"code":"el","name":"Ελληνικά","filename":"language-el-ed90b2b718170d4b.json","checksum":"ed90b2b718170d4bf3e509c6d0add9498f9a28570a5a7cf3495d73d37f31f13b"},{"code":"es","name":"Español","filename":"language-es-15e9324a82c1d7a4.json","checksum":"15e9324a82c1d7a40d83378aa908acafbf8d5a256fdc8716f25a5d37efc6b740"},{"code":"fr","name":"Français","filename":"language-fr-9e5d87b94aafa9be.json","checksum":"9e5d87b94aafa9be25d70f8796f5b48ede360d10c7e83b7d22a32a33038d99cd"},{"code":"hu","name":"Magyar","filename":"language-hu-4dd81e56eb6205fd.json","checksum":"4dd81e56eb6205fd509e12db691b7a0d89f81e083ccd9fa2fa15f7a4ce9507b2"},{"code":"it","name":"Italiano","filename":"language-it-7ee9d10662a01b67.json","checksum":"7ee9d10662a01b67727785f21e22159f287edc627d809024e85dd242d53fd566"},{"code":"nl","name":"Nederlands","filename":"language-nl-227ca0bf9818e927.json","checksum":"227ca0bf9818e9273d0361affbc95eecccd8a76085d57ab5bbaa41adbbe1e126"},{"code":"pt","name":"Português","filename":"language-pt-69b96e94ec43a89e.json","checksum":"69b96e94ec43a89ef197a2880d476d1ee98446cf8409630fe33ff706e21002d6"},{"code":"ro","name":"Română","filename":"language-ro-c3427c79c732dbae.json","checksum":"c3427c79c732dbaeaaec46dc23b1099e7ebdac2e893e8203f2f490cb4113dca8"},{"code":"ru","name":"Русский","filename":"language-ru-96db27ae4591c8ba.json","checksum":"96db27ae4591c8ba765fbe0de16cfd050dbc54fcc3c127f806cf8966b11fd732"},{"code":"sk","name":"Slovenčina","filename":"language-sk-88fbbc828f0ae070.json","checksum":"88fbbc828f0ae07061a158e7cbc450188be1aaa7ccc2f6071c2eeaf032adbd96"},{"code":"sv","name":"Svenska","filename":"language-sv-b2949cb2664172cc.json","checksum":"b2949cb2664172cc891baf8217544cdbbfac82b9936d46caa322759aa9aeec86"},{"code":"th","name":"ไทย","filename":"language-th-a4b534f481505bd4.json","checksum":"a4b534f481505bd437c100099ac2824b0dae791062c98f6cfb7bf33012b11a15"},{"code":"uk","name":"Українська","filename":"language-uk-489af98bad3357f9.json","checksum":"489af98bad3357f926cb2d7034bb85974600d5edbcfa712134075e1015b48010"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3431,13 +3433,17 @@ const PARCEL_ROLE_ID = /_(incoming|delivered|outgoing|outgoing_delivered|awaitin
 const TRANSPORT_FIELDS = {departure:'Najbliższe odjazdy',delay:'Opóźnienie',leave_at:'Wyjdź o',travel_time:'Czas podróży',changes:'Przesiadki',disruption:'Czujnik zakłóceń'};
 const DEPARTURE_LIMIT = 6;
 const transportDomain = key => key === 'disruption' ? 'binary_sensor' : 'sensor';
-const CHART_RANGES = {'24h':24,'7d':168,'30d':720};
-const CHART_HOUR = 3600000;
+const CHART_RANGES = {'1h':1,'3h':3,'6h':6,'12h':12,'24h':24,'7d':168,'30d':720};
+const CHART_HOUR = 3600000, CHART_CELL = 300000;
+// #496: up to 24 hours can show a reading every 5–60 minutes. The step suggested for a range, and the ones that give at least two readings.
+const CHART_STEP = {'1h':'5','3h':'5','6h':'15','12h':'30','24h':'60'};
+const chartSteps = range => Object.hasOwn(CHART_STEP,range) ? ['5','15','30','60'].filter(m=>CHART_RANGES[range] * 60 >= m * 2) : [];
 const chartNumber = v => typeof v === 'number' ? Number.isFinite(v) ? v : null
   : typeof v === 'string' && v.trim() && Number.isFinite(Number(v)) ? Number(v) : null;
 const chartEntity = id => typeof id === 'string' && id.length <= 255 && /^(sensor|number|input_number|counter)\.[a-z0-9_]+$/.test(id);
 const chartLabel = ({name,entity},card) => name || (card.row(entity) ? card.labelFor(card.row(entity)) : entity);
-const chartRange = range => nf(loc(),{style:'unit',unit:range === '24h' ? 'hour' : 'day',unitDisplay:'short'}).format(parseInt(range,10));
+const chartRange = range => nf(loc(),{style:'unit',unit:range.endsWith('h') ? 'hour' : 'day',unitDisplay:'short'}).format(parseInt(range,10));
+const chartStep = step => nf(loc(),{style:'unit',unit:'minute',unitDisplay:'short'}).format(step);
 
 // Round axis values (steps of 1, 2 or 5) that always contain every reading.
 function chartAxis(values,bars) {
@@ -3452,9 +3458,9 @@ function chartAxis(values,bars) {
   const detail = Math.min(20,Math.max(0,(bars ? 2 : 1) - size));
   return {ticks,digits,detail,y:v=>100 * (to * step - v) / ((to - from) * step)};
 }
-// Local clock marks: every 6 hours, or midnights for longer ranges. A clock change moves a mark by an hour, so check again.
-function chartMarks(start,end,timeZone) {
-  const unit = end - start > 24 * CHART_HOUR ? 1440 : 360, marks = [];
+// Local clock marks: every 6 hours (more often on a shorter chart), or midnights for longer ranges. A clock change moves a mark by an hour, so check again.
+function chartMarks(start,end,timeZone,unit = end - start > 24 * CHART_HOUR ? 1440 : 360) {
+  const marks = [];
   const clock = dtf('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone});
   const past = t => { const [h,m] = clock.format(t).split(':').map(Number); return (h * 60 + m) % unit; };
   for (let t = start + (unit - past(start)) % unit * 60000; t <= end; t += unit * 60000) {
@@ -3466,16 +3472,17 @@ function chartMarks(start,end,timeZone) {
 }
 
 // Recorder history describes state changes. Weight readings by duration and leave
-// an hour empty if any of it is unknown, including time before the first state.
-function historyMeans(rows,start,hours) {
-  const sums = Array(hours).fill(0), end = start + hours * CHART_HOUR;
+// an interval empty if any of it is unknown, including time before the first state.
+// `end` may be inside the last interval, whose mean then covers only the time until `end`.
+function historyMeans(rows,start,count,size = CHART_HOUR,end = start + count * size) {
+  const sums = Array(count).fill(end > start ? 0 : null);
   let at = start, value = null;
   function advance(until) {
     while (at < until) {
-      const i = Math.floor((at - start) / CHART_HOUR);
-      const next = Math.min(until,start + (i + 1) * CHART_HOUR);
+      const i = Math.floor((at - start) / size), from = start + i * size;
+      const next = Math.min(until,from + size);
       if (value == null) sums[i] = null;
-      else if (sums[i] != null) sums[i] += value * ((next - at) / CHART_HOUR);
+      else if (sums[i] != null) sums[i] += value * ((next - at) / (Math.min(end,from + size) - from));
       at = next;
     }
   }
@@ -3496,7 +3503,48 @@ function chartDays(count,until,timeZone) {
   const days = chartMarks(until - (count + 1) * 24 * CHART_HOUR,until - CHART_HOUR,timeZone).slice(-count);
   return [...days,chartMarks(days.at(-1),days.at(-1) + 26 * CHART_HOUR,timeZone).at(-1)];
 }
-async function chartData(hass,entity,range,bars,now) {
+// #496: a finer chart is made from the recorder's 5-minute statistics. What they do not have yet (they come every 5 minutes, and only for
+// sensors with a state class) is read from the history, so a new sensor has a line after a few minutes.
+async function chartFine(hass,entity,hours,step,live,bars,now) {
+  const size = step * 60000, until = Math.floor(now / size) * size, start = until - hours * CHART_HOUR, end = live ? until + size : until;
+  const known = live ? now : until, whole = Math.floor((known - start) / CHART_CELL), type = bars ? 'change' : 'mean';
+  const values = Array(Math.ceil((known - start) / CHART_CELL)).fill(null), iso = t => new Date(t).toISOString();
+  let next = 0;
+  try {
+    const stats = await hass.callWS({type:'recorder/statistics_during_period',start_time:iso(start),end_time:iso(start + whole * CHART_CELL),statistic_ids:[entity],period:'5minute',types:[type]});
+    for (const row of stats?.[entity] || []) {
+      const i = (row.start - start) / CHART_CELL, v = chartNumber(row[type]);
+      if (v == null || !Number.isInteger(i) || i < 0 || i >= whole) continue;
+      values[i] = v; next = Math.max(next,i + 1);
+    }
+  } catch (error) {
+    if (bars) throw error;
+  }
+  if (!bars && next < values.length) {
+    const from = start + next * CHART_CELL;
+    try {
+      const history = await hass.callWS({type:'history/history_during_period',start_time:iso(from),end_time:iso(known),entity_ids:[entity],minimal_response:true,no_attributes:true,significant_changes_only:false});
+      values.splice(next,values.length,...historyMeans(history?.[entity] || [],from,values.length - next,CHART_CELL,known));
+    } catch (error) {
+      if (!next) throw error;
+    }
+  }
+  const points = [], partial = [], per = size / CHART_CELL;
+  for (let at = 0; start + at * CHART_CELL < end; at += per) {
+    let sum = 0, time = 0, count = 0;
+    for (let i = at; i < at + per; i++) if (Number.isFinite(values[i])) {
+      const part = Math.min(1,(known - start) / CHART_CELL - i);
+      sum += bars ? values[i] : values[i] * part; time += part; count++;
+    }
+    points.push(count ? sum / (bars ? 1 : time) : null);
+    partial.push(count > 0 && (start + (at + per) * CHART_CELL > until || bars && count < per));
+  }
+  // the current interval is refreshed every minute, a chart of finished ones when the next one ends
+  return {start,end,until,points,partial,step,at:now,late:!live && points.at(-1) == null,next:live ? now + 60000 : until + size};
+}
+async function chartData(hass,entity,spec,bars,now) {
+  const [range,step,live] = spec.split(':');
+  if (step) return chartFine(hass,entity,CHART_RANGES[range],Number(step),live === 'on',bars,now);
   const until = Math.floor(now / CHART_HOUR) * CHART_HOUR, days = range === '24h' ? null : chartDays(CHART_RANGES[range] / 24,until,hass.config?.time_zone);
   // the recorder keeps whole hours, also where midnight is at half past
   const start = days ? Math.floor(days[0] / CHART_HOUR) * CHART_HOUR : until - CHART_RANGES[range] * CHART_HOUR;
@@ -3625,16 +3673,25 @@ function specialTileTypes() {
   },{
     type:'history',anyTab:true,
     clean(o) {
-      if (Object.keys(o).length !== 3 || !chartEntity(o.entity) || !sharedText(o.name,64) ||
-          typeof o.range !== 'string' || !Object.hasOwn(CHART_RANGES,o.range)) return null;
-      return {entity:o.entity,name:o.name.trim(),range:o.range};
+      const {entity,name,range,step = CHART_STEP[range],live = '',...rest} = o;
+      if (Object.keys(rest).length || !chartEntity(entity) || !sharedText(name,64) ||
+          typeof range !== 'string' || !Object.hasOwn(CHART_RANGES,range) || !['','on'].includes(live)) return null;
+      const out = {entity,name:name.trim(),range};
+      if (!Object.hasOwn(CHART_STEP,range)) return out;
+      if (!chartSteps(range).includes(step)) return null;
+      // the chart from before #496 stays as it was saved
+      return range === '24h' && step === '60' && !live ? out : {...out,step,live};
     },
     label:chartLabel,
     render(o) { return {wide:true,html:this.historyTile(o)}; },
     editor:{
-      title:T('Historia i statystyki'),defaults:{entity:'',name:'',range:'24h'},
+      title:T('Historia i statystyki'),defaults:{entity:'',name:'',range:'24h',step:'60',live:'on'},missing:{step:'60',live:''},
+      // a new range changes the steps to choose from
+      changed(draft,field) { if (field !== 'range') return false; draft.step = CHART_STEP[draft.range] || '60'; return true; },
       render:(draft,pick)=>`<label class="note-line">${escapeHTML(T('Nazwa'))}<input class="ed-input" name="name" maxlength="64" value="${escapeHTML(draft.name)}"></label>
-        ${pick('entity')}<label class="note-line">${escapeHTML(T('Zakres czasu'))}<select class="ed-input" name="range">${Object.keys(CHART_RANGES).map(r=>`<option value="${r}"${r === draft.range ? ' selected' : ''}>${escapeHTML(chartRange(r))}</option>`).join('')}</select></label>`,
+        ${pick('entity')}<label class="note-line">${escapeHTML(T('Zakres czasu'))}<select class="ed-input" name="range">${Object.keys(CHART_RANGES).map(r=>`<option value="${r}"${r === draft.range ? ' selected' : ''}>${escapeHTML(chartRange(r))}</option>`).join('')}</select></label>${chartSteps(draft.range).length ? `
+        <label class="note-line">${escapeHTML(T('Odczyt co'))}<select class="ed-input" name="step">${chartSteps(draft.range).map(m=>`<option value="${m}"${m === draft.step ? ' selected' : ''}>${escapeHTML(chartStep(m))}</option>`).join('')}</select></label>
+        <label class="note-line">${escapeHTML(T('Bieżący, niepełny odcinek'))}<select class="ed-input" name="live">${[['on','Pokaż'],['','Ukryj']].map(([v,l])=>`<option value="${v}"${v === draft.live ? ' selected' : ''}>${escapeHTML(T(l))}</option>`).join('')}</select></label>` : ''}`,
       picker:field=>field === 'entity' ? {title:T('Czujnik'),accept:r=>chartEntity(r.id) && chartNumber(r.state) !== null} : null
     }
   },{
@@ -5987,7 +6044,7 @@ class AuraDomu extends HTMLElement {
     this.kioskRecheck = [300,1500,5000].map(ms=>setTimeout(()=>this.applyKiosk(),ms));
     this.fromHash(true);
     this.tick();
-    this.clockTimer = setInterval(() => { this.tick(); if (this.ui.page === 'f1' || this.ui.page === 'football' || this.themeMode === 'auto' && this.theme !== this.resolveTheme()) this.queue(); }, 10000);
+    this.clockTimer = setInterval(() => { this.tick(); if (this.chartCache?.entries.size && !document.hidden && !this.saverOn) this.syncHistoryTiles(); if (this.ui.page === 'f1' || this.ui.page === 'football' || this.themeMode === 'auto' && this.theme !== this.resolveTheme()) this.queue(); }, 10000);
     this.queue();
   }
 
@@ -6855,13 +6912,14 @@ class AuraDomu extends HTMLElement {
       active.add(key);
       const entry = entries.get(key), now = Date.now();
       if (!this._hass?.callWS || entry?.busy || now < entry?.retry ||
-          !entry?.retry && entry?.data?.until === Math.floor(now / CHART_HOUR) * CHART_HOUR) continue;
+          !entry?.retry && (entry?.data?.next ? now < entry.data.next : entry?.data?.until === Math.floor(now / CHART_HOUR) * CHART_HOUR)) continue;
       const [entity,range,mode] = key.split('|');
       const pending = {busy:true,data:entry?.data};
       entries.set(key,pending);
       chartData(this._hass,entity,range,mode === 'change',now)
-        .then(data=>({data,retry:data.late ? Date.now() + 300000 : 0}),
-          ()=>({error:true,retry:Date.now() + 300000}))
+        .then(data=>({data,retry:data.late ? Date.now() + (data.step ? 60000 : 300000) : 0}),
+          // a chart refreshed every minute survives a short break in the connection
+          ()=>pending.data?.step && Date.now() - pending.data.at < 600000 ? {data:pending.data,retry:Date.now() + 60000} : {error:true,retry:Date.now() + 300000})
         .then(result=>{
           if (this.chartCache?.entries !== entries || entries.get(key) !== pending) return;
           entries.set(key,result);
@@ -6875,37 +6933,44 @@ class AuraDomu extends HTMLElement {
     const row = this.row(o.entity), readable = row && !row.hidden;
     const bars = ['total','total_increasing'].includes(row?.attrs.state_class);
     const unit = row?.attrs.unit_of_measurement || '';
-    const key = [o.entity,o.range,bars ? 'change' : 'mean',unit].join('|');
+    const key = [o.entity,o.step ? [o.range,o.step,o.live].join(':') : o.range,bars ? 'change' : 'mean',unit].join('|');
     const entry = readable && this.historyMemo().get(key);
     const body = !readable || entry?.error ? escapeHTML(T('Brak odczytu')) : entry?.data
       ? this.historyPlot(entry.data,bars,unit) : '…';
     return `<article class="tile wide-tile history-tile"${readable ? ` data-chart="${escapeHTML(key)}"` : ''}>
       <span class="label">${icon('spark')}${escapeHTML(chartLabel(o,this))}</span>
-      <small>${escapeHTML(chartRange(o.range))} · ${escapeHTML(T(bars ? 'Zmiana' : 'Wartość średnia'))} ${escapeHTML(unit)}</small>
+      <small>${escapeHTML(chartRange(o.range))} · ${o.step ? `${escapeHTML(chartStep(o.step))} · ` : ''}${escapeHTML(T(bars ? 'Zmiana' : 'Wartość średnia'))} ${escapeHTML(unit)}</small>
       ${body}</article>`;
   }
   chartPoint({points,start,end,partial,days},i,unit,{detail}) {
     const step = (end-start) / points.length, from = start + i * step;
     const stamp = dtf(loc(),{timeZone:this._hass?.config?.time_zone,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:this.hour12()});
-    return {value:`${numf({maximumFractionDigits:detail}).format(points[i])} ${unit}`.trim(),time:days ? this.f1Day(days[i]) : stamp.formatRange(from,from + step),note:partial?.[i] ? T('Niepełny dzień') : ''};
+    return {value:`${numf({maximumFractionDigits:detail}).format(points[i])} ${unit}`.trim(),time:days ? this.f1Day(days[i]) : stamp.formatRange(from,from + step),note:partial?.[i] ? T(days ? 'Niepełny dzień' : 'Niepełny odcinek') : ''};
   }
   historyPlot(data,bars,unit) {
     const {points,start,end} = data, valid = points.filter(Number.isFinite);
     if (!valid.length) return escapeHTML(T('Brak danych'));
     const axis = chartAxis(valid,bars), {ticks,digits,y} = axis, width = 600 / points.length, timeZone = this._hass?.config?.time_zone;
+    // dots close to each other would hide a finer line, and from 60 readings on a screen reader hears only the lowest, the highest and the newest one
+    const dense = data.step && points.length > 25, said = points.length > 60 && [points.indexOf(Math.min(...valid)),points.indexOf(Math.max(...valid)),points.lastIndexOf(valid.at(-1))];
     const labels = [], shapes = points.map((v,i)=>{
       if (v == null) return '';
       const x = (i + .5) * width, top = y(v), zero = y(0), point = this.chartPoint(data,i,unit,axis);
-      labels.push(escapeHTML([point.time,point.value,point.note].filter(Boolean).join(' · ')));
+      if (!said || said.includes(i)) labels.push(escapeHTML([point.time,point.value,point.note].filter(Boolean).join(' · ')));
       if (bars) return `<rect${data.partial?.[i] ? ' class="part"' : ''} x="${x-width*.4}" y="${Math.min(top,zero)}" width="${width*.8}" height="${Math.max(1,Math.abs(top-zero))}" rx="2"/>`;
-      const line = points[i-1] == null ? '' : `<line x1="${x-width}" y1="${y(points[i-1])}" x2="${x}" y2="${top}" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+      const part = data.partial?.[i] && !data.days ? ' class="part"' : '';
+      const line = points[i-1] == null ? '' : `<line${part} x1="${x-width}" y1="${y(points[i-1])}" x2="${x}" y2="${top}" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+      if (dense && !part && points[i-1] != null) return line;
+      // the current interval: a round, lighter dot
+      if (part) return `${line}<path${part} d="M${x} ${top}h.01" stroke="currentColor" vector-effect="non-scaling-stroke"/>`;
       return `${line}<circle cx="${x}" cy="${top}" r="1" stroke="currentColor" stroke-width="4" vector-effect="non-scaling-stroke"/>`;
     }).join('');
-    const at = t => (t-start) / (end-start) * 100, long = Boolean(data.days), all = long ? data.days.slice(0,-1) : chartMarks(start,end,timeZone);
+    const every = data.step ? [15,30,60,120].find(m=>end - start <= m * 7 * 60000) || 360 : undefined;
+    const at = t => (t-start) / (end-start) * 100, long = Boolean(data.days), all = long ? data.days.slice(0,-1) : chartMarks(start,end,timeZone,every);
     const marks = all.length > 8 ? all.filter((_,i)=>i % 5 === 2) : all;
     const days = dtf(loc(),{timeZone,...(all.length > 8 || !long ? {day:'numeric',month:'short'} : {weekday:'short'})});
-    const hours = dtf(loc(),{timeZone,hour12:this.hour12(),...(this.hour12() ? {hour:'numeric'} : {hour:'2-digit',minute:'2-digit'})});
-    const midnight = t => dtf('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone}).format(t) === '00';
+    const hours = dtf(loc(),{timeZone,hour12:this.hour12(),...(this.hour12() ? {hour:'numeric',...(every < 60 && {minute:'2-digit'})} : {hour:'2-digit',minute:'2-digit'})});
+    const midnight = t => dtf('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone}).format(t) === '00:00';
     const lines = ticks.map(v=>`M0 ${y(v)}H600`).join('') + marks.map(t=>`M${at(t) * 6} 0V100`).join('');
     const nums = numf({minimumFractionDigits:digits,maximumFractionDigits:digits});
     return `<div class="history-plot"><div class="history-y" aria-hidden="true">${ticks.map(v=>`<span style="top:${y(v)}%">${nums.format(v)}</span>`).join('')}</div>
@@ -7933,7 +7998,10 @@ class AuraDomu extends HTMLElement {
     this.root.addEventListener('input', ev => {
       if (this.editing?.type === 'special' && ev.target.closest('.special-form')) {
         const {name,value} = ev.target, draft = this.editing.draft;
-        if (Object.hasOwn(draft,name) && typeof draft[name] === 'string') draft[name] = value;
+        if (Object.hasOwn(draft,name) && typeof draft[name] === 'string') {
+          draft[name] = value;
+          if (specialTileType(this.editing.kind)?.editor?.changed?.(draft,name)) { this.renderEditor(); this.$(`.special-form [name="${name}"]`)?.focus(); }
+        }
         return;
       }
       if (ev.target.matches('.own-icon-search')) { this.filterOwnIcons(); return; } if (ev.target.matches('.cover-pos')) this.coverSliderMoves(ev.target); if (ev.target.matches('.dev-search')) { this.devQuery = ev.target.value; this.renderDevList(); } else if (ev.target.matches('.set-search')) { this.setQuery = ev.target.value; this.applySettingsSearch(); }
@@ -10169,7 +10237,7 @@ class AuraDomu extends HTMLElement {
     const kind = expected ? expected.type : type, editor = specialTileType(kind)?.editor;
     if (!editor) return;
     if (!tab.startsWith('room:')) { this.tabEdit = tab; this.openDraft(tab); }
-    const draft = structuredClone(expected ? expected.options : editor.defaults);
+    const draft = structuredClone(expected ? {...editor.missing,...expected.options} : editor.defaults);
     this.openEditor({type:'special',tab,id,kind,draft,expected:expected && structuredClone(expected),account:this.localKey()});
   }
   specialPickerOptions(type,field,draft) {
