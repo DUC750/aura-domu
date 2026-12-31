@@ -54,3 +54,83 @@ test('a gate inside a group still needs the second tap', () => {
   const c = card([blind('a','Left'),{id:'cover.gate',name:'Driveway',state:'closed',attrs:{device_class:'gate',supported_features:11}},group(['cover.a','cover.gate'])]);
   assert.match(members(c),/data-act="gate-open" data-id="cover.gate"/);
 });
+
+/* making and changing a group with the helper form of Home Assistant */
+const admin = (entities,{answers = {},entry = 'E1'} = {}) => {
+  const hass = makeHass({language:'en',entities}), log = [];
+  hass.user = {...hass.user,is_admin:true};
+  hass.callApi = async (method,path,data) => {
+    log.push(JSON.parse(JSON.stringify([method,path,data ?? null])));
+    if (answers[path]) return answers[path](data);
+    if (path === 'config/config_entries/flow') return {type:'menu',flow_id:'F',menu_options:['cover','light']};
+    if (path === 'config/config_entries/flow/F') return data?.next_step_id ? {type:'form',flow_id:'F',step_id:'cover'} : {type:'create_entry',result:{entry_id:entry}};
+    if (path === 'config/config_entries/options/flow') return {type:'form',flow_id:'O',data_schema:[{name:'entities'},{name:'hide_members',default:false,description:{suggested_value:true}}]};
+    return {type:'create_entry'};
+  };
+  hass.callWS = async msg => {
+    log.push(JSON.parse(JSON.stringify(['WS',msg.type,msg])));
+    if (msg.type === 'config/entity_registry/list') return [{entity_id:'cover.other',config_entry_id:'E0'},{entity_id:'cover.kitchen_blinds',config_entry_id:'E1'}];
+    if (msg.type === 'config/entity_registry/get') return {entity_id:msg.entity_id,config_entry_id:entry};
+    return {};
+  };
+  const c = cardWith(hass,{}), tiles = [], said = [];
+  c.cgWait = 0; c.editTabTile = (...a) => tiles.push(a); c.toast = t => said.push(t); c.renderEditor = () => {}; c.openEditor = ed => { c.editing = ed; }; c.queue = () => {};
+  return {c,log,tiles,said};
+};
+const two = () => [blind('a','Left'),blind('b','Right')];
+
+test('a new group goes through the helper form of Home Assistant and gets its tile', async () => {
+  const {c,log,tiles,said} = admin(two());
+  c.cgOpen(); c.editing.name = ' Kitchen blinds ';
+  c.cgPick('picked','cover.b'); c.cgPick('picked','cover.a'); c.cgPick('tabs','home');
+  await c.cgSave();
+  assert.deepEqual(log.filter(x=>x[0] === 'POST'),[
+    ['POST','config/config_entries/flow',{handler:'group',show_advanced_options:false}],
+    ['POST','config/config_entries/flow/F',{next_step_id:'cover'}],
+    ['POST','config/config_entries/flow/F',{name:'Kitchen blinds',entities:['cover.b','cover.a'],hide_members:false}]]);
+  assert.deepEqual(tiles,[['covers','add','cover.kitchen_blinds'],['home','add','cover.kitchen_blinds']]);
+  assert.match(said.at(-1),/Kitchen blinds/);
+});
+
+test('a name and two blinds are needed, nothing is sent before that', async () => {
+  const {c,log} = admin(two());
+  c.cgOpen(); await c.cgSave();
+  assert.equal(c.editing.err,'Enter a name.');
+  c.editing.name = 'X'; c.cgPick('picked','cover.a'); await c.cgSave();
+  assert.equal(c.editing.err,'Choose at least 2 blinds.');
+  assert.equal(log.filter(x=>x[0] === 'POST').length,0);
+});
+
+test('an error keeps the window open with the text and closes the unfinished form in Home Assistant', async () => {
+  const {c,log,tiles} = admin(two(),{answers:{'config/config_entries/flow/F':d=>{ if (d?.next_step_id) return {type:'form',flow_id:'F'}; if (d) throw {body:{message:'boom'}}; }}});
+  c.cgOpen(); c.editing.name = 'X'; c.cgPick('picked','cover.a'); c.cgPick('picked','cover.b');
+  await c.cgSave();
+  assert.match(c.editing.err,/boom/);
+  assert.equal(c.editing.busy,false);
+  assert.deepEqual(log.at(-1).slice(0,2),['DELETE','config/config_entries/flow/F']);
+  assert.equal(tiles.length,0);
+});
+
+test('editing keeps "hide members", renames only when the name changed and leaves a YAML group alone', async () => {
+  const all = [...two(),blind('c','Third'),group(['cover.a','cover.b'])];
+  const one = admin(all);
+  one.c.cgOpen('cover.group'); one.c.cgPick('picked','cover.c'); await one.c.cgSave();
+  assert.deepEqual(one.log.filter(x=>x[0] === 'POST').at(-1),['POST','config/config_entries/options/flow/O',{entities:['cover.a','cover.b','cover.c'],hide_members:true}]);
+  assert.ok(!one.log.some(x=>x[1] === 'config/entity_registry/update'));
+  const two2 = admin(all);
+  two2.c.cgOpen('cover.group'); two2.c.editing.name = 'Downstairs'; await two2.c.cgSave();
+  assert.equal(two2.log.at(-1)[2].name,'Downstairs');
+  const yaml = admin(all,{entry:null});
+  yaml.c.cgOpen('cover.group'); await yaml.c.cgSave();
+  assert.match(yaml.c.editing.err,/only in Home Assistant/);
+  assert.equal(yaml.log.filter(x=>x[0] === 'POST').length,0);
+});
+
+test('only an administrator can make groups', () => {
+  const {c} = admin(two());
+  assert.match(c.cgSettings(),/data-act="cg-new"/);
+  c._hass.user = {...c._hass.user,is_admin:false};
+  assert.equal(c.cgSettings(),'');
+  c.editing = null; c.cgOpen();
+  assert.equal(c.editing,null);
+});

@@ -1766,6 +1766,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .aura[data-still] .pop-state{animation:none}
 .pop-controls{display:grid;gap:12px;margin-bottom:16px}.pop-lock-btns{display:flex;flex-wrap:wrap;gap:10px}.pop-lock-btns .mini{flex:1;justify-content:center;min-height:44px}
 .pop-cover-btns{display:flex;gap:12px;justify-content:center}.pop-cover-btns .round{width:52px;height:52px;font-size:16px}
+.cg-list{display:grid;gap:9px;margin:4px 0 14px}
 .pop-members{display:grid;margin:4px 0 16px}.pop-member{display:flex;align-items:center;gap:12px;padding:10px 0}.pop-member + .pop-member{border-top:1px solid var(--edge)}
 .pop-member > span{flex:1;min-width:0;display:grid;gap:2px}.pop-member b{font-size:14px;font-weight:600;overflow-wrap:anywhere}.pop-member small{font-size:12px;color:var(--muted)}
 .pop-member-btns{display:flex;gap:8px;flex:none}.pop-member-btns .round{width:44px;height:44px}
@@ -2753,6 +2754,7 @@ const EN = {
   'Piętro':'Floor',
   'Pokoje i piętra':'Rooms and floors','Pokaż obecność w pokojach':'Show room presence','Pokaż sceny na stronach pokoi':'Show scenes on room pages','Ruch kamery':'Move the camera','Pozycja startowa':'Home position','Przybliż':'Zoom in','Oddal':'Zoom out','Tylko obecność':'Presence only',
   'Wskaźnik na kafelku pokoju':'Room tile indicator','W tej grupie':'In this group',
+  'Grupy rolet':'Blind groups','Utwórz grupę rolet':'Create a blind group','Edytuj grupę rolet':'Edit the blind group','Rolety w grupie':'Blinds in the group','Pokaż kafelek grupy':'Show the group tile','To zwykła grupa w Home Assistant. Działa też w automatyzacjach i głosem.':'This is a normal Home Assistant group. It also works in automations and by voice.','Wpisz nazwę.':'Enter a name.','Wybierz co najmniej 2 rolety.':'Choose at least 2 blinds.','Tę grupę zmienisz tylko w Home Assistant.':'You can change this group only in Home Assistant.',
   'Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.':'Set the room order and hide rooms or whole floors you don’t need. Saved to your HA account.',
   'Ukryj żarówki z grup świateł':'Hide bulbs that belong to light groups',
   'Grupa zostaje, znikają jej pojedyncze żarówki.':'The group stays, its single bulbs are hidden.',
@@ -2904,7 +2906,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-eac38f2750967d03.json","checksum":"eac38f2750967d03c75ffe1ed6b4ef9ed5a3cc3b2c492f464944c3b3808bdbe4"},{"code":"cs","name":"Čeština","filename":"language-cs-94cd1dd1aa053812.json","checksum":"94cd1dd1aa053812615da9027b8cac47e1d98ed20e7f0c150d0591ff4c76c0c9"},{"code":"da","name":"Dansk","filename":"language-da-4a7df2630c6891fc.json","checksum":"4a7df2630c6891fcc71814d8bd17a323a3c4952d64fea6b45f21c67f213d8cee"},{"code":"de","name":"Deutsch","filename":"language-de-2e7fc2da81af0cee.json","checksum":"2e7fc2da81af0ceeead9576ec8687b28f39584d0b9ffa814392b7a67ee6d94d5"},{"code":"el","name":"Ελληνικά","filename":"language-el-aa290e0af275a2dd.json","checksum":"aa290e0af275a2ddbb04de29fe20e8b0aa9a3460e4aa9373025abc017b8158f6"},{"code":"es","name":"Español","filename":"language-es-6917735e6abcba1c.json","checksum":"6917735e6abcba1ce3e8b2fc447617b6a2bdd43e518754c54b60073607fe90e8"},{"code":"fr","name":"Français","filename":"language-fr-1efc3d43d89bf75e.json","checksum":"1efc3d43d89bf75e481139237faeb46a8645f3fccf52e8851d8e09cfcfccda6b"},{"code":"hu","name":"Magyar","filename":"language-hu-7a133e43e2f504ee.json","checksum":"7a133e43e2f504eec352b49ea724ac9446a3c4cdf2472e34273b0e01368aaa25"},{"code":"it","name":"Italiano","filename":"language-it-61d6b13099c8779b.json","checksum":"61d6b13099c8779b39eb8be6242c1a4ce33836c5cf60a885770dd9078bfd5677"},{"code":"nl","name":"Nederlands","filename":"language-nl-e88a83f0cd2d6217.json","checksum":"e88a83f0cd2d6217d524d15d8c207162e905a7b5237b80495a618db7f0404174"},{"code":"pt","name":"Português","filename":"language-pt-d77374ad30034e85.json","checksum":"d77374ad30034e850a639acd45cfebfcafd89f38b77a0186a1b9ef7de9053e63"},{"code":"ro","name":"Română","filename":"language-ro-070359959dc66c77.json","checksum":"070359959dc66c77579861c6877b19f30e95192a8d319a16868fbd88f4fc2464"},{"code":"ru","name":"Русский","filename":"language-ru-bc6cdb22c75252cc.json","checksum":"bc6cdb22c75252cc9800bb4d7ebd786cbd8858d5d92a070e24be6e13bcd50a39"},{"code":"sk","name":"Slovenčina","filename":"language-sk-f5bbafb64433833a.json","checksum":"f5bbafb64433833a33dea549d182a331ee3d146edd422f7a6fdc9442faca13ce"},{"code":"sv","name":"Svenska","filename":"language-sv-21cd4a6b2ccd2da8.json","checksum":"21cd4a6b2ccd2da834978cccab56faf7842719fd2b4175c909e3a09a6945cc4b"},{"code":"th","name":"ไทย","filename":"language-th-abadda989b524c4b.json","checksum":"abadda989b524c4bc03029cd6fcafddb8ec180c14e8352dd260410565deeecd9"},{"code":"uk","name":"Українська","filename":"language-uk-970f9be0239b2889.json","checksum":"970f9be0239b2889a5e0c0a589798a645c878463134ff0239d6bf0d4d66e7df7"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-a416b3f7521851d6.json","checksum":"a416b3f7521851d6d186e72de8c3b5236b0e694a605dee9da1ce3d8a4893ddc8"},{"code":"cs","name":"Čeština","filename":"language-cs-3979eb6a60cff37b.json","checksum":"3979eb6a60cff37b41e6b78233422783482f0d2d3d3f87400a1439cc692a7646"},{"code":"da","name":"Dansk","filename":"language-da-dcb190e8ee44acb7.json","checksum":"dcb190e8ee44acb7cfb88a09850fbf6b03bb5d4613fffe4fae10ef76597bd4d8"},{"code":"de","name":"Deutsch","filename":"language-de-426d6c5003d9c9cc.json","checksum":"426d6c5003d9c9ccc1f1d02514b8e1755c37967800574ea98278f5d4dddaec30"},{"code":"el","name":"Ελληνικά","filename":"language-el-350a73c52a0a2f32.json","checksum":"350a73c52a0a2f32e82fb4f1054a051590eb4c674296ff02c12dae5fb52a8bb9"},{"code":"es","name":"Español","filename":"language-es-20b5b3c709736430.json","checksum":"20b5b3c709736430fd87928b4987ff0430409c1218c20f87fdc4ca6d9c3c5a8b"},{"code":"fr","name":"Français","filename":"language-fr-b565fa492006dbfe.json","checksum":"b565fa492006dbfeeb565b197270e1f8a79ce5b3ecc7fa314fbe3ff49b9dca27"},{"code":"hu","name":"Magyar","filename":"language-hu-da06553022e3ed0f.json","checksum":"da06553022e3ed0f3fc48a5df0ce748c71d15e3f986068dce8d04da724f17530"},{"code":"it","name":"Italiano","filename":"language-it-c866372ba7a43c97.json","checksum":"c866372ba7a43c97c9b257820a32a179c5639867a5685de1b0295efaaaf19412"},{"code":"nl","name":"Nederlands","filename":"language-nl-92a3f5aa39da5ee7.json","checksum":"92a3f5aa39da5ee777bc7222eddf490bf1e46f895b3c3ca84f3d336ff4290c0d"},{"code":"pt","name":"Português","filename":"language-pt-c20ce10f728ae81d.json","checksum":"c20ce10f728ae81d092046b53a3b9a23103f37628f5328ad224b97b600a437f9"},{"code":"ro","name":"Română","filename":"language-ro-cb2490d6cf88f67e.json","checksum":"cb2490d6cf88f67e84f8a05b8b0966f0b28c7d2328f5e879105eec8d3a89c1c4"},{"code":"ru","name":"Русский","filename":"language-ru-f4ca983e47b3ce28.json","checksum":"f4ca983e47b3ce28f2be5e80605ce278bd40c41376169d2be5667918bfdb9b4e"},{"code":"sk","name":"Slovenčina","filename":"language-sk-4ecdfdaf96e7f8cc.json","checksum":"4ecdfdaf96e7f8ccf1f8dff21a7a40dc4f8e5e9842ce50415c695684df2b9c43"},{"code":"sv","name":"Svenska","filename":"language-sv-1e110eed2828b524.json","checksum":"1e110eed2828b524a762963ea4fbd8320b56bef5174ba7fb66acd4808418709b"},{"code":"th","name":"ไทย","filename":"language-th-371477b8a0efcf81.json","checksum":"371477b8a0efcf8128fa20b12b38e002296a4415a68553462cb88d0e964edc33"},{"code":"uk","name":"Українська","filename":"language-uk-c9d99596472b66c6.json","checksum":"c9d99596472b66c6ba808142433e8b87975c02194e3291d433c6933225969f94"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -10474,6 +10476,7 @@ class AuraDomu extends HTMLElement {
     }
     if (ed.type === 'virtual-device' || ed.type === 'virtual-backup') { this.renderVirtualEditor(ed,foot); return; }
     if (ed.type === 'teamtracker') { this.setHTML('.aura-dialog',this.ttDialog()); return; }
+    if (ed.type === 'covergroup') { this.setHTML('.aura-dialog',this.cgDialog(ed)); return; }
     if (ed.type === 'todo') { this.renderTodo(); return; }
     if (ed.type === 'calevent') { this.renderCalDialog(ed); return; }
     if (ed.type === 'lights') { this.renderLights(); return; }
@@ -15735,7 +15738,7 @@ class AuraDomu extends HTMLElement {
       blocks.push({key:'extra',label:'Dodatkowe kafelki',html:this.tabExtraBlock('covers',editing)});
       body = this.tabSections('covers',blocks);
     }
-    const head = `${free.length || !shades.size ? `<div class="rooms-head"><button class="mini" data-act="covers" data-cmd="open_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▲ ${T('Otwórz wszystkie')}</button>${any50 ? `<button class="mini" data-act="covers" data-cmd="set_cover_position" data-val="50" ${this.pending.has('covers') ? 'disabled' : ''}>◐ 50%</button>` : ''}<button class="mini" data-act="covers" data-cmd="close_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▼ ${T('Zamknij wszystkie')}</button></div>` : ''}${editing ? this.tabEditTools('covers',hidden) : ''}`;
+    const head = `${free.length || !shades.size ? `<div class="rooms-head"><button class="mini" data-act="covers" data-cmd="open_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▲ ${T('Otwórz wszystkie')}</button>${any50 ? `<button class="mini" data-act="covers" data-cmd="set_cover_position" data-val="50" ${this.pending.has('covers') ? 'disabled' : ''}>◐ 50%</button>` : ''}<button class="mini" data-act="covers" data-cmd="close_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▼ ${T('Zamknij wszystkie')}</button></div>` : ''}${editing ? this.tabEditTools('covers',hidden) + (this.cgCan() ? `<div class="device-actions"><button class="mini" data-act="cg-new" aria-haspopup="dialog">+ ${escapeHTML(T('Utwórz grupę rolet'))}</button></div>` : '') : ''}`;
     this.setHTML('#covers-body',head + (body || `<p class="empty">${T('Brak rolet w konfiguracji pokoi.')}</p>`));
     this.popLag();
   }
@@ -19838,6 +19841,112 @@ class AuraDomu extends HTMLElement {
     try { await this._hass.callApi('DELETE',`config/config_entries/entry/${id}`); this.toast(T('Usunięto')); } catch { this.toast(T('Nie udało się: {r}',{r:'delete'})); }
     void this.ttLoad(true);
   }
+  /* ---------- #494: groups of blinds, made with the Group helper of Home Assistant (administrator only) ---------- */
+  // Aura fills in the same helper form as Home Assistant, so the group also works in automations and by voice
+  cgBlinds() { return this.getModel().rows.filter(r=>r.domain === 'cover' && !r.hidden && !this.coverMemberIds(r).length && this.coverKindOf(r) === 'shade'); }
+  cgGroups() { return this.getModel().rows.filter(r=>r.domain === 'cover' && this.coverMemberIds(r).length && this._hass?.entities?.[r.id]?.platform === 'group'); }
+  cgCan() { return this.ttAdmin() && typeof this._hass.callWS === 'function' && this._hass.connected !== false && this.cgBlinds().length > 1; }
+  cgSettings() {
+    if (!this.cgCan()) return '';
+    const rows = this.cgGroups().map(r=>`<div class="f1-row">${icon('blinds')}<div><b>${escapeHTML(this.labelFor(r))}</b><small>${escapeHTML(this.coverMemberIds(r).map(id=>{ const m = this.row(id); return m ? this.labelFor(m) : id; }).join(', '))}</small></div>
+      <button class="mini" data-act="cg-edit" data-val="${escapeHTML(r.id)}" aria-haspopup="dialog">${T('Edytuj')}</button></div>`).join('');
+    return `<p class="note-line set-label">${escapeHTML(T('Grupy rolet'))}</p>${rows ? `<div class="card-list">${rows}</div>` : ''}
+      <div class="device-actions"><button class="mini" data-act="cg-new" aria-haspopup="dialog">+ ${escapeHTML(T('Utwórz grupę rolet'))}</button></div>`;
+  }
+  cgOpen(id = '') {
+    if (!this.cgCan()) return;
+    const row = id && this.row(id);
+    if (id && !this.coverMemberIds(row).length) return;
+    const name = row ? String(row.attrs.friendly_name || row.name) : '';
+    this.openEditor({type:'covergroup',id,name,was:name,picked:new Set(row ? this.coverMemberIds(row) : []),tabs:new Set(id ? [] : ['covers'])});
+  }
+  cgDialog(ed) {
+    const blinds = this.cgBlinds(), known = new Set(blinds.map(r=>r.id));
+    // name and room; the entity id only when two blinds still look the same
+    const label = r=>[this.labelFor(r),r.roomName && r.roomName !== T('Bez pokoju') ? this.displayText(r.roomName) : ''].filter(Boolean).join(' · '), labels = blinds.map(label);
+    // a member that is not a blind on the list (a gate, a removed device) stays in the group until it is taken off
+    const list = [...(ed.start ||= [...ed.picked].filter(id=>!known.has(id))).map(id=>[id,this.row(id) ? this.labelFor(this.row(id)) : id]),
+      ...blinds.map((r,i)=>[r.id,labels.filter(x=>x === labels[i]).length > 1 ? `${labels[i]} · ${r.id}` : labels[i]]).sort((a,b)=>collator.compare(a[1],b[1]))];
+    const off = ed.busy ? ' disabled' : '';
+    return `<h2>${escapeHTML(T(ed.id ? 'Edytuj grupę rolet' : 'Utwórz grupę rolet'))}</h2>
+      <p class="ed-sub">${escapeHTML(T('To zwykła grupa w Home Assistant. Działa też w automatyzacjach i głosem.'))}</p>
+      <label class="ed-label">${escapeHTML(T('Nazwa'))}<input class="ed-input cg-name" maxlength="80" autocomplete="off" value="${escapeHTML(ed.name)}"${off}></label>
+      <p class="note-line">${escapeHTML(T('Rolety w grupie'))}</p>
+      <div class="cg-list">${list.map(([id,name])=>`<button class="pick-opt" data-act="cg-pick" data-val="${escapeHTML(id)}" aria-pressed="${ed.picked.has(id)}"${off}><span>${escapeHTML(name)}</span></button>`).join('')}</div>
+      ${ed.id ? '' : `<p class="note-line">${escapeHTML(T('Pokaż kafelek grupy'))}</p><div class="modes">${[['home','Dom'],['covers','Rolety']].map(([tab,label])=>`<button class="preset" data-act="cg-tab" data-val="${tab}" aria-pressed="${ed.tabs.has(tab)}"${off}>${escapeHTML(T(label))}</button>`).join('')}</div>`}
+      ${ed.err ? `<p class="note-line tt-err" role="alert">${escapeHTML(ed.err)}</p>` : ''}
+      <div class="ed-actions"><button class="mini" data-act="ed-close">${T('Zamknij')}</button><button class="mini" data-act="cg-save"${off}>${escapeHTML(T(ed.busy ? 'Chwilę…' : 'Zapisz'))}</button></div>`;
+  }
+  cgRead(ed) { const box = this.$('.aura-dialog .cg-name'); if (box && typeof box.value === 'string') ed.name = box.value; }
+  cgPick(key,val) {
+    const ed = this.editing;
+    if (ed?.type !== 'covergroup' || ed.busy) return;
+    this.cgRead(ed); ed.err = '';
+    if (ed[key].has(val)) ed[key].delete(val); else ed[key].add(val);
+    this.renderEditor();
+  }
+  async cgSave() {
+    const ed = this.editing, hass = this._hass;
+    if (ed?.type !== 'covergroup' || ed.busy || !this.cgCan()) return;
+    this.cgRead(ed);
+    const name = ed.name.trim(), entities = [...ed.picked];
+    ed.err = !name ? T('Wpisz nazwę.') : entities.length < 2 ? T('Wybierz co najmniej 2 rolety.') : '';
+    if (ed.err) { this.renderEditor(); return; }
+    ed.busy = true; this.renderEditor();
+    let made = '';
+    try {
+      if (ed.id) await this.cgUpdate(hass,ed,name,entities);
+      else made = await this.cgCreate(hass,name,entities);
+    } catch (e) {
+      ed.busy = false; ed.err = e?.cgText || T('Nie udało się: {r}',{r:String(e?.body?.message || e?.message || 'error')});
+      if (this.editing === ed) this.renderEditor(); else this.toast(ed.err);
+      return;
+    }
+    // the group exists from here on: a tile that could not be added never makes a second group
+    if (made) for (const tab of ed.tabs) this.editTabTile(tab,'add',made);
+    if (this.editing === ed) this.$('.aura-dialog')?.close?.();
+    this.toast(ed.id ? T('Zapisano') : T('Dodano: {n}',{n:name}));
+    this.queue();
+  }
+  // one step of a Home Assistant form; anything other than the expected answer ends the form there too
+  async cgFlow(hass,path,start,steps) {
+    let res = await hass.callApi('POST',path,start);
+    const id = res?.flow_id;
+    try {
+      for (const step of steps) {
+        const data = step(res);
+        res = await hass.callApi('POST',`${path}/${id}`,data);
+      }
+      if (res?.type !== 'create_entry') throw new Error(String(res?.reason || Object.values(isObj(res?.errors) ? res.errors : {})[0] || 'error'));
+      return res;
+    } catch (e) {
+      if (id && res?.type !== 'create_entry') hass.callApi('DELETE',`${path}/${id}`)?.catch?.(()=>{});
+      throw e;
+    }
+  }
+  async cgCreate(hass,name,entities) {
+    const res = await this.cgFlow(hass,'config/config_entries/flow',{handler:'group',show_advanced_options:false},
+      [()=>({next_step_id:'cover'}),()=>({name,entities,hide_members:false})]);
+    const entry = res.result?.entry_id;
+    // Home Assistant adds the entity a moment after the form
+    for (let i = 0; entry && i < 8; i++) {
+      try {
+        const own = (await hass.callWS({type:'config/entity_registry/list'}))?.find?.(e=>e.config_entry_id === entry && String(e.entity_id).startsWith('cover.'));
+        if (own) return own.entity_id;
+      } catch {}
+      await new Promise(done=>setTimeout(done,this.cgWait ?? 500));
+    }
+    return '';
+  }
+  async cgUpdate(hass,ed,name,entities) {
+    const entry = (await hass.callWS({type:'config/entity_registry/get',entity_id:ed.id}))?.config_entry_id;
+    if (!entry) throw Object.assign(new Error('yaml'),{cgText:T('Tę grupę zmienisz tylko w Home Assistant.')});
+    await this.cgFlow(hass,'config/config_entries/options/flow',{handler:entry},[form=>{
+      const hide = (Array.isArray(form?.data_schema) ? form.data_schema : []).find(x=>x?.name === 'hide_members');
+      return {entities,hide_members:(hide?.description?.suggested_value ?? hide?.default) === true};
+    }]);
+    if (name !== ed.was) await hass.callWS({type:'config/entity_registry/update',entity_id:ed.id,name});
+  }
   setSport(mode) {
     const prefs = this.tabPrefs();
     prefs.f1 = !['f1','both'].includes(mode);
@@ -22850,7 +22959,7 @@ class AuraDomu extends HTMLElement {
       <p class="note-line">${T('Wyszukaj urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. W pokoju to samo zrobisz przyciskiem „Dostosuj”.')}</p>
       <div class="dev-tools"><input class="ed-input dev-search" type="search" placeholder="${escapeHTML(T('Szukaj urządzenia…'))}" aria-label="${escapeHTML(T('Szukaj urządzenia…'))}">
       <div class="modes">${[['changed','Zmienione'],['hidden','Ukryte'],['check','Do sprawdzenia']].map(([k,l])=>`<button class="preset" data-act="dev-filter" data-mode="${k}" aria-pressed="${devMode === k}">${T(l)}</button>`).join('')}</div></div>
-      <div id="dev-list" class="dev-list"></div>${this.virtualSettings()}</div></article>`;
+      <div id="dev-list" class="dev-list"></div>${this.virtualSettings()}${this.cgSettings()}</div></article>`;
     // tekst wpisany w pola importu i wyszukiwania przeżywa odświeżenie ekranu
     const typed = this.$('.prefs-in')?.value, before = this.signatures['#settings-body'];
     // sekcje Energia i Ogrzewanie noszą nazwę, którą użytkownik nadał zakładce (np. „HVAC”); bez własnej nazwy bez zmian
@@ -24602,6 +24711,10 @@ class AuraDomu extends HTMLElement {
     if (act === 'bat-all') { this.batAll = !this.batAll; this.queue(); }
     if (act === 'battery-list') { if (this.ui.event) this.showEvent(null); this.openEditor({type:'batteries'}); }
     if (act === 'status-nav' && button.dataset.to) { this.showEvent(null); this.navigate(button.dataset.to); }
+    if (act === 'cg-new') this.cgOpen();
+    if (act === 'cg-edit') this.cgOpen(button.dataset.val);
+    if (act === 'cg-pick' || act === 'cg-tab') this.cgPick(act === 'cg-tab' ? 'tabs' : 'picked',button.dataset.val);
+    if (act === 'cg-save') void this.cgSave();
     if (act === 'tt-add') void this.ttStart();
     if (act === 'todo-list' && this.todoModeLists().includes(button.dataset.val)) { this.todoList = button.dataset.val; void this.loadTodo(this.todoList); delete this.signatures['.aura-dialog']; this.renderEditor(); }
     if (act === 'todo-tick' && button.dataset.val) void this.todoDo('update_item',{item:button.dataset.val,status:button.dataset.done === 'true' ? 'needs_action' : 'completed'});
