@@ -2359,6 +2359,7 @@ const EN = {
   'Konserwacja':'Maintenance',
 
   'Wartość średnia':'Mean','Niepełny dzień':'Incomplete day','Niepełny odcinek':'Incomplete interval',
+  'Na żywo możesz śledzić np. pieczenie, fotowoltaikę albo ładowanie auta: wybierz 3 godziny i odczyt co 5 minut.':'Follow something live, for example a roast, solar power or car charging: choose 3 hours and a reading every 5 minutes.',
   'Odczyt co':'A reading every','Bieżący, niepełny odcinek':'Current, incomplete interval',
   'Zmiana':'Change',
   'Zakres czasu':'Time range',
@@ -3688,7 +3689,7 @@ function specialTileTypes() {
       // a new range changes the steps to choose from
       changed(draft,field) { if (field !== 'range') return false; draft.step = CHART_STEP[draft.range] || '60'; return true; },
       render:(draft,pick)=>`<label class="note-line">${escapeHTML(T('Nazwa'))}<input class="ed-input" name="name" maxlength="64" value="${escapeHTML(draft.name)}"></label>
-        ${pick('entity')}<label class="note-line">${escapeHTML(T('Zakres czasu'))}<select class="ed-input" name="range">${Object.keys(CHART_RANGES).map(r=>`<option value="${r}"${r === draft.range ? ' selected' : ''}>${escapeHTML(chartRange(r))}</option>`).join('')}</select></label>${chartSteps(draft.range).length ? `
+        ${pick('entity')}<p class="note-line">${escapeHTML(T('Na żywo możesz śledzić np. pieczenie, fotowoltaikę albo ładowanie auta: wybierz 3 godziny i odczyt co 5 minut.'))}</p><label class="note-line">${escapeHTML(T('Zakres czasu'))}<select class="ed-input" name="range">${Object.keys(CHART_RANGES).map(r=>`<option value="${r}"${r === draft.range ? ' selected' : ''}>${escapeHTML(chartRange(r))}</option>`).join('')}</select></label>${chartSteps(draft.range).length ? `
         <label class="note-line">${escapeHTML(T('Odczyt co'))}<select class="ed-input" name="step">${chartSteps(draft.range).map(m=>`<option value="${m}"${m === draft.step ? ' selected' : ''}>${escapeHTML(chartStep(m))}</option>`).join('')}</select></label>
         <label class="note-line">${escapeHTML(T('Bieżący, niepełny odcinek'))}<select class="ed-input" name="live">${[['on','Pokaż'],['','Ukryj']].map(([v,l])=>`<option value="${v}"${v === draft.live ? ' selected' : ''}>${escapeHTML(T(l))}</option>`).join('')}</select></label>` : ''}`,
       picker:field=>field === 'entity' ? {title:T('Czujnik'),accept:r=>chartEntity(r.id) && chartNumber(r.state) !== null} : null

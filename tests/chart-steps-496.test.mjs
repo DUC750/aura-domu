@@ -103,6 +103,7 @@ test('the editor offers steps that fit the range and none for days', () => {
   const {card, run} = setup(), ed = run('specialTileType')('history').editor, draft = {...ed.defaults, entity:id};
   const steps = () => [...(ed.render(draft, () => '').match(/name="step">[\s\S]*?<\/select>/)?.[0] || '').matchAll(/value="(\d+)"/g)].map(m => m[1]);
   assert.deepEqual(steps(), ['5','15','30','60']);
+  assert.match(ed.render(draft, () => ''), /a roast, solar power or car charging/, 'the window says what it is good for');
   draft.range = '1h'; assert.equal(ed.changed(draft, 'range'), true); assert.equal(draft.step, '5'); assert.deepEqual(steps(), ['5','15','30']);
   draft.range = '7d'; ed.changed(draft, 'range'); assert.deepEqual(steps(), []);
   assert.equal(ed.changed(draft, 'name'), false);
