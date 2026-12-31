@@ -1766,6 +1766,9 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .aura[data-still] .pop-state{animation:none}
 .pop-controls{display:grid;gap:12px;margin-bottom:16px}.pop-lock-btns{display:flex;flex-wrap:wrap;gap:10px}.pop-lock-btns .mini{flex:1;justify-content:center;min-height:44px}
 .pop-cover-btns{display:flex;gap:12px;justify-content:center}.pop-cover-btns .round{width:52px;height:52px;font-size:16px}
+.pop-members{display:grid;margin:4px 0 16px}.pop-member{display:flex;align-items:center;gap:12px;padding:10px 0}.pop-member + .pop-member{border-top:1px solid var(--edge)}
+.pop-member > span{flex:1;min-width:0;display:grid;gap:2px}.pop-member b{font-size:14px;font-weight:600;overflow-wrap:anywhere}.pop-member small{font-size:12px;color:var(--muted)}
+.pop-member-btns{display:flex;gap:8px;flex:none}.pop-member-btns .round{width:44px;height:44px}
 .pop-info{margin-bottom:6px}.pop-info [data-warn=true] b{color:var(--bad)}
 .pop-scene-wrap{display:flex;justify-content:center;margin:-4px 0 16px}.pop-scene{max-width:250px;width:100%;contain:layout paint}.pop-scene.off{opacity:.45}
 .pop-scene .blind-well{height:104px}
@@ -2749,7 +2752,7 @@ const EN = {
   'Ukryj: {n}':'Hide: {n}',
   'Piętro':'Floor',
   'Pokoje i piętra':'Rooms and floors','Pokaż obecność w pokojach':'Show room presence','Pokaż sceny na stronach pokoi':'Show scenes on room pages','Ruch kamery':'Move the camera','Pozycja startowa':'Home position','Przybliż':'Zoom in','Oddal':'Zoom out','Tylko obecność':'Presence only',
-  'Wskaźnik na kafelku pokoju':'Room tile indicator',
+  'Wskaźnik na kafelku pokoju':'Room tile indicator','W tej grupie':'In this group',
   'Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.':'Set the room order and hide rooms or whole floors you don’t need. Saved to your HA account.',
   'Ukryj żarówki z grup świateł':'Hide bulbs that belong to light groups',
   'Grupa zostaje, znikają jej pojedyncze żarówki.':'The group stays, its single bulbs are hidden.',
@@ -2901,7 +2904,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-4c61ea29ad57b472.json","checksum":"4c61ea29ad57b472a12b732e7f3385ec3189d92ce106d9e66044b5194df39f70"},{"code":"cs","name":"Čeština","filename":"language-cs-1e9159c73c26e10c.json","checksum":"1e9159c73c26e10c986bd4f79882c46996d702404d34903c930d8d19c193f6ac"},{"code":"da","name":"Dansk","filename":"language-da-571681b4cf99de1b.json","checksum":"571681b4cf99de1b598479329066dab19e449a37ea0a6151eb51fa5664ea6e0d"},{"code":"de","name":"Deutsch","filename":"language-de-c518928379efe8d0.json","checksum":"c518928379efe8d0f813d2f40c5abf530daf9c69b77453bc27016e0eb3f09e27"},{"code":"el","name":"Ελληνικά","filename":"language-el-9d9f827cc002a7b7.json","checksum":"9d9f827cc002a7b7a24dc627676ee3418cb144fe6f20331543ea71dc3f1fcf1e"},{"code":"es","name":"Español","filename":"language-es-545bdac3ab693b91.json","checksum":"545bdac3ab693b915185a13d56eaab7a67059fb5692398b05b84a131c9fb522d"},{"code":"fr","name":"Français","filename":"language-fr-dfe7621770e7fad5.json","checksum":"dfe7621770e7fad56241592b8e67d8c5cf2911f3c2cc86cce16c3fc32192b5e2"},{"code":"hu","name":"Magyar","filename":"language-hu-8f4c1966d16ef209.json","checksum":"8f4c1966d16ef2093c67d1fddc3247a4ce34aa087d6d491e48f0a4168a68abf1"},{"code":"it","name":"Italiano","filename":"language-it-2528b6db4a55a8f8.json","checksum":"2528b6db4a55a8f8d32cb548accec2e55d941f592296c221dcbd50670b589097"},{"code":"nl","name":"Nederlands","filename":"language-nl-af5d0356075bf0d5.json","checksum":"af5d0356075bf0d51575dd548725b85fbd4310173d2eb4b2ed2bf8091ef61a14"},{"code":"pt","name":"Português","filename":"language-pt-9bd0d9a21861ef41.json","checksum":"9bd0d9a21861ef41913c22c6356e30a0167bb16f748a1493c6f4c6be45c562c3"},{"code":"ro","name":"Română","filename":"language-ro-56f851bbdfee0c80.json","checksum":"56f851bbdfee0c80ff9bcf2bd49c98fa1382dcc43bcce6aad3b6d3e8cc977cae"},{"code":"ru","name":"Русский","filename":"language-ru-1abf07feeca9da6b.json","checksum":"1abf07feeca9da6b3352e29bac85af93ded89023e8bb5e7105e4d3e7ba945f03"},{"code":"sk","name":"Slovenčina","filename":"language-sk-175107b2c6d5d15e.json","checksum":"175107b2c6d5d15e5974f2ca06c10ddefc65b9003fb0e70b152ddf6fe97d9901"},{"code":"sv","name":"Svenska","filename":"language-sv-f43295d968cd4328.json","checksum":"f43295d968cd432809ef0992c1177bee8f098be14be53dd0065fdbe81140d181"},{"code":"th","name":"ไทย","filename":"language-th-882b8acc5e031d33.json","checksum":"882b8acc5e031d333db0951e63be8675ad90a16058e733e9565f787a76fe0d13"},{"code":"uk","name":"Українська","filename":"language-uk-04329012a7503a06.json","checksum":"04329012a7503a0690577971d9900130a039ea18da078c000c1499c993c9b9fc"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-eac38f2750967d03.json","checksum":"eac38f2750967d03c75ffe1ed6b4ef9ed5a3cc3b2c492f464944c3b3808bdbe4"},{"code":"cs","name":"Čeština","filename":"language-cs-94cd1dd1aa053812.json","checksum":"94cd1dd1aa053812615da9027b8cac47e1d98ed20e7f0c150d0591ff4c76c0c9"},{"code":"da","name":"Dansk","filename":"language-da-4a7df2630c6891fc.json","checksum":"4a7df2630c6891fcc71814d8bd17a323a3c4952d64fea6b45f21c67f213d8cee"},{"code":"de","name":"Deutsch","filename":"language-de-2e7fc2da81af0cee.json","checksum":"2e7fc2da81af0ceeead9576ec8687b28f39584d0b9ffa814392b7a67ee6d94d5"},{"code":"el","name":"Ελληνικά","filename":"language-el-aa290e0af275a2dd.json","checksum":"aa290e0af275a2ddbb04de29fe20e8b0aa9a3460e4aa9373025abc017b8158f6"},{"code":"es","name":"Español","filename":"language-es-6917735e6abcba1c.json","checksum":"6917735e6abcba1ce3e8b2fc447617b6a2bdd43e518754c54b60073607fe90e8"},{"code":"fr","name":"Français","filename":"language-fr-1efc3d43d89bf75e.json","checksum":"1efc3d43d89bf75e481139237faeb46a8645f3fccf52e8851d8e09cfcfccda6b"},{"code":"hu","name":"Magyar","filename":"language-hu-7a133e43e2f504ee.json","checksum":"7a133e43e2f504eec352b49ea724ac9446a3c4cdf2472e34273b0e01368aaa25"},{"code":"it","name":"Italiano","filename":"language-it-61d6b13099c8779b.json","checksum":"61d6b13099c8779b39eb8be6242c1a4ce33836c5cf60a885770dd9078bfd5677"},{"code":"nl","name":"Nederlands","filename":"language-nl-e88a83f0cd2d6217.json","checksum":"e88a83f0cd2d6217d524d15d8c207162e905a7b5237b80495a618db7f0404174"},{"code":"pt","name":"Português","filename":"language-pt-d77374ad30034e85.json","checksum":"d77374ad30034e850a639acd45cfebfcafd89f38b77a0186a1b9ef7de9053e63"},{"code":"ro","name":"Română","filename":"language-ro-070359959dc66c77.json","checksum":"070359959dc66c77579861c6877b19f30e95192a8d319a16868fbd88f4fc2464"},{"code":"ru","name":"Русский","filename":"language-ru-bc6cdb22c75252cc.json","checksum":"bc6cdb22c75252cc9800bb4d7ebd786cbd8858d5d92a070e24be6e13bcd50a39"},{"code":"sk","name":"Slovenčina","filename":"language-sk-f5bbafb64433833a.json","checksum":"f5bbafb64433833a33dea549d182a331ee3d146edd422f7a6fdc9442faca13ce"},{"code":"sv","name":"Svenska","filename":"language-sv-21cd4a6b2ccd2da8.json","checksum":"21cd4a6b2ccd2da834978cccab56faf7842719fd2b4175c909e3a09a6945cc4b"},{"code":"th","name":"ไทย","filename":"language-th-abadda989b524c4b.json","checksum":"abadda989b524c4bc03029cd6fcafddb8ec180c14e8352dd260410565deeecd9"},{"code":"uk","name":"Українська","filename":"language-uk-970f9be0239b2889.json","checksum":"970f9be0239b2889a5e0c0a589798a645c878463134ff0239d6bf0d4d66e7df7"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -11119,7 +11122,15 @@ class AuraDomu extends HTMLElement {
     if (/markiz|awning/.test(fold(row.name))) return 'awning';
     // bez klasy i bez nazwy nie zgadujemy: brama też bywa sterowana pozycją, a ten sam sterownik napędza rolety i bramy.
     // Takie urządzenie zostaje w pokoju jako „inne” i jest na liście „Do sprawdzenia”
-    return shade || SHADE_MODEL.test(hint) ? 'shade' : 'other';
+    if (shade || SHADE_MODEL.test(hint)) return 'shade';
+    // #494: a group without "Show as" is a blind when every member is one; a missing or other member keeps the second tap
+    const ids = this.coverMemberIds(row), deep = item.deep || 0;
+    return ids.length && deep < 4 && ids.every(id=>{ const m = this.row(id); return m && this.coverKind(m,{deep:deep + 1}) === 'shade'; }) ? 'shade' : 'other';
+  }
+  // blinds of a Home Assistant cover group, in the order of the group
+  coverMemberIds(row) {
+    const ids = row?.domain === 'cover' ? row.attrs.entity_id : null;
+    return Array.isArray(ids) ? [...new Set(ids)].filter(id=>typeof id === 'string' && id.startsWith('cover.') && id !== row.id) : [];
   }
   // rodzaj, którego używają lista, kafelek, suwak i polecenia: także `type` z pokoi i Ochrony po zmianach z Ustawień
   coverKindOf(row,item) {
@@ -15123,6 +15134,7 @@ class AuraDomu extends HTMLElement {
       state:this.popState(this.stateText(row),tone),
       visual:`<div class="pop-scene-wrap" data-tone="${tone}">${this.popScene(row,scene)}</div>`,
       controls:on ? `<div class="pop-controls">${controls}</div>` : `<p class="note-line">${escapeHTML(T('Urządzenie jest niedostępne.'))}</p>`,
+      members:this.coverMembersPart(row),
       info:this.popRows([
         this.gateChecks(row.id).length && (w=>[T('Przy bramie'),w.length ? w.map(x=>{ const r = this.row(x.id); return r ? this.labelFor(r) : x.id; }).join(', ') : T('Droga wolna'),w.length > 0])(this.gateWarnings(row.id)),
         pos != null && !captioned && [T('Pozycja'),`${Math.round(pos)}%`],
@@ -15131,6 +15143,16 @@ class AuraDomu extends HTMLElement {
       ].filter(r=>r && r[1])),
       actions:this.popActions(row),
     };
+  }
+  // #494: the blinds of a group under its own buttons, each with ▲ ■ ▼
+  coverMembersPart(row) {
+    const rows = this.coverMemberIds(row).map(id=>this.row(id)).filter(Boolean);
+    if (!rows.length) return null;
+    const names = rows.map(r=>this.labelFor(r));
+    return `<p class="note-line">${escapeHTML(T('W tej grupie'))}</p><div class="pop-members">${rows.map((r,i)=>{
+      const room = names.filter(n=>n === names[i]).length > 1 ? this.popRoom(r,names[i]) : '', name = [names[i],room].filter(Boolean).join(' · ');
+      return `<div class="pop-member" role="group" aria-label="${escapeHTML(name)}"><span><b>${escapeHTML(name)}</b><small>${escapeHTML(this.stateText(r))}</small></span>${this.readOnly(r.id) ? '' : `<div class="pop-member-btns">${this.coverButtons(r)}</div>`}</div>`;
+    }).join('')}</div>`;
   }
   // historia z ostatniej doby do wykresu w okienku czujnika: jedno zapytanie przy otwarciu, potem z pamięci przez 5 minut
   // pamięć historii należy do jednego użytkownika i połączenia z HA: po zmianie którejkolwiek z nich zaczyna od nowa
@@ -15229,7 +15251,7 @@ class AuraDomu extends HTMLElement {
     return this.genericParts(row);
   }
   renderPopup() {
-    const row = this.row(this.editing.id), parts = this.popupParts(row), keys = ['head','state','visual','controls','info','actions'].filter(k=>parts[k] != null);
+    const row = this.row(this.editing.id), parts = this.popupParts(row), keys = ['head','state','visual','controls','members','info','actions'].filter(k=>parts[k] != null);
     // × w prawym górnym rogu, jak w oknach Home Assistanta; fokus startuje na tytule, więc × nie jest podświetlony
     const x = `<button class="round pop-x" data-act="ed-close" aria-label="${escapeHTML(T('Zamknij'))}" title="${escapeHTML(T('Zamknij'))}">${icon('cross')}</button>`;
     // zębatka obok ×: szczegóły encji w Home Assistant

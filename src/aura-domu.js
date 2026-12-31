@@ -1766,6 +1766,9 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .aura[data-still] .pop-state{animation:none}
 .pop-controls{display:grid;gap:12px;margin-bottom:16px}.pop-lock-btns{display:flex;flex-wrap:wrap;gap:10px}.pop-lock-btns .mini{flex:1;justify-content:center;min-height:44px}
 .pop-cover-btns{display:flex;gap:12px;justify-content:center}.pop-cover-btns .round{width:52px;height:52px;font-size:16px}
+.pop-members{display:grid;margin:4px 0 16px}.pop-member{display:flex;align-items:center;gap:12px;padding:10px 0}.pop-member + .pop-member{border-top:1px solid var(--edge)}
+.pop-member > span{flex:1;min-width:0;display:grid;gap:2px}.pop-member b{font-size:14px;font-weight:600;overflow-wrap:anywhere}.pop-member small{font-size:12px;color:var(--muted)}
+.pop-member-btns{display:flex;gap:8px;flex:none}.pop-member-btns .round{width:44px;height:44px}
 .pop-info{margin-bottom:6px}.pop-info [data-warn=true] b{color:var(--bad)}
 .pop-scene-wrap{display:flex;justify-content:center;margin:-4px 0 16px}.pop-scene{max-width:250px;width:100%;contain:layout paint}.pop-scene.off{opacity:.45}
 .pop-scene .blind-well{height:104px}
@@ -2749,7 +2752,7 @@ const EN = {
   'Ukryj: {n}':'Hide: {n}',
   'Piętro':'Floor',
   'Pokoje i piętra':'Rooms and floors','Pokaż obecność w pokojach':'Show room presence','Pokaż sceny na stronach pokoi':'Show scenes on room pages','Ruch kamery':'Move the camera','Pozycja startowa':'Home position','Przybliż':'Zoom in','Oddal':'Zoom out','Tylko obecność':'Presence only',
-  'Wskaźnik na kafelku pokoju':'Room tile indicator',
+  'Wskaźnik na kafelku pokoju':'Room tile indicator','W tej grupie':'In this group',
   'Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.':'Set the room order and hide rooms or whole floors you don’t need. Saved to your HA account.',
   'Ukryj żarówki z grup świateł':'Hide bulbs that belong to light groups',
   'Grupa zostaje, znikają jej pojedyncze żarówki.':'The group stays, its single bulbs are hidden.',
@@ -11118,7 +11121,15 @@ class AuraDomu extends HTMLElement {
     if (/markiz|awning/.test(fold(row.name))) return 'awning';
     // bez klasy i bez nazwy nie zgadujemy: brama też bywa sterowana pozycją, a ten sam sterownik napędza rolety i bramy.
     // Takie urządzenie zostaje w pokoju jako „inne” i jest na liście „Do sprawdzenia”
-    return shade || SHADE_MODEL.test(hint) ? 'shade' : 'other';
+    if (shade || SHADE_MODEL.test(hint)) return 'shade';
+    // #494: a group without "Show as" is a blind when every member is one; a missing or other member keeps the second tap
+    const ids = this.coverMemberIds(row), deep = item.deep || 0;
+    return ids.length && deep < 4 && ids.every(id=>{ const m = this.row(id); return m && this.coverKind(m,{deep:deep + 1}) === 'shade'; }) ? 'shade' : 'other';
+  }
+  // blinds of a Home Assistant cover group, in the order of the group
+  coverMemberIds(row) {
+    const ids = row?.domain === 'cover' ? row.attrs.entity_id : null;
+    return Array.isArray(ids) ? [...new Set(ids)].filter(id=>typeof id === 'string' && id.startsWith('cover.') && id !== row.id) : [];
   }
   // rodzaj, którego używają lista, kafelek, suwak i polecenia: także `type` z pokoi i Ochrony po zmianach z Ustawień
   coverKindOf(row,item) {
@@ -15122,6 +15133,7 @@ class AuraDomu extends HTMLElement {
       state:this.popState(this.stateText(row),tone),
       visual:`<div class="pop-scene-wrap" data-tone="${tone}">${this.popScene(row,scene)}</div>`,
       controls:on ? `<div class="pop-controls">${controls}</div>` : `<p class="note-line">${escapeHTML(T('Urządzenie jest niedostępne.'))}</p>`,
+      members:this.coverMembersPart(row),
       info:this.popRows([
         this.gateChecks(row.id).length && (w=>[T('Przy bramie'),w.length ? w.map(x=>{ const r = this.row(x.id); return r ? this.labelFor(r) : x.id; }).join(', ') : T('Droga wolna'),w.length > 0])(this.gateWarnings(row.id)),
         pos != null && !captioned && [T('Pozycja'),`${Math.round(pos)}%`],
@@ -15130,6 +15142,16 @@ class AuraDomu extends HTMLElement {
       ].filter(r=>r && r[1])),
       actions:this.popActions(row),
     };
+  }
+  // #494: the blinds of a group under its own buttons, each with ▲ ■ ▼
+  coverMembersPart(row) {
+    const rows = this.coverMemberIds(row).map(id=>this.row(id)).filter(Boolean);
+    if (!rows.length) return null;
+    const names = rows.map(r=>this.labelFor(r));
+    return `<p class="note-line">${escapeHTML(T('W tej grupie'))}</p><div class="pop-members">${rows.map((r,i)=>{
+      const room = names.filter(n=>n === names[i]).length > 1 ? this.popRoom(r,names[i]) : '', name = [names[i],room].filter(Boolean).join(' · ');
+      return `<div class="pop-member" role="group" aria-label="${escapeHTML(name)}"><span><b>${escapeHTML(name)}</b><small>${escapeHTML(this.stateText(r))}</small></span>${this.readOnly(r.id) ? '' : `<div class="pop-member-btns">${this.coverButtons(r)}</div>`}</div>`;
+    }).join('')}</div>`;
   }
   // historia z ostatniej doby do wykresu w okienku czujnika: jedno zapytanie przy otwarciu, potem z pamięci przez 5 minut
   // pamięć historii należy do jednego użytkownika i połączenia z HA: po zmianie którejkolwiek z nich zaczyna od nowa
@@ -15228,7 +15250,7 @@ class AuraDomu extends HTMLElement {
     return this.genericParts(row);
   }
   renderPopup() {
-    const row = this.row(this.editing.id), parts = this.popupParts(row), keys = ['head','state','visual','controls','info','actions'].filter(k=>parts[k] != null);
+    const row = this.row(this.editing.id), parts = this.popupParts(row), keys = ['head','state','visual','controls','members','info','actions'].filter(k=>parts[k] != null);
     // × w prawym górnym rogu, jak w oknach Home Assistanta; fokus startuje na tytule, więc × nie jest podświetlony
     const x = `<button class="round pop-x" data-act="ed-close" aria-label="${escapeHTML(T('Zamknij'))}" title="${escapeHTML(T('Zamknij'))}">${icon('cross')}</button>`;
     // zębatka obok ×: szczegóły encji w Home Assistant
