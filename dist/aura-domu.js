@@ -8852,7 +8852,7 @@ class AuraDomu extends HTMLElement {
     const hasIco = p.options.some(o=>o[2]);
     const searchText = hasIco ? 'Szukaj ikony…' : 'Szukaj urządzenia…';
     dlg.innerHTML = `<div class="pick-head"><h2 id="pick-title">${escapeHTML(p.title)}</h2><button class="round" data-act="pick-close" aria-label="${escapeHTML(T('Zamknij'))}">×</button></div>
-      ${p.search || p.options.length > 12 ? `<input class="ed-input pick-search" type="search" placeholder="${escapeHTML(T(searchText))}" aria-label="${escapeHTML(T(searchText))}">` : ''}<div class="pick-list" role="group" aria-labelledby="pick-title">${p.options.map(([v,name,ico])=>`<button class="pick-opt" data-act="pick-set" data-val="${escapeHTML(v)}" aria-pressed="${p.multi ? p.selected.includes(v) : v === p.value}">${hasIco ? `<i class="pick-ico">${ico || ''}</i>` : ''}<span>${escapeHTML(name)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`).join('')}</div>${p.multi && kind === 'energy' ? `<p class="note-line pick-note">${T('Wybierz czujnik zbiorczy albo jego składowe, żeby nie liczyć poboru dwa razy.')}</p>` : ''}`;
+      ${p.search || p.options.length > 12 ? `<input class="ed-input pick-search" type="search" placeholder="${escapeHTML(T(searchText))}" aria-label="${escapeHTML(T(searchText))}">` : ''}<div class="pick-list" role="group" aria-labelledby="pick-title">${p.none ? `<button class="pick-opt" data-act="pick-set" data-val="" aria-pressed="${!p.selected.length}"><span>${escapeHTML(T('Brak'))}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>` : ''}${p.options.map(([v,name,ico])=>`<button class="pick-opt" data-act="pick-set" data-val="${escapeHTML(v)}" aria-pressed="${p.multi ? p.selected.includes(v) : v === p.value}">${hasIco ? `<i class="pick-ico">${ico || ''}</i>` : ''}<span>${escapeHTML(name)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`).join('')}</div>${p.multi && kind === 'energy' ? `<p class="note-line pick-note">${T('Wybierz czujnik zbiorczy albo jego składowe, żeby nie liczyć poboru dwa razy.')}</p>` : ''}`;
     // wiele czujników: zaznaczenie zapisuje się od razu, „Zakończ wybór” u góry tylko zamyka okno
     if (p.multi) dlg.querySelector('.pick-head .round')?.insertAdjacentHTML('beforebegin',`<button class="mini" data-act="pick-close">${escapeHTML(T('Zakończ wybór'))}</button>`);
     dlg.showModal();
@@ -8890,11 +8890,19 @@ class AuraDomu extends HTMLElement {
   }
   choosePicked(val,button) {
     const pick = this.picking, p = pick && this.pickOptions(pick.kind,pick.id);
+    // #490: "None" at the top of the list takes every choice away at once
+    if (pick?.selected && p?.none && val === '') {
+      pick.selected.clear();
+      this.$('.pick-dialog')?.querySelectorAll?.('.pick-opt').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.val === '')));
+      p.save([]);
+      return;
+    }
     if (pick?.selected && p?.options.some(([value])=>value === val)) {
       if (pick.selected.has(val)) pick.selected.delete(val);
       else if (pick.selected.size < (p.max ?? ENERGY_KEYS[pick.id]?.max ?? 10)) pick.selected.add(val);
       else this.toast(T(p.save ? 'Najwyżej {n} pozycji.' : 'Najwyżej {n} czujników.',{n:p.max ?? ENERGY_KEYS[pick.id]?.max ?? 10}));
       button?.setAttribute('aria-pressed',String(pick.selected.has(val)));
+      if (p.none) this.$('.pick-dialog')?.querySelector?.('.pick-opt[data-val=""]')?.setAttribute('aria-pressed',String(!pick.selected.size));
       // zapis od razu: zamknięcie okna niczego nie gubi, pozostałe czujniki zostają
       const chosen = [...pick.selected];
       if (p.save) p.save(chosen);
@@ -14241,7 +14249,7 @@ class AuraDomu extends HTMLElement {
   camGateOptions(cam) {
     if (this.row(cam)?.domain !== 'camera') return null;
     const rows = this.getModel().rows.filter(r=>CAM_GATE_ID.test(r.id) && !r.vehicle && !this.readOnly(r.id)), known = new Set(rows.map(r=>r.id));
-    return {title:`${T('Przyciski przy kamerze')} · ${this.labelFor(this.row(cam))}`,multi:true,search:true,max:CAM_GATE_MAX,
+    return {title:`${T('Przyciski przy kamerze')} · ${this.labelFor(this.row(cam))}`,multi:true,none:true,search:true,max:CAM_GATE_MAX,
       options:this.pickerList(rows,r=>[r.roomName && this.displayText(r.roomName),r.id].filter(Boolean).join(' · ')),
       selected:this.camGates(cam).filter(id=>known.has(id)),back:`[data-pick="camgates"][data-id="${cam}"]`,
       save:list=>{
@@ -14383,7 +14391,7 @@ class AuraDomu extends HTMLElement {
     const rows = this.coverPickRows(row,COVER_SWITCH_ID).filter(r=>!this.readOnly(r.id)).sort((a,b)=>rank(a) - rank(b)), known = new Set(rows.map(r=>r.id));
     // the switches of this blind are at the top, with the name from `rooms` that is on their button
     const named = new Map(listed.filter(s=>s.name).map(s=>[s.entity,this.displayText(s.name)]));
-    return {title:`${T('Dodatkowe przyciski')} · ${this.labelFor(row)}`,multi:true,search:true,max:COVER_SWITCH_MAX,back:`[data-pick="coverswitches"][data-id="${id}"]`,
+    return {title:`${T('Dodatkowe przyciski')} · ${this.labelFor(row)}`,multi:true,none:true,search:true,max:COVER_SWITCH_MAX,back:`[data-pick="coverswitches"][data-id="${id}"]`,
       options:this.pickerList(rows,r=>[r.roomName && this.displayText(r.roomName),r.id].filter(Boolean).join(' · '),false).map(([v,label])=>[v,named.has(v) ? `${named.get(v)} · ${label}` : label]),
       selected:listOf(this.coverExtraCfg(row)?.switches).map(s=>s.entity).filter(x=>known.has(x)),
       // switches from `rooms` keep their order, so one taken out and put back is where it was; the same list as in `rooms` is not stored,

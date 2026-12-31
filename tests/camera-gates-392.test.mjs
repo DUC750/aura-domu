@@ -119,3 +119,27 @@ test('bad saved values are dropped', () => {
   c.setPrefs(p=>{ p.entities[cam] = {gates:[gate,door,'script.a','script.b']}; });
   assert.deepEqual(plain(c.camGates(cam)),[]);
 });
+
+test('"None" at the top of the list removes every button of that camera (#490)', () => {
+  const c = setup([gate,door]);
+  c.pickOptions('camgates','camera.yard').save([door]);
+  const opt = (val,pressed) => ({dataset:{val},pressed,setAttribute(k,v){ this.pressed = v; }});
+  const list = [opt('','false'),opt(gate,'true'),opt(door,'true')];
+  const dlg = {open:false,dataset:{},showModal(){},
+    querySelector:s=>s === '.pick-opt[data-val=""]' ? list[0] : null, querySelectorAll:s=>s === '.pick-opt' ? list : []};
+  const $ = c.$.bind(c); c.$ = s => s === '.pick-dialog' ? dlg : $(s);
+  c.openPicker('camgates',cam);
+  assert.match(dlg.innerHTML,/class="pick-list"[^>]*><button class="pick-opt" data-act="pick-set" data-val="" aria-pressed="false"/);
+  c.choosePicked('',list[0]);
+  assert.deepEqual(plain(c.camGates(cam)),[]);
+  assert.deepEqual(plain(c.camGates('camera.yard')),[door]);
+  assert.deepEqual(list.map(o=>o.pressed),['true','false','false']);
+  // the window stays open: another button can be chosen at once and "None" goes off
+  c.choosePicked(gate,list[1]);
+  assert.deepEqual(plain(c.camGates(cam)),[gate]);
+  assert.deepEqual(list.map(o=>o.pressed),['false','true','false']);
+  // the last button removed the old way turns "None" on
+  c.choosePicked(gate,list[1]);
+  assert.deepEqual(plain(c.camGates(cam)),[]);
+  assert.deepEqual(list.map(o=>o.pressed),['true','false','false']);
+});
