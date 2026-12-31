@@ -1,12 +1,12 @@
-// Aura domu — karta Home Assistanta · v0.37.0
+// Aura domu — karta Home Assistanta · v0.38.0
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.37.0 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.38.0 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 // shown in Settings, so everyone can see which file the browser really uses
-const AURA_VERSION = '0.37.0';
+const AURA_VERSION = '0.38.0';
 const AURA_CSS = `
 
 
@@ -2753,7 +2753,7 @@ const EN = {
   'Ukryj: {n}':'Hide: {n}',
   'Piętro':'Floor',
   'Pokoje i piętra':'Rooms and floors','Pokaż obecność w pokojach':'Show room presence','Pokaż sceny na stronach pokoi':'Show scenes on room pages','Ruch kamery':'Move the camera','Pozycja startowa':'Home position','Przybliż':'Zoom in','Oddal':'Zoom out','Tylko obecność':'Presence only',
-  'Wskaźnik na kafelku pokoju':'Room tile indicator','W tej grupie':'In this group',
+  'Wskaźnik na kafelku pokoju':'Room tile indicator','W tej grupie':'In this group','Przyciski wszystkich rolet':'Buttons for all blinds',
   'Grupy rolet':'Blind groups','Utwórz grupę rolet':'Create a blind group','Edytuj grupę rolet':'Edit the blind group','Rolety w grupie':'Blinds in the group','Pokaż kafelek grupy':'Show the group tile','To zwykła grupa w Home Assistant. Działa też w automatyzacjach i głosem.':'This is a normal Home Assistant group. It also works in automations and by voice.','Wpisz nazwę.':'Enter a name.','Wybierz co najmniej 2 rolety.':'Choose at least 2 blinds.','Tę grupę zmienisz tylko w Home Assistant.':'You can change this group only in Home Assistant.',
   'Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.':'Set the room order and hide rooms or whole floors you don’t need. Saved to your HA account.',
   'Ukryj żarówki z grup świateł':'Hide bulbs that belong to light groups',
@@ -2906,7 +2906,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-a416b3f7521851d6.json","checksum":"a416b3f7521851d6d186e72de8c3b5236b0e694a605dee9da1ce3d8a4893ddc8"},{"code":"cs","name":"Čeština","filename":"language-cs-3979eb6a60cff37b.json","checksum":"3979eb6a60cff37b41e6b78233422783482f0d2d3d3f87400a1439cc692a7646"},{"code":"da","name":"Dansk","filename":"language-da-dcb190e8ee44acb7.json","checksum":"dcb190e8ee44acb7cfb88a09850fbf6b03bb5d4613fffe4fae10ef76597bd4d8"},{"code":"de","name":"Deutsch","filename":"language-de-426d6c5003d9c9cc.json","checksum":"426d6c5003d9c9ccc1f1d02514b8e1755c37967800574ea98278f5d4dddaec30"},{"code":"el","name":"Ελληνικά","filename":"language-el-350a73c52a0a2f32.json","checksum":"350a73c52a0a2f32e82fb4f1054a051590eb4c674296ff02c12dae5fb52a8bb9"},{"code":"es","name":"Español","filename":"language-es-20b5b3c709736430.json","checksum":"20b5b3c709736430fd87928b4987ff0430409c1218c20f87fdc4ca6d9c3c5a8b"},{"code":"fr","name":"Français","filename":"language-fr-b565fa492006dbfe.json","checksum":"b565fa492006dbfeeb565b197270e1f8a79ce5b3ecc7fa314fbe3ff49b9dca27"},{"code":"hu","name":"Magyar","filename":"language-hu-da06553022e3ed0f.json","checksum":"da06553022e3ed0f3fc48a5df0ce748c71d15e3f986068dce8d04da724f17530"},{"code":"it","name":"Italiano","filename":"language-it-c866372ba7a43c97.json","checksum":"c866372ba7a43c97c9b257820a32a179c5639867a5685de1b0295efaaaf19412"},{"code":"nl","name":"Nederlands","filename":"language-nl-92a3f5aa39da5ee7.json","checksum":"92a3f5aa39da5ee777bc7222eddf490bf1e46f895b3c3ca84f3d336ff4290c0d"},{"code":"pt","name":"Português","filename":"language-pt-c20ce10f728ae81d.json","checksum":"c20ce10f728ae81d092046b53a3b9a23103f37628f5328ad224b97b600a437f9"},{"code":"ro","name":"Română","filename":"language-ro-cb2490d6cf88f67e.json","checksum":"cb2490d6cf88f67e84f8a05b8b0966f0b28c7d2328f5e879105eec8d3a89c1c4"},{"code":"ru","name":"Русский","filename":"language-ru-f4ca983e47b3ce28.json","checksum":"f4ca983e47b3ce28f2be5e80605ce278bd40c41376169d2be5667918bfdb9b4e"},{"code":"sk","name":"Slovenčina","filename":"language-sk-4ecdfdaf96e7f8cc.json","checksum":"4ecdfdaf96e7f8ccf1f8dff21a7a40dc4f8e5e9842ce50415c695684df2b9c43"},{"code":"sv","name":"Svenska","filename":"language-sv-1e110eed2828b524.json","checksum":"1e110eed2828b524a762963ea4fbd8320b56bef5174ba7fb66acd4808418709b"},{"code":"th","name":"ไทย","filename":"language-th-371477b8a0efcf81.json","checksum":"371477b8a0efcf8128fa20b12b38e002296a4415a68553462cb88d0e964edc33"},{"code":"uk","name":"Українська","filename":"language-uk-c9d99596472b66c6.json","checksum":"c9d99596472b66c6ba808142433e8b87975c02194e3291d433c6933225969f94"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-044628becaae84b8.json","checksum":"044628becaae84b8974b6fd98735b4f0d4044d5f25ea2b53b3627273e422b78b"},{"code":"cs","name":"Čeština","filename":"language-cs-c08b03b062b5e354.json","checksum":"c08b03b062b5e35478ad8b92a83199f50b3f77f19ad3a275f4ba8b3de15ecc12"},{"code":"da","name":"Dansk","filename":"language-da-540a93913046b414.json","checksum":"540a93913046b414820d90951029143c68c1f56d7ecbdab677f8b3f2836bbe6c"},{"code":"de","name":"Deutsch","filename":"language-de-9962125362fb45c7.json","checksum":"9962125362fb45c7e3f907e855194e9817cd59e3d61bf41ad199a5ee075a948d"},{"code":"el","name":"Ελληνικά","filename":"language-el-eb0358943dcf5e49.json","checksum":"eb0358943dcf5e49ed38a868f28d5292c216cfb503f504f0521820373c074112"},{"code":"es","name":"Español","filename":"language-es-b2df63d598375433.json","checksum":"b2df63d5983754337bde73774a5893fcc112dc22f6cf1e39911df12842b080cc"},{"code":"fr","name":"Français","filename":"language-fr-1e5dce11858259f4.json","checksum":"1e5dce11858259f49e6f1ab242fbc26fcddd0dd2056ff2904f11573bf1c6bb1e"},{"code":"hu","name":"Magyar","filename":"language-hu-61a58a8a5fd90b5b.json","checksum":"61a58a8a5fd90b5b1f6c76f2254b1ea8a64932055eea503ce60d5a7d60e9f78f"},{"code":"it","name":"Italiano","filename":"language-it-6a1397e329e4daa8.json","checksum":"6a1397e329e4daa85f3d5d4c6fc4d7d1a421bb9931c0e509b73b8cfc3b1ff226"},{"code":"nl","name":"Nederlands","filename":"language-nl-5b3902708eb9ff7d.json","checksum":"5b3902708eb9ff7d99e4ef4695fed4a8c0f3994c171a45ea344817849025af65"},{"code":"pt","name":"Português","filename":"language-pt-4768543cd3757df7.json","checksum":"4768543cd3757df75973a3806c0e2a119e707bbc01f7f83bc5441fc0ae7d3cc4"},{"code":"ro","name":"Română","filename":"language-ro-38833adad057adfe.json","checksum":"38833adad057adfe78554e07c1caa92c2e9b0fc21b6fd27330d95e1d32bf727f"},{"code":"ru","name":"Русский","filename":"language-ru-5a5aa6abce8a291d.json","checksum":"5a5aa6abce8a291d6b2b6ac41b00a72a8cbfe0c3a2f214d4a0c53a73a10ef5b1"},{"code":"sk","name":"Slovenčina","filename":"language-sk-5684bf4569a90b83.json","checksum":"5684bf4569a90b8308e58e3cdcb0072fb79d4b8298fae6aa1f3e1750907f6a0b"},{"code":"sv","name":"Svenska","filename":"language-sv-cec72d7c430a3fa7.json","checksum":"cec72d7c430a3fa761a68decb6f541d4b610a92ef1156fd7af517a2d12502c23"},{"code":"th","name":"ไทย","filename":"language-th-6890a0892129a1a6.json","checksum":"6890a0892129a1a642a49ad1eeba1d456216fcd7661c331ce66d0d2b25fd6f82"},{"code":"uk","name":"Українська","filename":"language-uk-8c28f93aa364ec3e.json","checksum":"8c28f93aa364ec3ea36c5f4260f7d0708487c02023c18a52392ece8b7727e498"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3724,6 +3724,7 @@ const cleanTabTileEntry = (o,security = false,own = false) => {
   }
   if (o.noarea === true) out.noarea = true;
   if (o.noforecast === true) out.noforecast = true;
+  if (o.nobar === true) out.nobar = true;
   // width of single tiles in columns, {'light': 2}; a tile without an entry keeps its usual width
   if (isObj(o.size)) {
     const size = Object.entries(o.size).filter(([k,v])=>itemOk(k) && tileWidthOk(v)).slice(0,80);
@@ -6148,11 +6149,13 @@ class AuraDomu extends HTMLElement {
   tabCustom(tab) {
     const home = tab === 'home' && this.sharedArea('home');
     const c = home ? home.tiles : OWN_TABS.includes(tab) ? this.ownTabs()[tab]?.tiles : this.uiPrefs().tab_tiles?.[tab];
-    return {...(c?.special ? {special:c.special} : {}),...(isObj(c?.size) ? {size:c.size} : {}),...(isObj(c?.titles) ? {titles:c.titles} : {}),order:Array.isArray(c?.order) ? [...c.order] : [],hide:Array.isArray(c?.hide) ? [...c.hide] : [],show:Array.isArray(c?.show) ? [...c.show] : [],add:Array.isArray(c?.add) ? [...c.add] : [],noarea:c?.noarea === true,noforecast:c?.noforecast === true,sep:Array.isArray(c?.sep) ? c.sep.filter(x=>isObj(x) && typeof x.id === 'string' && sepNameOk(x.name)) : []};
+    return {...(c?.special ? {special:c.special} : {}),...(isObj(c?.size) ? {size:c.size} : {}),...(isObj(c?.titles) ? {titles:c.titles} : {}),order:Array.isArray(c?.order) ? [...c.order] : [],hide:Array.isArray(c?.hide) ? [...c.hide] : [],show:Array.isArray(c?.show) ? [...c.show] : [],add:Array.isArray(c?.add) ? [...c.add] : [],noarea:c?.noarea === true,noforecast:c?.noforecast === true,nobar:c?.nobar === true,sep:Array.isArray(c?.sep) ? c.sep.filter(x=>isObj(x) && typeof x.id === 'string' && sepNameOk(x.name)) : []};
   }
   homeForecastOn() {
     return this.homeWeatherOn() && !this.tabCustom('home').noforecast && this.config?.home_forecast !== false;
   }
+  // #495: „Open all / 50% / Close all” on the Blinds tab; `covers_bar: false` hides it for everyone
+  coversBarOn() { return !this.tabCustom('covers').nobar && this.config?.covers_bar !== false; }
   // the weather line and the forecast at the top of Home; the Weather tab does not change
   homeWeatherOn() { return this.uiPrefs().home_weather !== false; }
   // #479 what the header of a tab counts: without the tiles hidden on this tab (all of them hidden: everything, as before)
@@ -6235,7 +6238,7 @@ class AuraDomu extends HTMLElement {
       }
       const security = tab === 'security';
       const cur = cleanTabTileEntry(all[tab],security,own) || {order:[],hide:[],show:[],add:[]};
-      const entry = {order:[...(cur.order || [])],hide:[...(cur.hide || [])],show:[...(cur.show || [])],add:[...(cur.add || [])],...(cur.noarea === true ? {noarea:true} : {}),...(cur.noforecast === true ? {noforecast:true} : {}),...(cur.sep ? {sep:cur.sep} : {})};
+      const entry = {order:[...(cur.order || [])],hide:[...(cur.hide || [])],show:[...(cur.show || [])],add:[...(cur.add || [])],...(cur.noarea === true ? {noarea:true} : {}),...(cur.noforecast === true ? {noforecast:true} : {}),...(cur.nobar === true ? {nobar:true} : {}),...(cur.sep ? {sep:cur.sep} : {})};
       if (cur.special) entry.special = cur.special;
       if (cur.titles) entry.titles = {...cur.titles};
       if (cur.size) entry.size = {...cur.size};
@@ -6255,6 +6258,8 @@ class AuraDomu extends HTMLElement {
         if (entry.noarea) delete entry.noarea; else entry.noarea = true;
       } else if (act === 'noforecast') {
         if (entry.noforecast) delete entry.noforecast; else entry.noforecast = true;
+      } else if (act === 'nobar') {
+        if (entry.nobar) delete entry.nobar; else entry.nobar = true;
       } else if ((act === 'add' && typeof key === 'string' && /^[a-z0-9_]+\.[a-z0-9_]+$/.test(key)) ||
                  (security && act === 'action' && securityActionId(key))) {
         if (!entry.add.includes(key) && entry.add.length + Object.keys(entry.special || {}).length < 30) {
@@ -7194,9 +7199,10 @@ class AuraDomu extends HTMLElement {
   }
   tabEditTools(tab,hiddenItems = []) {
     const resetLabel = tab === 'home' ? T('Przywróć układ kafelków') : OWN_TABS.includes(tab) ? T('Wyczyść zakładkę') : T('Przywróć domyślne');
-    const tc = this.tabCustom(tab), changed = c => Boolean(c.order.length || c.hide.length || c.show.length || c.add.length || c.noarea || c.noforecast || c.size || (c.titles && Object.keys(c.titles).length));
+    const tc = this.tabCustom(tab), changed = c => Boolean(c.order.length || c.hide.length || c.show.length || c.add.length || c.noarea || c.noforecast || c.nobar || c.size || (c.titles && Object.keys(c.titles).length));
     const hasCustom = changed(tc) || tab === 'climate' && this.heatInClimate() && changed(this.tabCustom('heating'));
-    const fcBtn = tab === 'home' && this.homeWeatherOn() && this.config?.home_forecast !== false ? `<button class="mini" data-act="tab-forecast" data-val="home" aria-pressed="${this.homeForecastOn()}">${icon('weather')}${escapeHTML(T('Prognoza na 5 dni'))}</button>` : '';
+    const fcBtn = tab === 'home' && this.homeWeatherOn() && this.config?.home_forecast !== false ? `<button class="mini" data-act="tab-forecast" data-val="home" aria-pressed="${this.homeForecastOn()}">${icon('weather')}${escapeHTML(T('Prognoza na 5 dni'))}</button>`
+      : tab === 'covers' && this.config?.covers_bar !== false ? `<button class="mini" data-act="tab-covers-bar" aria-pressed="${this.coversBarOn()}">${icon('blinds')}${escapeHTML(T('Przyciski wszystkich rolet'))}</button>` : '';
     return `<div class="edit-tools">${OWN_TABS.includes(tab) && this.sharedArea('customTabs') ? `<p class="edit-hint">${escapeHTML(T('Podgląd tylko w tej sesji. Użyj zwykłych ustawień.'))}</p>` : ''}
       <div class="device-actions"><button class="mini" data-act="tab-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${OWN_TABS.includes(tab) && tc.sep.length < 20 ? `<button class="mini" data-act="own-sep-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj nagłówek'))}</button>` : ''}${fcBtn}${this.sectionReset(tab)}${tc.add.length && !OWN_TABS.includes(tab) ? `<button class="mini" data-act="tab-area" data-val="${escapeHTML(tab)}" aria-pressed="${!tc.noarea}">${icon('rooms')}${escapeHTML(T(tc.noarea ? 'Pokaż nazwy obszarów' : 'Ukryj nazwy obszarów'))}</button>` : ''}${(tc.special || hasCustom && !OWN_TABS.includes(tab)) ? `<button class="mini" data-act="tab-reset" data-val="${escapeHTML(tab)}">${icon('arrow')}${escapeHTML(resetLabel)}</button>` : ''}${this.heroSegment(tab)}</div>
       ${this.hiddenTileTools(tab,hiddenItems)}</div>`;
@@ -15738,7 +15744,7 @@ class AuraDomu extends HTMLElement {
       blocks.push({key:'extra',label:'Dodatkowe kafelki',html:this.tabExtraBlock('covers',editing)});
       body = this.tabSections('covers',blocks);
     }
-    const head = `${free.length || !shades.size ? `<div class="rooms-head"><button class="mini" data-act="covers" data-cmd="open_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▲ ${T('Otwórz wszystkie')}</button>${any50 ? `<button class="mini" data-act="covers" data-cmd="set_cover_position" data-val="50" ${this.pending.has('covers') ? 'disabled' : ''}>◐ 50%</button>` : ''}<button class="mini" data-act="covers" data-cmd="close_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▼ ${T('Zamknij wszystkie')}</button></div>` : ''}${editing ? this.tabEditTools('covers',hidden) + (this.cgCan() ? `<div class="device-actions"><button class="mini" data-act="cg-new" aria-haspopup="dialog">+ ${escapeHTML(T('Utwórz grupę rolet'))}</button></div>` : '') : ''}`;
+    const head = `${(free.length || !shades.size) && this.coversBarOn() ? `<div class="rooms-head"><button class="mini" data-act="covers" data-cmd="open_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▲ ${T('Otwórz wszystkie')}</button>${any50 ? `<button class="mini" data-act="covers" data-cmd="set_cover_position" data-val="50" ${this.pending.has('covers') ? 'disabled' : ''}>◐ 50%</button>` : ''}<button class="mini" data-act="covers" data-cmd="close_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▼ ${T('Zamknij wszystkie')}</button></div>` : ''}${editing ? this.tabEditTools('covers',hidden) + (this.cgCan() ? `<div class="device-actions"><button class="mini" data-act="cg-new" aria-haspopup="dialog">+ ${escapeHTML(T('Utwórz grupę rolet'))}</button></div>` : '') : ''}`;
     this.setHTML('#covers-body',head + (body || `<p class="empty">${T('Brak rolet w konfiguracji pokoi.')}</p>`));
     this.popLag();
   }
@@ -24494,6 +24500,7 @@ class AuraDomu extends HTMLElement {
     }
     if (act === 'tab-area' && tabKeyOk(button.dataset.val)) { this.editTabTile(button.dataset.val,'noarea'); return; }
     if (act === 'tab-tile-size' && button.dataset.tab === 'home') { this.editTabTile('home','size',button.dataset.val,[],1,{width:Number(button.dataset.w)}); return; }
+    if (act === 'tab-covers-bar') { this.editTabTile('covers','nobar'); return; }
     if (act === 'tab-forecast' && button.dataset.val === 'home') { this.editTabTile('home','noforecast'); return; }
     if (act === 'stage-notices-all') { this.openEditor({type:'notices'}); return; }
     if (act === 'alarm-mode' && id) { void this.alarmMode(id,button.dataset.mode); return; }
@@ -25198,7 +25205,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.37.0 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.38.0 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

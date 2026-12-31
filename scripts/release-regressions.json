@@ -844,6 +844,15 @@
       "calendar-typing-471.test.mjs",
       "history-tile-368.test.mjs"
     ],
+    "0.38.0 blind groups: the window, making and editing (494)": [
+      "cover-group-494.test.mjs"
+    ],
+    "0.38.0 the bar for all blinds can be hidden (495)": [
+      "covers-bar-495.test.mjs"
+    ],
+    "0.38.0 a normal sensor on the room tile (493)": [
+      "room-notice-70.test.mjs"
+    ],
     "0.37.0 a gate asks when a sensor reports something (491)": [
       "gate-check-491.test.mjs"
     ],

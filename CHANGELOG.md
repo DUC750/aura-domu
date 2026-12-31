@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.38.0
+
+- **Blind groups:** tap a group of blinds to see each blind in its window, with its own up, stop and down buttons. An administrator can also create and edit groups in Aura: Settings → Devices → Devices in Aura → Create a blind group. It is a normal Home Assistant group, so it also works in automations and by voice. A group made only of blinds no longer needs "Show as" in Home Assistant.
+- **Blinds tab:** hide "Open all / 50% / Close all" with Customise → Buttons for all blinds, so one accidental tap does not move every blind in the house. Use `covers_bar: false` to hide them for everyone.
+- **Sensor on a room tile:** choose a normal sensor, for example the salt level or CO₂, and the room tile always shows its name and value. Open the room → Customise → Room tile indicator.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.37.0
 
 - **Check before the gate moves:** choose sensors for your gate or garage door, for example a person or a car seen by the camera. When one of them detects something or has no reading, Aura shows what it is and moves the gate only after you confirm twice. Choose the sensors in Customise → the gate → Check before the gate moves. It is only a warning in Aura and does not replace the photocells of the gate.
