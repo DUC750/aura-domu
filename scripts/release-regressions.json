@@ -844,6 +844,9 @@
       "calendar-typing-471.test.mjs",
       "history-tile-368.test.mjs"
     ],
+    "0.39.0 live charts with a reading every 5 to 60 minutes (496)": [
+      "chart-steps-496.test.mjs"
+    ],
     "0.38.0 blind groups: the window, making and editing (494)": [
       "cover-group-494.test.mjs"
     ],

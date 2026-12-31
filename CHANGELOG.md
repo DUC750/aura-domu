@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.39.0
+
+- **Live charts:** follow a roast, solar power, car charging or any other sensor with a number. The History and statistics tile now has 1, 3, 6, 12 and 24 hours, with a reading every 5, 15, 30 or 60 minutes. You can also show the current interval, refreshed every minute. Tap the gear → Add tile → History and statistics.
+- A new measurement shows a line after a few minutes, not after an hour. Your existing chart tiles stay as they are.
+- Thank you all for your suggestions, reports and tests!
+
 ## 0.38.0
 
 - **Blind groups:** tap a group of blinds to see each blind in its window, with its own up, stop and down buttons. An administrator can also create and edit groups in Aura: Settings → Devices → Devices in Aura → Create a blind group. It is a normal Home Assistant group, so it also works in automations and by voice. A group made only of blinds no longer needs "Show as" in Home Assistant.
