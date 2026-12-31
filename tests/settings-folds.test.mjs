@@ -208,3 +208,24 @@ test('People in Settings say that a shared configuration is used', () => {
   assert.doesNotMatch(c.savedWhere(false, true, 'people'), /Moje konto|To urządzenie/);
   assert.doesNotMatch(c.savedWhere(false, true), /Wspólna/);
 });
+
+test('Hide event details is one setting of Home, Calendars, for this device', () => {
+  const {c, render} = setup({language:'en'});
+  c.ensureStore().status = 'synced';
+  const topic = () => sections(render()).home.match(/<details class="settings-topic" data-topic="calendars"[\s\S]*?<\/details>/)[0];
+  assert.equal((render().match(/data-act="calendar-details"/g) || []).length, 1);
+  assert.match(topic(), /<p>This device<\/p><div class="modes"><button class="preset" data-act="calendar-details" aria-pressed="false">[\s\S]*?Hide event details<\/button>/);
+  assert.match(topic(), /<small class="saved-where">This device · My account<\/small>/);
+  assert.ok(!labels(sections(render()).appearance).includes('Calendar'));
+  const button = {dataset:{act:'calendar-details'}, setAttribute() {}};
+  c.click({target:{closest:() => button}});
+  assert.match(topic(), /data-act="calendar-details" aria-pressed="true"/);
+});
+
+test('Without a calendar there is no Hide event details, and Calendars save to the account only', () => {
+  const {c, render} = setup({language:'en'});
+  c.ensureStore().status = 'synced';
+  c.calIds = () => [];
+  assert.doesNotMatch(render(), /data-act="calendar-details"/);
+  assert.match(sections(render()).home, /Calendars<\/span><small class="saved-where">My account<\/small>/);
+});
