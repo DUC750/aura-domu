@@ -146,3 +146,10 @@ test('start page: chosen in Settings, Home clears it, the screen reset and the b
   const src = readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
   assert.match(src.slice(src.indexOf('  resetScreen() {')).slice(0, 400), /'start'/);
 });
+
+test('the return without a touch is named after the start tab, not after Home', () => {
+  const en = JSON.parse(readFileSync(new URL('../i18n/TEMPLATE.json', import.meta.url), 'utf8')).strings;
+  assert.equal(en['Powrót na stronę startową'], 'Return to the start tab');
+  const src = readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(src, /Powrót na Dom|wraca na Dom|Return to Home|returns to Home/);
+});
