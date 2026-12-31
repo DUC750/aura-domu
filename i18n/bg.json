@@ -2215,7 +2215,16 @@
     "Użyj obecnej pozycji: {n}%": "Използвай текущата позиция: {n}%",
     "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "За щори, които оставят процепи, когато са затворени. Тогава Aura показва „Затворено“, бутонът за затваряне спира щората на това място, а „Затвори докрай“ я затваря напълно.",
     "Dodatkowe odczyty": "Допълнителни показания",
-    "Mniej": "По-малко"
+    "Mniej": "По-малко",
+    "Sprawdź bramę": "Проверете портала",
+    "Sprawdź garaż": "Проверете гаража",
+    "Droga wolna": "Пътят е свободен",
+    "Nie ruszaj": "Не движи",
+    "Otwórz mimo to": "Отвори въпреки това",
+    "Zamknij mimo to": "Затвори въпреки това",
+    "Przy bramie": "При портала",
+    "Sprawdź przed ruchem bramy": "Проверка преди движение на портала",
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Когато някой от тези сензори засече нещо или няма показание, Aura предупреждава преди отваряне и затваряне. Това е само помощ: не замества фотоклетките и защитите на портала."
   },
   "demo": {
     "Sufit": "Таван",

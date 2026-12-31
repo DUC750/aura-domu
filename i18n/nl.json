@@ -2215,7 +2215,16 @@
     "Użyj obecnej pozycji: {n}%": "Huidige positie gebruiken: {n}%",
     "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "Voor rolluiken die gesloten nog lichtspleten hebben. Aura toont dan ‘Dicht’, de sluitknop stopt het rolluik op deze positie en ‘Helemaal sluiten’ sluit het volledig.",
     "Dodatkowe odczyty": "Extra metingen",
-    "Mniej": "Minder"
+    "Mniej": "Minder",
+    "Sprawdź bramę": "Controleer de poort",
+    "Sprawdź garaż": "Controleer de garage",
+    "Droga wolna": "De weg is vrij",
+    "Nie ruszaj": "Niet bewegen",
+    "Otwórz mimo to": "Toch openen",
+    "Zamknij mimo to": "Toch sluiten",
+    "Przy bramie": "Bij de poort",
+    "Sprawdź przed ruchem bramy": "Controleren voordat de poort beweegt",
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Als een van deze sensoren iets detecteert of geen meting heeft, waarschuwt Aura voor het openen en sluiten. Dit is alleen een hulp: het vervangt de fotocellen en de beveiliging van de poort niet."
   },
   "demo": {
     "Sufit": "Plafondlamp",

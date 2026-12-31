@@ -2216,7 +2216,16 @@
     "Użyj obecnej pozycji: {n}%": "Folosește poziția actuală: {n}%",
     "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "Pentru rulourile care lasă fante de lumină când sunt închise. Aura arată atunci „Închis”, butonul de închidere oprește ruloul în această poziție, iar „Închide complet” îl închide până la capăt.",
     "Dodatkowe odczyty": "Valori suplimentare",
-    "Mniej": "Mai puțin"
+    "Mniej": "Mai puțin",
+    "Sprawdź bramę": "Verifică poarta",
+    "Sprawdź garaż": "Verifică garajul",
+    "Droga wolna": "Calea este liberă",
+    "Nie ruszaj": "Nu mișca",
+    "Otwórz mimo to": "Deschide oricum",
+    "Zamknij mimo to": "Închide oricum",
+    "Przy bramie": "La poartă",
+    "Sprawdź przed ruchem bramy": "Verifică înainte ca poarta să se miște",
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Când unul dintre acești senzori detectează ceva sau nu are citire, Aura avertizează înainte de deschidere și închidere. Este doar un ajutor: nu înlocuiește fotocelulele sau sistemele de siguranță ale porții."
   },
   "demo": {
     "Sufit": "Plafonieră",

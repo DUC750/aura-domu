@@ -2215,7 +2215,16 @@
     "Użyj obecnej pozycji: {n}%": "ใช้ตำแหน่งปัจจุบัน: {n}%",
     "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "สำหรับม่านม้วนที่ยังมีช่องแสงเมื่อปิด Aura จะแสดงว่า “ปิดอยู่” ปุ่มปิดจะหยุดม่านที่ตำแหน่งนี้ และ “ปิดให้สนิท” จะปิดจนสุด",
     "Dodatkowe odczyty": "ค่าเพิ่มเติม",
-    "Mniej": "น้อยลง"
+    "Mniej": "น้อยลง",
+    "Sprawdź bramę": "ตรวจดูประตูรั้ว",
+    "Sprawdź garaż": "ตรวจดูโรงรถ",
+    "Droga wolna": "ทางโล่ง",
+    "Nie ruszaj": "ไม่ต้องขยับ",
+    "Otwórz mimo to": "เปิดต่อไป",
+    "Zamknij mimo to": "ปิดต่อไป",
+    "Przy bramie": "ที่ประตูรั้ว",
+    "Sprawdź przed ruchem bramy": "ตรวจสอบก่อนประตูรั้วเคลื่อนที่",
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "เมื่อเซ็นเซอร์ใดตรวจพบบางสิ่งหรือไม่มีค่า Aura จะเตือนก่อนเปิดและปิด นี่เป็นเพียงตัวช่วย ไม่สามารถใช้แทนโฟโตเซลล์หรือระบบความปลอดภัยของประตูได้"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

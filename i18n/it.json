@@ -2215,7 +2215,16 @@
     "Użyj obecnej pozycji: {n}%": "Usa la posizione attuale: {n}%",
     "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "Per le tapparelle che lasciano fessure di luce quando sono chiuse. Aura mostra allora “Chiuso”, il pulsante di chiusura ferma la tapparella in questa posizione e “Chiudi del tutto” la chiude fino in fondo.",
     "Dodatkowe odczyty": "Altre letture",
-    "Mniej": "Meno"
+    "Mniej": "Meno",
+    "Sprawdź bramę": "Controlla il cancello",
+    "Sprawdź garaż": "Controlla il garage",
+    "Droga wolna": "La via è libera",
+    "Nie ruszaj": "Non muovere",
+    "Otwórz mimo to": "Apri comunque",
+    "Zamknij mimo to": "Chiudi comunque",
+    "Przy bramie": "Al cancello",
+    "Sprawdź przed ruchem bramy": "Controlla prima di muovere il cancello",
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Quando uno di questi sensori rileva qualcosa o non ha una lettura, Aura avvisa prima di aprire e chiudere. È solo un aiuto: non sostituisce le fotocellule né le sicurezze del cancello."
   },
   "demo": {
     "Sufit": "Plafoniera",

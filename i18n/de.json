@@ -2215,7 +2215,16 @@
     "Użyj obecnej pozycji: {n}%": "Aktuelle Position verwenden: {n} %",
     "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "Für Rollläden, die geschlossen noch Lichtschlitze haben. Aura zeigt dann „Geschlossen“, die Schließen-Taste hält den Rollladen an dieser Position an und „Ganz schließen“ schließt ihn vollständig.",
     "Dodatkowe odczyty": "Weitere Messwerte",
-    "Mniej": "Weniger"
+    "Mniej": "Weniger",
+    "Sprawdź bramę": "Tor prüfen",
+    "Sprawdź garaż": "Garage prüfen",
+    "Droga wolna": "Der Weg ist frei",
+    "Nie ruszaj": "Nicht bewegen",
+    "Otwórz mimo to": "Trotzdem öffnen",
+    "Zamknij mimo to": "Trotzdem schließen",
+    "Przy bramie": "Am Tor",
+    "Sprawdź przed ruchem bramy": "Vor der Torbewegung prüfen",
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Wenn einer dieser Sensoren etwas erkennt oder keinen Messwert hat, warnt Aura vor dem Öffnen und Schließen. Das ist nur eine Hilfe: Es ersetzt weder die Lichtschranken noch die Sicherheitseinrichtungen des Tors."
   },
   "demo": {
     "Sufit": "Deckenlicht",

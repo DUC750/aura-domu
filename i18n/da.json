@@ -2215,7 +2215,16 @@
     "Użyj obecnej pozycji: {n}%": "Brug den nuværende position: {n}%",
     "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "Til skodder, der har lyssprækker, når de er lukket. Aura viser så “Lukket”, lukkeknappen stopper skodden i denne position, og “Luk helt” lukker den helt.",
     "Dodatkowe odczyty": "Ekstra målinger",
-    "Mniej": "Mindre"
+    "Mniej": "Mindre",
+    "Sprawdź bramę": "Tjek porten",
+    "Sprawdź garaż": "Tjek garagen",
+    "Droga wolna": "Vejen er fri",
+    "Nie ruszaj": "Flyt ikke",
+    "Otwórz mimo to": "Åbn alligevel",
+    "Zamknij mimo to": "Luk alligevel",
+    "Przy bramie": "Ved porten",
+    "Sprawdź przed ruchem bramy": "Tjek før porten bevæger sig",
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Når en af disse sensorer registrerer noget eller ikke har nogen måling, advarer Aura før åbning og lukning. Det er kun en hjælp: det erstatter ikke portens fotoceller eller sikkerhedsfunktioner."
   },
   "demo": {
     "Sufit": "Loftlys",

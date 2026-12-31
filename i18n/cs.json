@@ -2219,7 +2219,16 @@
     "Użyj obecnej pozycji: {n}%": "Použít aktuální polohu: {n} %",
     "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "Pro rolety, které po zavření nechávají mezery. Aura pak ukazuje „Zavřeno“, tlačítko zavření zastaví roletu v této poloze a „Zavřít úplně“ ji zavře až na doraz.",
     "Dodatkowe odczyty": "Další údaje",
-    "Mniej": "Méně"
+    "Mniej": "Méně",
+    "Sprawdź bramę": "Zkontrolujte bránu",
+    "Sprawdź garaż": "Zkontrolujte garáž",
+    "Droga wolna": "Cesta je volná",
+    "Nie ruszaj": "Nehýbat",
+    "Otwórz mimo to": "Přesto otevřít",
+    "Zamknij mimo to": "Přesto zavřít",
+    "Przy bramie": "U brány",
+    "Sprawdź przed ruchem bramy": "Zkontrolovat před pohybem brány",
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Když některý z těchto senzorů něco zachytí nebo nemá údaj, Aura před otevřením a zavřením upozorní. Je to jen pomoc: nenahrazuje fotobuňky ani bezpečnostní prvky brány."
   },
   "demo": {
     "Sufit": "Stropní světlo",

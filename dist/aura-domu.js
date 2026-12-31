@@ -626,6 +626,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .aura-dialog .ed-sub{color:var(--muted);font-size:12px;margin:0 0 6px;overflow-wrap:anywhere}
 .aura-dialog .note-line{margin:16px 0 8px}
 .ed-input{width:100%;box-sizing:border-box;padding:10px 14px;border-radius:14px;border:1px solid var(--edge);background:var(--concave);box-shadow:var(--sunken-sm);color:var(--ink);font:inherit;font-size:13.5px}
+.gate-warn{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 14px;border-radius:16px;box-shadow:var(--sunken-sm)}.gate-warn svg{width:22px;height:22px;color:var(--warn)}.gate-warn b{display:block;font-weight:600;overflow-wrap:anywhere}.gate-warn small,.gate-warn time{color:var(--muted);font-size:13px}.gate-ask{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gate-ask .mini{min-height:48px;justify-content:center;white-space:normal}.gate-ask .gate-no{color:var(--accent);font-weight:650}
 .ed-need{margin:8px 0;font-size:12.5px;line-height:1.45;color:var(--ink)}
 .pick{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;padding:10px 14px 10px 16px;border-radius:17px;border:1px solid var(--edge);background:var(--convex);box-shadow:var(--raised-xs);color:var(--ink);font-weight:500;text-align:left;transition:box-shadow .25s,background .25s}
 .pick:active{box-shadow:var(--sunken-sm)}
@@ -2400,6 +2401,8 @@ const EN = {
   'Przejmij ustawienia osobiste':'Copy personal settings',
   'Wspólny zapis jest niedostępny.':'Shared storage is unavailable.',
   'Pulpit zmienił się w innej sesji. Wczytaj bieżące ustawienia.':'The dashboard changed in another session. Load the current settings.',
+  'Sprawdź bramę':'Check the gate','Sprawdź garaż':'Check the garage','Droga wolna':'The way is clear','Nie ruszaj':'Do not move','Otwórz mimo to':'Open anyway','Zamknij mimo to':'Close anyway','Przy bramie':'At the gate','Sprawdź przed ruchem bramy':'Check before the gate moves',
+  'Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.':'When one of these sensors detects something or has no reading, Aura warns you before the gate opens or closes. This is only a help: it does not replace the photocells or the safety features of the gate.',
   'Nie udało się potwierdzić zapisu. Wczytaj bieżące ustawienia.':'The save could not be confirmed. Load the current settings.',
   'Odrzuć szkic i wczytaj bieżące':'Discard draft and load current settings',
   'Brak paczek':'No parcels','Do odbioru':'Ready for pickup','Do odbioru: {n}':'Ready for pickup: {n}','Doręczona':'Delivered','Doręczone':'Delivered','Doręczone: {n}':'Delivered: {n}','Dziś w doręczeniu':'Out for delivery today','Dziś w doręczeniu: {n}':'Out for delivery today: {n}','Nadana':'Registered','Najbliższa dostawa: {w}':'Next delivery: {w}','Paczka':'Parcel','Paczki':'Parcels','Problem z przesyłką':'Problem','Status nieznany':'Unknown status','W doręczeniu':'Out for delivery','W drodze':'On the way','W drodze: {n}':'On the way: {n}','Wraca do nadawcy':'Returning to sender','Wymaga uwagi':'Needs attention','Wymaga uwagi: {n}':'Needs attention: {n}','wczoraj':'yesterday','{d} do {t}':'{d} until {t}','{d} od {t}':'{d} from {t}','Śledź przesyłkę: {n}':'Track parcel: {n}',
@@ -2897,7 +2900,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-2ba70ca881542b0c.json","checksum":"2ba70ca881542b0cbb7b362eb0d30e89fc115041ebb989b06ec1defea3c18319"},{"code":"cs","name":"Čeština","filename":"language-cs-67cbae70e064aee8.json","checksum":"67cbae70e064aee8874504ade9f534b09809ec8759e18759483eb2d63a41a087"},{"code":"da","name":"Dansk","filename":"language-da-1ec51c47102ebb66.json","checksum":"1ec51c47102ebb665965cd898eb6a00b119f90c8ac7e3d3efd746e788539476d"},{"code":"de","name":"Deutsch","filename":"language-de-4d85f4c64ddc9020.json","checksum":"4d85f4c64ddc90207098047cef37f777d8d8db8fb254126932d10e13e8a6b1a6"},{"code":"el","name":"Ελληνικά","filename":"language-el-d3839b13e03648b5.json","checksum":"d3839b13e03648b5e1f027ddf35cdb77a50ddbb4399bfb72fd0ac42a43d99e24"},{"code":"es","name":"Español","filename":"language-es-ea1b98452214fb66.json","checksum":"ea1b98452214fb663fa6c1aa5dd180fe4aec9572ac92385562fc07fe3a232b9e"},{"code":"fr","name":"Français","filename":"language-fr-5a2d84f1a162ad43.json","checksum":"5a2d84f1a162ad435979d9324a230b2db3144ee9cc7273f334ef72ce1760252e"},{"code":"hu","name":"Magyar","filename":"language-hu-c70b56c2f658d550.json","checksum":"c70b56c2f658d5504eff9a73d7b40409cf20e6582719e540abfb3546f5dfc9d8"},{"code":"it","name":"Italiano","filename":"language-it-421842dfd9ca9e7b.json","checksum":"421842dfd9ca9e7b5712d8e6533d444ff6fe00a31c4eb219e040f3e38fd9ed39"},{"code":"nl","name":"Nederlands","filename":"language-nl-9bc5d85dcc917596.json","checksum":"9bc5d85dcc917596202a928fc041e6183105f31083e894f722c2a29e45044f14"},{"code":"pt","name":"Português","filename":"language-pt-0404b7d0a3dcb95a.json","checksum":"0404b7d0a3dcb95a4803a667997acf1882f4ad2a6203792afcf1b87bd34d5aae"},{"code":"ro","name":"Română","filename":"language-ro-2a4d69c3d30efc42.json","checksum":"2a4d69c3d30efc42a333fcc2d74a65952f22b39af98aaf126a24b8484675698a"},{"code":"ru","name":"Русский","filename":"language-ru-00d4a2299c41abd3.json","checksum":"00d4a2299c41abd3a6ad24ddcb1ed65dd8976b55125ac091537d723c0860fad2"},{"code":"sk","name":"Slovenčina","filename":"language-sk-20e4244ea073682d.json","checksum":"20e4244ea073682d0c2cc7bfd7a8db54880081a29f5dcb7f869317c2f5ae56e7"},{"code":"sv","name":"Svenska","filename":"language-sv-4e1bc6a5cc35872a.json","checksum":"4e1bc6a5cc35872a37f8dd67cec580673c9e9d7460026b8b31228aa2bf9d18e1"},{"code":"th","name":"ไทย","filename":"language-th-a19623680aeaf1c9.json","checksum":"a19623680aeaf1c977cb7c582ad9a5802315e0f5ae61e66a9a6fc649ed696d0f"},{"code":"uk","name":"Українська","filename":"language-uk-1c70d8e2f8fb0f40.json","checksum":"1c70d8e2f8fb0f409388ffe3fc4fab3ba05b4dbd02f964cc4b1ad97b5895cb91"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-78a02cf141affc3d.json","checksum":"78a02cf141affc3d0590b702bd51db64a3168a7d31736607ddb1a358971626bf"},{"code":"cs","name":"Čeština","filename":"language-cs-a19e00184250391a.json","checksum":"a19e00184250391af497f99e6f98b50d795fd94fca77deff3a5effbd7316e7a8"},{"code":"da","name":"Dansk","filename":"language-da-78712d35d1ac742e.json","checksum":"78712d35d1ac742e290c3be8e4bc96c9fc31ec1785ff355b8a4c8fd6e8d49683"},{"code":"de","name":"Deutsch","filename":"language-de-7bf8316ec8d6edc9.json","checksum":"7bf8316ec8d6edc95080a6a28c89fd7962def543ef6f529542ec2f316b1435cf"},{"code":"el","name":"Ελληνικά","filename":"language-el-62e4c6da9d3ee665.json","checksum":"62e4c6da9d3ee66538ceec575b52751afdd6cc4cbf1edb3ba4a94967b10768f4"},{"code":"es","name":"Español","filename":"language-es-da685f488323cf8c.json","checksum":"da685f488323cf8c1a47956f489b190b95ace74a20aa53ec5743ad306f252104"},{"code":"fr","name":"Français","filename":"language-fr-f18334dcd851df69.json","checksum":"f18334dcd851df69f230dec09b351f16d70fd0668ad47aea371fe3511f711629"},{"code":"hu","name":"Magyar","filename":"language-hu-0fb88a5ea05bee4b.json","checksum":"0fb88a5ea05bee4b0b5f55bece0e0e3f0d2875b63b86b449d222efd526d5cd0c"},{"code":"it","name":"Italiano","filename":"language-it-34c82feb49d0d0af.json","checksum":"34c82feb49d0d0af7340b38f02dc49387b60c80c11b4614134f050383f6ab607"},{"code":"nl","name":"Nederlands","filename":"language-nl-91ad0032b4a52762.json","checksum":"91ad0032b4a52762e7d059a120fdfe68fd728f7a9fbc43bb7e8e14a9989ed572"},{"code":"pt","name":"Português","filename":"language-pt-97ed09649836d7db.json","checksum":"97ed09649836d7dbf89ea7e7554ae602f52498dcdd2185c5315b39da652a3c96"},{"code":"ro","name":"Română","filename":"language-ro-1e2ca41305e21fc7.json","checksum":"1e2ca41305e21fc70a1aef4e76871c3f72db5415b20afb27f02e1af207c26b02"},{"code":"ru","name":"Русский","filename":"language-ru-7626b1f1cca76903.json","checksum":"7626b1f1cca76903237d9b081e520942fda4a9fd76513fe2211b5151f7b85f75"},{"code":"sk","name":"Slovenčina","filename":"language-sk-0a99fee103ab767b.json","checksum":"0a99fee103ab767b8d59e910403d7dde0925ae2d60c13c4bb578578c96c6cd22"},{"code":"sv","name":"Svenska","filename":"language-sv-3fb0864a756f05fe.json","checksum":"3fb0864a756f05fe7fcd89921da5a6bd637da3a85b62a51413aded372138aca2"},{"code":"th","name":"ไทย","filename":"language-th-ea9ca017ef79c37f.json","checksum":"ea9ca017ef79c37f89d4432f3db7c630a288430f3d3d207e0c50f239c4ed1339"},{"code":"uk","name":"Українська","filename":"language-uk-280c501c7e3bd467.json","checksum":"280c501c7e3bd467d92d65679716171c70870661a68482c12a126d497b900fb2"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3320,6 +3323,8 @@ const LIGHT_LEVEL_MAX = 12;
 const PTZ_SCRIPTS = ['move','stop','preset','left','right','up','down','in','out'], PTZ_PRESETS_MAX = 8, PTZ_SPEEDS = [[25,'Ruch wolny'],[50,'Ruch średni'],[100,'Ruch szybki']];
 // status and buttons of a blind, e.g. of its automatic sun protection
 const COVER_SWITCH_MAX = 4, COVER_SWITCH_ID = /^(?:switch|input_boolean|button)\.[a-z0-9_]+$/, COVER_STATUS_ID = /^(?:sensor|binary_sensor|select|input_select|input_text)\.[a-z0-9_]+$/;
+// #491: sensors that a gate or garage door asks before it moves
+const GATE_CHECK_MAX = 6, GATE_CHECK_ID = /^(?:binary_sensor|input_boolean|sensor)\.[a-z0-9_]+$/;
 const CAM_GATE_MAX = 3, CAM_GATE_ID = /^(?:button|input_button|script|switch|lock|cover)\.[a-z0-9_]+$/;
 // #376: tryby koloru HA i gotowe kolory w okienku światła (odcień 0–359)
 const LIGHT_COLOR_MODES = ['hs','xy','rgb','rgbw','rgbww'];
@@ -3331,6 +3336,7 @@ const PREF_FIELD = {
   ptz:v=>isObj(v) && Object.entries(v).every(([k,x])=>PTZ_SCRIPTS.includes(k) ? typeof x === 'string' && /^script\.[a-z0-9_]+$/.test(x)
     : k === 'count' ? Number.isInteger(x) && x >= 1 && x <= PTZ_PRESETS_MAX : k === 'speed' ? PTZ_SPEEDS.some(([n])=>n === x) : k === 'split' && x === true),
   gates:v=>Array.isArray(v) && v.length <= CAM_GATE_MAX && v.every(x=>typeof x === 'string' && CAM_GATE_ID.test(x)) && new Set(v).size === v.length,
+  gate_check:v=>Array.isArray(v) && v.length <= GATE_CHECK_MAX && v.every(x=>typeof x === 'string' && GATE_CHECK_ID.test(x)) && new Set(v).size === v.length,
   levels:v=>Array.isArray(v) && v.length <= LIGHT_LEVEL_MAX && v.every(n=>Number.isInteger(n) && n >= 1 && n <= 100) && new Set(v).size === v.length,
   hidden:v=>typeof v === 'boolean',vehicle:v=>typeof v === 'boolean',readonly:v=>typeof v === 'boolean',confirm:v=>typeof v === 'boolean',robot_rooms:v=>v === false,presets:v=>Array.isArray(v) && v.length <= 4 && v.every(n=>Number.isInteger(n) && n >= 0 && n <= 100),tilt_open:v=>v === 50 || v === 100,closed_at:v=>coverGapOk(v),cover_status:v=>typeof v === 'string' && COVER_STATUS_ID.test(v),
   cover_switches:v=>Array.isArray(v) && v.length <= COVER_SWITCH_MAX && v.every(x=>typeof x === 'string' && COVER_SWITCH_ID.test(x)) && new Set(v).size === v.length,
@@ -3776,7 +3782,7 @@ const cleanEvCharge = v => {
 const maUserOk = v => typeof v === 'string' && v === v.trim() && v.length > 0 && v.length <= 100 && !/[\u0000-\u001f\u007f]/.test(v);
 const maUserUnknown = error => (error?.translation_key ?? error?.error?.translation_key) === 'invalid_username';
 const PREF_CLEAN = {
-  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','tilt_open','closed_at','cover_status','cover_switches','levels','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio','gates','ptz','camplayer','robot_rooms']) : undefined,
+  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','tilt_open','closed_at','cover_status','cover_switches','levels','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio','gates','gate_check','ptz','camplayer','robot_rooms']) : undefined,
   rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','room_notice','pos','hidden']) : undefined,
   cameras:(id,v)=>id.length <= 300 && typeof v === 'string' && /^camera\.[a-z0-9_]+$/.test(v) ? v : undefined,
   energy:(id,v)=>['grid_power','solar_power','battery_power','battery_soc','home_power','usage_energy','flow_devices','invert','skip',...SPLIT_POWER_KEYS].includes(id) ? (refList(v) ? v : undefined)
@@ -7964,7 +7970,7 @@ class AuraDomu extends HTMLElement {
         (picker || tile)?.scrollIntoView({block:'start',behavior:'smooth'});
       }
     });
-    this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); if (this.editing?.type === 'appliance') this.disarm(); this.camHoldEnd(); if (this.editing?.type === 'devpop') { this.setCamFull(false); this.$('.aura-dialog').querySelectorAll('iframe').forEach(f=>f.remove()); this.stopPopPlayer(); this.disarm(); } this.bellCameraEnd(); this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
+    this.$('.aura-dialog').addEventListener('close', () => { this.gateAsk = null; if (this.editing?.type === 'teamtracker') this.ttAbort(); if (this.editing?.type === 'appliance') this.disarm(); this.camHoldEnd(); if (this.editing?.type === 'devpop') { this.setCamFull(false); this.$('.aura-dialog').querySelectorAll('iframe').forEach(f=>f.remove()); this.stopPopPlayer(); this.disarm(); } this.bellCameraEnd(); this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
     this.$('.aura-dialog').addEventListener('cancel',ev=>{
       if (this.editing?.saving) ev.preventDefault();
       // Esc / wstecz przy kamerze na pełnym ekranie zamyka tylko pełny ekran, okienko zostaje
@@ -8794,6 +8800,7 @@ class AuraDomu extends HTMLElement {
     if (kind === 'camgates') return this.camGateOptions(id);
     if (kind === 'coverstatus') return this.coverStatusOptions(id);
     if (kind === 'coverswitches') return this.coverSwitchOptions(id);
+    if (kind === 'gatecheck') return this.gateCheckOptions(id);
     if (kind === 'camptz') return this.camPtzOptions(id);
     if (kind === 'security_action') return {title:T('Dodaj akcję'),value:'',search:true,
       options:this.pickerList(this.securityActionCandidates(),r=>this.displayText(r.roomName))};
@@ -10651,6 +10658,7 @@ class AuraDomu extends HTMLElement {
       ${cover && this.coverKindOf(row) === 'shade' && (Number(row.attrs.supported_features) & 4) > 0 ? `<p class="note-line">${T('Przyciski pozycji na kafelku (najwyżej 4)')}</p><div class="modes">${COVER_PRESET_OPTIONS.map(n=>btn('ed-preset',`${n}%`,String(n),this.coverPresets(row.id).includes(n))).join('')}${Array.isArray(own.presets) ? btn('ed-preset',T('Domyślne'),'reset',false) : ''}</div>${this.coverGapEditor(row,own)}` : ''}
       ${cover && this.coverKindOf(row) === 'shade' && (Number(row.attrs.supported_features) & (16 | 32 | 128)) > 0 ? `<p class="note-line">${T('Lamele są otwarte (poziomo) przy')}</p><div class="modes">${[['',T('Automatycznie')],['50','50%'],['100','100%']].map(([v,l])=>btn('ed-tilt-open',l,v,String(own.tilt_open ?? '') === v)).join('')}</div><p class="note-line">${T('Zmień, gdy rysunek źle pokazuje lamele. Wybierz 50%, jeśli zamykają się w obie strony.')}</p>` : ''}
       ${cover && this.coverKindOf(row) === 'shade' ? `<p class="note-line">${T('Dodatkowy stan')}</p>${this.coverExtraPick(row,'coverstatus')}<p class="note-line">${T('Dodatkowe przyciski')}</p>${this.coverExtraPick(row,'coverswitches')}<p class="note-line">${T('Na przykład stan i przełącznik automatycznej osłony przed słońcem. Stan widać na kafelku, przyciski w okienku, a pierwszy przełącznik także w menu pokoju.')}</p>` : ''}
+      ${cover && this.gateCheckable(row) ? `<p class="note-line">${T('Sprawdź przed ruchem bramy')}</p>${this.gateCheckPick(row)}<p class="note-line">${T('Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.')}</p>` : ''}
       ${this.vacuumEditor(row,btn)}
       ${row.domain === 'light' && this.canDim(row) && !own.readonly ? this.lightLevelEditor(row,own) : ''}
       ${group ? `<p class="note-line">${T('Strumień kamery')}</p><div class="modes">${btn('ed-stream',T('Automatycznie'),'',!stream)}${group.options.map(o=>btn('ed-stream',this.row(o)?.name || o,o,stream === o)).join('')}</div>` : ''}
@@ -14238,6 +14246,7 @@ class AuraDomu extends HTMLElement {
     if (this.editMode && this.ui.page === 'room' || this.secEdit && this.ui.page === 'security' || this.tabEdit && this.ui.page === this.tabEdit) return;
     const cmd = this.camGates(cam).includes(id) && this.camGateCmd(id), now = Date.now();
     if (!cmd || this.pending.has(`cam-gate:${id}`)) return;
+    if (cmd.domain === 'cover' && this.gateHeld(id,cmd.service,{cam})) return;
     if (!cmd.now) {
       const key = this.camGateKey(cam,id,cmd);
       if (this.lockArm === key && now - (this.camGateAt || 0) < 500) return;
@@ -14245,6 +14254,84 @@ class AuraDomu extends HTMLElement {
       if (!this.armTap(key)) return;
     }
     await this.call(`cam-gate:${id}`,cmd.domain,cmd.service,{entity_id:id},'Urządzenie nie przyjęło polecenia.');
+  }
+  // #491: before a gate moves, Aura looks at the chosen sensors. When one of them reports something (or has no reading), the gate
+  // window asks first. Only a warning in Aura: a remote or an automation moves the gate without it
+  gateCheckable(row) { return row?.domain === 'cover' && ['gate','garage'].includes(this.coverKindOf(row)); }
+  gateChecks(id) {
+    const own = this.prefs().entities[id];
+    return isObj(own) && Array.isArray(own.gate_check) && this.gateCheckable(this.row(id)) ? own.gate_check.filter(x=>GATE_CHECK_ID.test(x)) : [];
+  }
+  gateWarnings(id) {
+    return this.gateChecks(id).map(x=>{
+      const s = this._hass?.states?.[x], st = String(s?.state ?? ''), num = st.trim() === '' ? NaN : Number(st);
+      const known = x.startsWith('sensor.') ? Number.isFinite(num) : ['on','off'].includes(st);
+      return known && !(x.startsWith('sensor.') ? num > 0 : st === 'on') ? null : {id:x,known,state:st,at:Date.parse(s?.last_changed || '')};
+    }).filter(Boolean);
+  }
+  // true = the command waits, the gate window shows why. Stop never waits
+  gateHeld(id,service,{cam = '',position = null} = {}) {
+    if (!['open_cover','close_cover','set_cover_position'].includes(service) || !this.gateWarnings(id).length) return false;
+    const inside = Boolean(this.$('.aura-dialog')?.open && this.editing?.type === 'devpop' && this.editing.id === id);
+    this.disarm();
+    this.gateAsk = {id,service,position,cam,inside};
+    if (inside) this.renderPopup();
+    else { this.popMapShown = new Set(); this.popCamFailed = new Set(); this.openEditor({type:'devpop',id}); }
+    return true;
+  }
+  // the question ends by itself when the gate already moves that way or is there
+  gateAskFor(row) {
+    const ask = this.gateAsk, st = row?.state;
+    if (!ask || ask.id !== row?.id || !available(row) || this.readOnly(row.id)) return null;
+    const pos = Number(row.attrs.current_position ?? NaN);
+    if (ask.service === 'open_cover' && (st === 'opening' || st === 'open' && !(pos < 100)) || ask.service === 'close_cover' && ['closing','closed'].includes(st)) return null;
+    return ask;
+  }
+  gateAskKey(ask,warnings) { return `${ask.id}:check:${ask.service}:${warnings.map(w=>w.id).join()}`; }
+  gateAskParts(row,ask) {
+    const name = this.labelFor(row), warnings = this.gateWarnings(row.id), busy = this.pending.has(`${row.id}:${ask.service}`);
+    const cams = this.getModel().rows.filter(r=>r.domain === 'camera'), cam = this.row(ask.cam) || cams.find(r=>this.camGates(r.id).includes(row.id));
+    const closing = ask.service === 'close_cover' || ask.position != null && ask.position < Number(row.attrs.current_position), armed = warnings.length > 0 && this.lockArm === this.gateAskKey(ask,warnings);
+    const rows = warnings.map(w=>{
+      const r = this.row(w.id), label = r ? this.labelFor(r) : this._hass?.states?.[w.id]?.attributes?.friendly_name || w.id;
+      return `<div class="gate-warn">${icon(/car|auto|vehic|pojazd/.test(fold(`${w.id} ${label}`)) ? 'car' : ['occupancy','motion','presence'].includes(r?.attrs.device_class) || /person|osob/.test(w.id) ? 'person' : 'sensor')}<span><b>${escapeHTML(label)}</b><small>${escapeHTML(w.known && r ? this.stateText(r) : T('Brak odczytu'))}</small></span><time>${escapeHTML(this.popWhen(w.at))}</time></div>`;
+    }).join('');
+    const go = armed ? 'Stuknij ponownie' : warnings.length ? closing ? 'Zamknij mimo to' : 'Otwórz mimo to' : closing ? 'Zamknij' : 'Otwórz';
+    const btn = (val,label,cls,off) => `<button class="mini${cls}" data-act="gate-ask" data-val="${val}" data-id="${escapeHTML(row.id)}"${off ? ' disabled' : ''}>${escapeHTML(T(label))}</button>`;
+    return {
+      head:this.popHead('door',warnings.length ? 'warn' : 'good',name,this.popRoom(row,name)),
+      state:this.popState(T(!warnings.length ? 'Droga wolna' : this.coverKindOf(row) === 'garage' ? 'Sprawdź garaż' : 'Sprawdź bramę'),warnings.length ? 'warn' : 'good'),
+      ...(cam && available(cam) ? {visual:this.popCamera(cam)} : {}),
+      controls:`<div class="pop-controls">${rows}<div class="gate-ask">${btn('no',warnings.length ? 'Nie ruszaj' : 'Anuluj',' gate-no')}${btn('go',go,armed ? ' arm' : '',busy || this._hass?.connected === false)}</div></div>`,
+    };
+  }
+  gateAskTap(id,val,detail = 1) {
+    const ask = this.gateAskFor(this.row(id)), dlg = this.$('.aura-dialog');
+    if (!ask) { this.gateAsk = null; this.queue(); return; }
+    const back = () => { this.gateAsk = null; if (ask.cam && this.row(ask.cam)) this.details(ask.cam); };
+    if (val === 'no') { this.disarm(); back(); if (!ask.cam && !ask.inside) dlg?.close(); this.queue(); return; }
+    if (detail > 1) return;
+    const warnings = this.gateWarnings(id);
+    // the confirmation is for what is on the list now: a new sensor on it asks again
+    if (warnings.length && !this.armTap(this.gateAskKey(ask,warnings))) return;
+    back();
+    void this.call(`${id}:${ask.service}`,'cover',ask.service,{entity_id:id,...(ask.position != null ? {position:ask.position} : {})},'Brama nie przyjęła polecenia.');
+    this.queue();
+  }
+  gateCheckOptions(id) {
+    const row = this.row(id);
+    if (!this.gateCheckable(row)) return null;
+    const own = this.gateChecks(id), S = this._hass?.states || {};
+    const fits = r => own.includes(r.id) || GATE_CHECK_ID.test(r.id) && !r.hidden && (r.domain !== 'sensor' || !r.attrs.device_class && r.state != null && String(r.state).trim() !== '' && Number.isFinite(Number(r.state)));
+    const rows = this.getModel().rows.filter(fits), list = this.pickerList(rows,r=>[r.roomName && this.displayText(r.roomName),r.id].filter(Boolean).join(' · '));
+    // a chosen sensor that Home Assistant no longer has stays on the list, so it can be taken off
+    for (const x of own) if (!rows.some(r=>r.id === x)) list.unshift([x,S[x]?.attributes?.friendly_name || x]);
+    return {title:`${T('Sprawdź przed ruchem bramy')} · ${this.labelFor(row)}`,multi:true,none:true,search:true,max:GATE_CHECK_MAX,back:`[data-pick="gatecheck"][data-id="${id}"]`,
+      options:list,selected:own,save:picked=>this.editEntity(id,o=>{ if (picked.length) o.gate_check = picked; else delete o.gate_check; })};
+  }
+  gateCheckPick(row) {
+    const names = this.gateChecks(row.id).map(x=>{ const r = this.row(x); return r ? this.labelFor(r) : x; }).join(', ') || T('Brak');
+    return `<button class="pick" data-act="pick" data-pick="gatecheck" data-id="${escapeHTML(row.id)}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T('Sprawdź przed ruchem bramy')}: ${names}`)}"><span>${escapeHTML(names)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
   }
   camGateOptions(cam) {
     if (this.row(cam)?.domain !== 'camera') return null;
@@ -15004,6 +15091,8 @@ class AuraDomu extends HTMLElement {
   }
   // zamek, brama, drzwi, roleta: rysunek, przyciski z podpisem i ostrzeżeniem przed drugim stuknięciem
   deviceParts(row) {
+    const ask = this.gateAskFor(row);
+    if (ask) return this.gateAskParts(row,ask);
     const lock = row.domain === 'lock', st = row.state, on = available(row), item = {entity:row.id};
     const kind = lock ? 'lock' : this.coverKindOf(row,item), gate = ['gate','door','garage'].includes(kind) || ['garage','gate','door'].includes(row.attrs.device_class);
     const tone = !on || st === 'jammed' ? 'bad' : lock ? (st === 'locked' ? 'good' : ['locking','unlocking','opening'].includes(st) ? 'busy' : 'warn')
@@ -15029,6 +15118,7 @@ class AuraDomu extends HTMLElement {
       visual:`<div class="pop-scene-wrap" data-tone="${tone}">${this.popScene(row,scene)}</div>`,
       controls:on ? `<div class="pop-controls">${controls}</div>` : `<p class="note-line">${escapeHTML(T('Urządzenie jest niedostępne.'))}</p>`,
       info:this.popRows([
+        this.gateChecks(row.id).length && (w=>[T('Przy bramie'),w.length ? w.map(x=>{ const r = this.row(x.id); return r ? this.labelFor(r) : x.id; }).join(', ') : T('Droga wolna'),w.length > 0])(this.gateWarnings(row.id)),
         pos != null && !captioned && [T('Pozycja'),`${Math.round(pos)}%`],
         [T('Ostatnia zmiana'),this.popWhen(Date.parse(this._hass?.states?.[row.id]?.last_changed || ''))],
         bat && [T('Bateria'),this.batteryText(bat),this.batteryWeak(bat)],
@@ -24628,12 +24718,14 @@ class AuraDomu extends HTMLElement {
       // brama, drzwi i nieznane urządzenie: pozycja, która otwiera, dopiero po drugim stuknięciu (jak ▲)
       const n = Number(button.dataset.val), row = this.row(id), cur = Number(row?.attrs.current_position);
       if (!Number.isFinite(n)) return;
+      if (row && n !== cur && this.gateHeld(id,'set_cover_position',{position:n})) return;
       if (row && this.coverGuarded(row) && !(Number.isFinite(cur) && n <= cur) && !this.armTap(`${id}:preset:${n}`)) return;
       void this.call(`${id}:set_cover_position`,'cover','set_cover_position',{entity_id:id,position:n},'Roleta nie przyjęła polecenia.');
     }
     if (act === 'cover') {
       // brama, drzwi i nieznane urządzenie: otwarcie zawsze po drugim stuknięciu, także gdy przycisk powstał przed zmianą rodzaju
       const row = this.row(id), cmd = button.dataset.cmd;
+      if (this.gateHeld(id,cmd)) return;
       if (cmd === 'open_cover' && this.coverGuarded(row) && !this.armTap(`${id}:open`)) return;
       if (cmd === 'stop_cover') this.popHold(id);
       if (cmd === 'close_fully') { if (row?.gap) void this.call(`${id}:${cmd}`,'cover','close_cover',{entity_id:id},'Roleta nie przyjęła polecenia.',true); return; }
@@ -24649,7 +24741,8 @@ class AuraDomu extends HTMLElement {
       if (list.length) void this.call('covers','cover',cmd,{entity_id:list.map(r=>r.id),...(cmd === 'set_cover_position' ? {position:Number(button.dataset.val) || 50} : {})},'Rolety nie przyjęły polecenia.');
     }
     if (act === 'lock') void this.lockCmd(id,button.dataset.cmd);
-    if (act === 'gate-open' && this.armTap(`${id}:open`)) void this.call(`${id}:open_cover`,'cover','open_cover',{entity_id:id},'Brama nie przyjęła polecenia.');
+    if (act === 'gate-ask') { this.gateAskTap(id,button.dataset.val,ev.detail); return; }
+    if (act === 'gate-open' && !this.gateHeld(id,'open_cover') && this.armTap(`${id}:open`)) void this.call(`${id}:open_cover`,'cover','open_cover',{entity_id:id},'Brama nie przyjęła polecenia.');
     if (act === 'hrv-speed' && ['increase_speed','decrease_speed'].includes(button.dataset.cmd)) void this.call(`${id}:${button.dataset.cmd}`,'fan',button.dataset.cmd,{entity_id:id},'Rekuperator nie przyjął polecenia.');
     if (act === 'vacuum' && button.dataset.cmd === 'clean_area') void this.cleanVacuumRooms(id);
     else if (act === 'vacuum') { const mower = id.startsWith('lawn_mower.'); void this.call(`${id}:${button.dataset.cmd}`,mower ? 'lawn_mower' : 'vacuum',button.dataset.cmd,{entity_id:id},mower ? 'Kosiarka nie przyjęła polecenia.' : 'Odkurzacz nie przyjął polecenia.'); }

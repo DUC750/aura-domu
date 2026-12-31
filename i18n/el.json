@@ -2215,7 +2215,16 @@
     "Użyj obecnej pozycji: {n}%": "Χρήση της τρέχουσας θέσης: {n}%",
     "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "Για ρολά που αφήνουν χαραμάδες όταν είναι κλειστά. Το Aura δείχνει τότε «Κλειστό», το κουμπί κλεισίματος σταματά το ρολό σε αυτή τη θέση και το «Κλείσιμο εντελώς» το κλείνει ως το τέλος.",
     "Dodatkowe odczyty": "Επιπλέον μετρήσεις",
-    "Mniej": "Λιγότερο"
+    "Mniej": "Λιγότερο",
+    "Sprawdź bramę": "Ελέγξτε την πύλη",
+    "Sprawdź garaż": "Ελέγξτε το γκαράζ",
+    "Droga wolna": "Ο δρόμος είναι ελεύθερος",
+    "Nie ruszaj": "Να μην κινηθεί",
+    "Otwórz mimo to": "Άνοιγμα παρ’ όλα αυτά",
+    "Zamknij mimo to": "Κλείσιμο παρ’ όλα αυτά",
+    "Przy bramie": "Στην πύλη",
+    "Sprawdź przed ruchem bramy": "Έλεγχος πριν κινηθεί η πύλη",
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Όταν κάποιος από αυτούς τους αισθητήρες εντοπίσει κάτι ή δεν έχει ένδειξη, το Aura προειδοποιεί πριν από το άνοιγμα και το κλείσιμο. Είναι μόνο μια βοήθεια: δεν αντικαθιστά τα φωτοκύτταρα ούτε τα συστήματα ασφαλείας της πύλης."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

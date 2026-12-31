@@ -2215,7 +2215,16 @@
     "Użyj obecnej pozycji: {n}%": "Utiliser la position actuelle : {n} %",
     "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "Pour les volets qui laissent des jours une fois fermés. Aura affiche alors « Fermé », le bouton de fermeture arrête le volet à cette position et « Fermer complètement » le ferme jusqu’au bout.",
     "Dodatkowe odczyty": "Mesures supplémentaires",
-    "Mniej": "Moins"
+    "Mniej": "Moins",
+    "Sprawdź bramę": "Vérifiez le portail",
+    "Sprawdź garaż": "Vérifiez le garage",
+    "Droga wolna": "La voie est libre",
+    "Nie ruszaj": "Ne pas bouger",
+    "Otwórz mimo to": "Ouvrir quand même",
+    "Zamknij mimo to": "Fermer quand même",
+    "Przy bramie": "Au portail",
+    "Sprawdź przed ruchem bramy": "Vérifier avant le mouvement du portail",
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Quand l’un de ces capteurs détecte quelque chose ou n’a pas de mesure, Aura avertit avant l’ouverture et la fermeture. C’est seulement une aide : elle ne remplace ni les cellules photoélectriques ni les sécurités du portail."
   },
   "demo": {
     "Sufit": "Plafonnier",

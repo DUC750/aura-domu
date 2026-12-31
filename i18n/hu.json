@@ -2215,7 +2215,16 @@
     "Użyj obecnej pozycji: {n}%": "A jelenlegi helyzet használata: {n}%",
     "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "Olyan redőnyökhöz, amelyek zárva is hagynak fényréseket. Az Aura ilyenkor azt mutatja, hogy „Zárva”, a zárás gomb ennél a helyzetnél állítja meg a redőnyt, a „Teljes zárás” pedig végig lezárja.",
     "Dodatkowe odczyty": "További értékek",
-    "Mniej": "Kevesebb"
+    "Mniej": "Kevesebb",
+    "Sprawdź bramę": "Ellenőrizd a kaput",
+    "Sprawdź garaż": "Ellenőrizd a garázst",
+    "Droga wolna": "Szabad az út",
+    "Nie ruszaj": "Ne mozdítsd",
+    "Otwórz mimo to": "Nyitás mindenképp",
+    "Zamknij mimo to": "Zárás mindenképp",
+    "Przy bramie": "A kapunál",
+    "Sprawdź przed ruchem bramy": "Ellenőrzés a kapu mozgása előtt",
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Ha valamelyik érzékelő észlel valamit, vagy nincs mért értéke, az Aura nyitás és zárás előtt figyelmeztet. Ez csak segítség: nem helyettesíti a kapu fotocelláit és biztonsági elemeit."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

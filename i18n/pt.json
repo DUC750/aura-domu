@@ -2215,7 +2215,16 @@
     "Użyj obecnej pozycji: {n}%": "Usar a posição atual: {n}%",
     "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "Para estores que deixam frestas de luz quando fechados. O Aura mostra então “Fechado”, o botão de fechar para o estore nesta posição e “Fechar totalmente” fecha-o até ao fim.",
     "Dodatkowe odczyty": "Leituras adicionais",
-    "Mniej": "Menos"
+    "Mniej": "Menos",
+    "Sprawdź bramę": "Verifique o portão",
+    "Sprawdź garaż": "Verifique a garagem",
+    "Droga wolna": "O caminho está livre",
+    "Nie ruszaj": "Não mover",
+    "Otwórz mimo to": "Abrir mesmo assim",
+    "Zamknij mimo to": "Fechar mesmo assim",
+    "Przy bramie": "No portão",
+    "Sprawdź przed ruchem bramy": "Verificar antes de mover o portão",
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Quando um destes sensores deteta algo ou não tem leitura, a Aura avisa antes de abrir e fechar. É apenas uma ajuda: não substitui as fotocélulas nem os sistemas de segurança do portão."
   },
   "demo": {
     "Sufit": "Luz do teto",

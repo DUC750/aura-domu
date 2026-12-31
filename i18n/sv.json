@@ -2180,7 +2180,16 @@
     "Użyj obecnej pozycji: {n}%": "Använd nuvarande position: {n} %",
     "Dla rolet, które po zamknięciu zostawiają prześwit. Aura pokazuje wtedy „Zamknięte”, przycisk zamykania zatrzymuje roletę w tym miejscu, a „Domknij” zamyka ją do końca.": "För jalusier som har ljusspringor när de är stängda. Aura visar då ”Stängda”, stängknappen stannar jalusin i det här läget och ”Stäng helt” stänger den helt.",
     "Dodatkowe odczyty": "Fler värden",
-    "Mniej": "Mindre"
+    "Mniej": "Mindre",
+    "Sprawdź bramę": "Kontrollera grinden",
+    "Sprawdź garaż": "Kontrollera garaget",
+    "Droga wolna": "Vägen är fri",
+    "Nie ruszaj": "Rör inte",
+    "Otwórz mimo to": "Öppna ändå",
+    "Zamknij mimo to": "Stäng ändå",
+    "Przy bramie": "Vid grinden",
+    "Sprawdź przed ruchem bramy": "Kontrollera innan grinden rör sig",
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "När någon av dessa sensorer upptäcker något eller saknar mätvärde varnar Aura före öppning och stängning. Det är bara en hjälp: det ersätter inte grindens fotoceller eller säkerhetsfunktioner."
   },
   "countries": {
     "Australia": "Australien",
