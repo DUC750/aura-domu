@@ -349,7 +349,7 @@ put('sensor.f1_weather', '27', {circuit_locality: 'Yas Island', race_temperature
 
 const config = {
   ...(q.has('server') || q.has('cams') ? {overview: ['lights', 'climate', 'energy', 'security', 'covers', ...(q.has('cams') ? ['cams'] : []), ...(q.has('server') ? ['server'] : [])]} : {}),
-  type: 'custom:aura-domu', demo: true, language: q.get('lang') || 'auto', nav: q.get('nav') || 'top', title: 'Aura domu', weather_entity: 'weather.home', climate_entity: 'climate.salon', power_entity: 'sensor.dom_moc',
+  type: 'custom:aura-domu', demo: true, language: q.get('lang') || 'auto', nav: q.get('nav') || undefined, title: 'Aura domu', weather_entity: 'weather.home', climate_entity: 'climate.salon', power_entity: 'sensor.dom_moc',
   scenes: [{entity: 'scene.wieczor', name: L('Wieczór', 'Evening')}, {entity: 'scene.film', name: L('Film', 'Movie')}, {entity: 'scene.dobranoc', name: L('Dobranoc', 'Good night')}, {entity: 'scene.wyjscie', name: L('Wyjście', 'Away', 'Poza domem')}],
   rooms: [
     {id: 'salon', floor: L('Parter', 'Ground floor'), name: L('Salon', 'Living room'), subtitle: L('Ciepłe światło. Dobry odpoczynek.', 'Warm light. Good rest.'), temperature: 'sensor.salon_temperatura', humidity: 'sensor.salon_wilgotnosc',

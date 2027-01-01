@@ -9,3 +9,8 @@ test('the bottom menu does not take the full width that the top menu has on a ph
   assert.match(rule,/position:fixed/); assert.match(rule,/left:max\(10px/); assert.match(rule,/right:max\(10px/);
   assert.match(rule,/width:auto/); assert.match(rule,/margin:0/);
 });
+
+test('the strip of rooms does not hide behind the bottom menu', () => {
+  const src = fs.readFileSync(new URL('../src/aura-domu.js',import.meta.url),'utf8');
+  assert.ok(src.indexOf('.aura[data-nav=bottom] .room-strip{position:static}') > src.indexOf('.room-strip{position:sticky'));
+});

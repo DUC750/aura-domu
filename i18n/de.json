@@ -516,6 +516,7 @@
     "Nie znalazłem w Home Assistant encji wpisanych w „energy_page”.": "Keine der in „energy_page“ eingetragenen Entitäten wurde in Home Assistant gefunden.",
     "Dodaj sekcję „energy_page” w konfiguracji karty.": "Füge der Kartenkonfiguration den Abschnitt „energy_page“ hinzu.",
     "Wszystko w porządku": "Alles in Ordnung",
+    "Brak alarmów": "Keine Alarme",
     "brak odczytu": "kein Messwert",
     "Niepełne dane": "Unvollständige Daten",
     "Alarm!": "Alarm!",

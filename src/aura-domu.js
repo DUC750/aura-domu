@@ -203,7 +203,7 @@ button svg{flex:none}
 .headline{font-size:clamp(27px,4vw,50px);font-weight:420;letter-spacing:-.06em;line-height:1.1;max-width:17ch;overflow-wrap:anywhere}
 .stage-copy:not(.is-event) .headline{font-size:clamp(23px,3vw,33px);letter-spacing:-.04em}
 .stage-copy.is-event .headline{margin-top:12px}
-#summary{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px;width:100%;color:var(--muted);min-height:1.45em}
+#summary{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px;width:100%;color:var(--muted);min-height:1.45em;align-items:center}
 .orb-status-list{display:flex;flex-direction:column;gap:7px;width:100%;max-width:460px}
 .orb-status-row{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:15px;border:1px solid var(--line);background:var(--surface,rgba(128,128,128,.08));color:var(--ink);text-align:left;font:inherit;transition:background .15s,border-color .15s}
 button.orb-status-row{cursor:pointer}
@@ -1115,6 +1115,8 @@ button.srv-box:active,button.srv-row:active{box-shadow:var(--sunken-sm)}
 .device-actions{display:flex;flex-wrap:wrap;gap:7px;position:relative;z-index:1}
 .mini[aria-pressed=true]{background:var(--concave);color:var(--accent);box-shadow:var(--sunken-sm)}
 .room-strip{position:sticky;bottom:12px;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:28px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--base) 86%,transparent);backdrop-filter:blur(10px);box-shadow:var(--raised-sm);border:1px solid var(--edge)}
+/* the bottom menu lies on the same place: there the rooms wait at the end of the page, not behind the menu */
+.aura[data-nav=bottom] .room-strip{position:static}
 .room-strip::-webkit-scrollbar{display:none}
 .room-strip button{flex:none;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;color:var(--muted);border:1px solid transparent;font-size:13px}
 .room-strip button svg{width:15px;height:15px}
@@ -1356,7 +1358,7 @@ button.srv-box:active,button.srv-row:active{box-shadow:var(--sunken-sm)}
 .temp-curve circle{fill:var(--base);stroke:var(--hot);stroke-width:1.5}
 .hour-row{display:flex;gap:10px}
 .hour{flex:none;width:74px;border-radius:20px;padding:11px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-sm);position:relative}
-.hour time{font-size:11px;color:var(--muted)}
+.hour time{font-size:13px;color:var(--muted)}
 .hour svg{width:22px;height:22px;color:var(--accent)}
 .hour b{font-weight:500;font-size:16px;letter-spacing:-.03em}
 .hour small{font-size:10px;color:color-mix(in srgb,var(--aqua) 62%,var(--ink));min-height:1.2em}
@@ -2579,7 +2581,7 @@ const EN = {
   'Nie znalazłem w Home Assistant encji wpisanych w „energy_page”.':'None of the entities in “energy_page” were found in Home Assistant.','Dodaj sekcję „energy_page” w konfiguracji karty.':'Add an “energy_page” section to the card configuration.',
   // ochrona
   'Brak skonfigurowanych czujników ochrony':'No security sensors configured','Nieznane odczyty: {n}':'Unknown readings: {n}','Niedostępne odczyty: {n}':'Unavailable readings: {n}',
-  'Wszystko w porządku':'All good','wszystkie wył.':'all off','brak odczytu':'no reading','Niepełne dane':'Incomplete data','Alarm!':'Alarm!','{n} bez odczytu':'{n} without a reading','słaba bateria':'low battery','słabe baterie':'low batteries','słabych baterii':'low batteries','Czujniki działają, nie ma alarmów':'Sensors are working, no alarms','Tryb ochrony':'Security mode','Okna':'Windows','Przyciski pozycji na kafelku (najwyżej 4)':'Position buttons on the tile (up to 4)','Domyślne':'Default','Domowy komfort':'Home comfort','Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.':'The sensors without a reading are hidden. Show them in “Customise”.','Wentylatory':'Fans','Stuknij ponownie, aby przełączyć':'Tap again to switch','Pytaj przed przełączeniem':'Confirm before switching','Czujniki drzwi':'Doors','Drzwi i okna':'Doors and windows','Wycieki i czad':'Leaks and CO','Ruch i obecność':'Motion and presence',
+  'Wszystko w porządku':'All good','Brak alarmów':'No alarms','wszystkie wył.':'all off','brak odczytu':'no reading','Niepełne dane':'Incomplete data','Alarm!':'Alarm!','{n} bez odczytu':'{n} without a reading','słaba bateria':'low battery','słabe baterie':'low batteries','słabych baterii':'low batteries','Czujniki działają, nie ma alarmów':'Sensors are working, no alarms','Tryb ochrony':'Security mode','Okna':'Windows','Przyciski pozycji na kafelku (najwyżej 4)':'Position buttons on the tile (up to 4)','Domyślne':'Default','Domowy komfort':'Home comfort','Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.':'The sensors without a reading are hidden. Show them in “Customise”.','Wentylatory':'Fans','Stuknij ponownie, aby przełączyć':'Tap again to switch','Pytaj przed przełączeniem':'Confirm before switching','Czujniki drzwi':'Doors','Drzwi i okna':'Doors and windows','Wycieki i czad':'Leaks and CO','Ruch i obecność':'Motion and presence',
   'Dzwonek':'Doorbell','Osoba':'Person','Ruch':'Motion','Kamera wyłączona':'Camera off','Spokój':'Quiet','Kamery':'Cameras','Grzej/chłodź':'Heat/cool','Grzej':'Heat','Chłodź':'Cool','Osusz':'Dry','Wentylator':'Fan','Niski':'Low','Średni':'Medium','Wysoki':'High','Średnio-niski':'Medium-low','Średnio-wysoki':'Medium-high','Cichy':'Quiet','Turbo':'Turbo','Mocny':'Strong','Domyślnie':'Default','Pełny ruch':'Full swing','Oba kierunki':'Both','Góra–dół':'Up–down','Lewo–prawo':'Left–right','Stały: góra':'Fixed: top','Stały: wyżej':'Fixed: upper','Stały: środek':'Fixed: middle','Stały: niżej':'Fixed: lower','Stały: dół':'Fixed: bottom','Ruch: góra':'Swing: top','Ruch: wyżej':'Swing: upper','Ruch: środek':'Swing: middle','Ruch: niżej':'Swing: lower','Ruch: dół':'Swing: bottom','Lewo':'Left','Lewo-środek':'Left-centre','Środek':'Centre','Prawo-środek':'Right-centre','Prawo':'Right','Normalny':'Normal','Ręcznie':'Manual','Boost':'Boost','Sen':'Sleep','Aktywność':'Activity','Siła nawiewu':'Fan speed','Kierunek góra–dół':'Vertical swing','Kierunek lewo–prawo':'Horizontal swing','Tryb pracy':'Preset','Poprzedni':'Previous','Następny':'Next','Klimatyzacja nie przyjęła polecenia.':'The air conditioner rejected the command.','Brama nie przyjęła polecenia.':'The gate rejected the command.','Pozycja':'Position','Lamele':'Slats','roleta':'blind','rolety':'blinds','rolet':'blinds','Brak rolet w konfiguracji pokoi.':'No blinds in the room configuration.','{x} z {n}':'{x} of {n}','Rolety i bramy':'Blinds and gates','Rolety':'Blinds','zamknięte':'closed','otwarta':'open','otwarte':'open','otwartych':'open','Otwórz wszystkie':'Open all','Zamknij wszystkie':'Close all','Roleta nie przyjęła polecenia.':'The blind rejected the command.','Rolety nie przyjęły polecenia.':'The blinds rejected the command.','Zamki i bramy':'Locks and gates','Stuknij ponownie':'Tap again','Zamek nie przyjął polecenia.':'The lock rejected the command.','Odryglowane':'Unlocked','Domownicy':'Household','W domu {n}/{m}':'At home {n}/{m}','Pozostałe':'Other','Otwiera się':'Opening','Zamyka się':'Closing','Zamykanie':'Locking','Otwieranie':'Unlocking','Zacięty':'Jammed','{n} światło wł.':'{n} on','{n} wł.':'{n} on','Brak podglądu':'No preview','Nagrywa':'Recording','Baterie czujników':'Sensor batteries','Dodaj sekcję „security_page” w konfiguracji karty.':'Add a “security_page” section to the card configuration.',
   // F1
   'stan toru':'track status','za {x}':'in {x}','dzień':'day','dni':'days','za {n} godz.':'in {n} h','za {n} min':'in {n} min','Sesja':'Session','Na żywo':'Live','{s} trwa':'{s} is on','Runda':'Round','z':'of','Tydzień wyścigowy':'Race week',
@@ -5751,6 +5753,7 @@ class AuraDomu extends HTMLElement {
       this.fromHash();
     };
     this.onSharedDashboardLocation = () => this.startSharedDashboardPrefs();
+    this.firstNav();
     this.themeMode = 'auto';
     try { const t = localStorage.getItem('aura-domu:theme'); this.themeMode = ['light','dark','auto'].includes(t) ? t : 'auto'; } catch {}
   }
@@ -6131,10 +6134,24 @@ class AuraDomu extends HTMLElement {
   navIcons() {
     try { return localStorage.getItem('aura-domu:nav-style') === 'icons'; } catch { return false; }
   }
+  // a phone that opens Aura for the first time starts with the menu at the bottom. A device that already used Aura keeps the
+  // menu at the top; the answer is stored once, so it does not change later. A choice in Settings or `nav` in YAML goes first
+  firstNav() {
+    this.navDefault = 'top';
+    try {
+      let v = localStorage.getItem('aura-domu:nav-default');
+      if (!['top','bottom'].includes(v)) {
+        const used = ['theme-resolved','theme','bloom','tabs','lang'].some(k=>localStorage.getItem(`aura-domu:${k}`) != null);
+        v = !used && matchMedia('(pointer:coarse)').matches && Math.min(screen.width,screen.height) < 600 ? 'bottom' : 'top';
+        localStorage.setItem('aura-domu:nav-default',v);
+      }
+      this.navDefault = v;
+    } catch {}
+  }
   navMode() {
     let v = null;
     try { v = localStorage.getItem('aura-domu:nav'); } catch {}
-    return ['top','side','bottom'].includes(v) ? v : ['side','bottom'].includes(this.config?.nav) ? this.config.nav : 'top';
+    return ['top','side','bottom'].includes(v) ? v : ['top','side','bottom'].includes(this.config?.nav) ? this.config.nav : this.navDefault;
   }
   // wielkość górnej części Domu: auto = zmniejsza się, żeby karty „Teraz” zmieściły się na niskim, szerokim ekranie
   headerMode() {
@@ -18565,7 +18582,7 @@ class AuraDomu extends HTMLElement {
     const alarmText = panelState ? this.alarmLabel(panelState,panels) : '';
     const names = list => list.map(({item,row})=>item.name ? this.displayText(item.name) : this.labelFor(row)).join(', ');
     const title = triggered ? `${T('Alarm!')} ${names(alarmReading.filter(({row})=>row?.state === 'triggered'))}${alerts.length ? ` · ${names(alerts)}` : ''}` : bad ? `${T('Uwaga')}: ${names(alerts)}`
-      : open.length ? `${T('Otwarte')}: ${names(open)}` : unsafeEntrances.length ? entranceWarnings.map(([entries,label])=>`${T(label)}: ${names(entries)}`).join(' · ') : offline.length ? T('Niepełne dane') : T(monitored ? 'Wszystko w porządku' : 'Brak skonfigurowanych czujników ochrony');
+      : open.length ? `${T('Otwarte')}: ${names(open)}` : unsafeEntrances.length ? entranceWarnings.map(([entries,label])=>`${T(label)}: ${names(entries)}`).join(' · ') : offline.length ? T('Niepełne dane') : T(monitored ? lowBattery.length ? 'Brak alarmów' : 'Wszystko w porządku' : 'Brak skonfigurowanych czujników ochrony');
     const warn = !bad && (open.length > 0 || unsafeEntrances.length > 0 || offline.length > 0);
     const sub = [unknownCount && T('Nieznane odczyty: {n}',{n:unknownCount}),unavailableCount && T('Niedostępne odczyty: {n}',{n:unavailableCount}),
       lowBattery.length && plN(lowBattery.length,'słaba bateria','słabe baterie','słabych baterii')].filter(Boolean).join(' · ')
