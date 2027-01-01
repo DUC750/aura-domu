@@ -5,7 +5,7 @@ import {cardWith} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
 const plain = v => JSON.parse(JSON.stringify(v));
-const text = html => String(html).replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<[^>]+>/g,'|').replace(/[|\s]*\|[|\s]*/g,'|');
+const text = html => String(html).replace(/<input[^>]*value="(\d+)"[^>]*>/g,'|$1 ').replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<[^>]+>/g,'|').replace(/[|\s]*\|[|\s]*/g,'|').replace(/\|−\|(\d+)\|min\|\+\|/g,'|$1 min|');
 // Rain Bird as Home Assistant builds it: a device per zone below the controller
 function garden({on = 0,rain = 'off',delay = '0',services = true,calendar = {},noArea = false} = {}) {
   const area = noArea ? null : 'o', P = 'rainbird';
@@ -35,14 +35,12 @@ test('watering: one tile for the controller, its zones are not lights or switche
   assert.doesNotMatch(html,/watering-stop/);
 });
 
-test('watering: a zone runs for the chosen time, the choice stays on this device', async () => {
+test('watering: a zone runs for the chosen time, the choice is saved on the account', async () => {
   const hass = garden(), store = new Map(), c = cardWith(hass,{},{storage:store}); c.getModel();
-  const main = 'number.rain_bird_controller_rain_delay';
-  await c.wateringAct('watering-min',main,1);
+  await c.wateringAct('watering-min','switch.rain_bird_sprinkler_2',1);
   await c.wateringAct('watering-zone','switch.rain_bird_sprinkler_2',0);
   assert.deepEqual(hass.sent,[['rainbird','start_irrigation',{entity_id:'switch.rain_bird_sprinkler_2',duration:11}]]);
-  const again = cardWith(garden(),{},{storage:store});
-  assert.match(text(tile(again)),/Sekcja 1\|11 min/);
+  assert.match(text(tile(c)),/Sekcja 1\|10 min\|Sekcja 2\|11 min/);
 });
 
 test('watering: while a zone runs the tile says which, and a tap or Stop ends it', async () => {

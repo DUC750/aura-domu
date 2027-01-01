@@ -48,7 +48,8 @@
     "Slovakia": "Словакия"
   },
   "few": {
-    "rzeczy": "пункта"
+    "rzeczy": "пункта",
+    "sekcje": "зоны"
   },
   "strings": {
     "Języki": "Языки",
@@ -2285,11 +2286,22 @@
     "Zaznacz kafelek: {n}": "Отметить плитку: {n}",
     "Stuknij kafelki do ukrycia.": "Нажмите на плитки, которые нужно скрыть.",
     "Podlewanie ogrodu": "Полив сада",
-    "Sekcje, nazwy i czas": "Зоны, названия и время",
+    "Podlewa": "Поливает",
+    "Czeka": "Ожидает",
+    "Zaznacz sekcje": "Отметьте зоны",
+    "sekcja": "зона",
+    "sekcje": "зон",
+    "sekcji": "зон",
+    "Następna sekcja za chwilę": "Следующая зона включится через мгновение",
+    "Ustawienia podlewania": "Настройки полива",
+    "Nazwy i kolejność": "Названия и порядок",
+    "Pokój, czujniki i wybór sekcji": "Комната, датчики и выбор зон",
+    "Ukryj kafelek": "Скрыть плитку",
+    "Pokaż kafelek": "Показать плитку",
+    "Kafelek jest ukryty w pokoju": "Плитка скрыта в комнате",
+    "Pierwszy raz kilka sekcji naraz musi uruchomić administrator.": "Первый запуск нескольких зон должен сделать администратор.",
+    "Nie udało się przygotować kolejki w Home Assistancie. Uruchom sekcje pojedynczo.": "Не удалось подготовить очередь в Home Assistant. Запускайте зоны по одной.",
     "Zostało {t}": "Осталось {t}",
-    "Czas pozostałych sekcji": "Время остальных зон",
-    "Wspólny czas": "Общее время",
-    "Różne zraszacze dają różną ilość wody, więc każda sekcja może mieć własny czas. Puste pole: wspólny czas.": "Разные дождеватели дают разное количество воды, поэтому у каждой зоны может быть своё время. Пустое поле: общее время.",
     "Wpisz od 1 do {n} minut.": "Введите от 1 до {n} минут.",
     "Dodaj podlewanie": "Добавить полив",
     "Bez czasu": "Без таймера",

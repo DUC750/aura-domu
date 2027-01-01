@@ -441,6 +441,7 @@ const update = changes => { const states = {...hass.states}; for (const [id, pat
 const ids = v => (Array.isArray(v) ? v : [v]).filter(Boolean);
 // demo: covers move in steps (current_position every few hundred ms) and ■ stops them where they are; a gate takes ~15 s
 const coverMoves = {};
+let waterQueue = 0;
 const moveCover = (id, service, data) => {
   const cur = hass.states[id], a = cur.attributes, now = Number(a.current_position ?? (cur.state === 'closed' ? 0 : 100));
   clearInterval(coverMoves[id]); delete coverMoves[id];
@@ -568,11 +569,20 @@ hass = {states: {}, entities: serverReg.entities, devices: serverReg.devices, ar
     const pts = Array.from({length: 60}, (_, i) => ({lu: (now - (60 - i) * 3 * 60e3) / 1000, s: String(Math.round(700 + 450 * Math.sin(i / 7) + (i % 9 === 0 ? 900 : 0) + i * 6))}));
     return {[msg.entity_ids[0]]: pts};
   },
-  callApi: async (method, path) => { const id = String(path).match(/^calendars\/([^?]+)/)?.[1]; return id ? (data.cal[id] || []) : []; },
+  callApi: async (method, path) => { const queue = method === 'POST' && /^config\/script\/config\/(aura_domu_watering_\w+)$/.exec(path)?.[1]; if (queue) { hass = {...hass, states: {...hass.states, [`script.${queue}`]: {entity_id: `script.${queue}`, state: 'off', attributes: {friendly_name: 'Aura'}, last_changed: iso(Date.now())}}}; el.hass = hass; return {result: 'ok'}; } const id = String(path).match(/^calendars\/([^?]+)/)?.[1]; return id ? (data.cal[id] || []) : []; },
   connection: {subscribeMessage: async (cb, msg) => { setTimeout(() => cb(msg.type === 'frontend/subscribe_user_data' ? {value: account ? account.get() : q.has('heat_both') ? bothPrefs : q.has('bins_notice') ? {v: 1, ui: {notice_bins: true, notice_bins_at: '00:00', bins_on_top: true}} : q.has('own_tab') ? ownTabPrefs() : q.has('chips') ? chipPrefs : q.has('lights') ? {v: 1, ui: {lights_window: true}} : q.has('ptz') ? ptzPrefs : q.has('history') ? historyPrefs : q.has('kids') ? {v: 1, ui: {kids_on: true}} : undefined} : msg.type === 'persistent_notification/subscribe' ? {type:'current', notifications:{demo:{notification_id:'demo', ...data.notice, created_at:new Date(Date.now() - 5 * 6e4).toISOString()}}} : {forecast: msg.forecast_type === 'hourly' ? data.hourly : data.daily}), 30); return () => {}; }},
   callService: async (domain, service, data = {}) => {
     if (domain === 'taskmate') return kidsDemo(service, data);
     if (domain === 'calendar' && service === 'create_event') return addEvent(data);
+    // zones one after another, like the script that Aura saves in Home Assistant
+    if (domain === 'script' && String(data.entity_id).startsWith('script.aura_domu_watering_')) {
+      clearTimeout(waterQueue);
+      const steps = service === 'turn_on' ? data.variables?.steps || [] : [];
+      update({[data.entity_id]: {state: steps.length ? 'on' : 'off'}});
+      const next = i => { if (!steps[i]) return update({[data.entity_id]: {state: 'off'}, ...(i ? {[steps[i - 1].zone]: {state: 'off'}} : {})}); for (const {action, data: d} of steps[i].calls) void hass.callService(...action.split('.'), d); waterQueue = setTimeout(() => next(i + 1), steps[i].minutes * 60000); };
+      if (steps.length) next(0);
+      return;
+    }
     const c = {};
     // the watering controller runs one zone at a time and stops all of them at once
     if (ids(data.entity_id).some(id => id.startsWith('switch.ogrod_podlewanie_'))) for (const id of Object.keys(hass.states)) if (id.startsWith('switch.ogrod_podlewanie_')) c[id] = {state: 'off', last_changed: iso(Date.now())};

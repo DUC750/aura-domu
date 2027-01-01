@@ -5,7 +5,7 @@ import {cardWith,loadCard} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
 const plain = v => JSON.parse(JSON.stringify(v));
-const text = html => String(html).replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<[^>]+>/g,'|').replace(/[|\s]*\|[|\s]*/g,'|');
+const text = html => String(html).replace(/<input[^>]*value="(\d+)"[^>]*>/g,'|$1 ').replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<[^>]+>/g,'|').replace(/[|\s]*\|[|\s]*/g,'|').replace(/\|−\|(\d+)\|min\|\+\|/g,'|$1 min|');
 const svc = (domain,...names) => ({[domain]:Object.fromEntries(names.map(n=>[n,{}]))});
 function make({devices = [{id:'ctl',name:'Garden'}],entities,services = {},ui = {},config = {},via = {},area = 'o'}) {
   const hass = makeHass({language:'pl',areas:[{id:'o',name:'Ogród'},{id:'t',name:'Taras'}],devices:devices.map(d=>({area,...d})),entities});
@@ -27,13 +27,13 @@ const SYSTEMS = {
     zone:'valve.lawn',on:{'valve.lawn':'open'},start:[['hydrawise','start_watering',{entity_id:'binary_sensor.lawn_watering',duration:10}]],stop:[['valve','close_valve',{entity_id:'valve.lawn'}]],zones:2,names:/Lawn\|10 min/},
   rachio:{services:svc('rachio','start_watering'),entities:P('rachio',[{id:'switch.front',name:'Front',attrs:{'Zone number':2}},{id:'switch.back',name:'Back',attrs:{'Zone number':1}},{id:'switch.garden_standby',tkey:'standby'},{id:'switch.garden_rain_delay',tkey:'rain_delay'},
     {id:'switch.morning_schedule',name:'Morning Schedule',attrs:{Summary:'',Enabled:true,Duration:'20 minutes'}}]),
-    zone:'switch.front',on:{'switch.front':'on'},start:[['rachio','start_watering',{entity_id:'switch.front',duration:10}]],stop:[['switch','turn_off',{entity_id:'switch.front'}]],zones:2,names:/Back\|10 min\|Front\|10 min\|Morning\|/},
+    zone:'switch.front',on:{'switch.front':'on'},start:[['rachio','start_watering',{entity_id:'switch.front',duration:10}]],stop:[['switch','turn_off',{entity_id:'switch.front'}]],zones:2,names:/Back\|10 min\|Front\|10 min\|Zaznacz sekcje\|Morning\|/},
   rainmachine:{services:svc('rainmachine','start_zone'),entities:P('rainmachine',[{id:'switch.garden_front',name:'Garden Front',attrs:{activity_type:'zones'}},{id:'switch.garden_front_enabled',category:'config',state:'on'},{id:'switch.garden_daily',name:'Garden Daily',attrs:{activity_type:'programs'}},{id:'switch.garden_freeze',tkey:'freeze_protect_enabled',category:'config'}]),
-    zone:'switch.garden_front',on:{'switch.garden_front':'on'},start:[['rainmachine','start_zone',{entity_id:'switch.garden_front',zone_run_time:600}]],stop:[['switch','turn_off',{entity_id:'switch.garden_front'}]],zones:1,names:/Front\|10 min\|Daily\|/},
+    zone:'switch.garden_front',on:{'switch.garden_front':'on'},start:[['rainmachine','start_zone',{entity_id:'switch.garden_front',zone_run_time:600}]],stop:[['switch','turn_off',{entity_id:'switch.garden_front'}]],zones:1,names:/Front\|10 min\|Zaznacz sekcje\|Daily\|/},
   opensprinkler:{services:svc('opensprinkler','run_station','run_program','stop'),entities:P('opensprinkler',[{id:'switch.os_enabled',state:'on',attrs:{opensprinkler_type:'controller'}},
     ...['front','back'].flatMap(n=>[{id:`binary_sensor.${n}_station_running`,name:`${n} Station Running`,attrs:{device_class:'running',opensprinkler_type:'station',is_master:false}},{id:`switch.${n}_station_enabled`,state:n === 'front' ? 'on' : 'off',attrs:{opensprinkler_type:'station'}}]),
     {id:'binary_sensor.pump_station_running',attrs:{device_class:'running',opensprinkler_type:'station',is_master:true}},{id:'binary_sensor.daily_program_running',name:'Daily Program Running',attrs:{device_class:'running',opensprinkler_type:'program'}}]),
-    zone:'binary_sensor.front_station_running',on:{'binary_sensor.front_station_running':'on'},start:[['opensprinkler','run_station',{entity_id:'binary_sensor.front_station_running',run_seconds:600}]],tap:[['opensprinkler','stop',{entity_id:'binary_sensor.front_station_running'}]],stop:[['opensprinkler','stop',{entity_id:'switch.os_enabled'}]],zones:1,names:/front\|10 min\|Daily\|/},
+    zone:'binary_sensor.front_station_running',on:{'binary_sensor.front_station_running':'on'},start:[['opensprinkler','run_station',{entity_id:'binary_sensor.front_station_running',run_seconds:600}]],tap:[['opensprinkler','stop',{entity_id:'binary_sensor.front_station_running'}]],stop:[['opensprinkler','stop',{entity_id:'switch.os_enabled'}]],zones:1,names:/front\|10 min\|Zaznacz sekcje\|Daily\|/},
   bhyve:{services:svc('bhyve','start_watering'),entities:P('bhyve',[{id:'valve.garden_front_zone',name:'Garden Front zone',state:'closed'},{id:'switch.garden_rain_delay',name:'Rain delay'},{id:'switch.garden_daily_program',name:'Daily program'}]),
     zone:'valve.garden_front_zone',on:{'valve.garden_front_zone':'open'},start:[['bhyve','start_watering',{entity_id:'valve.garden_front_zone',minutes:10}]],stop:[['valve','close_valve',{entity_id:'valve.garden_front_zone'}]],zones:1,names:/Front zone\|10 min/},
   gardena_smart_system:{services:svc('gardena_smart_system','valve_open'),entities:P('gardena_smart_system',[{id:'valve.garden_1',name:'Garden 1',state:'closed'}]),
@@ -46,7 +46,7 @@ const SYSTEMS = {
 for (const [name,s] of Object.entries(SYSTEMS)) test(`watering ${name}: one tile, a zone runs for the chosen time and stops`, async () => {
   const idle = make(s), list = idle.tiles();
   assert.equal(list.length,1);
-  assert.equal(list[0].html.split('data-act="watering-zone"').length - 1,s.zones);
+  assert.equal(list[0].html.split(/data-act="watering-(?:tick|zone)"/).length - 1,s.zones);
   assert.match(text(list[0].html),s.names);
   assert.doesNotMatch(list[0].html,/dopóki jej nie zatrzymasz/);
   await idle.c.wateringAct('watering-zone',s.zone,0);
@@ -170,14 +170,14 @@ test('watering: a zone or a program added to a controller found by Aura works, a
 test('watering: a zone moved to another controller is only on that tile', () => {
   const list = d => [1,2].map(n=>({id:`switch.${d}_${n}`,name:`${d} ${n}`,device:d,platform:'rachio',state:'off',attrs:{'Zone number':n}}));
   const {c,tiles} = make({devices:[{id:'a',name:'A'},{id:'b',name:'B'}],entities:[...list('a'),...list('b')],services:svc('rachio','start_watering'),ui:{watering:{'d:b':{zones:['switch.b_1','switch.b_2','switch.a_2']}}}});
-  assert.deepEqual(plain(tiles().map(t=>t.html.split('data-act="watering-zone"').length - 1)).sort(),[1,3]);
+  assert.deepEqual(plain(tiles().map(t=>t.html.split(/data-act="watering-(?:tick|zone)"/).length - 1)).sort(),[1,3]);
   assert.equal(c.row('switch.a_2').watering,'d:b');
 });
 
 test('watering Irrigation Unlimited: one tile for each controller, although every zone is its own device', () => {
   const ent = (c,z) => ({id:`binary_sensor.irrigation_unlimited_c${c}_${z ? `z${z}` : 'm'}`,name:z ? `Zone ${c}.${z}` : `Controller ${c}`,device:`c${c}${z || ''}`,platform:'irrigation_unlimited',state:'off',attrs:z ? {zone_id:String(z),index:z - 1} : {zone_count:3,index:c - 1}});
   const all = [ent(1),ent(1,1),ent(1,2),ent(1,3),ent(2),ent(2,1)], devices = all.map(e=>({id:e.device,name:e.name}));
-  const count = entities => plain(make({devices,entities,services:svc('irrigation_unlimited','manual_run','cancel')}).tiles().map(t=>t.html.split('data-act="watering-zone"').length - 1)).sort();
+  const count = entities => plain(make({devices,entities,services:svc('irrigation_unlimited','manual_run','cancel')}).tiles().map(t=>t.html.split(/data-act="watering-(?:tick|zone)"/).length - 1)).sort();
   assert.deepEqual(count(all),[1,3]);
   // names changed in Home Assistant
   assert.deepEqual(count(all.slice(0,4).map(e=>e.device === 'c11' ? {...e,id:'binary_sensor.lawn'} : e)),[3]);
@@ -195,33 +195,82 @@ test('watering Gardena Bluetooth: the time is sent in the unit chosen in Home As
 
 // Rain Bird: two zones, one may be running
 const bird = (on = {}) => ({services:svc('rainbird','start_irrigation'),entities:P('rainbird',[1,2].map(n=>({id:`switch.z_${n}`,name:`Rain Bird Sprinkler ${n}`,attrs:{zone:n},...(on[n] ? {state:'on'} : {})})))});
-test('watering: a zone has its own time, the others keep the shared one', async () => {
-  const {c,hass,prefs,tiles} = make(bird());
-  const html = () => text(tiles()[0].html);
-  assert.match(html(),/Czas podlewania\|/);
-  const said = []; c.toast = t => said.push(t);
+test('watering: every zone has its own minutes on the tile, typed or changed by one', async () => {
+  const {c,hass,prefs,tiles} = make(bird()), html = () => text(tiles()[0].html), said = []; c.toast = t => said.push(t);
   const type = (id,value) => { const input = {dataset:{gardenTime:'d:ctl',id},value}; c.saveGardenTime(input); return input.value; };
-  type('switch.z_1','23');
+  tiles(); type('switch.z_1','23');
   assert.deepEqual(plain(prefs.ui.watering),{'d:ctl':{times:{'switch.z_1':23}}});
-  assert.match(html(),/Czas pozostałych sekcji\|/); assert.match(html(),/Sekcja 1\|23 min\|Sekcja 2\|10 min/);
-  await c.wateringAct('watering-min',tiles()[0].d.entity,1);
-  assert.match(html(),/Sekcja 1\|23 min\|Sekcja 2\|11 min/,'one minute more, and the own time wins');
-  await c.wateringAct('watering-zone','switch.z_1',0);
-  await c.wateringAct('watering-zone','switch.z_2',0);
-  assert.deepEqual(hass.sent.map(x=>x[2].duration),[23,11]);
-  for (const bad of ['0','181','abc','2.5','-3']) assert.equal(type('switch.z_1',bad),23,bad);
-  assert.equal(said.length,5); assert.equal(type('',''),11,'the shared time is never empty');
-  type('','7'); assert.match(html(),/Sekcja 1\|23 min\|Sekcja 2\|7 min/);
-  type('switch.z_2','5');
-  assert.doesNotMatch(html(),/Czas (pozostałych|podlewania)/,'nothing left for the shared time');
-  type('switch.z_1',''); type('switch.z_2','');
-  assert.equal(prefs.ui.watering,undefined);
+  assert.match(html(),/Sekcja 1\|23 min\|Sekcja 2\|10 min/);
+  await c.wateringAct('watering-min','switch.z_2',1);
+  assert.match(html(),/Sekcja 1\|23 min\|Sekcja 2\|11 min/);
+  for (const bad of ['0','181','abc','2.5','-3','']) assert.equal(type('switch.z_1',bad),23,bad);
+  assert.equal(said.length,6);
+  type('switch.z_2','1'); await c.wateringAct('watering-min','switch.z_2',-1); assert.match(html(),/Sekcja 2\|1 min/);
+  type('switch.z_2','180'); await c.wateringAct('watering-min','switch.z_2',1); assert.match(html(),/Sekcja 2\|180 min/);
+  assert.deepEqual(hass.sent,[]);
 });
 
-test('watering: the time stays between 1 and 180 minutes', async () => {
-  const {c,tiles} = make(bird()), id = tiles()[0].d.entity, spec = c.wateringOf(id);
-  c.setWateringMinutes(spec,1); await c.wateringAct('watering-min',id,-1); assert.equal(c.wateringMinutes(spec),1);
-  c.setWateringMinutes(spec,180); await c.wateringAct('watering-min',id,1); assert.equal(c.wateringMinutes(spec),180);
+// two ticked zones: Home Assistant gets one script, and Aura gives it the zones in the order of the tile
+const QUEUE = 'script.aura_domu_watering_d_ctl';
+function queue(more = {}) {
+  const m = make({...bird(),...more}), {c,hass} = m; hass.api = []; hass.user = {...hass.user,is_admin:true};
+  hass.callApi = async (...a) => { hass.api.push(plain(a)); hass.states[QUEUE] = {entity_id:QUEUE,state:'off',attributes:{},last_changed:new Date().toISOString()}; };
+  m.entity = m.tiles()[0].d.entity; m.go = act => c.wateringAct(`watering-${act}`,m.entity,0);
+  return m;
+}
+test('watering: nothing ticked starts nothing, one ticked zone needs no script', async () => {
+  const {c,hass,tiles,go} = queue();
+  assert.match(tiles()[0].html,/data-act="watering-start"[^>]*disabled/); assert.match(text(tiles()[0].html),/Zaznacz sekcje/);
+  await go('start'); assert.deepEqual(hass.sent,[]);
+  await c.wateringAct('watering-tick','switch.z_2',0);
+  assert.match(text(tiles()[0].html),/Start · 1 sekcja · 10 min/);
+  await go('start');
+  assert.deepEqual(hass.sent,[['rainbird','start_irrigation',{entity_id:'switch.z_2',duration:10}]]); assert.deepEqual(hass.api,[]);
+});
+
+test('watering: ticked zones run one after another in a script of Home Assistant', async () => {
+  const {c,hass,prefs,tiles,go} = queue();
+  prefs.ui.watering = {'d:ctl':{times:{'switch.z_1':20}}}; c.model = null; tiles();
+  for (const z of ['switch.z_2','switch.z_1']) await c.wateringAct('watering-tick',z,0);
+  assert.match(text(tiles()[0].html),/Start · 2 sekcje · 30 min/);
+  await go('start');
+  assert.equal(hass.api.length,1); const [method,path,cfg] = hass.api[0];
+  assert.deepEqual([method,path],['POST','config/script/config/aura_domu_watering_d_ctl']);
+  assert.equal(cfg.mode,'single'); assert.match(JSON.stringify(cfg),/step\.minutes \* 60/);
+  const step = (zone,minutes) => ({zone,minutes,sure:true,calls:[{action:'rainbird.start_irrigation',data:{entity_id:zone,duration:minutes}}]});
+  assert.deepEqual(hass.sent,[['script','turn_on',{entity_id:QUEUE,variables:{steps:[step('switch.z_1',20),step('switch.z_2',10)]}}]]);
+  // the first zone runs, the second waits
+  hass.states[QUEUE].state = 'on'; hass.states['switch.z_1'] = {...hass.states['switch.z_1'],state:'on',last_changed:new Date().toISOString()}; c.model = null;
+  const html = tiles()[0].html, t = text(html);
+  assert.match(t,/Sekcja 1\|Podlewa\|/); assert.match(t,/Sekcja 2\|Czeka · 10 min/); assert.match(html,/watering active/); assert.match(html,/data-water-end/);
+  assert.doesNotMatch(html,/watering-start|data-garden-time/);
+  hass.sent.length = 0; await go('start'); assert.deepEqual(hass.sent,[],'not twice');
+  await go('stop');
+  assert.deepEqual(hass.sent,[['script','turn_off',{entity_id:QUEUE}],['switch','turn_off',{entity_id:'switch.z_1'}]]);
+  assert.deepEqual(plain(c.wateringRuns()),{});
+  // between two zones nothing is on, and Stop still works
+  hass.states['switch.z_1'].state = 'off'; c.model = null; assert.match(text(tiles()[0].html),/Następna sekcja za chwilę/); assert.match(tiles()[0].html,/watering-stop/);
+  // the script is there already: it is not saved again, so a user without admin rights can start it
+  hass.states[QUEUE].state = 'off'; hass.user = {...hass.user,is_admin:false}; hass.sent.length = 0; c.model = null; tiles();
+  await go('start'); assert.equal(hass.api.length,1); assert.equal(hass.sent[0][1],'turn_on');
+});
+
+test('watering: several zones without the script need an administrator, and a refused save starts nothing', async () => {
+  for (const admin of [false,true]) {
+    const {c,hass,go} = queue(), said = []; c.toast = t => said.push(t); hass.user.is_admin = admin;
+    hass.callApi = async () => { throw new Error('no'); };
+    for (const z of ['switch.z_1','switch.z_2']) await c.wateringAct('watering-tick',z,0);
+    await go('start');
+    assert.deepEqual(hass.sent,[]); assert.equal(said.length,1); assert.match(said[0],admin ? /kolejki/ : /administrator/); assert.equal(c.pending.size,0);
+  }
+});
+
+test('watering: the panel in Settings hides the tile with words and keeps the sensors folded', () => {
+  const {c,act} = make(bird()); c.getModel(); act('garden-fold','d:ctl');
+  const t = text(c.gardenTile());
+  assert.match(t,/Ukryj kafelek/); assert.match(t,/Pokój, czujniki i wybór sekcji/); assert.doesNotMatch(t,/Czujnik deszczu\|/); assert.doesNotMatch(c.gardenTile(),/data-garden-time/);
+  act('garden-more','d:ctl'); assert.match(text(c.gardenTile()),/Czujnik deszczu\|/);
+  act('garden-hide','d:ctl'); assert.match(text(c.gardenTile()),/Kafelek jest ukryty w pokoju\|Pokaż kafelek/);
 });
 
 test('watering: only real times of zones are saved', () => {
@@ -294,4 +343,12 @@ test('watering: a name given to the controller in 0.42 is shown in Settings and 
   prefs.entities['number.ctl_rain_delay'] = {name:'Trawnik 3',hidden:false}; c.model = null; c.getModel();
   c.gardenRename('d:ctl','Ogród');
   assert.match(text(tiles()[0].html),/\|Ogród\|/); assert.deepEqual(plain(prefs.entities['number.ctl_rain_delay']),{hidden:false});
+});
+
+test('watering: a tap on the minutes only puts the cursor there', () => {
+  const {c,hass,tiles} = make(bird()); tiles(); c.editMode = false; c.ui.page = 'room';
+  let opened = 0; c.openEditor = c.openDetails = c.moreInfo = () => { opened++; };
+  const box = {}, input = {dataset:{id:'switch.z_1'},matches:()=>false,closest:s=>s.includes('.water-row .garden-time') ? box : s.includes('[data-id]') ? input : null};
+  c.click({target:input,preventDefault() {},stopPropagation() {},detail:1,composedPath:()=>[input]});
+  assert.equal(opened,0); assert.deepEqual(hass.sent,[]);
 });

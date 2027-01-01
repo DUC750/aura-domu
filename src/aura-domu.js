@@ -440,7 +440,10 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .water-zone:active,.water-zone[aria-pressed=true]{background:var(--concave);box-shadow:var(--sunken-sm)}.water-zone[aria-pressed=true],.water-zone[aria-pressed=true] svg{color:var(--accent)}.water-zone:disabled{opacity:.55}
 .water-left,.water-zone small{font-variant-numeric:tabular-nums}.water-bar{display:block;height:6px;border-radius:3px;background:var(--concave);box-shadow:var(--sunken-sm);overflow:hidden}.water-bar[hidden]{display:none}.water-bar i{display:block;width:0;height:100%;border-radius:3px;background:var(--accent)}
 .water-left[data-water-end]{font-size:15px;color:var(--ink)}.garden-time{flex:none;display:flex;align-items:center;gap:6px;color:var(--muted)}.garden-time .ed-input{width:62px;min-height:42px;margin:0;padding-inline:8px;text-align:center}@media(max-width:380px){.garden-row:has(.garden-time){flex-wrap:wrap}.garden-row:has(.garden-time)>.garden-name{flex-basis:100%}.garden-row>.garden-time{margin-inline-end:auto}}
-.water-zone[data-armed]{box-shadow:var(--sunken-sm),0 0 0 2px var(--hot)}
+.water-list{display:grid;gap:8px;position:relative;z-index:1}.water-row{display:flex;align-items:center;gap:6px;min-height:52px;padding:5px 8px 5px 5px;border-radius:17px;border:1px solid var(--edge);background:var(--convex);box-shadow:var(--raised-xs)}.water-row .round{width:36px;height:36px;flex:none}.water-row .garden-time .ed-input{width:50px;min-height:38px;padding-inline:4px}.water-row .garden-time{gap:4px;font-size:13px}.water-row small{flex:none;color:var(--muted);padding-inline:6px;font-variant-numeric:tabular-nums}
+.water-tick{flex:1;min-width:0;min-height:42px;display:flex;align-items:center;gap:10px;border:0;background:none;padding:0 4px;font:inherit;color:var(--ink);text-align:start}.water-tick b{font-weight:500;overflow-wrap:anywhere}.water-tick i{width:26px;height:26px;flex:none;display:grid;place-items:center;border-radius:9px;background:var(--concave);box-shadow:var(--sunken-sm)}.water-tick i svg{width:16px;height:16px;opacity:0}.water-tick[aria-checked=true] i{background:var(--accent);box-shadow:none;color:#fff}.water-tick[aria-checked=true] i svg,.water-row.on .water-tick i svg{opacity:1}.water-row.on{box-shadow:var(--sunken-sm);background:var(--concave)}.water-row.on .water-tick i{background:none;box-shadow:none}.water-row.on .water-tick i,.water-row.on small{color:var(--accent)}.water-tick:disabled{opacity:.75}.water-row.on .water-tick:disabled{opacity:1}
+.water-go .mini{flex:1;min-height:48px;justify-content:center;font-size:15px}.water-start:not(:disabled){color:var(--accent)}@media(max-width:380px){.water-row{flex-wrap:wrap}.water-row .water-tick{flex-basis:100%}.water-row>.round:first-of-type{margin-inline-start:auto}}
+.water-start[data-armed],.water-zone[data-armed]{box-shadow:var(--sunken-sm),0 0 0 2px var(--hot)}
 .water-step{display:flex;align-items:center;gap:10px;position:relative;z-index:1}.water-step>span{flex:1;min-width:0;color:var(--muted)}.water-step b{min-width:62px;text-align:center;font-weight:500}.water-step .round{width:40px;height:40px;flex:none}
 .tile.watering{min-height:0}.tile.watering .card-body{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:12px;max-width:none}.tile.watering .card-body>*{max-width:none}
 .hvac-modes{margin-top:10px;gap:6px}.hvac-modes .preset{padding:6px 10px;font-size:12px;min-height:34px}.hvac-modes .preset:disabled[aria-pressed=true]{opacity:1}
@@ -2785,7 +2788,7 @@ const EN = {
   'Pokoje i piętra':'Rooms and floors','Pokaż obecność w pokojach':'Show room presence','Pokaż sceny na stronach pokoi':'Show scenes on room pages','Ruch kamery':'Move the camera','Pozycja startowa':'Home position','Przybliż':'Zoom in','Oddal':'Zoom out','Tylko obecność':'Presence only',
   'Podlewanie':'Watering','Sekcja {n}':'Zone {n}','Program {n}':'Program {n}','Nie podlewa':'Not watering','Czujnik deszczu':'Rain sensor','Pada':'Raining','Sucho':'Dry','Następne podlewanie':'Next watering','Czas podlewania':'Watering time','Krócej':'Shorter','Dłużej':'Longer','Wstrzymaj podlewanie':'Pause watering','Zatrzymaj podlewanie':'Stop watering','Podlewa od {t}':'Watering since {t}','Sekcje':'Zones','Programy':'Programs','Sekcje i programy':'Zones and programs','Stuknij, aby zmienić nazwę albo ukryć, np. Trawnik zamiast Sekcja 1.':'Tap to rename or hide, for example Lawn instead of Zone 1.','Sterownik podlewania nie przyjął polecenia.':'The watering controller rejected the command.','Samowystarczalność dziś':'Self-sufficiency today','Z własnych źródeł':'From own sources','Nadchodzące dni':'Coming days','Nadchodzące dni pod miesiącem':'Coming days below the month','Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.':'A list of events in the coming days below the month view, for example a week ahead.',
   'Zaznacz kilka':'Select several','Zaznaczone: {n}':'Selected: {n}','Cała sekcja':'Whole section','Zakończ zaznaczanie':'Stop selecting','Zaznacz kafelek: {n}':'Mark tile: {n}','Stuknij kafelki do ukrycia.':'Tap the tiles to hide.',
-  'Podlewanie ogrodu':'Garden watering','Sekcje, nazwy i czas':'Zones, names and time','Zostało {t}':'{t} left','Czas pozostałych sekcji':'Time for the other zones','Wspólny czas':'Shared time','Różne zraszacze dają różną ilość wody, więc każda sekcja może mieć własny czas. Puste pole: wspólny czas.':'Different sprinklers give different amounts of water, so every zone can have its own time. Empty field: the shared time.','Wpisz od 1 do {n} minut.':'Enter 1 to {n} minutes.','Dodaj podlewanie':'Add watering','Bez czasu':'No timer','Znalezione samo':'Found automatically','Znalezione samo, z Twoimi zmianami':'Found automatically, with your changes','Dodane ręcznie':'Added by you','Przywróć automatyczny wybór':'Restore automatic selection','Stuknij nazwę, aby ją zmienić albo ukryć sekcję.':'Tap a name to change it or to hide the zone.','Wybierz sekcje: zawory albo przełączniki, które puszczają wodę.':'Choose the zones: valves or switches that turn on the water.','Wybierz pokój, w którym ma być kafelek.':'Choose the room for the tile.','Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.':'“Turn on” has no timer: the water runs until you stop it.','Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.':'Zones, programs and the rain sensor on one tile in a room. Aura finds {list} by itself. Add other valves and switches by hand.',
+  'Podlewanie ogrodu':'Garden watering','Podlewa':'Watering','Czeka':'Waiting','Zaznacz sekcje':'Tick the zones','sekcja':'zone','sekcje':'zones','sekcji':'zones','Następna sekcja za chwilę':'The next zone starts in a moment','Ustawienia podlewania':'Watering settings','Nazwy i kolejność':'Names and order','Pokój, czujniki i wybór sekcji':'Room, sensors and choice of zones','Ukryj kafelek':'Hide tile','Pokaż kafelek':'Show tile','Kafelek jest ukryty w pokoju':'The tile is hidden in the room','Pierwszy raz kilka sekcji naraz musi uruchomić administrator.':'The first start of several zones must be done by an administrator.','Nie udało się przygotować kolejki w Home Assistancie. Uruchom sekcje pojedynczo.':'The queue could not be prepared in Home Assistant. Start the zones one by one.','Zostało {t}':'{t} left','Wpisz od 1 do {n} minut.':'Enter 1 to {n} minutes.','Dodaj podlewanie':'Add watering','Bez czasu':'No timer','Znalezione samo':'Found automatically','Znalezione samo, z Twoimi zmianami':'Found automatically, with your changes','Dodane ręcznie':'Added by you','Przywróć automatyczny wybór':'Restore automatic selection','Stuknij nazwę, aby ją zmienić albo ukryć sekcję.':'Tap a name to change it or to hide the zone.','Wybierz sekcje: zawory albo przełączniki, które puszczają wodę.':'Choose the zones: valves or switches that turn on the water.','Wybierz pokój, w którym ma być kafelek.':'Choose the room for the tile.','Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.':'“Turn on” has no timer: the water runs until you stop it.','Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.':'Zones, programs and the rain sensor on one tile in a room. Aura finds {list} by itself. Add other valves and switches by hand.',
   'Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.':'A boiler burns gas, oil or wood. The hot water tank belongs to the heat pump.','Wskaźnik na kafelku pokoju':'Room tile indicator','Co widać na kafelku':'Shown on the tile','Dostosuj kafelek':'Customise tile','Przyciski i wybór programu':'Buttons and programme choice','Stuknij, aby ukryć albo pokazać. Pełna lista zostaje w „Szczegóły”.':'Tap to hide or show. The full list stays under “Details”.','Podgrzewacz wody nie przyjął zmiany.':'The water heater rejected the change.','W tej grupie':'In this group','Przyciski wszystkich rolet':'Buttons for all blinds',
   'Grupy rolet':'Blind groups','Utwórz grupę rolet':'Create a blind group','Edytuj grupę rolet':'Edit the blind group','Rolety w grupie':'Blinds in the group','Pokaż kafelek grupy':'Show the group tile','To zwykła grupa w Home Assistant. Działa też w automatyzacjach i głosem.':'This is a normal Home Assistant group. It also works in automations and by voice.','Wpisz nazwę.':'Enter a name.','Wybierz co najmniej 2 rolety.':'Choose at least 2 blinds.','Tę grupę zmienisz tylko w Home Assistant.':'You can change this group only in Home Assistant.',
   'Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.':'Set the room order and hide rooms or whole floors you don’t need. Saved to your HA account.',
@@ -3216,6 +3219,20 @@ const WATERING = {
   irrigation_unlimited:{service:'manual_run',field:'time',unit:'clock',stop:'cancel'},
 };
 const WATER_MAX = 180, waterMinutes = n => Number.isInteger(n) && n >= 1 && n <= WATER_MAX;
+// the queue of zones in Home Assistant. A controller that was busy is asked again; a zone that did not start is skipped
+const WATER_GAP = 5;
+const waterQueueScript = alias => {
+  const on = "{{ not step.sure or states(step.zone) in ['on','open','opening'] }}";
+  return {alias,description:'Created by Aura Domu. Waters the chosen zones one after another.',icon:'mdi:sprinkler-variant',mode:'single',
+    fields:{steps:{name:'Steps',description:'Zones, minutes and actions sent by Aura Domu',required:true,selector:{object:{}}}},
+    sequence:[{repeat:{for_each:'{{ steps }}',sequence:[
+      {variables:{step:'{{ repeat.item }}'}},
+      {repeat:{sequence:[
+        {if:'{{ repeat.index > 1 }}',then:[{delay:{seconds:10}}]},
+        {repeat:{for_each:'{{ step.calls }}',sequence:[{action:'{{ repeat.item.action }}',data:'{{ repeat.item.data }}',continue_on_error:true}]}}],
+      until:`{{ repeat.index >= 4 or not step.sure or states(step.zone) in ['on','open','opening'] }}`}},
+      {if:on,then:[{delay:{seconds:`{{ step.minutes * 60 + ${WATER_GAP} }}`}}]}]}}]};
+};
 const waterOn = row => ['on','open','opening'].includes(row?.state);
 // what an entity of a watering integration is: a zone, a program, or '' (a setting, e.g. "zone enabled" or "automatic watering")
 const waterKind = (row,e,byId) => {
@@ -8378,6 +8395,8 @@ class AuraDomu extends HTMLElement {
     });
     // typing hides the message under the form; the form itself is not redrawn
     this.root.addEventListener('input', ev => { if (ev.target.closest?.('.cal-form')) { const err = this.$('.special-error'); if (err) err.hidden = true; } });
+    this.root.addEventListener('focusout', ev => { if (ev.target.matches?.('.water-row [data-garden-time]')) this.queue(); });
+    this.root.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.matches?.('.water-row [data-garden-time]')) ev.target.blur(); });
     this.root.addEventListener('change', ev => {
       if (ev.target.closest?.('.cal-form')) { if (this.editing?.type === 'calevent' && ['d0','t0'].includes(ev.target.name)) this.calStartMoved(this.editing); return; }
       if (ev.target.matches('.bins-time')) { this.saveBinsTime(ev.target.value,900); return; }
@@ -8554,6 +8573,8 @@ class AuraDomu extends HTMLElement {
     // a pressed button is not replaced (e.g. a cover reporting its position many times a second while it moves);
     // the new content is drawn right after release. Safety limit: a press held longer than 10 s no longer blocks
     if (this.holdsPress(container)) { this.heldBack = true; return; }
+    // nor is the time of a zone while it is being typed; leaving the field draws the page
+    if (focus?.matches?.('.water-row [data-garden-time]') && container.contains(focus)) return;
     const inside = focus && container.contains(focus), key = inside && focus.dataset.id;
     const act = inside && !key && focus.dataset.act, val = act && focus.dataset.val;
     // the hourly forecast scrolls sideways and takes the focus itself, without data-id or data-act (#442)
@@ -16558,6 +16579,8 @@ class AuraDomu extends HTMLElement {
   wateringStops(spec) {
     const out = new Map(), add = (key,c) => { if (c && !out.has(key)) out.set(key,c); }, R = this._hass?.entities || {}, D = this._hass?.devices || {};
     const rows = ids => ids.map(id=>this.row(id)).filter(Boolean);
+    // the queue first, or it would open the next zone
+    if (this.wateringQueued(spec)) add('queue',['script','turn_off',{entity_id:`script.${this.wateringScript(spec)}`}]);
     for (const r of rows(spec.programs)) { const p = this.wateringProgram(spec,r); if (p.on) add(JSON.stringify(p.stop),p.stop); }
     for (const r of rows(spec.zones).filter(waterOn)) {
       const e = R[r.id], all = spec.link?.[r.id]?.all, c = all && this._hass?.services?.opensprinkler?.stop ? ['opensprinkler','stop',{entity_id:all}] : this.wateringHow(spec,r).stop;
@@ -16577,21 +16600,69 @@ class AuraDomu extends HTMLElement {
   }
   // sprinklers give different amounts of water: a zone can have its own time, saved on the account
   wateringOwn(spec,id) { const n = this.uiPrefs().watering?.[spec.key]?.times?.[id]; return waterMinutes(n) ? n : 0; }
-  setWateringMinutes(spec,min) {
-    const k = spec.main || spec.key;
-    this.wateringMinutes(spec); this.waterMin.set(k,min);
-    try { localStorage.setItem(`aura-domu:watering:${k}`,String(min)); } catch {}
+  wateringTime(spec,id) { return this.wateringOwn(spec,id) || this.wateringMinutes(spec); }
+  // the zones ticked on the tile; remembered on this device
+  wateringTicks() {
+    if (!this.waterTicks) { let v = null; try { v = JSON.parse(localStorage.getItem('aura-domu:watering-ticks')); } catch {} this.waterTicks = new Set(Array.isArray(v) ? v.filter(id=>typeof id === 'string') : []); }
+    return this.waterTicks;
+  }
+  wateringTick(id) {
+    const all = this.wateringTicks();
+    if (!all.delete(id)) all.add(id);
+    try { localStorage.setItem('aura-domu:watering-ticks',JSON.stringify([...all])); } catch {}
     this.queue();
   }
+  // zones that take a time and can be started now, in the order of the tile
+  wateringReady(spec) { return spec.zones.map(id=>this.row(id)).filter(r=>r && !r.hidden && available(r) && !this.readOnly(r.id) && this.wateringHow(spec,r).timed); }
+  // several zones one after another: Home Assistant does it with a script, so it goes on when Aura is closed
+  wateringScript(spec) { return `aura_domu_watering_${spec.key.toLowerCase().replace(/[^a-z0-9]+/g,'_')}`; }
+  wateringQueued(spec) { return this._hass?.states?.[`script.${this.wateringScript(spec)}`]?.state === 'on'; }
+  // zones of the queue started on this device that still wait
+  wateringWaiting(spec) {
+    const list = this.wateringQueued(spec) ? this.wateringRuns()[`queue:${spec.key}`]?.zones : null, now = Date.now();
+    return Array.isArray(list) ? list.filter(id=>this.wateringRuns()[id]?.at > now && !waterOn(this.row(id))) : [];
+  }
+  async wateringScriptReady(spec) {
+    const id = this.wateringScript(spec), eid = `script.${id}`, there = () => available(this._hass?.states?.[eid]);
+    if (there()) return eid;
+    if (!this._hass?.user?.is_admin) { this.toast(T('Pierwszy raz kilka sekcji naraz musi uruchomić administrator.')); return ''; }
+    try {
+      await this._hass.callApi('POST',`config/script/config/${id}`,waterQueueScript(`Aura: ${spec.name || this._hass.devices?.[spec.key.slice(2)]?.name || 'watering'}`));
+      for (let i = 0; i < 40 && !there(); i++) await new Promise(done=>setTimeout(done,250));
+    } catch {}
+    if (there()) return eid;
+    this.toast(T('Nie udało się przygotować kolejki w Home Assistancie. Uruchom sekcje pojedynczo.'));
+    return '';
+  }
+  async wateringStart(spec,key,send) {
+    const ticks = this.wateringTicks(), zones = this.wateringReady(spec).filter(r=>ticks.has(r.id)), ask = zones.find(r=>this.needsConfirm(r.id));
+    if (!zones.length || this.wateringQueued(spec) || spec.zones.some(id=>waterOn(this.row(id)))) return;
+    if (ask && !this.confirmTap(ask.id)) { this.queue(); return; }
+    const steps = zones.map(r=>({zone:r.id,minutes:this.wateringTime(spec,r.id),sure:WATERING[this._hass.entities?.[r.id]?.platform]?.one === true,calls:this.wateringHow(spec,r).start(this.wateringTime(spec,r.id)).map(([domain,service,data])=>({action:`${domain}.${service}`,data}))}));
+    if (zones.length === 1) {
+      if (await send('zone',this.wateringHow(spec,zones[0]).start(steps[0].minutes))) { this.wateringRemember(zones[0].id,steps[0].minutes); this.queue(); }
+      return;
+    }
+    const wait = `${key}:queue`;
+    this.pending.add(wait); this.queue();
+    let eid = '';
+    try { eid = await this.wateringScriptReady(spec); } finally { this.pending.delete(wait); this.queue(); }
+    if (!eid || !await send('zone',[['script','turn_on',{entity_id:eid,variables:{steps}}]])) return;
+    let at = Date.now(), total = 0;
+    for (const x of steps) { this.wateringRemember(x.zone,x.minutes,at); at += x.minutes * 60000 + WATER_GAP * 1000; total += x.minutes + 1; }
+    this.wateringRemember(`queue:${spec.key}`,total,Date.now(),{zones:steps.map(x=>x.zone)});
+    this.queue();
+  }
+  wateringForget(spec) { for (const id of [...spec.zones,`queue:${spec.key}`]) this.wateringRemember(id,0); }
   // what Aura started on this device: {zone: {at, min}}. Most controllers tell Home Assistant only that a zone is on
   wateringRuns() {
     if (!this.waterRuns) { let v = null; try { v = JSON.parse(localStorage.getItem('aura-domu:watering-runs')); } catch {} this.waterRuns = isObj(v) ? v : {}; }
     return this.waterRuns;
   }
-  wateringRemember(id,min) {
+  wateringRemember(id,min,at = Date.now(),more = {}) {
     const all = this.wateringRuns(), now = Date.now();
     for (const [k,v] of Object.entries(all)) if (k === id || !(now < v?.at + v?.min * 60000)) delete all[k];
-    if (min) all[id] = {at:now,min};
+    if (min) all[id] = {at,min,...more};
     try { localStorage.setItem('aura-domu:watering-runs',JSON.stringify(all)); } catch {}
   }
   // when a running zone stops: {end, total} in ms, or null when nobody knows
@@ -16615,7 +16686,7 @@ class AuraDomu extends HTMLElement {
       const left = Number(node.dataset.waterEnd) - now, since = Number(node.dataset.waterSince), going = Math.floor((now - since) / 60000), sec = Math.ceil(left / 1000), h = Math.floor(sec / 3600), two = n => String(n).padStart(2,'0');
       const clock = left > 0 ? `${h ? `${h}:${two(Math.floor(sec / 60) % 60)}` : Math.floor(sec / 60)}:${two(sec % 60)}` : '';
       const from = T('Podlewa od {t}',{t:this.time(since)});
-      const text = 'waterShort' in node.dataset ? [T('Zatrzymaj'),clock].filter(Boolean).join(' · ') : clock ? T('Zostało {t}',{t:clock}) : going > 0 ? `${from} · ${T('{n} min',{n:going})}` : from;
+      const text = 'waterShort' in node.dataset ? [T(node.dataset.waterShort || 'Zatrzymaj'),clock].filter(Boolean).join(' · ') : clock ? T('Zostało {t}',{t:clock}) : going > 0 ? `${from} · ${T('{n} min',{n:going})}` : from;
       setText(node,text);
       const bar = node.nextElementSibling;
       if (bar?.matches?.('.water-bar')) { bar.hidden = !clock; bar.firstElementChild.style.width = `${Math.max(0,Math.min(100,100 - left / Number(node.dataset.waterTotal) * 100)).toFixed(1)}%`; }
@@ -16646,31 +16717,41 @@ class AuraDomu extends HTMLElement {
     if (!spec) return '';
     const main = this.row(spec.main), zones = spec.zones.map(id=>this.row(id)).filter(r=>r && !r.hidden), programs = spec.programs.map(id=>this.row(id)).filter(r=>r && !r.hidden);
     const key = `watering:${spec.entity}`, busy = [...this.pending].some(k=>String(k).startsWith(key)), run = spec.zones.map(id=>this.row(id)).filter(waterOn), playing = programs.filter(r=>this.wateringProgram(spec,r).on), live = !zones.length || zones.some(available);
-    const how = new Map(zones.map(r=>[r.id,this.wateringHow(spec,r)])), timed = zones.some(r=>how.get(r.id).timed && !this.readOnly(r.id)), free = zones.some(r=>!how.get(r.id).timed && !this.readOnly(r.id)), min = this.wateringMinutes(spec), rain = this.row(spec.rain), wet = Boolean(rain) && rain.state === 'on', e = escapeHTML(spec.entity);
+    const how = new Map(zones.map(r=>[r.id,this.wateringHow(spec,r)])), timed = zones.filter(r=>how.get(r.id).timed), others = zones.filter(r=>!timed.includes(r)), queued = this.wateringQueued(spec), waiting = this.wateringWaiting(spec), free = zones.some(r=>!how.get(r.id).timed && !this.readOnly(r.id)), rain = this.row(spec.rain), wet = Boolean(rain) && rain.state === 'on', e = escapeHTML(spec.entity);
     { const t = this.targets.get(spec.delay); if (t && (String(t.value) === String(Number(this.row(spec.delay)?.state)) || Date.now() - t.at > 8000)) this.targets.delete(spec.delay); }
     const delay = this.row(spec.delay), days = delay && available(delay) ? Number(this.targets.get(spec.delay)?.value ?? delay.state) : NaN, next = this.wateringNext(spec);
     const since = run.length ? Math.min(...run.map(r=>Date.parse(this._hass?.states?.[r.id]?.last_changed) || Date.now())) : 0;
-    const ends = new Map(run.map(r=>[r.id,this.wateringEnd(spec,r)])), clockOf = (r,end,short) => `data-water-since="${Date.parse(this._hass?.states?.[r.id]?.last_changed) || Date.now()}"${end ? ` data-water-end="${Math.round(end.end)}" data-water-total="${Math.round(end.total)}"` : ''}${short ? ' data-water-short' : ''}`;
-    const big = !live ? T('Brak odczytu') : run.length ? andList(run.map(r=>this.wateringName(r,'zone'))) : playing.length ? andList(playing.map(r=>this.wateringName(r,'program'))) : T('Nie podlewa');
+    const ends = new Map(run.map(r=>[r.id,this.wateringEnd(spec,r)])), clockOf = (r,end,short) => `data-water-since="${Date.parse(this._hass?.states?.[r.id]?.last_changed) || Date.now()}"${end ? ` data-water-end="${Math.round(end.end)}" data-water-total="${Math.round(end.total)}"` : ''}${short ? ` data-water-short="${escapeHTML(short === true ? '' : short)}"` : ''}`;
+    const big = !live ? T('Brak odczytu') : run.length ? andList(run.map(r=>this.wateringName(r,'zone'))) : playing.length ? andList(playing.map(r=>this.wateringName(r,'program'))) : queued ? T('Następna sekcja za chwilę') : T('Nie podlewa');
     const nd = next ? this.dayDiff(next.day) : 0, day = !next ? '' : nd === 0 ? T('dziś') : nd === 1 ? T('jutro') : this.binDate(next.day,{weekday:'short',day:'numeric',month:'short'});
     const rows = [rain && [T('Czujnik deszczu'),!available(rain) ? T('Brak odczytu') : T(wet ? 'Pada' : 'Sucho')],
       next && [T('Następne podlewanie'),[`${day} ${next.clock}`,next.name].filter(Boolean).join(' · ')]].filter(Boolean)
       .map(([k,v])=>`<div><span>${escapeHTML(k)}</span><b>${escapeHTML(cap(v))}</b></div>`).join('');
     const step = (act,label,value,down,up,names) => `<div class="water-step"><span>${escapeHTML(label)}</span><button class="round" data-act="${act}" data-id="${e}" data-step="-1" aria-label="${escapeHTML(names[0])}" ${down ? '' : 'disabled'}>−</button><b aria-live="polite">${escapeHTML(value)}</b><button class="round" data-act="${act}" data-id="${e}" data-step="1" aria-label="${escapeHTML(names[1])}" ${up ? '' : 'disabled'}>+</button></div>`;
     const mins = n => T('{n} min',{n});
-    const set = zones.filter(r=>how.get(r.id).timed && !this.readOnly(r.id)), own = set.filter(r=>this.wateringOwn(spec,r.id)).length;
-    const time = timed && own < set.length ? step('watering-min',T(own ? 'Czas pozostałych sekcji' : 'Czas podlewania'),mins(min),min > 1,min < WATER_MAX,[T('Krócej'),T('Dłużej')]) : '';
     const max = Number(delay?.attrs.max ?? 14), lock = !delay || this.readOnly(delay.id);
     const wait = Number.isFinite(days) ? step('watering-delay',T('Wstrzymaj podlewanie'),days > 0 ? plN(days,'dzień','dni','dni') : T('nie'),!lock && days > 0,!lock && days < max,[T('Krócej'),T('Dłużej')]) : '';
     const arm = id => this.needsConfirm(id) ? this.confirmAttrs(id) : '';
-    const zoneBtn = r => { const on = waterOn(r), h = how.get(r.id), off = !available(r) || this.readOnly(r.id) || busy || !h.stop; return `<button class="water-zone" data-act="watering-zone" data-id="${escapeHTML(r.id)}" aria-pressed="${on}"${on ? '' : arm(r.id)} ${off ? 'disabled' : ''}>${icon(on ? 'pause' : 'water')}<span><b>${escapeHTML(this.wateringName(r,'zone'))}</b><small${on ? ` ${clockOf(r,ends.get(r.id),true)}` : ''}>${escapeHTML(!available(r) ? T('Brak odczytu') : on ? T('Zatrzymaj') : h.timed ? mins(this.wateringOwn(spec,r.id) || min) : T('Włącz'))}</small></span></button>`; };
+    const zoneBtn = r => { const on = waterOn(r), h = how.get(r.id), off = !available(r) || this.readOnly(r.id) || busy || !h.stop; return `<button class="water-zone" data-act="watering-zone" data-id="${escapeHTML(r.id)}" aria-pressed="${on}"${on ? '' : arm(r.id)} ${off ? 'disabled' : ''}>${icon(on ? 'pause' : 'water')}<span><b>${escapeHTML(this.wateringName(r,'zone'))}</b><small${on ? ` ${clockOf(r,ends.get(r.id),true)}` : ''}>${escapeHTML(!available(r) ? T('Brak odczytu') : on ? T('Zatrzymaj') : T('Włącz'))}</small></span></button>`; };
     const progBtn = r => { const p = this.wateringProgram(spec,r), press = p.on ? p.stop : p.start; return `<button class="mini" data-act="watering-program" data-id="${escapeHTML(r.id)}"${p.stop ? ` aria-pressed="${p.on}"` : ''}${p.on ? '' : arm(r.id)} ${r.state === 'unavailable' || this.readOnly(r.id) || busy || !press ? 'disabled' : ''}>${icon(p.on ? 'pause' : 'play')}${escapeHTML(this.wateringName(r,'program'))}</button>`; };
-    const going = [...run,...playing], stop = going.length && !this.readOnly(going[0].id) ? `<button class="mini water-stop" data-act="watering-stop" data-id="${e}" ${busy ? 'disabled' : ''}>${icon('power')}${escapeHTML(T('Zatrzymaj podlewanie'))}</button>` : '';
-    return `<article class="tile watering${going.length ? ' active' : ''}" data-entity="${e}"><span class="label">${icon('water')}${escapeHTML(main?.alias ? this.displayText(main.alias) : spec.name ? this.displayText(spec.name) : T('Podlewanie'))}</span><div class="card-body">
-      <span class="big-value">${escapeHTML(big)}</span>${run.length ? `<small class="water-left" ${run.length === 1 ? clockOf(run[0],ends.get(run[0].id)) : ''}>${escapeHTML(T('Podlewa od {t}',{t:this.time(since)}))}</small>${run.length === 1 && ends.get(run[0].id) ? '<span class="water-bar" aria-hidden="true"><i></i></span>' : ''}` : ''}${stop ? `<div class="device-actions">${stop}</div>` : ''}
-      ${rows ? `<div class="device-rows">${rows}</div>` : ''}${time}${zones.length ? `<div class="water-zones" role="group" aria-label="${escapeHTML(T('Sekcje'))}">${zones.map(zoneBtn).join('')}</div>` : ''}${free ? `<p class="note-line">${escapeHTML(T('Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.'))}</p>` : ''}
+    const going = [...run,...playing], active = queued || going.length > 0, ready = new Set(this.wateringReady(spec).map(r=>r.id)), ticks = this.wateringTicks(), chosen = timed.filter(r=>ready.has(r.id) && ticks.has(r.id)), total = chosen.reduce((sum,r)=>sum + this.wateringTime(spec,r.id),0);
+    const stop = active && !this.readOnly(going[0]?.id || spec.entity) ? `<button class="mini water-stop" data-act="watering-stop" data-id="${e}" ${busy ? 'disabled' : ''}>${icon('power')}${escapeHTML(T('Zatrzymaj podlewanie'))}</button>` : '';
+    // one row for each zone: tick, name and minutes. While the water runs the row says what the zone does
+    const zoneRow = r => {
+      const id = escapeHTML(r.id), name = escapeHTML(this.wateringName(r,'zone')), min = this.wateringTime(spec,r.id), on = waterOn(r), off = !ready.has(r.id) || busy || active, tick = ticks.has(r.id) && ready.has(r.id);
+      const way = (dir,label,mark) => `<button class="round" data-act="watering-min" data-id="${id}" data-step="${dir}" aria-label="${name}: ${escapeHTML(T(label))}" ${off || !waterMinutes(min + dir) ? 'disabled' : ''}>${mark}</button>`;
+      const side = on ? `<small ${clockOf(r,ends.get(r.id),'Podlewa')}>${escapeHTML(T('Podlewa'))}</small>` : !available(r) ? `<small>${escapeHTML(T('Brak odczytu'))}</small>` : active ? `<small>${escapeHTML(waiting.includes(r.id) ? `${T('Czeka')} · ${mins(min)}` : mins(min))}</small>`
+        : `${way(-1,'Krócej','−')}${this.gardenTimeField({key:spec.key,spec},r.id,this.wateringName(r,'zone'))}${way(1,'Dłużej','+')}`;
+      return `<div class="water-row${on ? ' on' : ''}"><button class="water-tick" role="checkbox" aria-checked="${tick}" data-act="watering-tick" data-id="${id}" ${off ? 'disabled' : ''}><i aria-hidden="true">${icon(on ? 'water' : 'check')}</i><b>${name}</b></button>${side}</div>`;
+    };
+    const ask = chosen.find(r=>this.needsConfirm(r.id));
+    const start = !timed.length || active ? '' : `<button class="mini water-start" data-act="watering-start" data-id="${e}"${ask ? arm(ask.id) : ''} ${busy || !chosen.length ? 'disabled' : ''}>${icon('play')}${escapeHTML(chosen.length ? `${T('Start')} · ${plN(chosen.length,'sekcja','sekcje','sekcji')} · ${mins(total)}` : T('Zaznacz sekcje'))}</button>`;
+    const list = timed.length ? `<div class="water-list" role="group" aria-label="${escapeHTML(T('Sekcje'))}">${timed.map(zoneRow).join('')}</div>` : '';
+    return `<article class="tile watering${active ? ' active' : ''}" data-entity="${e}"><span class="label">${icon('water')}${escapeHTML(main?.alias ? this.displayText(main.alias) : spec.name ? this.displayText(spec.name) : T('Podlewanie'))}</span><div class="card-body">
+      <span class="big-value">${escapeHTML(big)}</span>${run.length ? `<small class="water-left" ${run.length === 1 ? clockOf(run[0],ends.get(run[0].id)) : ''}>${escapeHTML(T('Podlewa od {t}',{t:this.time(since)}))}</small>${run.length === 1 && ends.get(run[0].id) ? '<span class="water-bar" aria-hidden="true"><i></i></span>' : ''}` : ''}${list}${start || stop ? `<div class="device-actions water-go">${start}${stop}</div>` : ''}
+      ${rows ? `<div class="device-rows">${rows}</div>` : ''}${others.length ? `<div class="water-zones" role="group" aria-label="${escapeHTML(T('Sekcje'))}">${others.map(zoneBtn).join('')}</div>` : ''}${free ? `<p class="note-line">${escapeHTML(T('Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.'))}</p>` : ''}
       ${programs.length ? `<div class="device-actions" role="group" aria-label="${escapeHTML(T('Programy'))}">${programs.map(progBtn).join('')}</div>` : ''}${wait}
-      <div class="device-actions"><button class="mini" data-act="garden-open" data-val="${escapeHTML(spec.key)}">${icon('settings')}${escapeHTML(T('Sekcje, nazwy i czas'))}</button></div></div></article>`;
+      <div class="device-actions"><button class="mini" data-act="garden-open" data-val="${escapeHTML(spec.key)}">${icon('settings')}${escapeHTML(T('Ustawienia podlewania'))}</button></div></div></article>`;
   }
   // names of the zones and programs: each opens its own window
   wateringEditor(row) {
@@ -16683,20 +16764,22 @@ class AuraDomu extends HTMLElement {
     const spec = this.wateringOf(id), row = this.row(id);
     if (!spec || !row) return;
     const key = `watering:${spec.entity}`, bad = 'Sterownik podlewania nie przyjął polecenia.';
+    if (act === 'watering-tick') { if (!this.readOnly(id)) this.wateringTick(id); return; }
     if (act === 'watering-min') {
-      const min = this.wateringMinutes(spec) + step;
-      if (waterMinutes(min)) this.setWateringMinutes(spec,min);
+      const min = this.wateringTime(spec,id) + step;
+      if (waterMinutes(min)) this.editGarden(spec.key,o=>{ o.times = {...o.times,[id]:min}; });
       return;
     }
     if (act === 'watering-delay') { this.wateringDelay(spec,step); return; }
     if ([...this.pending].some(k=>String(k).startsWith(key))) return;
     const send = async (name,calls,every) => { let ok = calls.length > 0; for (const [i,c] of calls.entries()) if (!await this.call(`${key}:${name}${i || ''}`,...c,bad)) { ok = false; if (!every) return false; } return ok; };
-    if (act === 'watering-stop') { if (await send('stop',this.wateringStops(spec),true)) for (const z of spec.zones) this.wateringRemember(z,0); return; }
+    if (act === 'watering-stop') { if (await send('stop',this.wateringStops(spec),true)) this.wateringForget(spec); return; }
+    if (act === 'watering-start') { await this.wateringStart(spec,key,send); return; }
     const program = act === 'watering-program' ? this.wateringProgram(spec,row) : null, how = program ? null : this.wateringHow(spec,row);
     if (this.readOnly(id) || (program ? row.state === 'unavailable' : !available(row))) return;
     if (program ? program.on : waterOn(row)) { const c = (program || how).stop; if (c && await send('stop',[c]) && !program) this.wateringRemember(id,0); return; }
     if (this.needsConfirm(id) && !this.confirmTap(id)) { this.queue(); return; }
-    const min = this.wateringOwn(spec,id) || this.wateringMinutes(spec);
+    const min = this.wateringTime(spec,id);
     if (await send(program ? 'program' : 'zone',program ? [program.start].filter(Boolean) : how.start(min)) && !program && how.timed) { this.wateringRemember(id,min); this.queue(); }
   }
   // quick taps on − and + send one value
@@ -20358,33 +20441,21 @@ class AuraDomu extends HTMLElement {
     // a name from the window of the controller (0.42) would win over this one
     if (this.row(main)?.alias) this.setPrefs(q=>{ const own = {...q.entities[main]}; delete own.name; if (Object.keys(own).length) q.entities[main] = own; else delete q.entities[main]; });
     this.editGarden(key,u=>{ if (name && name !== (this.waterAuto?.get(key)?.name || T('Podlewanie'))) u.name = name; else delete u.name; }); }
-  // the minutes of one zone, or the shared ones of this device when `id` is empty. Without an own time the shared one shows grey
+  // the minutes of one zone, typed on the tile
   gardenTimeField(u,id,name) {
-    const shared = this.wateringMinutes(u.spec), own = id ? this.wateringOwn(u.spec,id) : shared;
-    return `<label class="garden-time"><input class="ed-input" type="text" inputmode="numeric" maxlength="3" autocomplete="off" data-garden-time="${escapeHTML(u.key)}" data-id="${escapeHTML(id)}" value="${own || ''}" placeholder="${shared}" aria-label="${escapeHTML(`${T(id ? 'Czas podlewania' : 'Wspólny czas')}${name ? `: ${name}` : ''}`)}"><span>${escapeHTML(T('{n} min',{n:''}).trim())}</span></label>`;
+    return `<label class="garden-time"><input class="ed-input" type="text" inputmode="numeric" maxlength="3" autocomplete="off" data-garden-time="${escapeHTML(u.key)}" data-id="${escapeHTML(id)}" value="${this.wateringTime(u.spec,id)}" aria-label="${escapeHTML(`${T('Czas podlewania')}: ${name}`)}"><span>${escapeHTML(T('{n} min',{n:''}).trim())}</span></label>`;
   }
   saveGardenTime(input) {
-    const u = this.gardenList().find(x=>x.key === input.dataset.gardenTime), id = input.dataset.id, text = input.value.trim(), n = /^\d{1,3}$/.test(text) ? Number(text) : NaN;
-    if (!u) return;
-    if (text ? !waterMinutes(n) : !id) {
-      input.value = id ? this.wateringOwn(u.spec,id) || '' : this.wateringMinutes(u.spec);
-      this.toast(T('Wpisz od 1 do {n} minut.',{n:WATER_MAX}));
-      return;
-    }
-    if (!id) {
-      this.setWateringMinutes(u.spec,n);
-      // the page waits while the field is in use, the grey numbers of the zones do not
-      for (const el of this.shadowRoot?.querySelectorAll?.('[data-garden-time]') || []) if (el.dataset.id && el.dataset.gardenTime === u.key) el.placeholder = String(n);
-      return;
-    }
-    if (n === this.wateringOwn(u.spec,id)) return;
-    this.editGarden(u.key,o=>{ const t = {...o.times}; if (text) t[id] = n; else delete t[id]; if (Object.keys(t).length) o.times = t; else delete o.times; });
+    const key = input.dataset.gardenTime, spec = this.waterDevs?.get(key), id = input.dataset.id, text = input.value.trim(), n = /^\d{1,3}$/.test(text) ? Number(text) : NaN;
+    if (!spec) return;
+    if (!waterMinutes(n)) { input.value = this.wateringTime(spec,id); this.toast(T('Wpisz od 1 do {n} minut.',{n:WATER_MAX})); return; }
+    if (n !== this.wateringTime(spec,id)) this.editGarden(key,o=>{ o.times = {...o.times,[id]:n}; });
   }
   gardenTile() {
     const list = this.gardenList(), opened = this.gardenOpen ||= new Set(), act = (name,key,text,more = '') => `<button class="mini" data-act="${name}" data-val="${key}"${more}>${escapeHTML(text)}</button>`;
     const placed = new Set(this.getModel().roomsCfg.flatMap(r=>listOf(r.devices)).filter(d=>d.type === 'irrigation').map(d=>this.row(d.entity)?.watering));
     const rows = list.map(u=>{
-      const key = escapeHTML(u.key), name = escapeHTML(u.name), open = opened.has(u.key), fixed = ['order','room',...Object.keys(WATER_ROLES)].some(r=>u.own[r] !== undefined), has = u.spec.zones.length || u.spec.programs.length;
+      const key = escapeHTML(u.key), name = escapeHTML(u.name), open = opened.has(u.key), more = opened.has(`more:${u.key}`), fixed = ['order','room',...Object.keys(WATER_ROLES)].some(r=>u.own[r] !== undefined), has = u.spec.zones.length || u.spec.programs.length;
       const pick = (role,label,many) => {
         const id = `garden|${u.key}|${role}`, n = many && (role === 'next' ? [...u.spec.next,u.spec.calendar].filter(Boolean) : u.spec[role]).length;
         return `<div class="ui-pref"><p>${escapeHTML(T(label))}</p>${many ? `<button class="mini" data-act="pick" data-pick="ui" data-id="${escapeHTML(id)}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T(label)}: ${n ? `${T('Wybrane')}: ${n}` : T('Dodaj')}`)}">${escapeHTML(n ? `${T('Wybrane')}: ${n}` : `+ ${T('Dodaj')}`)}</button>` : this.pickButton('ui','hrv-pick',id)}</div>`;
@@ -20392,17 +20463,17 @@ class AuraDomu extends HTMLElement {
       const items = (ids,kind) => ids.map(id=>this.row(id)).filter(Boolean).map((r,i,all)=>{
         const n = this.wateringName(r,kind), id = escapeHTML(r.id), move = (dir,label,mark,off) => `<button class="round" data-act="garden-move" data-val="${key}" data-id="${id}" data-dir="${dir}" aria-label="${escapeHTML(T(label,{n}))}" ${off ? 'disabled' : ''}>${mark}</button>`;
         const note = r.hidden ? T('Ukryte') : kind === 'zone' && !this.wateringHow(u.spec,r).timed ? T('Bez czasu') : '';
-        return `<div class="f1-row garden-row${r.hidden ? ' done' : ''}"><button class="garden-name" data-act="edit" data-id="${id}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T('Zmień nazwę')}: ${n}`)}"><b>${escapeHTML(n)}</b>${note ? `<small>${escapeHTML(note)}</small>` : ''}${icon('pen')}</button>${kind === 'zone' && !r.hidden && this.wateringHow(u.spec,r).timed ? this.gardenTimeField(u,r.id,n) : ''}${move(-1,'Przesuń wyżej: {n}','▲',i === 0)}${move(1,'Przesuń niżej: {n}','▼',i === all.length - 1)}</div>`;
+        return `<div class="f1-row garden-row${r.hidden ? ' done' : ''}"><button class="garden-name" data-act="edit" data-id="${id}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T('Zmień nazwę')}: ${n}`)}"><b>${escapeHTML(n)}</b>${note ? `<small>${escapeHTML(note)}</small>` : ''}${icon('pen')}</button>${move(-1,'Przesuń wyżej: {n}','▲',i === 0)}${move(1,'Przesuń niżej: {n}','▼',i === all.length - 1)}</div>`;
       }).join('');
       const group = (ids,kind,label) => ids.length ? `<p class="note-line set-label">${escapeHTML(T(label))}</p>${items(ids,kind)}` : '';
       const body = !open || u.hidden ? '' : `<form class="own-path garden-name-form" data-val="${key}"><input class="ed-input" value="${name}" maxlength="40" autocomplete="off" aria-label="${escapeHTML(T('Nazwa'))}"><button type="submit" class="mini">${escapeHTML(T('Zapisz'))}</button></form>
-        <div class="cost-sensors">${pick('zones','Sekcje',true)}${pick('programs','Programy',true)}${pick('room','Pokój')}${pick('rain','Czujnik deszczu')}${pick('next','Następne podlewanie',true)}${pick('delay','Wstrzymaj podlewanie')}${u.spec.zones.some(id=>this.row(id) && this.wateringHow(u.spec,this.row(id)).timed) ? `<div class="ui-pref"><p>${escapeHTML(T('Wspólny czas'))}</p>${this.gardenTimeField(u,'','')}</div>` : ''}</div>
-        ${group(u.spec.zones,'zone','Sekcje')}${group(u.spec.programs,'program','Programy')}${has ? `<p class="note-line">${escapeHTML(T('Stuknij nazwę, aby ją zmienić albo ukryć sekcję.'))}${u.spec.zones.some(id=>this.row(id) && this.wateringHow(u.spec,this.row(id)).timed) ? ` ${escapeHTML(T('Różne zraszacze dają różną ilość wody, więc każda sekcja może mieć własny czas. Puste pole: wspólny czas.'))}` : ''}</p>` : ''}
+        ${group(u.spec.zones,'zone','Sekcje')}${group(u.spec.programs,'program','Programy')}${has ? `<p class="note-line">${escapeHTML(T('Stuknij nazwę, aby ją zmienić albo ukryć sekcję.'))}</p>` : ''}
+        ${!has ? '' : act('garden-more',key,T('Pokój, czujniki i wybór sekcji'),` aria-expanded="${more}"`)}${has && !more ? '' : `<div class="cost-sensors">${pick('zones','Sekcje',true)}${pick('programs','Programy',true)}${pick('room','Pokój')}${pick('rain','Czujnik deszczu')}${pick('next','Następne podlewanie',true)}${pick('delay','Wstrzymaj podlewanie')}</div>`}
         ${u.auto && fixed ? `<div class="device-actions">${act('garden-reset',key,T('Przywróć automatyczny wybór'))}</div>` : ''}`;
       const need = u.hidden ? '' : !has ? 'Wybierz sekcje: zawory albo przełączniki, które puszczają wodę.' : !placed.has(u.key) ? 'Wybierz pokój, w którym ma być kafelek.' : '';
-      return `<div class="srv-set hrv-set garden-set"><div class="f1-row${u.hidden ? ' done' : ''}">${icon('water')}<div><b>${name}</b><small>${escapeHTML(T(u.auto ? fixed ? 'Znalezione samo, z Twoimi zmianami' : 'Znalezione samo' : 'Dodane ręcznie'))}</small></div>
-        ${u.auto ? `<button class="toggle" data-act="garden-hide" data-val="${key}" aria-pressed="${!u.hidden}" aria-label="${escapeHTML(T(u.hidden ? 'Pokaż: {n}' : 'Ukryj: {n}',{n:u.name}))}">${icon('power')}</button>` : `<button class="round" data-act="garden-del" data-val="${key}" aria-label="${escapeHTML(T('Usuń: {n}',{n:u.name}))}">×</button>`}</div>
-        ${need ? `<p class="ed-need" role="status">${escapeHTML(T(need))}</p>` : ''}${u.hidden ? '' : act('garden-fold',key,T(open ? 'Zwiń' : 'Sekcje, nazwy i czas'),` aria-expanded="${open}"`) + body}</div>`;
+      return `<div class="srv-set hrv-set garden-set"><div class="f1-row${u.hidden ? ' done' : ''}">${icon('water')}<div><b>${name}</b><small>${escapeHTML(T(u.hidden ? 'Kafelek jest ukryty w pokoju' : u.auto ? fixed ? 'Znalezione samo, z Twoimi zmianami' : 'Znalezione samo' : 'Dodane ręcznie'))}</small></div>
+        ${u.auto ? `<button class="mini" data-act="garden-hide" data-val="${key}" aria-label="${escapeHTML(T(u.hidden ? 'Pokaż: {n}' : 'Ukryj: {n}',{n:u.name}))}">${escapeHTML(T(u.hidden ? 'Pokaż kafelek' : 'Ukryj kafelek'))}</button>` : `<button class="round" data-act="garden-del" data-val="${key}" aria-label="${escapeHTML(T('Usuń: {n}',{n:u.name}))}">×</button>`}</div>
+        ${need ? `<p class="ed-need" role="status">${escapeHTML(T(need))}</p>` : ''}${u.hidden ? '' : act('garden-fold',key,T(open ? 'Zwiń' : 'Nazwy i kolejność'),` aria-expanded="${open}"`) + body}</div>`;
     }).join('');
     return `<article class="tile wide-tile" id="garden-settings"><span class="label">${icon('water')}${escapeHTML(T('Podlewanie ogrodu'))}</span>${this.savedWhere(false,true)}<div class="card-body"><p class="note-line">${escapeHTML(T('Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.',{list:'Rain Bird, Hydrawise, Rachio, RainMachine, OpenSprinkler, B-hyve, Gardena, Irrigation Unlimited'}))}</p>
       ${rows}<div class="device-actions"><button class="mini" data-act="garden-add" ${this.gardenFreeKey() ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj podlewanie'))}</button></div></div></article>`;
@@ -20410,6 +20481,7 @@ class AuraDomu extends HTMLElement {
   gardenAction(act,button) {
     const key = button.dataset.val, opened = this.gardenOpen ||= new Set();
     if (act === 'garden-fold') { if (!opened.delete(key)) opened.add(key); this.queue(); }
+    else if (act === 'garden-more') { if (!opened.delete(`more:${key}`)) opened.add(`more:${key}`); this.queue(); }
     else if (act === 'garden-open') { opened.add(key); this.openSettingsAt('devices','#garden-settings'); }
     else if (act === 'garden-hide') this.editGarden(key,u=>{ if (u.hidden) delete u.hidden; else u.hidden = true; });
     else if (act === 'garden-del') { opened.delete(key); this.editGarden(key,()=>null); }
@@ -25261,6 +25333,8 @@ class AuraDomu extends HTMLElement {
         return;
       }
     }
+    // the minutes of a zone are typed here: a tap is not a tap on the device
+    if (ev.target.closest?.('.water-row .garden-time')) return;
     const button = ev.target.closest('button') || ev.target.closest('.tile-link[data-act="menu-link"]') || this.hitDuringEnter(ev);
     if (button?.dataset.confirm && button.dataset.id) {
       if (button.disabled) return;

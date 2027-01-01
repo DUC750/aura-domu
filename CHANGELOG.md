@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Garden watering, a simpler tile:** every zone is a row with a tick and its own minutes. Tick the zones, tap Start, and they run one after another. Home Assistant does the switching with a small script saved by Aura, so it goes on when Aura is closed. The first start of several zones must be done by an administrator.
+- **Garden watering settings:** names and order come first, the room and sensors are folded. The power icon is now a button that says Hide tile or Show tile.
+
 ## 0.44.0
 
 **New**
