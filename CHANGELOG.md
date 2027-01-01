@@ -15,7 +15,9 @@
 - **Watering in the right room:** the tile is now in the room of the zones. Before, it followed the controller, so a garden with only zones was not shown.
 - **Heat pump without a boiler:** when the thermostat chosen for the boiler is the heat pump itself, Aura shows the pump, not a boiler with a flame. Settings explain the difference.
 - **Heat pump next to a boiler:** without a sensor of its work, the tile says what to choose instead of “No reading”.
+- **Bottom menu:** the voice assistant window and short messages, for example “Saved”, now stand above the menu. Before, the menu covered them. While you customise, a message no longer covers Cancel and Done.
 - **Charts on a narrow phone:** a live chart of 24 hours shows two times below it again, not only one. The same goes for a chart of 1 hour with the 24-hour clock.
+- Thank you all for your suggestions, reports and fixes!
 
 ## 0.42.0
 

@@ -26032,6 +26032,9 @@ class AuraDomu extends HTMLElement {
   toast(message,ms = 3200) {
     const toast = this.$('.toast');
     toast.textContent = message;
+    // while customising, the message stands above the bar with Cancel and Done
+    const bar = this.$('#draft-slot')?.offsetHeight;
+    if (toast.style) toast.style.translate = bar ? `0 -${bar + 8}px` : '';
     toast.hidden = false;
     clearTimeout(this.toastTimer);
     this.toastTimer = setTimeout(()=>{toast.hidden = true;},ms);

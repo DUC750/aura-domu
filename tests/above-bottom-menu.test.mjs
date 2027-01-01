@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {cardWith} from './harness.mjs';
+import {makeHass} from './fixtures.mjs';
 
 // the bottom menu covers the lowest 76 px (10 px gap + 66 px) above the safe area and has a higher z-index than the voice window
 test('with the bottom menu the voice assistant window stands above the menu and never runs off the top', () => {
@@ -22,4 +24,15 @@ test('with the bottom menu a short message ("Saved", "Tap again…") stands abov
   assert.ok(bottom > 76, 'above the menu');
   // the top and side menu keep the old place
   assert.match(src, /^\.toast\{position:fixed;bottom:20px;/m);
+});
+
+test('while customising, a short message stands above the bar with Cancel and Done', () => {
+  const c = cardWith(makeHass({language:'en', entities:[]})), toast = {style:{}}, slot = {offsetHeight:132}, $ = c.$.bind(c);
+  c.$ = s => s === '.toast' ? toast : s === '#draft-slot' ? slot : $(s);
+  c.toast('Saved');
+  assert.equal(toast.style.translate,'0 -140px');
+  slot.offsetHeight = 0;
+  c.toast('Saved');
+  assert.equal(toast.style.translate,'');
+  clearTimeout(c.toastTimer);
 });
