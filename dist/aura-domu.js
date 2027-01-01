@@ -20526,7 +20526,7 @@ class AuraDomu extends HTMLElement {
     const e = this._hass?.entities?.[r.id], known = Object.hasOwn(WATERING,e?.platform || ''), dc = r.attrs.device_class || '', kind = known ? waterKind(r,e,this.getModel().byId) : '';
     // a setting of a watering controller ("zone enabled") looks like a switch but does not open the water
     if (role === 'zones') return known ? kind === 'zone' : r.domain === 'valve' ? dc !== 'gas' : ['switch','input_boolean'].includes(r.domain) && !e?.entity_category;
-    if (role === 'programs') return known ? kind === 'program' : ['script','button','input_button'].includes(r.domain) && !e?.entity_category;
+    if (role === 'programs') return known ? kind === 'program' : ['script','button','input_button','switch','input_boolean'].includes(r.domain) && !e?.entity_category;
     if (role === 'rain') return r.domain === 'binary_sensor' && ['','moisture'].includes(dc);
     if (role === 'next') return r.domain === 'calendar' || r.domain === 'sensor' && dc === 'timestamp';
     return ['number','input_number'].includes(r.domain) && /^(d|days?|dni)$/i.test(String(r.attrs.unit_of_measurement || '').trim());
@@ -20541,8 +20541,8 @@ class AuraDomu extends HTMLElement {
     const def = Object.hasOwn(WATER_ROLES,role) ? WATER_ROLES[role] : null;
     if (!def) return null;
     const now = role === 'next' ? [...u.spec.next,u.spec.calendar].filter(Boolean) : u.spec[role], chosen = new Set(def.many ? now : [now]), value = r => available(r) ? this.stateText(r) : T('Brak odczytu');
-    // a zone is on one tile only: what another added watering has is not offered
-    const taken = new Set(['zones','programs'].includes(role) ? list.filter(x=>x !== u && !x.auto).flatMap(x=>x.spec[role]) : []);
+    // a zone is on one tile only: what another added watering has is not offered, and a switch is a zone or a program, not both
+    const taken = new Set(['zones','programs'].includes(role) ? [...list.filter(x=>x !== u && !x.auto).flatMap(x=>x.spec[role]),...u.spec[role === 'zones' ? 'programs' : 'zones']] : []);
     const near = r => (r.domain === 'valve' || Object.hasOwn(WATERING,this._hass?.entities?.[r.id]?.platform || '') ? 2 : 0) + (/water|irrig|sprink|garden|lawn|valve|rain|podlew|zrasz|ogrod|trawnik|zawor|deszcz|bewass|garten|ventil|regen|arros|jardin|pluie|riego|lluvia|giardin|pioggia/.test(fold(`${r.id} ${r.name}`)) ? 1 : 0);
     const rows = this.getModel().rows.filter(r=>chosen.has(r.id) || !r.hidden && !taken.has(r.id) && this.gardenFits(r,role)).sort((a,b)=>chosen.has(b.id) - chosen.has(a.id) || near(b) - near(a) || collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,400);
     const names = this.pickerNames(rows), options = this.pickerList(rows,value,false).map(([v,label])=>[v,label,undefined,names.get(v)]), title = `${u.name}: ${T(def.label)}`;

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Garden watering:** a switch can be chosen as a program, for example Program A of a Holman controller. Before, only scripts and buttons were offered.
 - **Settings:** topics inside a section open and close with the same round effect as all other tiles.
 
 ## 0.45.0

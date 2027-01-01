@@ -367,3 +367,22 @@ test('watering added in Settings: the choices stay open until they are folded', 
   assert.match(c.gardenTile(),/garden\|own1\|room/);
   act('garden-more','own1'); assert.doesNotMatch(c.gardenTile(),/garden\|own1\|room/);
 });
+
+test('watering added in Settings: a switch of the controller can be a program (#509)', async () => {
+  const id = x => `switch.irrigation_controller_program_${x}`, zone = n => `valve.irrigation_controller_zone_${n}`;
+  const {c,hass,act,tiles} = make({entities:[...[1,2].map(n=>({id:zone(n),name:`Zone ${n}`,state:'closed',device:'ctl',attrs:{device_class:'water'}})),...['a','b'].map(x=>({id:id(x),name:`Program ${x.toUpperCase()}`,state:'off',device:'ctl'}))]}); c.getModel();
+  const pick = role => c.gardenPickOptions(`garden|own1|${role}`), ids = role => pick(role).options.map(o=>o[0]);
+  act('garden-add'); pick('zones').save([zone(1),zone(2)]);
+  assert.ok(ids('programs').includes(id('a')));
+  pick('programs').save([id('a')]);
+  assert.ok(!ids('zones').includes(id('a')),'a program is not offered as a zone'); assert.ok(!ids('programs').includes(zone(1)));
+  c.model = null;
+  const tile = () => tiles().find(t=>t.html.includes('watering-program'));
+  assert.match(text(tile().html),/Program A/);
+  await c.wateringAct('watering-program',id('a'),0);
+  assert.deepEqual(hass.sent.at(-1),['switch','turn_on',{entity_id:id('a')}]);
+  hass.states[id('a')].state = 'on'; c.model = null;
+  assert.match(text(tile().html),/Podlewa: Program A/);
+  await c.wateringAct('watering-stop',tile().d.entity,0);
+  assert.deepEqual(hass.sent.at(-1),['switch','turn_off',{entity_id:id('a')}]);
+});
