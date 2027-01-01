@@ -98,3 +98,8 @@ test('the buttons for all blinds are off when no blind answers', () => {
   assert.ok(bar('unavailable').length && bar('unavailable').every(b=>b.includes('disabled')));
   assert.ok(bar('open').length && bar('open').every(b=>!b.includes('disabled')));
 });
+
+test('the average position says that it means open', () => {
+  const {c} = setup([cover('a',100),cover('b',0)]);
+  assert.equal(c.shadesText(c.shadeRows()),'otwarte · 50%');
+});

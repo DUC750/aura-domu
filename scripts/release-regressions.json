@@ -859,6 +859,9 @@
     "0.41.0 chip arrows keep the keyboard focus (505)": [
       "focus-restore-476.test.mjs"
     ],
+    "0.41.1 no way around the gate question in a cover group": [
+      "cover-group-safety.test.mjs"
+    ],
     "0.40.0 chips at the top of Home (500)": [
       "home-chips-500.test.mjs"
     ],

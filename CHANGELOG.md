@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.41.1
+
+- **Gates in a cover group:** if a sensor chosen in "Check before the gate moves" reports something, Aura now asks every time. Before, the slider, a position button or a group inside another group could move the gate without a question. With two gates Aura asks about each of them.
+- **Blinds in a group:** every blind gets one command, also when light gaps are set on the blind and on the group. A blind set to view only does not get its own command any more.
+- **Open all and Close all** are off when no blind answers.
+- **Clearer texts:** the chip at the top of Home says "5 lights on" and Blinds say "Open · 49%".
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.41.0
 
 - **Thermostat dial:** a thermostat that only heats now has a warm dial, from light orange to red. Devices that can also cool keep the blue part. Nothing to set.
