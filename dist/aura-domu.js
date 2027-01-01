@@ -312,6 +312,12 @@ button.state-chip{cursor:pointer;font:inherit;font-size:11px;min-height:28px}
 @keyframes vthink{50%{filter:brightness(1.12) saturate(1.25)}}
 .voice-pop{position:fixed;left:50%;bottom:calc(22px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)));translate:-50% 0;z-index:19;box-sizing:border-box;width:min(470px,calc(100vw / var(--aura-zoom,1) - 30px));padding:20px;border:1px solid var(--edge);border-radius:22px;background:var(--convex);box-shadow:var(--raised);color:var(--ink);animation:voice-pop-in .35s cubic-bezier(.19,1,.22,1) both}
 .voice-pop[hidden]{display:none}
+/* the bottom menu lies on the same place: the window stands above it, and a long answer scrolls inside */
+.aura[data-nav=bottom] .voice-pop{bottom:calc(88px + env(safe-area-inset-bottom,0px));max-height:calc((100vh - var(--header-height,0px)) / var(--aura-zoom,1) - 100px - env(safe-area-inset-bottom,0px))}
+.aura[data-nav=bottom] .voice-pop:not([hidden]){display:flex;flex-direction:column}
+.aura[data-nav=bottom] .voice-pop .pop-head{flex:none}
+.aura[data-nav=bottom] .voice-pop .vp-heard{flex:none;max-height:4em;overflow:auto}
+.aura[data-nav=bottom] .voice-pop .vp-reply{min-height:0}
 .voice-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .voice-row .pick{width:auto;min-width:min(100%,260px)}
 @keyframes voice-pop-in{from{opacity:0;translate:-50% 18px}}
@@ -589,6 +595,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .more{margin-top:16px}
 .empty{border:1px dashed color-mix(in srgb,var(--muted) 35%,transparent);border-radius:16px;padding:20px;color:var(--muted)}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:20;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised);border-radius:14px;padding:11px 16px;width:max-content;max-width:90vw;animation:toast-rise .3s ease both}
+.aura[data-nav=bottom] .toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .demo-dialog{max-width:min(440px,calc(100vw - 30px));border:1px solid var(--edge);border-radius:22px;background:var(--convex);box-shadow:var(--raised);color:var(--ink);padding:20px}
 .demo-dialog::backdrop{background:#16192470}
 .flow-wrap{margin:0 0 14px;padding:10px 8px 4px;border-radius:24px;background:var(--concave);box-shadow:var(--sunken-sm)}
