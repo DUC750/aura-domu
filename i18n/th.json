@@ -2294,7 +2294,8 @@
     "Wybierz sekcje: zawory albo przełączniki, które puszczają wodę.": "เลือกโซน: วาล์วหรือสวิตช์ที่เปิดน้ำ",
     "Wybierz pokój, w którym ma być kafelek.": "เลือกห้องสำหรับการ์ดนี้",
     "Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.": "“เปิด” ไม่มีตัวตั้งเวลา: น้ำจะไหลจนกว่าคุณจะหยุด",
-    "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "โซน โปรแกรม และเซ็นเซอร์ฝนในการ์ดเดียวในห้อง Aura ค้นหา {list} ได้เอง วาล์วและสวิตช์อื่นเพิ่มได้ด้วยตนเอง"
+    "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "โซน โปรแกรม และเซ็นเซอร์ฝนในการ์ดเดียวในห้อง Aura ค้นหา {list} ได้เอง วาล์วและสวิตช์อื่นเพิ่มได้ด้วยตนเอง",
+    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "หม้อไอน้ำเผาแก๊ส น้ำมัน หรือฟืน ส่วนถังน้ำร้อนเป็นของปั๊มความร้อน"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

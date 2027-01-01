@@ -101,3 +101,32 @@ test('an open valve gets heat from either source, and waits only when both stand
   assert.match(note(0, 'on'), /grzeje/);
   assert.match(note(0, 'off'), /czeka na kocioł/);
 });
+
+test('“both” with the heat pump as the boiler thermostat: no boiler is drawn, only the pump', () => {
+  const ui = {heat_pump:'on', heat_pump_boiler:'both', heat_source:'climate.lg', heat_pump_climate:'climate.lg'};
+  const c = home({ui});
+  assert.equal(c.heatPair(), false);
+  assert.equal(c.heatPumpOnly(), true);
+  const html = body(c);
+  assert.doesNotMatch(html, /src-pair|Kocioł/);
+  assert.match(html, /hp-art/);
+  // the choice stays visible in Settings, and a burner means a real boiler
+  assert.match(c.heatPumpTile(), /data-act="heat-pair" data-mode="both" aria-pressed="true"/);
+  assert.equal(home({ui:{...ui, heat_boiler_burner:'binary_sensor.burner'}}).heatPair(), true);
+});
+
+test('a pump with no sensor of its work shows a hint, not a lost reading', () => {
+  const c = home({ui:{heat_pump:'on', heat_pump_boiler:'both', heat_source:'climate.viessmann'}}), now = c.heatPumpNow();
+  assert.deepEqual([now.unk, now.word], [false, '']);
+  const pump = cards(c)[1].html;
+  assert.match(pump, /Wybierz czujniki pompy ciepła w Ustawieniach/);
+  assert.doesNotMatch(pump, /Brak odczytu/);
+  assert.equal(home({watts:'unavailable'}).heatPumpNow().word, 'Brak odczytu');
+});
+
+test('“both”: the thermostat of the device that also heats the tank is the pump, not a boiler', () => {
+  const pair = device => { const c = cardWith(makeHass({devices:[{id:'hp',name:'Pump'},{id:'gas',name:'Gas'}],entities:[{...thermo('climate.zone'), device},
+    {id:'water_heater.tank', device:'hp', name:'Tank', state:'heat_pump', attrs:{current_temperature:49, temperature:50}}]}), {heating_page:{source:'climate.zone', rooms:[]}});
+    c.setPrefs(p => { Object.assign(p.ui, {heat_pump:'on', heat_pump_boiler:'both', heat_source:'climate.zone', heat_pump_hot_water:'water_heater.tank'}); }); return c.heatPair(); };
+  assert.deepEqual([pair('hp'), pair('gas')], [false, true]);
+});

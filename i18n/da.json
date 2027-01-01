@@ -2294,7 +2294,8 @@
     "Wybierz sekcje: zawory albo przełączniki, które puszczają wodę.": "Vælg zonerne: ventiler eller kontakter, der åbner for vandet.",
     "Wybierz pokój, w którym ma być kafelek.": "Vælg rummet til feltet.",
     "Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.": "“Tænd” har ingen timer: vandet løber, indtil du stopper det.",
-    "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Zoner, programmer og regnsensor på ét felt i rummet. Aura finder selv {list}. Andre ventiler og kontakter tilføjer du manuelt."
+    "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Zoner, programmer og regnsensor på ét felt i rummet. Aura finder selv {list}. Andre ventiler og kontakter tilføjer du manuelt.",
+    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "En kedel brænder gas, olie eller træ. Varmtvandsbeholderen hører til varmepumpen."
   },
   "demo": {
     "Sufit": "Loftlys",

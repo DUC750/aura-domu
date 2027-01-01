@@ -2295,7 +2295,8 @@
     "Wybierz sekcje: zawory albo przełączniki, które puszczają wodę.": "Alege zonele: robinete sau întrerupătoare care pornesc apa.",
     "Wybierz pokój, w którym ma być kafelek.": "Alege camera pentru dală.",
     "Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.": "„Pornește” nu are temporizator: apa curge până o oprești.",
-    "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Zone, programe și senzor de ploaie pe o singură dală în cameră. Aura găsește singură {list}. Alte robinete și întrerupătoare se adaugă manual."
+    "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Zone, programe și senzor de ploaie pe o singură dală în cameră. Aura găsește singură {list}. Alte robinete și întrerupătoare se adaugă manual.",
+    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "Un cazan arde gaz, motorină sau lemne. Boilerul de apă caldă ține de pompa de căldură."
   },
   "demo": {
     "Sufit": "Plafonieră",

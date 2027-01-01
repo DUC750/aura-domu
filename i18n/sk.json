@@ -2298,7 +2298,8 @@
     "Wybierz sekcje: zawory albo przełączniki, które puszczają wodę.": "Vyberte zóny: ventily alebo vypínače, ktoré púšťajú vodu.",
     "Wybierz pokój, w którym ma być kafelek.": "Vyberte miestnosť pre dlaždicu.",
     "Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.": "„Zapnúť“ nemá časovač: voda tečie, kým ju nezastavíte.",
-    "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Zóny, programy a dažďový senzor na jednej dlaždici v miestnosti. Aura sama nájde {list}. Iné ventily a vypínače pridáte ručne."
+    "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Zóny, programy a dažďový senzor na jednej dlaždici v miestnosti. Aura sama nájde {list}. Iné ventily a vypínače pridáte ručne.",
+    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "Kotol spaľuje plyn, olej alebo drevo. Zásobník teplej vody patrí k tepelnému čerpadlu."
   },
   "demo": {
     "Sufit": "Stropné svetlo",

@@ -2294,7 +2294,8 @@
     "Wybierz sekcje: zawory albo przełączniki, które puszczają wodę.": "Escolha as zonas: válvulas ou interruptores que abrem a água.",
     "Wybierz pokój, w którym ma być kafelek.": "Escolha a divisão para o mosaico.",
     "Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.": "“Ligar” não tem temporizador: a água corre até a parar.",
-    "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Zonas, programas e sensor de chuva num só mosaico na divisão. O Aura encontra sozinho {list}. Outras válvulas e interruptores adicionam-se à mão."
+    "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Zonas, programas e sensor de chuva num só mosaico na divisão. O Aura encontra sozinho {list}. Outras válvulas e interruptores adicionam-se à mão.",
+    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "Uma caldeira queima gás, gasóleo ou lenha. O depósito de água quente pertence à bomba de calor."
   },
   "demo": {
     "Sufit": "Luz do teto",

@@ -2294,7 +2294,8 @@
     "Wybierz sekcje: zawory albo przełączniki, które puszczają wodę.": "Scegli le zone: valvole o interruttori che aprono l’acqua.",
     "Wybierz pokój, w którym ma być kafelek.": "Scegli la stanza per il riquadro.",
     "Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.": "“Accendi” non ha timer: l’acqua scorre finché non la fermi.",
-    "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Zone, programmi e sensore di pioggia in un solo riquadro nella stanza. Aura trova da sola {list}. Altre valvole e interruttori si aggiungono a mano."
+    "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Zone, programmi e sensore di pioggia in un solo riquadro nella stanza. Aura trova da sola {list}. Altre valvole e interruttori si aggiungono a mano.",
+    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "Una caldaia brucia gas, gasolio o legna. Il serbatoio dell’acqua calda fa parte della pompa di calore."
   },
   "demo": {
     "Sufit": "Plafoniera",

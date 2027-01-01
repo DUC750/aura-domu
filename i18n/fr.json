@@ -2294,7 +2294,8 @@
     "Wybierz sekcje: zawory albo przełączniki, które puszczają wodę.": "Choisissez les zones : vannes ou interrupteurs qui ouvrent l’eau.",
     "Wybierz pokój, w którym ma być kafelek.": "Choisissez la pièce pour la tuile.",
     "Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.": "« Allumer » n’a pas de minuterie : l’eau coule jusqu’à ce que vous l’arrêtiez.",
-    "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Zones, programmes et capteur de pluie sur une seule tuile dans la pièce. Aura trouve d’elle-même {list}. Les autres vannes et interrupteurs s’ajoutent à la main."
+    "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Zones, programmes et capteur de pluie sur une seule tuile dans la pièce. Aura trouve d’elle-même {list}. Les autres vannes et interrupteurs s’ajoutent à la main.",
+    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "Une chaudière brûle du gaz, du fioul ou du bois. Le ballon d’eau chaude fait partie de la pompe à chaleur."
   },
   "demo": {
     "Sufit": "Plafonnier",

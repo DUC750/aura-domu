@@ -2297,7 +2297,8 @@
     "Wybierz sekcje: zawory albo przełączniki, które puszczają wodę.": "Выберите зоны: клапаны или выключатели, которые включают воду.",
     "Wybierz pokój, w którym ma być kafelek.": "Выберите комнату для плитки.",
     "Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.": "У кнопки «Включить» нет таймера: вода течёт, пока вы её не остановите.",
-    "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Зоны, программы и датчик дождя на одной плитке в комнате. Aura сама находит {list}. Другие клапаны и выключатели добавляются вручную."
+    "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Зоны, программы и датчик дождя на одной плитке в комнате. Aura сама находит {list}. Другие клапаны и выключатели добавляются вручную.",
+    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "Котёл сжигает газ, дизельное топливо или дрова. Бак горячей воды относится к тепловому насосу."
   },
   "demo": {
     "Sufit": "Потолочный свет",

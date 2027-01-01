@@ -2259,7 +2259,8 @@
     "Wybierz sekcje: zawory albo przełączniki, które puszczają wodę.": "Välj zonerna: ventiler eller brytare som släpper på vattnet.",
     "Wybierz pokój, w którym ma być kafelek.": "Välj rum för rutan.",
     "Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.": "”Slå på” har ingen timer: vattnet rinner tills du stoppar det.",
-    "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Zoner, program och regnsensor på en ruta i rummet. Aura hittar själv {list}. Andra ventiler och brytare lägger du till för hand."
+    "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Zoner, program och regnsensor på en ruta i rummet. Aura hittar själv {list}. Andra ventiler och brytare lägger du till för hand.",
+    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "En panna eldar gas, olja eller ved. Varmvattenberedaren hör till värmepumpen."
   },
   "countries": {
     "Australia": "Australien",

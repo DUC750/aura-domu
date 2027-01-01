@@ -2294,7 +2294,8 @@
     "Wybierz sekcje: zawory albo przełączniki, które puszczają wodę.": "Επίλεξε ζώνες: βαλβίδες ή διακόπτες που ανοίγουν το νερό.",
     "Wybierz pokój, w którym ma być kafelek.": "Επίλεξε δωμάτιο για το πλακίδιο.",
     "Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.": "Η «Ενεργοποίηση» δεν έχει χρονοδιακόπτη: το νερό τρέχει μέχρι να το σταματήσεις.",
-    "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Ζώνες, προγράμματα και αισθητήρας βροχής σε ένα πλακίδιο στο δωμάτιο. Το Aura βρίσκει μόνο του: {list}. Άλλες βαλβίδες και διακόπτες τους προσθέτεις χειροκίνητα."
+    "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Ζώνες, προγράμματα και αισθητήρας βροχής σε ένα πλακίδιο στο δωμάτιο. Το Aura βρίσκει μόνο του: {list}. Άλλες βαλβίδες και διακόπτες τους προσθέτεις χειροκίνητα.",
+    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "Ο λέβητας καίει αέριο, πετρέλαιο ή ξύλα. Το δοχείο ζεστού νερού ανήκει στην αντλία θερμότητας."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

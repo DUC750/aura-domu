@@ -133,3 +133,19 @@ test('watering: the next start is taken from a zone or its sensor', () => {
   const b = SYSTEMS.bhyve, own = make({...b,entities:b.entities.map(e=>e.id.startsWith('valve') ? {...e,attrs:{next_start_time:at}} : e)});
   assert.match(text(own.tiles()[0].html),/Następne podlewanie\|[^|]+ · Front zone/);
 });
+
+// the controller hangs in the garage, its zones are in the garden
+const split = (zoneAreas,ctl = 't') => {
+  const hass = makeHass({language:'pl',areas:[{id:'o',name:'Ogród'},{id:'t',name:'Garaż'}],
+    devices:[{id:'ctl',name:'Rain Bird',area:ctl},...zoneAreas.map((area,i)=>({id:`z${i + 1}`,name:`Zone ${i + 1}`,area}))],
+    entities:[{device:'ctl',platform:'rainbird',id:'number.rain_delay',state:'0'},{device:'ctl',platform:'rainbird',id:'binary_sensor.rain',state:'off'},
+      ...zoneAreas.map((_,i)=>({device:`z${i + 1}`,platform:'rainbird',id:`switch.zone_${i + 1}`,name:`Zone ${i + 1}`,state:'off',attrs:{zone:i + 1}}))]});
+  zoneAreas.forEach((_,i)=>{ hass.devices[`z${i + 1}`].via_device_id = 'ctl'; });
+  return cardWith(hass).getModel().roomsCfg.flatMap(r=>(r.devices || []).filter(d=>d.type === 'irrigation').map(()=>r.name));
+};
+test('watering is in the room of its zones, not where the controller hangs', () => {
+  assert.deepEqual(plain(split(['o','o'])),['Ogród']);
+  assert.deepEqual(plain(split(['t','o','o'])),['Ogród']);
+  assert.deepEqual(plain(split([null,null])),['Garaż']);
+  assert.deepEqual(plain(split(['o',null],null)),['Ogród']);
+});
