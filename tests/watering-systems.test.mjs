@@ -348,7 +348,7 @@ test('watering: a name given to the controller in 0.42 is shown in Settings and 
 test('watering: a tap on the minutes only puts the cursor there', () => {
   const {c,hass,tiles} = make(bird()); tiles(); c.editMode = false; c.ui.page = 'room';
   let opened = 0; c.openEditor = c.openDetails = c.moreInfo = () => { opened++; };
-  const box = {}, input = {dataset:{id:'switch.z_1'},matches:()=>false,closest:s=>s.includes('.water-row .garden-time') ? box : s.includes('[data-id]') ? input : null};
+  const input = {dataset:{id:'switch.z_1',gardenTime:'d:ctl'},matches:()=>false,closest:s=>s.includes('[data-id]') ? input : null};
   c.click({target:input,preventDefault() {},stopPropagation() {},detail:1,composedPath:()=>[input]});
   assert.equal(opened,0); assert.deepEqual(hass.sent,[]);
 });

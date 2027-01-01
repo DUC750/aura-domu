@@ -25334,7 +25334,7 @@ class AuraDomu extends HTMLElement {
       }
     }
     // the minutes of a zone are typed here: a tap is not a tap on the device
-    if (ev.target.closest?.('.water-row .garden-time')) return;
+    if (ev.target.dataset?.gardenTime) return;
     const button = ev.target.closest('button') || ev.target.closest('.tile-link[data-act="menu-link"]') || this.hitDuringEnter(ev);
     if (button?.dataset.confirm && button.dataset.id) {
       if (button.disabled) return;
