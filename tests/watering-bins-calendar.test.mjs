@@ -45,7 +45,7 @@ test('watering: a zone runs for the chosen time, the choice is saved on the acco
 
 test('watering: while a zone runs the tile says which, and a tap or Stop ends it', async () => {
   const hass = garden({on:2}), c = cardWith(hass), html = tile(c);
-  assert.match(text(html),/\|Sekcja 2\|Podlewa od /); assert.match(html,/watering active/);
+  assert.match(text(html),/\|Podlewa: Sekcja 2\|Podlewa od /); assert.match(html,/watering active/);
   await c.wateringAct('watering-stop','number.rain_bird_controller_rain_delay',0);
   await c.wateringAct('watering-zone','switch.rain_bird_sprinkler_2',0);
   assert.deepEqual(hass.sent,Array(2).fill(['switch','turn_off',{entity_id:'switch.rain_bird_sprinkler_2'}]));

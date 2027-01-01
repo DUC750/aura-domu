@@ -16722,7 +16722,7 @@ class AuraDomu extends HTMLElement {
     const delay = this.row(spec.delay), days = delay && available(delay) ? Number(this.targets.get(spec.delay)?.value ?? delay.state) : NaN, next = this.wateringNext(spec);
     const since = run.length ? Math.min(...run.map(r=>Date.parse(this._hass?.states?.[r.id]?.last_changed) || Date.now())) : 0;
     const ends = new Map(run.map(r=>[r.id,this.wateringEnd(spec,r)])), clockOf = (r,end,short) => `data-water-since="${Date.parse(this._hass?.states?.[r.id]?.last_changed) || Date.now()}"${end ? ` data-water-end="${Math.round(end.end)}" data-water-total="${Math.round(end.total)}"` : ''}${short ? ` data-water-short="${escapeHTML(short === true ? '' : short)}"` : ''}`;
-    const big = !live ? T('Brak odczytu') : run.length ? andList(run.map(r=>this.wateringName(r,'zone'))) : playing.length ? andList(playing.map(r=>this.wateringName(r,'program'))) : queued ? T('Następna sekcja za chwilę') : T('Nie podlewa');
+    const big = !live ? T('Brak odczytu') : run.length || playing.length ? `${T('Podlewa')}: ${andList(run.length ? run.map(r=>this.wateringName(r,'zone')) : playing.map(r=>this.wateringName(r,'program')))}` : queued ? T('Następna sekcja za chwilę') : T('Nie podlewa');
     const nd = next ? this.dayDiff(next.day) : 0, day = !next ? '' : nd === 0 ? T('dziś') : nd === 1 ? T('jutro') : this.binDate(next.day,{weekday:'short',day:'numeric',month:'short'});
     const rows = [rain && [T('Czujnik deszczu'),!available(rain) ? T('Brak odczytu') : T(wet ? 'Pada' : 'Sucho')],
       next && [T('Następne podlewanie'),[`${day} ${next.clock}`,next.name].filter(Boolean).join(' · ')]].filter(Boolean)
