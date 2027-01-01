@@ -8,6 +8,8 @@ Jeśli Aura źle rozpozna urządzenie, użyj **Dostosuj** w jego pokoju albo zna
 
 **Edycja strony.** Stuknij trybik na dowolnej stronie. Przeciągnij kafelek za uchwyt albo stuknij go, aby go przesunąć, ukryć lub zmienić na pasku na dole. Cofnij, Ponów i **Anuluj** działają, dopóki nie stukniesz **Zakończ**; wcześniej układ nie jest zapisywany. Rozmiar obrazu u góry to ustawienie tego urządzenia i działa od razu.
 
+**Znaczki na górze Domu.** W **Ustawienia → Dom i domownicy → Znaczki na górze Domu** pokażesz lub ukryjesz każdy znaczek (światła, temperatura, pobór mocy, osoby, kosze, baterie i inne) i zmienisz ich kolejność strzałkami. Niektóre widać tylko wtedy, gdy mają coś do pokazania. Alarm jest zawsze pierwszy i nie da się go ukryć. Wybór zapisuje się na Twoim koncie HA.
+
 **Kolejność sekcji.** W trybie Dostosuj możesz niezależnie przesuwać i resetować sekcje na zakładkach Pokoje, Rolety, Multimedia, Klimat i Ochrona. Kolejność sekcji zapisuje się na Twoim koncie HA bez zmieniania Domu, kolejności pojedynczych kafelków ani YAML. Widoczność sekcji Ochrony pozostaje osobna dla każdego urządzenia.
 
 **Przyciski przy kamerze.** **Ustawienia → Urządzenia → Przyciski przy kamerze**: do 3 przycisków bramy, furtki albo garażu (`button`, `input_button`, `script`, `switch`, `lock`, `cover`) pod obrazem kamery i w jej oknie na żywo. Pierwsze stuknięcie tylko pyta, drugie wysyła polecenie.
