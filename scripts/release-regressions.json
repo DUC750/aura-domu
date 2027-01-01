@@ -844,6 +844,21 @@
       "calendar-typing-471.test.mjs",
       "history-tile-368.test.mjs"
     ],
+    "0.41.0 heat-only thermostats have a warm dial (501)": [
+      "heating-dial-501.test.mjs"
+    ],
+    "0.41.0 notice for a silent sensor without a battery (491)": [
+      "quiet-sensors-491.test.mjs"
+    ],
+    "0.41.0 cover groups respect gate checks and light gaps (502, 503)": [
+      "cover-group-494.test.mjs"
+    ],
+    "0.41.0 times under a live chart do not overlap (504)": [
+      "chart-times-504.test.mjs"
+    ],
+    "0.41.0 chip arrows keep the keyboard focus (505)": [
+      "focus-restore-476.test.mjs"
+    ],
     "0.40.0 chips at the top of Home (500)": [
       "home-chips-500.test.mjs"
     ],
@@ -1331,6 +1346,8 @@
     "Zakładka Pokoje",
     "Okno ze wszystkimi światłami",
     "Historia i statystyki",
+    "Czujniki, które mają się odzywać",
+    "Czujnik milczy",
     "Wartość średnia",
     "Zmiana",
     "Zakres czasu",

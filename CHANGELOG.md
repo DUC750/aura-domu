@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.41.0
+
+- **Thermostat dial:** a thermostat that only heats now has a warm dial, from light orange to red. Devices that can also cool keep the blue part. Nothing to set.
+- **Sensor is silent:** choose sensors without a battery, for example wired alarm zones, and Aura shows a notice on Home when one of them has not changed for 12, 24 or 48 hours. Settings → Home → Notices on Home → Sensors that should not stay silent. After a restart of Home Assistant the time starts again.
+- **Cover groups:** a group with a gate now also checks the sensors chosen in "Check before the gate moves" and asks before it moves. A blind closed with light gaps stops at its own position when it is closed through a group.
+- **Charts:** the times under a live chart no longer overlap on a phone.
+- **Keyboard:** when you move a chip in Settings, the focus stays on the arrow you used.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.40.0
 
 - **Chips at the top of Home:** choose which chips you see next to the clock (lights, temperature, power, people, bins, batteries and more) and change their order with the arrows. Settings → Home and household → Chips at the top of Home. An alarm always comes first and cannot be hidden.
