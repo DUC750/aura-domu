@@ -1,7 +1,7 @@
 // Garden watering of every system: what starts a zone, what stops it, and the choice in Settings.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cardWith} from './harness.mjs';
+import {cardWith,loadCard} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
 const plain = v => JSON.parse(JSON.stringify(v));
@@ -191,4 +191,86 @@ test('watering Gardena Bluetooth: the time is sent in the unit chosen in Home As
   assert.ok(Math.abs((await send('h'))[0][2].value - 1 / 6) < 1e-9);
   // an unknown unit: no time is promised
   assert.match(text((await send('d'))[1]),/dopóki jej nie zatrzymasz/);
+});
+
+// Rain Bird: two zones, one may be running
+const bird = (on = {}) => ({services:svc('rainbird','start_irrigation'),entities:P('rainbird',[1,2].map(n=>({id:`switch.z_${n}`,name:`Rain Bird Sprinkler ${n}`,attrs:{zone:n},...(on[n] ? {state:'on'} : {})})))});
+test('watering: a zone has its own time, the others keep the shared one', async () => {
+  const {c,hass,prefs,tiles} = make(bird());
+  const html = () => text(tiles()[0].html);
+  assert.match(html(),/Czas podlewania\|/);
+  const pick = z => c.gardenPickOptions(`garden|d:ctl|time|${z}`);
+  assert.equal(pick('switch.z_1').value,'');
+  pick('switch.z_1').apply('20');
+  assert.deepEqual(plain(prefs.ui.watering),{'d:ctl':{times:{'switch.z_1':20}}});
+  assert.match(html(),/Czas pozostałych sekcji\|/); assert.match(html(),/Sekcja 1\|20 min\|Sekcja 2\|10 min/);
+  await c.wateringAct('watering-zone','switch.z_1',0);
+  await c.wateringAct('watering-zone','switch.z_2',0);
+  assert.deepEqual(hass.sent.map(x=>x[2].duration),[20,10]);
+  pick('switch.z_2').apply('5');
+  assert.doesNotMatch(html(),/Czas (pozostałych|podlewania)/,'nothing left for the shared time');
+  pick('switch.z_1').apply(''); pick('switch.z_2').apply('');
+  assert.equal(prefs.ui.watering,undefined);
+  assert.equal(c.gardenPickOptions('garden|d:ctl|time|switch.other'),null);
+});
+
+test('watering: only real times of zones are saved', () => {
+  const {c} = make(bird()), {run} = loadCard();
+  assert.ok(c);
+  const out = JSON.parse(run(`JSON.stringify(cleanWatering({'d:ctl':{times:{'switch.z_1':20,'switch.z_2':11,'<x>':10,'switch.z_3':'10'}},'d:b':{times:{}}}))`));
+  assert.deepEqual(out,{'d:ctl':{times:{'switch.z_1':20}}});
+});
+
+test('watering: a zone started in Aura counts down, one started elsewhere does not guess', async () => {
+  const end = (c,id) => { const spec = c.wateringOf(id); return c.wateringEnd(spec,c.row(id)); };
+  const {c,hass,tiles} = make(bird()), ago = ms => new Date(Date.now() - ms).toISOString();
+  await c.wateringAct('watering-zone','switch.z_1',0);
+  const on = since => { hass.states['switch.z_1'] = {...hass.states['switch.z_1'],state:'on',last_changed:since,last_updated:since}; c.model = null; c.getModel(); };
+  on(ago(0));
+  const left = end(c,'switch.z_1');
+  assert.ok(Math.abs(left.end - Date.now() - 600000) < 5000); assert.equal(left.total,600000);
+  assert.match(tiles()[0].html,/data-water-end="\d+"/);
+  c.waterRuns['switch.z_1'].at -= 3600000;
+  assert.equal(end(c,'switch.z_1'),null,'an old start does not count');
+  c.waterRuns['switch.z_1'].at = Date.now();
+  on(ago(1800000));
+  assert.equal(end(c,'switch.z_1'),null,'this run began before the tap in Aura');
+  assert.doesNotMatch(tiles()[0].html,/data-water-end/); assert.match(text(tiles()[0].html),/Podlewa od /);
+  on(ago(0)); await c.wateringAct('watering-stop',tiles()[0].d.entity,0);
+  assert.equal(c.waterRuns['switch.z_1'],undefined,'stopped: nothing to count');
+});
+
+test('watering: a refused start leaves no countdown', async () => {
+  const {c,hass} = make(bird());
+  hass.callService = async () => { throw new Error('busy'); };
+  await c.wateringAct('watering-zone','switch.z_1',0);
+  assert.equal(c.wateringRuns()['switch.z_1'],undefined);
+});
+
+test('watering: the end comes from the integration when it gives one', () => {
+  const now = Date.now(), iso = ms => new Date(now + ms).toISOString();
+  const left = (s,attrs,more = []) => {
+    const {c,hass} = make({...s,entities:[...s.entities.map(e=>e.id === s.zone ? {...e,state:s.on[e.id],attrs:{...e.attrs,...attrs}} : e),...more]});
+    hass.states[s.zone].last_changed = iso(-120000); hass.states[s.zone].last_updated = iso(-10000);
+    const spec = c.getModel() && c.wateringOf(s.zone), e = c.wateringEnd(spec,c.row(s.zone));
+    return e && Math.round((e.end - now) / 1000);
+  };
+  assert.equal(left(SYSTEMS.irrigation_unlimited,{time_remaining:'0:05:10'}),300);
+  assert.equal(left(SYSTEMS.rainmachine,{status:'Running',remaining:310}),300);
+  assert.equal(left(SYSTEMS.rainmachine,{status:'Queued',remaining:310}),null,'a zone that waits is not counted');
+  assert.equal(left(SYSTEMS.bhyve,{current_runtime:7,started_watering_station_at:iso(-120000)}),300);
+  assert.equal(left(SYSTEMS.gardena_bluetooth,{},P('gardena_bluetooth',[{id:'sensor.garden_left',tkey:'remaining_open_timestamp',state:iso(300000),attrs:{device_class:'timestamp'}}])),300);
+  assert.equal(left(SYSTEMS.rachio,{}),null);
+});
+
+test('watering: the clock on the tile', () => {
+  const {c} = make(bird()), now = Date.now();
+  const node = data => ({dataset:data,textContent:'',nextElementSibling:{matches:()=>true,hidden:false,firstElementChild:{style:{}}}});
+  const a = node({waterSince:String(now - 60000),waterEnd:String(now + 299500),waterTotal:'600000'}), b = node({waterSince:String(now - 60000),waterEnd:String(now + 3725000),waterTotal:'7200000',waterShort:''}), d = node({waterSince:String(now - 7 * 60000 - 500)}), e = node({waterSince:String(now - 60000),waterEnd:String(now - 1),waterTotal:'600000'});
+  Object.defineProperty(c,'shadowRoot',{value:{querySelectorAll:()=>[a,b,d,e]},configurable:true});
+  c.syncWaterTime();
+  assert.equal(a.textContent,'Zostało 5:00'); assert.match(a.nextElementSibling.firstElementChild.style.width,/^50/);
+  assert.match(b.textContent,/^Zatrzymaj · 1:02:0[45]$/);
+  assert.match(d.textContent,/^Podlewa od .+ · 7 min$/); assert.equal(d.nextElementSibling.hidden,true);
+  assert.match(e.textContent,/^Podlewa od /);
 });

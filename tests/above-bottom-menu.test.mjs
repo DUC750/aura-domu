@@ -36,3 +36,9 @@ test('while customising, a short message stands above the bar with Cancel and Do
   assert.equal(toast.style.translate,'');
   clearTimeout(c.toastTimer);
 });
+
+test('on phones the header after scrolling is exactly as wide as the page', () => {
+  const src = readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  const [,page,header] = src.match(/^  \.aura\{padding-inline:(\d+)px\}\.aura\[data-nav=top\]\[data-stuck\] \.top\{margin-inline:-(\d+)px/m);
+  assert.equal(header,page);
+});

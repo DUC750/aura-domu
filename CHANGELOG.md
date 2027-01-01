@@ -4,6 +4,9 @@
 
 - **Charts in a room:** Edit in Customise opens the settings of a chart tile again. Before, nothing happened.
 - **Energy settings:** Settings → Energy is now a short list of topics, like Home and Heating. Tap one to open it.
+- **Garden watering, a time for each zone:** Settings → Devices → Garden watering → Zones, names and time. A zone without its own time keeps the shared one.
+- **Garden watering, time left:** a zone started in Aura counts down on the tile of that device. B-hyve, RainMachine, Irrigation Unlimited and Gardena Bluetooth tell the end themselves, so there it works for every start. Otherwise Aura shows how long the zone has been running.
+- **Phones:** the page no longer moves sideways by one pixel after scrolling.
 
 ## 0.43.0
 
