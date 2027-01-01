@@ -151,7 +151,11 @@ async function sweep(name, tab, fold = null) {
     const first = await state(page), buttons = await page.evaluate(markButtons, fold || 'page');
     if (!buttons.length) await report(page, where, `no buttons on ${tab || 'home'}`);
     for (const button of buttons) {
-      if (!await clickOne(page, where, button, 'page')) continue;
+      if (!await clickOne(page, where, button, 'page')) {
+        // a slow click can run out of time and still open a window: it must not cover the next buttons
+        if ((await state(page)).dialogs) { await page.start(); await unfold(); }
+        continue;
+      }
       if (button.tag === 'SUMMARY') await unfold(); // a click on a heading closes it together with its buttons
       let now = await state(page);
       if (now.dialogs) {

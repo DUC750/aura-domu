@@ -6090,6 +6090,7 @@ class AuraDomu extends HTMLElement {
     this.unsubscribeNotices();
     clearTimeout(this.noticeTimer);
     clearTimeout(this.doneNoticeTimer);
+    clearTimeout(this.quietTimer);
     clearTimeout(this.fcEnterTimer);
     for (const type of ACTIVITY_EVENTS) window.removeEventListener(type,this.onActivity,{capture:true});
     for (const type of ['touchstart','touchend','touchcancel']) window.removeEventListener(type,this.onTouchHold,{capture:true});
@@ -11281,6 +11282,7 @@ class AuraDomu extends HTMLElement {
   coverPos(id,position,tilt = false) {
     if (this.coverKindOf(this.row(id)) !== 'shade') { this.queue(); return; }
     if (tilt) { void this.call(`${id}:set_cover_tilt_position`,'cover','set_cover_tilt_position',{entity_id:id,tilt_position:position},'Roleta nie przyjęła polecenia.'); return; }
+    if (this.gateHeld(id,'set_cover_position',{position})) { this.queue(); return; }
     void this.call(`${id}:set_cover_position`,'cover','set_cover_position',{entity_id:id,position},'Roleta nie przyjęła polecenia.');
   }
 
@@ -14492,29 +14494,40 @@ class AuraDomu extends HTMLElement {
   }
   // #502: a group moves its gates too, so it asks for their sensors
   gateWarnings(id) {
-    return [...new Set([id,...this.coverMembers(id)].flatMap(x=>this.gateChecks(x)))].map(x=>{
+    const all = new Set([id]);
+    for (const x of all) for (const inside of this.coverMemberIds(this.row(x))) all.add(inside); // also the groups in between, they can have own sensors
+    return [...new Set([...all].flatMap(x=>this.gateChecks(x)))].map(x=>{
       const s = this._hass?.states?.[x], st = String(s?.state ?? ''), num = st.trim() === '' ? NaN : Number(st);
       const known = x.startsWith('sensor.') ? Number.isFinite(num) : ['on','off'].includes(st);
       return known && !(x.startsWith('sensor.') ? num > 0 : st === 'on') ? null : {id:x,known,state:st,at:Date.parse(s?.last_changed || '')};
     }).filter(Boolean);
   }
   // true = the command waits, the gate window shows why. Stop never waits
-  gateHeld(id,service,{cam = '',position = null} = {}) {
+  gateHeld(id,service,{cam = '',position = null,next = []} = {}) {
     if (!['open_cover','close_cover','set_cover_position'].includes(service) || !this.gateWarnings(id).length) return false;
-    const inside = Boolean(this.$('.aura-dialog')?.open && this.editing?.type === 'devpop' && this.editing.id === id);
-    this.disarm();
-    this.gateAsk = {id,service,position,cam,inside};
-    if (inside) this.renderPopup();
-    else { this.popMapShown = new Set(); this.popCamFailed = new Set(); this.openEditor({type:'devpop',id}); }
+    this.gateShow({id,service,position,cam,next});
     return true;
   }
+  gateShow(ask) {
+    const {id} = ask, inside = Boolean(this.$('.aura-dialog')?.open && this.editing?.type === 'devpop' && this.editing.id === id);
+    this.disarm();
+    this.gateAsk = {...ask,inside};
+    if (inside) this.renderPopup();
+    else { this.popMapShown = new Set(); this.popCamFailed = new Set(); this.openEditor({type:'devpop',id}); }
+  }
+  // one button can hold several gates: after the answer the window asks about the next one
+  gateNext(ask) {
+    const [id,...next] = (ask.next || []).filter(x=>this.gateAskFor(this.row(x),{...ask,id:x}));
+    if (id) this.gateShow({...ask,id,cam:'',next});
+    return Boolean(id);
+  }
   // the question ends by itself when the gate already moves that way or is there
-  gateAskFor(row) {
-    const ask = this.gateAsk, st = row?.state;
+  gateAskFor(row,ask = this.gateAsk) {
     if (!ask || ask.id !== row?.id || !available(row) || this.readOnly(row.id)) return null;
-    const pos = Number(row.attrs.current_position ?? NaN);
-    if (ask.service === 'open_cover' && (st === 'opening' || st === 'open' && !(pos < 100)) || ask.service === 'close_cover' && ['closing','closed'].includes(st)) return null;
-    return ask;
+    // a group is "open" as soon as one cover in it is, so look at every cover inside
+    const there = this.coverMembers(row.id).map(x=>this.row(x)).every(r=>r && (ask.service === 'open_cover' ? r.state === 'opening' || r.state === 'open' && !(Number(r.attrs.current_position ?? NaN) < 100)
+      : ask.service === 'close_cover' && ['closing','closed'].includes(r.state)));
+    return there ? null : ask;
   }
   gateAskKey(ask,warnings) { return `${ask.id}:check:${ask.service}:${warnings.map(w=>w.id).join()}`; }
   gateAskParts(row,ask) {
@@ -14538,13 +14551,14 @@ class AuraDomu extends HTMLElement {
     const ask = this.gateAskFor(this.row(id)), dlg = this.$('.aura-dialog');
     if (!ask) { this.gateAsk = null; this.queue(); return; }
     const back = () => { this.gateAsk = null; if (ask.cam && this.row(ask.cam)) this.details(ask.cam); };
-    if (val === 'no') { this.disarm(); back(); if (!ask.cam && !ask.inside) dlg?.close(); this.queue(); return; }
+    if (val === 'no') { this.disarm(); back(); if (!this.gateNext(ask) && !ask.cam && !ask.inside) dlg?.close(); this.queue(); return; }
     if (detail > 1) return;
     const warnings = this.gateWarnings(id);
     // the confirmation is for what is on the list now: a new sensor on it asks again
     if (warnings.length && !this.armTap(this.gateAskKey(ask,warnings))) return;
     back();
     void this.call(`${id}:${ask.service}`,'cover',ask.service,{entity_id:id,...(ask.position != null ? {position:ask.position} : {})},'Brama nie przyjęła polecenia.');
+    this.gateNext(ask);
     this.queue();
   }
   gateCheckOptions(id) {
@@ -15919,7 +15933,7 @@ class AuraDomu extends HTMLElement {
   renderCovers() {
     const all = this.coverSummary(), cs = all && {list:this.tabCounted('covers',all.list,r=>`cov:${r.id}`)};
     const shades = new Set(this.shadeRows().map(r=>r.id));
-    const free = this.commandable(this.shadeRows()), any50 = free.some(r=>available(r) && (Number(r.attrs.supported_features) & 4));
+    const free = this.commandable(this.shadeRows()), any50 = free.some(r=>available(r) && (Number(r.attrs.supported_features) & 4)), barOff = this.pending.has('covers') || !free.some(available) ? 'disabled' : '';
     this.renderPageScene('covers','Pozycja',cs ? cap(this.shadesText(cs.list)) : T('Brak odczytu'),'',[
       ['blinds',cs ? plN(cs.list.length,'roleta','rolety','rolet') : '']
     ],Boolean(cs?.list.some(row=>row.state === 'open' || row.state === 'opening')));
@@ -15947,7 +15961,7 @@ class AuraDomu extends HTMLElement {
       blocks.push({key:'extra',label:'Dodatkowe kafelki',html:this.tabExtraBlock('covers',editing)});
       body = this.tabSections('covers',blocks);
     }
-    const head = `${(free.length || !shades.size) && this.coversBarOn() ? `<div class="rooms-head"><button class="mini" data-act="covers" data-cmd="open_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▲ ${T('Otwórz wszystkie')}</button>${any50 ? `<button class="mini" data-act="covers" data-cmd="set_cover_position" data-val="50" ${this.pending.has('covers') ? 'disabled' : ''}>◐ 50%</button>` : ''}<button class="mini" data-act="covers" data-cmd="close_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▼ ${T('Zamknij wszystkie')}</button></div>` : ''}${editing ? this.tabEditTools('covers',hidden) + (this.cgCan() ? `<div class="device-actions"><button class="mini" data-act="cg-new" aria-haspopup="dialog">+ ${escapeHTML(T('Utwórz grupę rolet'))}</button></div>` : '') : ''}`;
+    const head = `${(free.length || !shades.size) && this.coversBarOn() ? `<div class="rooms-head"><button class="mini" data-act="covers" data-cmd="open_cover" ${barOff}>▲ ${T('Otwórz wszystkie')}</button>${any50 ? `<button class="mini" data-act="covers" data-cmd="set_cover_position" data-val="50" ${barOff}>◐ 50%</button>` : ''}<button class="mini" data-act="covers" data-cmd="close_cover" ${barOff}>▼ ${T('Zamknij wszystkie')}</button></div>` : ''}${editing ? this.tabEditTools('covers',hidden) + (this.cgCan() ? `<div class="device-actions"><button class="mini" data-act="cg-new" aria-haspopup="dialog">+ ${escapeHTML(T('Utwórz grupę rolet'))}</button></div>` : '') : ''}`;
     this.setHTML('#covers-body',head + (body || `<p class="empty">${T('Brak rolet w konfiguracji pokoi.')}</p>`));
     this.popLag();
   }
@@ -25108,10 +25122,12 @@ class AuraDomu extends HTMLElement {
     }
     if (act === 'cover-preset') {
       // brama, drzwi i nieznane urządzenie: pozycja, która otwiera, dopiero po drugim stuknięciu (jak ▲)
-      const n = Number(button.dataset.val), row = this.row(id), cur = Number(row?.attrs.current_position);
+      const n = Number(button.dataset.val), row = this.row(id);
       if (!Number.isFinite(n)) return;
-      if (row && n !== cur && this.gateHeld(id,'set_cover_position',{position:n})) return;
-      if (row && this.coverGuarded(row) && !(Number.isFinite(cur) && n <= cur) && !this.armTap(`${id}:preset:${n}`)) return;
+      // the position of a group is an average: a gate inside can still open, so look at every cover
+      const at = row ? this.coverMembers(id).map(x=>Number(this.row(x)?.attrs.current_position ?? NaN)) : [];
+      if (at.some(p=>p !== n) && this.gateHeld(id,'set_cover_position',{position:n})) return;
+      if (row && this.coverGuarded(row) && !at.every(p=>n <= p) && !this.armTap(`${id}:preset:${n}`)) return;
       void this.call(`${id}:set_cover_position`,'cover','set_cover_position',{entity_id:id,position:n},'Roleta nie przyjęła polecenia.');
     }
     if (act === 'cover') {
@@ -25217,17 +25233,22 @@ class AuraDomu extends HTMLElement {
     if (!['close_cover','set_cover_position'].includes(service)) return [[service,data]];
     // #503: a group with such a blind inside is sent as its blinds, without the ones that cannot do it
     const bit = service === 'close_cover' ? 2 : 4, can = id => { const a = this._hass?.states?.[id]?.attributes, sf = Number(a?.supported_features ?? NaN); return Boolean(a) && (!Number.isFinite(sf) || (sf & bit) > 0); };
-    const ids = [...new Set(strList(data?.entity_id).flatMap(id=>{
-      const inside = this.row(id)?.gap ? [id] : this.coverMembers(id);
-      return inside.some(x=>x !== id && this.row(x)?.gap) ? inside.filter(can) : [id];
-    }))], gaps = ids.map(id=>this.row(id)).filter(r=>r?.gap);
-    if (!gaps.length) return [[service,data]];
-    const rest = ids.filter(id=>!gaps.some(r=>r.id === id)), by = new Map();
-    for (const r of gaps) {
+    const asked = strList(data?.entity_id), gaps = new Map();
+    let split = false;
+    for (const id of asked) {
+      const own = this.row(id)?.gap || 0, inside = this.coverMembers(id).filter(x=>x !== id);
+      // the blind's own light gap goes before the one of its group, and every blind gets one command
+      if (!inside.some(x=>this.row(x)?.gap || own && asked.includes(x))) { gaps.set(id,gaps.get(id) || own); continue; }
+      split = true;
+      for (const x of inside) if (can(x) && !this.readOnly(x)) gaps.set(x,this.row(x)?.gap || gaps.get(x) || own);
+    }
+    if (!split && ![...gaps.values()].some(Boolean)) return [[service,data]];
+    const rest = [...gaps].filter(([,gap])=>!gap).map(([id])=>id), by = new Map();
+    for (const [id,gap] of gaps) {
       // already closed, maybe fully: Close must not lift it
-      if (service === 'close_cover' && r.state === 'closed') continue;
-      const position = service === 'close_cover' ? r.gap : gapToRaw(Number(data.position),r.gap);
-      by.set(position,[...(by.get(position) || []),r.id]);
+      if (!gap || service === 'close_cover' && this.row(id)?.state === 'closed') continue;
+      const position = service === 'close_cover' ? gap : gapToRaw(Number(data.position),gap);
+      by.set(position,[...(by.get(position) || []),id]);
     }
     return [...(rest.length ? [[service,{...data,entity_id:rest}]] : []),
       ...[...by].map(([position,list])=>['set_cover_position',{entity_id:list.length > 1 ? list : list[0],position}])];
@@ -25241,7 +25262,7 @@ class AuraDomu extends HTMLElement {
     if (domain === 'cover' && /^(covers$|ring:)/.test(key) && ['open_cover','close_cover','set_cover_position'].includes(service)) {
       const ids = strList(data?.entity_id), held = ids.filter(id=>this.gateWarnings(id).length);
       if (held.length) {
-        this.gateHeld(held[0],service,{position:data.position ?? null});
+        this.gateHeld(held[0],service,{position:data.position ?? null,next:held.slice(1)});
         if (held.length === ids.length) return false;
         data = {...data,entity_id:ids.filter(id=>!held.includes(id))};
       }
