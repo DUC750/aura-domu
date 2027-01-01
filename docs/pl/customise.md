@@ -8,6 +8,10 @@ Jeśli Aura źle rozpozna urządzenie, użyj **Dostosuj** w jego pokoju albo zna
 
 **Edycja strony.** Stuknij trybik na dowolnej stronie. Przeciągnij kafelek za uchwyt albo stuknij go, aby go przesunąć, ukryć lub zmienić na pasku na dole. Cofnij, Ponów i **Anuluj** działają, dopóki nie stukniesz **Zakończ**; wcześniej układ nie jest zapisywany. Rozmiar obrazu u góry to ustawienie tego urządzenia i działa od razu.
 
+**Ukrywanie wielu kafelków naraz.** W **Dostosuj** stuknij **Zaznacz kilka**, zaznacz kafelki (albo po pierwszym stuknij **Cała sekcja**), a potem **Ukryj**. Jedno **Cofnij** przywraca wszystkie. Ukryte kafelki są wypisane nad swoją sekcją, więc możesz je znów pokazać.
+
+Podczerwień i doświetlenie kamery nie są pokazywane jako światła pokoju. Aby pokazać taką lampkę, ustaw jej kategorię **Światło** w **Ustawienia → Urządzenia w Aura**.
+
 **Znaczki na górze Domu.** W **Ustawienia → Dom i domownicy → Znaczki na górze Domu** pokażesz lub ukryjesz każdy znaczek (światła, temperatura, pobór mocy, osoby, kosze, baterie i inne) i zmienisz ich kolejność strzałkami. Niektóre widać tylko wtedy, gdy mają coś do pokazania. Alarm jest zawsze pierwszy i nie da się go ukryć. Wybór zapisuje się na Twoim koncie HA.
 
 **Kolejność sekcji.** W trybie Dostosuj możesz niezależnie przesuwać i resetować sekcje na zakładkach Pokoje, Rolety, Multimedia, Klimat i Ochrona. Kolejność sekcji zapisuje się na Twoim koncie HA bez zmieniania Domu, kolejności pojedynczych kafelków ani YAML. Widoczność sekcji Ochrony pozostaje osobna dla każdego urządzenia.

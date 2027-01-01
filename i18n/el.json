@@ -2276,7 +2276,13 @@
     "Z własnych źródeł": "Από δικές σας πηγές",
     "Nadchodzące dni": "Επόμενες ημέρες",
     "Nadchodzące dni pod miesiącem": "Επόμενες ημέρες κάτω από τον μήνα",
-    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "Λίστα συμβάντων των επόμενων ημερών κάτω από την προβολή μήνα, π.χ. μία εβδομάδα πριν."
+    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "Λίστα συμβάντων των επόμενων ημερών κάτω από την προβολή μήνα, π.χ. μία εβδομάδα πριν.",
+    "Zaznacz kilka": "Επιλογή πολλών",
+    "Zaznaczone: {n}": "Επιλεγμένα: {n}",
+    "Cała sekcja": "Όλη η ενότητα",
+    "Zakończ zaznaczanie": "Τέλος επιλογής",
+    "Zaznacz kafelek: {n}": "Σήμανση πλακιδίου: {n}",
+    "Stuknij kafelki do ukrycia.": "Πατήστε τα πλακίδια που θέλετε να κρύψετε."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

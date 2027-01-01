@@ -2276,7 +2276,13 @@
     "Z własnych źródeł": "Aus eigenen Quellen",
     "Nadchodzące dni": "Kommende Tage",
     "Nadchodzące dni pod miesiącem": "Kommende Tage unter dem Monat",
-    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "Eine Liste der Termine der nächsten Tage unter der Monatsansicht, z. B. eine Woche im Voraus."
+    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "Eine Liste der Termine der nächsten Tage unter der Monatsansicht, z. B. eine Woche im Voraus.",
+    "Zaznacz kilka": "Mehrere auswählen",
+    "Zaznaczone: {n}": "Ausgewählt: {n}",
+    "Cała sekcja": "Ganzer Abschnitt",
+    "Zakończ zaznaczanie": "Auswahl beenden",
+    "Zaznacz kafelek: {n}": "Kachel markieren: {n}",
+    "Stuknij kafelki do ukrycia.": "Tippe auf die Kacheln, die du ausblenden willst."
   },
   "demo": {
     "Sufit": "Deckenlicht",

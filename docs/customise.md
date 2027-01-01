@@ -8,6 +8,10 @@ If Aura gets a device wrong, open **Customise** in its room, or find it in **Set
 
 **Edit a page.** Tap the gear on any page. Drag a tile by its handle, or tap it to move, hide or change it in the bar at the bottom. Undo, redo and **Cancel** work until you tap **Done**, and your layout is not saved before that. The size of the picture at the top is a setting of this device and applies right away.
 
+**Hide several tiles at once.** In **Customise**, tap **Select several**, tap the tiles (or **Whole section** after the first one) and then **Hide**. One **Undo** brings them all back. Hidden tiles are listed above their section, so you can show them again.
+
+The infrared and illuminator lamps of a camera are not shown as room lights. To show one, set its category to **Light** in **Settings → Devices in Aura**.
+
 **Chips at the top of Home.** In **Settings → Home and household → Chips at the top of Home**, show or hide each chip (lights, temperature, power, people, bins, batteries and more) and change their order with the arrows. Some chips appear only when they have something to show. An alarm always comes first and cannot be hidden. The choice is saved to your HA account.
 
 **Section ordering.** Customise lets you move and reset sections independently on Rooms, Covers, Media, Climate and Security. Section order is saved to your HA account without changing Home, individual tile order or YAML. Security section visibility remains specific to each device.

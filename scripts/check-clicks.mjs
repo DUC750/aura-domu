@@ -188,6 +188,15 @@ const SCENARIOS = {
     await click(page, sel); check(await on() !== before, 'the light did not change');
     await click(page, sel); check(await on() === before, 'the light did not change back');
   }],
+  'several tiles are hidden at once and one Undo brings them back': ['', 'pokoje/salon', async page => {
+    const tiles = () => page.evaluate(() => window.auraDemo.el.shadowRoot.querySelectorAll('#room-body .tile-mark, #room-body .tile-pick').length);
+    await click(page, '.room-edit'); const before = await tiles();
+    await click(page, '[data-act="marks-start"]');
+    await click(page, '.tile-mark[data-val="entity:light.salon_sufit"]'); await click(page, '[data-act="marks-section"]');
+    await click(page, '[data-act="marks-hide"]'); check(await tiles() <= before - 2, 'the tiles are still there');
+    await click(page, '[data-act="draft-undo"]'); check(await tiles() === before, 'Undo did not bring them all back');
+    await click(page, '[data-act="draft-cancel"]');
+  }],
   'a garden zone runs for the chosen time and stops': ['&watering', 'pokoje/ogrod', async page => {
     const on = () => page.evaluate(() => Object.values(window.auraDemo.el._hass.states).filter(s => s.entity_id.startsWith('switch.ogrod_podlewanie_') && s.state === 'on').map(s => s.entity_id.slice(-1)).join());
     await click(page, '.watering [data-act="watering-min"][data-step="1"]');

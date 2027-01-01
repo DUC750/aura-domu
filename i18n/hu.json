@@ -2276,7 +2276,13 @@
     "Z własnych źródeł": "Saját forrásból",
     "Nadchodzące dni": "Következő napok",
     "Nadchodzące dni pod miesiącem": "Következő napok a hónap alatt",
-    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "A következő napok eseményeinek listája a havi nézet alatt, például egy héttel előre."
+    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "A következő napok eseményeinek listája a havi nézet alatt, például egy héttel előre.",
+    "Zaznacz kilka": "Több kijelölése",
+    "Zaznaczone: {n}": "Kijelölve: {n}",
+    "Cała sekcja": "Teljes szakasz",
+    "Zakończ zaznaczanie": "Kijelölés befejezése",
+    "Zaznacz kafelek: {n}": "Csempe megjelölése: {n}",
+    "Stuknij kafelki do ukrycia.": "Koppints az elrejtendő csempékre."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

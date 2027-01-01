@@ -2276,7 +2276,13 @@
     "Z własnych źródeł": "De sources propres",
     "Nadchodzące dni": "Prochains jours",
     "Nadchodzące dni pod miesiącem": "Prochains jours sous le mois",
-    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "Une liste des événements des prochains jours sous la vue du mois, par exemple une semaine à l’avance."
+    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "Une liste des événements des prochains jours sous la vue du mois, par exemple une semaine à l’avance.",
+    "Zaznacz kilka": "En sélectionner plusieurs",
+    "Zaznaczone: {n}": "Sélection : {n}",
+    "Cała sekcja": "Toute la section",
+    "Zakończ zaznaczanie": "Terminer la sélection",
+    "Zaznacz kafelek: {n}": "Marquer la tuile : {n}",
+    "Stuknij kafelki do ukrycia.": "Touchez les tuiles à masquer."
   },
   "demo": {
     "Sufit": "Plafonnier",

@@ -2241,7 +2241,13 @@
     "Z własnych źródeł": "Från egna källor",
     "Nadchodzące dni": "Kommande dagar",
     "Nadchodzące dni pod miesiącem": "Kommande dagar under månaden",
-    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "En lista med händelser de närmaste dagarna under månadsvyn, till exempel en vecka i förväg."
+    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "En lista med händelser de närmaste dagarna under månadsvyn, till exempel en vecka i förväg.",
+    "Zaznacz kilka": "Markera flera",
+    "Zaznaczone: {n}": "Markerade: {n}",
+    "Cała sekcja": "Hela avsnittet",
+    "Zakończ zaznaczanie": "Avsluta markering",
+    "Zaznacz kafelek: {n}": "Markera panel: {n}",
+    "Stuknij kafelki do ukrycia.": "Tryck på de paneler du vill dölja."
   },
   "countries": {
     "Australia": "Australien",

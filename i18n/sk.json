@@ -2280,7 +2280,13 @@
     "Z własnych źródeł": "Z vlastných zdrojov",
     "Nadchodzące dni": "Nadchádzajúce dni",
     "Nadchodzące dni pod miesiącem": "Nadchádzajúce dni pod mesiacom",
-    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "Zoznam udalostí z najbližších dní pod zobrazením mesiaca, napríklad týždeň vopred."
+    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "Zoznam udalostí z najbližších dní pod zobrazením mesiaca, napríklad týždeň vopred.",
+    "Zaznacz kilka": "Vybrať viac",
+    "Zaznaczone: {n}": "Vybrané: {n}",
+    "Cała sekcja": "Celá sekcia",
+    "Zakończ zaznaczanie": "Ukončiť výber",
+    "Zaznacz kafelek: {n}": "Označiť dlaždicu: {n}",
+    "Stuknij kafelki do ukrycia.": "Ťuknite na dlaždice, ktoré chcete skryť."
   },
   "demo": {
     "Sufit": "Stropné svetlo",

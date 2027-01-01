@@ -2276,7 +2276,13 @@
     "Z własnych źródeł": "จากแหล่งของตนเอง",
     "Nadchodzące dni": "วันที่จะถึง",
     "Nadchodzące dni pod miesiącem": "วันที่จะถึงใต้มุมมองเดือน",
-    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "รายการกิจกรรมในวันที่จะถึงใต้มุมมองเดือน เช่น ล่วงหน้าหนึ่งสัปดาห์"
+    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "รายการกิจกรรมในวันที่จะถึงใต้มุมมองเดือน เช่น ล่วงหน้าหนึ่งสัปดาห์",
+    "Zaznacz kilka": "เลือกหลายรายการ",
+    "Zaznaczone: {n}": "เลือกแล้ว: {n}",
+    "Cała sekcja": "ทั้งส่วน",
+    "Zakończ zaznaczanie": "สิ้นสุดการเลือก",
+    "Zaznacz kafelek: {n}": "ทำเครื่องหมายไทล์: {n}",
+    "Stuknij kafelki do ukrycia.": "แตะไทล์ที่ต้องการซ่อน"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

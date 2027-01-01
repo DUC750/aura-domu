@@ -2276,7 +2276,13 @@
     "Z własnych źródeł": "От собствени източници",
     "Nadchodzące dni": "Следващи дни",
     "Nadchodzące dni pod miesiącem": "Следващи дни под месеца",
-    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "Списък със събитията през следващите дни под месечния изглед, например седмица по-рано."
+    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "Списък със събитията през следващите дни под месечния изглед, например седмица по-рано.",
+    "Zaznacz kilka": "Избор на няколко",
+    "Zaznaczone: {n}": "Избрани: {n}",
+    "Cała sekcja": "Цялата секция",
+    "Zakończ zaznaczanie": "Край на избора",
+    "Zaznacz kafelek: {n}": "Маркиране на плочка: {n}",
+    "Stuknij kafelki do ukrycia.": "Докоснете плочките, които искате да скриете."
   },
   "demo": {
     "Sufit": "Таван",

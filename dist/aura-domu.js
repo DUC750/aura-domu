@@ -1001,7 +1001,7 @@ button.srv-box:active,button.srv-row:active{box-shadow:var(--sunken-sm)}
 .tile-pick{position:absolute;top:8px;inset-inline-end:8px;z-index:2;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--edge);border-radius:50%;background:var(--base);box-shadow:var(--raised-xs);color:var(--muted);cursor:pointer}
 .tile-pick::after{content:'';position:absolute;inset:-3px;border-radius:50%}
 .tile-pick svg{width:17px;height:17px;fill:none}.tile-grip svg{fill:currentColor}
-.tile-pick[aria-pressed=true]{color:var(--accent)}
+.tile-pick[aria-pressed=true]{color:var(--accent)}.tile-mark[aria-pressed=false]{box-shadow:var(--sunken-sm)}.draft-tile>.mini{flex:none}.draft-tile{gap:8px}
 .tile-grip{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .tile-edit-item>.tile>.label{padding-inline-end:44px}.tile-edit-item .label>svg{flex:none}
 .tile-edit-item .arrow,.tile-edit-item>.entity .toggle{visibility:hidden}
@@ -1009,7 +1009,7 @@ button.srv-box:active,button.srv-row:active{box-shadow:var(--sunken-sm)}
 .tile-edit-item[data-picked]>:first-child{outline:2.5px solid var(--accent);outline-offset:3px}
 .tile-edit-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
 .tile-edit-bar b{flex:1;min-width:90px;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tile-edit-bar .round,.draft-bar>.round{width:42px;height:42px}
+.tile-edit-bar .round,.draft-bar>.round{width:42px;height:42px}.tile-edit-bar .round svg{width:17px;height:17px}
 .head-tools,.head-order{display:inline-flex;align-items:center;gap:2px}
 .head-tools{margin-inline-end:auto}
 .block-head:has(>.head-tools){justify-content:flex-start}
@@ -1031,7 +1031,7 @@ button.srv-box:active,button.srv-row:active{box-shadow:var(--sunken-sm)}
 .tile-edit-item[data-drop=row-before]::after{top:-9px}.tile-edit-item[data-drop=row-after]::after{bottom:-9px}
 #draft-slot:empty{display:none}
 .aura:has(#draft-slot:not(:empty)) .room-strip{position:static}
-#draft-slot{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:4;margin:16px 0 0}
+#draft-slot{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:4;margin:16px 0 0}.aura[data-nav=bottom] #draft-slot{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .draft-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border-radius:16px;background:var(--base);box-shadow:var(--raised)}
 .draft-bar p{flex:1 1 180px;margin:0;font-size:13px}
 .draft-tile{flex:1 1 100%;display:flex;align-items:center;min-width:0;min-height:42px;padding-bottom:8px;border-bottom:1px solid var(--edge)}
@@ -2774,6 +2774,7 @@ const EN = {
   'Piętro':'Floor',
   'Pokoje i piętra':'Rooms and floors','Pokaż obecność w pokojach':'Show room presence','Pokaż sceny na stronach pokoi':'Show scenes on room pages','Ruch kamery':'Move the camera','Pozycja startowa':'Home position','Przybliż':'Zoom in','Oddal':'Zoom out','Tylko obecność':'Presence only',
   'Podlewanie':'Watering','Sekcja {n}':'Zone {n}','Program {n}':'Program {n}','Nie podlewa':'Not watering','Czujnik deszczu':'Rain sensor','Pada':'Raining','Sucho':'Dry','Następne podlewanie':'Next watering','Czas podlewania':'Watering time','Krócej':'Shorter','Dłużej':'Longer','Wstrzymaj podlewanie':'Pause watering','Zatrzymaj podlewanie':'Stop watering','Podlewa od {t}':'Watering since {t}','Sekcje':'Zones','Programy':'Programs','Nazwy':'Names','Sekcje i programy':'Zones and programs','Stuknij, aby zmienić nazwę albo ukryć, np. Trawnik zamiast Sekcja 1.':'Tap to rename or hide, for example Lawn instead of Zone 1.','Sterownik podlewania nie przyjął polecenia.':'The watering controller rejected the command.','Samowystarczalność dziś':'Self-sufficiency today','Z własnych źródeł':'From own sources','Nadchodzące dni':'Coming days','Nadchodzące dni pod miesiącem':'Coming days below the month','Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.':'A list of events in the coming days below the month view, for example a week ahead.',
+  'Zaznacz kilka':'Select several','Zaznaczone: {n}':'Selected: {n}','Cała sekcja':'Whole section','Zakończ zaznaczanie':'Stop selecting','Zaznacz kafelek: {n}':'Mark tile: {n}','Stuknij kafelki do ukrycia.':'Tap the tiles to hide.',
   'Wskaźnik na kafelku pokoju':'Room tile indicator','Co widać na kafelku':'Shown on the tile','Dostosuj kafelek':'Customise tile','Przyciski i wybór programu':'Buttons and programme choice','Stuknij, aby ukryć albo pokazać. Pełna lista zostaje w „Szczegóły”.':'Tap to hide or show. The full list stays under “Details”.','Podgrzewacz wody nie przyjął zmiany.':'The water heater rejected the change.','W tej grupie':'In this group','Przyciski wszystkich rolet':'Buttons for all blinds',
   'Grupy rolet':'Blind groups','Utwórz grupę rolet':'Create a blind group','Edytuj grupę rolet':'Edit the blind group','Rolety w grupie':'Blinds in the group','Pokaż kafelek grupy':'Show the group tile','To zwykła grupa w Home Assistant. Działa też w automatyzacjach i głosem.':'This is a normal Home Assistant group. It also works in automations and by voice.','Wpisz nazwę.':'Enter a name.','Wybierz co najmniej 2 rolety.':'Choose at least 2 blinds.','Tę grupę zmienisz tylko w Home Assistant.':'You can change this group only in Home Assistant.',
   'Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.':'Set the room order and hide rooms or whole floors you don’t need. Saved to your HA account.',
@@ -2927,7 +2928,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-835301b88dfcba2a.json","checksum":"835301b88dfcba2a1e826b8815dc69ec6ad2a7c102d8ebbb433fc574263e7292"},{"code":"cs","name":"Čeština","filename":"language-cs-e99d6ea236458753.json","checksum":"e99d6ea2364587530783a049cdd1a4994acc7563defc1ea01e4ed2fb7854159d"},{"code":"da","name":"Dansk","filename":"language-da-fd3a5e6b9c923da6.json","checksum":"fd3a5e6b9c923da6e58cd780e11b6b68b0323b7b8c4778ca76ddaf7af05484bb"},{"code":"de","name":"Deutsch","filename":"language-de-cb659a72823f6cc6.json","checksum":"cb659a72823f6cc671bbdd3a15804c057506c548ac883ed9469145ae7a0b5f81"},{"code":"el","name":"Ελληνικά","filename":"language-el-4db26b1f6df03367.json","checksum":"4db26b1f6df0336776e7997eb77d802e9c37261deeaab64314d001cc29c651d6"},{"code":"es","name":"Español","filename":"language-es-e16ff589e324e5d9.json","checksum":"e16ff589e324e5d91f2e30675998453305f2926128c48f0c79e3e4d6dbbb5ee9"},{"code":"fr","name":"Français","filename":"language-fr-88f7aa04fa668c65.json","checksum":"88f7aa04fa668c65d704f6d72d4cbf9aaaf84f9d5dc445b0baf6511441e82150"},{"code":"hu","name":"Magyar","filename":"language-hu-40ed6a3a6b0a1818.json","checksum":"40ed6a3a6b0a1818e6788aabb4061fcda98cb3771c967dc03a7d4422b61b0a44"},{"code":"it","name":"Italiano","filename":"language-it-63257f5199e33234.json","checksum":"63257f5199e33234f1ac9df529138508c9697172f1fd50f661205b7fd2fc32b0"},{"code":"nl","name":"Nederlands","filename":"language-nl-4ac0a9aa849e8bf2.json","checksum":"4ac0a9aa849e8bf2bce71ef62819423a197ecd3f6d0df4b880a511f37688d2d6"},{"code":"pt","name":"Português","filename":"language-pt-ba4f37a1ab9e4262.json","checksum":"ba4f37a1ab9e42620ce17e37b8cbc874d458cc26039affc6cf96919e28865a31"},{"code":"ro","name":"Română","filename":"language-ro-538cd049ee766dba.json","checksum":"538cd049ee766dbad15543b204b01b5b1a9bb3dbdebcffeff2e974e098b07732"},{"code":"ru","name":"Русский","filename":"language-ru-ed829a91a6522423.json","checksum":"ed829a91a6522423a838f46b49d36159f60c659c56ea2cfaffc865c0da7e4432"},{"code":"sk","name":"Slovenčina","filename":"language-sk-1dc6eb008ca2e0bb.json","checksum":"1dc6eb008ca2e0bb566ba51570b7eeb3d26a7a6dc3f507873452011211bc9863"},{"code":"sv","name":"Svenska","filename":"language-sv-c856a5d04abb9770.json","checksum":"c856a5d04abb97703fcca2385d6df0675a3326787eca8806c259627ecf5bc80e"},{"code":"th","name":"ไทย","filename":"language-th-41b984d349120b64.json","checksum":"41b984d349120b646a7375cb205a2ef235723c99ed60561e7ef685bdf636474c"},{"code":"uk","name":"Українська","filename":"language-uk-ffa1175c02ad93c8.json","checksum":"ffa1175c02ad93c8d2537e03b4a23cfed075a1c3d1c7b66d01aab964a47320bc"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-1cf8de98972719e4.json","checksum":"1cf8de98972719e40f115ad2e910cb622c1720d03aefb8f7ddc86afef9e85504"},{"code":"cs","name":"Čeština","filename":"language-cs-385b2bc8fdb44cf0.json","checksum":"385b2bc8fdb44cf0f49b379079f1a6efeb22987d12a36b85ecb3b01075d70fce"},{"code":"da","name":"Dansk","filename":"language-da-4cc29e05a04879b2.json","checksum":"4cc29e05a04879b2ae64d1a11992809116451ad8b9d67b7d8a32ac0efd1ff5c0"},{"code":"de","name":"Deutsch","filename":"language-de-a398c805f8aff869.json","checksum":"a398c805f8aff8691be8234ebb52a1c9049adab876b1535317bea408391b75df"},{"code":"el","name":"Ελληνικά","filename":"language-el-ca35d8ca38b6e8ef.json","checksum":"ca35d8ca38b6e8ef753245183665934ca58685be131eb5b044dc6940b38f4cb2"},{"code":"es","name":"Español","filename":"language-es-26cc2adcaf6e6832.json","checksum":"26cc2adcaf6e6832ec527f323cee9d51ea57d6a89adc36558ad73709658e9686"},{"code":"fr","name":"Français","filename":"language-fr-073775711b81ba5c.json","checksum":"073775711b81ba5c12d0e475ea020144bb4643295a632dcde65080e15d51491c"},{"code":"hu","name":"Magyar","filename":"language-hu-b56e75050184bfba.json","checksum":"b56e75050184bfba0bc90f5790bb1571046f5aef6ea75cd9f207f318c1229a3f"},{"code":"it","name":"Italiano","filename":"language-it-d452ca3f1e3132c8.json","checksum":"d452ca3f1e3132c852ca2cc75c77f1bd0a58cf7c96ef0e8fcc9fb3ecb923c2cf"},{"code":"nl","name":"Nederlands","filename":"language-nl-aa8816c94bbe68c2.json","checksum":"aa8816c94bbe68c2dd3de314a7bc3c20fe91853c37d9aff6112e649971183a71"},{"code":"pt","name":"Português","filename":"language-pt-f0602841d60dba80.json","checksum":"f0602841d60dba809c0fc9ba45936c1b48430db3a9332575d00560a2797de123"},{"code":"ro","name":"Română","filename":"language-ro-9e335bef34cd28c1.json","checksum":"9e335bef34cd28c123e0b408b5a5c004c6e73cae5b1a9d313f0d7b75adf0f13c"},{"code":"ru","name":"Русский","filename":"language-ru-b42f1c69dc6a204a.json","checksum":"b42f1c69dc6a204a0f7a6e2656ab39aa96f4520b2dcc24264ff930acbeb60736"},{"code":"sk","name":"Slovenčina","filename":"language-sk-8261086f954ea38d.json","checksum":"8261086f954ea38dbc4275721480c0104cc44aad3033e90e3d4f1632c21ce399"},{"code":"sv","name":"Svenska","filename":"language-sv-9519a47d77e23975.json","checksum":"9519a47d77e23975a5a16c5536c1f38f70242bf08319de08b2bd1bcb931fb78e"},{"code":"th","name":"ไทย","filename":"language-th-c4dd36871ef04761.json","checksum":"c4dd36871ef047610ac4fad7b1fe13c2d364ac62ee20ab5bbc692477be992fad"},{"code":"uk","name":"Українська","filename":"language-uk-2f9b334ac4ddcd49.json","checksum":"2f9b334ac4ddcd4924401537749a53b2ff64516ba39b1008b62a9983dbfd63b0"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3799,7 +3800,7 @@ const cleanTabTileEntry = (o,security = false,own = false) => {
   const out = {};
   const strs = (list,max,ok) => Array.isArray(list) ? [...new Set(list.filter(ok))].slice(0,max) : [];
   const itemOk = x => typeof x === 'string' && x.length > 0 && x.length <= 120 && !/[\u0000-\u001f]/.test(x);
-  const order = strs(o.order,80,itemOk), hide = strs(o.hide,80,itemOk), show = strs(o.show,40,itemOk);
+  const order = strs(o.order,80,itemOk), hide = strs(o.hide,200,itemOk), show = strs(o.show,40,itemOk);
   const add = strs(o.add,30,x=>typeof x === 'string' && /^[a-z0-9_]+\.[a-z0-9_]+$/.test(x));
   const special = {};
   let count = add.length;
@@ -4306,6 +4307,10 @@ const LAMP_WORD = new RegExp([
 ].join('|'));
 // a to nie jest lampa: wentylator, grzejnik, czajnik, ekspres… (NOT_LIGHT bez słów „gniazdko / plug”) i funkcje urządzenia
 const LAMP_NOT = /heiz|alumin|warmestrahl|infrarot|infrared|kontroll|anzeige|status|indicator|wskaznik|(?:^|[^a-z])(?:lock|child|protect|overload|restore)(?![a-z])|power[\s_.-]?on|analy|lyst|lyse(?:r|n)?(?![a-z])/;
+// the infrared and the small white lamp of a camera are no room lights: “Turn all on” must not light them up.
+// A real floodlight or spotlight on a camera stays a light
+const CAMERA_LAMP = /illuminator|infra[\s_-]?(?:red|rot)|infrarouge|infrarosso|infrarrojo|podczerwie|^ir(?:[\s_-]?(?:light|led|lamp)s?)?$|(?:^|[\s_])ir[\s_-](?:light|led|lamp)s?$/;
+const isCameraLamp = row => [row.entityName,row.name,row.id.split('.')[1]].some(t=>t && CAMERA_LAMP.test(fold(t)));
 const SOCKET_WORDS = /plug|socket|outlet|gniazd(?:ko|ka)?|wtyczk[a-z]*|steckdose|stopcontact|prise|priza|zasuvk[a-z]*|presa|uttag/g;
 const looksLikeLamp = (row,device) => {
   if (row.domain !== 'switch' || row.hosted) return false;
@@ -6488,7 +6493,7 @@ class AuraDomu extends HTMLElement {
     this.cancelTileDrag();
     if (this.editScope() !== scope) return;
     if (this.ui.page === 'room') this.editMode = false;
-    this.secEdit = false; this.tabEdit = null; this.picked = null;
+    this.secEdit = false; this.tabEdit = null; this.picked = this.marks = null;
   }
   closeDraft(scope = this.pageScope()) {
     this.closeEdit(scope);
@@ -6543,7 +6548,7 @@ class AuraDomu extends HTMLElement {
     const scope = this.editScope(), d = this.layoutDrafts?.get(this.pageScope());
     const btn = (act,text,val = '')=>`<button class="mini" data-act="${act}"${val ? ` data-val="${escapeHTML(val)}"` : ''}>${escapeHTML(T(text))}</button>`;
     const bar = body=>`<div class="draft-bar" role="group" aria-label="${escapeHTML(T('Dostosuj'))}">${body}</div>`;
-    const tile = `<div class="draft-tile">${this.pickedTools || `<p>${escapeHTML(T('Stuknij kafelek, aby go zmienić, ukryć lub usunąć. Przeciągnij za uchwyt, aby go przesunąć.'))}</p>`}</div>`;
+    const tile = `<div class="draft-tile">${this.marking() ? this.markBar(this.marks) : this.pickedTools || `<p>${escapeHTML(T('Stuknij kafelek, aby go zmienić, ukryć lub usunąć. Przeciągnij za uchwyt, aby go przesunąć.'))}</p><button class="mini" data-act="marks-start">${icon('check')}${escapeHTML(T('Zaznacz kilka'))}</button>`}</div>`;
     // the shared area of an administrator is a preview without a draft: the same bar, only without undo
     if (!d || this.scopeShared(d.scope)) return scope ? bar(`${tile}<span class="draft-space"></span>${scope.startsWith('room:') ? btn('edit-mode','Zakończ') : scope === 'security' ? btn('sec-edit','Zakończ') : btn('hero-tools','Zakończ',scope)}`) : '';
     if (d.conflict) return bar(`<p role="status">${escapeHTML(T('Ten układ zmieniono też na innym urządzeniu.'))}</p>${btn('draft-mine','Zastosuj moje zmiany')}${btn('draft-cancel','Zachowaj tamte zmiany')}`);
@@ -6564,6 +6569,44 @@ class AuraDomu extends HTMLElement {
     this.picked = same ? null : {tab,key};
     this.pickedTools = ''; this.pickFocus = byKey && !same;
     this.invalidate(); this.queue();
+  }
+  // marking several tiles of the open page, to hide them in one go
+  marking() { const m = this.marks; return m && m.scope === this.editScope() ? m : null; }
+  startMarks() {
+    const scope = this.editScope();
+    if (!scope) return;
+    this.picked = null; this.pickedTools = '';
+    this.marks = {scope,set:new Map(),info:new Map(),last:''};
+    this.invalidate(); this.queue();
+  }
+  stopMarks() { this.marks = null; this.invalidate(); this.queue(); }
+  markTile(tab,key) {
+    const m = this.marking(), id = `${tab}|${key}`;
+    if (!m) return;
+    if (m.set.has(id)) m.set.delete(id); else { m.set.set(id,{tab,key}); m.last = id; }
+    this.invalidate(); this.queue();
+  }
+  // every tile next to the one marked last
+  markSection() {
+    const m = this.marking(), at = m?.set.get(m.last), keys = m?.info.get(m.last)?.keys || [];
+    if (!at) return;
+    for (const key of keys) m.set.set(`${at.tab}|${key}`,{tab:at.tab,key});
+    this.invalidate(); this.queue();
+  }
+  // all marked tiles at once; one “Undo” brings all of them back
+  hideMarks() {
+    const m = this.marking(), d = this.activeDraft(), undo = d && [...d.undo], before = d?.changes;
+    if (!m?.set.size) return;
+    for (const {tab,key} of m.set.values()) this.editTabTile(tab,'hide',key);
+    if (d && d.changes !== before) { d.undo = [...undo,before].slice(-DRAFT_STEPS); this.keepDrafts(); }
+    this.stopMarks();
+  }
+  markBar(m) {
+    const ids = [...m.set.keys()], gone = ids.filter(id=>m.info.get(id)?.remove).length, last = m.set.get(m.last), group = last ? m.info.get(m.last)?.keys || [] : [];
+    const text = !gone ? T('Ukryj') : gone === ids.length ? T('Usuń') : `${T('Ukryj')} / ${T('Usuń')}`;
+    return `<div class="tile-edit-bar" role="group" aria-label="${escapeHTML(T('Zaznacz kilka'))}"><b role="status">${escapeHTML(ids.length ? T('Zaznaczone: {n}',{n:ids.length}) : T('Stuknij kafelki do ukrycia.'))}</b>${
+      group.some(k=>!m.set.has(`${last.tab}|${k}`)) ? `<button class="mini" data-act="marks-section">${escapeHTML(T('Cała sekcja'))}</button>` : ''}${
+      ids.length ? `<button class="mini" data-act="marks-hide">${escapeHTML(text)}</button>` : ''}<button class="round" data-act="marks-stop" aria-label="${escapeHTML(T('Zakończ zaznaczanie'))}" title="${escapeHTML(T('Zakończ zaznaczanie'))}">${icon('cross')}</button></div>`;
   }
   // dragging a tile by its handle: only transforms change until the drop, the order is written once
   startTileDrag(ev) {
@@ -7364,6 +7407,12 @@ class AuraDomu extends HTMLElement {
   wrapEditableTile(tab,item,index,total,groupKeys,options = {}) {
     const head = item.html.split('>',1)[0], picked = this.picked?.tab === tab && this.picked.key === item.key;
     const cls = `${/\bac-tile\b/.test(head) ? ' ac-tile' : ''}${/\b(wide|wide-tile|ev-card)\b/.test(head) || item.wide ? ' wide' : ''}`;
+    const m = this.marking();
+    if (m) {
+      const id = `${tab}|${item.key}`, on = m.set.has(id), name = escapeHTML(T('Zaznacz kafelek: {n}',{n:item.label}));
+      m.info.set(id,{keys:groupKeys,remove:Boolean(item.custom) && !(OWN_TABS.includes(tab) && this.sharedArea('customTabs')) && !item.homeCamera && !item.special});
+      return `<div class="tile-edit-item${cls}"${options.width ? ` data-w="${options.width}"` : ''}${on ? ' data-picked' : ''}>${item.html}<button class="tile-pick tile-mark" data-act="tile-pick" data-tab="${escapeHTML(tab)}" data-val="${escapeHTML(item.key)}" aria-pressed="${on}" aria-label="${name}" title="${name}">${on ? icon('check') : ''}</button></div>`;
+    }
     if (picked) this.pickedTools = this.tileTools(tab,item,index,total,groupKeys,options);
     const label = escapeHTML(T('Wybierz kafelek: {n}',{n:item.label}));
     return `<div class="tile-edit-item${cls}"${options.width ? ` data-w="${options.width}"` : ''}${picked ? ' data-picked' : ''}>${item.html}<button class="tile-pick${total > 1 ? ' tile-grip' : ''}" data-act="tile-pick" data-tab="${escapeHTML(tab)}" data-val="${escapeHTML(item.key)}" data-order="${escapeHTML(JSON.stringify(groupKeys))}" aria-pressed="${picked}" aria-label="${label}" title="${label}">${total > 1 ? '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="5" r="1.8"/><circle cx="15" cy="5" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="19" r="1.8"/><circle cx="15" cy="19" r="1.8"/></svg>' : icon('tune')}</button></div>`;
@@ -11624,6 +11673,7 @@ class AuraDomu extends HTMLElement {
         const dc = row.attrs.device_class;
         // kategoria wybrana w Ustawieniach: światło, wentylator albo „inne” (nie liczy się jako światło)
         if (toggleDomains.has(row.domain) && (['light','fan','other'].includes(row.kind) || row.kind === 'socket' && row.domain !== 'switch')) { if (row.kind !== 'other') cfg.lights.push(row.kind === 'fan' ? {...item,type:'fan'} : item); continue; }
+        if (['light','switch'].includes(row.domain) && camDevs.has(registry[row.id]?.device_id) && !lightSwitches.has(row.id) && isCameraLamp(row)) continue;
         if (row.domain === 'light') cfg.lights.push(item);
         else if (row.domain === 'fan' && isFanName(row)) cfg.lights.push({...item,type:'fan'});
         else if (row.domain === 'fan' || row.domain === 'humidifier') (cfg.devices ||= []).push({type:fanDeviceType(row),name:item.name,entity:row.id});
@@ -24794,7 +24844,8 @@ class AuraDomu extends HTMLElement {
       if (slot && !virtualEdit && !ev.target.closest?.('.tile-edit-bar')) {
         ev.preventDefault(); ev.stopPropagation();
         const pick = slot.querySelector?.('.tile-pick')?.dataset;
-        if (pick && (!this.skipPick || ev.detail === 0)) this.pickTile(pick.tab,pick.val,ev.detail === 0);
+        if (pick && this.marking()) this.markTile(pick.tab,pick.val);
+        else if (pick && (!this.skipPick || ev.detail === 0)) this.pickTile(pick.tab,pick.val,ev.detail === 0);
         return;
       }
     }
@@ -25066,6 +25117,10 @@ class AuraDomu extends HTMLElement {
       this.editTabTile(button.dataset.tab,isRow ? (act.endsWith('-up') ? 'up' : 'down') : act.slice(9),button.dataset.val,grp,step);
       return;
     }
+    if (act === 'marks-start') { this.startMarks(); return; }
+    if (act === 'marks-stop') { this.stopMarks(); return; }
+    if (act === 'marks-section') { this.markSection(); return; }
+    if (act === 'marks-hide') { this.hideMarks(); return; }
     if (act === 'lamp-yes') { this.editEntity(button.dataset.id,o=>{ o.kind = 'light'; delete o.nolamp; }); this.toast(T('Pokazane jako światło. Zmienisz to w „Dostosuj”.')); }
     if (act === 'lamp-no') this.editEntity(button.dataset.id,o=>{ o.nolamp = true; });
     if (act === 'edit') {

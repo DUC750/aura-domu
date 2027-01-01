@@ -2276,7 +2276,13 @@
     "Z własnych źródeł": "Fra egne kilder",
     "Nadchodzące dni": "Kommende dage",
     "Nadchodzące dni pod miesiącem": "Kommende dage under måneden",
-    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "En liste over begivenheder de kommende dage under månedsvisningen, for eksempel en uge før."
+    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "En liste over begivenheder de kommende dage under månedsvisningen, for eksempel en uge før.",
+    "Zaznacz kilka": "Vælg flere",
+    "Zaznaczone: {n}": "Valgt: {n}",
+    "Cała sekcja": "Hele afsnittet",
+    "Zakończ zaznaczanie": "Afslut valg",
+    "Zaznacz kafelek: {n}": "Markér felt: {n}",
+    "Stuknij kafelki do ukrycia.": "Tryk på de felter, du vil skjule."
   },
   "demo": {
     "Sufit": "Loftlys",

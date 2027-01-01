@@ -2280,7 +2280,13 @@
     "Z własnych źródeł": "З власних джерел",
     "Nadchodzące dni": "Найближчі дні",
     "Nadchodzące dni pod miesiącem": "Найближчі дні під місяцем",
-    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "Список подій на найближчі дні під виглядом місяця, наприклад за тиждень."
+    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "Список подій на найближчі дні під виглядом місяця, наприклад за тиждень.",
+    "Zaznacz kilka": "Вибрати кілька",
+    "Zaznaczone: {n}": "Вибрано: {n}",
+    "Cała sekcja": "Увесь розділ",
+    "Zakończ zaznaczanie": "Завершити вибір",
+    "Zaznacz kafelek: {n}": "Позначити плитку: {n}",
+    "Stuknij kafelki do ukrycia.": "Натисніть плитки, які треба приховати."
   },
   "demo": {
     "Sufit": "Стельове світло",

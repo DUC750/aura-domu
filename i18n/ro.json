@@ -2277,7 +2277,13 @@
     "Z własnych źródeł": "Din surse proprii",
     "Nadchodzące dni": "Zilele următoare",
     "Nadchodzące dni pod miesiącem": "Zilele următoare sub lună",
-    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "O listă cu evenimentele din zilele următoare sub vizualizarea lunii, de exemplu cu o săptămână înainte."
+    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "O listă cu evenimentele din zilele următoare sub vizualizarea lunii, de exemplu cu o săptămână înainte.",
+    "Zaznacz kilka": "Selectează mai multe",
+    "Zaznaczone: {n}": "Selectate: {n}",
+    "Cała sekcja": "Toată secțiunea",
+    "Zakończ zaznaczanie": "Încheie selectarea",
+    "Zaznacz kafelek: {n}": "Marchează cardul: {n}",
+    "Stuknij kafelki do ukrycia.": "Atinge cardurile de ascuns."
   },
   "demo": {
     "Sufit": "Plafonieră",

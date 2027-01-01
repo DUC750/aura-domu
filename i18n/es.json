@@ -2276,7 +2276,13 @@
     "Z własnych źródeł": "De fuentes propias",
     "Nadchodzące dni": "Próximos días",
     "Nadchodzące dni pod miesiącem": "Próximos días bajo el mes",
-    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "Una lista de los eventos de los próximos días bajo la vista del mes, por ejemplo con una semana de antelación."
+    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "Una lista de los eventos de los próximos días bajo la vista del mes, por ejemplo con una semana de antelación.",
+    "Zaznacz kilka": "Seleccionar varios",
+    "Zaznaczone: {n}": "Seleccionados: {n}",
+    "Cała sekcja": "Toda la sección",
+    "Zakończ zaznaczanie": "Terminar la selección",
+    "Zaznacz kafelek: {n}": "Marcar mosaico: {n}",
+    "Stuknij kafelki do ukrycia.": "Toca los mosaicos que quieras ocultar."
   },
   "demo": {
     "Sufit": "Luz del techo",

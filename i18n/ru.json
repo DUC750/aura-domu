@@ -2279,7 +2279,13 @@
     "Z własnych źródeł": "Из своих источников",
     "Nadchodzące dni": "Ближайшие дни",
     "Nadchodzące dni pod miesiącem": "Ближайшие дни под месяцем",
-    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "Список событий на ближайшие дни под видом месяца, например за неделю."
+    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "Список событий на ближайшие дни под видом месяца, например за неделю.",
+    "Zaznacz kilka": "Выбрать несколько",
+    "Zaznaczone: {n}": "Выбрано: {n}",
+    "Cała sekcja": "Весь раздел",
+    "Zakończ zaznaczanie": "Закончить выбор",
+    "Zaznacz kafelek: {n}": "Отметить плитку: {n}",
+    "Stuknij kafelki do ukrycia.": "Нажмите на плитки, которые нужно скрыть."
   },
   "demo": {
     "Sufit": "Потолочный свет",

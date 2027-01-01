@@ -2276,7 +2276,13 @@
     "Z własnych źródeł": "Uit eigen bronnen",
     "Nadchodzące dni": "Komende dagen",
     "Nadchodzące dni pod miesiącem": "Komende dagen onder de maand",
-    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "Een lijst met afspraken van de komende dagen onder de maandweergave, bijvoorbeeld een week vooraf."
+    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "Een lijst met afspraken van de komende dagen onder de maandweergave, bijvoorbeeld een week vooraf.",
+    "Zaznacz kilka": "Meerdere selecteren",
+    "Zaznaczone: {n}": "Geselecteerd: {n}",
+    "Cała sekcja": "Hele sectie",
+    "Zakończ zaznaczanie": "Selecteren stoppen",
+    "Zaznacz kafelek: {n}": "Tegel markeren: {n}",
+    "Stuknij kafelki do ukrycia.": "Tik op de tegels die je wilt verbergen."
   },
   "demo": {
     "Sufit": "Plafondlamp",

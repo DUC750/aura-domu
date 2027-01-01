@@ -2276,7 +2276,13 @@
     "Z własnych źródeł": "Da fonti proprie",
     "Nadchodzące dni": "Prossimi giorni",
     "Nadchodzące dni pod miesiącem": "Prossimi giorni sotto il mese",
-    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "Un elenco degli eventi dei prossimi giorni sotto la vista del mese, ad esempio una settimana prima."
+    "Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.": "Un elenco degli eventi dei prossimi giorni sotto la vista del mese, ad esempio una settimana prima.",
+    "Zaznacz kilka": "Seleziona più riquadri",
+    "Zaznaczone: {n}": "Selezionati: {n}",
+    "Cała sekcja": "Tutta la sezione",
+    "Zakończ zaznaczanie": "Termina selezione",
+    "Zaznacz kafelek: {n}": "Segna riquadro: {n}",
+    "Stuknij kafelki do ukrycia.": "Tocca i riquadri da nascondere."
   },
   "demo": {
     "Sufit": "Plafoniera",
