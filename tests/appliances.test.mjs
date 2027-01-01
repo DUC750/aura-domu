@@ -257,3 +257,20 @@ test('#370 read-only status, remote start and second-tap checks in the appliance
   c.readOnly = id=>id===dw.status;
   assert.doesNotMatch(detail(),/data-act="select"|data-act="press"|data-pick="program"/);
 });
+
+test('appliance state: an English text from HA becomes the word of Aura, a real translation stays', () => {
+  const show = (state,text,lang) => {
+    const hass = kitchen();
+    hass.formatEntityState = st => st.state === 'run' || st.state === 'ready' ? text : st.state;
+    hass.language = lang; hass.locale = {...hass.locale,language:lang};
+    const c = cardWith(hass), row = {id:'sensor.x',domain:'sensor',state,attrs:{device_class:'enum'}};
+    hass.states['sensor.x'] = {entity_id:'sensor.x',state,attributes:row.attrs};
+    c._hass = hass;
+    return c.applianceState(row);
+  };
+  assert.equal(show('ready','Ready','pl'),'Gotowe');
+  assert.equal(show('run','Run','pl'),'Pracuje');
+  assert.equal(show('ready','Oczekuje na start','pl'),'Oczekuje na start');
+  assert.equal(show('ready','Ready','en'),'Ready');
+  assert.equal(show('ready','Bereit','de'),'Bereit');
+});

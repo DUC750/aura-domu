@@ -16400,7 +16400,9 @@ class AuraDomu extends HTMLElement {
   applianceState(row,{useRawState = true} = {}) {
     const st = this._hass?.states?.[row.id];
     if (row.domain === 'sensor' && row.attrs.device_class === 'enum' && available(row) && st && typeof this._hass.formatEntityState === 'function') {
-      try { const t = this._hass.formatEntityState(st); if (typeof t === 'string' && t.trim() && (useRawState || t !== st.state)) return t; } catch {}
+      // HA bez tłumaczenia integracji oddaje angielskie „Ready” albo „Run”: wtedy własne słowo Aury, jeśli je mamy
+      const plain = v => String(v).toLowerCase().replace(/[^a-z0-9]/g,''), known = {run:'Pracuje',actionrequired:'Wymaga uwagi'}[plain(st.state)] || stateLabels[st.state];
+      try { const t = this._hass.formatEntityState(st); if (LANG !== 'en' && known && typeof t === 'string' && plain(t) === plain(st.state)) return T(known); if (typeof t === 'string' && t.trim() && (useRawState || t !== st.state)) return t; } catch {}
     }
     return this.stateText(row);
   }
