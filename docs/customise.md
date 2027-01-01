@@ -26,7 +26,7 @@ If Aura gets a device wrong, open **Customise** in its room, or find it in **Set
 
 **A wall switch that controls a light:** choose the **Light** category. If Aura does not know where to show it, it asks you to choose a room. Unfinished devices are listed under **To check**. Choosing only a room does not turn an ordinary switch into a light.
 
-**What the light buttons control:** "Turn all off" and the room light button control only lights. The room button uses only that room's lights.
+**What the light buttons control:** "Turn all off" and the room light button control only lights. The room button uses only that room's lights. Lights whose tile is hidden on the page of a room are not counted, but "Turn all off" turns them off too.
 1. `exclude_lights`, hidden devices and the **Other** category are never included. The **Fan** category is not treated as a light.
 2. Devices you set to **Light** are included once they are in a room.
 3. With your own `rooms`, the room's `lights` are included, except items with `type: fan`. `light_switches` does not add devices to a room.
