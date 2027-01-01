@@ -26,7 +26,7 @@ Jeśli Aura źle rozpozna urządzenie, użyj **Dostosuj** w jego pokoju albo zna
 
 **Przełącznik ścienny, który steruje światłem:** wybierz kategorię **Światło**. Gdy Aura nie wie, gdzie go pokazać, poprosi o wybór pokoju. Niedokończone urządzenia są na liście **Do sprawdzenia**. Sam wybór pokoju nie robi światła ze zwykłego przełącznika.
 
-**Czym sterują przyciski świateł:** „Zgaś wszystkie” i przycisk świateł w pokoju sterują tylko światłami. Przycisk pokoju obejmuje tylko światła z tego pokoju.
+**Czym sterują przyciski świateł:** „Zgaś wszystkie” i przycisk świateł w pokoju sterują tylko światłami. Przycisk pokoju obejmuje tylko światła z tego pokoju. Światła z kafelkiem ukrytym na stronie pokoju nie są liczone, ale „Zgaś wszystkie” gasi także je.
 1. Nigdy nie obejmują encji z `exclude_lights`, ukrytych urządzeń ani kategorii **Inne**. Kategoria **Wentylator** nie jest światłem.
 2. Obejmują urządzenia ustawione jako **Światło**, gdy są już w pokoju.
 3. Przy własnych `rooms` obejmują `lights` z pokoju, oprócz pozycji z `type: fan`. Opcja `light_switches` nie dodaje urządzeń do pokoju.
