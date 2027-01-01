@@ -197,11 +197,14 @@ const SCENARIOS = {
     await click(page, '[data-act="draft-undo"]'); check(await tiles() === before, 'Undo did not bring them all back');
     await click(page, '[data-act="draft-cancel"]');
   }],
-  'a garden zone runs for the chosen time and stops': ['&watering', 'pokoje/ogrod', async page => {
+  'ticked garden zones run one after another and stop': ['&watering', 'pokoje/ogrod', async page => {
     const on = () => page.evaluate(() => Object.values(window.auraDemo.el._hass.states).filter(s => s.entity_id.startsWith('switch.ogrod_podlewanie_') && s.state === 'on').map(s => s.entity_id.slice(-1)).join());
-    await click(page, '.watering [data-act="watering-min"][data-step="1"]');
-    await click(page, '.water-zone[data-id$="_2"]'); check(await on() === '2', 'the zone did not start');
-    await click(page, '.watering [data-act="watering-stop"]'); check(await on() === '', 'the watering did not stop');
+    const queue = () => page.evaluate(() => Object.values(window.auraDemo.el._hass.states).filter(s => s.entity_id.startsWith('script.aura_domu_watering_') && s.state === 'on').length);
+    await click(page, '.watering [data-act="watering-min"][data-step="1"][data-id$="_2"]');
+    check(await btn(page, '.water-row input[data-id$="_2"]').inputValue() === '11', 'the minutes did not change');
+    await click(page, '.water-tick[data-id$="_2"]'); await click(page, '.water-tick[data-id$="_4"]');
+    await click(page, '.watering [data-act="watering-start"]'); await page.waitForTimeout(700); check(await on() === '2' && await queue() === 1, 'the zones did not start');
+    await click(page, '.watering [data-act="watering-stop"]'); check(await on() === '' && await queue() === 0, 'the watering did not stop');
     await click(page, '.watering [data-act="garden-open"]'); await page.waitForTimeout(600);
     check((await state(page)).page === 'settings', 'the zones did not open in Settings');
     await click(page, '.garden-row [data-act="garden-move"][data-dir="1"]');

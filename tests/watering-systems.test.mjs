@@ -352,3 +352,10 @@ test('watering: a tap on the minutes only puts the cursor there', () => {
   c.click({target:input,preventDefault() {},stopPropagation() {},detail:1,composedPath:()=>[input]});
   assert.equal(opened,0); assert.deepEqual(hass.sent,[]);
 });
+
+test('watering added in Settings: the choices stay open until they are folded', () => {
+  const {c,act} = make({entities:[{id:'valve.lawn',name:'Lawn',state:'closed',device:'ctl',attrs:{device_class:'water'}}]}); c.getModel();
+  act('garden-add'); c.gardenPickOptions('garden|own1|zones').save(['valve.lawn']);
+  assert.match(c.gardenTile(),/garden\|own1\|room/);
+  act('garden-more','own1'); assert.doesNotMatch(c.gardenTile(),/garden\|own1\|room/);
+});

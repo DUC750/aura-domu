@@ -20486,7 +20486,7 @@ class AuraDomu extends HTMLElement {
     else if (act === 'garden-hide') this.editGarden(key,u=>{ if (u.hidden) delete u.hidden; else u.hidden = true; });
     else if (act === 'garden-del') { opened.delete(key); this.editGarden(key,()=>null); }
     else if (act === 'garden-reset') this.editGarden(key,u=>{ for (const k of ['order','room',...Object.keys(WATER_ROLES)]) delete u[k]; });
-    else if (act === 'garden-add') { const k = this.gardenFreeKey(); if (k) { opened.add(k); this.editGarden(k,()=>{}); } }
+    else if (act === 'garden-add') { const k = this.gardenFreeKey(); if (k) { opened.add(k); opened.add(`more:${k}`); this.editGarden(k,()=>{}); } }
     else if (act === 'garden-move') {
       const spec = this.gardenList().find(u=>u.key === key)?.spec, lists = spec ? [[...spec.zones],[...spec.programs]] : [];
       for (const ids of lists) { const i = ids.indexOf(button.dataset.id), j = i + Number(button.dataset.dir); if (i >= 0 && ids[j]) [ids[i],ids[j]] = [ids[j],ids[i]]; }
