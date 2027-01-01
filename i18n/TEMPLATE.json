@@ -1831,6 +1831,7 @@
     "Kafelek jest ukryty w pokoju": "The tile is hidden in the room",
     "Pierwszy raz kilka sekcji naraz musi uruchomić administrator.": "The first start of several zones must be done by an administrator.",
     "Nie udało się przygotować kolejki w Home Assistancie. Uruchom sekcje pojedynczo.": "The queue could not be prepared in Home Assistant. Start the zones one by one.",
+    "Home Assistant zapisał kolejkę, ale nie wczytuje skryptów. Dodaj w configuration.yaml wiersz „script: !include scripts.yaml” i uruchom go ponownie. Na razie uruchamiaj sekcje pojedynczo.": "Home Assistant saved the queue but does not load scripts. Add the line “script: !include scripts.yaml” to configuration.yaml and restart it. For now, start the zones one by one.",
     "Zostało {t}": "{t} left",
     "Wpisz od 1 do {n} minut.": "Enter 1 to {n} minutes.",
     "Dodaj podlewanie": "Add watering",

@@ -2302,6 +2302,7 @@
     "Kafelek jest ukryty w pokoju": "Dlaždica je v miestnosti skrytá",
     "Pierwszy raz kilka sekcji naraz musi uruchomić administrator.": "Viac zón naraz musí prvýkrát spustiť administrátor.",
     "Nie udało się przygotować kolejki w Home Assistancie. Uruchom sekcje pojedynczo.": "Front sa v Home Assistante nepodarilo pripraviť. Spustite zóny po jednej.",
+    "Home Assistant zapisał kolejkę, ale nie wczytuje skryptów. Dodaj w configuration.yaml wiersz „script: !include scripts.yaml” i uruchom go ponownie. Na razie uruchamiaj sekcje pojedynczo.": "Home Assistant front uložil, ale nenačítava skripty. Pridajte do configuration.yaml riadok „script: !include scripts.yaml“ a reštartujte ho. Zatiaľ spúšťajte zóny po jednej.",
     "Zostało {t}": "Zostáva {t}",
     "Wpisz od 1 do {n} minut.": "Zadajte 1 až {n} minút.",
     "Dodaj podlewanie": "Pridať zavlažovanie",

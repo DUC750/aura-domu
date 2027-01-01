@@ -2297,6 +2297,7 @@
     "Kafelek jest ukryty w pokoju": "O mosaico está oculto na divisão",
     "Pierwszy raz kilka sekcji naraz musi uruchomić administrator.": "Da primeira vez, várias zonas têm de ser iniciadas por um administrador.",
     "Nie udało się przygotować kolejki w Home Assistancie. Uruchom sekcje pojedynczo.": "Não foi possível preparar a fila no Home Assistant. Inicie as zonas uma a uma.",
+    "Home Assistant zapisał kolejkę, ale nie wczytuje skryptów. Dodaj w configuration.yaml wiersz „script: !include scripts.yaml” i uruchom go ponownie. Na razie uruchamiaj sekcje pojedynczo.": "O Home Assistant guardou a fila, mas não carrega scripts. Adicione a linha “script: !include scripts.yaml” ao configuration.yaml e reinicie-o. Por agora, inicie as zonas uma a uma.",
     "Zostało {t}": "Faltam {t}",
     "Wpisz od 1 do {n} minut.": "Introduza de 1 a {n} minutos.",
     "Dodaj podlewanie": "Adicionar rega",

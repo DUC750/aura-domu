@@ -2297,6 +2297,7 @@
     "Kafelek jest ukryty w pokoju": "Die Kachel ist im Raum ausgeblendet",
     "Pierwszy raz kilka sekcji naraz musi uruchomić administrator.": "Mehrere Zonen muss beim ersten Mal ein Administrator starten.",
     "Nie udało się przygotować kolejki w Home Assistancie. Uruchom sekcje pojedynczo.": "Die Warteschlange konnte in Home Assistant nicht angelegt werden. Starte die Zonen einzeln.",
+    "Home Assistant zapisał kolejkę, ale nie wczytuje skryptów. Dodaj w configuration.yaml wiersz „script: !include scripts.yaml” i uruchom go ponownie. Na razie uruchamiaj sekcje pojedynczo.": "Home Assistant hat die Warteschlange gespeichert, lädt aber keine Skripte. Füge in configuration.yaml die Zeile „script: !include scripts.yaml“ hinzu und starte neu. Starte die Zonen bis dahin einzeln.",
     "Zostało {t}": "Noch {t}",
     "Wpisz od 1 do {n} minut.": "Gib 1 bis {n} Minuten ein.",
     "Dodaj podlewanie": "Bewässerung hinzufügen",

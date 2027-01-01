@@ -2298,6 +2298,7 @@
     "Kafelek jest ukryty w pokoju": "Cardul este ascuns în cameră",
     "Pierwszy raz kilka sekcji naraz musi uruchomić administrator.": "Prima dată, mai multe zone trebuie pornite de un administrator.",
     "Nie udało się przygotować kolejki w Home Assistancie. Uruchom sekcje pojedynczo.": "Coada nu a putut fi pregătită în Home Assistant. Pornește zonele una câte una.",
+    "Home Assistant zapisał kolejkę, ale nie wczytuje skryptów. Dodaj w configuration.yaml wiersz „script: !include scripts.yaml” i uruchom go ponownie. Na razie uruchamiaj sekcje pojedynczo.": "Home Assistant a salvat coada, dar nu încarcă scripturi. Adaugă linia „script: !include scripts.yaml” în configuration.yaml și repornește-l. Deocamdată pornește zonele una câte una.",
     "Zostało {t}": "Au rămas {t}",
     "Wpisz od 1 do {n} minut.": "Introdu între 1 și {n} minute.",
     "Dodaj podlewanie": "Adaugă irigare",

@@ -2297,6 +2297,7 @@
     "Kafelek jest ukryty w pokoju": "Il riquadro è nascosto nella stanza",
     "Pierwszy raz kilka sekcji naraz musi uruchomić administrator.": "La prima volta più zone insieme devono essere avviate da un amministratore.",
     "Nie udało się przygotować kolejki w Home Assistancie. Uruchom sekcje pojedynczo.": "Impossibile preparare la coda in Home Assistant. Avvia le zone una alla volta.",
+    "Home Assistant zapisał kolejkę, ale nie wczytuje skryptów. Dodaj w configuration.yaml wiersz „script: !include scripts.yaml” i uruchom go ponownie. Na razie uruchamiaj sekcje pojedynczo.": "Home Assistant ha salvato la coda, ma non carica gli script. Aggiungi la riga “script: !include scripts.yaml” a configuration.yaml e riavvialo. Per ora avvia le zone una alla volta.",
     "Zostało {t}": "Mancano {t}",
     "Wpisz od 1 do {n} minut.": "Inserisci da 1 a {n} minuti.",
     "Dodaj podlewanie": "Aggiungi irrigazione",

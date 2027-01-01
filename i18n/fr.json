@@ -2297,6 +2297,7 @@
     "Kafelek jest ukryty w pokoju": "La tuile est masquée dans la pièce",
     "Pierwszy raz kilka sekcji naraz musi uruchomić administrator.": "La première fois, un administrateur doit lancer plusieurs zones à la fois.",
     "Nie udało się przygotować kolejki w Home Assistancie. Uruchom sekcje pojedynczo.": "La file n’a pas pu être préparée dans Home Assistant. Lancez les zones une par une.",
+    "Home Assistant zapisał kolejkę, ale nie wczytuje skryptów. Dodaj w configuration.yaml wiersz „script: !include scripts.yaml” i uruchom go ponownie. Na razie uruchamiaj sekcje pojedynczo.": "Home Assistant a enregistré la file, mais ne charge pas les scripts. Ajoutez la ligne « script: !include scripts.yaml » à configuration.yaml et redémarrez-le. En attendant, lancez les zones une par une.",
     "Zostało {t}": "Reste {t}",
     "Wpisz od 1 do {n} minut.": "Saisissez de 1 à {n} minutes.",
     "Dodaj podlewanie": "Ajouter un arrosage",

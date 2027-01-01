@@ -2297,6 +2297,7 @@
     "Kafelek jest ukryty w pokoju": "Плочката е скрита в стаята",
     "Pierwszy raz kilka sekcji naraz musi uruchomić administrator.": "Първото пускане на няколко зони трябва да направи администратор.",
     "Nie udało się przygotować kolejki w Home Assistancie. Uruchom sekcje pojedynczo.": "Опашката не можа да се подготви в Home Assistant. Пуснете зоните една по една.",
+    "Home Assistant zapisał kolejkę, ale nie wczytuje skryptów. Dodaj w configuration.yaml wiersz „script: !include scripts.yaml” i uruchom go ponownie. Na razie uruchamiaj sekcje pojedynczo.": "Home Assistant запази опашката, но не зарежда скриптове. Добавете реда „script: !include scripts.yaml“ в configuration.yaml и го рестартирайте. Засега пускайте зоните една по една.",
     "Zostało {t}": "Остават {t}",
     "Wpisz od 1 do {n} minut.": "Въведете от 1 до {n} минути.",
     "Dodaj podlewanie": "Добави поливане",

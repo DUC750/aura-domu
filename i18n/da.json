@@ -2297,6 +2297,7 @@
     "Kafelek jest ukryty w pokoju": "Feltet er skjult i rummet",
     "Pierwszy raz kilka sekcji naraz musi uruchomić administrator.": "Første start af flere zoner skal foretages af en administrator.",
     "Nie udało się przygotować kolejki w Home Assistancie. Uruchom sekcje pojedynczo.": "Køen kunne ikke oprettes i Home Assistant. Start zonerne en ad gangen.",
+    "Home Assistant zapisał kolejkę, ale nie wczytuje skryptów. Dodaj w configuration.yaml wiersz „script: !include scripts.yaml” i uruchom go ponownie. Na razie uruchamiaj sekcje pojedynczo.": "Home Assistant gemte køen, men indlæser ikke scripts. Tilføj linjen “script: !include scripts.yaml” i configuration.yaml, og genstart. Start indtil videre zonerne en ad gangen.",
     "Zostało {t}": "{t} tilbage",
     "Wpisz od 1 do {n} minut.": "Indtast 1 til {n} minutter.",
     "Dodaj podlewanie": "Tilføj vanding",

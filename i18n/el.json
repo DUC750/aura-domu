@@ -2297,6 +2297,7 @@
     "Kafelek jest ukryty w pokoju": "Το πλακίδιο είναι κρυφό στο δωμάτιο",
     "Pierwszy raz kilka sekcji naraz musi uruchomić administrator.": "Την πρώτη φορά πολλές ζώνες μαζί πρέπει να τις ξεκινήσει διαχειριστής.",
     "Nie udało się przygotować kolejki w Home Assistancie. Uruchom sekcje pojedynczo.": "Η ουρά δεν μπόρεσε να δημιουργηθεί στο Home Assistant. Ξεκινήστε τις ζώνες μία μία.",
+    "Home Assistant zapisał kolejkę, ale nie wczytuje skryptów. Dodaj w configuration.yaml wiersz „script: !include scripts.yaml” i uruchom go ponownie. Na razie uruchamiaj sekcje pojedynczo.": "Το Home Assistant αποθήκευσε την ουρά, αλλά δεν φορτώνει σενάρια. Προσθέστε στο configuration.yaml τη γραμμή «script: !include scripts.yaml» και κάντε επανεκκίνηση. Προς το παρόν ξεκινήστε τις ζώνες μία μία.",
     "Zostało {t}": "Απομένουν {t}",
     "Wpisz od 1 do {n} minut.": "Γράψτε από 1 έως {n} λεπτά.",
     "Dodaj podlewanie": "Προσθήκη ποτίσματος",

@@ -2262,6 +2262,7 @@
     "Kafelek jest ukryty w pokoju": "Panelen är dold i rummet",
     "Pierwszy raz kilka sekcji naraz musi uruchomić administrator.": "Första gången måste flera zoner startas av en administratör.",
     "Nie udało się przygotować kolejki w Home Assistancie. Uruchom sekcje pojedynczo.": "Kön kunde inte skapas i Home Assistant. Starta zonerna en i taget.",
+    "Home Assistant zapisał kolejkę, ale nie wczytuje skryptów. Dodaj w configuration.yaml wiersz „script: !include scripts.yaml” i uruchom go ponownie. Na razie uruchamiaj sekcje pojedynczo.": "Home Assistant sparade kön men läser inte in skript. Lägg till raden ”script: !include scripts.yaml” i configuration.yaml och starta om. Starta zonerna en i taget så länge.",
     "Zostało {t}": "{t} kvar",
     "Wpisz od 1 do {n} minut.": "Ange 1 till {n} minuter.",
     "Dodaj podlewanie": "Lägg till bevattning",

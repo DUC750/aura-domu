@@ -265,6 +265,14 @@ test('watering: several zones without the script need an administrator, and a re
   }
 });
 
+test('watering: a Home Assistant that saves the script but does not load scripts says what to add', async () => {
+  const {c,hass,go} = queue(), said = []; c.toast = t => said.push(t); hass.callApi = async () => ({result:'ok'});
+  c.constructor.constructor('globalThis.setTimeout = f => { f(); return 0; }')();
+  for (const z of ['switch.z_1','switch.z_2']) await c.wateringAct('watering-tick',z,0);
+  await go('start');
+  assert.deepEqual(hass.sent,[]); assert.equal(said.length,1); assert.match(said[0],/script: !include scripts\.yaml/); assert.equal(c.pending.size,0);
+});
+
 test('watering: the panel in Settings hides the tile with words and keeps the sensors folded', () => {
   const {c,act} = make(bird()); c.getModel(); act('garden-fold','d:ctl');
   const t = text(c.gardenTile());

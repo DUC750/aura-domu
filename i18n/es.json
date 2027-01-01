@@ -2297,6 +2297,7 @@
     "Kafelek jest ukryty w pokoju": "La tarjeta está oculta en la habitación",
     "Pierwszy raz kilka sekcji naraz musi uruchomić administrator.": "La primera vez, un administrador debe iniciar varias zonas a la vez.",
     "Nie udało się przygotować kolejki w Home Assistancie. Uruchom sekcje pojedynczo.": "No se pudo preparar la cola en Home Assistant. Inicia las zonas una por una.",
+    "Home Assistant zapisał kolejkę, ale nie wczytuje skryptów. Dodaj w configuration.yaml wiersz „script: !include scripts.yaml” i uruchom go ponownie. Na razie uruchamiaj sekcje pojedynczo.": "Home Assistant guardó la cola, pero no carga scripts. Añade la línea «script: !include scripts.yaml» a configuration.yaml y reinícialo. Por ahora, inicia las zonas una por una.",
     "Zostało {t}": "Quedan {t}",
     "Wpisz od 1 do {n} minut.": "Escribe de 1 a {n} minutos.",
     "Dodaj podlewanie": "Añadir riego",
