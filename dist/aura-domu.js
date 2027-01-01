@@ -10064,13 +10064,13 @@ class AuraDomu extends HTMLElement {
       const levels = !dims.length ? [] : lights.length < 3 ? [25,50,100] : [50,100];
       const extra = levels.length ? levels.length + 1 : 2, more = lights.length > 6 - extra;
       const lamps = lights.length < 2 ? [] : lights.filter(r=>toggleDomains.has(r.domain)).slice(0,6 - extra - (more ? 1 : 0));
-      const send = (service,list)=>this.call(`room:${room.id}`,'homeassistant',service,{entity_id:list.map(r=>r.id)},`${T(service === 'turn_on' ? 'Nie udało się zapalić świateł' : 'Nie udało się zgasić świateł')}: ${this.displayText(room.name)}.`);
+      const send = (service,list)=>{ if (list.some(r=>this.needsConfirm(r.id)) && !this.confirmTap(room.id,`ring:${room.id}:${service}`)) return; return this.call(`room:${room.id}`,'homeassistant',service,{entity_id:list.map(r=>r.id)},`${T(service === 'turn_on' ? 'Nie udało się zapalić świateł' : 'Nie udało się zgasić świateł')}: ${this.displayText(room.name)}.`); };
       return [
         ...lamps.map(r=>({key:r.id,cap:this.labelFor(r),glyph:'light',on:r.state === 'on',run:()=>this.toggle(r.id)})),
         // jasność zmieniają zapalone lampy ze ściemnianiem, a gdy żadna się nie świeci, zapalają się wszystkie takie lampy
         ...levels.map(v=>({key:`level-${v}`,cap:T({25:'Słabo',50:'Średnio',100:'Jasno'}[v]),text:`${v}%`,
           on:lit(dims).length > 0 && lit(dims).every(r=>Math.abs(Number(r.attrs.brightness) / 2.55 - v) < 1.5),
-          run:()=>this.call(`ring:${room.id}:level`,'light','turn_on',{entity_id:(lit(dims).length ? lit(dims) : dims).map(r=>r.id),brightness_pct:v},'Nie udało się zmienić jasności.')})),
+          run:()=>{ const target = lit(dims).length ? lit(dims) : dims; if (!lit(dims).length && target.some(r=>this.needsConfirm(r.id)) && !this.confirmTap(room.id,`ring:${room.id}:level:${v}`)) return; return this.call(`ring:${room.id}:level`,'light','turn_on',{entity_id:target.map(r=>r.id),brightness_pct:v},'Nie udało się zmienić jasności.'); }})),
         ...(more ? [{key:'more',cap:T('Więcej'),glyph:'more',run:()=>{ this.closeRing(); this.navigate('room',room.id); }}] : []),
         ...(levels.length || !lights.length ? [] : [{key:'all-on',cap:T('Zapal wszystkie'),glyph:'sun',run:()=>send('turn_on',lights)}]),
         {key:'all-off',cap:T('Zgaś wszystkie'),glyph:'power',run:()=>{ if (allLit.length) return send('turn_off',allLit); }},
@@ -14548,8 +14548,8 @@ class AuraDomu extends HTMLElement {
     };
   }
   gateAskTap(id,val,detail = 1) {
-    const ask = this.gateAskFor(this.row(id)), dlg = this.$('.aura-dialog');
-    if (!ask) { this.gateAsk = null; this.queue(); return; }
+    const cur = this.gateAsk, ask = this.gateAskFor(this.row(id)), dlg = this.$('.aura-dialog');
+    if (!ask) { this.gateAsk = null; if (!cur || !this.gateNext(cur)) this.queue(); return; }
     const back = () => { this.gateAsk = null; if (ask.cam && this.row(ask.cam)) this.details(ask.cam); };
     if (val === 'no') { this.disarm(); back(); if (!this.gateNext(ask) && !ask.cam && !ask.inside) dlg?.close(); this.queue(); return; }
     if (detail > 1) return;
@@ -25106,7 +25106,10 @@ class AuraDomu extends HTMLElement {
     if (act === 'cam-gate' && !(ev.detail > 1)) void this.camGateTap(button.dataset.cam,id);
     if (act === 'press') {
       const domain = id.split('.')[0];
-      if (['button','input_button'].includes(domain)) void this.call(id,domain,'press',{entity_id:id},'Urządzenie nie przyjęło polecenia.');
+      if (['button','input_button'].includes(domain)) {
+        if (!button.dataset.confirm && this.needsConfirm(id) && !this.confirmTap(id)) { this.queue(); return; }
+        void this.call(id,domain,'press',{entity_id:id},'Urządzenie nie przyjęło polecenia.');
+      }
     }
     if (act === 'hvac') void this.call(`${id}:set_hvac_mode`,'climate','set_hvac_mode',{entity_id:id,hvac_mode:button.dataset.val},'Termostat nie przyjął zmiany.');
     if (act === 'preset') void this.call(`${id}:set_preset_mode`,'climate','set_preset_mode',{entity_id:id,preset_mode:button.dataset.val},'Termostat nie przyjął zmiany.');
@@ -25118,7 +25121,7 @@ class AuraDomu extends HTMLElement {
       const n = Number(button.dataset.val), row = this.row(id);
       if (!row || row.domain !== 'light' || this.readOnly(id) || !this.lightLevels(row).includes(n)) return;
       if (row.state !== 'on' && this.needsConfirm(id) && !this.confirmTap(id,`confirm:${id}:level:${n}`)) { this.queue(); return; }
-      void this.dim(id,n);
+      void this.dim(id,n,true);
     }
     if (act === 'cover-preset') {
       // brama, drzwi i nieznane urządzenie: pozycja, która otwiera, dopiero po drugim stuknięciu (jak ▲)
@@ -25185,6 +25188,9 @@ class AuraDomu extends HTMLElement {
     return false;
   }
   async lockCmd(id,cmd) {
+    const dev = this.row(id);
+    if (!dev || !available(dev)) return this.disarm();
+    if (this.readOnly(id)) { this.toast(T('To urządzenie jest w Aurze tylko do podglądu.')); return this.disarm(); }
     const key = cmd === 'open' ? `${id}#open` : id;
     if ((cmd === 'unlock' || cmd === 'open') && this.lockArm !== key) {
       this.lockArm = key;
@@ -25193,8 +25199,6 @@ class AuraDomu extends HTMLElement {
       this.stopSectionEnter();
       return this.queue();
     }
-    const dev = this.row(id);
-    if (!dev || !available(dev)) return this.disarm();
     this.lockArm = null;
     clearTimeout(this.lockArmTimer);
     await this.call(`${id}:${cmd}`,'lock',cmd,{entity_id:id},'Zamek nie przyjął polecenia.');
@@ -25232,15 +25236,22 @@ class AuraDomu extends HTMLElement {
   coverCalls(service,data) {
     if (!['close_cover','set_cover_position'].includes(service)) return [[service,data]];
     // #503: a group with such a blind inside is sent as its blinds, without the ones that cannot do it
-    const bit = service === 'close_cover' ? 2 : 4, can = id => { const a = this._hass?.states?.[id]?.attributes, sf = Number(a?.supported_features ?? NaN); return Boolean(a) && (!Number.isFinite(sf) || (sf & bit) > 0); };
+    const can = (id,gap) => { const r = this.row(id), a = this._hass?.states?.[id]?.attributes, sf = Number(a?.supported_features ?? NaN), bit = gap || service === 'set_cover_position' ? 4 : 2; return Boolean(a) && (!r || available(r)) && (!Number.isFinite(sf) || (sf & bit) > 0); };
     const asked = strList(data?.entity_id), gaps = new Map();
+    const flat = (id,inherited,seen = new Set()) => {
+      if (seen.has(id)) return [];
+      seen.add(id);
+      const own = this.row(id)?.gap || inherited, kids = this.coverMemberIds(this.row(id));
+      return kids.length ? kids.flatMap(k=>flat(k,own,seen)) : [[id,own]];
+    };
     let split = false;
     for (const id of asked) {
-      const own = this.row(id)?.gap || 0, inside = this.coverMembers(id).filter(x=>x !== id);
+      const own = this.row(id)?.gap || 0, kids = this.coverMemberIds(this.row(id));
+      const leaves = kids.length ? flat(id,own) : [];
       // the blind's own light gap goes before the one of its group, and every blind gets one command
-      if (!inside.some(x=>this.row(x)?.gap || own && asked.includes(x))) { gaps.set(id,gaps.get(id) || own); continue; }
+      if (!leaves.length || !leaves.some(([x,g])=>g && g !== own || this.row(x)?.gap || own && asked.includes(x))) { gaps.set(id,gaps.get(id) || own); continue; }
       split = true;
-      for (const x of inside) if (can(x) && !this.readOnly(x)) gaps.set(x,this.row(x)?.gap || gaps.get(x) || own);
+      for (const [x,g] of leaves) if (can(x,g) && !this.readOnly(x)) gaps.set(x,this.row(x)?.gap || gaps.get(x) || g);
     }
     if (!split && ![...gaps.values()].some(Boolean)) return [[service,data]];
     const rest = [...gaps].filter(([,gap])=>!gap).map(([id])=>id), by = new Map();
@@ -25260,9 +25271,9 @@ class AuraDomu extends HTMLElement {
     if (strList(data?.entity_id).some(id=>this.readOnly(id))) { this.toast(T('To urządzenie jest w Aurze tylko do podglądu.')); return false; }
     // #502: a button for many covers moves the rest and asks about the group with a gate that has something in its way
     if (domain === 'cover' && /^(covers$|ring:)/.test(key) && ['open_cover','close_cover','set_cover_position'].includes(service)) {
-      const ids = strList(data?.entity_id), held = ids.filter(id=>this.gateWarnings(id).length);
+      const ids = strList(data?.entity_id), held = ids.filter(id=>this.gateWarnings(id).length), askable = held.filter(id=>this.gateAskFor(this.row(id),{id,service,position:data.position ?? null}));
       if (held.length) {
-        this.gateHeld(held[0],service,{position:data.position ?? null,next:held.slice(1)});
+        if (askable.length) this.gateHeld(askable[0],service,{position:data.position ?? null,next:askable.slice(1)});
         if (held.length === ids.length) return false;
         data = {...data,entity_id:ids.filter(id=>!held.includes(id))};
       }
@@ -25288,8 +25299,10 @@ class AuraDomu extends HTMLElement {
     await this.call(id,domain,entity.state === 'on' ? 'turn_off' : 'turn_on',{entity_id:id},'Home Assistant nie przyjął polecenia.');
   }
 
-  async dim(id,pct) {
+  async dim(id,pct,confirmed = false) {
     if (!id || !Number.isFinite(pct)) return;
+    const row = this.row(id);
+    if (!confirmed && row && row.state !== 'on' && this.needsConfirm(id) && !this.confirmTap(id,`confirm:${id}:dim`)) { this.queue(); return; }
     await this.call(id,'light','turn_on',{entity_id:id,brightness_pct:Math.max(1,Math.min(100,Math.round(pct)))},'Nie udało się zmienić jasności.');
   }
 
@@ -25323,6 +25336,7 @@ class AuraDomu extends HTMLElement {
   async allOff() {
     const ids = this.litLights(this.getModel().rows).map(row=>row.id);
     if (!ids.length || this.pending.has('all-off')) return;
+    if (ids.some(id=>this.needsConfirm(id)) && !this.confirmTap('all-off','confirm:all-off')) return;
     if (await this.call('all-off','homeassistant','turn_off',{entity_id:ids},'Nie udało się zgasić świateł.')) this.toast(T('Zgaszono {n}',{n:plN(ids.length,'światło','światła','świateł')}));
   }
 
