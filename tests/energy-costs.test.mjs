@@ -3,7 +3,12 @@ import test from 'node:test';
 import {loadCard} from './harness.mjs';
 
 function setup(config = {}, prefs = [], answers = {}, metadata = {}, sensors = {}) {
-  const {AuraDomu,storage} = loadCard();
+  const {AuraDomu,storage,run} = loadCard();
+  // the average per day counts the days since the start of the month, so the whole clock stands at 5 December
+  run(`Date = class extends Date {
+    constructor(...args) { super(...(args.length ? args : ['2026-12-05T12:00:00'])); }
+    static now() { return new Date().getTime(); }
+  };`);
   const c = new AuraDomu();
   const calls = [];
   c._hass = {language:'en',config:{currency:'EUR'}, states:{},callWS:async msg=>{
@@ -16,7 +21,6 @@ function setup(config = {}, prefs = [], answers = {}, metadata = {}, sensors = {
   }};
   c.config = {language:'en',energy_page:config};
   c.energyPrefs = {energy_sources:prefs,device_consumption:[]};
-  c.dayKey = ()=>'2026-12-05';
   c.queue = ()=>{};
   c.applyLang();
   const evaluate = async () => { const plan = c.energyCostPlan(config); await c.loadEnergyCosts(plan); return c.energyCostSummary(plan,config); };
