@@ -84,7 +84,7 @@ test('the Settings page has the picker tile and the saved form is checked', () =
   const html = c.evChargeSettings();
   assert.match(html, /Charging statistics/);
   assert.equal((html.match(/data-pick="evcharge"/g) || []).length, 6);
-  assert.match(c.constructor.toString(), /section\('energy'[^\n]*this\.evChargeSettings\(\)/);
+  assert.match(c.constructor.toString(), /topic\('energy-charging'[^\n]*this\.evChargeSettings\(\)/);
   const {run} = loadCard();
   const out = JSON.parse(run(`JSON.stringify(normPrefs({energy:{'ev_charge:sensor.a':{charge_energy:'sensor.b',charge_cost:'<x>',charge_period:'monthly',evil:1},'ev_charge:<x>':{charge_energy:'sensor.b'},'ev_charge:sensor.c':{charge_period:'nope'}}}).energy)`));
   assert.deepEqual(out, {'ev_charge:sensor.a':{charge_energy:'sensor.b',charge_period:'monthly'}});

@@ -30,6 +30,15 @@ test('the cameras are one topic and no setting is lost', () => {
   for (const label of ['Kamera po dzwonku', 'Przyciski przy kamerze', 'Ruch kamery przez skrypty']) assert.match(part, new RegExp(label));
 });
 
+test('Energy is a list of topics and every tile is in one', () => {
+  const part = section(settings(make()), 'energy');
+  assert.deepEqual(topics(part), ['energy-sensors', 'energy-daily', 'energy-price', 'energy-peak', 'energy-charging']);
+  assert.equal(part.match(/<article class="tile/g).length, 5);
+  for (const label of ['Czujniki energii', 'Liczniki dzienne', 'Cena prądu', 'Szczyt mocy', 'Statystyki ładowania']) assert.match(part, new RegExp(`<b>${label}</b>`));
+  const c = make(); c.evPictureSettings = () => '<article class="tile">car</article>'; c.evChargeSettings = () => '<article class="tile">charging</article>'; c.pvForecastSettings = () => '<article class="tile">pv</article>';
+  assert.deepEqual(topics(section(settings(c), 'energy')).slice(4), ['energy-car', 'energy-charging', 'energy-forecast']);
+});
+
 test('a tab is hidden from its own page, with the way back', () => {
   const c = make();
   assert.match(c.tabEditTools('media'), /data-act="tab-hide-page" data-val="media"/);

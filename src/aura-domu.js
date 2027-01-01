@@ -23879,6 +23879,15 @@ class AuraDomu extends HTMLElement {
       topic('servers','Serwery','device',serverNames || T('Brak'),this.serverTile()),
       topic('type','Rodzaj domu','home',this.heatCfg() ? T(this.heatSystem() === 'rooms' ? 'Mieszkanie bez kotła' : 'Dom z kotłem') : '',this.homeTypeTile()),
     ].join('')}</div>`;
+    const energySec = topicList([
+      topic('energy-sensors','Czujniki energii','bolt','',energyTile),
+      topic('energy-daily','Liczniki dzienne','bolt','',this.dailyMetersSettings()),
+      topic('energy-price','Cena prądu','bolt','',priceTile),
+      topic('energy-peak','Szczyt mocy','pylon','',peakTile),
+      topic('energy-car','Obrazek auta','car','',this.evPictureSettings()),
+      topic('energy-charging','Statystyki ładowania','car','',this.evChargeSettings()),
+      topic('energy-forecast','Prognoza PV','sun',T(this.prefs().energy?.forecast !== false ? 'Włączone' : 'Wyłączone'),this.pvForecastSettings())
+    ]);
     const heatingSec = topicList([
       topic('heat-place','Gdzie pokazać ogrzewanie','home','',this.heatTabTile()),
       topic('heat-main','Główny termostat','thermo','',this.heatSourceTile()),
@@ -23904,7 +23913,7 @@ class AuraDomu extends HTMLElement {
     const settingsHTML = `<div class="cards settings-layout">
       ${section('appearance','Menu i wygląd','sun',appearance,state('appearance'))}
       ${section('home','Dom','home',homeSec,state('home'))}
-      ${section('energy','Energia','bolt',`${energyTile}${this.dailyMetersSettings()}${priceTile}${peakTile}${this.evPictureSettings()}${this.evChargeSettings()}${this.pvForecastSettings()}`,state('energy'))}
+      ${section('energy','Energia','bolt',energySec,state('energy'))}
       ${section('heating','Ogrzewanie','fire',heatingSec)}
       ${section('devices','Urządzenia','device',devicesSec,state('devices'))}
       ${section('diagnostics','Diagnostyka konfiguracji','settings',diagnostics)}
@@ -25231,6 +25240,9 @@ class AuraDomu extends HTMLElement {
       this.applySettingsSearch();
       const target = this.$('#settings-body [data-settings-section="'+button.dataset.val+'"]');
       this.openSettingsSection(target);
+      // the energy buttons lead to the sensors: their topic opens too
+      const sensors = button.dataset.val === 'energy' && target?.querySelector?.('[data-topic="energy-sensors"]');
+      if (sensors) { (this.topicOpen ||= new Set()).add('energy-sensors'); sensors.open = true; }
       target?.scrollIntoView({block:'start'});
       target?.focus({preventScroll:true});
       return;

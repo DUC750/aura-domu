@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **Charts in a room:** Edit in Customise opens the settings of a chart tile again. Before, nothing happened.
+- **Energy settings:** Settings → Energy is now a short list of topics, like Home and Heating. Tap one to open it.
 
 ## 0.43.0
 
