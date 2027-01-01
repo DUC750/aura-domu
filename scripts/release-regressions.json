@@ -844,6 +844,18 @@
       "calendar-typing-471.test.mjs",
       "history-tile-368.test.mjs"
     ],
+    "0.40.0 chips at the top of Home (500)": [
+      "home-chips-500.test.mjs"
+    ],
+    "0.40.0 whole floors move in Settings (498)": [
+      "floor-order.test.mjs"
+    ],
+    "0.40.0 Turn all off reaches lights with a hidden tile (497)": [
+      "room-card-hidden-tiles.test.mjs"
+    ],
+    "0.40.0 players hidden in Home Assistant stay off Media": [
+      "media.test.mjs"
+    ],
     "0.39.0 live charts with a reading every 5 to 60 minutes (496)": [
       "chart-steps-496.test.mjs"
     ],

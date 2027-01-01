@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.40.0
+
+- **Chips at the top of Home:** choose which chips you see next to the clock (lights, temperature, power, people, bins, batteries and more) and change their order with the arrows. Settings → Home and household → Chips at the top of Home. An alarm always comes first and cannot be hidden.
+- **Move whole floors:** Settings → Rooms and floors now has arrows for each floor. A floor moves with all its rooms on Home, Rooms, Blinds and Climate.
+- **Hidden lights:** a light hidden on the page of its room is no longer counted on the room card and on Home. "Turn all off" still turns it off, so nothing stays on without you knowing.
+- **Media:** players hidden in Home Assistant are no longer shown, so you can get rid of duplicates from Cast or Alexa. You can show them again in Customise on the Media tab.
+- **Energy:** Settings now tell you when the same sensor is chosen for the grid and the solar panels.
+- **Fixes:** settings changed on another device arrive also after a short break in the connection, and there is a small gap between the cover and the title of the music on Home.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.39.0
 
 - **Live charts:** follow a roast, solar power, car charging or any other sensor with a number. The History and statistics tile now has 1, 3, 6, 12 and 24 hours, with a reading every 5, 15, 30 or 60 minutes. You can also show the current interval, refreshed every minute. Tap the gear → Add tile → History and statistics.
