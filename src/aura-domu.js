@@ -5830,6 +5830,16 @@ const sharedSections = {
     hidden:ids=>sharedList(ids,30,id=>sharedEntityId(id) && id.startsWith('person.')),
   }),
 };
+// Layout managed from the card YAML (`managed:`), so it can be edited with the dashboard config.
+// Same shape and validation as the shared dashboard sections; invalid sections are ignored.
+const managedSections = config => {
+  const out = {};
+  for (const [area,value] of Object.entries(isObj(config?.managed) ? config.managed : {})) {
+    if (Object.hasOwn(sharedSections,area) && sharedSections[area](value)) out[area] = structuredClone(value);
+    else console.warn(`aura-domu: ignored invalid "managed.${area}"`);
+  }
+  return out;
+};
 const readSharedDashboard = (value,dashboard) => {
   if (value == null) return {status:'empty'};
   if (!screenFields(value,{v:v=>v === 1,dashboard:d=>d === dashboard,enabled:sharedFlag,
@@ -5955,6 +5965,7 @@ class AuraDomu extends HTMLElement {
 
   setConfig(config) {
     this.config = config || {};
+    this.managed = managedSections(this.config);
     if (this.isConnected && this.virtualStorageKey !== this.virtualDashboardKey()) this.startPrefs();
     this.applyLang();
     this.invalidate();
@@ -24275,12 +24286,14 @@ class AuraDomu extends HTMLElement {
     if (this._hass?.user?.is_admin && sameSharedDashboardScope(draft?.scope,this.sharedDashboardScope())) return draft;
   }
   sharedArea(area) {
+    if (this.managed?.[area]) return this.managed[area];
     const draft = this.activeSharedDraft();
     if (draft) return draft.sections[area];
     const snapshot = this.sharedDashboardState().snapshot;
     return snapshot?.enabled ? snapshot.sections[area] : undefined;
   }
   editSharedArea(area,edit) {
+    if (this.managed?.[area]) { this.toast(T('Ustawia administrator pulpitu')); return true; }
     const draft = this.activeSharedDraft();
     if (!draft?.sections[area]) {
       if (!this.sharedArea(area) && !(draft?.base?.enabled && draft.base.sections[area])) return false;
