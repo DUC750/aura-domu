@@ -7191,7 +7191,9 @@ class AuraDomu extends HTMLElement {
     const days = dtf(loc(),{timeZone,...(all.length > 8 || !long ? {day:'numeric',month:'short'} : {weekday:'short'})});
     const hours = dtf(loc(),{timeZone,hour12:this.hour12(),...(this.hour12() ? {hour:'numeric',...(every < 60 && {minute:'2-digit'})} : {hour:'2-digit',minute:'2-digit'})});
     // "12:30 pm" needs about 56 px with a gap, "12:30" and "12 pm" about 40
-    const fit = every ? Math.min(240,Math.max(120,Math.ceil((this.hour12() && every < 60 ? 56 : 40) * (end - start) / (every * 60000) / 2 / 60 - .1) * 60)) : 0;
+    // #507: up to 90 px the common rule for narrow charts is enough
+    const need = every ? (this.hour12() && every < 60 ? 56 : 40) * (end - start) / (every * 60000) / 2 : 0;
+    const fit = need > 90 ? Math.min(240,Math.max(120,Math.ceil(need / 60 - .1) * 60)) : 0;
     const midnight = t => dtf('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone}).format(t) === '00:00';
     const lines = ticks.map(v=>`M0 ${y(v)}H600`).join('') + marks.map(t=>`M${at(t) * 6} 0V100`).join('');
     const nums = numf({minimumFractionDigits:digits,maximumFractionDigits:digits});
