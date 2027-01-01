@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Charts in a room:** Edit in Customise opens the settings of a chart tile again. Before, nothing happened.
+
 ## 0.43.0
 
 **New**

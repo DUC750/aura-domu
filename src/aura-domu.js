@@ -10514,7 +10514,9 @@ class AuraDomu extends HTMLElement {
     const own = OWN_TABS.includes(tab);
     if (!this.specialTabAllowed(tab,type) || !this.specialPageMatches(tab) || this.editing) return;
     const tc = this.tabCustom(tab), expected = id && specialId(id) && tc.special?.[id];
-    if (id && (!expected || (!own && !specialTileType(expected.type)?.anyTab) || !this.canMoveSpecial(tab,'tile:' + id))) return;
+    if (id && (!expected || (!own && !specialTileType(expected.type)?.anyTab) || tc.hide.includes('tile:' + id) ||
+      // #510: a room is customised with its own mode, not as a tab
+      !(tab.startsWith('room:') ? this.editMode : this.tabEdit === tab))) return;
     if (!id && (!SPECIAL_TILE_CREATION_ENABLED || (own && this.tabEdit !== tab && tc.add.length))) return;
     const kind = expected ? expected.type : type, editor = specialTileType(kind)?.editor;
     if (!editor) return;

@@ -101,3 +101,18 @@ test('#470 a daily mean uses the hours that exist, and a late last hour is asked
   assert.ok(Number.isFinite(gone.points[6]));
   assert.equal(gone.late,true);
 });
+
+test('#510 a chart in a room opens its editor and saves, also without a name',()=>{
+  const {card} = setup(), tab = 'room:salon', prefs = {entities:{},rooms:{},cameras:{},energy:{},ui:{tab_tiles:{[tab]:{special:{[id]:{type:'history',options:{entity,name:'',range:'24h'}}}}}}};
+  card.prefs = () => prefs; card.setPrefs = f => f(prefs); card.queue = () => {}; card.toast = () => {};
+  let opened = null; card.openEditor = e => { opened = e; };
+  card.ui.page = 'room'; card.ui.area = 'salon';
+  card.openSpecialTileEditor(tab,id); assert.equal(opened,null,'only while customising');
+  card.editMode = true;
+  card.openSpecialTileEditor(tab,id);
+  assert.equal(opened?.id,id); assert.equal(opened.draft.name,'');
+  const result = card.editSpecialTile(tab,'update',id,{instance:{type:'history',options:{entity,name:'Prąd',range:'7d'}},expected:opened.expected});
+  assert.notEqual(result?.ok,false,JSON.stringify(result));
+  card.ui.area = 'kuchnia'; opened = null;
+  card.openSpecialTileEditor(tab,id); assert.equal(opened,null,'not from another room');
+});
