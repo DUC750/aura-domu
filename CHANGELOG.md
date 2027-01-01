@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+**New**
+- **Garden watering for more systems:** besides Rain Bird, Aura now finds Hydrawise, Rachio, RainMachine, OpenSprinkler, B-hyve, Gardena and Irrigation Unlimited. Choose the time, tap a zone, stop everything.
+- **Any other valves and switches:** add them in Settings → Devices → Garden watering. There you also choose the zones, programs, rain sensor, room, names and order. A plain valve has no timer, and the tile says so.
+
 ## 0.42.0
 
 **New**

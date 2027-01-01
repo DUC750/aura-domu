@@ -978,6 +978,7 @@ button.srv-box:active,button.srv-row:active{box-shadow:var(--sunken-sm)}
 .srv-set{width:100%;box-sizing:border-box;border-top:1px solid color-mix(in srgb,var(--muted) 14%,transparent);padding:12px 0}.srv-set>.f1-row{margin-bottom:8px}
 .srv-set .cost-sensors{gap:10px 14px;margin-top:12px}
 .hrv-set .own-path{margin-top:10px}.hrv-set .cost-sensors>.set-label{grid-column:1/-1;margin:10px 0 0}#settings .hrv-set .cost-sensors .ui-pref>p{font-weight:500}
+:is(#garden-settings,#heat-tab,#house-temp){scroll-margin-block-start:calc(var(--header-height,0px) + 80px)}.garden-set .set-label{margin:14px 0 6px}.garden-row{margin-bottom:6px}.garden-name{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;gap:8px;border:0;background:none;padding:4px 0;font:inherit;color:var(--ink);text-align:start}.garden-name b{font-weight:500;overflow-wrap:anywhere}.garden-name small{color:var(--muted)}.garden-name svg{width:15px;height:15px;flex:none;color:var(--muted)}
 @media(max-width:600px){.hrv-set .cost-sensors{gap:8px}.hrv-set .ui-pref{display:flex;align-items:center;justify-content:space-between;gap:12px}#settings .hrv-set .ui-pref>p:first-child{margin:0;flex:0 1 auto;min-width:0}.hrv-set .ui-pref>button{flex:0 1 auto;width:auto;min-width:0;max-width:62%}}
 .srv-set .own-path{flex-wrap:wrap}.srv-set .own-path input{flex:1 1 180px;max-width:320px}
 .bat-line{display:flex;align-items:center;gap:10px}
@@ -2773,8 +2774,9 @@ const EN = {
   'Ukryj: {n}':'Hide: {n}',
   'Piętro':'Floor',
   'Pokoje i piętra':'Rooms and floors','Pokaż obecność w pokojach':'Show room presence','Pokaż sceny na stronach pokoi':'Show scenes on room pages','Ruch kamery':'Move the camera','Pozycja startowa':'Home position','Przybliż':'Zoom in','Oddal':'Zoom out','Tylko obecność':'Presence only',
-  'Podlewanie':'Watering','Sekcja {n}':'Zone {n}','Program {n}':'Program {n}','Nie podlewa':'Not watering','Czujnik deszczu':'Rain sensor','Pada':'Raining','Sucho':'Dry','Następne podlewanie':'Next watering','Czas podlewania':'Watering time','Krócej':'Shorter','Dłużej':'Longer','Wstrzymaj podlewanie':'Pause watering','Zatrzymaj podlewanie':'Stop watering','Podlewa od {t}':'Watering since {t}','Sekcje':'Zones','Programy':'Programs','Nazwy':'Names','Sekcje i programy':'Zones and programs','Stuknij, aby zmienić nazwę albo ukryć, np. Trawnik zamiast Sekcja 1.':'Tap to rename or hide, for example Lawn instead of Zone 1.','Sterownik podlewania nie przyjął polecenia.':'The watering controller rejected the command.','Samowystarczalność dziś':'Self-sufficiency today','Z własnych źródeł':'From own sources','Nadchodzące dni':'Coming days','Nadchodzące dni pod miesiącem':'Coming days below the month','Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.':'A list of events in the coming days below the month view, for example a week ahead.',
+  'Podlewanie':'Watering','Sekcja {n}':'Zone {n}','Program {n}':'Program {n}','Nie podlewa':'Not watering','Czujnik deszczu':'Rain sensor','Pada':'Raining','Sucho':'Dry','Następne podlewanie':'Next watering','Czas podlewania':'Watering time','Krócej':'Shorter','Dłużej':'Longer','Wstrzymaj podlewanie':'Pause watering','Zatrzymaj podlewanie':'Stop watering','Podlewa od {t}':'Watering since {t}','Sekcje':'Zones','Programy':'Programs','Sekcje i programy':'Zones and programs','Stuknij, aby zmienić nazwę albo ukryć, np. Trawnik zamiast Sekcja 1.':'Tap to rename or hide, for example Lawn instead of Zone 1.','Sterownik podlewania nie przyjął polecenia.':'The watering controller rejected the command.','Samowystarczalność dziś':'Self-sufficiency today','Z własnych źródeł':'From own sources','Nadchodzące dni':'Coming days','Nadchodzące dni pod miesiącem':'Coming days below the month','Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.':'A list of events in the coming days below the month view, for example a week ahead.',
   'Zaznacz kilka':'Select several','Zaznaczone: {n}':'Selected: {n}','Cała sekcja':'Whole section','Zakończ zaznaczanie':'Stop selecting','Zaznacz kafelek: {n}':'Mark tile: {n}','Stuknij kafelki do ukrycia.':'Tap the tiles to hide.',
+  'Podlewanie ogrodu':'Garden watering','Sekcje i nazwy':'Zones and names','Dodaj podlewanie':'Add watering','Bez czasu':'No timer','Znalezione samo':'Found automatically','Znalezione samo, z Twoimi zmianami':'Found automatically, with your changes','Dodane ręcznie':'Added by you','Przywróć automatyczny wybór':'Restore automatic selection','Stuknij nazwę, aby ją zmienić albo ukryć sekcję.':'Tap a name to change it or to hide the zone.','Wybierz sekcje: zawory albo przełączniki, które puszczają wodę.':'Choose the zones: valves or switches that turn on the water.','Wybierz pokój, w którym ma być kafelek.':'Choose the room for the tile.','Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.':'“Turn on” has no timer: the water runs until you stop it.','Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.':'Zones, programs and the rain sensor on one tile in a room. Aura finds {list} by itself. Add other valves and switches by hand.',
   'Wskaźnik na kafelku pokoju':'Room tile indicator','Co widać na kafelku':'Shown on the tile','Dostosuj kafelek':'Customise tile','Przyciski i wybór programu':'Buttons and programme choice','Stuknij, aby ukryć albo pokazać. Pełna lista zostaje w „Szczegóły”.':'Tap to hide or show. The full list stays under “Details”.','Podgrzewacz wody nie przyjął zmiany.':'The water heater rejected the change.','W tej grupie':'In this group','Przyciski wszystkich rolet':'Buttons for all blinds',
   'Grupy rolet':'Blind groups','Utwórz grupę rolet':'Create a blind group','Edytuj grupę rolet':'Edit the blind group','Rolety w grupie':'Blinds in the group','Pokaż kafelek grupy':'Show the group tile','To zwykła grupa w Home Assistant. Działa też w automatyzacjach i głosem.':'This is a normal Home Assistant group. It also works in automations and by voice.','Wpisz nazwę.':'Enter a name.','Wybierz co najmniej 2 rolety.':'Choose at least 2 blinds.','Tę grupę zmienisz tylko w Home Assistant.':'You can change this group only in Home Assistant.',
   'Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.':'Set the room order and hide rooms or whole floors you don’t need. Saved to your HA account.',
@@ -2928,7 +2930,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-1cf8de98972719e4.json","checksum":"1cf8de98972719e40f115ad2e910cb622c1720d03aefb8f7ddc86afef9e85504"},{"code":"cs","name":"Čeština","filename":"language-cs-385b2bc8fdb44cf0.json","checksum":"385b2bc8fdb44cf0f49b379079f1a6efeb22987d12a36b85ecb3b01075d70fce"},{"code":"da","name":"Dansk","filename":"language-da-4cc29e05a04879b2.json","checksum":"4cc29e05a04879b2ae64d1a11992809116451ad8b9d67b7d8a32ac0efd1ff5c0"},{"code":"de","name":"Deutsch","filename":"language-de-a398c805f8aff869.json","checksum":"a398c805f8aff8691be8234ebb52a1c9049adab876b1535317bea408391b75df"},{"code":"el","name":"Ελληνικά","filename":"language-el-ca35d8ca38b6e8ef.json","checksum":"ca35d8ca38b6e8ef753245183665934ca58685be131eb5b044dc6940b38f4cb2"},{"code":"es","name":"Español","filename":"language-es-26cc2adcaf6e6832.json","checksum":"26cc2adcaf6e6832ec527f323cee9d51ea57d6a89adc36558ad73709658e9686"},{"code":"fr","name":"Français","filename":"language-fr-073775711b81ba5c.json","checksum":"073775711b81ba5c12d0e475ea020144bb4643295a632dcde65080e15d51491c"},{"code":"hu","name":"Magyar","filename":"language-hu-b56e75050184bfba.json","checksum":"b56e75050184bfba0bc90f5790bb1571046f5aef6ea75cd9f207f318c1229a3f"},{"code":"it","name":"Italiano","filename":"language-it-d452ca3f1e3132c8.json","checksum":"d452ca3f1e3132c852ca2cc75c77f1bd0a58cf7c96ef0e8fcc9fb3ecb923c2cf"},{"code":"nl","name":"Nederlands","filename":"language-nl-aa8816c94bbe68c2.json","checksum":"aa8816c94bbe68c2dd3de314a7bc3c20fe91853c37d9aff6112e649971183a71"},{"code":"pt","name":"Português","filename":"language-pt-f0602841d60dba80.json","checksum":"f0602841d60dba809c0fc9ba45936c1b48430db3a9332575d00560a2797de123"},{"code":"ro","name":"Română","filename":"language-ro-9e335bef34cd28c1.json","checksum":"9e335bef34cd28c123e0b408b5a5c004c6e73cae5b1a9d313f0d7b75adf0f13c"},{"code":"ru","name":"Русский","filename":"language-ru-b42f1c69dc6a204a.json","checksum":"b42f1c69dc6a204a0f7a6e2656ab39aa96f4520b2dcc24264ff930acbeb60736"},{"code":"sk","name":"Slovenčina","filename":"language-sk-8261086f954ea38d.json","checksum":"8261086f954ea38dbc4275721480c0104cc44aad3033e90e3d4f1632c21ce399"},{"code":"sv","name":"Svenska","filename":"language-sv-9519a47d77e23975.json","checksum":"9519a47d77e23975a5a16c5536c1f38f70242bf08319de08b2bd1bcb931fb78e"},{"code":"th","name":"ไทย","filename":"language-th-c4dd36871ef04761.json","checksum":"c4dd36871ef047610ac4fad7b1fe13c2d364ac62ee20ab5bbc692477be992fad"},{"code":"uk","name":"Українська","filename":"language-uk-2f9b334ac4ddcd49.json","checksum":"2f9b334ac4ddcd4924401537749a53b2ff64516ba39b1008b62a9983dbfd63b0"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-4a7beb43e19a284b.json","checksum":"4a7beb43e19a284b143e90c9440a6e54ce1ceb97902c25bc87b5df7b21d88a65"},{"code":"cs","name":"Čeština","filename":"language-cs-416ca2ec4971c7c4.json","checksum":"416ca2ec4971c7c440e278ccc36038596abce1a951c9c2ba67020698bace4ee6"},{"code":"da","name":"Dansk","filename":"language-da-16a38b319a879722.json","checksum":"16a38b319a879722447fbad94959e6bba0aa421815caa8ebfa92378064171e9d"},{"code":"de","name":"Deutsch","filename":"language-de-194cea37a0ab1b3e.json","checksum":"194cea37a0ab1b3e7f5e6c7e20c4f03576e5ec7515bada47c0959abaa4f7b876"},{"code":"el","name":"Ελληνικά","filename":"language-el-aef09d0d7b877187.json","checksum":"aef09d0d7b8771875a7a0ef9fca9900c0c4d3326b98a40e1cd7cca39a0fad7e5"},{"code":"es","name":"Español","filename":"language-es-2594eb10553aa1c1.json","checksum":"2594eb10553aa1c10013f4fbe6bbcddc0c9a256aa92e5678110fc6fa1c3d37a2"},{"code":"fr","name":"Français","filename":"language-fr-f101d5b3cc392fee.json","checksum":"f101d5b3cc392fee5eef80dbd7c2924b5b8fb59597db4f8220d8924cbe24731f"},{"code":"hu","name":"Magyar","filename":"language-hu-fb20171dfbbb34f3.json","checksum":"fb20171dfbbb34f348f7039c2675dfd3e2f5ab09021ef9077d86e67919a72f79"},{"code":"it","name":"Italiano","filename":"language-it-7812cf1162bde117.json","checksum":"7812cf1162bde11729a58ae209c32693eb8fcf8e444f6e0b65a0308a8bb0c42b"},{"code":"nl","name":"Nederlands","filename":"language-nl-7694c3360f7152cb.json","checksum":"7694c3360f7152cb02e158e954b5988e102c21fdb818328a19c69c277ff02e6b"},{"code":"pt","name":"Português","filename":"language-pt-1dcda3db1d941e3e.json","checksum":"1dcda3db1d941e3e812395967bd87e2bced2b0f6ffc4284d97c3fa11de24cfe5"},{"code":"ro","name":"Română","filename":"language-ro-f2db70eb3eff1cba.json","checksum":"f2db70eb3eff1cba10a078772bd3078c76f0d1e3be8785de41f208741eea071a"},{"code":"ru","name":"Русский","filename":"language-ru-f56c6e2ae7f3d3ba.json","checksum":"f56c6e2ae7f3d3ba3db9c1faeeb914b5440ade4a4ee1deb6fac7f3a89eed32a6"},{"code":"sk","name":"Slovenčina","filename":"language-sk-8ec21809b56cc13e.json","checksum":"8ec21809b56cc13e461cf8cb63abbcb363dbfe92c6a01b093f152b2e7c00c5fb"},{"code":"sv","name":"Svenska","filename":"language-sv-1adc8167323e7f91.json","checksum":"1adc8167323e7f91b60a08a5ea6fd728a2cae78af46419b1ae95ffc0130e5e98"},{"code":"th","name":"ไทย","filename":"language-th-dd7968cc0fb4bf2a.json","checksum":"dd7968cc0fb4bf2af4fbd2571aec6905172332ecbcbe394ade9baf08dffaa059"},{"code":"uk","name":"Українська","filename":"language-uk-319b8c2df2d29277.json","checksum":"319b8c2df2d292779d90f831a2d8ea33a497773e0c0826115195e96e80623d85"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3192,10 +3194,55 @@ const fanDeviceType = row => /purif|oczysz|air|powietrz|core/.test(fold(`${row.n
 const isFanName = row => /(^|[\s_.])fan|wentyl/.test(fold(`${row.name} ${oid(row)}`));
 // #385: rekuperator (HRV / ERV / MVHR) — jedno urządzenie HA z wentylatorem, czterema temperaturami powietrza i przepływami.
 // Karta jest ogólna (ThesslaGreen AirPack, Zehnder ComfoAir, Brink, Komfovent…): bierze tylko to, co urządzenie ma.
-// garden watering: controllers whose zones can run for a chosen time. Rain Bird: every zone is a switch on its own device
-// below the controller; the programs, the rain sensor and the rain delay sit on the controller
-const WATERING = {rainbird:{service:'start_irrigation',field:'duration'}};
+// garden watering: controllers whose zones can run for a chosen time. The command gives the time to the controller, so the water
+// stops also when Aura is closed. `unit` changes minutes into what the command takes; `one`: a stop ends every zone at once
+const WATERING = {
+  rainbird:{service:'start_irrigation',field:'duration',one:true},
+  hydrawise:{service:'start_watering',field:'duration'},
+  rachio:{service:'start_watering',field:'duration'},
+  rainmachine:{service:'start_zone',field:'zone_run_time',unit:60},
+  opensprinkler:{service:'run_station',field:'run_seconds',unit:60,stop:'stop'},
+  bhyve:{service:'start_watering',field:'minutes'},
+  gardena_smart_system:{service:'valve_open',field:'duration',unit:60},
+  gardena_bluetooth:{},
+  irrigation_unlimited:{service:'manual_run',field:'time',unit:'clock',stop:'cancel'},
+};
 const WATER_MINUTES = [1,2,3,5,10,15,20,30,45,60,90,120];
+const waterOn = row => ['on','open','opening'].includes(row?.state);
+// what an entity of a watering integration is: a zone, a program, or '' (a setting, e.g. "zone enabled" or "automatic watering")
+const waterKind = (row,e,byId) => {
+  const p = e?.platform, tk = String(e?.translation_key || ''), o = row.id.split('.')[1], d = row.domain, a = row.attrs;
+  if (e?.entity_category) return '';
+  if (p === 'rainbird') return d === 'switch' ? 'zone' : d === 'button' && (tk ? tk === 'run_program' : /_run_/.test(row.id)) ? 'program' : '';
+  // one zone is a valve, a "manual watering" switch and a "watering" sensor; "automatic watering" off stops the plan for a year
+  if (p === 'hydrawise') return d === 'valve' || d === 'switch' && (tk ? tk === 'manual_watering' : /_manual_watering$/.test(o)) || d === 'binary_sensor' && (tk ? tk === 'watering' : /_watering$/.test(o)) ? 'zone' : '';
+  if (p === 'rachio') return d !== 'switch' || ['standby','rain_delay'].includes(tk) || !tk && /_(standby|rain_delay)$/.test(o) ? '' : a['Zone number'] == null && ('Enabled' in a && 'Duration' in a || /_schedule(_\d+)?$/.test(o)) ? 'program' : 'zone';
+  if (p === 'rainmachine') return d !== 'switch' || tk || /_enabled(_\d+)?$/.test(o) ? '' : /^program/.test(a.activity_type || (/program/.test(o) ? 'program' : '')) ? 'program' : 'zone';
+  if (p === 'opensprinkler') {
+    if (d !== 'binary_sensor') return '';
+    const kind = /_(station|program)_running(_\d+)?$/.exec(o)?.[1] || (a.device_class === 'running' ? a.opensprinkler_type : '');
+    if (kind === 'program') return 'program';
+    // the main valve and the stations turned off in the controller are not zones to start
+    return kind === 'station' && a.is_master !== true && byId.get(`switch.${o.replace('_station_running','_station_enabled')}`)?.state !== 'off' ? 'zone' : '';
+  }
+  if (p === 'irrigation_unlimited') return d === 'binary_sensor' && (/_c\d+_z\d+$/.test(o) || a.zone_id != null && a.zone_count == null) ? 'zone' : '';
+  return d === 'valve' && ['bhyve','gardena_smart_system','gardena_bluetooth'].includes(p) ? 'zone' : '';
+};
+// other entities of the same device that a command needs: {start, stop, all}
+const waterLinks = (ids,byId,registry) => {
+  const byDev = new Map(), out = {};
+  for (const row of byId.values()) { const e = registry[row.id]; if (e?.device_id && Object.hasOwn(WATERING,e.platform)) { if (!byDev.has(e.device_id)) byDev.set(e.device_id,[]); byDev.get(e.device_id).push(row); } }
+  for (const id of ids) {
+    const e = registry[id], list = byDev.get(e?.device_id) || [], find = test => list.find(r=>registry[r.id].platform === e.platform && test(r,String(registry[r.id].translation_key || '')))?.id;
+    if (e?.platform === 'hydrawise') {
+      const zone = d => find(r=>r.domain === d && waterKind(r,registry[r.id],byId) === 'zone');
+      out[id] = {start:zone('binary_sensor'),stop:zone('valve') || zone('switch')};
+    }
+    if (e?.platform === 'gardena_bluetooth') out[id] = {start:find((r,tk)=>r.domain === 'number' && (tk === 'manual_watering_time' || /manual_watering_time$/.test(r.id)))};
+    if (e?.platform === 'opensprinkler') out[id] = {all:find(r=>r.domain === 'switch' && (r.attrs.opensprinkler_type === 'controller' || /_enabled$/.test(r.id) && !/_(station|program)_enabled/.test(r.id)))};
+  }
+  return out;
+};
 function findWatering(byId,registry,devices) {
   const groups = new Map(), out = new Map();
   for (const row of byId.values()) {
@@ -3206,19 +3253,59 @@ function findWatering(byId,registry,devices) {
     groups.get(key).rows.push(row);
   }
   for (const [key,{platform,rows}] of groups) {
-    const tk = r => String(registry[r.id].translation_key || ''), of = d => rows.filter(r=>r.domain === d);
-    const order = (a,b)=>(Number(a.attrs.zone) || 0) - (Number(b.attrs.zone) || 0) || collator.compare(a.id,b.id);
-    const zones = of('switch').sort(order), first = list => list[0]?.id || '';
+    const tk = r => String(registry[r.id].translation_key || ''), of = d => rows.filter(r=>r.domain === d), first = list => list[0]?.id || '', bird = platform === 'rainbird';
+    const no = r => Number(r.attrs.zone ?? r.attrs['Zone number'] ?? r.attrs.index ?? 0) || 0, order = (a,b)=>no(a) - no(b) || collator.compare(a.id,b.id);
+    const all = rows.filter(r=>waterKind(r,registry[r.id],byId) === 'zone');
+    // Hydrawise: one entity per zone, the valve if there is one
+    const rank = r => ['valve','switch','binary_sensor'].indexOf(r.domain), zones = platform !== 'hydrawise' ? all.sort(order)
+      : all.filter(r=>!all.some(x=>x !== r && registry[x.id].device_id === registry[r.id].device_id && rank(x) < rank(r))).sort(order);
     if (!zones.length) continue;
-    const delay = first(of('number')), rain = first(of('binary_sensor')), calendar = first(of('calendar'));
-    const programs = of('button').filter(r=>tk(r) ? tk(r) === 'run_program' : /_run_/.test(r.id)).sort(order);
-    const next = of('sensor').filter(r=>tk(r) === 'program_next_run' || r.attrs.device_class === 'timestamp');
-    const entity = delay || rain || calendar || zones[0].id, d = devices[key];
-    out.set(entity,{type:'irrigation',entity,platform,zones:zones.map(r=>r.id),programs:programs.map(r=>r.id),next:next.map(r=>r.id),rain,delay,calendar,
-      name:d?.name_by_user || '',rows:rows.map(r=>r.id)});
+    const named = (r,re) => re.test(tk(r)) || re.test(r.id.split('.')[1]);
+    const delay = bird ? first(of('number')) : '', rain = first(of('binary_sensor').filter(r=>bird || named(r,/(^|_)rain_?(sensor)?$/))), calendar = first(of('calendar'));
+    const programs = rows.filter(r=>waterKind(r,registry[r.id],byId) === 'program').sort(order);
+    const next = of('sensor').filter(r=>bird ? tk(r) === 'program_next_run' || r.attrs.device_class === 'timestamp' : r.attrs.device_class === 'timestamp' && named(r,/next/));
+    // Rain Bird: everything is on the tile. Others: settings such as "zone enabled" stay where they were
+    const ids = list => list.map(r=>r.id), links = waterLinks(ids(zones),byId,registry), used = [...ids(all),...ids(programs),...ids(next),rain,calendar,...Object.values(links).map(l=>platform === 'gardena_bluetooth' ? l.start : '')];
+    out.set(`d:${key}`,{main:bird ? delay || rain || calendar : '',platform,zones:ids(zones),programs:ids(programs),next:[...ids(next),calendar].filter(Boolean),rain,delay,
+      name:devices[key]?.name_by_user || '',rows:bird ? ids(rows) : used.filter(Boolean)});
   }
   return out;
 }
+// the same chosen in Settings. Saved as ui.watering: {'d:<device_id>' (found by Aura) | 'own1'…: {name?, hidden?, room?, order?, <role>: entity | 'none' | [entities]}}
+const WATER_ROLES = {zones:{label:'Sekcje',many:true},programs:{label:'Programy',many:true},rain:{label:'Czujnik deszczu'},next:{label:'Następne podlewanie',many:true},delay:{label:'Wstrzymaj podlewanie'}};
+const waterWithChoices = (auto,prefs,byId,registry) => {
+  const P = isObj(prefs) ? prefs : {}, out = new Map(), claimed = new Set();
+  const make = (key,base) => {
+    const own = isObj(P[key]) ? P[key] : {}, spec = {type:'irrigation',key,zones:[],programs:[],next:[],rain:'',delay:'',...base};
+    for (const [role,{many}] of Object.entries(WATER_ROLES)) {
+      const v = own[role];
+      if (many ? Array.isArray(v) : typeof v === 'string') spec[role] = many ? v.filter(id=>byId.has(id)) : v === 'none' ? '' : byId.has(v) ? v : spec[role];
+    }
+    const place = id => { const i = (Array.isArray(own.order) ? own.order : []).indexOf(id); return i < 0 ? 999 : i; };
+    for (const role of ['zones','programs']) spec[role] = spec[role].filter(id=>!claimed.has(id)).map((id,i)=>[id,i]).sort((a,b)=>place(a[0]) - place(b[0]) || a[1] - b[1]).map(([id])=>id);
+    spec.calendar = spec.next.find(id=>id.startsWith('calendar.')) || '';
+    spec.next = spec.next.filter(id=>!id.startsWith('calendar.'));
+    if (own.name) spec.name = own.name;
+    if (own.room != null) spec.room = String(own.room);
+    spec.entity = spec.main && byId.has(spec.main) ? spec.main : spec.zones[0] || spec.programs[0] || '';
+    spec.link = waterLinks([...spec.zones,...spec.programs],byId,registry);
+    return spec;
+  };
+  for (const key of Object.keys(P).filter(k=>/^own[1-9]$/.test(k)).sort()) {
+    const spec = make(key,{manual:true,name:''});
+    spec.rows = [...spec.zones,...spec.programs];
+    if (!spec.entity) continue;
+    for (const id of spec.rows) claimed.add(id);
+    out.set(key,spec);
+  }
+  for (const [key,base] of auto) {
+    const spec = make(key,base);
+    if (P[key]?.hidden === true) spec.hidden = true;
+    else if (!spec.zones.length && !spec.programs.length) spec.empty = true;
+    out.set(key,spec);
+  }
+  return out;
+};
 const HRV_NAME = /rekuperat|recuperat|rekuperac|(^|[\s_.-])(hrv|erv|mvhr|vmc)([\s_.-]|$)|airpack|comfo[\s_.-]?air|comfoconnect|heat[\s_.-]?recovery|energy[\s_.-]?recovery|lueftungsanlage|luftungsanlage|wohnraumluftung|komfortluftung|double[\s_.-]?flux|wtw[\s_.-]?unit|warmteterugwin|ventilation[\s_.-]?unit|centrala[\s_.-]?wentyl/;
 const HRV_AIR = {
   outdoor:/outdoor|outside|czerpni|(^|[\s_.-])(oda|out)([\s_.-]|$)|zewn|aussen|ausen|exterieur|exterior|esterna|buiten|fresh|intake|aussenluft|venkovni/,
@@ -3301,21 +3388,27 @@ const HRV_ROLES = {entity:{label:'Wentylator'},mode:{label:'Tryb'},boost:{label:
   outdoor:{label:'Powietrze zewnętrzne'},supply:{label:'Powietrze nawiewane'},extract:{label:'Powietrze wywiewane'},exhaust:{label:'Powietrze wyrzucane'},supply_flow:{label:'Przepływ nawiewu'},extract_flow:{label:'Przepływ wywiewu'},
   bypass:{label:'Bypass'},gwc:{label:'GWC'},filter:{label:'Filtr'},filter_alarms:{label:'Wymiana filtra',many:true},alarms:{label:'Alarmy',many:true},extra:{label:'Dodatkowe odczyty',many:true}};
 const HRV_MAX = 8, HRV_KEY = /^(?:d:[a-z0-9_-]{1,64}|own[1-9])$/i;
-const cleanHrvUnits = v => {
+const cleanUnits = (v,roles,max,more = ()=>{}) => {
   if (!isObj(v)) return undefined;
-  const ref = x => typeof x === 'string' && ENTITY_REF.test(x) && !x.includes('#'), out = {};
+  const ref = x => typeof x === 'string' && ENTITY_REF.test(x) && !x.includes('#'), refs = x => [...new Set(x.filter(ref))].slice(0,max), out = {};
   for (const [key,u] of Object.entries(v).slice(0,30)) {
     if (!HRV_KEY.test(key) || !isObj(u)) continue;
     const o = {};
     if (typeof u.name === 'string' && u.name.trim()) o.name = u.name.trim().slice(0,40);
     if (u.hidden === true) o.hidden = true;
-    for (const [role,{many}] of Object.entries(HRV_ROLES)) {
-      if (many ? Array.isArray(u[role]) : u[role] === 'none' && role !== 'entity' || ref(u[role])) o[role] = many ? [...new Set(u[role].filter(ref))].slice(0,30) : u[role];
+    for (const [role,{many}] of Object.entries(roles)) {
+      if (many ? Array.isArray(u[role]) : u[role] === 'none' && role !== 'entity' || ref(u[role])) o[role] = many ? refs(u[role]) : u[role];
     }
+    more(u,o,refs);
     if (Object.keys(o).length || key.startsWith('own')) out[key] = o;
   }
   return Object.keys(out).length ? out : undefined;
 };
+const cleanHrvUnits = v => cleanUnits(v,HRV_ROLES,30);
+const cleanWatering = v => cleanUnits(v,WATER_ROLES,60,(u,o,refs)=>{
+  if (Array.isArray(u.order)) o.order = refs(u.order);
+  if (typeof u.room === 'string' && u.room && u.room.length <= 64) o.room = u.room;
+});
 // beginnings of the identifier shared by the entities of one unit: fan.airpack_ventilation → airpack_ventilation, airpack
 const HRV_TAIL = /_(?:fan|ventilation|ventilator|unit|speed|control|mode|operating|operation|wentylator|wentylacja|sterowanie|bieg|predkosc|tryb|pracy|lufter|luftung|betriebsart)$/;
 const hrvStems = id => { const out = [String(id || '').split('.')[1] || '']; while (HRV_TAIL.test(out.at(-1))) out.push(out.at(-1).replace(HRV_TAIL,'')); return out.filter(Boolean); };
@@ -3919,6 +4012,7 @@ const PREF_CLEAN = {
     : ['kids_on','setup_help','bins_in_events','bins_on_top','home_weather','room_presence','room_presence_motion','room_scenes'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
     : id === 'servers' ? cleanServers(v)
     : id === 'ventilation' ? cleanHrvUnits(v)
+    : id === 'watering' ? cleanWatering(v)
     : id === 'ma_user' ? (maUserOk(v) ? v : undefined)
     : id === 'heat_pump' ? (['on','off'].includes(v) ? v : undefined)
     : id === 'heat_pump_boiler' ? (v === 'both' ? v : undefined)
@@ -7448,7 +7542,7 @@ class AuraDomu extends HTMLElement {
     const sub = !hideArea && row.roomName && row.roomName !== T('Bez pokoju') ? this.displayText(row.roomName) : '';
     if (row.domain === 'climate') return this.climateCard({entity:id});
     if (row.domain === 'water_heater') return this.waterCard({entity:id});
-    { const w = this.wateringOf(id); if (w && !w.zones.includes(id) && !w.programs.includes(id)) return this.wateringCard({entity:w.entity}); }
+    { const w = this.wateringOf(id); if (w && !w.zones.includes(id) && !w.programs.includes(id)) return this.wateringCard(this.wateringDevice(w)); }
     if (row.domain === 'cover' && this.coverKindOf(row) === 'shade') return this.blindTile({entity:id},sub);
     const glyph = this.prefs().entities[id]?.icon || glyphFor[row.domain] || 'device';
     const isOn = row.state === 'on' || row.state === 'playing' || ['heating','cooling'].includes(row.attrs.hvac_action);
@@ -8232,6 +8326,7 @@ class AuraDomu extends HTMLElement {
     });
     this.root.addEventListener('submit', ev => {
       if (ev.target.matches?.('.ma-user-form')) { ev.preventDefault(); void this.pickMaUser(ev.target.querySelector('.ma-user-name')?.value); return; }
+      if (ev.target.matches?.('.garden-name-form')) { ev.preventDefault(); this.gardenRename(ev.target.dataset.val,ev.target.querySelector('input')?.value); return; }
       if (ev.target.matches?.('.hrv-name-form')) { ev.preventDefault(); this.hrvRename(ev.target.dataset.val,ev.target.querySelector('input')?.value); return; }
       if (ev.target.matches?.('.server-name-form')) { ev.preventDefault(); this.serverRename(ev.target.dataset.val,ev.target.querySelector('input')?.value); return; }
       if (!ev.target.matches('.energy-cost-form')) return;
@@ -8593,8 +8688,9 @@ class AuraDomu extends HTMLElement {
     // #385: rekuperatory — encje urządzenia nie trafiają osobno do pokoju (wentylator, termostat, czujniki), tylko jako jedna karta
     this.hrvAuto = findHrvDevices(rows,registry,devices);
     this.hrvDevs = hrvWithChoices(this.hrvAuto,this.uiPrefs().ventilation,byId);
-    this.waterDevs = findWatering(byId,registry,this._hass?.devices || {});
-    for (const [id,spec] of this.waterDevs) for (const x of spec.rows) { const w = byId.get(x); if (w) w.watering = id; }
+    this.waterAuto = findWatering(byId,registry,this._hass?.devices || {});
+    this.waterDevs = waterWithChoices(this.waterAuto,this.uiPrefs().watering,byId,registry);
+    for (const [key,spec] of this.waterDevs) if (!spec.hidden && !spec.empty) for (const id of spec.rows) { const w = byId.get(id); if (w) w.watering ||= key; }
     for (const [dev,spec] of this.hrvDevs) for (const id of spec.rows) { const r = byId.get(id); if (r && (!r.hrv || spec.manual)) r.hrv = dev; }
     const cycles = new Set(rows.filter(r=>['sensor','select','button'].includes(r.domain) && APPLIANCE_DATA.test(r.id.split('.')[1])).map(r=>registry[r.id]?.device_id).filter(Boolean));
     for (const r of rows) if (r.domain === 'binary_sensor' && ['door','window','opening'].includes(r.attrs.device_class)) {
@@ -8627,6 +8723,15 @@ class AuraDomu extends HTMLElement {
         }
         if (room) room.devices = [...(room.devices || []),{...device,[VIRTUAL_DEVICE]:virtualId}];
       }
+    }
+    // watering placed in a room in Settings, also in rooms written in YAML
+    for (const spec of this.waterDevs.values()) {
+      if (!spec.room || spec.hidden || spec.empty) continue;
+      let i = editedRooms.findIndex(r=>String(r.id) === spec.room);
+      const spare = i < 0 && !own && this.auto.spare.find(r=>String(r.id) === spec.room);
+      if (spare) i = editedRooms.push(spare) - 1;
+      const room = editedRooms[i];
+      if (room && !(room.devices || []).some(d=>d.type === 'irrigation' && byId.get(d.entity)?.watering === spec.key)) editedRooms[i] = {...room,devices:[...(room.devices || []),this.wateringDevice(spec)]};
     }
     const allRooms = roomsCfg.length || editedRooms.length ? this.sortRooms(editedRooms) : null;
     this.allRooms = allRooms || [];
@@ -8936,6 +9041,7 @@ class AuraDomu extends HTMLElement {
       if (id === 'task_lists') return multi('Listy zadań',this.pickerList(ents(r=>r.domain === 'todo')),10);
       if (id.startsWith('server|')) return this.serverPickOptions(id);
       if (id.startsWith('hrv|')) return this.hrvPickOptions(id);
+      if (id.startsWith('garden|')) return this.gardenPickOptions(id);
       if (id === 'quick') return multi('Szybkie akcje',this.pickerList(ents(r=>QUICK_DOMAINS.includes(r.domain) && !this.readOnly(r.id)),r=>this.displayText(r.roomName)),12);
       if (id === 'home_cams') return multi('Kamery w kafelku na Domu',this.allCams().map(row=>[row.id,this.labelFor(row)]));
       if (id === 'home_rooms') return multi('Pokoje na Domu',(this.allRooms || []).map(r=>[String(r.id),String(this.displayText(r.name || r.id))]),60);
@@ -10859,7 +10965,7 @@ class AuraDomu extends HTMLElement {
     if (!row) { dlg.close(); return; }
     const own = this.layoutPrefs('entities')[row.id] || {};
     const shared = ed.tab && this.sharedArea('customTabs');
-    const name = `<p class="note-line">${T('Nazwa w Aura domu')}</p><input class="ed-input ed-name" data-id="${escapeHTML(row.id)}" value="${escapeHTML(shared ? this.tilePresentation(row.id)?.name || '' : own.name || '')}" placeholder="${escapeHTML(this.wateringOf(row.id)?.entity === row.id ? T('Podlewanie') : row.name)}" maxlength="60" aria-label="${escapeHTML(T('Nazwa w Aura domu'))}">`;
+    const name = `<p class="note-line">${T('Nazwa w Aura domu')}</p><input class="ed-input ed-name" data-id="${escapeHTML(row.id)}" value="${escapeHTML(shared ? this.tilePresentation(row.id)?.name || '' : own.name || '')}" placeholder="${escapeHTML(this.wateringOf(row.id)?.main === row.id ? T('Podlewanie') : row.name)}" maxlength="60" aria-label="${escapeHTML(T('Nazwa w Aura domu'))}">`;
     if (ed.tab) {
       if (!shared || !this.canEditOwnTabs() || !shared[ed.tab]?.tiles?.add?.includes(row.id)) { dlg.close(); return; }
       this.setHTML('.aura-dialog',`<h2>${escapeHTML(this.ownTileLabel(ed.tab,row.id,row))}</h2>${name}
@@ -10874,7 +10980,7 @@ class AuraDomu extends HTMLElement {
     const changed = this.sharedArea('entities') ? Object.hasOwn(this.sharedArea('entities'),row.id) : isObj(this.prefs().entities[row.id]) || Boolean(stream);
     const needs = this.placeNeeds(row);
     const hint = text => `<p class="ed-need" role="status">${escapeHTML(T(text))}</p>`;
-    const water = this.wateringOf(row.id), title = !water || row.alias ? this.labelFor(row) : water.entity === row.id ? water.name || T('Podlewanie') : water.zones.includes(row.id) ? this.wateringName(row,'zone') : water.programs.includes(row.id) ? this.wateringName(row,'program') : this.labelFor(row);
+    const water = this.wateringOf(row.id), title = !water || row.alias ? this.labelFor(row) : water.main === row.id ? water.name || T('Podlewanie') : water.zones.includes(row.id) ? this.wateringName(row,'zone') : water.programs.includes(row.id) ? this.wateringName(row,'program') : this.labelFor(row);
     this.setHTML('.aura-dialog',`<h2>${escapeHTML(title)}</h2><p class="ed-sub">${escapeHTML(row.id)}${now ? ` · ${escapeHTML(T('Rozpoznane: {k}',{k:T(KIND_LABEL[now] || now)}))}` : ''}</p>
       ${name}
       ${this.canHeat(row) || own.central_heat != null ? `<p class="note-line">${T('Część centralnego ogrzewania')}</p><div class="modes">${btn('ed-central-heat',T('Automatycznie'),'',own.central_heat == null)}${btn('ed-central-heat',T('Tak'),'yes',own.central_heat === true)}${btn('ed-central-heat',T('Nie'),'no',own.central_heat === false)}</div>` : ''}
@@ -11720,8 +11826,9 @@ class AuraDomu extends HTMLElement {
       }
       // one tile per watering controller, in the room of the controller or else of its first zone with a room
       for (const spec of this.waterDevs?.values() || []) {
+        if (spec.room || spec.hidden || spec.empty || byId.get(spec.main)?.hidden) continue;
         const home = [spec.entity,...spec.zones].find(id=>list.some(x=>x.rows.some(r=>r.id === id)));
-        if (!byId.get(spec.entity)?.hidden && area.rows.some(r=>r.id === home)) (cfg.devices ||= []).push({type:'irrigation',name:spec.name || T('Podlewanie'),entity:spec.entity});
+        if (area.rows.some(r=>r.id === home)) (cfg.devices ||= []).push(this.wateringDevice(spec));
       }
       // AGD w obszarze: pralka, suszarka, zmywarka — urządzenie HA z czujnikiem stanu (i czasem do końca, postępem)
       const devs = devices, byDev = new Map();
@@ -16369,28 +16476,69 @@ class AuraDomu extends HTMLElement {
   }
   /* ---------- garden watering: zones for a chosen time, programs, rain and the next start ---------- */
   wateringOf(id) { const row = this.row(id); return row?.watering ? this.waterDevs?.get(row.watering) || null : null; }
+  wateringDevice(spec) { return {type:'irrigation',name:spec.name || T('Podlewanie'),entity:spec.entity,watering:spec.key}; }
   // "Rain Bird Sprinkler 3" and "Run PGM A" say little: a zone and a program with a number or a letter, unless the user named them
   wateringName(row,kind) {
     if (row.alias) return this.displayText(row.alias);
     const text = String(row.attrs.friendly_name || row.name || ''), m = kind === 'zone' ? /sprinkler\s*(\d+)$/i.exec(text) : /(?:pgm|program)\s*([a-z0-9])$/i.exec(text);
-    return m ? T(kind === 'zone' ? 'Sekcja {n}' : 'Program {n}',{n:m[1].toUpperCase()}) : this.labelFor(row);
+    if (m) return T(kind === 'zone' ? 'Sekcja {n}' : 'Program {n}',{n:m[1].toUpperCase()});
+    const e = this._hass?.entities?.[row.id], p = e?.platform, d = this._hass?.devices?.[e?.device_id], device = String(d?.name_by_user || d?.name || '').trim(), label = this.labelFor(row);
+    if (!Object.hasOwn(WATERING,p || '')) return label;
+    if (p === 'hydrawise' && device) return this.displayText(device);
+    const short = p === 'opensprinkler' ? label.replace(/\s+(station|program) running$/i,'') : p === 'rachio' ? label.replace(/\s+schedule$/i,'') : label;
+    return device && short.length > device.length + 1 && short.toLowerCase().startsWith(`${device.toLowerCase()} `) ? cap(short.slice(device.length + 1)) : short;
   }
-  wateringTimed(spec) { const w = WATERING[spec.platform]; return Boolean(w && this._hass?.services?.[spec.platform]?.[w.service]); }
+  // the commands of one zone: start(minutes) is a list of calls, stop is one call. A plain valve or switch has no time, so nobody would stop it
+  wateringHow(spec,row) {
+    const p = this._hass?.entities?.[row.id]?.platform || '', w = Object.hasOwn(WATERING,p) && waterKind(row,this._hass.entities[row.id],this.getModel().byId) === 'zone' ? WATERING[p] : null, link = spec.link?.[row.id] || {}, id = row.id;
+    const has = name => Boolean(name && this._hass?.services?.[p]?.[name]), simple = (x,on) => { const d = x.split('.')[0]; return d === 'valve' ? [d,on ? 'open_valve' : 'close_valve',{entity_id:x}] : ['switch','input_boolean'].includes(d) ? [d,on ? 'turn_on' : 'turn_off',{entity_id:x}] : null; };
+    const stop = w && has(w.stop) ? [p,w.stop,{entity_id:id}] : simple(row.domain === 'binary_sensor' ? link.stop || id : id,false), open = simple(row.domain === 'binary_sensor' ? link.stop || id : id,true);
+    const num = p === 'gardena_bluetooth' && w ? this.row(link.start) : null;
+    if (num && available(num)) return {timed:true,stop,start:min=>[['number','set_value',{entity_id:num.id,value:min * 60}],open]};
+    const target = p === 'hydrawise' ? link.start : id;
+    if (!w || !has(w.service) || !target || !stop) return {timed:false,stop,start:()=>open && stop ? [open] : []};
+    return {timed:true,stop,start:min=>[[p,w.service,{entity_id:target,[w.field]:w.unit === 'clock' ? `${String(Math.floor(min / 60)).padStart(2,'0')}:${String(min % 60).padStart(2,'0')}:00` : min * (w.unit || 1)}]]};
+  }
+  wateringProgram(spec,row) {
+    const d = row.domain, id = row.id, all = spec.link?.[id]?.all, press = ['button','input_button'].includes(d);
+    if (d === 'binary_sensor') return {start:this._hass?.services?.opensprinkler?.run_program ? ['opensprinkler','run_program',{entity_id:id}] : null,stop:all ? ['opensprinkler','stop',{entity_id:all}] : null,on:row.state === 'on'};
+    return {start:[d,press ? 'press' : 'turn_on',{entity_id:id}],stop:press ? null : [d,'turn_off',{entity_id:id}],on:!press && row.state === 'on'};
+  }
+  // everything that has to be sent so that no zone is left running: programs first, or they would open the next zone
+  wateringStops(spec) {
+    const out = new Map(), add = (key,c) => { if (c && !out.has(key)) out.set(key,c); }, R = this._hass?.entities || {}, D = this._hass?.devices || {};
+    const rows = ids => ids.map(id=>this.row(id)).filter(Boolean);
+    for (const r of rows(spec.programs)) { const p = this.wateringProgram(spec,r); if (p.on) add(JSON.stringify(p.stop),p.stop); }
+    for (const r of rows(spec.zones).filter(waterOn)) {
+      const e = R[r.id], all = spec.link?.[r.id]?.all, c = all && this._hass?.services?.opensprinkler?.stop ? ['opensprinkler','stop',{entity_id:all}] : this.wateringHow(spec,r).stop;
+      add(WATERING[e?.platform]?.one ? `one:${D[e.device_id]?.via_device_id || e.device_id}` : JSON.stringify(c),c);
+    }
+    return [...out.values()];
+  }
   wateringMinutes(spec) {
     this.waterMin ||= new Map();
-    if (!this.waterMin.has(spec.entity)) {
+    const k = spec.main || spec.key;
+    if (!this.waterMin.has(k)) {
       let v = 10;
-      try { v = Number(localStorage.getItem(`aura-domu:watering:${spec.entity}`)) || 10; } catch {}
-      this.waterMin.set(spec.entity,WATER_MINUTES.includes(v) ? v : 10);
+      try { v = Number(localStorage.getItem(`aura-domu:watering:${k}`)) || 10; } catch {}
+      this.waterMin.set(k,WATER_MINUTES.includes(v) ? v : 10);
     }
-    return this.waterMin.get(spec.entity);
+    return this.waterMin.get(k);
   }
-  // the next start: the sensors of the programs, or the calendar of the controller (its times are in the Home Assistant time zone)
+  // the next start: the sensors of the programs or zones, what a zone says about itself, or the calendar of the controller (its times are in the Home Assistant time zone)
   wateringNext(spec) {
     const named = text => { const m = /(?:pgm|program)\s*([a-z0-9])\b/i.exec(String(text || '')); return m ? spec.programs.map(id=>this.row(id)).find(r=>r && new RegExp(`(?:pgm|program)[\\s_]*${m[1]}$`,'i').test(r.attrs.friendly_name || r.name || r.id)) : null; };
     const what = text => { const p = named(text); return p ? this.wateringName(p,'program') : ''; };
-    const now = Date.now(), times = spec.next.map(id=>this.row(id)).filter(available).map(r=>({t:Date.parse(r.state),name:what(String(r.attrs.friendly_name || r.name).replace(/\s*next run$/i,''))})).filter(x=>x.t > now).sort((a,b)=>a.t - b.t);
-    if (times.length) { const k = this.dayKey(times[0].t); return {day:k,clock:this.time(times[0].t),name:times[0].name}; }
+    const now = Date.now(), R = this._hass?.entities || {}, dev = id => R[id]?.device_id, zones = spec.zones.map(id=>this.row(id)).filter(Boolean), programs = spec.programs.map(id=>this.row(id)).filter(Boolean);
+    // a sensor on the device of one zone is about this zone
+    const ofZone = r => { const list = zones.filter(z=>dev(z.id) && dev(z.id) === dev(r.id)); return zones.length > 1 && list.length === 1 ? this.wateringName(list[0],'zone') : ''; };
+    const at = (text,name) => {
+      const v = String(text || ''), m = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}):(\d{2})/.exec(v), t = Date.parse(v);
+      return m && t > now ? {t,name,day:/(Z|[+-]\d{2}:?\d{2})$/.test(v) ? this.dayKey(t) : m[1],clock:this.time(t)} : null;
+    };
+    const times = [...spec.next.map(id=>this.row(id)).filter(available).map(r=>at(r.state,what(String(r.attrs.friendly_name || r.name).replace(/\s*next run$/i,'')) || ofZone(r))),
+      ...[...zones.map(r=>[r,'zone']),...programs.map(r=>[r,'program'])].map(([r,kind])=>at(r.attrs.next_start_time || r.attrs.next_start || r.attrs.next_run,this.wateringName(r,kind)))].filter(Boolean).sort((a,b)=>a.t - b.t);
+    if (times.length) return times[0];
     const cal = this.row(spec.calendar), m = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}):(\d{2})/.exec(cal && available(cal) ? cal.attrs.start_time || '' : '');
     if (!m || cal.state === 'on' || this.dayDiff(m[1]) < 0) return null;
     return {day:m[1],clock:dtf(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:'UTC'}).format(Date.parse(`${m[1]}T${m[2]}:${m[3]}:00Z`)),name:what(cal.attrs.message)};
@@ -16398,36 +16546,36 @@ class AuraDomu extends HTMLElement {
   wateringCard(item) {
     const spec = this.wateringOf(item.entity);
     if (!spec) return '';
-    const main = this.row(spec.entity), zones = spec.zones.map(id=>this.row(id)).filter(r=>r && !r.hidden), programs = spec.programs.map(id=>this.row(id)).filter(r=>r && !r.hidden);
-    const key = `watering:${spec.entity}`, busy = [...this.pending].some(k=>String(k).startsWith(key)), run = zones.filter(r=>r.state === 'on'), live = zones.some(available);
-    const timed = this.wateringTimed(spec), min = this.wateringMinutes(spec), rain = this.row(spec.rain), wet = Boolean(rain) && rain.state === 'on', e = escapeHTML(spec.entity);
+    const main = this.row(spec.main), zones = spec.zones.map(id=>this.row(id)).filter(r=>r && !r.hidden), programs = spec.programs.map(id=>this.row(id)).filter(r=>r && !r.hidden);
+    const key = `watering:${spec.entity}`, busy = [...this.pending].some(k=>String(k).startsWith(key)), run = spec.zones.map(id=>this.row(id)).filter(waterOn), playing = programs.filter(r=>this.wateringProgram(spec,r).on), live = !zones.length || zones.some(available);
+    const how = new Map(zones.map(r=>[r.id,this.wateringHow(spec,r)])), timed = zones.some(r=>how.get(r.id).timed && !this.readOnly(r.id)), free = zones.some(r=>!how.get(r.id).timed && !this.readOnly(r.id)), min = this.wateringMinutes(spec), rain = this.row(spec.rain), wet = Boolean(rain) && rain.state === 'on', e = escapeHTML(spec.entity);
     { const t = this.targets.get(spec.delay); if (t && (String(t.value) === String(Number(this.row(spec.delay)?.state)) || Date.now() - t.at > 8000)) this.targets.delete(spec.delay); }
     const delay = this.row(spec.delay), days = delay && available(delay) ? Number(this.targets.get(spec.delay)?.value ?? delay.state) : NaN, next = this.wateringNext(spec);
     const since = run.length ? Math.min(...run.map(r=>Date.parse(this._hass?.states?.[r.id]?.last_changed) || Date.now())) : 0;
-    const big = !live ? T('Brak odczytu') : run.length ? andList(run.map(r=>this.wateringName(r,'zone'))) : T('Nie podlewa');
+    const big = !live ? T('Brak odczytu') : run.length ? andList(run.map(r=>this.wateringName(r,'zone'))) : playing.length ? andList(playing.map(r=>this.wateringName(r,'program'))) : T('Nie podlewa');
     const nd = next ? this.dayDiff(next.day) : 0, day = !next ? '' : nd === 0 ? T('dziś') : nd === 1 ? T('jutro') : this.binDate(next.day,{weekday:'short',day:'numeric',month:'short'});
     const rows = [rain && [T('Czujnik deszczu'),!available(rain) ? T('Brak odczytu') : T(wet ? 'Pada' : 'Sucho')],
       next && [T('Następne podlewanie'),[`${day} ${next.clock}`,next.name].filter(Boolean).join(' · ')]].filter(Boolean)
       .map(([k,v])=>`<div><span>${escapeHTML(k)}</span><b>${escapeHTML(cap(v))}</b></div>`).join('');
     const step = (act,label,value,down,up,names) => `<div class="water-step"><span>${escapeHTML(label)}</span><button class="round" data-act="${act}" data-id="${e}" data-step="-1" aria-label="${escapeHTML(names[0])}" ${down ? '' : 'disabled'}>−</button><b aria-live="polite">${escapeHTML(value)}</b><button class="round" data-act="${act}" data-id="${e}" data-step="1" aria-label="${escapeHTML(names[1])}" ${up ? '' : 'disabled'}>+</button></div>`;
     const i = WATER_MINUTES.indexOf(min), mins = n => T('{n} min',{n});
-    const time = timed && zones.some(r=>!this.readOnly(r.id)) ? step('watering-min',T('Czas podlewania'),mins(min),i > 0,i < WATER_MINUTES.length - 1,[T('Krócej'),T('Dłużej')]) : '';
+    const time = timed ? step('watering-min',T('Czas podlewania'),mins(min),i > 0,i < WATER_MINUTES.length - 1,[T('Krócej'),T('Dłużej')]) : '';
     const max = Number(delay?.attrs.max ?? 14), lock = !delay || this.readOnly(delay.id);
     const wait = Number.isFinite(days) ? step('watering-delay',T('Wstrzymaj podlewanie'),days > 0 ? plN(days,'dzień','dni','dni') : T('nie'),!lock && days > 0,!lock && days < max,[T('Krócej'),T('Dłużej')]) : '';
     const arm = id => this.needsConfirm(id) ? this.confirmAttrs(id) : '';
-    const zoneBtn = r => { const on = r.state === 'on', off = !available(r) || this.readOnly(r.id) || busy; return `<button class="water-zone" data-act="watering-zone" data-id="${escapeHTML(r.id)}" aria-pressed="${on}"${on ? '' : arm(r.id)} ${off ? 'disabled' : ''}>${icon(on ? 'pause' : 'water')}<span><b>${escapeHTML(this.wateringName(r,'zone'))}</b><small>${escapeHTML(!available(r) ? T('Brak odczytu') : on ? T('Zatrzymaj') : timed ? mins(min) : T('Włącz'))}</small></span></button>`; };
-    const progBtn = r => `<button class="mini" data-act="watering-program" data-id="${escapeHTML(r.id)}"${arm(r.id)} ${r.state === 'unavailable' || this.readOnly(r.id) || busy ? 'disabled' : ''}>${icon('play')}${escapeHTML(this.wateringName(r,'program'))}</button>`;
-    const stop = run.length && !this.readOnly(run[0].id) ? `<button class="mini water-stop" data-act="watering-stop" data-id="${e}" ${busy ? 'disabled' : ''}>${icon('power')}${escapeHTML(T('Zatrzymaj podlewanie'))}</button>` : '';
-    return `<article class="tile watering${run.length ? ' active' : ''}" data-entity="${e}"><span class="label">${icon('water')}${escapeHTML(main?.alias ? this.displayText(main.alias) : spec.name ? this.displayText(spec.name) : T('Podlewanie'))}</span><div class="card-body">
+    const zoneBtn = r => { const on = waterOn(r), h = how.get(r.id), off = !available(r) || this.readOnly(r.id) || busy || !h.stop; return `<button class="water-zone" data-act="watering-zone" data-id="${escapeHTML(r.id)}" aria-pressed="${on}"${on ? '' : arm(r.id)} ${off ? 'disabled' : ''}>${icon(on ? 'pause' : 'water')}<span><b>${escapeHTML(this.wateringName(r,'zone'))}</b><small>${escapeHTML(!available(r) ? T('Brak odczytu') : on ? T('Zatrzymaj') : h.timed ? mins(min) : T('Włącz'))}</small></span></button>`; };
+    const progBtn = r => { const p = this.wateringProgram(spec,r), press = p.on ? p.stop : p.start; return `<button class="mini" data-act="watering-program" data-id="${escapeHTML(r.id)}"${p.stop ? ` aria-pressed="${p.on}"` : ''}${p.on ? '' : arm(r.id)} ${r.state === 'unavailable' || this.readOnly(r.id) || busy || !press ? 'disabled' : ''}>${icon(p.on ? 'pause' : 'play')}${escapeHTML(this.wateringName(r,'program'))}</button>`; };
+    const going = [...run,...playing], stop = going.length && !this.readOnly(going[0].id) ? `<button class="mini water-stop" data-act="watering-stop" data-id="${e}" ${busy ? 'disabled' : ''}>${icon('power')}${escapeHTML(T('Zatrzymaj podlewanie'))}</button>` : '';
+    return `<article class="tile watering${going.length ? ' active' : ''}" data-entity="${e}"><span class="label">${icon('water')}${escapeHTML(main?.alias ? this.displayText(main.alias) : spec.name ? this.displayText(spec.name) : T('Podlewanie'))}</span><div class="card-body">
       <span class="big-value">${escapeHTML(big)}</span>${run.length ? `<small>${escapeHTML(T('Podlewa od {t}',{t:this.time(since)}))}</small>` : ''}${stop ? `<div class="device-actions">${stop}</div>` : ''}
-      ${rows ? `<div class="device-rows">${rows}</div>` : ''}${time}<div class="water-zones" role="group" aria-label="${escapeHTML(T('Sekcje'))}">${zones.map(zoneBtn).join('')}</div>
+      ${rows ? `<div class="device-rows">${rows}</div>` : ''}${time}${zones.length ? `<div class="water-zones" role="group" aria-label="${escapeHTML(T('Sekcje'))}">${zones.map(zoneBtn).join('')}</div>` : ''}${free ? `<p class="note-line">${escapeHTML(T('Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.'))}</p>` : ''}
       ${programs.length ? `<div class="device-actions" role="group" aria-label="${escapeHTML(T('Programy'))}">${programs.map(progBtn).join('')}</div>` : ''}${wait}
-      <div class="device-actions"><button class="mini" data-act="edit" data-id="${e}" aria-haspopup="dialog">${icon('settings')}${escapeHTML(T('Nazwy'))}</button></div></div></article>`;
+      <div class="device-actions"><button class="mini" data-act="garden-open" data-val="${escapeHTML(spec.key)}">${icon('settings')}${escapeHTML(T('Sekcje i nazwy'))}</button></div></div></article>`;
   }
   // names of the zones and programs: each opens its own window
   wateringEditor(row) {
     const spec = this.wateringOf(row.id);
-    if (!spec || spec.entity !== row.id) return '';
+    if (!spec || spec.main !== row.id) return '';
     const list = (ids,kind) => ids.map(id=>this.row(id)).filter(Boolean).map(r=>`<button class="preset" data-act="edit" data-id="${escapeHTML(r.id)}">${escapeHTML(this.wateringName(r,kind))}</button>`).join('');
     return `<p class="note-line">${T('Sekcje i programy')}</p><div class="modes">${list(spec.zones,'zone')}${list(spec.programs,'program')}</div><p class="note-line">${T('Stuknij, aby zmienić nazwę albo ukryć, np. Trawnik zamiast Sekcja 1.')}</p>`;
   }
@@ -16438,22 +16586,20 @@ class AuraDomu extends HTMLElement {
     if (act === 'watering-min') {
       const i = WATER_MINUTES.indexOf(this.wateringMinutes(spec)) + step;
       if (!WATER_MINUTES[i]) return;
-      this.waterMin.set(spec.entity,WATER_MINUTES[i]);
-      try { localStorage.setItem(`aura-domu:watering:${spec.entity}`,String(WATER_MINUTES[i])); } catch {}
+      this.waterMin.set(spec.main || spec.key,WATER_MINUTES[i]);
+      try { localStorage.setItem(`aura-domu:watering:${spec.main || spec.key}`,String(WATER_MINUTES[i])); } catch {}
       this.queue();
       return;
     }
     if (act === 'watering-delay') { this.wateringDelay(spec,step); return; }
     if ([...this.pending].some(k=>String(k).startsWith(key))) return;
-    const running = spec.zones.find(z=>this.row(z)?.state === 'on');
-    // the controller stops everything at once, also a program
-    if (act === 'watering-stop' || act === 'watering-zone' && row.state === 'on') { const z = act === 'watering-zone' ? id : running; if (z) await this.call(`${key}:stop`,'switch','turn_off',{entity_id:z},bad); return; }
-    if (this.readOnly(id) || (act === 'watering-zone' ? !available(row) : row.state === 'unavailable')) return;
+    const send = async (name,calls,every) => { for (const [i,c] of calls.entries()) if (!await this.call(`${key}:${name}${i || ''}`,...c,bad) && !every) return; };
+    if (act === 'watering-stop') { await send('stop',this.wateringStops(spec),true); return; }
+    const program = act === 'watering-program' ? this.wateringProgram(spec,row) : null, how = program ? null : this.wateringHow(spec,row);
+    if (this.readOnly(id) || (program ? row.state === 'unavailable' : !available(row))) return;
+    if (program ? program.on : waterOn(row)) { const c = (program || how).stop; if (c) await send('stop',[c]); return; }
     if (this.needsConfirm(id) && !this.confirmTap(id)) { this.queue(); return; }
-    if (act === 'watering-program') { await this.call(`${key}:program`,'button','press',{entity_id:id},bad); return; }
-    const w = WATERING[spec.platform];
-    if (this.wateringTimed(spec)) await this.call(`${key}:zone`,spec.platform,w.service,{entity_id:id,[w.field]:this.wateringMinutes(spec)},bad);
-    else await this.call(`${key}:zone`,'switch','turn_on',{entity_id:id},bad);
+    await send(program ? 'program' : 'zone',program ? [program.start].filter(Boolean) : how.start(this.wateringMinutes(spec)));
   }
   // quick taps on − and + send one value
   wateringDelay(spec,step) {
@@ -16467,7 +16613,7 @@ class AuraDomu extends HTMLElement {
     clearTimeout(this.tempTimers.get(id));
     this.tempTimers.set(id,setTimeout(async ()=>{
       this.tempTimers.delete(id);
-      if (!await this.call(`watering:${spec.entity}:delay`,'number','set_value',{entity_id:id,value},'Sterownik podlewania nie przyjął polecenia.')) { this.targets.delete(id); this.queue(); }
+      if (!await this.call(`watering:${spec.entity}:delay`,row.domain,'set_value',{entity_id:id,value},'Sterownik podlewania nie przyjął polecenia.')) { this.targets.delete(id); this.queue(); }
     },650));
   }
   climateCards(items) {
@@ -16711,7 +16857,8 @@ class AuraDomu extends HTMLElement {
     if (device.type === 'vacuum' || device.type === 'mower' && this.row(device.entity)?.domain === 'lawn_mower') return this.vacuumCard(device);
     if (device.type === 'ventilation') return this.ventilationCard(device);
     if (this.row(device.entity)?.domain === 'water_heater') return this.waterCard(device);
-    if (this.wateringOf(device.entity)) return this.wateringCard(device);
+    // a single zone written in YAML stays a tile of its own
+    { const w = this.wateringOf(device.entity); if (w && (device.watering || !w.zones.includes(device.entity) && !w.programs.includes(device.entity))) return this.wateringCard(device); }
     const status = this.row(device.status) || this.row(device.entity);
     const main = this.row(device.entity);
     const appliance = ['washer','dryer','dishwasher','coffee','oven'].includes(device.type);
@@ -20090,6 +20237,97 @@ class AuraDomu extends HTMLElement {
     const n = Object.values(found).flat().length;
     if (n) this.editHrv(key,o=>{ Object.assign(o,found); });
     this.toast(n ? T('Dobrane czujniki: {n}',{n}) : T('Nie ma więcej pasujących czujników.'));
+  }
+  /* Settings → Devices: garden watering of any system */
+  gardenList() {
+    this.getModel();
+    const P = isObj(this.uiPrefs().watering) ? this.uiPrefs().watering : {}, row = (key,spec,auto) => ({key,auto,spec,own:isObj(P[key]) ? P[key] : {},name:spec.name || T('Podlewanie'),hidden:spec.hidden === true});
+    const empty = key => ({key,zones:[],programs:[],next:[],rain:'',delay:'',calendar:'',name:P[key]?.name || ''});
+    return [...[...this.waterAuto].filter(([key])=>!this.waterDevs.get(key).empty || isObj(P[key])).map(([key,auto])=>row(key,this.waterDevs.get(key),auto)),
+      ...Object.keys(P).filter(k=>/^own[1-9]$/.test(k)).sort().map(key=>row(key,this.waterDevs.get(key) || empty(key),null))];
+  }
+  gardenFreeKey() { const P = this.uiPrefs().watering; return Array.from({length:9},(_,i)=>`own${i + 1}`).find(k=>!P?.[k]) || ''; }
+  editGarden(key,change) {
+    if (!HRV_KEY.test(key)) return;
+    this.setPrefs(q=>{
+      const all = {...(isObj(q.ui.watering) ? q.ui.watering : {})}, next = {...(isObj(all[key]) ? all[key] : {})};
+      if (change(next) === null || !Object.keys(next).length && !key.startsWith('own')) delete all[key]; else all[key] = next;
+      if (Object.keys(all).length) q.ui.watering = all; else delete q.ui.watering;
+    });
+  }
+  gardenRename(key,value) { const name = String(value || '').trim().slice(0,40); this.editGarden(key,u=>{ if (name && name !== (this.waterAuto?.get(key)?.name || T('Podlewanie'))) u.name = name; else delete u.name; }); }
+  gardenTile() {
+    const list = this.gardenList(), opened = this.gardenOpen ||= new Set(), act = (name,key,text,more = '') => `<button class="mini" data-act="${name}" data-val="${key}"${more}>${escapeHTML(text)}</button>`;
+    const placed = new Set(this.getModel().roomsCfg.flatMap(r=>listOf(r.devices)).filter(d=>d.type === 'irrigation').map(d=>this.row(d.entity)?.watering));
+    const rows = list.map(u=>{
+      const key = escapeHTML(u.key), name = escapeHTML(u.name), open = opened.has(u.key), fixed = ['order','room',...Object.keys(WATER_ROLES)].some(r=>u.own[r] !== undefined), has = u.spec.zones.length || u.spec.programs.length;
+      const pick = (role,label,many) => {
+        const id = `garden|${u.key}|${role}`, n = many && (role === 'next' ? [...u.spec.next,u.spec.calendar].filter(Boolean) : u.spec[role]).length;
+        return `<div class="ui-pref"><p>${escapeHTML(T(label))}</p>${many ? `<button class="mini" data-act="pick" data-pick="ui" data-id="${escapeHTML(id)}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T(label)}: ${n ? `${T('Wybrane')}: ${n}` : T('Dodaj')}`)}">${escapeHTML(n ? `${T('Wybrane')}: ${n}` : `+ ${T('Dodaj')}`)}</button>` : this.pickButton('ui','hrv-pick',id)}</div>`;
+      };
+      const items = (ids,kind) => ids.map(id=>this.row(id)).filter(Boolean).map((r,i,all)=>{
+        const n = this.wateringName(r,kind), id = escapeHTML(r.id), move = (dir,label,mark,off) => `<button class="round" data-act="garden-move" data-val="${key}" data-id="${id}" data-dir="${dir}" aria-label="${escapeHTML(T(label,{n}))}" ${off ? 'disabled' : ''}>${mark}</button>`;
+        const note = r.hidden ? T('Ukryte') : kind === 'zone' && !this.wateringHow(u.spec,r).timed ? T('Bez czasu') : '';
+        return `<div class="f1-row garden-row${r.hidden ? ' done' : ''}"><button class="garden-name" data-act="edit" data-id="${id}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T('Zmień nazwę')}: ${n}`)}"><b>${escapeHTML(n)}</b>${note ? `<small>${escapeHTML(note)}</small>` : ''}${icon('pen')}</button>${move(-1,'Przesuń wyżej: {n}','▲',i === 0)}${move(1,'Przesuń niżej: {n}','▼',i === all.length - 1)}</div>`;
+      }).join('');
+      const group = (ids,kind,label) => ids.length ? `<p class="note-line set-label">${escapeHTML(T(label))}</p>${items(ids,kind)}` : '';
+      const body = !open || u.hidden ? '' : `<form class="own-path garden-name-form" data-val="${key}"><input class="ed-input" value="${name}" maxlength="40" autocomplete="off" aria-label="${escapeHTML(T('Nazwa'))}"><button type="submit" class="mini">${escapeHTML(T('Zapisz'))}</button></form>
+        <div class="cost-sensors">${pick('zones','Sekcje',true)}${pick('programs','Programy',true)}${pick('room','Pokój')}${pick('rain','Czujnik deszczu')}${pick('next','Następne podlewanie',true)}${pick('delay','Wstrzymaj podlewanie')}</div>
+        ${group(u.spec.zones,'zone','Sekcje')}${group(u.spec.programs,'program','Programy')}${has ? `<p class="note-line">${escapeHTML(T('Stuknij nazwę, aby ją zmienić albo ukryć sekcję.'))}</p>` : ''}
+        ${u.auto && fixed ? `<div class="device-actions">${act('garden-reset',key,T('Przywróć automatyczny wybór'))}</div>` : ''}`;
+      const need = u.hidden ? '' : !has ? 'Wybierz sekcje: zawory albo przełączniki, które puszczają wodę.' : !placed.has(u.key) ? 'Wybierz pokój, w którym ma być kafelek.' : '';
+      return `<div class="srv-set hrv-set garden-set"><div class="f1-row${u.hidden ? ' done' : ''}">${icon('water')}<div><b>${name}</b><small>${escapeHTML(T(u.auto ? fixed ? 'Znalezione samo, z Twoimi zmianami' : 'Znalezione samo' : 'Dodane ręcznie'))}</small></div>
+        ${u.auto ? `<button class="toggle" data-act="garden-hide" data-val="${key}" aria-pressed="${!u.hidden}" aria-label="${escapeHTML(T(u.hidden ? 'Pokaż: {n}' : 'Ukryj: {n}',{n:u.name}))}">${icon('power')}</button>` : `<button class="round" data-act="garden-del" data-val="${key}" aria-label="${escapeHTML(T('Usuń: {n}',{n:u.name}))}">×</button>`}</div>
+        ${need ? `<p class="ed-need" role="status">${escapeHTML(T(need))}</p>` : ''}${u.hidden ? '' : act('garden-fold',key,T(open ? 'Zwiń' : 'Sekcje i nazwy'),` aria-expanded="${open}"`) + body}</div>`;
+    }).join('');
+    return `<article class="tile wide-tile" id="garden-settings"><span class="label">${icon('water')}${escapeHTML(T('Podlewanie ogrodu'))}</span>${this.savedWhere(false,true)}<div class="card-body"><p class="note-line">${escapeHTML(T('Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.',{list:'Rain Bird, Hydrawise, Rachio, RainMachine, OpenSprinkler, B-hyve, Gardena, Irrigation Unlimited'}))}</p>
+      ${rows}<div class="device-actions"><button class="mini" data-act="garden-add" ${this.gardenFreeKey() ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj podlewanie'))}</button></div></div></article>`;
+  }
+  gardenAction(act,button) {
+    const key = button.dataset.val, opened = this.gardenOpen ||= new Set();
+    if (act === 'garden-fold') { if (!opened.delete(key)) opened.add(key); this.queue(); }
+    else if (act === 'garden-open') { opened.add(key); this.openSettingsAt('devices','#garden-settings'); }
+    else if (act === 'garden-hide') this.editGarden(key,u=>{ if (u.hidden) delete u.hidden; else u.hidden = true; });
+    else if (act === 'garden-del') { opened.delete(key); this.editGarden(key,()=>null); }
+    else if (act === 'garden-reset') this.editGarden(key,u=>{ for (const k of ['order','room',...Object.keys(WATER_ROLES)]) delete u[k]; });
+    else if (act === 'garden-add') { const k = this.gardenFreeKey(); if (k) { opened.add(k); this.editGarden(k,()=>{}); } }
+    else if (act === 'garden-move') {
+      const spec = this.gardenList().find(u=>u.key === key)?.spec, lists = spec ? [[...spec.zones],[...spec.programs]] : [];
+      for (const ids of lists) { const i = ids.indexOf(button.dataset.id), j = i + Number(button.dataset.dir); if (i >= 0 && ids[j]) [ids[i],ids[j]] = [ids[j],ids[i]]; }
+      if (spec) this.editGarden(key,u=>{ u.order = lists.flat(); });
+    }
+    else return false;
+    return true;
+  }
+  gardenFits(r,role) {
+    const e = this._hass?.entities?.[r.id], known = Object.hasOwn(WATERING,e?.platform || ''), dc = r.attrs.device_class || '', kind = known ? waterKind(r,e,this.getModel().byId) : '';
+    // a setting of a watering controller ("zone enabled") looks like a switch but does not open the water
+    if (role === 'zones') return known ? kind === 'zone' : r.domain === 'valve' ? dc !== 'gas' : ['switch','input_boolean'].includes(r.domain) && !e?.entity_category;
+    if (role === 'programs') return known ? kind === 'program' : ['script','button','input_button'].includes(r.domain) && !e?.entity_category;
+    if (role === 'rain') return r.domain === 'binary_sensor' && ['','moisture'].includes(dc);
+    if (role === 'next') return r.domain === 'calendar' || r.domain === 'sensor' && dc === 'timestamp';
+    return ['number','input_number'].includes(r.domain) && /^(d|days?|dni)$/i.test(String(r.attrs.unit_of_measurement || '').trim());
+  }
+  gardenPickOptions(id) {
+    const [,key,role] = id.split('|'), list = this.gardenList(), u = list.find(x=>x.key === key);
+    if (!u) return null;
+    if (role === 'room') {
+      const m = this.getModel(), rooms = Array.isArray(this.config?.rooms) ? m.roomsCfg : [...m.roomsCfg,...(this.auto?.spare || []).filter(r=>!m.roomsCfg.some(x=>String(x.id) === String(r.id)))].sort((a,b)=>collator.compare(String(a.name),String(b.name)));
+      return {title:`${u.name}: ${T('Pokój')}`,value:rooms.some(r=>String(r.id) === u.own.room) ? u.own.room : '',options:[['',T('Automatycznie')],...rooms.map(r=>[String(r.id),String(this.displayText(r.name || r.id))])],apply:v=>this.editGarden(key,o=>{ if (v) o.room = v; else delete o.room; })};
+    }
+    const def = Object.hasOwn(WATER_ROLES,role) ? WATER_ROLES[role] : null;
+    if (!def) return null;
+    const now = role === 'next' ? [...u.spec.next,u.spec.calendar].filter(Boolean) : u.spec[role], chosen = new Set(def.many ? now : [now]), value = r => available(r) ? this.stateText(r) : T('Brak odczytu');
+    // a zone is on one tile only: what another added watering has is not offered
+    const taken = new Set(['zones','programs'].includes(role) ? list.filter(x=>x !== u && !x.auto).flatMap(x=>x.spec[role]) : []);
+    const near = r => (r.domain === 'valve' || Object.hasOwn(WATERING,this._hass?.entities?.[r.id]?.platform || '') ? 2 : 0) + (/water|irrig|sprink|garden|lawn|valve|rain|podlew|zrasz|ogrod|trawnik|zawor|deszcz|bewass|garten|ventil|regen|arros|jardin|pluie|riego|lluvia|giardin|pioggia/.test(fold(`${r.id} ${r.name}`)) ? 1 : 0);
+    const rows = this.getModel().rows.filter(r=>chosen.has(r.id) || !r.hidden && !taken.has(r.id) && this.gardenFits(r,role)).sort((a,b)=>chosen.has(b.id) - chosen.has(a.id) || near(b) - near(a) || collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,400);
+    const names = this.pickerNames(rows), options = this.pickerList(rows,value,false).map(([v,label])=>[v,label,undefined,names.get(v)]), title = `${u.name}: ${T(def.label)}`;
+    if (def.many) return {title,multi:true,options,selected:now.filter(x=>rows.some(r=>r.id === x)),max:60,save:ids=>this.editGarden(key,o=>{ o[role] = ids; })};
+    const own = u.own[role], auto = u.auto?.[role] && this.row(u.auto[role]);
+    return {title,value:own === 'none' ? 'none' : typeof own === 'string' && rows.some(r=>r.id === own) ? own : '',
+      options:[['',auto ? `${T('Automatycznie')} (${this.pickerNames([auto]).get(auto.id)})` : T('Nie wybrano')],...options.filter(([v])=>v !== auto?.id),...(auto ? [['none',T('Nie pokazuj')]] : [])],
+      apply:v=>this.editGarden(key,o=>{ if (v) o[role] = v; else delete o[role]; })};
   }
   hrvFits(r,role) {
     const u = String(r.attrs.unit_of_measurement || '').trim(), dc = r.attrs.device_class || '', bin = r.domain === 'binary_sensor';
@@ -23582,7 +23820,7 @@ class AuraDomu extends HTMLElement {
     ].join('')}</div>`;
     const heatingSec = `${this.heatTabTile()}${this.heatSourceTile()}${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}${this.hrvTile()}`;
     const addSecurityAction = this.tabAvailable('security') ? '' : this.securityActionAddButton();
-    const devicesSec = `${devs}${this.bellCameraTile()}${this.camGateTile()}${this.camPtzTile()}${this.maUserTile()}${addSecurityAction ? tile('shield','Ochrona',`<div class="device-actions">${addSecurityAction}</div>`,'',this.savedWhere(false,true)) : ''}${this.sportTile()}`;
+    const devicesSec = `${devs}${this.gardenTile()}${this.bellCameraTile()}${this.camGateTile()}${this.camPtzTile()}${this.maUserTile()}${addSecurityAction ? tile('shield','Ochrona',`<div class="device-actions">${addSecurityAction}</div>`,'',this.savedWhere(false,true)) : ''}${this.sportTile()}`;
     const advancedSec = `${aura}${gen}<div class="settings-bottom">${dash}${ha}</div>`;
     const diagnostics = tile('settings','Diagnostyka konfiguracji',`<p class="note-line">${escapeHTML(T('Wyniki na podstawie danych widocznych dla tego konta.'))}</p>
       <input type="search" class="search setup-search" aria-label="${escapeHTML(T('Szukaj w diagnozie…'))}" placeholder="${escapeHTML(T('Szukaj w diagnozie…'))}">
@@ -25155,6 +25393,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'server-tab') { this.serverNow = button.dataset.val; this.renderEditor(); return; }
     if (act?.startsWith('server-') && this.serverAction(act,button)) return;
     if (act?.startsWith('vent-') && this.hrvAction(act,button)) return;
+    if (act?.startsWith('garden-') && this.gardenAction(act,button)) return;
     if (act === 'ed-close' && !this.editing?.saving) this.$('.aura-dialog').close();
     if (act === 'virtual-new') { this.openVirtualEditor('',button.dataset.val); return; }
     if (act === 'virtual-edit') { this.openVirtualEditor(button.dataset.val); return; }

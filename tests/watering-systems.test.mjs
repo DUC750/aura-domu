@@ -1,0 +1,135 @@
+// Garden watering of every system: what starts a zone, what stops it, and the choice in Settings.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {cardWith} from './harness.mjs';
+import {makeHass} from './fixtures.mjs';
+
+const plain = v => JSON.parse(JSON.stringify(v));
+const text = html => String(html).replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<[^>]+>/g,'|').replace(/[|\s]*\|[|\s]*/g,'|');
+const svc = (domain,...names) => ({[domain]:Object.fromEntries(names.map(n=>[n,{}]))});
+function make({devices = [{id:'ctl',name:'Garden'}],entities,services = {},ui = {},config = {},via = {},area = 'o'}) {
+  const hass = makeHass({language:'pl',areas:[{id:'o',name:'Ogród'},{id:'t',name:'Taras'}],devices:devices.map(d=>({area,...d})),entities});
+  for (const [id,to] of Object.entries(via)) hass.devices[id].via_device_id = to;
+  hass.services = services; hass.sent = [];
+  hass.callService = async (...a) => { hass.sent.push(plain(a.slice(0,3))); };
+  const c = cardWith(hass,config), prefs = {entities:{},rooms:{},cameras:{},energy:{},ui};
+  c.prefs = () => prefs; c.setPrefs = f => { f(prefs); c.model = null; }; c.queue = () => {}; c.toast = () => {};
+  const tiles = () => c.getModel().roomsCfg.flatMap(r=>(r.devices || []).filter(d=>d.type === 'irrigation').map(d=>({room:r.name,html:c.deviceCard(d),d})));
+  return {c,hass,prefs,tiles,act:(name,val,more = {})=>c.gardenAction(name,{dataset:{val,...more}})};
+}
+const P = (platform,list) => list.map(e=>({device:'ctl',platform,state:'off',...e}));
+
+// [system, entities, services, zone, start call(s) for 10 minutes, entity that runs, stop call(s), names on the tile]
+const SYSTEMS = {
+  hydrawise:{devices:[{id:'ctl',name:'Controller'},{id:'z1',name:'Lawn'},{id:'z2',name:'Hedge'}],via:{z1:'ctl',z2:'ctl'},services:svc('hydrawise','start_watering'),
+    entities:['lawn','hedge'].flatMap((n,i)=>P('hydrawise',[{id:`valve.${n}`,name:n === 'lawn' ? 'Lawn' : 'Hedge',state:'closed',attrs:{device_class:'water'}},{id:`switch.${n}_manual_watering`,tkey:'manual_watering'},{id:`switch.${n}_automatic_watering`,tkey:'auto_watering',state:'on'},
+      {id:`binary_sensor.${n}_watering`,tkey:'watering',attrs:{device_class:'running'}}]).map(e=>({...e,device:`z${i + 1}`}))),
+    zone:'valve.lawn',on:{'valve.lawn':'open'},start:[['hydrawise','start_watering',{entity_id:'binary_sensor.lawn_watering',duration:10}]],stop:[['valve','close_valve',{entity_id:'valve.lawn'}]],zones:2,names:/Lawn\|10 min/},
+  rachio:{services:svc('rachio','start_watering'),entities:P('rachio',[{id:'switch.front',name:'Front',attrs:{'Zone number':2}},{id:'switch.back',name:'Back',attrs:{'Zone number':1}},{id:'switch.garden_standby',tkey:'standby'},{id:'switch.garden_rain_delay',tkey:'rain_delay'},
+    {id:'switch.morning_schedule',name:'Morning Schedule',attrs:{Summary:'',Enabled:true,Duration:'20 minutes'}}]),
+    zone:'switch.front',on:{'switch.front':'on'},start:[['rachio','start_watering',{entity_id:'switch.front',duration:10}]],stop:[['switch','turn_off',{entity_id:'switch.front'}]],zones:2,names:/Back\|10 min\|Front\|10 min\|Morning\|/},
+  rainmachine:{services:svc('rainmachine','start_zone'),entities:P('rainmachine',[{id:'switch.garden_front',name:'Garden Front',attrs:{activity_type:'zones'}},{id:'switch.garden_front_enabled',category:'config',state:'on'},{id:'switch.garden_daily',name:'Garden Daily',attrs:{activity_type:'programs'}},{id:'switch.garden_freeze',tkey:'freeze_protect_enabled',category:'config'}]),
+    zone:'switch.garden_front',on:{'switch.garden_front':'on'},start:[['rainmachine','start_zone',{entity_id:'switch.garden_front',zone_run_time:600}]],stop:[['switch','turn_off',{entity_id:'switch.garden_front'}]],zones:1,names:/Front\|10 min\|Daily\|/},
+  opensprinkler:{services:svc('opensprinkler','run_station','run_program','stop'),entities:P('opensprinkler',[{id:'switch.os_enabled',state:'on',attrs:{opensprinkler_type:'controller'}},
+    ...['front','back'].flatMap(n=>[{id:`binary_sensor.${n}_station_running`,name:`${n} Station Running`,attrs:{device_class:'running',opensprinkler_type:'station',is_master:false}},{id:`switch.${n}_station_enabled`,state:n === 'front' ? 'on' : 'off',attrs:{opensprinkler_type:'station'}}]),
+    {id:'binary_sensor.pump_station_running',attrs:{device_class:'running',opensprinkler_type:'station',is_master:true}},{id:'binary_sensor.daily_program_running',name:'Daily Program Running',attrs:{device_class:'running',opensprinkler_type:'program'}}]),
+    zone:'binary_sensor.front_station_running',on:{'binary_sensor.front_station_running':'on'},start:[['opensprinkler','run_station',{entity_id:'binary_sensor.front_station_running',run_seconds:600}]],tap:[['opensprinkler','stop',{entity_id:'binary_sensor.front_station_running'}]],stop:[['opensprinkler','stop',{entity_id:'switch.os_enabled'}]],zones:1,names:/front\|10 min\|Daily\|/},
+  bhyve:{services:svc('bhyve','start_watering'),entities:P('bhyve',[{id:'valve.garden_front_zone',name:'Garden Front zone',state:'closed'},{id:'switch.garden_rain_delay',name:'Rain delay'},{id:'switch.garden_daily_program',name:'Daily program'}]),
+    zone:'valve.garden_front_zone',on:{'valve.garden_front_zone':'open'},start:[['bhyve','start_watering',{entity_id:'valve.garden_front_zone',minutes:10}]],stop:[['valve','close_valve',{entity_id:'valve.garden_front_zone'}]],zones:1,names:/Front zone\|10 min/},
+  gardena_smart_system:{services:svc('gardena_smart_system','valve_open'),entities:P('gardena_smart_system',[{id:'valve.garden_1',name:'Garden 1',state:'closed'}]),
+    zone:'valve.garden_1',on:{'valve.garden_1':'open'},start:[['gardena_smart_system','valve_open',{entity_id:'valve.garden_1',duration:600}]],stop:[['valve','close_valve',{entity_id:'valve.garden_1'}]],zones:1,names:/10 min/},
+  gardena_bluetooth:{entities:P('gardena_bluetooth',[{id:'valve.garden',name:'Garden',state:'closed'},{id:'number.garden_manual_watering_time',tkey:'manual_watering_time',state:'900'},{id:'number.garden_rain_pause',tkey:'rain_pause',state:'0',attrs:{unit_of_measurement:'min'}}]),
+    zone:'valve.garden',on:{'valve.garden':'open'},start:[['number','set_value',{entity_id:'number.garden_manual_watering_time',value:600}],['valve','open_valve',{entity_id:'valve.garden'}]],stop:[['valve','close_valve',{entity_id:'valve.garden'}]],zones:1,names:/10 min/},
+  irrigation_unlimited:{services:svc('irrigation_unlimited','manual_run','cancel'),entities:P('irrigation_unlimited',[{id:'binary_sensor.irrigation_unlimited_c1_m',attrs:{zone_count:1}},{id:'binary_sensor.irrigation_unlimited_c1_z1',name:'Front',attrs:{zone_id:'1'}}]),
+    zone:'binary_sensor.irrigation_unlimited_c1_z1',on:{'binary_sensor.irrigation_unlimited_c1_z1':'on'},start:[['irrigation_unlimited','manual_run',{entity_id:'binary_sensor.irrigation_unlimited_c1_z1',time:'00:10:00'}]],stop:[['irrigation_unlimited','cancel',{entity_id:'binary_sensor.irrigation_unlimited_c1_z1'}]],zones:1,names:/Front\|10 min/},
+};
+for (const [name,s] of Object.entries(SYSTEMS)) test(`watering ${name}: one tile, a zone runs for the chosen time and stops`, async () => {
+  const idle = make(s), list = idle.tiles();
+  assert.equal(list.length,1);
+  assert.equal(list[0].html.split('data-act="watering-zone"').length - 1,s.zones);
+  assert.match(text(list[0].html),s.names);
+  assert.doesNotMatch(list[0].html,/dopóki jej nie zatrzymasz/);
+  await idle.c.wateringAct('watering-zone',s.zone,0);
+  assert.deepEqual(idle.hass.sent,s.start);
+  const on = make({...s,entities:s.entities.map(e=>s.on[e.id] ? {...e,state:s.on[e.id]} : e)}), tile = on.tiles()[0];
+  assert.match(tile.html,/watering active/);
+  await on.c.wateringAct('watering-zone',s.zone,0);
+  assert.deepEqual(on.hass.sent,s.tap || s.stop);
+  on.hass.sent.length = 0;
+  await on.c.wateringAct('watering-stop',tile.d.entity,0);
+  assert.deepEqual(on.hass.sent,s.stop);
+});
+
+test('watering: settings of a controller are never a zone and cannot be chosen as one', () => {
+  for (const [name,bad] of [['hydrawise','switch.lawn_automatic_watering'],['rachio','switch.garden_standby'],['rainmachine','switch.garden_front_enabled'],['opensprinkler','switch.front_station_enabled'],['bhyve','switch.garden_daily_program']]) {
+    const {c,act} = make(SYSTEMS[name]); act('garden-add');
+    const ids = c.gardenPickOptions('garden|own1|zones').options.map(o=>o[0]);
+    assert.ok(ids.includes(SYSTEMS[name].zone),name); assert.ok(!ids.includes(bad),`${name}: ${bad}`);
+  }
+});
+
+test('watering: a running program is stopped before its zone, and OpenSprinkler stops everything at once', async () => {
+  const set = (s,ids) => s.entities.map(e=>ids.includes(e.id) ? {...e,state:'on'} : e);
+  const r = make({...SYSTEMS.rainmachine,entities:set(SYSTEMS.rainmachine,['switch.garden_front','switch.garden_daily'])}); const t = r.tiles()[0];
+  await r.c.wateringAct('watering-stop',t.d.entity,0);
+  assert.deepEqual(r.hass.sent.map(x=>x[2].entity_id),['switch.garden_daily','switch.garden_front']);
+  const o = make({...SYSTEMS.opensprinkler,entities:set(SYSTEMS.opensprinkler,['binary_sensor.front_station_running','binary_sensor.daily_program_running'])});
+  await o.c.wateringAct('watering-stop',o.tiles()[0].d.entity,0);
+  assert.deepEqual(o.hass.sent,[['opensprinkler','stop',{entity_id:'switch.os_enabled'}]]);
+  const p = make(SYSTEMS.opensprinkler); p.c.getModel();
+  await p.c.wateringAct('watering-program','binary_sensor.daily_program_running',0);
+  assert.deepEqual(p.hass.sent,[['opensprinkler','run_program',{entity_id:'binary_sensor.daily_program_running'}]]);
+});
+
+const PLAIN = {devices:[{id:'v1',name:'Valve A'},{id:'v2',name:'Valve B'}],entities:[{id:'valve.a',name:'Zawór A',device:'v1',platform:'mqtt',state:'closed'},{id:'switch.b',name:'Zawór B',device:'v2',platform:'zha',state:'off'},
+  {id:'valve.gas',name:'Gaz',platform:'mqtt',state:'open',attrs:{device_class:'gas'}},{id:'script.trawnik',name:'Trawnik 10 min',platform:'script',state:'off'},{id:'binary_sensor.deszcz',name:'Deszcz',state:'on',platform:'mqtt',attrs:{device_class:'moisture'}}]};
+test('watering added in Settings: plain valves say they have no time and Stop closes every one', async () => {
+  const {c,hass,prefs,tiles,act} = make(PLAIN);
+  assert.equal(tiles().length,0); assert.match(text(c.gardenTile()),/Dodaj podlewanie/);
+  act('garden-add');
+  assert.match(text(c.gardenTile()),/Wybierz sekcje/);
+  const zones = c.gardenPickOptions('garden|own1|zones');
+  assert.ok(!zones.options.some(([id])=>id === 'valve.gas'));
+  zones.save(['valve.a','switch.b']); c.gardenPickOptions('garden|own1|programs').save(['script.trawnik']); c.gardenPickOptions('garden|own1|rain').apply('binary_sensor.deszcz');
+  c.gardenRename('own1',' Trawniki ');
+  assert.deepEqual(plain(prefs.ui.watering),{own1:{zones:['valve.a','switch.b'],programs:['script.trawnik'],rain:'binary_sensor.deszcz',name:'Trawniki'}});
+  const [t] = tiles(), shown = text(t.html);
+  assert.equal(tiles().length,1); assert.equal(t.room,'Ogród');
+  assert.match(shown,/\|Trawniki\|Nie podlewa\|/); assert.match(shown,/Pada/); assert.match(shown,/dopóki jej nie zatrzymasz/); assert.doesNotMatch(shown,/Czas podlewania|10 min\|Zawór/);
+  await c.wateringAct('watering-zone','valve.a',0); await c.wateringAct('watering-zone','switch.b',0); await c.wateringAct('watering-program','script.trawnik',0);
+  assert.deepEqual(hass.sent,[['valve','open_valve',{entity_id:'valve.a'}],['switch','turn_on',{entity_id:'switch.b'}],['script','turn_on',{entity_id:'script.trawnik'}]]);
+  const run = make({...PLAIN,ui:plain(prefs.ui),entities:PLAIN.entities.map(e=>({...e,state:{'valve.a':'open','switch.b':'on','script.trawnik':'on'}[e.id] || e.state}))});
+  await run.c.wateringAct('watering-stop',run.tiles()[0].d.entity,0);
+  assert.deepEqual(run.hass.sent,[['script','turn_off',{entity_id:'script.trawnik'}],['valve','close_valve',{entity_id:'valve.a'}],['switch','turn_off',{entity_id:'switch.b'}]]);
+});
+
+test('watering added in Settings: order, room, hide, reset and remove', () => {
+  const s = SYSTEMS.rachio, {c,prefs,tiles,act} = make(s);
+  act('garden-move','d:ctl',{id:'switch.front',dir:'-1'});
+  assert.match(text(tiles()[0].html),/Front\|10 min\|Back/);
+  c.gardenPickOptions('garden|d:ctl|room').apply('t');
+  assert.deepEqual(plain(tiles().map(t=>t.room)),['Taras']);
+  assert.match(text(c.gardenTile()),/Znalezione samo, z Twoimi zmianami/);
+  act('garden-reset','d:ctl'); assert.equal(prefs.ui.watering,undefined); assert.deepEqual(plain(tiles().map(t=>t.room)),['Ogród']);
+  act('garden-hide','d:ctl'); assert.equal(tiles().length,0);
+  assert.ok(!c.row('switch.front').watering,'the zones are ordinary switches again');
+  act('garden-hide','d:ctl'); assert.equal(tiles().length,1);
+  act('garden-add'); c.gardenPickOptions('garden|own1|zones').save(['switch.front','switch.back']); c.gardenPickOptions('garden|own1|programs').save(['switch.morning_schedule']);
+  assert.equal(tiles().length,1,'the same zones are not on two tiles');
+  act('garden-del','own1'); assert.equal(tiles().length,1); assert.equal(prefs.ui.watering,undefined);
+});
+
+test('watering added in Settings also appears in rooms written in YAML', () => {
+  const {c,tiles} = make({...PLAIN,config:{rooms:[{id:'dzialka',name:'Działka'}]},ui:{watering:{own1:{zones:['valve.a']}}}});
+  assert.equal(tiles().length,0); assert.match(text(c.gardenTile()),/Wybierz pokój, w którym/);
+  c.gardenPickOptions('garden|own1|room').apply('dzialka');
+  assert.deepEqual(plain(tiles().map(t=>t.room)),['Działka']); assert.doesNotMatch(text(c.gardenTile()),/Wybierz pokój, w którym/);
+});
+
+test('watering: the next start is taken from a zone or its sensor', () => {
+  const at = new Date(Date.now() + 2 * 36e5).toISOString(), h = SYSTEMS.hydrawise;
+  const sensor = make({...h,entities:[...h.entities,...P('hydrawise',[{id:'sensor.hedge_next_cycle',tkey:'next_cycle',state:at,attrs:{device_class:'timestamp'}}]).map(e=>({...e,device:'z2'}))]});
+  assert.match(text(sensor.tiles()[0].html),/Następne podlewanie\|[^|]+ · Hedge/);
+  const b = SYSTEMS.bhyve, own = make({...b,entities:b.entities.map(e=>e.id.startsWith('valve') ? {...e,attrs:{next_start_time:at}} : e)});
+  assert.match(text(own.tiles()[0].html),/Następne podlewanie\|[^|]+ · Front zone/);
+});

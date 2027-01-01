@@ -202,7 +202,20 @@ const SCENARIOS = {
     await click(page, '.watering [data-act="watering-min"][data-step="1"]');
     await click(page, '.water-zone[data-id$="_2"]'); check(await on() === '2', 'the zone did not start');
     await click(page, '.watering [data-act="watering-stop"]'); check(await on() === '', 'the watering did not stop');
-    await click(page, '.watering [data-act="edit"]'); check((await state(page)).dialogs === 1, 'the names did not open');
+    await click(page, '.watering [data-act="garden-open"]'); await page.waitForTimeout(600);
+    check((await state(page)).page === 'settings', 'the zones did not open in Settings');
+    await click(page, '.garden-row [data-act="garden-move"][data-dir="1"]');
+    await click(page, '.garden-name'); check((await state(page)).dialogs === 1, 'the name did not open');
+  }],
+  'plain valves added in Settings become one tile': ['&valves', 'ustawienia', async page => {
+    const on = () => page.evaluate(() => Object.values(window.auraDemo.el._hass.states).filter(s => s.entity_id.startsWith('valve.ogrod_') && s.state === 'open').map(s => s.entity_id).join());
+    const choose = async (role, ids) => { await click(page, `[data-id="garden|own1|${role}"]`); for (const id of ids) await click(page, `.pick-dialog [data-val="${id}"]`); if (role !== 'room') await click(page, '.pick-dialog .mini[data-act="pick-close"]'); };
+    await page.evaluate(() => window.auraDemo.el.openSettingsAt('devices', '#garden-settings')); await page.waitForTimeout(600);
+    await click(page, '[data-act="garden-add"]');
+    await choose('zones', ['valve.ogrod_trawnik', 'valve.ogrod_rabaty']); await choose('room', ['ogrod']);
+    await page.evaluate(() => { location.hash = '#pokoje/ogrod'; }); await page.waitForTimeout(600);
+    await click(page, '.water-zone[data-id="valve.ogrod_rabaty"]'); check(await on() === 'valve.ogrod_rabaty', 'the valve did not open');
+    await click(page, '.watering [data-act="watering-stop"]'); check(await on() === '', 'the valve did not close');
   }],
   'a room opens from Home and goes back': ['', '', async page => {
     await click(page, '#home .room-hit[data-room="salon"]');

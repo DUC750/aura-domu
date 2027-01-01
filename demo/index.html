@@ -422,6 +422,16 @@ if (q.has('watering')) {
   reg(`calendar.${W}`, 'ogrod', 'off', 'Rain Bird Controller', {message: 'PGM A', start_time: `${dayD(1)} 05:30:00`});
   config.rooms.push({id: 'ogrod', floor: L('Parter', 'Ground floor'), name: L('Ogród', 'Garden'), devices: [{type: 'irrigation', name: L('Podlewanie', 'Watering'), entity: `number.${W}_rain_delay`}]});
 }
+// ?valves: a garden with plain valves, a watering script and a rain sensor, to add in Settings. Invented data.
+if (q.has('valves')) {
+  const dev = (id, state, name, attrs = {}) => { put(id, state, {friendly_name: name, ...attrs}); serverReg.entities[id] = {entity_id: id, device_id: null, platform: 'mqtt', area_id: null, hidden: false}; };
+  dev('valve.ogrod_trawnik', 'closed', L('Zawór trawnik', 'Lawn valve'), {device_class: 'water'});
+  dev('valve.ogrod_rabaty', 'closed', L('Zawór rabaty', 'Flower bed valve'), {device_class: 'water'});
+  dev('switch.ogrod_kropelka', 'off', L('Kropelka', 'Drip line'));
+  dev('script.ogrod_wieczor', 'off', L('Podlewanie wieczorem', 'Evening watering'));
+  dev('binary_sensor.ogrod_deszcz', 'off', L('Czujnik deszczu', 'Rain sensor'), {device_class: 'moisture'});
+  config.rooms.push({id: 'ogrod', floor: L('Parter', 'Ground floor'), name: L('Ogród', 'Garden')});
+}
 return {S: {...S, ...window.serverDemo}, config, hourly, daily, cal, notice, garden: L('Ogród i taras', 'Garden and patio')};
 }
 
@@ -569,6 +579,7 @@ hass = {states: {}, entities: serverReg.entities, devices: serverReg.devices, ar
     for (const id of ids(data.entity_id)) {
       const cur = hass.states[id]; if (!cur || domain === 'script') continue;
       if (service === 'start_irrigation') c[id] = {state: 'on', last_changed: iso(Date.now())};
+      if (domain === 'valve') c[id] = {state: service === 'open_valve' ? 'open' : 'closed', last_changed: iso(Date.now())};
       if (service === 'set_value') c[id] = {state: String(data.value)};
       if (service === 'turn_on') c[id] = {state: 'on', attributes: data.brightness_pct ? {brightness: Math.round(data.brightness_pct * 2.55)} : {}};
       if (service === 'turn_off') c[id] = {state: 'off'};
