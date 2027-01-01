@@ -1066,6 +1066,18 @@
     "0.45.0 list of watering zones, one Start, queue script": [
       "watering-systems.test.mjs",
       "watering-bins-calendar.test.mjs"
+    ],
+    "0.46.0 12 V battery is not the charge of the car": [
+      "ev.test.mjs"
+    ],
+    "0.46.0 a switch as a watering program": [
+      "watering-systems.test.mjs"
+    ],
+    "0.46.0 round effect of settings topics": [
+      "settings-folds.test.mjs"
+    ],
+    "0.46.0 managed layout from the card YAML": [
+      "managed-config.test.mjs"
     ]
   },
   "translationKeys": [
