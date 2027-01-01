@@ -11052,7 +11052,10 @@ class AuraDomu extends HTMLElement {
   // kolejność z Ustawień („Kolejność pokoi”): pokoje bez zapisanej pozycji zostają na swoich miejscach
   // ustawienia pokoi z konta HA: `rooms[<id>]`, piętra jako `@floor:<nazwa>`, opcje jako `@options`
   roomPrefs(key) { const v = this.layoutPrefs('rooms')[key]; return isObj(v) ? v : {}; }
-  roomOff(r) { return this.roomPrefs(String(r.id)).hidden === true || (r.floor != null && r.floor !== '' && this.roomPrefs(`@floor:${String(r.floor).slice(0,56)}`).hidden === true); }
+  floorPrefKey(name) { return `@floor:${String(name).slice(0,56)}`; }
+  // the place of a floor from the arrows in Settings; null = never moved there
+  floorPos(name) { const pos = this.roomPrefs(this.floorPrefKey(name)).pos; return Number.isInteger(pos) ? pos : null; }
+  roomOff(r) { return this.roomPrefs(String(r.id)).hidden === true || (r.floor != null && r.floor !== '' && this.roomPrefs(this.floorPrefKey(r.floor)).hidden === true); }
   toggleRoomPref(key,field = 'hidden') {
     const toggle = o=>{ if (o[field] === true) delete o[field]; else o[field] = true; };
     if (field === 'hidden' && sharedRoomId(key) && this.editSharedArea('rooms',entries=>this.editLayoutEntry(entries,key,toggle))) return;
@@ -11060,8 +11063,32 @@ class AuraDomu extends HTMLElement {
   }
   sortRooms(list) {
     const R = this.layoutPrefs('rooms'), pos = r => isObj(R[String(r.id)]) && Number.isInteger(R[String(r.id)].pos) ? R[String(r.id)].pos : null;
-    if (!list.some(r=>pos(r) != null)) return list;
-    return list.map((r,i)=>({r,i,p:pos(r) ?? i})).sort((a,b)=>a.p - b.p || a.i - b.i).map(x=>x.r);
+    const sorted = list.some(r=>pos(r) != null) ? list.map((r,i)=>({r,i,p:pos(r) ?? i})).sort((a,b)=>a.p - b.p || a.i - b.i).map(x=>x.r) : list;
+    const floorOf = r => String(r.floor ?? ''), names = [...new Set(sorted.map(floorOf).filter(Boolean))];
+    if (!names.some(name=>this.floorPos(name) != null)) return sorted;
+    // floors moved in Settings: whole floors one after another, a new floor behind them, rooms without a floor at the end
+    const rank = new Map(names.map(name=>[name,this.floorPos(name) ?? 1000]));
+    names.sort((a,b)=>rank.get(a) - rank.get(b));
+    return [...names,''].flatMap(name=>sorted.filter(r=>floorOf(r) === name));
+  }
+  moveFloor(act,name) {
+    this.getModel();
+    const names = [...new Set((this.allRooms || []).map(r=>String(r.floor ?? '')).filter(Boolean))], i = names.indexOf(name), j = i + (act === 'floor-up' ? -1 : 1);
+    if (i < 0 || j < 0 || j >= names.length) return;
+    [names[i],names[j]] = [names[j],names[i]];
+    // an order set earlier on the Rooms or Blinds tab follows too; the other sections there keep their places
+    const isFloor = k => /^floor(-id)?:/.test(k), place = k => {
+      const at = names.indexOf(k.startsWith('floor-id:') ? String(this._hass?.floors?.[k.slice(9)]?.name ?? '') : k.slice(6));
+      return at < 0 ? names.length : at;
+    };
+    this.setPrefs(p=>{
+      names.forEach((n,k)=>this.editLayoutEntry(p.rooms,this.floorPrefKey(n),o=>{ o.pos = k; }));
+      for (const id of ['sections_rooms','sections_covers']) {
+        if (!Array.isArray(p.ui[id])) continue;
+        const floors = p.ui[id].filter(isFloor).sort((a,b)=>place(a) - place(b));
+        p.ui[id] = p.ui[id].map(k=>isFloor(k) ? floors.shift() : k);
+      }
+    });
   }
   moveRoom(act,id) {
     this.getModel();
@@ -12780,11 +12807,11 @@ class AuraDomu extends HTMLElement {
       const key = id && floor?.name ? `floor-id:${id}` : `floor:${name}`;
       if (!groups.has(key)) {
         const label = name ? this.displayText(name) : T('Pozostałe');
-        groups.set(key,{key,name,label:id && byName.get(name) === null ? `${label} · ${id}` : label,level:Number(floor?.level ?? 99),rooms:[]});
+        groups.set(key,{key,name,label:id && byName.get(name) === null ? `${label} · ${id}` : label,pos:this.floorPos(name) ?? 1000,level:Number(floor?.level ?? 99),rooms:[]});
       }
       groups.get(key).rooms.push(room);
     }
-    return [...groups.values()].sort((a,b)=>(a.name === '') - (b.name === '') || a.level - b.level);
+    return [...groups.values()].sort((a,b)=>(a.name === '') - (b.name === '') || a.pos - b.pos || a.level - b.level);
   }
 
   floorGroups(rooms) {
@@ -23013,14 +23040,15 @@ class AuraDomu extends HTMLElement {
     const peakTile = `<article class="tile wide-tile"><span class="label">${icon('pylon')}${T('Szczyt mocy')}</span>${this.savedWhere(false,true)}<div class="card-body">${this.peakSettingsHTML()}</div></article>`;
     const flat = (this.allRooms || []).map(c=>({id:String(c.id),name:c.name || c.id,cfg:c})).filter(r=>r.id !== '__unassigned');
     const floorKeys = [...new Set(flat.map(r=>String(r.cfg?.floor ?? '')))];
+    const floorNames = floorKeys.filter(Boolean);
     const roomList = floorKeys.flatMap(f=>flat.filter(r=>String(r.cfg?.floor ?? '') === f));
     const edge = (r,dir) => { const same = roomList.filter(x=>String(x.cfg?.floor ?? '') === String(r.cfg?.floor ?? '')); return same[dir < 0 ? 0 : same.length - 1] === r; };
     const hideBtn = (act,key,off,label) => `<button class="toggle" data-act="${act}" data-val="${escapeHTML(key)}" aria-pressed="${!off}" aria-label="${escapeHTML(T(off ? 'Pokaż: {n}' : 'Ukryj: {n}',{n:label}))}">${icon('power')}</button>`;
     let lastFloor = null;
     const roomRows = roomList.map((r,i)=>{
       const name = escapeHTML(this.displayText(r.name)), rawFloor = r.cfg?.floor != null && r.cfg.floor !== '' ? String(r.cfg.floor) : '', floor = rawFloor ? escapeHTML(this.displayText(rawFloor)) : '';
-      const floorOff = rawFloor && this.roomPrefs(`@floor:${rawFloor.slice(0,56)}`).hidden === true, roomOff = this.roomPrefs(r.id).hidden === true;
-      const head = rawFloor && rawFloor !== lastFloor ? `<div class="f1-row floor-row${floorOff ? ' done' : ''}">${icon('home')}<div><b>${floor}</b><small>${T('Piętro')}</small></div>${hideBtn('floor-hide',`@floor:${rawFloor.slice(0,56)}`,floorOff,this.displayText(rawFloor))}</div>` : '';
+      const floorOff = rawFloor && this.roomPrefs(this.floorPrefKey(rawFloor)).hidden === true, roomOff = this.roomPrefs(r.id).hidden === true;
+      const head = rawFloor && rawFloor !== lastFloor ? `<div class="f1-row floor-row${floorOff ? ' done' : ''}">${icon('home')}<div><b>${floor}</b><small>${T('Piętro')}</small></div>${floorNames.length > 1 ? this.sectionArrows('floor',rawFloor,this.displayText(rawFloor),floorNames.indexOf(rawFloor),floorNames.length) : ''}${hideBtn('floor-hide',this.floorPrefKey(rawFloor),floorOff,this.displayText(rawFloor))}</div>` : '';
       lastFloor = rawFloor || lastFloor;
       return `${head}<div class="f1-row${roomOff || floorOff ? ' done' : ''}">${icon(roomIcon(r.name))}<div><b>${name}</b>${floor ? `<small>${floor}</small>` : ''}</div>
         <button class="round" data-act="room-up" data-val="${escapeHTML(r.id)}" aria-label="${escapeHTML(T('Przesuń wyżej: {n}',{n:this.displayText(r.name)}))}" ${edge(r,-1) ? 'disabled' : ''}>▲</button><button class="round" data-act="room-down" data-val="${escapeHTML(r.id)}" aria-label="${escapeHTML(T('Przesuń niżej: {n}',{n:this.displayText(r.name)}))}" ${edge(r,1) ? 'disabled' : ''}>▼</button>${hideBtn('room-hide',r.id,roomOff,this.displayText(r.name))}</div>`;
@@ -24844,6 +24872,7 @@ class AuraDomu extends HTMLElement {
       this.queue();
     }
     if (act === 'room-up' || act === 'room-down') this.moveRoom(act,button.dataset.val);
+    if (act === 'floor-up' || act === 'floor-down') this.moveFloor(act,button.dataset.val);
     if (act === 'heat-valve') this.setPrefs(p=>{ if (button.dataset.mode === 'home') p.ui.heat_pump_valve_on = 'home'; else delete p.ui.heat_pump_valve_on; });
     if (act === 'heat-pair') this.setPrefs(p=>{ if (button.dataset.mode === 'both') p.ui.heat_pump_boiler = 'both'; else delete p.ui.heat_pump_boiler; });
     if (act === 'heat-pump' && ['on','off'].includes(button.dataset.mode)) { const on = button.dataset.mode === 'on', yaml = Boolean(this.heatPumpYaml()); this.setPrefs(p=>{ if (on === yaml) delete p.ui.heat_pump; else p.ui.heat_pump = button.dataset.mode; }); }
