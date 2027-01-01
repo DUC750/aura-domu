@@ -676,6 +676,11 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .history-times span{position:absolute;transform:translateX(-50%)}
 @container (max-width:260px){.history-times span:nth-child(even){display:none}}
 @container (max-width:90px){.history-times span:nth-child(4n+3){display:none}}
+/* #504: times of a live chart; fit-N = width that every second label needs */
+@container (max-width:119px){.fit-120 span:nth-child(4n+3){display:none}}
+@container (max-width:179px){.fit-180 span:nth-child(4n+3){display:none}}
+@container (max-width:239px){.fit-240 span:nth-child(4n+3){display:none}}
+@container (max-width:359px){:is(.fit-180,.fit-240) span:nth-child(even){display:none}}
 .history-pick{position:absolute;inset:0;pointer-events:none}
 .history-pick i{position:absolute;top:0;bottom:0;border-left:1px dashed var(--muted)}
 .history-pick b{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--base)}
@@ -2871,7 +2876,7 @@ const EN = {
   'Zegar':'Clock','24 h':'24 h','12 h (AM/PM)':'12 h (AM/PM)',
   'Czujnik':'Sensor','Zamek':'Lock','Ogień':'Fire','Gotowanie':'Cooking','Kąpiel':'Bath','Pranie':'Laundry',
   'Pełny ekran (bez paska i menu Home Assistanta)':'Full screen (no Home Assistant header or sidebar)','Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.':'The Home Assistant menu comes back with “Show HA menu” in the Dashboard tile.','Wygaszacz ekranu':'Screensaver','Wyłączony':'Off','{n} s':'{n} s','{n} min':'{n} min','Kula i orbita':'Orb and rings','Stacja i pogoda':'Station and weather','Horyzont':'Horizon','Minimalny':'Minimal','Czarny ekran':'Black screen','Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.':'After this time without touch, a clock or a black screen appears. Tap to return. The doorbell and alarms close it too.','Pokaż teraz':'Show now','Stuknij, aby wrócić':'Tap to return',
-  'Ukryj nazwy obszarów':'Hide area names','Pokaż nazwy obszarów':'Show area names','Ostatni ruch {t}':'Last motion {t}','Kontakt {t}':'Contact {t}','Wycisz syrenę':'Silence siren','Nie udało się wyciszyć syreny.':'Could not silence the siren.','Milczące czujniki':'Silent sensors','Urządzenie przestało pracować':'Device stopped','Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas':'E.g. a pump or freezer draws almost 0 W for longer than the chosen time','Nie pracuje':'Not running','Nie pracują':'Not running','Urządzenia, które mają stale pracować':'Devices that should always run','Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.':'A power sensor from a smart plug or meter. An “Important” notice appears when power drops to about 0 W for longer than the time next to the name. Tap the time to change it.','Czas postoju: {n}':'Stop time: {n}','Czujnik na baterii nie zgłosił się ponad {n} godz.':'Battery sensor silent for over {n} h','Czas ciszy czujnika':'Sensor silence threshold','Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.':'After this many hours without contact, a notice appears on Home.','milczący czujnik':'silent sensor','milczące czujniki':'silent sensors','milczących czujników':'silent sensors','ponad {n} godz.':'over {n} h','{n} godz.':'{n} h',
+  'Ukryj nazwy obszarów':'Hide area names','Pokaż nazwy obszarów':'Show area names','Ostatni ruch {t}':'Last motion {t}','Kontakt {t}':'Contact {t}','Wycisz syrenę':'Silence siren','Nie udało się wyciszyć syreny.':'Could not silence the siren.','Milczące czujniki':'Silent sensors','Urządzenie przestało pracować':'Device stopped','Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas':'E.g. a pump or freezer draws almost 0 W for longer than the chosen time','Nie pracuje':'Not running','Nie pracują':'Not running','Czujniki, które mają się odzywać':'Sensors that should not stay silent','Np. czujka ruchu albo drzwi na kablu, także ze strefy alarmu. Komunikat pojawia się, gdy jej stan nie zmienił się dłużej niż „Czas ciszy czujnika”. Po restarcie Home Assistanta czas liczy się od nowa.':'E.g. a wired motion or door sensor, also from an alarm zone. The notice appears when its state has not changed for longer than “Sensor silence threshold”. After a restart of Home Assistant the time starts again.','Czujnik milczy':'Sensor is silent','Urządzenia, które mają stale pracować':'Devices that should always run','Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.':'A power sensor from a smart plug or meter. An “Important” notice appears when power drops to about 0 W for longer than the time next to the name. Tap the time to change it.','Czas postoju: {n}':'Stop time: {n}','Czujnik na baterii nie zgłosił się ponad {n} godz.':'Battery sensor silent for over {n} h','Czas ciszy czujnika':'Sensor silence threshold','Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.':'After this many hours without contact, a notice appears on Home.','milczący czujnik':'silent sensor','milczące czujniki':'silent sensors','milczących czujników':'silent sensors','ponad {n} godz.':'over {n} h','{n} godz.':'{n} h',
   'Kolumny na Domu':'Home screen columns','Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.':'Applies to “Now” cards and rooms on wide screens. Phones always keep 2 columns.',
   'Kolumny na pozostałych zakładkach':'Columns on other tabs','Dotyczy Pokoi, widoku pokoju i siatek kafelków na szerokim ekranie.':'Applies to Rooms, room view and tile grids on wide screens.',
   'Rozmiar kart „Teraz”':'“Now” card size','Kompaktowy':'Compact','Odświeżanie migawek kamer':'Camera snapshot refresh',
@@ -2910,7 +2915,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-cda893ea5d6e1523.json","checksum":"cda893ea5d6e1523012fbf535a3470c281e84bd663f34dbfcbe80cc11de16c91"},{"code":"cs","name":"Čeština","filename":"language-cs-6eefc13a6f57997d.json","checksum":"6eefc13a6f57997db18ba3b1a91e4fe3918c78b46ee7ac1563a9d69c46edec92"},{"code":"da","name":"Dansk","filename":"language-da-3ce982b51447d5c4.json","checksum":"3ce982b51447d5c4a50b0593095676e37ba5c7d4526765a6045a3a2314821893"},{"code":"de","name":"Deutsch","filename":"language-de-ffb4dd66ec421da4.json","checksum":"ffb4dd66ec421da47d301735475a35c0c71b577da5a4ace4e44753fbfcabd29a"},{"code":"el","name":"Ελληνικά","filename":"language-el-f761824d83ea9c1e.json","checksum":"f761824d83ea9c1e1f70306f786d5ef83400274795cab905d5816a36a4efe6e1"},{"code":"es","name":"Español","filename":"language-es-4ea547d62ffaa6a6.json","checksum":"4ea547d62ffaa6a66071241ede882e1051d2f03f0eea7cce4f5d0b8a2a71ed18"},{"code":"fr","name":"Français","filename":"language-fr-2ad8ee1a61081fb4.json","checksum":"2ad8ee1a61081fb4712381e250c1646baf5c2a2419fac8c6155268ee1c0eed88"},{"code":"hu","name":"Magyar","filename":"language-hu-6bf5f1b455e6d4fe.json","checksum":"6bf5f1b455e6d4fee9345403a20044925ec81edabbb3f3cfd451c2ca79c55fb3"},{"code":"it","name":"Italiano","filename":"language-it-6a7561ce9f47852d.json","checksum":"6a7561ce9f47852da2d1ba546a5ab445e8314e0a81ad81b5e47cad047b63e189"},{"code":"nl","name":"Nederlands","filename":"language-nl-651a212b75e1e0e9.json","checksum":"651a212b75e1e0e94cfbc135415c3f840ae153608305c28425ddce18b73f7d25"},{"code":"pt","name":"Português","filename":"language-pt-72bd161cfe046fc0.json","checksum":"72bd161cfe046fc0a519136eaf440da6a4bd8d5e5762c006e30ec5f485441fd8"},{"code":"ro","name":"Română","filename":"language-ro-6aa7877bb8ffa916.json","checksum":"6aa7877bb8ffa916ef98651c6d26a552d71d0811e3911aef3a16166f0d076854"},{"code":"ru","name":"Русский","filename":"language-ru-3e378ce839410e7c.json","checksum":"3e378ce839410e7cd41321e205806489f501980afeea0987e599cba5458fdbd3"},{"code":"sk","name":"Slovenčina","filename":"language-sk-81e731547f186b66.json","checksum":"81e731547f186b667d5abd12f9f90f40a94edfbefa7a412508eb97876a5b4e03"},{"code":"sv","name":"Svenska","filename":"language-sv-422393755ad0fed4.json","checksum":"422393755ad0fed406b448a95d5ac2b702895a7014591a350e907e7dd172ad73"},{"code":"th","name":"ไทย","filename":"language-th-cbbf94896e55ba2a.json","checksum":"cbbf94896e55ba2a4f307293ba83219f94409723dc2130925ac0ca1965c05bc1"},{"code":"uk","name":"Українська","filename":"language-uk-dc4d2bba008b43df.json","checksum":"dc4d2bba008b43df6b70fcbb39621f88fdd3e019ad630f16a0cc8af58cc4ff01"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-9dddc3cf5ab541f3.json","checksum":"9dddc3cf5ab541f32c8a145d62bd4c1322cc1e9522f8da1094c8002b16cb4626"},{"code":"cs","name":"Čeština","filename":"language-cs-3eb2b4cbee5d9bb0.json","checksum":"3eb2b4cbee5d9bb0d42c424fa56c27a3d9ab84165bf80fd383efa8951a54328a"},{"code":"da","name":"Dansk","filename":"language-da-c4209e15d4f98e0e.json","checksum":"c4209e15d4f98e0e62de13aaa4f9f705d87afe9c862e8b4bc3f1549cbc142451"},{"code":"de","name":"Deutsch","filename":"language-de-276617939e819cd4.json","checksum":"276617939e819cd4842e746b4af78914477e56b9f22d6709c40798195f6de508"},{"code":"el","name":"Ελληνικά","filename":"language-el-f5a37a29413d1888.json","checksum":"f5a37a29413d18889bf8516aa609bfe803b0c95c80791970c520345e25e1ff6f"},{"code":"es","name":"Español","filename":"language-es-4655f7a5bcc619d0.json","checksum":"4655f7a5bcc619d0b9f129dd315bced2a808cd551f05bd6c0b9561507e440371"},{"code":"fr","name":"Français","filename":"language-fr-b14a6a268cdf6f60.json","checksum":"b14a6a268cdf6f60b61be6f76c54f8d346e7a5675ceb5370fa71514b7f70923e"},{"code":"hu","name":"Magyar","filename":"language-hu-1687694a8d3a487a.json","checksum":"1687694a8d3a487a825a4bc6789923035f8f2bf7a82340f0021db130de57ba49"},{"code":"it","name":"Italiano","filename":"language-it-b23747a5fd1eda56.json","checksum":"b23747a5fd1eda566b87244499454bb155b779c9918cd5f011dcc843f709fc06"},{"code":"nl","name":"Nederlands","filename":"language-nl-fe4de53083ef58b4.json","checksum":"fe4de53083ef58b4768c71f802731b4a1e27641a0e59bbbeee26056705b01e01"},{"code":"pt","name":"Português","filename":"language-pt-b83e2a10ea33712c.json","checksum":"b83e2a10ea33712c847eb34aec629214c9ef4d550b464df236ad24cb82270f52"},{"code":"ro","name":"Română","filename":"language-ro-cb304e0b2be67bf2.json","checksum":"cb304e0b2be67bf2ee003b4db342e27960159df824be6d219a7e50dd1bca272c"},{"code":"ru","name":"Русский","filename":"language-ru-c439ac8bdb9fb9dd.json","checksum":"c439ac8bdb9fb9ddde1c6f7e59358843dc1e4cfa0b04ba05b19abca919c7a5f0"},{"code":"sk","name":"Slovenčina","filename":"language-sk-662d4796fe1e3822.json","checksum":"662d4796fe1e3822190c1212633cf5d4fe163c52c4ff833d8063577faa853e7c"},{"code":"sv","name":"Svenska","filename":"language-sv-95b9d446e73d0ff5.json","checksum":"95b9d446e73d0ff5864ba36a706c86095c1d3533098c1f4e236e56e1a0c62c2c"},{"code":"th","name":"ไทย","filename":"language-th-3b0ffc85c5c85565.json","checksum":"3b0ffc85c5c855654921e1744ac8be3714ed2559169cb5127fc6e7f48133cc0a"},{"code":"uk","name":"Українська","filename":"language-uk-a8ff45e6214162cb.json","checksum":"a8ff45e6214162cb6fe22d3434dc3edf5fca488ef1714f656bf399a41bc0f116"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3116,6 +3121,8 @@ const APPLIANCE_DONE = {dryer:'Suszenie zakończone',dishwasher:'Zmywanie zakoń
 const NOTICE_QUIET = /^(off|none|idle|0|false|closed|standby|ok|no|nein|brak|keine|\[\]|)$/;
 const NOTICE_ALERT = /^(smoke|gas|carbon_monoxide|moisture|safety|tamper|heat)$/;
 const NOTICE_WARN = /^(problem|door|window|garage_door|opening|lock|cold|vibration)$/;
+// #491: sensors that normally change every day; smoke, leak or trouble sensors rest for months, so they are not offered
+const QUIET_KINDS = ['motion','occupancy','presence','moving','vibration','sound','door','window','opening','garage_door','lock'];
 const NOTICE_OFF = ['updates','done_keep','battery','silent','bins'];
 // stan urządzenia AGD w trakcie programu: kasuje zapamiętany koniec poprzedniego
 const NOTICE_RUNNING = /^(run|running|in_use|inuse|washing|drying|rinse|rinsing|spin|spinning|heating|delayedstart|delayed_start|delayed|pause|paused|program_running|active|busy|starting|on)$/;
@@ -3858,7 +3865,7 @@ const PREF_CLEAN = {
     : id === 'ev' ? (v === false ? v : Array.isArray(v) && v.length <= 10 && v.every(x=>isObj(x) && ['soc','power','range','charging'].every(k=>x[k] == null || typeof x[k] === 'string' && ENTITY_REF.test(x[k])) && (x.name == null || typeof x.name === 'string' && x.name.length <= 60)) ? v : undefined)
     : prim(v) ? v : undefined,
   // ustawienia z menu zamiast YAML: domownicy, kalendarze, kosze, czujnik na zewnątrz, pokoje na Domu, szybkie akcje
-  ui:(id,v)=>['people','pets','calendars','quick','todo_lists','task_lists','notice_entities','stop_devices'].includes(id) || id === 'bins_calendar' && Array.isArray(v) ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && ENTITY_REF.test(x)) ? v : undefined)
+  ui:(id,v)=>['people','pets','calendars','quick','todo_lists','task_lists','notice_entities','stop_devices','quiet_sensors'].includes(id) || id === 'bins_calendar' && Array.isArray(v) ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && ENTITY_REF.test(x)) ? v : undefined)
     : id === 'language' ? (v === 'auto' || langCodes().includes(v) ? v : undefined)
     : id === 'home_cams' ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && /^camera\.[a-z0-9_]+$/.test(x)) ? v : undefined)
     : id === 'home_rooms' ? (Array.isArray(v) && v.length <= 60 && v.every(x=>typeof x === 'string' && x.length <= 64) ? v : undefined)
@@ -6978,12 +6985,14 @@ class AuraDomu extends HTMLElement {
     const marks = all.length > 8 ? all.filter((_,i)=>i % 5 === 2) : all;
     const days = dtf(loc(),{timeZone,...(all.length > 8 || !long ? {day:'numeric',month:'short'} : {weekday:'short'})});
     const hours = dtf(loc(),{timeZone,hour12:this.hour12(),...(this.hour12() ? {hour:'numeric',...(every < 60 && {minute:'2-digit'})} : {hour:'2-digit',minute:'2-digit'})});
+    // "12:30 pm" needs about 56 px with a gap, "12:30" and "12 pm" about 40
+    const fit = every ? Math.min(240,Math.max(120,Math.ceil((this.hour12() && every < 60 ? 56 : 40) * (end - start) / (every * 60000) / 2 / 60 - .1) * 60)) : 0;
     const midnight = t => dtf('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone}).format(t) === '00:00';
     const lines = ticks.map(v=>`M0 ${y(v)}H600`).join('') + marks.map(t=>`M${at(t) * 6} 0V100`).join('');
     const nums = numf({minimumFractionDigits:digits,maximumFractionDigits:digits});
     return `<div class="history-plot"><div class="history-y" aria-hidden="true">${ticks.map(v=>`<span style="top:${y(v)}%">${nums.format(v)}</span>`).join('')}</div>
       <div class="history-area"><svg viewBox="0 0 600 100" preserveAspectRatio="none" role="img" tabindex="0" aria-label="${labels.join(', ')}"><path class="history-grid" vector-effect="non-scaling-stroke" d="${lines}"/>${shapes}</svg><div class="history-pick" aria-live="polite"></div></div>
-      <div class="history-times" aria-hidden="true">${marks.map(t=>[t,long ? (data.days.indexOf(t) + .5) * width / 6 : at(t)]).filter(([,x])=>x > 4 && x < 96).map(([t,x])=>`<span style="left:${x}%">${escapeHTML(long || midnight(t) ? days.format(t) : hours.format(t))}</span>`).join('')}</div></div>`;
+      <div class="history-times${fit ? ` fit-${fit}` : ''}" aria-hidden="true">${marks.map(t=>[t,long ? (data.days.indexOf(t) + .5) * width / 6 : at(t)]).filter(([,x])=>x > 4 && x < 96).map(([t,x])=>`<span style="left:${x}%">${escapeHTML(long || midnight(t) ? days.format(t) : hours.format(t))}</span>`).join('')}</div></div>`;
   }
   // The value under the mouse, after a tap, or chosen with the arrow keys. Kept in chartPick, so a redraw of the page shows it again.
   chartTarget(ev) {
@@ -8303,7 +8312,7 @@ class AuraDomu extends HTMLElement {
     // Buttons whose command or value follows the state of the device (on/off, next fan speed) carry a fixed data-focus instead
     if (key) restored = [...container.querySelectorAll('[data-id]')].find(el => el.dataset.id === key && el.dataset.act === focus.dataset.act && el.dataset.step === focus.dataset.step && el.dataset.ring === focus.dataset.ring && el.dataset.tilt === focus.dataset.tilt
       && (focus.dataset.focus ? el.dataset.focus === focus.dataset.focus : !el.dataset.focus && el.dataset.cmd === focus.dataset.cmd && el.dataset.val === focus.dataset.val && el.dataset.mode === focus.dataset.mode));
-    else if (act) restored = [...container.querySelectorAll('[data-act]')].find(el => el.dataset.act === act && el.dataset.val === val && el.dataset.cmd === focus.dataset.cmd && el.dataset.mode === focus.dataset.mode && el.dataset.tab === focus.dataset.tab);
+    else if (act) restored = [...container.querySelectorAll('[data-act]')].find(el => el.dataset.act === act && el.dataset.val === val && el.dataset.cmd === focus.dataset.cmd && el.dataset.mode === focus.dataset.mode && el.dataset.tab === focus.dataset.tab && el.dataset.dir === focus.dataset.dir);
     else if (hoursFocused) restored = container.querySelector('.hours');
     else if (chart) restored = [...container.querySelectorAll('[data-chart]')].find(el => el.dataset.chart === chart)?.querySelector('svg[tabindex]');
     if (restored?.disabled && typeof act === 'string' && act.startsWith('tab-tile-')) restored = restored.closest('.tile-edit-bar')?.querySelector('button:not([disabled])') || null;
@@ -8798,6 +8807,8 @@ class AuraDomu extends HTMLElement {
       if (id === 'notice_entities') return multi('Własne komunikaty',this.pickerList(ents(r=>['binary_sensor','input_boolean','switch'].includes(r.domain) || ['sensor','input_text','input_select'].includes(r.domain) && (!Number.isFinite(Number(r.state)) && !r.attrs.device_class || NOTICE_ATTRS.some(k=>Array.isArray(r.attrs[k])))),r=>[r.roomName && this.displayText(r.roomName),this.stateText(r)].filter(Boolean).join(' · ')));
       if (id === 'stop_devices') return multi('Urządzenia, które mają stale pracować',this.pickerList(ents(r=>r.domain === 'sensor' && (r.attrs.device_class === 'power' || Object.hasOwn(POWER_UNIT,fold(r.attrs.unit_of_measurement || ''))))
         ,r=>[r.roomName && this.displayText(r.roomName),available(r) ? fmtW(this.watts(r.id)) : T('Brak odczytu')].filter(Boolean).join(' · ')));
+      if (id === 'quiet_sensors') return multi('Czujniki, które mają się odzywać',this.pickerList(ents(r=>r.domain === 'binary_sensor' && ['',...QUIET_KINDS].includes(r.attrs.device_class || '')),
+        r=>[r.roomName && this.displayText(r.roomName),this.stateText(r),this.changedAt(r.id) ? this.when(this.changedAt(r.id)) : ''].filter(Boolean).join(' · ')));
       if (id === 'todo_lists') return multi('Listy zakupów',this.pickerList(ents(r=>r.domain === 'todo')),10);
       if (id === 'task_lists') return multi('Listy zadań',this.pickerList(ents(r=>r.domain === 'todo')),10);
       if (id.startsWith('server|')) return this.serverPickOptions(id);
@@ -12728,13 +12739,14 @@ class AuraDomu extends HTMLElement {
     const range = noTarget && a.target_temp_low != null && a.target_temp_high != null ? `${format(a.target_temp_low,'°')}–${format(a.target_temp_high,'°')}` : '';
     const midText = off ? T('wyłączone') : noTarget ? (range ? `${T('cel')} ${range}` : stl(row.state)) : `${T('cel')} ${format(target,'°')}`;
     const action = stateLabels[a.hvac_action] ? stl(a.hvac_action) : stl(row.state);
+    const warm = this.heatOnly(row), dial = warm ? 'dial-warm' : 'dial-heat'; // #501: a device that only heats has no blue on its dial
     const id = escapeHTML(row.id);
     return `<div class="climate-row">
       <button class="round" data-act="temp" data-step="-1" data-id="${id}" aria-label="${T('Obniż temperaturę')}" ${off || noTarget ? 'disabled' : ''}>−</button>
       <div class="dial"><svg viewBox="0 0 118 100" fill="none" stroke-linecap="round" aria-hidden="true">
-        <defs><linearGradient id="dial-heat" x1="0" x2="1" gradientTransform="rotate(-135 .5 .5)"><stop offset="0" stop-color="#7aa7e0"/><stop offset=".55" stop-color="#e9a56b"/><stop offset="1" stop-color="#e9643f"/></linearGradient></defs>
+        <defs><linearGradient id="${dial}" x1="0" x2="1" gradientTransform="rotate(-135 .5 .5)">${warm ? '<stop offset="0" stop-color="#f0b184"/><stop offset=".55" stop-color="#ec9a5c"/>' : '<stop offset="0" stop-color="#7aa7e0"/><stop offset=".55" stop-color="#e9a56b"/>'}<stop offset="1" stop-color="#e9643f"/></linearGradient></defs>
         <circle cx="59" cy="59" r="48" class="trk" stroke-width="8" stroke-dasharray="${len.toFixed(1)} 999" transform="rotate(135 59 59)"/>
-        <circle cx="59" cy="59" r="48" class="val" stroke="url(#dial-heat)" stroke-width="8" stroke-dasharray="${len.toFixed(1)} 999" stroke-dashoffset="${(len * (1 - f(current))).toFixed(1)}" transform="rotate(135 59 59)"/>
+        <circle cx="59" cy="59" r="48" class="val" stroke="url(#${dial})" stroke-width="8" stroke-dasharray="${len.toFixed(1)} 999" stroke-dashoffset="${(len * (1 - f(current))).toFixed(1)}" transform="rotate(135 59 59)"/>
         ${off || noTarget ? '' : `<circle cx="107" cy="59" r="6" class="knob" style="transform:rotate(${(135 + f(target) * 270).toFixed(1)}deg)"/>`}
       </svg><div class="mid"><b>${format(current,'°')}</b><span>${escapeHTML(midText)}</span></div></div>
       <button class="round" data-act="temp" data-step="1" data-id="${id}" aria-label="${T('Podwyższ temperaturę')}" ${off || noTarget ? 'disabled' : ''}>+</button>
@@ -13046,6 +13058,17 @@ class AuraDomu extends HTMLElement {
     }
     return out.sort((a,b)=>a.at - b.at);
   }
+  // #491: chosen sensors (e.g. wired alarm zones, which have no battery) whose state has not changed for silentHours()
+  quietSensors(now = Date.now()) {
+    const limit = this.silentHours() * 36e5, list = [], soon = [];
+    for (const id of strList(this.uiPrefs().quiet_sensors).slice(0,30)) {
+      const row = this.row(id), at = row && this.changedAt(id);
+      if (!at) continue;
+      const left = at + limit - now;
+      if (left > 0) soon.push(left); else list.push({row,at});
+    }
+    return {list:list.sort((a,b)=>a.at - b.at),soon};
+  }
   // komunikaty HA (persistent_notification) przez subskrypcję WebSocket; nowe połączenie z HA = nowa subskrypcja
   subscribeNotices() {
     const conn = this._hass?.connection, user = this._hass?.user?.id;
@@ -13197,11 +13220,18 @@ class AuraDomu extends HTMLElement {
         if (!seen.has(key)) out.push({key,glyph:'sensor',title:`${cap(plN(silent.length,'milczący czujnik','milczące czujniki','milczących czujników'))} · ${T('ponad {n} godz.',{n:hrs})}`,text:few(silent.map(x=>x.row)),at:first,kind:'silent',sev:'warn',act:'battery-list',dismiss:true});
       }
     }
+    clearTimeout(this.quietTimer);
+    const quiet = this.quietSensors(now);
+    if (quiet.list.length) {
+      const first = quiet.list[0].at, key = `quiet:${hashText(quiet.list.map(x=>`${x.row.id}@${x.at}`).join('|'))}`;
+      if (!seen.has(key)) out.push({key,glyph:'sensor',title:`${T('Czujnik milczy')}: ${few(quiet.list.map(x=>x.row))}`,text:since(first),at:first,kind:'quiet',sev:'warn',dismiss:true});
+    }
+    if (quiet.soon.length && this.isConnected) this.quietTimer = setTimeout(()=>this.queue(),Math.min(...quiet.soon) + 1000);
     out.push(...this.binsNotices(seen,now));
     for (const e of this.noticeEntities()) out.push(...this.ownNotices(e,seen,since));
     // kolejność w trzech stopniach bez ustawiania: alarm, ostrzeżenie, informacja; w stopniu wg rodzaju, potem najnowsze.
     // Długo otwarte okno i słaba bateria to ostrzeżenie, komunikat HA i koniec programu to informacja, własne źródło wg severity.
-    const level = n => ({alert:0,warn:1}[n.sev || (n.kind === 'open' ? 'warn' : '')] ?? 2), rank = {open:0,stopped:1,bins:2,battery:3,silent:4,ha:5,done:6,updates:7,own:8};
+    const level = n => ({alert:0,warn:1}[n.sev || (n.kind === 'open' ? 'warn' : '')] ?? 2), rank = {open:0,stopped:1,bins:2,battery:3,silent:4,quiet:4,ha:5,done:6,updates:7,own:8};
     return out.sort((a,b)=>level(a) - level(b) || rank[a.kind] - rank[b.kind] || b.at - a.at);
   }
   // własne źródło: włącznik/pomocnik (gdy włączony), czujnik z tekstem w stanie albo lista w atrybucie
@@ -14453,8 +14483,16 @@ class AuraDomu extends HTMLElement {
     const own = this.prefs().entities[id];
     return isObj(own) && Array.isArray(own.gate_check) && this.gateCheckable(this.row(id)) ? own.gate_check.filter(x=>GATE_CHECK_ID.test(x)) : [];
   }
+  // a cover group stands for the covers inside it, also when a group is in a group
+  coverMembers(id,seen = new Set()) {
+    if (seen.has(id)) return [];
+    seen.add(id);
+    const list = id.startsWith('cover.') ? strList(this._hass?.states?.[id]?.attributes?.entity_id).filter(x=>x.startsWith('cover.')) : [];
+    return list.length ? [...new Set(list.flatMap(x=>this.coverMembers(x,seen)))] : [id];
+  }
+  // #502: a group moves its gates too, so it asks for their sensors
   gateWarnings(id) {
-    return this.gateChecks(id).map(x=>{
+    return [...new Set([id,...this.coverMembers(id)].flatMap(x=>this.gateChecks(x)))].map(x=>{
       const s = this._hass?.states?.[x], st = String(s?.state ?? ''), num = st.trim() === '' ? NaN : Number(st);
       const known = x.startsWith('sensor.') ? Number.isFinite(num) : ['on','off'].includes(st);
       return known && !(x.startsWith('sensor.') ? num > 0 : st === 'on') ? null : {id:x,known,state:st,at:Date.parse(s?.last_changed || '')};
@@ -16100,6 +16138,7 @@ class AuraDomu extends HTMLElement {
     return !rows.length ? 'Klimat' : !ac ? 'Ogrzewanie' : ac === rows.length ? 'Klimatyzacja' : 'Ogrzewanie i klimatyzacja';
   }
   canHeat(row) { return row?.domain === 'climate' && (row.attrs.hvac_modes || []).some(m=>m === 'heat' || m === 'heat_cool'); }
+  heatOnly(row) { return this.canHeat(row) && !row.attrs.hvac_modes.some(m=>m === 'cool' || m === 'heat_cool'); }
   isAC(row) { return row?.domain === 'climate' && (row.attrs.hvac_modes || []).some(m=>['cool','dry','fan_only'].includes(m)); }
   acPower(row) {
     const a = row.attrs, id = escapeHTML(row.id), on = available(row), off = row.state === 'off', sf = Number(a.supported_features) || 0;
@@ -23043,6 +23082,7 @@ class AuraDomu extends HTMLElement {
       <div class="card-list">${noticeSrc.map(([k,g,l,n])=>{ const on = this.noticeOn(k); return `<div class="f1-row${on ? '' : ' done'}">${icon(g)}<div><b>${escapeHTML(T(l))}</b><small>${escapeHTML(n)}</small></div><button class="toggle" data-act="notice-src" data-val="${k}" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Ukryj: {n}' : 'Pokaż: {n}',{n:T(l)}))}">${icon('power')}</button></div>`; }).join('')}</div>
       ${line('Próg słabej baterii',T('Dla chipa i komunikatu na Domu (bez YAML).'),`<div class="modes">${[10,15,20,25].map(n=>`<button class="mini" data-act="bat-low" data-val="${n}" aria-pressed="${this.batteryLow() === n}">${n}%</button>`).join('')}</div>`)}
       ${line('Czas ciszy czujnika',T('Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.'),`<div class="modes">${[12,24,48].map(n=>`<button class="mini" data-act="silent-hrs" data-val="${n}" aria-pressed="${this.silentHours() === n}">${escapeHTML(T('{n} godz.',{n}))}</button>`).join('')}</div>`)}
+      ${line('Czujniki, które mają się odzywać',T('Np. czujka ruchu albo drzwi na kablu, także ze strefy alarmu. Komunikat pojawia się, gdy jej stan nie zmienił się dłużej niż „Czas ciszy czujnika”. Po restarcie Home Assistanta czas liczy się od nowa.'),`<p class="note-line">${escapeHTML(strList(U.quiet_sensors).map(entLabel).join(', ') || T('Brak'))}</p>${pickBtn('quiet_sensors',strList(U.quiet_sensors).length ? T('Edytuj') : `+ ${T('Dodaj')}`)}`)}
       ${this.noticeOn('bins') && this.binSource() && this.tabVisible('bins') ? line('Kiedy przypomnieć o koszach','',`<div class="modes">${[['before','Dzień przed odbiorem'],['same','W dniu odbioru']].map(([v,l])=>`<button class="mini" data-act="bins-day" data-val="${v}" aria-pressed="${this.binsNoticeDay() === v}">${escapeHTML(T(l))}</button>`).join('')}<input class="ed-input bins-time" type="time" value="${escapeHTML(this.binsNoticeAt())}" aria-label="${escapeHTML(`${T('Kiedy przypomnieć o koszach')}: ${T('Godzina')}`)}"></div>`) : ''}
       ${line('Czas komunikatu AGD',T('Po jakim czasie znika powiadomienie o końcu programu. Otwarcie drzwiczek zamyka je od razu.'),`<div class="modes">${[[15,T('{n} min',{n:15})],[30,T('{n} min',{n:30})],[60,T('{n} godz.',{n:1})],[0,T('Do zamknięcia')]].map(([n,lbl])=>`<button class="mini" data-act="done-min" data-val="${n}" aria-pressed="${this.doneMinutes() === n}">${escapeHTML(lbl)}</button>`).join('')}</div>`)}
       ${line('Urządzenia, które mają stale pracować',T('Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.'),`${stopRows ? `<div class="card-list">${stopRows}</div>` : `<p class="note-line">${escapeHTML(T('Brak'))}</p>`}${pickBtn('stop_devices',strList(U.stop_devices).length ? T('Edytuj') : `+ ${T('Dodaj')}`)}`)}
@@ -25174,8 +25214,14 @@ class AuraDomu extends HTMLElement {
 
   // #479: Close and positions for blinds closed with light gaps, each with its own position. Other covers stay in one call
   coverCalls(service,data) {
-    const ids = strList(data?.entity_id), gaps = ids.map(id=>this.row(id)).filter(r=>r?.gap);
-    if (!gaps.length || !['close_cover','set_cover_position'].includes(service)) return [[service,data]];
+    if (!['close_cover','set_cover_position'].includes(service)) return [[service,data]];
+    // #503: a group with such a blind inside is sent as its blinds, without the ones that cannot do it
+    const bit = service === 'close_cover' ? 2 : 4, can = id => { const a = this._hass?.states?.[id]?.attributes, sf = Number(a?.supported_features ?? NaN); return Boolean(a) && (!Number.isFinite(sf) || (sf & bit) > 0); };
+    const ids = [...new Set(strList(data?.entity_id).flatMap(id=>{
+      const inside = this.row(id)?.gap ? [id] : this.coverMembers(id);
+      return inside.some(x=>x !== id && this.row(x)?.gap) ? inside.filter(can) : [id];
+    }))], gaps = ids.map(id=>this.row(id)).filter(r=>r?.gap);
+    if (!gaps.length) return [[service,data]];
     const rest = ids.filter(id=>!gaps.some(r=>r.id === id)), by = new Map();
     for (const r of gaps) {
       // already closed, maybe fully: Close must not lift it
@@ -25191,6 +25237,15 @@ class AuraDomu extends HTMLElement {
     if ((this.editMode && this.ui.page === 'room') || (this.secEdit && this.ui.page === 'security') || (this.tabEdit && this.ui.page === this.tabEdit)) return false;
     // encja tylko do podglądu (wybór w oknie urządzenia): Aura nie wysyła do niej poleceń
     if (strList(data?.entity_id).some(id=>this.readOnly(id))) { this.toast(T('To urządzenie jest w Aurze tylko do podglądu.')); return false; }
+    // #502: a button for many covers moves the rest and asks about the group with a gate that has something in its way
+    if (domain === 'cover' && /^(covers$|ring:)/.test(key) && ['open_cover','close_cover','set_cover_position'].includes(service)) {
+      const ids = strList(data?.entity_id), held = ids.filter(id=>this.gateWarnings(id).length);
+      if (held.length) {
+        this.gateHeld(held[0],service,{position:data.position ?? null});
+        if (held.length === ids.length) return false;
+        data = {...data,entity_id:ids.filter(id=>!held.includes(id))};
+      }
+    }
     this.pending.add(key);
     this.queue();
     try {

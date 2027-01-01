@@ -134,3 +134,47 @@ test('only an administrator can make groups', () => {
   c.editing = null; c.cgOpen();
   assert.equal(c.editing,null);
 });
+
+// #502, #503: commands for a group look at the covers inside it
+const wired = entities => {
+  const c = card(entities), calls = [];
+  c._hass.callService = async (...a) => { calls.push(JSON.parse(JSON.stringify(a.slice(1,3)))); };
+  c.queue = () => {}; c.toast = () => {}; c.openEditor = () => {}; c.$ = () => null;
+  return {c, calls};
+};
+
+test('#503: closing a group leaves the light gaps of a blind inside it, also in a group of groups', async () => {
+  const {c, calls} = wired([blind('a','Left'),blind('b','Right'),group(['cover.a','cover.b'],{},'cover.inner'),group(['cover.inner'])]);
+  c.setPrefs(p=>{ p.entities['cover.a'] = {closed_at:19}; }); clearTimeout(c.prefsTimer);
+  const want = [['close_cover',{entity_id:['cover.b']}],['set_cover_position',{entity_id:'cover.a',position:19}]];
+  await c.call('cover.group:close_cover','cover','close_cover',{entity_id:'cover.group'},'');
+  assert.deepEqual(calls,want);
+  calls.length = 0;
+  await c.call('covers','cover','close_cover',{entity_id:['cover.group','cover.a','cover.b']},'');
+  assert.deepEqual(calls,want,'a blind shown next to its group gets one command');
+  calls.length = 0;
+  await c.call('cover.group:open_cover','cover','open_cover',{entity_id:'cover.group'},'');
+  assert.deepEqual(calls,[['open_cover',{entity_id:'cover.group'}]]);
+});
+
+test('#503: a group without light gaps stays one command', async () => {
+  const {c, calls} = wired([blind('a','Left'),blind('b','Right'),group(['cover.a','cover.b'])]);
+  await c.call('cover.group:close_cover','cover','close_cover',{entity_id:'cover.group'},'');
+  assert.deepEqual(calls,[['close_cover',{entity_id:'cover.group'}]]);
+});
+
+test('#502: a group with a gate asks for the sensors of the gate; a button for all moves only the rest', async () => {
+  const gate = {id:'cover.gate',name:'Driveway',state:'open',attrs:{device_class:'gate',supported_features:15}};
+  const person = state => ({id:'binary_sensor.person',name:'Person',state,attrs:{device_class:'occupancy'}});
+  const make = state => { const x = wired([blind('a','Left'),gate,person(state),group(['cover.a','cover.gate'])]);
+    x.c.setPrefs(p=>{ p.entities['cover.gate'] = {gate_check:['binary_sensor.person']}; }); clearTimeout(x.c.prefsTimer); return x; };
+  const busy = make('on');
+  assert.equal(busy.c.gateHeld('cover.group','stop_cover'),false);
+  assert.equal(busy.c.gateHeld('cover.group','close_cover'),true);
+  assert.match(busy.c.deviceParts(busy.c.row('cover.group')).controls,/Person/);
+  busy.c.gateAsk = null;
+  await busy.c.call('covers','cover','close_cover',{entity_id:['cover.a','cover.group']},'');
+  assert.deepEqual(busy.calls,[['close_cover',{entity_id:['cover.a']}]]);
+  assert.equal(busy.c.gateAsk.id,'cover.group');
+  assert.equal(make('off').c.gateHeld('cover.group','close_cover'),false);
+});

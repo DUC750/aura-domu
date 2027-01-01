@@ -80,3 +80,9 @@ test('Close all keeps the focus too', () => {
   const all = '<button data-act="covers" data-cmd="open_cover"></button><button data-act="covers" data-cmd="close_cover"></button>';
   assert.equal(focusAfter(all,all,d=>d.cmd === 'close_cover')?.cmd,'close_cover');
 });
+
+test('#505: moving a chip down keeps the focus on the down arrow', () => {
+  const arrows = pos => [-1,1].map(dir=>`<button data-act="chip-move" data-val="light" data-dir="${dir}" aria-label="${pos}">x</button>`).join('');
+  assert.equal(focusAfter(arrows(1),arrows(2),d=>d.dir === '1')?.dir,'1');
+  assert.equal(focusAfter(arrows(2),arrows(1),d=>d.dir === '-1')?.dir,'-1');
+});
