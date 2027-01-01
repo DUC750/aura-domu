@@ -149,3 +149,46 @@ test('watering is in the room of its zones, not where the controller hangs', () 
   assert.deepEqual(plain(split([null,null])),['Garaż']);
   assert.deepEqual(plain(split(['o',null],null)),['Ogród']);
 });
+
+test('watering: a zone or a program added to a controller found by Aura works, and a removed one is a switch again', async () => {
+  const s = SYSTEMS.rachio, entities = [...s.entities,{id:'valve.patio',name:'Patio',platform:'mqtt',device:'v',state:'closed'},{id:'script.evening',name:'Wieczór',platform:'script',state:'off'}];
+  const {c,hass,tiles} = make({...s,devices:[{id:'ctl',name:'Garden'},{id:'v',name:'Patio'}],entities});
+  tiles();
+  c.gardenPickOptions('garden|d:ctl|zones').save(['switch.front','valve.patio']);
+  c.gardenPickOptions('garden|d:ctl|programs').save(['switch.morning_schedule','script.evening']);
+  assert.equal(tiles().length,1); assert.match(text(tiles()[0].html),/Patio/);
+  await c.wateringAct('watering-zone','valve.patio',0); await c.wateringAct('watering-program','script.evening',0);
+  assert.deepEqual(hass.sent,[['valve','open_valve',{entity_id:'valve.patio'}],['script','turn_on',{entity_id:'script.evening'}]]);
+  assert.ok(c.row('valve.patio').watering,'not a second tile in the room');
+  assert.ok(!c.row('switch.back').watering,'the removed zone is an ordinary switch');
+  // only own zones: still the watering tile, in the room of the zone
+  c.gardenPickOptions('garden|d:ctl|zones').save(['valve.patio']);
+  assert.equal(tiles().length,1); assert.match(tiles()[0].html,/class="tile[^"]*watering/);
+  assert.doesNotMatch(text(c.gardenTile()),/Wybierz pokój, w którym/);
+});
+
+test('watering: a zone moved to another controller is only on that tile', () => {
+  const list = d => [1,2].map(n=>({id:`switch.${d}_${n}`,name:`${d} ${n}`,device:d,platform:'rachio',state:'off',attrs:{'Zone number':n}}));
+  const {c,tiles} = make({devices:[{id:'a',name:'A'},{id:'b',name:'B'}],entities:[...list('a'),...list('b')],services:svc('rachio','start_watering'),ui:{watering:{'d:b':{zones:['switch.b_1','switch.b_2','switch.a_2']}}}});
+  assert.deepEqual(plain(tiles().map(t=>t.html.split('data-act="watering-zone"').length - 1)).sort(),[1,3]);
+  assert.equal(c.row('switch.a_2').watering,'d:b');
+});
+
+test('watering Irrigation Unlimited: one tile for each controller, although every zone is its own device', () => {
+  const ent = (c,z) => ({id:`binary_sensor.irrigation_unlimited_c${c}_${z ? `z${z}` : 'm'}`,name:z ? `Zone ${c}.${z}` : `Controller ${c}`,device:`c${c}${z || ''}`,platform:'irrigation_unlimited',state:'off',attrs:z ? {zone_id:String(z),index:z - 1} : {zone_count:3,index:c - 1}});
+  const all = [ent(1),ent(1,1),ent(1,2),ent(1,3),ent(2),ent(2,1)], devices = all.map(e=>({id:e.device,name:e.name}));
+  const count = entities => plain(make({devices,entities,services:svc('irrigation_unlimited','manual_run','cancel')}).tiles().map(t=>t.html.split('data-act="watering-zone"').length - 1)).sort();
+  assert.deepEqual(count(all),[1,3]);
+  // names changed in Home Assistant
+  assert.deepEqual(count(all.slice(0,4).map(e=>e.device === 'c11' ? {...e,id:'binary_sensor.lawn'} : e)),[3]);
+});
+
+test('watering Gardena Bluetooth: the time is sent in the unit chosen in Home Assistant', async () => {
+  const s = SYSTEMS.gardena_bluetooth;
+  const send = async unit => { const x = make({...s,entities:s.entities.map(e=>e.tkey === 'manual_watering_time' ? {...e,attrs:{unit_of_measurement:unit}} : e)}), html = x.tiles()[0].html; await x.c.wateringAct('watering-zone','valve.garden',0); return [x.hass.sent[0],html]; };
+  assert.equal((await send('s'))[0][2].value,600);
+  assert.equal((await send('min'))[0][2].value,10);
+  assert.ok(Math.abs((await send('h'))[0][2].value - 1 / 6) < 1e-9);
+  // an unknown unit: no time is promised
+  assert.match(text((await send('d'))[1]),/dopóki jej nie zatrzymasz/);
+});

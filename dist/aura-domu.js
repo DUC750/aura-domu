@@ -3252,10 +3252,13 @@ const waterLinks = (ids,byId,registry) => {
 };
 function findWatering(byId,registry,devices) {
   const groups = new Map(), out = new Map();
+  // Irrigation Unlimited: every zone is a device without a link to its controller; the number of the controller is in the entity id
+  const masters = [...byId.values()].filter(r=>registry[r.id]?.platform === 'irrigation_unlimited' && (/_c\d+_m$/.test(r.id) || r.attrs.zone_count != null));
+  const master = row => { const n = /_c(\d+)_z\d+$/.exec(row.id)?.[1], m = n ? masters.find(r=>r.id.endsWith(`_c${n}_m`)) || masters.find(r=>r.attrs.index === n - 1) : masters.length === 1 ? masters[0] : null; return registry[m?.id]?.device_id; };
   for (const row of byId.values()) {
     const e = registry[row.id];
     if (!e || !Object.hasOwn(WATERING,e.platform) || e.hidden || e.hidden_by || e.disabled_by) continue;
-    const key = devices[e.device_id]?.via_device_id || e.device_id || e.config_entry_id || e.platform;
+    const key = e.platform === 'irrigation_unlimited' && master(row) || devices[e.device_id]?.via_device_id || e.device_id || e.config_entry_id || e.platform;
     if (!groups.has(key)) groups.set(key,{platform:e.platform,rows:[]});
     groups.get(key).rows.push(row);
   }
@@ -3281,7 +3284,10 @@ function findWatering(byId,registry,devices) {
 // the same chosen in Settings. Saved as ui.watering: {'d:<device_id>' (found by Aura) | 'own1'…: {name?, hidden?, room?, order?, <role>: entity | 'none' | [entities]}}
 const WATER_ROLES = {zones:{label:'Sekcje',many:true},programs:{label:'Programy',many:true},rain:{label:'Czujnik deszczu'},next:{label:'Następne podlewanie',many:true},delay:{label:'Wstrzymaj podlewanie'}};
 const waterWithChoices = (auto,prefs,byId,registry) => {
-  const P = isObj(prefs) ? prefs : {}, out = new Map(), claimed = new Set();
+  const P = isObj(prefs) ? prefs : {}, out = new Map(), claimed = new Set(), added = new Map(), main = base => [...base.zones,...base.programs];
+  // zones and programs added by the user to a controller found by Aura belong to its tile
+  for (const [key,base] of auto) if (isObj(P[key]) && P[key].hidden !== true) for (const role of ['zones','programs'])
+    for (const id of Array.isArray(P[key][role]) ? P[key][role] : []) if (byId.has(id) && !main(base).includes(id) && !added.has(id)) added.set(id,key);
   const make = (key,base) => {
     const own = isObj(P[key]) ? P[key] : {}, spec = {type:'irrigation',key,zones:[],programs:[],next:[],rain:'',delay:'',...base};
     for (const [role,{many}] of Object.entries(WATER_ROLES)) {
@@ -3289,7 +3295,7 @@ const waterWithChoices = (auto,prefs,byId,registry) => {
       if (many ? Array.isArray(v) : typeof v === 'string') spec[role] = many ? v.filter(id=>byId.has(id)) : v === 'none' ? '' : byId.has(v) ? v : spec[role];
     }
     const place = id => { const i = (Array.isArray(own.order) ? own.order : []).indexOf(id); return i < 0 ? 999 : i; };
-    for (const role of ['zones','programs']) spec[role] = spec[role].filter(id=>!claimed.has(id)).map((id,i)=>[id,i]).sort((a,b)=>place(a[0]) - place(b[0]) || a[1] - b[1]).map(([id])=>id);
+    for (const role of ['zones','programs']) spec[role] = spec[role].filter(id=>!claimed.has(id) && (!added.has(id) || added.get(id) === key)).map((id,i)=>[id,i]).sort((a,b)=>place(a[0]) - place(b[0]) || a[1] - b[1]).map(([id])=>id);
     spec.calendar = spec.next.find(id=>id.startsWith('calendar.')) || '';
     spec.next = spec.next.filter(id=>!id.startsWith('calendar.'));
     if (own.name) spec.name = own.name;
@@ -3306,7 +3312,9 @@ const waterWithChoices = (auto,prefs,byId,registry) => {
     out.set(key,spec);
   }
   for (const [key,base] of auto) {
-    const spec = make(key,base);
+    const spec = make(key,base), now = main(spec), gone = main(base).filter(id=>!now.includes(id));
+    // a zone taken off the tile is an ordinary switch in its room again
+    spec.rows = [...new Set([...base.rows.filter(id=>!gone.includes(id)),...now])];
     if (P[key]?.hidden === true) spec.hidden = true;
     else if (!spec.zones.length && !spec.programs.length) spec.empty = true;
     out.set(key,spec);
@@ -16521,7 +16529,9 @@ class AuraDomu extends HTMLElement {
     const has = name => Boolean(name && this._hass?.services?.[p]?.[name]), simple = (x,on) => { const d = x.split('.')[0]; return d === 'valve' ? [d,on ? 'open_valve' : 'close_valve',{entity_id:x}] : ['switch','input_boolean'].includes(d) ? [d,on ? 'turn_on' : 'turn_off',{entity_id:x}] : null; };
     const stop = w && has(w.stop) ? [p,w.stop,{entity_id:id}] : simple(row.domain === 'binary_sensor' ? link.stop || id : id,false), open = simple(row.domain === 'binary_sensor' ? link.stop || id : id,true);
     const num = p === 'gardena_bluetooth' && w ? this.row(link.start) : null;
-    if (num && available(num)) return {timed:true,stop,start:min=>[['number','set_value',{entity_id:num.id,value:min * 60}],open]};
+    // Home Assistant takes the value in the unit shown for the entity, and the user can change it from seconds to minutes or hours
+    const per = num && {s:60,min:1,h:1 / 60}[num.attrs.unit_of_measurement || 's'];
+    if (per && available(num)) return {timed:true,stop,start:min=>[['number','set_value',{entity_id:num.id,value:min * per}],open]};
     const target = p === 'hydrawise' ? link.start : id;
     if (!w || !has(w.service) || !target || !stop) return {timed:false,stop,start:()=>open && stop ? [open] : []};
     return {timed:true,stop,start:min=>[[p,w.service,{entity_id:target,[w.field]:w.unit === 'clock' ? `${String(Math.floor(min / 60)).padStart(2,'0')}:${String(min % 60).padStart(2,'0')}:00` : min * (w.unit || 1)}]]};
@@ -23013,7 +23023,7 @@ class AuraDomu extends HTMLElement {
       !hpSide && hpCard && {key:'heat:pump',label:T('Pompa ciepła'),html:hpCard},
       !hide.has('plan') && {key:'heat:plan',label:T('Plan ogrzewania'),html:this.hpTile()}
     ].filter(Boolean),{editing});
-    const top = `<div class="heat-top">${chip('weather',`${T('Na zewnątrz')} ${out != null && Number.isFinite(out) ? format(out,unit) : '—'}`)}${chip('thermo',`${T('Tryb systemu')}: ${mode}`)}${chip('fire',`${T(src0)}: ${T(unk ? 'brak odczytu' : on ? 'grzeje' : 'czuwa')}`)}${both ? chip('bolt',`${T('Pompa ciepła')}: ${T(pump2.unk ? 'brak odczytu' : pump2.on ? 'grzeje' : 'czuwa')}`) : ''}</div>`;
+    const top = `<div class="heat-top">${chip('weather',`${T('Na zewnątrz')} ${out != null && Number.isFinite(out) ? format(out,unit) : '—'}`)}${chip('thermo',`${T('Tryb systemu')}: ${mode}`)}${chip('fire',`${T(src0)}: ${T(unk ? 'brak odczytu' : on ? 'grzeje' : 'czuwa')}`)}${both && pump2.word ? chip('bolt',`${T('Pompa ciepła')}: ${T(pump2.unk ? 'brak odczytu' : pump2.on ? 'grzeje' : 'czuwa')}`) : ''}</div>`;
     const ex = this.heatClimateExtras();
     this.setHTML('#heating-body',`${top.replace(/<\/div>$/,`${ex.btn}</div>`)}${editing ? this.tabEditTools('heating',[...rg.hidden,...fg.hidden,...hpSideG.hidden,...bg.hidden]) : ''}${pair ? `<div class="src-pair">${pair.map(x=>x.html).join('')}</div>${rooms.length ? roomTiles : ''}` : `<div class="heat-grid">${boiler}${roomTiles}</div>`}${foot}${bg.html}${ex.rooms}${this.tabExtraBlock('heating',editing)}`);
   }
@@ -23032,7 +23042,8 @@ class AuraDomu extends HTMLElement {
     if (typeof y === 'string' && y.trim()) return this.row(y.trim()) ? y.trim() : null;
     return this.heatPumpAuto(role);
   }
-  isDirection(r) { return available(r) && HP_DIRECTIONS.includes(fold(String(r.state).trim())) && HP_DIRECTION.test(fold(`${r.id} ${this._hass?.entities?.[r.id]?.translation_key || ''}`).replace(/_/g,' ')); }
+  isDirection(r) { return available(r) && HP_DIRECTIONS.includes(fold(String(r.state).trim())) && this.namedDirection(r); }
+  namedDirection(r) { return HP_DIRECTION.test(fold(`${r.id} ${this._hass?.entities?.[r.id]?.translation_key || ''}`).replace(/_/g,' ')); }
   // Panasonic Comfort Cloud calls the electricity used today "Accumulated Consumption" (the whole heat pump, not one part of it)
   aquareaToday(r) {
     const e = this._hass?.entities?.[r.id];
@@ -23210,7 +23221,7 @@ class AuraDomu extends HTMLElement {
   heatPumpNow() {
     const get = k => this.row(this.heatPumpEntity(k)), own = this.uiPrefs().heat_pump_on_w, comp = get('compressor');
     const min = HP_ON_W.includes(own) ? Number(own) : 50, power = get('power'), status = get('status'), climate = this.row(this.heatPumpClimate());
-    const valve = get('dhw_valve'), way = valve && this.isDirection(valve) ? valve : null, from = comp || power || status || climate || way;
+    const valve = get('dhw_valve'), way = valve && (available(valve) ? this.isDirection(valve) : this.namedDirection(valve)) ? valve : null, from = comp || power || status || climate || way;
     // nothing chosen says whether it works: no state at all instead of a lost reading
     if (!from) return {on:false,unk:false,min,climate,word:'',note:''};
     const unk = !available(from), on = !unk && (from === comp ? this.heatOnState(comp.domain,comp.state,comp.attrs,min) : from === power ? this.heatOnState('sensor',power.state,power.attrs,min) : from === status ? this.heatPumpActive(status) : from === climate ? climate.attrs.hvac_action === 'heating' : fold(String(way.state).trim()) !== 'idle');
@@ -23972,14 +23983,16 @@ class AuraDomu extends HTMLElement {
     for (const sec of layout.querySelectorAll('[data-settings-section]')) {
       const secHit = on && hit(sec.querySelector('.settings-sec-head'));
       let secShown = 0;
-      const topics = new Map();
+      const topics = new Map(), topicHits = new Map();
       for (const tile of sec.querySelectorAll('article.tile')) {
-        const show = !on || secHit || hit(tile), parts = [...tile.querySelectorAll('.ui-pref,.tab-toggles .f1-row')];
-        tile.classList.toggle('search-miss',!show);
         const topic = tile.closest?.('details.settings-topic');
+        // the name of a topic shows everything in it
+        if (topic && !topicHits.has(topic)) topicHits.set(topic,on && hit(topic.querySelector('summary b')));
+        const whole = secHit || Boolean(topicHits.get(topic)), show = !on || whole || hit(tile), parts = [...tile.querySelectorAll('.ui-pref,.tab-toggles .f1-row')];
+        tile.classList.toggle('search-miss',!show);
         if (topic) topics.set(topic,topics.get(topic) || show);
         // lange Kacheln: nur passende Zeilen, außer der Titel passt schon
-        const narrow = show && on && !secHit && parts.length && !hit(tile.querySelector('.label')) && parts.some(hit);
+        const narrow = show && on && !whole && parts.length && !hit(tile.querySelector('.label')) && parts.some(hit);
         for (const part of parts) part.classList.toggle('search-miss',Boolean(narrow) && !hit(part));
         if (show) { found++; secShown++; }
       }

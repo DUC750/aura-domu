@@ -130,3 +130,12 @@ test('“both”: the thermostat of the device that also heats the tank is the p
     c.setPrefs(p => { Object.assign(p.ui, {heat_pump:'on', heat_pump_boiler:'both', heat_source:'climate.zone', heat_pump_hot_water:'water_heater.tank'}); }); return c.heatPair(); };
   assert.deepEqual([pair('hp'), pair('gas')], [false, true]);
 });
+
+test('no sensor of the pump: the bar at the top says nothing about it; a lost direction sensor is a lost reading', () => {
+  assert.doesNotMatch(body(home({ui:{heat_pump:'on', heat_pump_boiler:'both', heat_source:'climate.viessmann'}})), /Pompa ciepła: /);
+  assert.match(body(home()), /Pompa ciepła: grzeje/);
+  const now = state => { const c = cardWith(makeHass({entities:[thermo('climate.viessmann'), s('sensor.aquarea_direction', state)]}), {heating_page:{source:'climate.viessmann', rooms:[]}});
+    c.setPrefs(p => { Object.assign(p.ui, {heat_pump:'on', heat_pump_boiler:'both', heat_source:'climate.viessmann', heat_pump_dhw_valve:'sensor.aquarea_direction'}); }); return c.heatPumpNow(); };
+  assert.equal(now('unavailable').word, 'Brak odczytu');
+  assert.equal(now('Water').on, true);
+});
