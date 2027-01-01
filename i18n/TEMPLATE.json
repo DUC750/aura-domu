@@ -214,6 +214,8 @@
     "Wczytanie zmieni zapisane kafelki specjalne. Stuknij ponownie, aby potwierdzić.": "Restoring will change saved specialised tiles. Select again to confirm.",
     "Nie udało się zapisać wirtualnych urządzeń. Szkic został zachowany.": "Could not save virtual devices. Your draft was kept.",
     "Pokaż ten rodzaj odpadów": "Show this waste type",
+    "Znaczki na górze Domu": "Chips at the top of Home",
+    "Małe znaczki ze stanem domu. Niektóre widać tylko wtedy, gdy mają coś do pokazania. Alarm jest zawsze pierwszy.": "Small chips with the state of your home. Some appear only when they have something to show. An alarm always comes first.",
     "Pogoda na górze Domu": "Weather at the top of Home",
     "Pogoda i prognoza obok zegara. Samą prognozę wyłączysz na Domu w „Dostosuj”.": "The weather and the forecast next to the clock. To hide only the forecast, use Customise on Home.",
     "Widoczna": "Visible",

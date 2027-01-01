@@ -2431,6 +2431,7 @@ const EN = {
   'Wczytanie zmieni zapisane kafelki specjalne. Stuknij ponownie, aby potwierdzić.':'Restoring will change saved specialised tiles. Select again to confirm.',
   'Nie udało się zapisać wirtualnych urządzeń. Szkic został zachowany.':'Could not save virtual devices. Your draft was kept.',
   'Pokaż ten rodzaj odpadów':'Show this waste type',
+  'Znaczki na górze Domu':'Chips at the top of Home','Małe znaczki ze stanem domu. Niektóre widać tylko wtedy, gdy mają coś do pokazania. Alarm jest zawsze pierwszy.':'Small chips with the state of your home. Some appear only when they have something to show. An alarm always comes first.',
   'Pogoda na górze Domu':'Weather at the top of Home','Pogoda i prognoza obok zegara. Samą prognozę wyłączysz na Domu w „Dostosuj”.':'The weather and the forecast next to the clock. To hide only the forecast, use Customise on Home.','Widoczna':'Visible',
   'Lista':'List','Kalendarz: miesiąc':'Calendar: month','Poprzedni miesiąc':'Previous month','Następny miesiąc':'Next month','Brak wydarzeń tego dnia':'No events on this day','Widok kalendarza':'Calendar view',
   'Głośność':'Volume','Włącz dźwięk':'Unmute','Odtwarzanie losowe':'Shuffle','Powtarzanie wyłączone':'Repeat off','Powtarzaj wszystko':'Repeat all','Powtarzaj utwór':'Repeat one','Brak dostępnych elementów sterowania':'No controls available',
@@ -2909,7 +2910,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-c03a9ec23a7381a0.json","checksum":"c03a9ec23a7381a0c112b25d7eb310276ba4abca144eb9be6c7d75338d71a8c9"},{"code":"cs","name":"Čeština","filename":"language-cs-b48dc69c668acfed.json","checksum":"b48dc69c668acfed61673a15500e7765690a0ded1f7a68641705fb5299501f98"},{"code":"da","name":"Dansk","filename":"language-da-623e7d68778a42e8.json","checksum":"623e7d68778a42e8a2d93b5a93c73a6063fe6a557fe0e903a2e0e8545cfbe6f2"},{"code":"de","name":"Deutsch","filename":"language-de-5b445c8bdfaab16b.json","checksum":"5b445c8bdfaab16b77aa0372ea0982a394f8bb070baf44cecbb7b025967254d7"},{"code":"el","name":"Ελληνικά","filename":"language-el-a225c53259b6b6a4.json","checksum":"a225c53259b6b6a42f0bc8f5d99ba7e1b184a698843fdecb41c5ed8b24088ce8"},{"code":"es","name":"Español","filename":"language-es-95c4b189e624b213.json","checksum":"95c4b189e624b2130539a99176454e0d39d50ac17ee75c425a0de616cefc9cd9"},{"code":"fr","name":"Français","filename":"language-fr-689de33051135c55.json","checksum":"689de33051135c555d095273630458ea35ca924054064130b00f30ed60500333"},{"code":"hu","name":"Magyar","filename":"language-hu-0d9fc03e3d5d677e.json","checksum":"0d9fc03e3d5d677e6bf4affa20d376007a9f48d5f43ab7f38b457d49574126b7"},{"code":"it","name":"Italiano","filename":"language-it-27aaed840ea6c96d.json","checksum":"27aaed840ea6c96dbd0cc734786867be5eef4c2930fca04ba20de4594faa4891"},{"code":"nl","name":"Nederlands","filename":"language-nl-03ac1b3521091761.json","checksum":"03ac1b3521091761b35a9c639f5b4fd50fd36f1c4d64b2d5861c243ba4766719"},{"code":"pt","name":"Português","filename":"language-pt-6ed1cd171229c61e.json","checksum":"6ed1cd171229c61ed0afb011159f7c3c8c9441c10206f0d22fe862215396e454"},{"code":"ro","name":"Română","filename":"language-ro-aad0259a73d9c3f0.json","checksum":"aad0259a73d9c3f06737a7f487d1759a811cf53449cb36c7028d111502b63d23"},{"code":"ru","name":"Русский","filename":"language-ru-83880c8bd8ca7cd1.json","checksum":"83880c8bd8ca7cd1504c24a24a345996e892c65af8546d9dcc90e6e97fe17c43"},{"code":"sk","name":"Slovenčina","filename":"language-sk-851a32911111b61e.json","checksum":"851a32911111b61ebf46564eb5bd3fd2fc4ef4497f4cf8da31c1a6531ca1f649"},{"code":"sv","name":"Svenska","filename":"language-sv-cf849313c9a16090.json","checksum":"cf849313c9a160908744de53de445539b269796a4bb8c57809699de1ac1adba3"},{"code":"th","name":"ไทย","filename":"language-th-aecb541214f8f3a5.json","checksum":"aecb541214f8f3a54f22b75439417b26c68ee8ed885b266eb1f68d26f94b0dc2"},{"code":"uk","name":"Українська","filename":"language-uk-4ed953638d278e9f.json","checksum":"4ed953638d278e9ffcb7eb5d0e9d4119d48a23f1ee6963c27c9c14b9a8c2713f"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-cda893ea5d6e1523.json","checksum":"cda893ea5d6e1523012fbf535a3470c281e84bd663f34dbfcbe80cc11de16c91"},{"code":"cs","name":"Čeština","filename":"language-cs-6eefc13a6f57997d.json","checksum":"6eefc13a6f57997db18ba3b1a91e4fe3918c78b46ee7ac1563a9d69c46edec92"},{"code":"da","name":"Dansk","filename":"language-da-3ce982b51447d5c4.json","checksum":"3ce982b51447d5c4a50b0593095676e37ba5c7d4526765a6045a3a2314821893"},{"code":"de","name":"Deutsch","filename":"language-de-ffb4dd66ec421da4.json","checksum":"ffb4dd66ec421da47d301735475a35c0c71b577da5a4ace4e44753fbfcabd29a"},{"code":"el","name":"Ελληνικά","filename":"language-el-f761824d83ea9c1e.json","checksum":"f761824d83ea9c1e1f70306f786d5ef83400274795cab905d5816a36a4efe6e1"},{"code":"es","name":"Español","filename":"language-es-4ea547d62ffaa6a6.json","checksum":"4ea547d62ffaa6a66071241ede882e1051d2f03f0eea7cce4f5d0b8a2a71ed18"},{"code":"fr","name":"Français","filename":"language-fr-2ad8ee1a61081fb4.json","checksum":"2ad8ee1a61081fb4712381e250c1646baf5c2a2419fac8c6155268ee1c0eed88"},{"code":"hu","name":"Magyar","filename":"language-hu-6bf5f1b455e6d4fe.json","checksum":"6bf5f1b455e6d4fee9345403a20044925ec81edabbb3f3cfd451c2ca79c55fb3"},{"code":"it","name":"Italiano","filename":"language-it-6a7561ce9f47852d.json","checksum":"6a7561ce9f47852da2d1ba546a5ab445e8314e0a81ad81b5e47cad047b63e189"},{"code":"nl","name":"Nederlands","filename":"language-nl-651a212b75e1e0e9.json","checksum":"651a212b75e1e0e94cfbc135415c3f840ae153608305c28425ddce18b73f7d25"},{"code":"pt","name":"Português","filename":"language-pt-72bd161cfe046fc0.json","checksum":"72bd161cfe046fc0a519136eaf440da6a4bd8d5e5762c006e30ec5f485441fd8"},{"code":"ro","name":"Română","filename":"language-ro-6aa7877bb8ffa916.json","checksum":"6aa7877bb8ffa916ef98651c6d26a552d71d0811e3911aef3a16166f0d076854"},{"code":"ru","name":"Русский","filename":"language-ru-3e378ce839410e7c.json","checksum":"3e378ce839410e7cd41321e205806489f501980afeea0987e599cba5458fdbd3"},{"code":"sk","name":"Slovenčina","filename":"language-sk-81e731547f186b66.json","checksum":"81e731547f186b667d5abd12f9f90f40a94edfbefa7a412508eb97876a5b4e03"},{"code":"sv","name":"Svenska","filename":"language-sv-422393755ad0fed4.json","checksum":"422393755ad0fed406b448a95d5ac2b702895a7014591a350e907e7dd172ad73"},{"code":"th","name":"ไทย","filename":"language-th-cbbf94896e55ba2a.json","checksum":"cbbf94896e55ba2a4f307293ba83219f94409723dc2130925ac0ca1965c05bc1"},{"code":"uk","name":"Українська","filename":"language-uk-dc4d2bba008b43df.json","checksum":"dc4d2bba008b43df6b70fcbb39621f88fdd3e019ad630f16a0cc8af58cc4ff01"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3862,6 +3863,7 @@ const PREF_CLEAN = {
     : id === 'home_cams' ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && /^camera\.[a-z0-9_]+$/.test(x)) ? v : undefined)
     : id === 'home_rooms' ? (Array.isArray(v) && v.length <= 60 && v.every(x=>typeof x === 'string' && x.length <= 64) ? v : undefined)
     : ['bins_calendar','outdoor_temp','energy_tile','greeting_entity','weather_entity','orb_status_entity'].includes(id) ? (typeof v === 'string' && ENTITY_REF.test(v) ? v : undefined)
+    : id === 'home_chips' ? (isObj(v) && ['order','hide'].every(k=>v[k] == null || Array.isArray(v[k]) && v[k].length <= 40) ? {order:homeChipKeys(v.order),hide:homeChipKeys(v.hide)} : undefined)
     : id === 'quick_icons' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,g])=>ENTITY_REF.test(k) && QUICK_ICONS.some(([x])=>x === g)) ? v : undefined)
     : id === 'cal_hide' ? (typeof v === 'string' && v.length <= 200 ? v : undefined)
     : id === 'cal_add' ? (typeof v === 'string' && /^calendar\.[a-z0-9_]+$/.test(v) ? v : undefined)
@@ -4280,6 +4282,9 @@ const VALVE_SETTING = /opening_degree|closing_degree|valve_(?:max|min)|(?:max|mi
 const HEAT_PLAN_ID = 'aura_domu_heating_plan';
 const pages = {home:'', rooms:'pokoje', climate:'klimat', heating:'ogrzewanie', covers:'rolety', media:'multimedia', weather:'pogoda', calendar:'kalendarz', energy:'energia', security:'ochrona', persons:'osoby', bins:'kosze', f1:'f1', football:'pilka', ...Object.fromEntries(OWN_TABS.map((k,i)=>[k,`wlasna-${i + 1}`])), settings:'ustawienia'};
 const resizableHeroTabs = ['rooms','climate','covers','heating','media','weather','calendar','energy','persons','bins','f1','football','settings','own1','own2','own3','own4','own5'];
+// #500 the chips at the top of Home: the usual order and the names in Settings (an alarm always comes first and cannot be hidden)
+const HOME_CHIPS = {light:['Światła','light'],thermo:['Temperatura w domu','thermo'],power:['Pobór domu','bolt'],f1:['Formuła 1','flag'],sport:['Sport','ball'],people:['Osoby','person'],covers:['Rolety','blinds'],calendar:['Kalendarz','calendar'],bins:['Kosze','bin'],battery:['Baterie','battery'],silent:['Brak odczytu','sensor']};
+const homeChipKeys = v => Array.isArray(v) ? [...new Set(v)].filter(k=>Object.hasOwn(HOME_CHIPS,k)) : [];
 const heroSizes = {large:['Duży','sun'], small:['Mały','more'], hidden:['Ukryty','power']};
 
 // #37: przyciski pozycji na kafelku rolety; domyślnie 25/50/75, w ustawieniach rolety własny wybór (pusty = bez przycisków)
@@ -12146,6 +12151,35 @@ class AuraDomu extends HTMLElement {
   batteryLow() { const u = Number(this.uiPrefs().battery_low); if (Number.isFinite(u) && u >= 5 && u <= 50) return u; const v = Number(this.securityConfig()?.battery_low); return Number.isFinite(v) && v > 0 ? v : 20; }
   // wyciszona bateria (okno „Słabe baterie”) nie liczy się do chipa na ekranie głównym; w Ochronie nadal jest widoczna
   batteryMuted(id) { const o = this.prefs().entities[id]; return isObj(o) && o.batmute === true; }
+  // #500 order and hidden chips at the top of Home; a chip added in a later version goes behind the ones in order.
+  // Batteries keep their own setting (also in the window with weak batteries)
+  homeChips() {
+    const own = this.uiPrefs().home_chips, saved = homeChipKeys(own?.order), hide = homeChipKeys(own?.hide).filter(k=>k !== 'battery');
+    return {order:[...saved,...Object.keys(HOME_CHIPS).filter(k=>!saved.includes(k))],hide:this.batteryChipOn() ? hide : [...hide,'battery'],custom:saved.length > 0 || hide.length > 0 || !this.batteryChipOn()};
+  }
+  // only chips that can appear in this home
+  homeChipsHere() {
+    const rows = this.getModel().rows, here = {light:()=>rows.some(r=>this.isLight(r)),f1:()=>this.tabVisible('f1'),sport:()=>this.tabVisible('football') && this.sportHomeTeam(),people:()=>this.peopleRows().length,
+      covers:()=>this.coverSummary(),calendar:()=>this.tabVisible('calendar') && this.calIds().length,bins:()=>this.tabVisible('bins') && this.binSource(),battery:()=>this.allBatteries(rows).length || this.lowBatteries(rows).length};
+    return this.homeChips().order.filter(key=>!here[key] || here[key]());
+  }
+  editHomeChips(act,key,dir) {
+    const {order} = this.homeChips(), here = this.homeChipsHere();
+    if (act !== 'chip-reset' && !here.includes(key)) return;
+    this.setPrefs(q=>{
+      if (act === 'chip-reset') { delete q.ui.home_chips; if (q.ui.battery_chip === 'off') delete q.ui.battery_chip; return; }
+      const own = {order:homeChipKeys(q.ui.home_chips?.order),hide:homeChipKeys(q.ui.home_chips?.hide)};
+      if (act === 'chip-move') {
+        const other = here[here.indexOf(key) + dir], i = order.indexOf(key), j = order.indexOf(other);
+        if (j < 0) return;
+        [order[i],order[j]] = [order[j],order[i]];
+        own.order = order;
+      } else if (key === 'battery') { if (q.ui.battery_chip === 'off') delete q.ui.battery_chip; else q.ui.battery_chip = 'off'; }
+      else own.hide = own.hide.includes(key) ? own.hide.filter(k=>k !== key) : [...own.hide,key];
+      if (own.order.join() === Object.keys(HOME_CHIPS).join()) own.order = [];
+      if (own.order.length || own.hide.length) q.ui.home_chips = own; else delete q.ui.home_chips;
+    });
+  }
   batteryChipMode() { const v = this.uiPrefs().battery_chip; return v === 'off' ? 'off' : v === 'all' ? 'all' : 'auto'; }
   batteryChipOn() { return this.batteryChipMode() !== 'off'; }
   // bateria bez procentów (binary_sensor z device_class battery, np. tado): on = słaba, off = w porządku
@@ -12375,36 +12409,38 @@ class AuraDomu extends HTMLElement {
     const h = this.hour();
     const mainHeats = climateRow?.attrs.hvac_action === 'heating' && this.prefs().entities[climateRow.id]?.central_heat !== false;
     const mood = urgent.length ? 'alert' : (h >= 23 || h < 6) && !lightsOn.length ? 'night' : mainHeats || (watts ?? 0) > 1500 ? 'active' : 'calm';
-    const chips = [];
+    const chips = [], ready = {};
     if (urgent.length) chips.push(['shield',`${T('Wykryto alarm')}: ${urgent.slice(0,3).map(r=>this.labelFor(r)).join(', ')}${urgent.length > 3 ? ` ${T('i {n} więcej',{n:urgent.length - 3})}` : ''}`]);
-    if (lights.some(available)) chips.push(['light',lightsOnLabel(lightsOn.length)]);
+    if (lights.some(available)) ready.light = ['light',lightsOnLabel(lightsOn.length)];
     const roomsCall = !mainHeats && climate.some(row=>row !== climateRow && (row.attrs.hvac_action === 'heating' || Number(row.attrs.valve_open_percent) > 0));
-    if (houseT.mode === 'thermostat') { if (temperature != null) chips.push(['thermo',`${format(temperature,unit)}${mainHeats ? ` · ${T('grzeje')}` : roomsCall ? ` · ${T('pokoje proszą o ciepło')}` : ''}`]); }
-    else if (houseT.value != null) chips.push(['thermo',`${format(houseT.value,unit)} · ${houseT.mode === 'room' ? houseT.room.name : T('średnia')}${mainHeats ? ` · ${T('grzeje')}` : roomsCall ? ` · ${T('pokoje proszą o ciepło')}` : ''}`]);
-    if (power) chips.push(['bolt',power]);
+    if (houseT.mode === 'thermostat') { if (temperature != null) ready.thermo = ['thermo',`${format(temperature,unit)}${mainHeats ? ` · ${T('grzeje')}` : roomsCall ? ` · ${T('pokoje proszą o ciepło')}` : ''}`]; }
+    else if (houseT.value != null) ready.thermo = ['thermo',`${format(houseT.value,unit)} · ${houseT.mode === 'room' ? houseT.room.name : T('średnia')}${mainHeats ? ` · ${T('grzeje')}` : roomsCall ? ` · ${T('pokoje proszą o ciepło')}` : ''}`];
+    if (power) ready.power = ['bolt',power];
     const f1c = this.f1Chip();
-    if (f1c) chips.push(['flag',f1c]);
+    if (f1c) ready.f1 = ['flag',f1c];
     const fbc = this.footballChip();
-    if (fbc) { const r = this.sportHomeTeam(); chips.push([r && !this.fbSoccer(r) ? this.sportProfile(this.sportKey(r)).glyph : 'ball',fbc]); }
+    if (fbc) { const r = this.sportHomeTeam(); ready.sport = [r && !this.fbSoccer(r) ? this.sportProfile(this.sportKey(r)).glyph : 'ball',fbc]; }
     const baseCards = this.homeCards(), homeTc = this.tabCustom('home');
     const homeCardOn = key => homeTc.hide.includes(key) ? false : homeTc.show.includes(key) ? true : Boolean(baseCards.find(c=>c.key === key)?.on);
     const calendarVisible = this.tabVisible('calendar');
     const calendarEvents = calendarVisible ? this.calendarHomeEvents() : [];
     const calNext = !homeCardOn('calendar') ? calendarEvents.find(e=>!e.allDay && this.dayDiff(e.k) === 0) : null;
     const people = this.peopleRows();
-    if (people.length) chips.push(['person',T('W domu {n}/{m}',{n:people.filter(r=>this.atHome(r)).length,m:people.length})]);
+    if (people.length) ready.people = ['person',T('W domu {n}/{m}',{n:people.filter(r=>this.atHome(r)).length,m:people.length})];
     const cs = this.coverSummary();
-    if (cs && !homeCardOn('covers')) chips.push(['blinds',cs.text]);
-    if (calNext) chips.push(['calendar',`${calNext.t <= Date.now() ? T('Teraz') : this.time(calNext.t)} · ${calNext.summary || ''}`]);
+    if (cs && !homeCardOn('covers')) ready.covers = ['blinds',cs.text];
+    if (calNext) ready.calendar = ['calendar',`${calNext.t <= Date.now() ? T('Teraz') : this.time(calNext.t)} · ${calNext.summary || ''}`];
     const binsVisible = this.tabVisible('bins');
     const binNext = binsVisible ? this.binCollections()[0] : null;
-    if (binNext && binNext.n <= 1) chips.push(['bin',`${T(binNext.n === 0 ? 'Kosze dziś' : 'Kosze jutro')}: ${andList(binNext.bins.map(b=>b.adj))}`]);
+    if (binNext && binNext.n <= 1) ready.bins = ['bin',`${T(binNext.n === 0 ? 'Kosze dziś' : 'Kosze jutro')}: ${andList(binNext.bins.map(b=>b.adj))}`];
     const chipMode = this.batteryChipMode(), weak = chipMode !== 'off' ? this.lowBatteries(rows).filter(r=>!this.batteryMuted(r.id)) : [], allBat = chipMode === 'all' && !weak.length ? this.allBatteries(rows) : [];
     const deaf = [...new Set([...security.filter(row=>!available(row)),...listOf(this.securityConfig()?.locks).map(i=>this.row(i.entity)).filter(r=>r && !available(r))])];
     const few = (list,names) => `${list.slice(0,3).map(r=>names?.get(r.id) || this.labelFor(r)).join(', ')}${list.length > 3 ? ` ${T('i {n} więcej',{n:list.length - 3})}` : ''}`;
-    if (weak.length) chips.push(['bolt',plN(weak.length,'słaba bateria','słabe baterie','słabych baterii'),'battery-list']);
-    else if (allBat.length) chips.push(['battery',`${T('Baterie')} · ${this.batteryText(allBat[0])}`,'battery-list']);
-    if (deaf.length) chips.push(['sensor',T('{n} bez odczytu',{n:deaf.length})]);
+    if (weak.length) ready.battery = ['bolt',plN(weak.length,'słaba bateria','słabe baterie','słabych baterii'),'battery-list'];
+    else if (allBat.length) ready.battery = ['battery',`${T('Baterie')} · ${this.batteryText(allBat[0])}`,'battery-list'];
+    if (deaf.length) ready.silent = ['sensor',T('{n} bez odczytu',{n:deaf.length})];
+    const homeChips = this.homeChips();
+    for (const key of homeChips.order) if (ready[key] && !homeChips.hide.includes(key)) chips.push(ready[key]);
     const brief = [lights.some(available) && `${T('Światła')} · ${lightsOnLabel(lightsOn.length)}`,mainHeats ? T('Ogrzewanie pracuje') : roomsCall && T('Pokoje proszą o ciepło'),urgent.length && T('Wykryto alarm'),
       weak.length && `${cap(plN(weak.length,'słaba bateria','słabe baterie','słabych baterii'))}: ${few(weak,this.batteryNames(weak))}`,deaf.length && `${T('Brak odczytu')}: ${few(deaf)}`].filter(Boolean).join(' / ');
     const statusRows = [];
@@ -22931,10 +22967,17 @@ class AuraDomu extends HTMLElement {
     const doneFlag = (key,show,hide) => `<div class="modes">${[[false,show],[true,hide]].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="${key}" data-val="${v}" aria-pressed="${(U[key] === true) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`;
     // #448: the same choice as Hide on the Rooms section in Customise (home:rooms)
     const homeRoomsOn = !this.tabCustom('home').hide.includes('home:rooms');
+    const chipSet = this.homeChips(), chipsHere = this.homeChipsHere();
+    const chipRows = chipsHere.map((key,i)=>{
+      const [name,glyph] = HOME_CHIPS[key], label = T(name), on = !chipSet.hide.includes(key);
+      return `<div class="f1-row">${icon(glyph)}<div><b>${escapeHTML(label)}</b></div><button class="preset" data-act="chip-toggle" data-val="${key}" aria-pressed="${on}" aria-label="${escapeHTML(`${label}: ${T(on ? 'Widoczny' : 'Ukryty')}`)}">${escapeHTML(T(on ? 'Widoczny' : 'Ukryty'))}</button>
+        <button class="round" data-act="chip-move" data-val="${key}" data-dir="-1" aria-label="${escapeHTML(T('Przesuń wyżej: {n}',{n:label}))}" ${i === 0 ? 'disabled' : ''}>▲</button><button class="round" data-act="chip-move" data-val="${key}" data-dir="1" aria-label="${escapeHTML(T('Przesuń niżej: {n}',{n:label}))}" ${i === chipsHere.length - 1 ? 'disabled' : ''}>▼</button></div>`;
+    }).join('');
     const homeData = `<article class="tile wide-tile"><span class="label">${icon('home')}${T('Dom i domownicy')}</span>${this.savedWhere(false,true)}<div class="card-body"><p class="note-line">${T('Zamiast YAML. Zapis: Twoje konto HA, wszystkie urządzenia.')}</p>
       ${line('Szybkie akcje',T('Przyciski pod kulą na Domu: sceny, skrypty, światła, przełączniki. Nazwę zmienisz w oknie urządzenia.'),`<div class="card-list">${ordered('quick',entLabel)}</div>${pickBtn('quick',strList(U.quick).length ? T('Edytuj') : `+ ${T('Dodaj')}`)}`)}
       ${this.getModel().rows.some(row=>this.isLight(row)) ? line('Kafelek „Światła” na Domu',T('Co się otwiera po stuknięciu kafelka.'),doneFlag('lights_window','Zakładka Pokoje','Okno ze wszystkimi światłami')) : ''}
       ${this.allCams().length ? line('Kamery w kafelku na Domu',T('Jeden kafelek pokazuje kamery po kolei, zmieniasz je strzałkami. Kafelek „Kamery” włączysz w kartach na Domu.') + (strList(U.home_cams).length ? '' : ` ${T('Teraz: wszystkie kamery.')}`),pickBtn('home_cams',strList(U.home_cams).length ? T('Edytuj') : T('Wybierz kamery'))) : ''}
+      ${line('Znaczki na górze Domu',T('Małe znaczki ze stanem domu. Niektóre widać tylko wtedy, gdy mają coś do pokazania. Alarm jest zawsze pierwszy.'),`<div class="card-list home-chips">${chipRows}</div>${chipSet.custom ? `<button class="mini" data-act="chip-reset">${escapeHTML(T('Przywróć domyślne'))}</button>` : ''}`)}
       ${line('Pokoje na Domu',!homeRoomsOn || strList(U.home_rooms).length ? '' : T('Teraz: wszystkie pokoje. Zakładka Pokoje zawsze pokazuje wszystkie.'),`<div class="modes">${[[true,'Pokazuj na Domu'],[false,'Nie pokazuj']].map(([v,l])=>`<button class="preset" data-act="home-rooms" data-val="${v}" aria-pressed="${homeRoomsOn === v}">${escapeHTML(T(l))}</button>`).join('')}</div>${homeRoomsOn ? `<div class="card-list">${ordered('home_rooms',roomLabel)}</div>${pickBtn('home_rooms',strList(U.home_rooms).length ? T('Edytuj') : T('Wybierz pokoje'))}` : ''}`)}
       ${line('Listy zakupów',names(strList(U.todo_lists),entLabel,'Wszystkie listy z Home Assistant'),`${pickBtn('todo_lists',T('Wybierz listy'))}${doneFlag('shopping_hide_done','Pokazuj kupione','Ukrywaj kupione')}`)}
       ${line('Listy zadań',names(strList(U.task_lists),entLabel,'Nie wybrano. Karta Zadania się nie pokaże.'),`${pickBtn('task_lists',T('Wybierz listy'))}${doneFlag('tasks_hide_done','Pokazuj zrobione','Ukrywaj zrobione')}`)}
@@ -24854,6 +24897,7 @@ class AuraDomu extends HTMLElement {
       if (act === 'ui-del') list.splice(i,1); else if (j >= 0 && j < list.length) [list[i],list[j]] = [list[j],list[i]];
       if (list.length) q.ui[key] = list; else delete q.ui[key];
     });
+    if (['chip-move','chip-toggle','chip-reset'].includes(act)) this.editHomeChips(act,button.dataset.val,Number(button.dataset.dir || 0));
     if (['sec-up','sec-down','sec-toggle'].includes(act)) this.editSec(act,button.dataset.val);
     if (act === 'page-hero-size') {
       const pageKey = button.closest('[data-hero-size]')?.id;

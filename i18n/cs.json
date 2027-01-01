@@ -1822,6 +1822,8 @@
     "Piłka nożna działa automatycznie z Team Tracker, Soccer Live albo Football Hub (HACS).": "Fotbal funguje automaticky s integracemi Team Tracker, Soccer Live nebo Football Hub (HACS).",
     "Wykryte automatycznie z: {s} (zarządzanie w Home Assistant → Urządzenia i usługi).": "Automaticky zjištěno z: {s} (správa v Home Assistant → Zařízení a služby).",
     "Część centralnego ogrzewania": "Součást ústředního topení",
+    "Znaczki na górze Domu": "Štítky nahoře na Domově",
+    "Małe znaczki ze stanem domu. Niektóre widać tylko wtedy, gdy mają coś do pokazania. Alarm jest zawsze pierwszy.": "Malé štítky se stavem domu. Některé se zobrazí, jen když mají co ukázat. Poplach je vždy první.",
     "Pogoda na górze Domu": "Počasí nahoře na Domově",
     "Pogoda i prognoza obok zegara. Samą prognozę wyłączysz na Domu w „Dostosuj”.": "Počasí a předpověď vedle hodin. Samotnou předpověď vypnete na Domově přes „Přizpůsobit“.",
     "Widoczna": "Viditelná",

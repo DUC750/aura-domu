@@ -2431,6 +2431,7 @@ const EN = {
   'Wczytanie zmieni zapisane kafelki specjalne. Stuknij ponownie, aby potwierdzić.':'Restoring will change saved specialised tiles. Select again to confirm.',
   'Nie udało się zapisać wirtualnych urządzeń. Szkic został zachowany.':'Could not save virtual devices. Your draft was kept.',
   'Pokaż ten rodzaj odpadów':'Show this waste type',
+  'Znaczki na górze Domu':'Chips at the top of Home','Małe znaczki ze stanem domu. Niektóre widać tylko wtedy, gdy mają coś do pokazania. Alarm jest zawsze pierwszy.':'Small chips with the state of your home. Some appear only when they have something to show. An alarm always comes first.',
   'Pogoda na górze Domu':'Weather at the top of Home','Pogoda i prognoza obok zegara. Samą prognozę wyłączysz na Domu w „Dostosuj”.':'The weather and the forecast next to the clock. To hide only the forecast, use Customise on Home.','Widoczna':'Visible',
   'Lista':'List','Kalendarz: miesiąc':'Calendar: month','Poprzedni miesiąc':'Previous month','Następny miesiąc':'Next month','Brak wydarzeń tego dnia':'No events on this day','Widok kalendarza':'Calendar view',
   'Głośność':'Volume','Włącz dźwięk':'Unmute','Odtwarzanie losowe':'Shuffle','Powtarzanie wyłączone':'Repeat off','Powtarzaj wszystko':'Repeat all','Powtarzaj utwór':'Repeat one','Brak dostępnych elementów sterowania':'No controls available',
@@ -3861,6 +3862,7 @@ const PREF_CLEAN = {
     : id === 'home_cams' ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && /^camera\.[a-z0-9_]+$/.test(x)) ? v : undefined)
     : id === 'home_rooms' ? (Array.isArray(v) && v.length <= 60 && v.every(x=>typeof x === 'string' && x.length <= 64) ? v : undefined)
     : ['bins_calendar','outdoor_temp','energy_tile','greeting_entity','weather_entity','orb_status_entity'].includes(id) ? (typeof v === 'string' && ENTITY_REF.test(v) ? v : undefined)
+    : id === 'home_chips' ? (isObj(v) && ['order','hide'].every(k=>v[k] == null || Array.isArray(v[k]) && v[k].length <= 40) ? {order:homeChipKeys(v.order),hide:homeChipKeys(v.hide)} : undefined)
     : id === 'quick_icons' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,g])=>ENTITY_REF.test(k) && QUICK_ICONS.some(([x])=>x === g)) ? v : undefined)
     : id === 'cal_hide' ? (typeof v === 'string' && v.length <= 200 ? v : undefined)
     : id === 'cal_add' ? (typeof v === 'string' && /^calendar\.[a-z0-9_]+$/.test(v) ? v : undefined)
@@ -4279,6 +4281,9 @@ const VALVE_SETTING = /opening_degree|closing_degree|valve_(?:max|min)|(?:max|mi
 const HEAT_PLAN_ID = 'aura_domu_heating_plan';
 const pages = {home:'', rooms:'pokoje', climate:'klimat', heating:'ogrzewanie', covers:'rolety', media:'multimedia', weather:'pogoda', calendar:'kalendarz', energy:'energia', security:'ochrona', persons:'osoby', bins:'kosze', f1:'f1', football:'pilka', ...Object.fromEntries(OWN_TABS.map((k,i)=>[k,`wlasna-${i + 1}`])), settings:'ustawienia'};
 const resizableHeroTabs = ['rooms','climate','covers','heating','media','weather','calendar','energy','persons','bins','f1','football','settings','own1','own2','own3','own4','own5'];
+// #500 the chips at the top of Home: the usual order and the names in Settings (an alarm always comes first and cannot be hidden)
+const HOME_CHIPS = {light:['Światła','light'],thermo:['Temperatura w domu','thermo'],power:['Pobór domu','bolt'],f1:['Formuła 1','flag'],sport:['Sport','ball'],people:['Osoby','person'],covers:['Rolety','blinds'],calendar:['Kalendarz','calendar'],bins:['Kosze','bin'],battery:['Baterie','battery'],silent:['Brak odczytu','sensor']};
+const homeChipKeys = v => Array.isArray(v) ? [...new Set(v)].filter(k=>Object.hasOwn(HOME_CHIPS,k)) : [];
 const heroSizes = {large:['Duży','sun'], small:['Mały','more'], hidden:['Ukryty','power']};
 
 // #37: przyciski pozycji na kafelku rolety; domyślnie 25/50/75, w ustawieniach rolety własny wybór (pusty = bez przycisków)
@@ -12145,6 +12150,35 @@ class AuraDomu extends HTMLElement {
   batteryLow() { const u = Number(this.uiPrefs().battery_low); if (Number.isFinite(u) && u >= 5 && u <= 50) return u; const v = Number(this.securityConfig()?.battery_low); return Number.isFinite(v) && v > 0 ? v : 20; }
   // wyciszona bateria (okno „Słabe baterie”) nie liczy się do chipa na ekranie głównym; w Ochronie nadal jest widoczna
   batteryMuted(id) { const o = this.prefs().entities[id]; return isObj(o) && o.batmute === true; }
+  // #500 order and hidden chips at the top of Home; a chip added in a later version goes behind the ones in order.
+  // Batteries keep their own setting (also in the window with weak batteries)
+  homeChips() {
+    const own = this.uiPrefs().home_chips, saved = homeChipKeys(own?.order), hide = homeChipKeys(own?.hide).filter(k=>k !== 'battery');
+    return {order:[...saved,...Object.keys(HOME_CHIPS).filter(k=>!saved.includes(k))],hide:this.batteryChipOn() ? hide : [...hide,'battery'],custom:saved.length > 0 || hide.length > 0 || !this.batteryChipOn()};
+  }
+  // only chips that can appear in this home
+  homeChipsHere() {
+    const rows = this.getModel().rows, here = {light:()=>rows.some(r=>this.isLight(r)),f1:()=>this.tabVisible('f1'),sport:()=>this.tabVisible('football') && this.sportHomeTeam(),people:()=>this.peopleRows().length,
+      covers:()=>this.coverSummary(),calendar:()=>this.tabVisible('calendar') && this.calIds().length,bins:()=>this.tabVisible('bins') && this.binSource(),battery:()=>this.allBatteries(rows).length || this.lowBatteries(rows).length};
+    return this.homeChips().order.filter(key=>!here[key] || here[key]());
+  }
+  editHomeChips(act,key,dir) {
+    const {order} = this.homeChips(), here = this.homeChipsHere();
+    if (act !== 'chip-reset' && !here.includes(key)) return;
+    this.setPrefs(q=>{
+      if (act === 'chip-reset') { delete q.ui.home_chips; if (q.ui.battery_chip === 'off') delete q.ui.battery_chip; return; }
+      const own = {order:homeChipKeys(q.ui.home_chips?.order),hide:homeChipKeys(q.ui.home_chips?.hide)};
+      if (act === 'chip-move') {
+        const other = here[here.indexOf(key) + dir], i = order.indexOf(key), j = order.indexOf(other);
+        if (j < 0) return;
+        [order[i],order[j]] = [order[j],order[i]];
+        own.order = order;
+      } else if (key === 'battery') { if (q.ui.battery_chip === 'off') delete q.ui.battery_chip; else q.ui.battery_chip = 'off'; }
+      else own.hide = own.hide.includes(key) ? own.hide.filter(k=>k !== key) : [...own.hide,key];
+      if (own.order.join() === Object.keys(HOME_CHIPS).join()) own.order = [];
+      if (own.order.length || own.hide.length) q.ui.home_chips = own; else delete q.ui.home_chips;
+    });
+  }
   batteryChipMode() { const v = this.uiPrefs().battery_chip; return v === 'off' ? 'off' : v === 'all' ? 'all' : 'auto'; }
   batteryChipOn() { return this.batteryChipMode() !== 'off'; }
   // bateria bez procentów (binary_sensor z device_class battery, np. tado): on = słaba, off = w porządku
@@ -12374,36 +12408,38 @@ class AuraDomu extends HTMLElement {
     const h = this.hour();
     const mainHeats = climateRow?.attrs.hvac_action === 'heating' && this.prefs().entities[climateRow.id]?.central_heat !== false;
     const mood = urgent.length ? 'alert' : (h >= 23 || h < 6) && !lightsOn.length ? 'night' : mainHeats || (watts ?? 0) > 1500 ? 'active' : 'calm';
-    const chips = [];
+    const chips = [], ready = {};
     if (urgent.length) chips.push(['shield',`${T('Wykryto alarm')}: ${urgent.slice(0,3).map(r=>this.labelFor(r)).join(', ')}${urgent.length > 3 ? ` ${T('i {n} więcej',{n:urgent.length - 3})}` : ''}`]);
-    if (lights.some(available)) chips.push(['light',lightsOnLabel(lightsOn.length)]);
+    if (lights.some(available)) ready.light = ['light',lightsOnLabel(lightsOn.length)];
     const roomsCall = !mainHeats && climate.some(row=>row !== climateRow && (row.attrs.hvac_action === 'heating' || Number(row.attrs.valve_open_percent) > 0));
-    if (houseT.mode === 'thermostat') { if (temperature != null) chips.push(['thermo',`${format(temperature,unit)}${mainHeats ? ` · ${T('grzeje')}` : roomsCall ? ` · ${T('pokoje proszą o ciepło')}` : ''}`]); }
-    else if (houseT.value != null) chips.push(['thermo',`${format(houseT.value,unit)} · ${houseT.mode === 'room' ? houseT.room.name : T('średnia')}${mainHeats ? ` · ${T('grzeje')}` : roomsCall ? ` · ${T('pokoje proszą o ciepło')}` : ''}`]);
-    if (power) chips.push(['bolt',power]);
+    if (houseT.mode === 'thermostat') { if (temperature != null) ready.thermo = ['thermo',`${format(temperature,unit)}${mainHeats ? ` · ${T('grzeje')}` : roomsCall ? ` · ${T('pokoje proszą o ciepło')}` : ''}`]; }
+    else if (houseT.value != null) ready.thermo = ['thermo',`${format(houseT.value,unit)} · ${houseT.mode === 'room' ? houseT.room.name : T('średnia')}${mainHeats ? ` · ${T('grzeje')}` : roomsCall ? ` · ${T('pokoje proszą o ciepło')}` : ''}`];
+    if (power) ready.power = ['bolt',power];
     const f1c = this.f1Chip();
-    if (f1c) chips.push(['flag',f1c]);
+    if (f1c) ready.f1 = ['flag',f1c];
     const fbc = this.footballChip();
-    if (fbc) { const r = this.sportHomeTeam(); chips.push([r && !this.fbSoccer(r) ? this.sportProfile(this.sportKey(r)).glyph : 'ball',fbc]); }
+    if (fbc) { const r = this.sportHomeTeam(); ready.sport = [r && !this.fbSoccer(r) ? this.sportProfile(this.sportKey(r)).glyph : 'ball',fbc]; }
     const baseCards = this.homeCards(), homeTc = this.tabCustom('home');
     const homeCardOn = key => homeTc.hide.includes(key) ? false : homeTc.show.includes(key) ? true : Boolean(baseCards.find(c=>c.key === key)?.on);
     const calendarVisible = this.tabVisible('calendar');
     const calendarEvents = calendarVisible ? this.calendarHomeEvents() : [];
     const calNext = !homeCardOn('calendar') ? calendarEvents.find(e=>!e.allDay && this.dayDiff(e.k) === 0) : null;
     const people = this.peopleRows();
-    if (people.length) chips.push(['person',T('W domu {n}/{m}',{n:people.filter(r=>this.atHome(r)).length,m:people.length})]);
+    if (people.length) ready.people = ['person',T('W domu {n}/{m}',{n:people.filter(r=>this.atHome(r)).length,m:people.length})];
     const cs = this.coverSummary();
-    if (cs && !homeCardOn('covers')) chips.push(['blinds',cs.text]);
-    if (calNext) chips.push(['calendar',`${calNext.t <= Date.now() ? T('Teraz') : this.time(calNext.t)} · ${calNext.summary || ''}`]);
+    if (cs && !homeCardOn('covers')) ready.covers = ['blinds',cs.text];
+    if (calNext) ready.calendar = ['calendar',`${calNext.t <= Date.now() ? T('Teraz') : this.time(calNext.t)} · ${calNext.summary || ''}`];
     const binsVisible = this.tabVisible('bins');
     const binNext = binsVisible ? this.binCollections()[0] : null;
-    if (binNext && binNext.n <= 1) chips.push(['bin',`${T(binNext.n === 0 ? 'Kosze dziś' : 'Kosze jutro')}: ${andList(binNext.bins.map(b=>b.adj))}`]);
+    if (binNext && binNext.n <= 1) ready.bins = ['bin',`${T(binNext.n === 0 ? 'Kosze dziś' : 'Kosze jutro')}: ${andList(binNext.bins.map(b=>b.adj))}`];
     const chipMode = this.batteryChipMode(), weak = chipMode !== 'off' ? this.lowBatteries(rows).filter(r=>!this.batteryMuted(r.id)) : [], allBat = chipMode === 'all' && !weak.length ? this.allBatteries(rows) : [];
     const deaf = [...new Set([...security.filter(row=>!available(row)),...listOf(this.securityConfig()?.locks).map(i=>this.row(i.entity)).filter(r=>r && !available(r))])];
     const few = (list,names) => `${list.slice(0,3).map(r=>names?.get(r.id) || this.labelFor(r)).join(', ')}${list.length > 3 ? ` ${T('i {n} więcej',{n:list.length - 3})}` : ''}`;
-    if (weak.length) chips.push(['bolt',plN(weak.length,'słaba bateria','słabe baterie','słabych baterii'),'battery-list']);
-    else if (allBat.length) chips.push(['battery',`${T('Baterie')} · ${this.batteryText(allBat[0])}`,'battery-list']);
-    if (deaf.length) chips.push(['sensor',T('{n} bez odczytu',{n:deaf.length})]);
+    if (weak.length) ready.battery = ['bolt',plN(weak.length,'słaba bateria','słabe baterie','słabych baterii'),'battery-list'];
+    else if (allBat.length) ready.battery = ['battery',`${T('Baterie')} · ${this.batteryText(allBat[0])}`,'battery-list'];
+    if (deaf.length) ready.silent = ['sensor',T('{n} bez odczytu',{n:deaf.length})];
+    const homeChips = this.homeChips();
+    for (const key of homeChips.order) if (ready[key] && !homeChips.hide.includes(key)) chips.push(ready[key]);
     const brief = [lights.some(available) && `${T('Światła')} · ${lightsOnLabel(lightsOn.length)}`,mainHeats ? T('Ogrzewanie pracuje') : roomsCall && T('Pokoje proszą o ciepło'),urgent.length && T('Wykryto alarm'),
       weak.length && `${cap(plN(weak.length,'słaba bateria','słabe baterie','słabych baterii'))}: ${few(weak,this.batteryNames(weak))}`,deaf.length && `${T('Brak odczytu')}: ${few(deaf)}`].filter(Boolean).join(' / ');
     const statusRows = [];
@@ -22930,10 +22966,17 @@ class AuraDomu extends HTMLElement {
     const doneFlag = (key,show,hide) => `<div class="modes">${[[false,show],[true,hide]].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="${key}" data-val="${v}" aria-pressed="${(U[key] === true) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`;
     // #448: the same choice as Hide on the Rooms section in Customise (home:rooms)
     const homeRoomsOn = !this.tabCustom('home').hide.includes('home:rooms');
+    const chipSet = this.homeChips(), chipsHere = this.homeChipsHere();
+    const chipRows = chipsHere.map((key,i)=>{
+      const [name,glyph] = HOME_CHIPS[key], label = T(name), on = !chipSet.hide.includes(key);
+      return `<div class="f1-row">${icon(glyph)}<div><b>${escapeHTML(label)}</b></div><button class="preset" data-act="chip-toggle" data-val="${key}" aria-pressed="${on}" aria-label="${escapeHTML(`${label}: ${T(on ? 'Widoczny' : 'Ukryty')}`)}">${escapeHTML(T(on ? 'Widoczny' : 'Ukryty'))}</button>
+        <button class="round" data-act="chip-move" data-val="${key}" data-dir="-1" aria-label="${escapeHTML(T('Przesuń wyżej: {n}',{n:label}))}" ${i === 0 ? 'disabled' : ''}>▲</button><button class="round" data-act="chip-move" data-val="${key}" data-dir="1" aria-label="${escapeHTML(T('Przesuń niżej: {n}',{n:label}))}" ${i === chipsHere.length - 1 ? 'disabled' : ''}>▼</button></div>`;
+    }).join('');
     const homeData = `<article class="tile wide-tile"><span class="label">${icon('home')}${T('Dom i domownicy')}</span>${this.savedWhere(false,true)}<div class="card-body"><p class="note-line">${T('Zamiast YAML. Zapis: Twoje konto HA, wszystkie urządzenia.')}</p>
       ${line('Szybkie akcje',T('Przyciski pod kulą na Domu: sceny, skrypty, światła, przełączniki. Nazwę zmienisz w oknie urządzenia.'),`<div class="card-list">${ordered('quick',entLabel)}</div>${pickBtn('quick',strList(U.quick).length ? T('Edytuj') : `+ ${T('Dodaj')}`)}`)}
       ${this.getModel().rows.some(row=>this.isLight(row)) ? line('Kafelek „Światła” na Domu',T('Co się otwiera po stuknięciu kafelka.'),doneFlag('lights_window','Zakładka Pokoje','Okno ze wszystkimi światłami')) : ''}
       ${this.allCams().length ? line('Kamery w kafelku na Domu',T('Jeden kafelek pokazuje kamery po kolei, zmieniasz je strzałkami. Kafelek „Kamery” włączysz w kartach na Domu.') + (strList(U.home_cams).length ? '' : ` ${T('Teraz: wszystkie kamery.')}`),pickBtn('home_cams',strList(U.home_cams).length ? T('Edytuj') : T('Wybierz kamery'))) : ''}
+      ${line('Znaczki na górze Domu',T('Małe znaczki ze stanem domu. Niektóre widać tylko wtedy, gdy mają coś do pokazania. Alarm jest zawsze pierwszy.'),`<div class="card-list home-chips">${chipRows}</div>${chipSet.custom ? `<button class="mini" data-act="chip-reset">${escapeHTML(T('Przywróć domyślne'))}</button>` : ''}`)}
       ${line('Pokoje na Domu',!homeRoomsOn || strList(U.home_rooms).length ? '' : T('Teraz: wszystkie pokoje. Zakładka Pokoje zawsze pokazuje wszystkie.'),`<div class="modes">${[[true,'Pokazuj na Domu'],[false,'Nie pokazuj']].map(([v,l])=>`<button class="preset" data-act="home-rooms" data-val="${v}" aria-pressed="${homeRoomsOn === v}">${escapeHTML(T(l))}</button>`).join('')}</div>${homeRoomsOn ? `<div class="card-list">${ordered('home_rooms',roomLabel)}</div>${pickBtn('home_rooms',strList(U.home_rooms).length ? T('Edytuj') : T('Wybierz pokoje'))}` : ''}`)}
       ${line('Listy zakupów',names(strList(U.todo_lists),entLabel,'Wszystkie listy z Home Assistant'),`${pickBtn('todo_lists',T('Wybierz listy'))}${doneFlag('shopping_hide_done','Pokazuj kupione','Ukrywaj kupione')}`)}
       ${line('Listy zadań',names(strList(U.task_lists),entLabel,'Nie wybrano. Karta Zadania się nie pokaże.'),`${pickBtn('task_lists',T('Wybierz listy'))}${doneFlag('tasks_hide_done','Pokazuj zrobione','Ukrywaj zrobione')}`)}
@@ -24853,6 +24896,7 @@ class AuraDomu extends HTMLElement {
       if (act === 'ui-del') list.splice(i,1); else if (j >= 0 && j < list.length) [list[i],list[j]] = [list[j],list[i]];
       if (list.length) q.ui[key] = list; else delete q.ui[key];
     });
+    if (['chip-move','chip-toggle','chip-reset'].includes(act)) this.editHomeChips(act,button.dataset.val,Number(button.dataset.dir || 0));
     if (['sec-up','sec-down','sec-toggle'].includes(act)) this.editSec(act,button.dataset.val);
     if (act === 'page-hero-size') {
       const pageKey = button.closest('[data-hero-size]')?.id;

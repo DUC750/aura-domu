@@ -1818,6 +1818,8 @@
     "Piłka nożna działa automatycznie z Team Tracker, Soccer Live albo Football Hub (HACS).": "ฟุตบอลทำงานอัตโนมัติกับ Team Tracker, Soccer Live หรือ Football Hub (HACS)",
     "Wykryte automatycznie z: {s} (zarządzanie w Home Assistant → Urządzenia i usługi).": "ตรวจพบอัตโนมัติจาก: {s} (จัดการใน Home Assistant → อุปกรณ์และบริการ)",
     "Część centralnego ogrzewania": "เป็นส่วนหนึ่งของระบบทำความร้อนส่วนกลาง",
+    "Znaczki na górze Domu": "ป้ายด้านบนของหน้าบ้าน",
+    "Małe znaczki ze stanem domu. Niektóre widać tylko wtedy, gdy mają coś do pokazania. Alarm jest zawsze pierwszy.": "ป้ายเล็ก ๆ ที่แสดงสถานะของบ้าน บางป้ายจะแสดงเฉพาะเมื่อมีข้อมูลให้แสดง สัญญาณเตือนจะอยู่ลำดับแรกเสมอ",
     "Pogoda na górze Domu": "สภาพอากาศด้านบนของหน้าบ้าน",
     "Pogoda i prognoza obok zegara. Samą prognozę wyłączysz na Domu w „Dostosuj”.": "สภาพอากาศและพยากรณ์ข้างนาฬิกา หากต้องการซ่อนเฉพาะพยากรณ์ ให้ใช้ “ปรับแต่ง” ในหน้าบ้าน",
     "Widoczna": "แสดง",
