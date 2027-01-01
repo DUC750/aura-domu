@@ -44,6 +44,14 @@ test('auto bez czujnika mocy + ładowarka (Easee): osobne kafle, bez zgadywania,
   assert.equal(c.evState(c.evList()[1]).charging, true);
 });
 
+test('the 12 V battery called a service battery is never the charge of the car (Peugeot)', () => {
+  for (const [low, main] of [['service_batterij','batterij'],['service_battery','battery'],['batteria_12_volt','batteria'],['starterbatterie','batterie']]) {
+    const bat = (o, state) => ({id:`sensor.e208_${o}`, name:o, state, attrs:{device_class:'battery', unit_of_measurement:'%'}, device:'car', platform:'stellantis_vehicles'});
+    const hass = makeHass({devices:[{id:'car', name:'e-208', manufacturer:'Peugeot'}], entities:[{id:'device_tracker.e208', state:'home', device:'car', platform:'stellantis_vehicles'},{id:'sensor.e208_mileage', name:'Mileage', state:'50452', attrs:{device_class:'distance', unit_of_measurement:'km'}, device:'car', platform:'stellantis_vehicles'}, bat(low,'83'), bat(main,'41')]});
+    assert.deepEqual(plain(cardWith(hass).evList().map(e=>e.soc)), [`sensor.e208_${main}`], low);
+  }
+});
+
 test('sama ładowarka bez auta w HA: kafel ładowarki z mocą', () => {
   const hass = makeHass({devices:[{id:'wb', name:'Wallbox Pulsar'}], entities:[{id:'sensor.wallbox_charging_power', name:'Charging power', state:'0', attrs:{device_class:'power', unit_of_measurement:'kW'}, device:'wb', platform:'wallbox'}]});
   const c = cardWith(hass);

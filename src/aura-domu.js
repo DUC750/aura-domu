@@ -18218,7 +18218,7 @@ class AuraDomu extends HTMLElement {
       };
       const cars = [...(this.vehicleDevs || [])].map(dev=>{
         const rows = byDev.get(dev) || [];
-        const soc = pick(rows,r=>r.domain === 'sensor' && r.attrs.device_class === 'battery' && r.attrs.unit_of_measurement === '%' && !/12v|aux|key|kluczyk|tpms|tire|opon/.test(key(r)),/battery_level|state_of_charge|(^|_)soc|charge_level|bateria|battery/);
+        const soc = pick(rows,r=>r.domain === 'sensor' && r.attrs.device_class === 'battery' && r.attrs.unit_of_measurement === '%' && !/12[ _-]?v|aux|(service|servis|starter|hulp)[ _-]?(batt|bater|accu|akk)|key|kluczyk|tpms|tire|opon/.test(key(r)),/battery_level|state_of_charge|(^|_)soc|charge_level|bateria|batter|akku/);
         if (!soc) return null;
         const power = chargingPower(rows);
         const range = pick(rows,r=>r.domain === 'sensor' && r.attrs.device_class === 'distance' && /range|zasieg/.test(key(r)),/range|zasieg/);
