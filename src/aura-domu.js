@@ -5770,6 +5770,7 @@ class AuraDomu extends HTMLElement {
     if (this.fcUnsubs?.length && (this.fcConn !== hass.connection || !hass.states?.[this.fcFor || this.fcFailed])) this.unsubscribeForecast();
     if (sessionChanged) { this.startPrefs(); void this.loadEnergyPrefs(true); }
     else if (this.isConnected && this.virtualStorageKey !== this.virtualDashboardKey()) this.startPrefs();
+    if (!sessionChanged && old?.connected === false && hass.connected !== false) void this.checkPrefs(true);
     this.startSharedDashboardPrefs();
     this.applyLang();
     setNumberFormat(hass.locale?.number_format);
@@ -6026,6 +6027,7 @@ class AuraDomu extends HTMLElement {
       if (document.hidden) { this.stopLiveCameras(true); this.stopHomeCameras(); this.camHoldEnd(); this.voiceStop(); this.setIdle(true); }
       else {
         this.wake();
+        void this.checkPrefs(true);
         if (this.hassRenderTimer != null || ['security','home'].includes(this.ui.page) || this.editing?.type === 'devpop') this.queue();
       }
     };
@@ -6044,7 +6046,7 @@ class AuraDomu extends HTMLElement {
     this.kioskRecheck = [300,1500,5000].map(ms=>setTimeout(()=>this.applyKiosk(),ms));
     this.fromHash(true);
     this.tick();
-    this.clockTimer = setInterval(() => { this.tick(); if (this.chartCache?.entries.size && !document.hidden && !this.saverOn) this.syncHistoryTiles(); if (this.ui.page === 'f1' || this.ui.page === 'football' || this.themeMode === 'auto' && this.theme !== this.resolveTheme()) this.queue(); }, 10000);
+    this.clockTimer = setInterval(() => { this.tick(); void this.checkPrefs(); if (this.chartCache?.entries.size && !document.hidden && !this.saverOn) this.syncHistoryTiles(); if (this.ui.page === 'f1' || this.ui.page === 'football' || this.themeMode === 'auto' && this.theme !== this.resolveTheme()) this.queue(); }, 10000);
     this.queue();
   }
 
@@ -23735,7 +23737,7 @@ class AuraDomu extends HTMLElement {
     // Each run owns a fresh list, even when HA reuses the same connection.
     const unsubs = this.prefsUnsubs;
     const current = () => this.prefsUnsubs === unsubs && this.localKey() === who;
-    const sub = async (scope,subscribe) => {
+    const sub = async (scope,subscribe,tries = 0) => {
       let unsub, failed = false;
       try {
         unsub = await subscribe(value=>{
@@ -23748,6 +23750,12 @@ class AuraDomu extends HTMLElement {
         failed = true;
         if (scope === 'user' && current()) { this.store.status = 'local'; this.queue(); }
         if (scope === 'virtual' && current()) { this.virtualStorageStatus = 'unavailable'; this.queue(); }
+        // a tablet that wakes up or a starting Home Assistant can refuse the first time: without another try the page
+        // would keep the old copy of the settings until it is reloaded
+        if (scope !== 'virtual' && current()) {
+          const timer = setTimeout(()=>{ if (current()) void sub(scope,subscribe,tries + 1); },(this.prefsRetryMs || 5000) * Math.min(12,2 ** tries));
+          unsubs.push(()=>clearTimeout(timer));
+        }
         return;
       }
       const release = async () => { try { await unsub(); } catch {} };
@@ -23762,6 +23770,20 @@ class AuraDomu extends HTMLElement {
     void sub('system',receive=>conn.subscribeMessage(msg=>receive(msg?.value),{type:'frontend/subscribe_system_data',key}));
     if (sharedKey) void sub('virtual',receive=>virtualStorage.subscribe(conn,sharedKey,receive));
   }
+  // a subscription can also end without a word (a restart of Home Assistant): the version in the account is read again
+  // when the connection or the page comes back, and every 10 minutes
+  async checkPrefs(now = false) {
+    if (!now && Date.now() - (this.prefsCheckedAt || 0) < 10 * 60e3) return;
+    const busy = () => Boolean(this.prefsTimer || this.prefsSaving || this.prefsDirty?.size), hass = this._hass, who = this.localKey(), got = this.prefsGot;
+    if (!this.prefsConn || !hass?.callWS || hass.connected === false || busy()) return;
+    this.prefsCheckedAt = Date.now();
+    let value;
+    try { value = (await hass.callWS({type:'frontend/get_user_data',key:this.prefsKey()}))?.value; }
+    catch { this.prefsCheckedAt = Date.now() - 9 * 60e3; return; }
+    // a newer version or a change made here in the meantime wins
+    if (!isObj(value) || busy() || this.prefsGot !== got || this.localKey() !== who || samePref(normPrefs(value),this.ensureStore().user)) return;
+    this.gotPrefs('user',value);
+  }
   stopPrefs() {
     const unsubs = this.prefsUnsubs || [];
     this.prefsUnsubs = [];
@@ -23770,6 +23792,7 @@ class AuraDomu extends HTMLElement {
   }
   gotPrefs(scope,value) {
     if (scope === 'user') {
+      this.prefsGot = (this.prefsGot || 0) + 1;
       this.prefsSeen = true;
       this.languagePrefsReady = this.localKey();
       this.languagePrefsWaiting = null;
