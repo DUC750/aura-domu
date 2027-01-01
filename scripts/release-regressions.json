@@ -1031,6 +1031,23 @@
     ],
     "0.30.0 add calendar events (459)": [
       "calendar-add-459.test.mjs"
+    ],
+    "0.43.0 garden watering for more systems and own valves": [
+      "watering-systems.test.mjs"
+    ],
+    "0.43.0 Settings as topics, hide a tab from the tab itself": [
+      "settings-topics-hide-tab.test.mjs",
+      "settings-sections.test.mjs",
+      "settings-folds.test.mjs"
+    ],
+    "0.43.0 heat pump without a boiler drawing (#461)": [
+      "heating-boiler-and-pump-461.test.mjs"
+    ],
+    "0.43.0 two times under a 24-hour chart on a narrow phone (#507)": [
+      "chart-times-504.test.mjs"
+    ],
+    "0.43.0 voice window and messages above the bottom menu (PR #508)": [
+      "above-bottom-menu.test.mjs"
     ]
   },
   "translationKeys": [

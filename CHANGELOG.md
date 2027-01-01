@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.43.0
 
 **New**
 - **Garden watering for more systems:** besides Rain Bird, Aura now finds Hydrawise, Rachio, RainMachine, OpenSprinkler, B-hyve, Gardena and Irrigation Unlimited. Choose the time, tap a zone, stop everything.
