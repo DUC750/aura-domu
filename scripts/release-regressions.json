@@ -1062,6 +1062,10 @@
     ],
     "0.44.0 no sideways pixel on phones": [
       "above-bottom-menu.test.mjs"
+    ],
+    "0.45.0 list of watering zones, one Start, queue script": [
+      "watering-systems.test.mjs",
+      "watering-bins-calendar.test.mjs"
     ]
   },
   "translationKeys": [
