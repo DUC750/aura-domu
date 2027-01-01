@@ -40,7 +40,7 @@ Podczerwień i doświetlenie kamery nie są pokazywane jako światła pokoju. Ab
 3. Przy własnych `rooms` obejmują `lights` z pokoju, oprócz pozycji z `type: fan`. Opcja `light_switches` nie dodaje urządzeń do pokoju.
 4. W trybie automatycznym obejmują encje `light.*` i przełączniki z `light_switches`, jeśli mają obszar, oraz przełączniki rozpoznane po nazwie. Gniazdka (`device_class: outlet`) i nazwy wskazujące inne urządzenie, np. czajnik, grzejnik lub wentylator, nie są rozpoznawane automatycznie. Filtr nazw nie jest doskonały, więc sprawdź światła w każdym pokoju. Jeśli coś nie jest światłem, wybierz kategorię **Inne**.
 
-**Tablet na ścianie:** na niskim, szerokim ekranie górna część Domu zmniejsza się, żeby karty „Teraz” się zmieściły, jeśli jest na to miejsce. W **Ustawienia → Ten ekran** wybierz dla niej **Dopasuj do ekranu**, **Duża**, **Mała** albo **Ukryta**. Po ukryciu nadal pokazuje się przy zdarzeniu lub alarmie. Możesz też zmienić wielkość wszystkiego od 80% do 120%. W **Karty na Domu** wybierzesz karty „Teraz” i ich kolejność. Każde urządzenie ma własne ustawienia.
+**Tablet na ścianie:** na niskim, szerokim ekranie górna część Domu zmniejsza się, żeby karty „Teraz” się zmieściły, jeśli jest na to miejsce. W **Ustawienia → Menu i wygląd → Menu i ekran Domu** wybierz dla niej **Dopasuj do ekranu**, **Duża**, **Mała** albo **Ukryta**. Po ukryciu nadal pokazuje się przy zdarzeniu lub alarmie. Możesz też zmienić wielkość wszystkiego od 80% do 120%. W **Karty na Domu** wybierzesz karty „Teraz” i ich kolejność. Każde urządzenie ma własne ustawienia.
 
 Najbliższy odbiór odpadów na Domu włączysz w **Ustawienia → Karty na Domu → Kosze** lub dodając `bins` do listy `overview` w YAML.
 

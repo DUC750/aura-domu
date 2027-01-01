@@ -10,7 +10,7 @@ Ohne Pollendaten bleibt der Reiter wie bisher.
    DWD Pollenflug, Google Pollen (pollenlevels), AccuWeather (Pollen-Sensoren in HA erst aktivieren),
    Tomorrow.io, Polleninformation.at und andere Sensoren mit „Pollen“ im Namen.
 2. **Open-Meteo direkt aus Aura**, wenn keine Integration da ist:
-   Einstellungen → Zuhause und Bewohner → **Pollenflug aus dem Internet** → Ein.
+   Einstellungen → Zuhause → Wetter → **Pollenflug aus dem Internet** → Ein.
    Kostenlos, ohne Konto. Erle, Birke, Olive, Gräser, Beifuß und Ambrosia für heute und morgen (Daten: CAMS).
    Nur Europa und nur in der Pollensaison. Außerhalb der Saison steht dort „Keine Pollendaten“.
 

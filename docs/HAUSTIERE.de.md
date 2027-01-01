@@ -12,7 +12,7 @@ Aura zeigt Haustiere unter den Personen, im eigenen Abschnitt **Haustiere**. Ohn
 ## Woher die Tiere kommen
 
 1. **Automatisch:** GPS-Halsband-Tracker (Tractive, Weenect) und Katzenklappen (Sure Petcare), sobald ihre Integration in Home Assistant eingerichtet ist.
-2. **Selbst wählen:** Einstellungen → Zuhause und Bewohner → *Haustiere* → *Haustiere wählen*. Hier geht jeder Tracker (`device_tracker.*`), eine eigene Person für das Tier (`person.*`) oder ein Anwesenheitssensor. Eine Person, die als Tier gewählt ist, zählt nicht mehr als Mitbewohner.
+2. **Selbst wählen:** Einstellungen → Zuhause → Personen → *Haustiere* → *Haustiere wählen*. Hier geht jeder Tracker (`device_tracker.*`), eine eigene Person für das Tier (`person.*`) oder ein Anwesenheitssensor. Eine Person, die als Tier gewählt ist, zählt nicht mehr als Mitbewohner.
 3. **Ausblenden:** dort auf *Ausgeblendet* tippen, oder in YAML `pets: false`.
 
 ## YAML (optional)

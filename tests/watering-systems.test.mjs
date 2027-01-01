@@ -199,25 +199,35 @@ test('watering: a zone has its own time, the others keep the shared one', async 
   const {c,hass,prefs,tiles} = make(bird());
   const html = () => text(tiles()[0].html);
   assert.match(html(),/Czas podlewania\|/);
-  const pick = z => c.gardenPickOptions(`garden|d:ctl|time|${z}`);
-  assert.equal(pick('switch.z_1').value,'');
-  pick('switch.z_1').apply('20');
-  assert.deepEqual(plain(prefs.ui.watering),{'d:ctl':{times:{'switch.z_1':20}}});
-  assert.match(html(),/Czas pozostałych sekcji\|/); assert.match(html(),/Sekcja 1\|20 min\|Sekcja 2\|10 min/);
+  const said = []; c.toast = t => said.push(t);
+  const type = (id,value) => { const input = {dataset:{gardenTime:'d:ctl',id},value}; c.saveGardenTime(input); return input.value; };
+  type('switch.z_1','23');
+  assert.deepEqual(plain(prefs.ui.watering),{'d:ctl':{times:{'switch.z_1':23}}});
+  assert.match(html(),/Czas pozostałych sekcji\|/); assert.match(html(),/Sekcja 1\|23 min\|Sekcja 2\|10 min/);
+  await c.wateringAct('watering-min',tiles()[0].d.entity,1);
+  assert.match(html(),/Sekcja 1\|23 min\|Sekcja 2\|11 min/,'one minute more, and the own time wins');
   await c.wateringAct('watering-zone','switch.z_1',0);
   await c.wateringAct('watering-zone','switch.z_2',0);
-  assert.deepEqual(hass.sent.map(x=>x[2].duration),[20,10]);
-  pick('switch.z_2').apply('5');
+  assert.deepEqual(hass.sent.map(x=>x[2].duration),[23,11]);
+  for (const bad of ['0','181','abc','2.5','-3']) assert.equal(type('switch.z_1',bad),23,bad);
+  assert.equal(said.length,5); assert.equal(type('',''),11,'the shared time is never empty');
+  type('','7'); assert.match(html(),/Sekcja 1\|23 min\|Sekcja 2\|7 min/);
+  type('switch.z_2','5');
   assert.doesNotMatch(html(),/Czas (pozostałych|podlewania)/,'nothing left for the shared time');
-  pick('switch.z_1').apply(''); pick('switch.z_2').apply('');
+  type('switch.z_1',''); type('switch.z_2','');
   assert.equal(prefs.ui.watering,undefined);
-  assert.equal(c.gardenPickOptions('garden|d:ctl|time|switch.other'),null);
+});
+
+test('watering: the time stays between 1 and 180 minutes', async () => {
+  const {c,tiles} = make(bird()), id = tiles()[0].d.entity, spec = c.wateringOf(id);
+  c.setWateringMinutes(spec,1); await c.wateringAct('watering-min',id,-1); assert.equal(c.wateringMinutes(spec),1);
+  c.setWateringMinutes(spec,180); await c.wateringAct('watering-min',id,1); assert.equal(c.wateringMinutes(spec),180);
 });
 
 test('watering: only real times of zones are saved', () => {
   const {c} = make(bird()), {run} = loadCard();
   assert.ok(c);
-  const out = JSON.parse(run(`JSON.stringify(cleanWatering({'d:ctl':{times:{'switch.z_1':20,'switch.z_2':11,'<x>':10,'switch.z_3':'10'}},'d:b':{times:{}}}))`));
+  const out = JSON.parse(run(`JSON.stringify(cleanWatering({'d:ctl':{times:{'switch.z_1':20,'switch.z_2':181,'<x>':10,'switch.z_3':'10'}},'d:b':{times:{}}}))`));
   assert.deepEqual(out,{'d:ctl':{times:{'switch.z_1':20}}});
 });
 
@@ -273,4 +283,15 @@ test('watering: the clock on the tile', () => {
   assert.match(b.textContent,/^Zatrzymaj · 1:02:0[45]$/);
   assert.match(d.textContent,/^Podlewa od .+ · 7 min$/); assert.equal(d.nextElementSibling.hidden,true);
   assert.match(e.textContent,/^Podlewa od /);
+});
+
+test('watering: a name given to the controller in 0.42 is shown in Settings and can be changed there', () => {
+  const s = bird(), {c,prefs,tiles} = make({...s,entities:[...s.entities,...P('rainbird',[{id:'number.ctl_rain_delay',name:'Rain delay',state:'0'}])]});
+  prefs.entities['number.ctl_rain_delay'] = {name:'Trawnik 3'}; c.model = null;
+  assert.match(text(tiles()[0].html),/\|Trawnik 3\|/); assert.equal(c.gardenList()[0].name,'Trawnik 3');
+  c.gardenRename('d:ctl','Podlewanie');
+  assert.deepEqual(plain(prefs.entities),{}); assert.match(text(tiles()[0].html),/\|Podlewanie\|/);
+  prefs.entities['number.ctl_rain_delay'] = {name:'Trawnik 3',hidden:false}; c.model = null; c.getModel();
+  c.gardenRename('d:ctl','Ogród');
+  assert.match(text(tiles()[0].html),/\|Ogród\|/); assert.deepEqual(plain(prefs.entities['number.ctl_rain_delay']),{hidden:false});
 });

@@ -116,3 +116,42 @@ test('#510 a chart in a room opens its editor and saves, also without a name',()
   card.ui.area = 'kuchnia'; opened = null;
   card.openSpecialTileEditor(tab,id); assert.equal(opened,null,'not from another room');
 });
+
+// the same tile on the tabs that are customised in another way, or shown on another page
+function onTab(tab,page = tab,hide = []) {
+  const {card} = setup(), prefs = {entities:{},rooms:{},cameras:{},energy:{},security:{},ui:{tab_tiles:{[tab]:{special:{[id]:{type:'history',options}},...(hide.length ? {hide} : {})}}}};
+  card.prefs = () => prefs; card.setPrefs = f => f(prefs); card.queue = () => {}; card.toast = () => {}; card.armTap = () => true;
+  card.opened = null; card.openEditor = e => { card.opened = e; }; card.ui.page = page;
+  return {card,prefs};
+}
+test('a chart on Security shows alone, and can be edited and removed',()=>{
+  const {card,prefs} = onTab('security');
+  assert.ok(card.secSections().some(s=>s.key === 'extra'),'the only added tile');
+  card.openSpecialTileEditor('security',id); assert.equal(card.opened,null);
+  card.secEdit = true;
+  card.openSpecialTileEditor('security',id); assert.equal(card.opened?.id,id);
+  assert.ok(!card.tabEdit,'Security keeps its own mode');
+  assert.notEqual(card.editSpecialTile('security','remove',id)?.ok,false);
+  assert.equal(prefs.ui.tab_tiles?.security?.special,undefined);
+});
+
+test('a chart from Heating shown in Climate can be edited and removed',()=>{
+  const {card,prefs} = onTab('heating','climate');
+  card.heatInClimate = () => true; card.tabEdit = 'climate';
+  card.openSpecialTileEditor('heating',id); assert.equal(card.opened?.id,id); assert.equal(card.tabEdit,'climate');
+  assert.notEqual(card.editSpecialTile('heating','remove',id)?.ok,false);
+  assert.equal(prefs.ui.tab_tiles?.heating?.special,undefined);
+  const own = onTab('heating','climate').card; own.heatInClimate = () => false; own.tabEdit = 'climate';
+  own.openSpecialTileEditor('heating',id); assert.equal(own.opened,null);
+});
+
+test('a hidden chart can be shown again on every tab',()=>{
+  for (const tab of ['rooms','media','calendar','bins','heating','security','room:salon']) {
+    const {card,prefs} = onTab(tab,tab,[`tile:${id}`]);
+    assert.equal(card.tabExtraBlock(tab,false),'',tab);
+    assert.match(card.tabExtraBlock(tab,true),new RegExp(`data-act="tab-tile-show" data-tab="${tab}" data-val="tile:${id}"`),tab);
+    card.editTabTile(tab,'show',`tile:${id}`);
+    assert.ok(!prefs.ui.tab_tiles[tab].hide?.includes(`tile:${id}`),tab);
+    assert.doesNotMatch(card.tabExtraBlock(tab,true),/tab-tile-show/,tab);
+  }
+});

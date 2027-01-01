@@ -40,7 +40,7 @@ The infrared and illuminator lamps of a camera are not shown as room lights. To 
 3. With your own `rooms`, the room's `lights` are included, except items with `type: fan`. `light_switches` does not add devices to a room.
 4. In automatic mode, `light.*` entities and switches from `light_switches` are included if they have an area, along with switches recognised by name. Outlets (`device_class: outlet`) and names that point to another device, such as a kettle, heater or fan, are not recognised automatically. No name filter is perfect, so check the lights in each room. If something is not a light, set its category to **Other**.
 
-**Wall tablet:** on a low, wide screen, the top of Home shrinks so the *Now* cards fit if there is enough room. In **Settings → This screen**, choose **Fit to screen**, **Large**, **Compact** or **Hidden** for the top section. When hidden, it still appears for an event or an alarm. You can also set the size of everything from 80% to 120%. Under **Home screen cards**, choose which *Now* cards to show and in what order. Each device has its own settings.
+**Wall tablet:** on a low, wide screen, the top of Home shrinks so the *Now* cards fit if there is enough room. In **Settings → Menu and appearance → Menu and Home screen**, choose **Fit to screen**, **Large**, **Compact** or **Hidden** for the top section. When hidden, it still appears for an event or an alarm. You can also set the size of everything from 80% to 120%. Under **Home screen cards**, choose which *Now* cards to show and in what order. Each device has its own settings.
 
 To show the next collection on Home, turn on **Bins** under **Settings → Home screen cards** or add `bins` to the YAML `overview` list.
 

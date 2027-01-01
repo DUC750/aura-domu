@@ -40,9 +40,9 @@ test('watering: a zone runs for the chosen time, the choice stays on this device
   const main = 'number.rain_bird_controller_rain_delay';
   await c.wateringAct('watering-min',main,1);
   await c.wateringAct('watering-zone','switch.rain_bird_sprinkler_2',0);
-  assert.deepEqual(hass.sent,[['rainbird','start_irrigation',{entity_id:'switch.rain_bird_sprinkler_2',duration:15}]]);
+  assert.deepEqual(hass.sent,[['rainbird','start_irrigation',{entity_id:'switch.rain_bird_sprinkler_2',duration:11}]]);
   const again = cardWith(garden(),{},{storage:store});
-  assert.match(text(tile(again)),/Sekcja 1\|15 min/);
+  assert.match(text(tile(again)),/Sekcja 1\|11 min/);
 });
 
 test('watering: while a zone runs the tile says which, and a tap or Stop ends it', async () => {
