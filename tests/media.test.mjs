@@ -355,3 +355,15 @@ test('the music pill on Home keeps a gap between the cover and the title', async
   const rule = css.match(/\.media-now \.media-open\{([^}]*)\}/)[1];
   assert.match(rule, /display:flex/); assert.match(rule, /align-items:center/); assert.match(rule, /gap:8px/);
 });
+
+test('a player hidden in Home Assistant stays off Media, can be shown again and still works as the TV sound', () => {
+  const {c} = card();
+  c._hass.entities['media_player.beam'].hidden = true; c.invalidate();
+  assert.equal(kinds(c)['media_player.beam'], 'soundbar (hidden)');
+  assert.equal(c.mediaRows().find(m => m.row.id === 'media_player.beam').autoHide, 'ha');
+  assert.ok(c.playerAudioOptions(c.row('media_player.fire_tv')).some(r => r.id === 'media_player.beam'));
+  c.mediaShow('media_player.beam');
+  assert.equal(kinds(c)['media_player.beam'], 'soundbar');
+  c.editEntity('media_player.beam', o => { o.hidden = true; });
+  assert.ok(!c.playerAudioOptions(c.row('media_player.fire_tv')).some(r => r.id === 'media_player.beam'));
+});

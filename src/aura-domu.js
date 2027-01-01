@@ -9076,9 +9076,9 @@ class AuraDomu extends HTMLElement {
     const text = fold(`${row.name} ${row.id.split('.')[1]} ${dev.name_by_user || ''} ${dev.name || ''} ${dev.model || ''} ${dev.manufacturer || ''}`);
     const dc = row.attrs.device_class;
     const auto = MEDIA_RULES.find(([,re])=>re.test(text))?.[0] || (dc === 'tv' ? 'tv' : dc === 'speaker' ? 'speaker' : dc === 'receiver' ? 'receiver' : 'other');
-    // odtwarzacze, które nie są urządzeniami w domu: aplikacja w telefonie, czujnik integracji, długo niedostępne
+    // ukryte w Home Assistant i odtwarzacze, które nie są urządzeniami w domu: aplikacja w telefonie, czujnik integracji, długo niedostępne
     const since = Date.parse(this._hass?.states?.[row.id]?.last_changed || '');
-    const autoHide = /alexa mobile|mobile voice|this device|(^| )(app|aplikacja)( |$)/.test(text) ? 'app'
+    const autoHide = reg.hidden || reg.hidden_by ? 'ha' : /alexa mobile|mobile voice|this device|(^| )(app|aplikacja)( |$)/.test(text) ? 'app'
       : /f1 sensor|(^|[^a-z])f1_/.test(`${text} ${reg.platform || ''}`) ? 'system'
       : row.state === 'unavailable' && Number.isFinite(since) && Date.now() - since > 864e5 ? 'offline' : '';
     const manual = isObj(own) && MEDIA_KINDS.includes(own.kind);
@@ -9686,7 +9686,7 @@ class AuraDomu extends HTMLElement {
     return commands;
   }
   playerAudioOptions(row) {
-    return this.mediaRows().filter(m=>!m.hidden && m.row.id !== row.id && m.type !== 'tv' &&
+    return this.mediaRows().filter(m=>(!m.hidden || m.autoHide === 'ha' && !m.row.hidden) && m.row.id !== row.id && m.type !== 'tv' &&
       (Number(m.row.attrs.supported_features) & (MF.volume | MF.vstep | MF.mute))).map(m=>m.row);
   }
   playerAudio(row) {
@@ -9982,7 +9982,7 @@ class AuraDomu extends HTMLElement {
       ['play',playing.length ? T('Gra: {n}',{n:playing.length}) : ''],['home',T('Przypięte do Domu: {n} z {m}',{n:pins.length,m:MEDIA_PINS})]
     ],playing.length > 0);
     this.sceneMotion('media',playing.length > 0 && 'play');
-    const why = {app:'aplikacja w telefonie, nie urządzenie',system:'integracja, nie urządzenie',offline:'niedostępne od ponad doby'};
+    const why = {ha:'Ukryta lub wyłączona w Home Assistant',app:'aplikacja w telefonie, nie urządzenie',system:'integracja, nie urządzenie',offline:'niedostępne od ponad doby'};
     const editing = this.tabEdit === 'media', hidden = [];
     const blocks = names.map(n=>{
       const items = groups.get(n).map(m=>({key:`med:${m.row.id}`,label:this.labelFor(m.row),html:this.mediaCard(m,pins)}));
