@@ -52,7 +52,7 @@ test('Settings search: every extra word finds its tile, in every language', () =
   assert.equal(languages.length, 19);
   for (const language of languages) {
     const {tiles, find} = setup(language), named = tiles.filter(t => t.words);
-    assert.equal(named.length, 10, language);
+    assert.equal(named.length, 11, language);
     for (const tile of named) for (const word of tile.words.split(', ')) assert.ok(find(word).includes(tile), `${language}: ${word}`);
   }
 });

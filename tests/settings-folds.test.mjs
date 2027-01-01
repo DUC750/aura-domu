@@ -35,7 +35,7 @@ test('Ustawienia: każda sekcja to zwinięty <details>, nagłówek h2 w <summary
     assert.match(body, new RegExp(`^<details class="settings-fold" data-fold="${key}"><summary class="settings-sum"><h2 class="settings-sec-head" id="set-sec-${key}">`), key);
   }
   const state = key => secs[key].match(/<small class="settings-state">([^<]*)<\/small>/)?.[1];
-  assert.equal(state('appearance'), 'Automatyczny · Jak w Home Assistant · Menu: Górne');
+  assert.equal(state('appearance'), 'Zakładki w menu: 4/4 · Automatyczny · Menu: Górne');
   assert.match(state('home'), /^Karty na Domu: \d+\/\d+ · Pokoje: 2\/2$/);
   assert.match(state('energy'), /^Czujniki energii: \d+$/);
   assert.equal(state('devices'), 'Zmienione: 0 · Ukryte: 0');
@@ -65,7 +65,7 @@ test('Ustawienia: trzy duże kafelki podzielone w tych samych sekcjach, wszystki
   const {render} = setup();
   const out = render(), secs = sections(out);
   assert.deepEqual(labels(secs.energy).slice(0, 4), ['Czujniki energii', 'Liczniki dzienne', 'Cena prądu', 'Szczyt mocy']);
-  assert.match(secs.appearance, /Ten ekran[\s\S]*Menu i ekran Domu[\s\S]*Wygaszacz i animacje[\s\S]*Zakładki w menu/);
+  assert.match(secs.appearance, /Zakładki w menu[\s\S]*Menu i ekran Domu[\s\S]*Ten ekran[\s\S]*Wygaszacz i animacje[\s\S]*Język/);
   assert.match(secs.home, /Karty na Domu[\s\S]*Pokoje i piętra[\s\S]*>Dom i domownicy<[\s\S]*>Osoby<[\s\S]*>Kalendarze<[\s\S]*>Kosze<[\s\S]*>Pogoda<[\s\S]*Komunikaty na Domu/);
   assert.match(secs.energy, />Czujniki energii<[\s\S]*>Liczniki dzienne<[\s\S]*>Cena prądu<[\s\S]*>Szczyt mocy</);
   // kafelki: każdy przycisk z dawnych dużych kafelków jest w swojej sekcji

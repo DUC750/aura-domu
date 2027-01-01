@@ -22,9 +22,9 @@ Then [add the dashboard](../README.md#installation).
 
 ## Languages
 
-Open **Settings → Appearance → Language** to choose an installed language. Automatic mode follows your Home Assistant language. The selected language is saved with your Aura account settings. Open **Manage more languages** to install a language for offline use or remove it from this browser. Removing the active language switches to Automatic if its language is still installed, or to English otherwise.
+Open **Settings → Menu and appearance → Language** to choose an installed language. Automatic mode follows your Home Assistant language. The selected language is saved with your Aura account settings. Open **Manage more languages** to install a language for offline use or remove it from this browser. Removing the active language switches to Automatic if its language is still installed, or to English otherwise.
 
-Marketplace and HACS install the language files from the release alongside `aura-domu.js`. For a manual installation, the JavaScript file alone includes English and Polish. To use other languages, copy the matching release’s `dist/i18n/` directory and `dist/languages.json` next to the module. If Aura cannot load the selected language, it shows English and a notice under **Settings → Appearance → Language**.
+Marketplace and HACS install the language files from the release alongside `aura-domu.js`. For a manual installation, the JavaScript file alone includes English and Polish. To use other languages, copy the matching release’s `dist/i18n/` directory and `dist/languages.json` next to the module. If Aura cannot load the selected language, it shows English and a notice under **Settings → Menu and appearance → Language**.
 
 ## Updates
 

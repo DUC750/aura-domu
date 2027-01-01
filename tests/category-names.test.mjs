@@ -37,7 +37,7 @@ test('Settings: renamed Heating / Energy tab renames its Settings section', () =
   assert.match(out, /id="set-sec-heating">[\s\S]*?HVAC<\/h2>/);
   assert.match(out, /id="set-sec-energy">[\s\S]*?Power &lt;b&gt;<\/h2>/, 'escaped');
   assert.equal(heads(out).home, 'Home', 'other sections keep their names');
-  assert.equal(heads(out).appearance, 'Appearance');
+  assert.equal(heads(out).appearance, 'Menu and appearance');
 });
 
 test('Settings: an own name of an unrelated tab does not touch the sections', () => {

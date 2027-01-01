@@ -40,7 +40,7 @@ test('Ustawienia: 7 sekcji w ustalonej kolejności (bez rzędu skrótów) oraz w
   const secs = secSplit(out);
   assert.deepEqual(Object.keys(secs), ['appearance', 'home', 'energy', 'heating', 'devices', 'diagnostics', 'advanced']);
   assert.match(secs.appearance, /settings-language[\s\S]*lang-pick/);
-  assert.match(secs.appearance, />Wygląd<\/h2>[\s\S]*Ten ekran[\s\S]*Kalendarz[\s\S]*Zakładki w menu/);
+  assert.match(secs.appearance, />Menu i wygląd<\/h2>[\s\S]*Zakładki w menu[\s\S]*Ten ekran[\s\S]*Kalendarz/);
   assert.match(secs.home, />Dom<\/h2>[\s\S]*Karty na Domu[\s\S]*Pokoje i piętra[\s\S]*Dom i domownicy[\s\S]*Komunikaty na Domu[\s\S]*Rodzaj domu/);
   assert.match(secs.energy, />Energia<\/h2>[\s\S]*Czujniki energii[\s\S]*Cena prądu/);
   assert.match(secs.heating, />Ogrzewanie<\/h2>[\s\S]*Kafelki w zakładce Ogrzewanie[\s\S]*Temperatura domu/);
@@ -51,7 +51,7 @@ test('Ustawienia: 7 sekcji w ustalonej kolejności (bez rzędu skrótów) oraz w
 test('Ustawienia po angielsku: przetłumaczone nagłówki sekcji', () => {
   const {out} = setup({language:'en'});
   const secs = secSplit(out);
-  assert.match(secs.appearance, />Appearance<\/h2>/);
+  assert.match(secs.appearance, />Menu and appearance<\/h2>/);
   assert.match(secs.home, />Home<\/h2>/);
   assert.match(secs.energy, />Energy<\/h2>/);
   assert.match(secs.heating, />Heating<\/h2>/);
@@ -86,7 +86,7 @@ test('wyszukiwarka w Ustawieniach ukrywa puste sekcje i znajduje sekcję po nag�
   };
 
   const secs = [
-    makeSec('appearance', 'Wygląd', [node('Ten ekran Motyw Język'), node('Zakładki w menu')]),
+    makeSec('appearance', 'Menu i wygląd', [node('Ten ekran Motyw Język'), node('Zakładki w menu')]),
     makeSec('home', 'Dom', [node('Karty na Domu'), node('Dom i domownicy Kosze')]),
     makeSec('energy', 'Energia', [node('Czujniki energii Cena prądu Waluta')]),
     makeSec('heating', 'Ogrzewanie', [node('Kafelki w zakładce Ogrzewanie'), node('Temperatura domu')]),

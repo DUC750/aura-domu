@@ -1692,7 +1692,6 @@
     "od {n} godz.": "{n} óra óta",
     "Usuń komunikat: {n}": "Értesítés elvetése: {n}",
     "Nie udało się usunąć komunikatu.": "Nem sikerült elvetni az értesítést.",
-    "Wygląd": "Megjelenés",
     "Zaawansowane": "Speciális",
     "Dodaj kafelek": "Csempe hozzáadása",
     "Ukryte kafelki": "Rejtett csempék",
@@ -2295,7 +2294,11 @@
     "Wybierz pokój, w którym ma być kafelek.": "Válassz szobát a csempének.",
     "Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.": "A „Bekapcsolás” időzítő nélkül működik: a víz addig folyik, amíg le nem állítod.",
     "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Zónák, programok és esőérzékelő egy csempén a szobában. Az Aura magától megtalálja: {list}. Más szelepeket és kapcsolókat kézzel adhatsz hozzá.",
-    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "A kazán gázt, olajat vagy fát éget. A melegvíz-tároló a hőszivattyúhoz tartozik."
+    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "A kazán gázt, olajat vagy fát éget. A melegvíz-tároló a hőszivattyúhoz tartozik.",
+    "Menu i wygląd": "Menü és megjelenés",
+    "Ukryj tę zakładkę": "Lap elrejtése",
+    "Ukryto: {n}. Przywrócisz tutaj: {p}": "Elrejtve: {n}. Itt hozhatod vissza: {p}",
+    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "kikapcsolás, bekapcsolás, megjelenítés, lap eltávolítása"
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

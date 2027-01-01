@@ -1656,7 +1656,6 @@
     "Dostępne aktualizacje: {n}": "Dostupné aktualizace: {n}",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Jen pro správce. Klepnutí otevře Nastavení → Aktualizace.",
     "Aktualizacje": "Aktualizace",
-    "Wygląd": "Vzhled",
     "Zaawansowane": "Pokročilé",
     "Dodaj kafelek": "Přidat dlaždici",
     "Ukryte kafelki": "Skryté dlaždice",
@@ -2299,7 +2298,11 @@
     "Wybierz pokój, w którym ma być kafelek.": "Vyberte místnost pro dlaždici.",
     "Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.": "„Zapnout“ nemá časovač: voda teče, dokud ji nezastavíte.",
     "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Zóny, programy a dešťový senzor na jedné dlaždici v místnosti. Aura sama najde {list}. Jiné ventily a vypínače přidáte ručně.",
-    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "Kotel spaluje plyn, olej nebo dřevo. Zásobník teplé vody patří k tepelnému čerpadlu."
+    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "Kotel spaluje plyn, olej nebo dřevo. Zásobník teplé vody patří k tepelnému čerpadlu.",
+    "Menu i wygląd": "Menu a vzhled",
+    "Ukryj tę zakładkę": "Skrýt tuto kartu",
+    "Ukryto: {n}. Przywrócisz tutaj: {p}": "Skryto: {n}. Vrátíte ji zde: {p}",
+    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "vypnout, zapnout, schovat, zobrazit, odebrat kartu"
   },
   "demo": {
     "Sufit": "Stropní světlo",

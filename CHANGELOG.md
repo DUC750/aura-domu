@@ -6,6 +6,11 @@
 - **Garden watering for more systems:** besides Rain Bird, Aura now finds Hydrawise, Rachio, RainMachine, OpenSprinkler, B-hyve, Gardena and Irrigation Unlimited. Choose the time, tap a zone, stop everything.
 - **Any other valves and switches:** add them in Settings → Devices → Garden watering. There you also choose the zones, programs, rain sensor, room, names and order. A plain valve has no timer, and the tile says so.
 
+**Changed**
+- **Settings are shorter:** Appearance is now called Menu and appearance. It opens as a short list of topics, and Menu tabs comes first. Heating and Devices are lists too, and the camera settings are in one place. Every setting is still there.
+- **Hide a tab from the tab itself:** open Customise on a tab and tap Hide this tab. Aura tells you where to bring it back.
+- **Settings search:** the name of a tab, for example Media, now shows its switch first.
+
 **Fixed**
 - **Watering in the right room:** the tile is now in the room of the zones. Before, it followed the controller, so a garden with only zones was not shown.
 - **Heat pump without a boiler:** when the thermostat chosen for the boiler is the heat pump itself, Aura shows the pump, not a boiler with a flame. Settings explain the difference.

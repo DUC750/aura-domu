@@ -236,6 +236,13 @@ const SCENARIOS = {
     await reload(page); check(!await inMenu(), 'the tab came back after a reload');
     await fold(page, 'appearance'); await click(page, sel); check(await inMenu(), 'the tab did not come back');
   }],
+  'a tab is hidden from its own page and comes back in Settings': ['&account', 'pogoda', async page => {
+    const inMenu = () => page.evaluate(() => Boolean(window.auraDemo.el.shadowRoot.querySelector('[data-go="weather"][data-slot]:not([hidden])')));
+    await click(page, '#weather [data-act="hero-tools"], #weather [data-act="tab-edit"]'); await click(page, '#weather [data-act="tab-hide-page"]');
+    check(!await inMenu(), 'the tab is still in the menu'); check((await state(page)).page === 'home', 'Home did not open');
+    await page.evaluate(() => window.auraDemo.el.openSettingsAt('appearance', '#menu-tabs')); await page.waitForTimeout(600);
+    await click(page, '[data-act="tab-toggle"][data-tab="weather"]'); check(await inMenu(), 'the tab did not come back');
+  }],
   'the layout editor opens and Cancel closes it': ['&account', '', async page => {
     await click(page, '#home [data-act="tab-edit"]'); check((await state(page)).edit || await btn(page, '[data-act="draft-cancel"]').isVisible(), 'the editor did not open');
     await click(page, '[data-act="draft-cancel"]'); check(!await btn(page, '[data-act="draft-cancel"]').isVisible(), 'the editor did not close');

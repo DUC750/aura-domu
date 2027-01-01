@@ -1652,7 +1652,6 @@
     "Dostępne aktualizacje: {n}": "Διαθέσιμες ενημερώσεις: {n}",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Μόνο για διαχειριστές. Το πάτημα ανοίγει Ρυθμίσεις → Ενημερώσεις.",
     "Aktualizacje": "Ενημερώσεις",
-    "Wygląd": "Εμφάνιση",
     "Zaawansowane": "Για προχωρημένους",
     "Dodaj kafelek": "Προσθήκη πλακιδίου",
     "Ukryte kafelki": "Κρυφά πλακίδια",
@@ -2295,7 +2294,11 @@
     "Wybierz pokój, w którym ma być kafelek.": "Επίλεξε δωμάτιο για το πλακίδιο.",
     "Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.": "Η «Ενεργοποίηση» δεν έχει χρονοδιακόπτη: το νερό τρέχει μέχρι να το σταματήσεις.",
     "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Ζώνες, προγράμματα και αισθητήρας βροχής σε ένα πλακίδιο στο δωμάτιο. Το Aura βρίσκει μόνο του: {list}. Άλλες βαλβίδες και διακόπτες τους προσθέτεις χειροκίνητα.",
-    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "Ο λέβητας καίει αέριο, πετρέλαιο ή ξύλα. Το δοχείο ζεστού νερού ανήκει στην αντλία θερμότητας."
+    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "Ο λέβητας καίει αέριο, πετρέλαιο ή ξύλα. Το δοχείο ζεστού νερού ανήκει στην αντλία θερμότητας.",
+    "Menu i wygląd": "Μενού και εμφάνιση",
+    "Ukryj tę zakładkę": "Απόκρυψη αυτής της καρτέλας",
+    "Ukryto: {n}. Przywrócisz tutaj: {p}": "Κρύφτηκε: {n}. Επαναφορά από εδώ: {p}",
+    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "απενεργοποίηση, ενεργοποίηση, εμφάνιση, αφαίρεση καρτέλας"
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

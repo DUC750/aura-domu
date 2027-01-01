@@ -1653,7 +1653,6 @@
     "Dostępne aktualizacje: {n}": "Actualizări disponibile: {n}",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Doar pentru administratori. Atingerea deschide Setări → Actualizări.",
     "Aktualizacje": "Actualizări",
-    "Wygląd": "Aspect",
     "Zaawansowane": "Avansate",
     "Dodaj kafelek": "Adaugă o placă",
     "Ukryte kafelki": "Plăci ascunse",
@@ -2296,7 +2295,11 @@
     "Wybierz pokój, w którym ma być kafelek.": "Alege camera pentru dală.",
     "Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.": "„Pornește” nu are temporizator: apa curge până o oprești.",
     "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Zone, programe și senzor de ploaie pe o singură dală în cameră. Aura găsește singură {list}. Alte robinete și întrerupătoare se adaugă manual.",
-    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "Un cazan arde gaz, motorină sau lemne. Boilerul de apă caldă ține de pompa de căldură."
+    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "Un cazan arde gaz, motorină sau lemne. Boilerul de apă caldă ține de pompa de căldură.",
+    "Menu i wygląd": "Meniu și aspect",
+    "Ukryj tę zakładkę": "Ascunde această filă",
+    "Ukryto: {n}. Przywrócisz tutaj: {p}": "Ascuns: {n}. Îl readuci de aici: {p}",
+    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "dezactivează, activează, arată, elimină fila"
   },
   "demo": {
     "Sufit": "Plafonieră",

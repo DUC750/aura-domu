@@ -1655,7 +1655,6 @@
     "Dostępne aktualizacje: {n}": "Доступны обновления: {n}",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Только для администраторов. Нажатие открывает Настройки → Обновления.",
     "Aktualizacje": "Обновления",
-    "Wygląd": "Внешний вид",
     "Zaawansowane": "Дополнительно",
     "Dodaj kafelek": "Добавить плитку",
     "Ukryte kafelki": "Скрытые плитки",
@@ -2298,7 +2297,11 @@
     "Wybierz pokój, w którym ma być kafelek.": "Выберите комнату для плитки.",
     "Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.": "У кнопки «Включить» нет таймера: вода течёт, пока вы её не остановите.",
     "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Зоны, программы и датчик дождя на одной плитке в комнате. Aura сама находит {list}. Другие клапаны и выключатели добавляются вручную.",
-    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "Котёл сжигает газ, дизельное топливо или дрова. Бак горячей воды относится к тепловому насосу."
+    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "Котёл сжигает газ, дизельное топливо или дрова. Бак горячей воды относится к тепловому насосу.",
+    "Menu i wygląd": "Меню и внешний вид",
+    "Ukryj tę zakładkę": "Скрыть эту вкладку",
+    "Ukryto: {n}. Przywrócisz tutaj: {p}": "Скрыто: {n}. Вернуть можно здесь: {p}",
+    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "выключить, включить, спрятать, показать, убрать вкладку"
   },
   "demo": {
     "Sufit": "Потолочный свет",

@@ -1617,7 +1617,6 @@
     "Dostępne aktualizacje: {n}": "Uppdateringar tillgängliga: {n}",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Endast för administratörer. Ett tryck öppnar Inställningar → Uppdateringar.",
     "Aktualizacje": "Uppdateringar",
-    "Wygląd": "Utseende",
     "Zaawansowane": "Avancerat",
     "Dodaj kafelek": "Lägg till ruta",
     "Ukryte kafelki": "Dolda rutor",
@@ -2260,7 +2259,11 @@
     "Wybierz pokój, w którym ma być kafelek.": "Välj rum för rutan.",
     "Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.": "”Slå på” har ingen timer: vattnet rinner tills du stoppar det.",
     "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Zoner, program och regnsensor på en ruta i rummet. Aura hittar själv {list}. Andra ventiler och brytare lägger du till för hand.",
-    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "En panna eldar gas, olja eller ved. Varmvattenberedaren hör till värmepumpen."
+    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "En panna eldar gas, olja eller ved. Varmvattenberedaren hör till värmepumpen.",
+    "Menu i wygląd": "Meny och utseende",
+    "Ukryj tę zakładkę": "Dölj den här fliken",
+    "Ukryto: {n}. Przywrócisz tutaj: {p}": "Dold: {n}. Ta tillbaka den här: {p}",
+    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "stäng av, slå på, inaktivera, visa, ta bort flik"
   },
   "countries": {
     "Australia": "Australien",

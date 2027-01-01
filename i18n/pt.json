@@ -1652,7 +1652,6 @@
     "Dostępne aktualizacje: {n}": "Atualizações disponíveis: {n}",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Só para administradores. Tocar abre Definições → Atualizações.",
     "Aktualizacje": "Atualizações",
-    "Wygląd": "Aspeto",
     "Zaawansowane": "Avançadas",
     "Dodaj kafelek": "Adicionar mosaico",
     "Ukryte kafelki": "Mosaicos ocultos",
@@ -2295,7 +2294,11 @@
     "Wybierz pokój, w którym ma być kafelek.": "Escolha a divisão para o mosaico.",
     "Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.": "“Ligar” não tem temporizador: a água corre até a parar.",
     "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Zonas, programas e sensor de chuva num só mosaico na divisão. O Aura encontra sozinho {list}. Outras válvulas e interruptores adicionam-se à mão.",
-    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "Uma caldeira queima gás, gasóleo ou lenha. O depósito de água quente pertence à bomba de calor."
+    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "Uma caldeira queima gás, gasóleo ou lenha. O depósito de água quente pertence à bomba de calor.",
+    "Menu i wygląd": "Menu e aspeto",
+    "Ukryj tę zakładkę": "Ocultar este separador",
+    "Ukryto: {n}. Przywrócisz tutaj: {p}": "Oculto: {n}. Reponha-o aqui: {p}",
+    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "desativar, ativar, mostrar, remover separador"
   },
   "demo": {
     "Sufit": "Luz do teto",

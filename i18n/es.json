@@ -1693,7 +1693,6 @@
     "od {n} godz.": "durante {n} h",
     "Usuń komunikat: {n}": "Descartar notificación: {n}",
     "Nie udało się usunąć komunikatu.": "No se pudo descartar la notificación.",
-    "Wygląd": "Apariencia",
     "Zaawansowane": "Avanzado",
     "Dodaj kafelek": "Añadir tarjeta",
     "Ukryte kafelki": "Tarjetas ocultas",
@@ -2295,7 +2294,11 @@
     "Wybierz pokój, w którym ma być kafelek.": "Elige la habitación para la tarjeta.",
     "Przycisk „Włącz” nie ma czasu: woda leci, dopóki jej nie zatrzymasz.": "«Encender» no tiene temporizador: el agua corre hasta que la detengas.",
     "Sekcje, programy i czujnik deszczu na jednym kafelku w pokoju. Aura sama znajduje {list}. Inne zawory i przełączniki dodasz ręcznie.": "Zonas, programas y sensor de lluvia en una sola tarjeta de la habitación. Aura encuentra sola {list}. Las demás válvulas e interruptores se añaden a mano.",
-    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "Una caldera quema gas, gasóleo o leña. El depósito de agua caliente pertenece a la bomba de calor."
+    "Kocioł to piec na gaz, olej albo drewno. Zbiornik ciepłej wody należy do pompy.": "Una caldera quema gas, gasóleo o leña. El depósito de agua caliente pertenece a la bomba de calor.",
+    "Menu i wygląd": "Menú y apariencia",
+    "Ukryj tę zakładkę": "Ocultar esta pestaña",
+    "Ukryto: {n}. Przywrócisz tutaj: {p}": "Oculta: {n}. Recupérala aquí: {p}",
+    "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "desactivar, activar, mostrar, quitar pestaña"
   },
   "demo": {
     "Sufit": "Luz del techo",
