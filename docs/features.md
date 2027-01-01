@@ -19,6 +19,8 @@ Room tiles with temperature and light count (the bulb switches the whole room). 
 
 **Hot water.** A tank from Home Assistant (`water_heater`) shows up in its room, under **Devices**: the temperature, the target with − and +, and the modes the device offers. You can also put it on any tab with **Add tile**.
 
+**Garden watering.** A Rain Bird controller from Home Assistant shows up in its room as one tile: what is running and since when, the rain sensor and the next start. Choose the time with − and +, then tap a zone. Programs have their own buttons, and **Stop watering** stops everything. **Pause watering** holds it for up to 14 days. Under **Names** you can call a zone Lawn instead of Zone 1. The controller does not send the remaining time, so the tile does not show it. You can also put it on any tab with **Add tile** (choose the controller's calendar or rain sensor).
+
 | Rooms | Room | Room on a phone |
 |---|---|---|
 | ![](screenshots/rooms.webp) | ![](screenshots/room.webp) | ![](screenshots/mobile-room.webp) |
@@ -61,7 +63,7 @@ A **Tasks** card on Home for your Home Assistant to-do lists (Local To-do, Googl
 
 ## Calendar
 
-Upcoming events from your Home Assistant calendars (Google, CalDAV, local…) for the next 14 days, grouped by day: all-day and multi-day events, time and place, a colour per calendar and a *now* marker. Today's next event also appears on the Home screen. For a list of the next events on Home, turn on **Calendar** under **Settings → Home screen cards** (or add `calendar` to the YAML `overview` list); it uses the same calendars as the tab (**Settings → Home and household → Choose calendars**). Every `calendar.*` entity is used automatically (except the bin schedule) — or pick them with `calendar`.
+Upcoming events from your Home Assistant calendars (Google, CalDAV, local…) for the next 14 days, grouped by day: all-day and multi-day events, time and place, a colour per calendar and a *now* marker. Today's next event also appears on the Home screen. **Coming days below the month** in the calendar settings adds a list of events for the next 3, 7 or 14 days under the month view, each with the number of days left. For a list of the next events on Home, turn on **Calendar** under **Settings → Home screen cards** (or add `calendar` to the YAML `overview` list); it uses the same calendars as the tab (**Settings → Home and household → Choose calendars**). Every `calendar.*` entity is used automatically (except the bin schedule) — or pick them with `calendar`.
 
 **Kids and stars (beta).** An optional third view with today's tasks, stars and rewards for each child. Install the free [TaskMate](https://github.com/tempus2016/taskmate) integration from HACS and add kids, tasks and rewards there, then turn the view on in **Settings → Calendars → Kids and stars**. A child taps **Done**, a parent taps **Approve**. Sign a shared tablet in to a regular account, because administrators can approve.
 
@@ -69,7 +71,7 @@ Upcoming events from your Home Assistant calendars (Google, CalDAV, local…) fo
 
 **Security actions.** Open **Security → Customise → Add action** to select a Home Assistant `input_button` or `button`. If Security is unavailable, start with **Settings → Devices → Security**. In Customise, use **Edit** to set a display name, choose an icon, or require a second press. Use the tile arrows to reorder actions. **Start** sends a single press request to Home Assistant. The tile does not report the resulting device state.
 
-**Energy** — power now, electricity, gas and water, price, per-device usage, and an energy flow diagram with solar generation, grid, battery and EV when the relevant data is available. **Security** — alarm mode, windows, leaks, CO, motion, cameras and sensor batteries (low ones in red). **Bins** — collections from [Waste Collection Schedule](https://github.com/mampfes/hacs_waste_collection_schedule) with drawn bins in their colours, what goes out next and when.
+**Energy** — power now, electricity, gas and water, price, per-device usage, and an energy flow diagram with solar generation, grid, battery and EV when the relevant data is available. The **Self-sufficiency today** tile shows how much of today's electricity did not come from the grid. **Security** — alarm mode, windows, leaks, CO, motion, cameras and sensor batteries (low ones in red). **Bins** — collections from [Waste Collection Schedule](https://github.com/mampfes/hacs_waste_collection_schedule) with drawn bins in their colours, what goes out next and when.
 
 **How Aura works out the Energy tab.** Live power comes from the power sensors of the Home Assistant Energy dashboard. Sensors you choose in **Settings → Energy sensors** come first.
 - **Home = grid + solar + battery**, unless you choose your own home usage sensor. If one of these readings is missing, Aura shows “—” instead of guessing.

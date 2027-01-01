@@ -19,6 +19,8 @@ Kafelki pokoi z temperaturą i liczbą świateł (żarówka zapala lub gasi cał
 
 **Ciepła woda.** Zbiornik z Home Assistanta (`water_heater`) pojawia się w swoim pokoju, w sekcji **Urządzenia**: temperatura, cel z przyciskami − i + oraz tryby pracy, które podaje urządzenie. Możesz go też dodać na dowolnej zakładce przez **Dodaj kafelek**.
 
+**Podlewanie ogrodu.** Sterownik Rain Bird z Home Assistanta pojawia się w swoim pokoju jako jeden kafelek: co podlewa i od kiedy, czujnik deszczu i następne podlewanie. Ustaw czas przyciskami − i +, a potem stuknij sekcję. Programy mają własne przyciski, a **Zatrzymaj podlewanie** zatrzymuje wszystko. **Wstrzymaj podlewanie** robi przerwę do 14 dni. W **Nazwy** nazwiesz sekcję np. Trawnik zamiast Sekcja 1. Sterownik nie podaje pozostałego czasu, więc kafelek go nie pokazuje. Możesz go też dodać na dowolnej zakładce przez **Dodaj kafelek** (wybierz kalendarz albo czujnik deszczu sterownika).
+
 | Pokoje | Pokój | Pokój na telefonie |
 |---|---|---|
 | ![](../screenshots/pl/rooms.webp) | ![](../screenshots/pl/room.webp) | ![](../screenshots/pl/mobile-room.webp) |
@@ -62,6 +64,8 @@ Rysowana, animowana scena: słońce, księżyc z gwiazdami, chmury, deszcz, śni
 Karta **Zadania** na ekranie Dom dla list zadań z Home Assistanta (Lokalna lista zadań, Google Tasks, Todoist, CalDAV…). Pokazuje tylko wybrane listy: otwórz **Ustawienia → Karty na Domu** i stuknij **Wybierz listy** przy *Zadaniach* (albo **Ustawienia → Dom i domownicy → Listy zadań**). Bez wybranej listy karta się nie pokazuje. Karta liczy otwarte zadania i podaje, ile jest po terminie i na dziś. Stuknięcie otwiera listę: dopisywanie, odhaczanie i czyszczenie zrobionych. Zadania z terminem są na górze, posortowane po dacie, z dopiskiem *Dziś*, *Jutro* albo datą, a te po terminie na czerwono. Listy zakupów mają nadal własną kartę **Zakupy**.
 
 ## Kalendarz
+
+**Nadchodzące dni pod miesiącem** w ustawieniach kalendarza dodają pod widokiem miesiąca listę wydarzeń z 3, 7 albo 14 dni, z liczbą dni do każdego.
 
 Najbliższe wydarzenia z kalendarzy Home Assistanta (Google, CalDAV, lokalny…) na 14 dni, pogrupowane po dniach: wydarzenia całodniowe i kilkudniowe, godzina i miejsce, kolor każdego kalendarza i znacznik *teraz*. Najbliższe dzisiejsze wydarzenie widać też na ekranie Dom. Listę najbliższych wydarzeń na Domu włączysz w **Ustawienia → Karty na Domu → Kalendarz** (albo dodając `calendar` do listy `overview` w YAML); karta bierze te same kalendarze co zakładka (**Ustawienia → Dom i domownicy → Wybierz kalendarze**). Karta sama bierze wszystkie encje `calendar.*` (oprócz harmonogramu koszy) — albo wybierz je w `calendar`.
 

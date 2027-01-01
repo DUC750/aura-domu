@@ -407,6 +407,21 @@ const notice = {
   message: lang === 'en' ? 'We found a Zigbee **window sensor**. [Set it up](/config/integrations).'
     : `${L('Wykryto czujnik okna Zigbee.', 'Zigbee window sensor detected.')} [${L('Skonfiguruj', 'Set it up')}](/config/integrations).`,
 };
+// ?watering: a garden with a watering controller (six zones, two programs). Invented data.
+if (q.has('watering')) {
+  const P = 'rainbird', W = 'ogrod_podlewanie', reg = (id, device, state, name, attrs = {}) => { put(id, state, {friendly_name: name, ...attrs}); serverReg.entities[id] = {entity_id: id, device_id: device, platform: P, area_id: null, hidden: false}; };
+  serverReg.devices.ogrod = {id: 'ogrod', name: 'Rain Bird Controller', name_by_user: null, area_id: null, via_device_id: null};
+  const names = [L('Trawnik', 'Lawn'), L('Żywopłot', 'Hedge'), L('Kropelka', 'Drip line')];
+  for (let n = 1; n <= 6; n++) {
+    serverReg.devices[`ogrod_${n}`] = {id: `ogrod_${n}`, name: `Rain Bird Sprinkler ${n}`, name_by_user: null, area_id: null, via_device_id: 'ogrod'};
+    reg(`switch.${W}_${n}`, `ogrod_${n}`, q.get('watering') === String(n) ? 'on' : 'off', names[n - 1] || `Rain Bird Sprinkler ${n}`, {zone: n});
+  }
+  for (const k of ['a', 'b']) reg(`button.${W}_run_pgm_${k}`, 'ogrod', 'unknown', `Run PGM ${k.toUpperCase()}`);
+  reg(`binary_sensor.${W}_deszcz`, 'ogrod', 'off', L('Czujnik deszczu', 'Rain sensor'));
+  reg(`number.${W}_rain_delay`, 'ogrod', '0', 'Rain delay', {min: 0, max: 14, step: 1, unit_of_measurement: 'd'});
+  reg(`calendar.${W}`, 'ogrod', 'off', 'Rain Bird Controller', {message: 'PGM A', start_time: `${dayD(1)} 05:30:00`});
+  config.rooms.push({id: 'ogrod', floor: L('Parter', 'Ground floor'), name: L('Ogród', 'Garden'), devices: [{type: 'irrigation', name: L('Podlewanie', 'Watering'), entity: `number.${W}_rain_delay`}]});
+}
 return {S: {...S, ...window.serverDemo}, config, hourly, daily, cal, notice, garden: L('Ogród i taras', 'Garden and patio')};
 }
 
@@ -515,6 +530,7 @@ if (q.has('server')) {
 }
 const roast = t => Math.round((71.4 - 52 * (1 - Math.exp(-(Date.now() - t) / 72e5)) + .4 * Math.sin(t / 7e5)) * 10) / 10;
 hass = {states: {}, entities: serverReg.entities, devices: serverReg.devices, areas: {}, user: {name: 'Ania', is_admin: true}, connected: true,
+  ...(q.has('watering') && {services: {rainbird: {start_irrigation: {}}}}),
   config: {time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone, unit_system: {temperature: '°C'}, version: 'demo'},
   callWS: async msg => {
     if (account && msg.type === 'frontend/get_user_data') return {value: account.get()};
@@ -548,8 +564,12 @@ hass = {states: {}, entities: serverReg.entities, devices: serverReg.devices, ar
     if (domain === 'taskmate') return kidsDemo(service, data);
     if (domain === 'calendar' && service === 'create_event') return addEvent(data);
     const c = {};
+    // the watering controller runs one zone at a time and stops all of them at once
+    if (ids(data.entity_id).some(id => id.startsWith('switch.ogrod_podlewanie_'))) for (const id of Object.keys(hass.states)) if (id.startsWith('switch.ogrod_podlewanie_')) c[id] = {state: 'off', last_changed: iso(Date.now())};
     for (const id of ids(data.entity_id)) {
       const cur = hass.states[id]; if (!cur || domain === 'script') continue;
+      if (service === 'start_irrigation') c[id] = {state: 'on', last_changed: iso(Date.now())};
+      if (service === 'set_value') c[id] = {state: String(data.value)};
       if (service === 'turn_on') c[id] = {state: 'on', attributes: data.brightness_pct ? {brightness: Math.round(data.brightness_pct * 2.55)} : {}};
       if (service === 'turn_off') c[id] = {state: 'off'};
       if (service === 'toggle') c[id] = {state: cur.state === 'on' ? 'off' : 'on'};

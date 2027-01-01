@@ -188,6 +188,13 @@ const SCENARIOS = {
     await click(page, sel); check(await on() !== before, 'the light did not change');
     await click(page, sel); check(await on() === before, 'the light did not change back');
   }],
+  'a garden zone runs for the chosen time and stops': ['&watering', 'pokoje/ogrod', async page => {
+    const on = () => page.evaluate(() => Object.values(window.auraDemo.el._hass.states).filter(s => s.entity_id.startsWith('switch.ogrod_podlewanie_') && s.state === 'on').map(s => s.entity_id.slice(-1)).join());
+    await click(page, '.watering [data-act="watering-min"][data-step="1"]');
+    await click(page, '.water-zone[data-id$="_2"]'); check(await on() === '2', 'the zone did not start');
+    await click(page, '.watering [data-act="watering-stop"]'); check(await on() === '', 'the watering did not stop');
+    await click(page, '.watering [data-act="edit"]'); check((await state(page)).dialogs === 1, 'the names did not open');
+  }],
   'a room opens from Home and goes back': ['', '', async page => {
     await click(page, '#home .room-hit[data-room="salon"]');
     check((await state(page)).hash === '#pokoje/salon', 'the room did not open');

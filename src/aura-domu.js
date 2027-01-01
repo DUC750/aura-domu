@@ -428,6 +428,13 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .dial{position:relative;width:138px;aspect-ratio:118/100;height:auto;margin:-4px 0;flex:0 1 auto;min-width:0}
 .cost-reset{margin-top:12px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--muted) 14%,transparent)}.cost-since{color:var(--accent)!important}
 .cost-stat{display:grid;gap:6px;margin:6px 0}.cost-stat > span{font-size:13px;color:var(--muted)}.cost-stat .preset{padding:6px 10px;font-size:12px;min-height:34px}
+.water-zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,128px),1fr));gap:8px;position:relative;z-index:1}
+.water-zone{display:flex;align-items:center;gap:9px;min-height:52px;min-width:0;padding:8px 12px;border-radius:17px;border:1px solid var(--edge);background:var(--convex);box-shadow:var(--raised-xs);color:var(--ink);text-align:start}
+.water-zone svg{width:18px;height:18px;flex:none;color:var(--muted)}.water-zone span{display:grid;min-width:0}.water-zone b{font-weight:500;overflow-wrap:anywhere}.water-zone small{color:var(--muted)}
+.water-zone:active,.water-zone[aria-pressed=true]{background:var(--concave);box-shadow:var(--sunken-sm)}.water-zone[aria-pressed=true],.water-zone[aria-pressed=true] svg{color:var(--accent)}.water-zone:disabled{opacity:.55}
+.water-zone[data-armed]{box-shadow:var(--sunken-sm),0 0 0 2px var(--hot)}
+.water-step{display:flex;align-items:center;gap:10px;position:relative;z-index:1}.water-step>span{flex:1;min-width:0;color:var(--muted)}.water-step b{min-width:62px;text-align:center;font-weight:500}.water-step .round{width:40px;height:40px;flex:none}
+.tile.watering{min-height:0}.tile.watering .card-body{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:12px;max-width:none}.tile.watering .card-body>*{max-width:none}
 .hvac-modes{margin-top:10px;gap:6px}.hvac-modes .preset{padding:6px 10px;font-size:12px;min-height:34px}.hvac-modes .preset:disabled[aria-pressed=true]{opacity:1}
 .dial svg{width:100%;height:100%;overflow:visible}
 .dial .trk{stroke:color-mix(in srgb,var(--muted) 24%,transparent)}
@@ -709,7 +716,9 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .media-chip[data-playing=true] svg{color:var(--accent)}
 .media-now{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-width:0}
 .media-now .media-open{display:flex;align-items:center;gap:8px;min-height:44px;min-width:0;text-align:start}
-.media-now svg,.media-now img{width:26px;height:26px;flex:none;border-radius:6px;object-fit:cover}
+.media-what{display:grid;min-width:0;line-height:1.25}.media-what b,.media-what small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}.media-now .media-what{white-space:normal}.media-what b{font-size:14px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}.media-what small{color:var(--muted);font-size:12px;font-weight:400}
+.media-now .media-chip{min-width:44px;min-height:44px;justify-content:center}.media-now .media-chip-state svg{width:18px;height:18px}
+.media-now .media-open svg,.media-now .media-open img{width:40px;height:40px;flex:none;border-radius:6px;object-fit:cover}
 .media-now .media-open span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mp-backart{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(30px);opacity:.18;z-index:-1;pointer-events:none}
 
@@ -2764,6 +2773,7 @@ const EN = {
   'Ukryj: {n}':'Hide: {n}',
   'Piętro':'Floor',
   'Pokoje i piętra':'Rooms and floors','Pokaż obecność w pokojach':'Show room presence','Pokaż sceny na stronach pokoi':'Show scenes on room pages','Ruch kamery':'Move the camera','Pozycja startowa':'Home position','Przybliż':'Zoom in','Oddal':'Zoom out','Tylko obecność':'Presence only',
+  'Podlewanie':'Watering','Sekcja {n}':'Zone {n}','Program {n}':'Program {n}','Nie podlewa':'Not watering','Czujnik deszczu':'Rain sensor','Pada':'Raining','Sucho':'Dry','Następne podlewanie':'Next watering','Czas podlewania':'Watering time','Krócej':'Shorter','Dłużej':'Longer','Wstrzymaj podlewanie':'Pause watering','Zatrzymaj podlewanie':'Stop watering','Podlewa od {t}':'Watering since {t}','Sekcje':'Zones','Programy':'Programs','Nazwy':'Names','Sekcje i programy':'Zones and programs','Stuknij, aby zmienić nazwę albo ukryć, np. Trawnik zamiast Sekcja 1.':'Tap to rename or hide, for example Lawn instead of Zone 1.','Sterownik podlewania nie przyjął polecenia.':'The watering controller rejected the command.','Samowystarczalność dziś':'Self-sufficiency today','Z własnych źródeł':'From own sources','Nadchodzące dni':'Coming days','Nadchodzące dni pod miesiącem':'Coming days below the month','Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.':'A list of events in the coming days below the month view, for example a week ahead.',
   'Wskaźnik na kafelku pokoju':'Room tile indicator','Co widać na kafelku':'Shown on the tile','Dostosuj kafelek':'Customise tile','Przyciski i wybór programu':'Buttons and programme choice','Stuknij, aby ukryć albo pokazać. Pełna lista zostaje w „Szczegóły”.':'Tap to hide or show. The full list stays under “Details”.','Podgrzewacz wody nie przyjął zmiany.':'The water heater rejected the change.','W tej grupie':'In this group','Przyciski wszystkich rolet':'Buttons for all blinds',
   'Grupy rolet':'Blind groups','Utwórz grupę rolet':'Create a blind group','Edytuj grupę rolet':'Edit the blind group','Rolety w grupie':'Blinds in the group','Pokaż kafelek grupy':'Show the group tile','To zwykła grupa w Home Assistant. Działa też w automatyzacjach i głosem.':'This is a normal Home Assistant group. It also works in automations and by voice.','Wpisz nazwę.':'Enter a name.','Wybierz co najmniej 2 rolety.':'Choose at least 2 blinds.','Tę grupę zmienisz tylko w Home Assistant.':'You can change this group only in Home Assistant.',
   'Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.':'Set the room order and hide rooms or whole floors you don’t need. Saved to your HA account.',
@@ -3180,6 +3190,33 @@ const fanDeviceType = row => /purif|oczysz|air|powietrz|core/.test(fold(`${row.n
 const isFanName = row => /(^|[\s_.])fan|wentyl/.test(fold(`${row.name} ${oid(row)}`));
 // #385: rekuperator (HRV / ERV / MVHR) — jedno urządzenie HA z wentylatorem, czterema temperaturami powietrza i przepływami.
 // Karta jest ogólna (ThesslaGreen AirPack, Zehnder ComfoAir, Brink, Komfovent…): bierze tylko to, co urządzenie ma.
+// garden watering: controllers whose zones can run for a chosen time. Rain Bird: every zone is a switch on its own device
+// below the controller; the programs, the rain sensor and the rain delay sit on the controller
+const WATERING = {rainbird:{service:'start_irrigation',field:'duration'}};
+const WATER_MINUTES = [1,2,3,5,10,15,20,30,45,60,90,120];
+function findWatering(byId,registry,devices) {
+  const groups = new Map(), out = new Map();
+  for (const row of byId.values()) {
+    const e = registry[row.id];
+    if (!e || !Object.hasOwn(WATERING,e.platform) || e.hidden || e.hidden_by || e.disabled_by) continue;
+    const key = devices[e.device_id]?.via_device_id || e.device_id || e.config_entry_id || e.platform;
+    if (!groups.has(key)) groups.set(key,{platform:e.platform,rows:[]});
+    groups.get(key).rows.push(row);
+  }
+  for (const [key,{platform,rows}] of groups) {
+    const tk = r => String(registry[r.id].translation_key || ''), of = d => rows.filter(r=>r.domain === d);
+    const order = (a,b)=>(Number(a.attrs.zone) || 0) - (Number(b.attrs.zone) || 0) || collator.compare(a.id,b.id);
+    const zones = of('switch').sort(order), first = list => list[0]?.id || '';
+    if (!zones.length) continue;
+    const delay = first(of('number')), rain = first(of('binary_sensor')), calendar = first(of('calendar'));
+    const programs = of('button').filter(r=>tk(r) ? tk(r) === 'run_program' : /_run_/.test(r.id)).sort(order);
+    const next = of('sensor').filter(r=>tk(r) === 'program_next_run' || r.attrs.device_class === 'timestamp');
+    const entity = delay || rain || calendar || zones[0].id, d = devices[key];
+    out.set(entity,{type:'irrigation',entity,platform,zones:zones.map(r=>r.id),programs:programs.map(r=>r.id),next:next.map(r=>r.id),rain,delay,calendar,
+      name:d?.name_by_user || '',rows:rows.map(r=>r.id)});
+  }
+  return out;
+}
 const HRV_NAME = /rekuperat|recuperat|rekuperac|(^|[\s_.-])(hrv|erv|mvhr|vmc)([\s_.-]|$)|airpack|comfo[\s_.-]?air|comfoconnect|heat[\s_.-]?recovery|energy[\s_.-]?recovery|lueftungsanlage|luftungsanlage|wohnraumluftung|komfortluftung|double[\s_.-]?flux|wtw[\s_.-]?unit|warmteterugwin|ventilation[\s_.-]?unit|centrala[\s_.-]?wentyl/;
 const HRV_AIR = {
   outdoor:/outdoor|outside|czerpni|(^|[\s_.-])(oda|out)([\s_.-]|$)|zewn|aussen|ausen|exterieur|exterior|esterna|buiten|fresh|intake|aussenluft|venkovni/,
@@ -3874,6 +3911,7 @@ const PREF_CLEAN = {
     : id === 'home_chips' ? (isObj(v) && ['order','hide'].every(k=>v[k] == null || Array.isArray(v[k]) && v[k].length <= 40) ? {order:homeChipKeys(v.order),hide:homeChipKeys(v.hide)} : undefined)
     : id === 'quick_icons' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,g])=>ENTITY_REF.test(k) && QUICK_ICONS.some(([x])=>x === g)) ? v : undefined)
     : id === 'cal_hide' ? (typeof v === 'string' && v.length <= 200 ? v : undefined)
+    : id === 'cal_ahead' ? ([3,7,14].includes(v) ? v : undefined)
     : id === 'cal_add' ? (typeof v === 'string' && /^calendar\.[a-z0-9_]+$/.test(v) ? v : undefined)
     : id === 'kids_hide' ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && x && x.length <= 64) ? [...new Set(v)] : undefined)
     : ['kids_on','setup_help','bins_in_events','bins_on_top','home_weather','room_presence','room_presence_motion','room_scenes'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
@@ -4468,6 +4506,11 @@ const BIN_BAG = /\bsack|säcke|saecke|\bbags?\b|\bworek|\bworki|\bsacs?\b|\bzak(
 const BIN_COLOUR_WORDS = [[/\b(?:schwarz|zwart|noire?s?|nero|nera)/i,'#26272b'],[/\b(?:braun|bruin|brune?s?|marrone)/i,'#8b5a2b'],[/\b(?:grün|gruen|groen|verte?s?|verde)/i,'#2f8a45'],[/\b(?:blau|blauw|bleue?s?|blu)\b|\bblaue/i,'#2f6fd0'],[/\b(?:grau|graue|grijs|grise?s?|grigio|grigia)/i,'#8a8a8a'],[/\b(?:rot|rote|roter|rood|rouge|rosso|rossa)\b/i,'#c0392b'],[/\b(?:orange|oranje|arancion)/i,'#e07b1b'],[/\b(?:lila|violett|paars|violet)/i,'#7a4fb0']];
 // own colours and icons per waste type (Settings or YAML bins.kinds)
 const BIN_COLOURS = [['black','#26272b','czarny'],['grey','#8a8a8a','szary'],['brown','#8b5a2b','brązowy'],['green','#2f8a45','zielony'],['olive','#6d7d2a','oliwkowy'],['teal','#2a8a86','turkusowy'],['blue','#2f6fd0','niebieski'],['yellow','#e0b21b','żółty'],['orange','#e07b1b','pomarańczowy'],['red','#c0392b','czerwony'],['purple','#7a4fb0','fioletowy']];
+// how far ahead collections are read: in winter bio or garden waste can be months away
+const BIN_DAYS = 200;
+// two waste types may share a colour word ("Bio green", "Glass green"): they are one bin only when the type does not differ
+const binType = b => BIN_BY_NAME.find(([re])=>re.test(b.src || ''))?.[1] || '';
+const binSlot = (map,b) => { const own = `${b.key}|${binType(b)}`, same = Object.keys(map).find(k=>map[k].key === b.key && (!binType(map[k]) || !binType(b) || binType(map[k]) === binType(b))); return same || (Object.hasOwn(map,b.key) ? own : b.key); };
 const BIN_ICONS = [['bin','Kosz'],['bag','Worek'],['leaf','Liść'],['paper','Kartka'],['bottle','Butelka'],['tree','Choinka'],['sofa','Meble'],['plug','Elektronika'],['warn','Ostrzeżenie']];
 const binColour = v => { const t = String(v ?? '').trim(); if (/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(t)) return t; const c = BIN_COLOURS.find(([k])=>k === t.toLowerCase()); return c ? c[1] : ''; };
 const binIcon = v => { const t = String(v ?? '').trim(); return BIN_ICONS.some(([k])=>k === t) || /^mdi:[a-z0-9-]{1,60}$/.test(t) ? t : ''; };
@@ -7355,6 +7398,7 @@ class AuraDomu extends HTMLElement {
     const sub = !hideArea && row.roomName && row.roomName !== T('Bez pokoju') ? this.displayText(row.roomName) : '';
     if (row.domain === 'climate') return this.climateCard({entity:id});
     if (row.domain === 'water_heater') return this.waterCard({entity:id});
+    { const w = this.wateringOf(id); if (w && !w.zones.includes(id) && !w.programs.includes(id)) return this.wateringCard({entity:w.entity}); }
     if (row.domain === 'cover' && this.coverKindOf(row) === 'shade') return this.blindTile({entity:id},sub);
     const glyph = this.prefs().entities[id]?.icon || glyphFor[row.domain] || 'device';
     const isOn = row.state === 'on' || row.state === 'playing' || ['heating','cooling'].includes(row.attrs.hvac_action);
@@ -8499,6 +8543,8 @@ class AuraDomu extends HTMLElement {
     // #385: rekuperatory — encje urządzenia nie trafiają osobno do pokoju (wentylator, termostat, czujniki), tylko jako jedna karta
     this.hrvAuto = findHrvDevices(rows,registry,devices);
     this.hrvDevs = hrvWithChoices(this.hrvAuto,this.uiPrefs().ventilation,byId);
+    this.waterDevs = findWatering(byId,registry,this._hass?.devices || {});
+    for (const [id,spec] of this.waterDevs) for (const x of spec.rows) { const w = byId.get(x); if (w) w.watering = id; }
     for (const [dev,spec] of this.hrvDevs) for (const id of spec.rows) { const r = byId.get(id); if (r && (!r.hrv || spec.manual)) r.hrv = dev; }
     const cycles = new Set(rows.filter(r=>['sensor','select','button'].includes(r.domain) && APPLIANCE_DATA.test(r.id.split('.')[1])).map(r=>registry[r.id]?.device_id).filter(Boolean));
     for (const r of rows) if (r.domain === 'binary_sensor' && ['door','window','opening'].includes(r.attrs.device_class)) {
@@ -9219,7 +9265,7 @@ class AuraDomu extends HTMLElement {
       const pictures = mediaPics(row);
       const artwork = pictures.length ? mediaArt(pictures,'',MEDIA_GLYPH[m.type]) : icon(MEDIA_GLYPH[m.type]);
       return `<span class="state-chip media-now"><button class="media-open" data-act="media-open" data-id="${escapeHTML(id)}" ${cmd ? '' : 'data-ring="media" '}aria-haspopup="dialog">
-        ${artwork}<span>${escapeHTML(title)}</span></button>${cmd ? chip : ''}</span>`;
+        ${artwork}<span class="media-what"><b>${escapeHTML(title)}</b>${row.attrs.media_artist && row.attrs.media_artist !== title ? `<small>${escapeHTML(row.attrs.media_artist)}</small>` : ''}</span></button>${cmd ? chip : ''}</span>`;
     }).join('');
   }
   mediaCard(m,pins,{editing = this.tabEdit === 'media',manage = true} = {}) {
@@ -10763,14 +10809,14 @@ class AuraDomu extends HTMLElement {
     if (!row) { dlg.close(); return; }
     const own = this.layoutPrefs('entities')[row.id] || {};
     const shared = ed.tab && this.sharedArea('customTabs');
-    const name = `<p class="note-line">${T('Nazwa w Aura domu')}</p><input class="ed-input ed-name" data-id="${escapeHTML(row.id)}" value="${escapeHTML(shared ? this.tilePresentation(row.id)?.name || '' : own.name || '')}" placeholder="${escapeHTML(row.name)}" maxlength="60" aria-label="${escapeHTML(T('Nazwa w Aura domu'))}">`;
+    const name = `<p class="note-line">${T('Nazwa w Aura domu')}</p><input class="ed-input ed-name" data-id="${escapeHTML(row.id)}" value="${escapeHTML(shared ? this.tilePresentation(row.id)?.name || '' : own.name || '')}" placeholder="${escapeHTML(this.wateringOf(row.id)?.entity === row.id ? T('Podlewanie') : row.name)}" maxlength="60" aria-label="${escapeHTML(T('Nazwa w Aura domu'))}">`;
     if (ed.tab) {
       if (!shared || !this.canEditOwnTabs() || !shared[ed.tab]?.tiles?.add?.includes(row.id)) { dlg.close(); return; }
       this.setHTML('.aura-dialog',`<h2>${escapeHTML(this.ownTileLabel(ed.tab,row.id,row))}</h2>${name}
         ${this.chipEditor(row.id,this.tilePresentation(row.id)?.chips)}${foot('')}`);
       return;
     }
-    const cover = row.domain === 'cover', toggle = toggleDomains.has(row.domain);
+    const cover = row.domain === 'cover', toggle = toggleDomains.has(row.domain) && !row.watering;
     const now = cover ? this.coverKindOf(row) : toggle ? row.kind || (row.hrv && row.domain === 'fan' ? 'ventilation' : this.isLight(row) ? 'light' : row.domain === 'switch' && isSocketName(row,this._hass?.devices?.[this._hass?.entities?.[row.id]?.device_id]) ? 'socket' : 'other') : row.vehicle ? 'vehicle' : '';
     const kinds = cover ? ['shade','awning','window','gate','door','damper','other'] : toggle ? (row.domain === 'switch' ? ['light','fan','socket','other'] : row.domain === 'fan' ? ['light','fan','ventilation','other'] : ['light','fan','other']) : [];
     const rooms = this.getModel().roomsCfg;
@@ -10778,12 +10824,13 @@ class AuraDomu extends HTMLElement {
     const changed = this.sharedArea('entities') ? Object.hasOwn(this.sharedArea('entities'),row.id) : isObj(this.prefs().entities[row.id]) || Boolean(stream);
     const needs = this.placeNeeds(row);
     const hint = text => `<p class="ed-need" role="status">${escapeHTML(T(text))}</p>`;
-    this.setHTML('.aura-dialog',`<h2>${escapeHTML(this.labelFor(row))}</h2><p class="ed-sub">${escapeHTML(row.id)}${now ? ` · ${escapeHTML(T('Rozpoznane: {k}',{k:T(KIND_LABEL[now] || now)}))}` : ''}</p>
+    const water = this.wateringOf(row.id), title = !water || row.alias ? this.labelFor(row) : water.entity === row.id ? water.name || T('Podlewanie') : water.zones.includes(row.id) ? this.wateringName(row,'zone') : water.programs.includes(row.id) ? this.wateringName(row,'program') : this.labelFor(row);
+    this.setHTML('.aura-dialog',`<h2>${escapeHTML(title)}</h2><p class="ed-sub">${escapeHTML(row.id)}${now ? ` · ${escapeHTML(T('Rozpoznane: {k}',{k:T(KIND_LABEL[now] || now)}))}` : ''}</p>
       ${name}
       ${this.canHeat(row) || own.central_heat != null ? `<p class="note-line">${T('Część centralnego ogrzewania')}</p><div class="modes">${btn('ed-central-heat',T('Automatycznie'),'',own.central_heat == null)}${btn('ed-central-heat',T('Tak'),'yes',own.central_heat === true)}${btn('ed-central-heat',T('Nie'),'no',own.central_heat === false)}</div>` : ''}
       ${kinds.length ? `<p class="note-line">${T('Kategoria')}</p><div class="modes">${btn('ed-kind',T('Automatycznie'),'',!row.kind)}${kinds.map(k=>btn('ed-kind',T(KIND_LABEL[k]),k,row.kind === k)).join('')}</div>${cover && now === 'vehicle' && row.kind ? hint('Części samochodu są zawsze chronione. Jeśli to nie jest część samochodu, wybierz „To nie jest samochód”.') : ''}${cover && ['gate','door'].includes(now) && row.kind && row.kind !== now ? hint('Dla bezpieczeństwa Aura nadal chroni to urządzenie jak bramę lub drzwi. Wskazuje na to Home Assistant albo konfiguracja karty. Jeśli to na pewno roleta, popraw klasę w Home Assistant, listę „locks” albo „type”.') : ''}${needs === 'kind' ? hint('Aura nie wie, czym jest to urządzenie. Wybierz kategorię „Światło” albo „Wentylator”, żeby pokazać je w pokoju.') : ''}` : ''}
       <p class="note-line">${T('Ikona')}</p>${this.pickButton('devicon','devicon-pick',row.id)}
-      ${this.applianceEditor(row,btn)}
+      ${this.applianceEditor(row,btn)}${this.wateringEditor(row)}
       ${this.isAddedTile(row.id) || row.domain === 'water_heater' || this.applianceFor(row.id) || Array.isArray(own.chips) || this.energyDeviceIds().has(row.id) ? this.chipEditor(row.id,own.chips) : ''}
       ${row.domain === 'switch' && this.socketPowerOptions(row.id).length > 1 ? `<p class="note-line">${T('Czujnik mocy')}</p>${this.pickButton('sockpow','sockpow-pick',row.id)}` : ''}
       ${rooms.length && (own.room || !this.applianceFor(row.id)) ? `<p class="note-line">${T('Pokój')}</p>${needs === 'room' ? hint('Wybierz pokój. Bez niego to urządzenie nie pojawi się na pulpicie.') : ''}${this.pickButton('room',`ed-room${needs === 'room' ? ' need' : ''}`,row.id)}` : ''}
@@ -11570,7 +11617,8 @@ class AuraDomu extends HTMLElement {
       const areaCams = [];
       for (const row of area.rows.filter(usable).sort((a,b)=>collator.compare(a.name,b.name))) {
         // #385: encje rekuperatora tworzą jedną kartę urządzenia (niżej), nie osobne kafelki ani termostat ogrzewania
-        if (row.hrv) continue;
+        // the zones of a watering controller: one tile for the whole controller, below
+        if (row.hrv || row.watering) continue;
         const item = {entity:row.id,name:short(row,area.name)};
         const dc = row.attrs.device_class;
         // kategoria wybrana w Ustawieniach: światło, wentylator albo „inne” (nie liczy się jako światło)
@@ -11618,6 +11666,11 @@ class AuraDomu extends HTMLElement {
       for (const spec of this.hrvDevs?.values() || []) if (!spec.hidden && area.rows.some(r=>r.id === spec.entity)) {
         const {rows:_rows,...device} = spec;
         (cfg.devices ||= []).push({...device,name:device.name || T('Rekuperator')});
+      }
+      // one tile per watering controller, in the room of the controller or else of its first zone with a room
+      for (const spec of this.waterDevs?.values() || []) {
+        const home = [spec.entity,...spec.zones].find(id=>list.some(x=>x.rows.some(r=>r.id === id)));
+        if (!byId.get(spec.entity)?.hidden && area.rows.some(r=>r.id === home)) (cfg.devices ||= []).push({type:'irrigation',name:spec.name || T('Podlewanie'),entity:spec.entity});
       }
       // AGD w obszarze: pralka, suszarka, zmywarka — urządzenie HA z czujnikiem stanu (i czasem do końca, postępem)
       const devs = devices, byDev = new Map();
@@ -16263,6 +16316,109 @@ class AuraDomu extends HTMLElement {
     const power = on && !ro && !list.includes('off') && a.supported_features != null && this.waterCan(row,8) ? `<div class="device-actions"><button class="mini" data-act="water-power" data-id="${id}" aria-pressed="${!off}" ${busy}>${icon('power')}${escapeHTML(T(off ? 'Włącz' : 'Wyłącz'))}</button></div>` : '';
     return `<article class="tile water-tile${on && !off ? ' active' : ''}" data-entity="${id}"><span class="label">${icon('water')}${escapeHTML(this.waterName(row,item.name))}</span><div class="card-body">${on ? this.climateBody(row) : `<span class="value">—</span><small>${T('Niedostępne')}</small>`}${this.tileChips(row.id)}${modes}${power}</div></article>`;
   }
+  /* ---------- garden watering: zones for a chosen time, programs, rain and the next start ---------- */
+  wateringOf(id) { const row = this.row(id); return row?.watering ? this.waterDevs?.get(row.watering) || null : null; }
+  // "Rain Bird Sprinkler 3" and "Run PGM A" say little: a zone and a program with a number or a letter, unless the user named them
+  wateringName(row,kind) {
+    if (row.alias) return this.displayText(row.alias);
+    const text = String(row.attrs.friendly_name || row.name || ''), m = kind === 'zone' ? /sprinkler\s*(\d+)$/i.exec(text) : /(?:pgm|program)\s*([a-z0-9])$/i.exec(text);
+    return m ? T(kind === 'zone' ? 'Sekcja {n}' : 'Program {n}',{n:m[1].toUpperCase()}) : this.labelFor(row);
+  }
+  wateringTimed(spec) { const w = WATERING[spec.platform]; return Boolean(w && this._hass?.services?.[spec.platform]?.[w.service]); }
+  wateringMinutes(spec) {
+    this.waterMin ||= new Map();
+    if (!this.waterMin.has(spec.entity)) {
+      let v = 10;
+      try { v = Number(localStorage.getItem(`aura-domu:watering:${spec.entity}`)) || 10; } catch {}
+      this.waterMin.set(spec.entity,WATER_MINUTES.includes(v) ? v : 10);
+    }
+    return this.waterMin.get(spec.entity);
+  }
+  // the next start: the sensors of the programs, or the calendar of the controller (its times are in the Home Assistant time zone)
+  wateringNext(spec) {
+    const named = text => { const m = /(?:pgm|program)\s*([a-z0-9])\b/i.exec(String(text || '')); return m ? spec.programs.map(id=>this.row(id)).find(r=>r && new RegExp(`(?:pgm|program)[\\s_]*${m[1]}$`,'i').test(r.attrs.friendly_name || r.name || r.id)) : null; };
+    const what = text => { const p = named(text); return p ? this.wateringName(p,'program') : ''; };
+    const now = Date.now(), times = spec.next.map(id=>this.row(id)).filter(available).map(r=>({t:Date.parse(r.state),name:what(String(r.attrs.friendly_name || r.name).replace(/\s*next run$/i,''))})).filter(x=>x.t > now).sort((a,b)=>a.t - b.t);
+    if (times.length) { const k = this.dayKey(times[0].t); return {day:k,clock:this.time(times[0].t),name:times[0].name}; }
+    const cal = this.row(spec.calendar), m = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}):(\d{2})/.exec(cal && available(cal) ? cal.attrs.start_time || '' : '');
+    if (!m || cal.state === 'on' || this.dayDiff(m[1]) < 0) return null;
+    return {day:m[1],clock:dtf(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:'UTC'}).format(Date.parse(`${m[1]}T${m[2]}:${m[3]}:00Z`)),name:what(cal.attrs.message)};
+  }
+  wateringCard(item) {
+    const spec = this.wateringOf(item.entity);
+    if (!spec) return '';
+    const main = this.row(spec.entity), zones = spec.zones.map(id=>this.row(id)).filter(r=>r && !r.hidden), programs = spec.programs.map(id=>this.row(id)).filter(r=>r && !r.hidden);
+    const key = `watering:${spec.entity}`, busy = [...this.pending].some(k=>String(k).startsWith(key)), run = zones.filter(r=>r.state === 'on'), live = zones.some(available);
+    const timed = this.wateringTimed(spec), min = this.wateringMinutes(spec), rain = this.row(spec.rain), wet = Boolean(rain) && rain.state === 'on', e = escapeHTML(spec.entity);
+    { const t = this.targets.get(spec.delay); if (t && (String(t.value) === String(Number(this.row(spec.delay)?.state)) || Date.now() - t.at > 8000)) this.targets.delete(spec.delay); }
+    const delay = this.row(spec.delay), days = delay && available(delay) ? Number(this.targets.get(spec.delay)?.value ?? delay.state) : NaN, next = this.wateringNext(spec);
+    const since = run.length ? Math.min(...run.map(r=>Date.parse(this._hass?.states?.[r.id]?.last_changed) || Date.now())) : 0;
+    const big = !live ? T('Brak odczytu') : run.length ? andList(run.map(r=>this.wateringName(r,'zone'))) : T('Nie podlewa');
+    const nd = next ? this.dayDiff(next.day) : 0, day = !next ? '' : nd === 0 ? T('dziś') : nd === 1 ? T('jutro') : this.binDate(next.day,{weekday:'short',day:'numeric',month:'short'});
+    const rows = [rain && [T('Czujnik deszczu'),!available(rain) ? T('Brak odczytu') : T(wet ? 'Pada' : 'Sucho')],
+      next && [T('Następne podlewanie'),[`${day} ${next.clock}`,next.name].filter(Boolean).join(' · ')]].filter(Boolean)
+      .map(([k,v])=>`<div><span>${escapeHTML(k)}</span><b>${escapeHTML(cap(v))}</b></div>`).join('');
+    const step = (act,label,value,down,up,names) => `<div class="water-step"><span>${escapeHTML(label)}</span><button class="round" data-act="${act}" data-id="${e}" data-step="-1" aria-label="${escapeHTML(names[0])}" ${down ? '' : 'disabled'}>−</button><b aria-live="polite">${escapeHTML(value)}</b><button class="round" data-act="${act}" data-id="${e}" data-step="1" aria-label="${escapeHTML(names[1])}" ${up ? '' : 'disabled'}>+</button></div>`;
+    const i = WATER_MINUTES.indexOf(min), mins = n => T('{n} min',{n});
+    const time = timed && zones.some(r=>!this.readOnly(r.id)) ? step('watering-min',T('Czas podlewania'),mins(min),i > 0,i < WATER_MINUTES.length - 1,[T('Krócej'),T('Dłużej')]) : '';
+    const max = Number(delay?.attrs.max ?? 14), lock = !delay || this.readOnly(delay.id);
+    const wait = Number.isFinite(days) ? step('watering-delay',T('Wstrzymaj podlewanie'),days > 0 ? plN(days,'dzień','dni','dni') : T('nie'),!lock && days > 0,!lock && days < max,[T('Krócej'),T('Dłużej')]) : '';
+    const arm = id => this.needsConfirm(id) ? this.confirmAttrs(id) : '';
+    const zoneBtn = r => { const on = r.state === 'on', off = !available(r) || this.readOnly(r.id) || busy; return `<button class="water-zone" data-act="watering-zone" data-id="${escapeHTML(r.id)}" aria-pressed="${on}"${on ? '' : arm(r.id)} ${off ? 'disabled' : ''}>${icon(on ? 'pause' : 'water')}<span><b>${escapeHTML(this.wateringName(r,'zone'))}</b><small>${escapeHTML(!available(r) ? T('Brak odczytu') : on ? T('Zatrzymaj') : timed ? mins(min) : T('Włącz'))}</small></span></button>`; };
+    const progBtn = r => `<button class="mini" data-act="watering-program" data-id="${escapeHTML(r.id)}"${arm(r.id)} ${r.state === 'unavailable' || this.readOnly(r.id) || busy ? 'disabled' : ''}>${icon('play')}${escapeHTML(this.wateringName(r,'program'))}</button>`;
+    const stop = run.length && !this.readOnly(run[0].id) ? `<button class="mini water-stop" data-act="watering-stop" data-id="${e}" ${busy ? 'disabled' : ''}>${icon('power')}${escapeHTML(T('Zatrzymaj podlewanie'))}</button>` : '';
+    return `<article class="tile watering${run.length ? ' active' : ''}" data-entity="${e}"><span class="label">${icon('water')}${escapeHTML(main?.alias ? this.displayText(main.alias) : spec.name ? this.displayText(spec.name) : T('Podlewanie'))}</span><div class="card-body">
+      <span class="big-value">${escapeHTML(big)}</span>${run.length ? `<small>${escapeHTML(T('Podlewa od {t}',{t:this.time(since)}))}</small>` : ''}${stop ? `<div class="device-actions">${stop}</div>` : ''}
+      ${rows ? `<div class="device-rows">${rows}</div>` : ''}${time}<div class="water-zones" role="group" aria-label="${escapeHTML(T('Sekcje'))}">${zones.map(zoneBtn).join('')}</div>
+      ${programs.length ? `<div class="device-actions" role="group" aria-label="${escapeHTML(T('Programy'))}">${programs.map(progBtn).join('')}</div>` : ''}${wait}
+      <div class="device-actions"><button class="mini" data-act="edit" data-id="${e}" aria-haspopup="dialog">${icon('settings')}${escapeHTML(T('Nazwy'))}</button></div></div></article>`;
+  }
+  // names of the zones and programs: each opens its own window
+  wateringEditor(row) {
+    const spec = this.wateringOf(row.id);
+    if (!spec || spec.entity !== row.id) return '';
+    const list = (ids,kind) => ids.map(id=>this.row(id)).filter(Boolean).map(r=>`<button class="preset" data-act="edit" data-id="${escapeHTML(r.id)}">${escapeHTML(this.wateringName(r,kind))}</button>`).join('');
+    return `<p class="note-line">${T('Sekcje i programy')}</p><div class="modes">${list(spec.zones,'zone')}${list(spec.programs,'program')}</div><p class="note-line">${T('Stuknij, aby zmienić nazwę albo ukryć, np. Trawnik zamiast Sekcja 1.')}</p>`;
+  }
+  async wateringAct(act,id,step) {
+    const spec = this.wateringOf(id), row = this.row(id);
+    if (!spec || !row) return;
+    const key = `watering:${spec.entity}`, bad = 'Sterownik podlewania nie przyjął polecenia.';
+    if (act === 'watering-min') {
+      const i = WATER_MINUTES.indexOf(this.wateringMinutes(spec)) + step;
+      if (!WATER_MINUTES[i]) return;
+      this.waterMin.set(spec.entity,WATER_MINUTES[i]);
+      try { localStorage.setItem(`aura-domu:watering:${spec.entity}`,String(WATER_MINUTES[i])); } catch {}
+      this.queue();
+      return;
+    }
+    if (act === 'watering-delay') { this.wateringDelay(spec,step); return; }
+    if ([...this.pending].some(k=>String(k).startsWith(key))) return;
+    const running = spec.zones.find(z=>this.row(z)?.state === 'on');
+    // the controller stops everything at once, also a program
+    if (act === 'watering-stop' || act === 'watering-zone' && row.state === 'on') { const z = act === 'watering-zone' ? id : running; if (z) await this.call(`${key}:stop`,'switch','turn_off',{entity_id:z},bad); return; }
+    if (this.readOnly(id) || (act === 'watering-zone' ? !available(row) : row.state === 'unavailable')) return;
+    if (this.needsConfirm(id) && !this.confirmTap(id)) { this.queue(); return; }
+    if (act === 'watering-program') { await this.call(`${key}:program`,'button','press',{entity_id:id},bad); return; }
+    const w = WATERING[spec.platform];
+    if (this.wateringTimed(spec)) await this.call(`${key}:zone`,spec.platform,w.service,{entity_id:id,[w.field]:this.wateringMinutes(spec)},bad);
+    else await this.call(`${key}:zone`,'switch','turn_on',{entity_id:id},bad);
+  }
+  // quick taps on − and + send one value
+  wateringDelay(spec,step) {
+    const id = spec.delay, row = this.row(id);
+    if (!row || !available(row) || this.readOnly(id)) return;
+    const now = Number(this.targets.get(id)?.value ?? row.state), value = Math.min(Number(row.attrs.max ?? 14),Math.max(Number(row.attrs.min ?? 0),now + step));
+    if (!Number.isFinite(value) || value === now) return;
+    this.targets.set(id,{value,at:Date.now()});
+    this.queue();
+    this.tempTimers ||= new Map();
+    clearTimeout(this.tempTimers.get(id));
+    this.tempTimers.set(id,setTimeout(async ()=>{
+      this.tempTimers.delete(id);
+      if (!await this.call(`watering:${spec.entity}:delay`,'number','set_value',{entity_id:id,value},'Sterownik podlewania nie przyjął polecenia.')) { this.targets.delete(id); this.queue(); }
+    },650));
+  }
   climateCards(items) {
     const html = items.map(item=>this.climateCard(item)).join('');
     return html ? `<div class="cards">${html}</div>` : '';
@@ -16504,6 +16660,7 @@ class AuraDomu extends HTMLElement {
     if (device.type === 'vacuum' || device.type === 'mower' && this.row(device.entity)?.domain === 'lawn_mower') return this.vacuumCard(device);
     if (device.type === 'ventilation') return this.ventilationCard(device);
     if (this.row(device.entity)?.domain === 'water_heater') return this.waterCard(device);
+    if (this.wateringOf(device.entity)) return this.wateringCard(device);
     const status = this.row(device.status) || this.row(device.entity);
     const main = this.row(device.entity);
     const appliance = ['washer','dryer','dishwasher','coffee','oven'].includes(device.type);
@@ -18070,6 +18227,11 @@ class AuraDomu extends HTMLElement {
     // ustawiony czujnik domu bez odczytu: kafelek z „—”, a nie znikający albo z fikcyjnym 0 W
     const hasHome = now.home != null || day.home != null || Boolean(src.home?.power);
     if (hasHome) out.push({key:'flow:home',label:houseText(),html:tile('home',houseText(),fmtW(now.home),[day.home !== undefined && ['Dziś',kwh(day.home)]],now.home > 0)});
+    // how much of today's electricity did not come from the grid; only for homes with their own source
+    if (src.grid.length && (src.solar.length || src.battery.length) && day.home > 0 && day.gridIn != null) {
+      const own = Math.max(0,day.home - day.gridIn), part = Math.round(own / day.home * 100);
+      out.push({key:'flow:self',label:T('Samowystarczalność dziś'),html:tile('leaf','Samowystarczalność dziś',`${format(part)}%`,[['Z własnych źródeł',kwh(Math.round(own * 10) / 10)],['Z sieci',kwh(day.gridIn)]],part >= 50)});
+    }
     if (src.grid.length) out.push({key:'flow:grid',label:T('Sieć'),html:tile('pylon','Sieć',now.grid == null ? '—' : fmtW(Math.abs(now.grid)),[
       now.grid != null && now.grid !== 0 && ['Teraz',T(now.grid > 0 ? 'pobór z sieci' : 'oddawanie do sieci')],
       day.gridIn !== undefined && ['Pobrano dziś',kwh(day.gridIn)],day.gridOut !== undefined && ['Oddano dziś',kwh(day.gridOut)]],now.grid > 0)});
@@ -20377,12 +20539,14 @@ class AuraDomu extends HTMLElement {
     const B = this.config?.bins || {}, S = this._hass?.states || {}, R = this._hass?.entities || {};
     const wcs = id => R[id]?.platform === 'waste_collection_schedule' || /waste_collection_schedule/.test(id);
     const own = strList(this.uiPrefs().bins_calendar), cfg = strList(B.calendar);
-    const auto = Object.keys(S).find(id=>id.startsWith('calendar.') && wcs(id));
-    const calendars = (own.length ? own : cfg.length ? cfg : auto ? [auto] : []).filter(id=>S[id]);
+    // Waste Collection Schedule can keep each waste type (or address) in its own calendar: all of them count, except hidden ones
+    const all = Object.keys(S).filter(id=>id.startsWith('calendar.') && wcs(id)), seen = all.filter(id=>!R[id]?.hidden && !R[id]?.hidden_by);
+    const auto = seen.length ? seen : all.slice(0,1);
+    const calendars = (own.length ? own : cfg.length ? cfg : auto).filter(id=>S[id]);
     const calendar = calendars[0] || '';
     const sensor = B.sensor || (S['sensor.waste_collection_schedule_bin'] ? 'sensor.waste_collection_schedule_bin' : '');
     const manual = Array.isArray(B.schedule) ? B.schedule.filter(x=>x && typeof x === 'object') : [];
-    return calendar || (sensor && S[sensor]) || manual.length ? {calendar,calendars,sensor:S[sensor] ? sensor : '',manual} : null;
+    return calendar || (sensor && S[sensor]) || manual.length ? {calendar,calendars,found:!own.length && !cfg.length,sensor:S[sensor] ? sensor : '',manual} : null;
   }
   binKind(text) {
     const txt = String(text || '').trim(), base = this.binBase(txt), r = this.binRule(txt,base.key);
@@ -20450,7 +20614,7 @@ class AuraDomu extends HTMLElement {
     const labels = String(event.summary || '').split(',').map(text=>text.trim()).filter(Boolean);
     const name = String(this.row(event.binCal)?.attrs.friendly_name || '').trim();
     const known = labels.some(text=>BIN_KIND.some(([re])=>re.test(text)) || BIN_BY_NAME.some(([re])=>re.test(text)));
-    return src.calendars.length > 1 && name && !known ? [name] : labels;
+    return src.calendars.length > 1 && !src.found && name && !known ? [name] : labels;
   }
   async loadBinCalendar() {
     const src = this.binSource();
@@ -20459,7 +20623,7 @@ class AuraDomu extends HTMLElement {
     this.binBusy = true;
     try {
       const a = new Date(); a.setHours(0,0,0,0);
-      const b = new Date(a.getTime() + 70 * 864e5);
+      const b = new Date(a.getTime() + BIN_DAYS * 864e5);
       // kilka kalendarzy (np. osobny dla każdego kosza): wydarzenia razem, każde z nazwą swojego kalendarza
       const res = await Promise.all(src.calendars.map(id=>Promise.resolve(this._hass.callApi('GET',`calendars/${id}?start=${encodeURIComponent(a.toISOString())}&end=${encodeURIComponent(b.toISOString())}`))
         .then(list=>(Array.isArray(list) ? list : []).map(ev=>({...ev,binCal:id}))).catch(()=>null)));
@@ -20482,7 +20646,8 @@ class AuraDomu extends HTMLElement {
       for (const t of String(txt).split(',').map(x=>x.trim())) {
         if (!t || hidden.has(t)) continue;
         const b = this.binKind(t);
-        (by[k] ||= Object.create(null))[includeHidden ? t : b.key] = b;
+        const day = by[k] ||= Object.create(null);
+        day[includeHidden ? t : binSlot(day,b)] = b;
       }
     };
     const s = this.row(src.sensor);
@@ -20610,8 +20775,8 @@ class AuraDomu extends HTMLElement {
       <span class="label">${icon('bin')}${T('Co wystawić jako następne')} · ${escapeHTML(this.binRel(x.n))}</span>
       <span class="big-value">${escapeHTML(this.binWhat(x.bins))}</span>${types(x.bins) ? `<span class="bin-type">${escapeHTML(types(x.bins))}</span>` : ''}
       <small>${escapeHTML(cap(this.binDate(x.k,{weekday:'long',day:'numeric',month:'long'})))}</small><span class="bin-tip">${icon('clock')}${escapeHTML(tip)}</span></div></article>`;
-    const kinds = {};
-    list.forEach(d=>d.bins.forEach(b=>{ if (!kinds[b.key]) kinds[b.key] = {b,d}; }));
+    const kinds = {}, slots = {};
+    list.forEach(d=>d.bins.forEach(b=>{ const k = binSlot(slots,b); if (!kinds[k]) { kinds[k] = {b,d}; slots[k] = b; } }));
     const per = `<div class="bin-rows">${Object.values(kinds).map(({b,d})=>`<div class="bin-row${d.n <= 1 ? ' soon' : ''}">${this.binDots([b])}<div><b>${escapeHTML(b.name)}</b><small>${escapeHTML([b.type && fold(b.type) !== fold(b.name) ? cap(b.type) : '',cap(this.binDate(d.k,{weekday:'long',day:'numeric',month:'long'}))].filter(Boolean).join(' · '))}</small></div><span class="when">${escapeHTML(this.binRel(d.n))}</span></div>`).join('')}</div>`;
     const later = list.slice(1,9);
     const upcoming = later.length ? `<div class="bin-rows">${later.map(d=>`<div class="bin-row"><span class="bin-date"><b>${escapeHTML(this.binDate(d.k,{day:'numeric'}))}</b><small>${escapeHTML(this.binDate(d.k,{month:'short'}).replace('.',''))}</small></span>${this.binDots(d.bins)}<div><b>${escapeHTML(this.binWhat(d.bins))}</b><small>${escapeHTML([types(d.bins),cap(this.binDate(d.k,{weekday:'long'})),this.binRel(d.n)].filter(Boolean).join(' · '))}</small></div></div>`).join('')}</div>` : `<p class="empty">${T('Kolejne terminy pojawią się, gdy rada je opublikuje.')}</p>`;
@@ -20649,7 +20814,7 @@ class AuraDomu extends HTMLElement {
     // tryb automatyczny pomija kalendarze niedostępne (np. przywrócone po restarcie integracji) — HA odpowiada dla nich błędem
     return withBins(Object.keys(S).filter(id=>visible(id) && !bins.has(id) && R[id]?.platform !== 'waste_collection_schedule' && !/waste_collection_schedule/.test(id)).sort().map(entity=>({entity})));
   }
-  calDays() { return Math.min(60,Math.max(1,Number(this.config?.calendar?.days) || 14)); }
+  calDays() { return Math.min(60,Math.max(1,Number(this.config?.calendar?.days) || 14,(Number(this.uiPrefs().cal_ahead) || 0) + 1)); }
   calCollectionEvents() {
     if (this.uiPrefs().bins_in_events !== true) return [];
     const src = this.binSource(), ids = this.calIds();
@@ -20661,7 +20826,7 @@ class AuraDomu extends HTMLElement {
       const labels = this.binEventLabels(ev,src), visible = labels.filter(label=>!hidden.has(label));
       if (!visible.length) continue;
       const start = ev.start?.dateTime || ev.start?.date, end = ev.end?.dateTime || ev.end?.date || start;
-      const key = JSON.stringify([start,end,[...new Set(visible.map(label=>this.binKind(label).key))].sort()]);
+      const key = JSON.stringify([start,end,[...new Set(visible.map(label=>{ const b = this.binKind(label); return `${b.key}|${binType(b)}`; }))].sort()]);
       if (seen.has(key)) continue;
       seen.add(key);
       events.push({...ev,summary:visible.length === labels.length && ev.summary ? ev.summary : visible.join(', '),cal:ids[ci],ci});
@@ -20873,7 +21038,7 @@ class AuraDomu extends HTMLElement {
     const total = this.calIds().length, warn = data?.failed ? `<p class="note-line">${escapeHTML(T('Brak odczytu: {n} z {m} kalendarzy',{n:data.failed,m:total}))}</p>` : '';
     const list = !data ? `<p class="empty">${T('Wczytuję kalendarz.')}</p>` : evs.length ? `<div class="bin-rows cal-list">${evs.map(ev=>this.calRow(ev,hidden,sel)).join('')}</div>` : `<p class="empty">${T('Brak wydarzeń tego dnia')}</p>`;
     const nav = `<div class="cal-month-head"><button class="round" data-act="cal-month" data-val="-1" aria-label="${escapeHTML(T('Poprzedni miesiąc'))}">‹</button><h3 class="cal-month-title" aria-live="polite">${escapeHTML(title)}</h3><button class="round" data-act="cal-month" data-val="1" aria-label="${escapeHTML(T('Następny miesiąc'))}">›</button>${ym === today.slice(0,7) ? '' : `<button class="mini" data-act="cal-month" data-val="0">${escapeHTML(T('Dziś'))}</button>`}</div>`;
-    return `<div class="cal-month">${nav}<div class="cal-grid" role="group" aria-label="${escapeHTML(title)}">${heads}${cells}</div>${warn}<div class="cal-day"><div class="cal-day-head"><p class="cal-day-title">${escapeHTML(dayTitle)}</p>${this.calWritable().length && this.tabEdit !== this.ui.page ? `<button class="mini" data-act="cal-add" data-val="${sel}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T('Dodaj wydarzenie')} · ${dayTitle}`)}">+ ${escapeHTML(T('Dodaj'))}</button>` : ''}</div>${list}</div></div>`;
+    return `<div class="cal-month">${nav}<div class="cal-grid" role="group" aria-label="${escapeHTML(title)}">${heads}${cells}</div>${warn}<div class="cal-day"><div class="cal-day-head"><p class="cal-day-title">${escapeHTML(dayTitle)}</p>${this.calWritable().length && this.tabEdit !== this.ui.page ? `<button class="mini" data-act="cal-add" data-val="${sel}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T('Dodaj wydarzenie')} · ${dayTitle}`)}">+ ${escapeHTML(T('Dodaj'))}</button>` : ''}</div>${list}</div>${this.calAheadHTML(sel)}</div>`;
   }
   /* ---------- #459: add an event (calendar.create_event) ---------- */
   calName(x) { return this.displayText(x.name || this.row(x.entity)?.name || x.entity); }
@@ -20981,6 +21146,17 @@ class AuraDomu extends HTMLElement {
     this.queue();
   }
   // Home: full-width "Calendar: month" card (off by default, turned on in Settings → Home cards or with the Home gear)
+  // events of the coming days below the month, as a reminder: "in 7 days" stands next to each
+  calAheadHTML(day = '') {
+    const n = this.uiPrefs().cal_ahead, hidden = this.hideCalendarDetails();
+    if (!n) return '';
+    const all = this.calEventsSorted();
+    if (!all) return '';
+    const list = all.filter(ev=>{ const d = this.dayDiff(ev.k); return d >= 0 && d <= n && ev.k !== day; }), rows = list.slice(0,12);
+    const body = rows.length ? `<div class="bin-rows cal-list">${rows.map(ev=>`<div class="bin-row cal-row${this.dayDiff(ev.k) <= 1 ? ' soon' : ''}"><span class="bin-date"><b>${escapeHTML(this.binDate(ev.k,{day:'numeric'}))}</b><small>${escapeHTML(this.binDate(ev.k,{month:'short'}).replace('.',''))}</small></span>${hidden ? '' : `<i class="cal-dot" style="--c:${this.calColor(ev)}"></i>`}<div><b>${escapeHTML(ev.summary || '—')}</b><small>${escapeHTML([cap(this.binDate(ev.k,{weekday:'long'})),ev.allDay ? T('cały dzień') : this.time(ev.t)].join(' · '))}</small></div><span class="when">${escapeHTML(this.binRel(this.dayDiff(ev.k)))}</span></div>`).join('')}</div>${list.length > rows.length ? `<p class="note-line">+${list.length - rows.length}</p>` : ''}`
+      : `<p class="empty">${T('Brak wydarzeń w najbliższych {d} dniach.',{d:n})}</p>`;
+    return `<div class="cal-day cal-ahead"><div class="cal-day-head"><p class="cal-day-title">${escapeHTML(T('Nadchodzące dni'))}</p></div>${body}</div>`;
+  }
   calendarMonthCard() {
     if (!this.calIds().length) return '';
     return `<article class="tile wide-tile cal-month-card"><span class="label">${icon('calendar')}${escapeHTML(this.cardLabel('calendar_month'))}</span><div class="card-body">${this.calMonthHTML()}</div></article>`;
@@ -23164,6 +23340,7 @@ class AuraDomu extends HTMLElement {
       ${!this.calIds().length ? '' : this.calWritable().length ? line('Kalendarz dla nowych wydarzeń',T('Ten kalendarz jest zaznaczony, gdy dodajesz wydarzenie w Aurze.'),pickBtn('cal_add',this.calName(this.calDefault()))) : line('Kalendarz dla nowych wydarzeń',T('Home Assistant nie pozwala dodawać wydarzeń do żadnego z pokazanych kalendarzy.'),'')}
       ${this.config?.calendar !== false && this.binSource()?.calendars.length ? line('Odbiory odpadów wśród wydarzeń','',`<div class="modes">${[[true,'Włączone'],[false,'Wyłączone']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="bins_in_events" data-val="${v}" aria-pressed="${(U.bins_in_events === true) === v}">${T(l)}</button>`).join('')}</div>`) : ''}
       ${this.kidsPref(line)}
+      ${this.calIds().length ? line('Nadchodzące dni pod miesiącem',T('Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.'),`<div class="modes">${[['',T('Wyłączone')],...[3,7,14].map(n=>[String(n),plN(n,'dzień','dni','dni')])].map(([v,l])=>`<button class="preset" data-act="cal-ahead" data-val="${v}" aria-pressed="${String(U.cal_ahead || '') === v}">${escapeHTML(l)}</button>`).join('')}</div>`) : ''}
       ${line('Ukryj wydarzenia ze słowami',T('Np. urodziny, spotkanie. Oddziel przecinkami. Wydarzenie z którymkolwiek słowem w nazwie nie pokaże się w Aurze.'),`<div class="ui-words"><input class="ed-input cal-hide" value="${escapeHTML(U.cal_hide || '')}" maxlength="200" aria-label="${escapeHTML(T('Ukryj wydarzenia ze słowami'))}"><button class="mini" data-act="cal-hide-save">${T('Zapisz')}</button></div>`)}
       ${this.calIds().length ? line('To urządzenie','',`<div class="modes"><button class="preset" data-act="calendar-details" aria-pressed="${this.hideCalendarDetails()}">${icon('settings')}${T('Ukryj szczegóły wydarzeń')}</button></div>`) : ''}</div></article>`;
     const binsTile = `<article class="tile wide-tile" data-words="${escapeHTML(T('śmieci, odpady, recykling, wywóz'))}"><span class="label">${icon('bin')}${T('Kosze')}</span>${this.savedWhere(false,true)}<div class="card-body">
@@ -25013,6 +25190,7 @@ class AuraDomu extends HTMLElement {
       if (!off.delete(kid)) off.add(kid);
       if (off.size) q.ui.kids_hide = [...off]; else delete q.ui.kids_hide;
     });
+    if (act === 'cal-ahead') { const v = Number(button.dataset.val) || 0; this.setPrefs(q=>{ if (v) q.ui.cal_ahead = v; else delete q.ui.cal_ahead; }); }
     if (act === 'cal-hide-save') { const v = String(this.$('.cal-hide')?.value || '').trim().slice(0,200); this.setPrefs(q=>{ if (v) q.ui.cal_hide = v; else delete q.ui.cal_hide; }); this.toast(T('Zapisano')); }
     if (act === 'notice-off' && button.dataset.val) this.dismissNotice(button.dataset.val);
     if (act === 'notice-clear') {
@@ -25228,6 +25406,7 @@ class AuraDomu extends HTMLElement {
       if (act === 'water-power') void this.call(`${id}:water`,'water_heater',row.state === 'off' ? 'turn_on' : 'turn_off',{entity_id:id},bad);
       else if ((this.liveAttrs(row).operation_list || []).includes(mode)) void this.call(`${id}:water`,'water_heater','set_operation_mode',{entity_id:id,operation_mode:mode},bad);
     }
+    if (String(act).startsWith('watering-') && !(ev.detail > 1 && act !== 'watering-min' && act !== 'watering-delay')) void this.wateringAct(act,id,Number(button.dataset.step) || 0);
     if (act === 'hvac') void this.call(`${id}:set_hvac_mode`,'climate','set_hvac_mode',{entity_id:id,hvac_mode:button.dataset.val},'Termostat nie przyjął zmiany.');
     if (act === 'preset') void this.call(`${id}:set_preset_mode`,'climate','set_preset_mode',{entity_id:id,preset_mode:button.dataset.val},'Termostat nie przyjął zmiany.');
     if (act === 'ac') { const data = {entity_id:id}; if (button.dataset.field) data[button.dataset.field] = button.dataset.val; void this.call(`${id}:${button.dataset.cmd}`,'climate',button.dataset.cmd,data,'Klimatyzacja nie przyjęła polecenia.'); }
