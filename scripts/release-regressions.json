@@ -859,6 +859,18 @@
     "0.41.0 chip arrows keep the keyboard focus (505)": [
       "focus-restore-476.test.mjs"
     ],
+    "0.42.0 watering, waste calendars, self-sufficiency and coming days": [
+      "watering-bins-calendar.test.mjs"
+    ],
+    "0.42.0 hot water, heat pump and appliance tiles": [
+      "water-and-appliance-tiles.test.mjs"
+    ],
+    "0.42.0 several tiles hidden at once, camera lamps are no lights": [
+      "hide-many-tiles.test.mjs"
+    ],
+    "0.42.0 no command gets past its question": [
+      "confirm-every-path.test.mjs"
+    ],
     "0.41.1 no way around the gate question in a cover group": [
       "cover-group-safety.test.mjs"
     ],

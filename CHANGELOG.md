@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.42.0
+
+**New**
+- **Garden watering:** a Rain Bird controller is now one tile in its room. Choose the time and tap a zone, start a program, stop everything, or pause watering for up to 14 days. It also shows the rain sensor and the next start.
+- **Hot water:** a tank (`water_heater`) has its own tile with the temperature, − and +, and its modes.
+- **Homes with only a heat pump:** the Heating tab shows the pump, heating and hot water at once, without radiators. Panasonic Aquarea also shows whether it heats the home or the water, and the electricity used today.
+- **Appliances:** choose what the tile shows in Details → Customise tile. While an appliance runs, the tile can show its programme.
+- **Hide several tiles at once:** in Customise, tap Select several, tap the tiles or Whole section, then Hide. One Undo brings them all back.
+- **Self-sufficiency today:** a new tile on the Energy tab, for homes with solar or a battery.
+- **Coming days below the month:** the month view can list the events of the next 3, 7 or 14 days. Turn it on in the calendar settings.
+- **Larger music chip on Home:** a bigger cover, the full title, the artist and a bigger play button. Tap the cover or the title to open the player.
+
+**On a phone**
+- The bottom menu is now the default on new phones. Devices that already use Aura stay as they are.
+- The bottom menu fits the screen and no longer covers the room strip or the buttons in Customise.
+
+**Fixes**
+- **Bins:** Aura reads all Waste Collection Schedule calendars, not only the first one, and collections up to 200 days ahead. Two waste types with the same colour stay two bins.
+- **Camera lamps:** the infrared and illuminator lamps of a camera are no longer room lights, so "Turn all on" does not switch them on. To show one, set its category to Light in Settings → Devices in Aura.
+- **Ask before switching** now also works for "Turn all off" and the room menu, and no gate is forgotten when several need a question.
+- A heat pump that can also cool is no longer shown as an air conditioner.
+- Other chips on Home no longer grow next to a cover picture.
+- The colour of the thermostat dial no longer disappears after you change the tab.
+- A weak battery no longer hides that there are no alarms, the hours on the Weather tab are larger, and the state of a dishwasher is in your language.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.41.1
 
 - **Gates in a cover group:** if a sensor chosen in "Check before the gate moves" reports something, Aura now asks every time. Before, the slider, a position button or a group inside another group could move the gate without a question. With two gates Aura asks about each of them.
