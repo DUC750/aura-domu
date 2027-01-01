@@ -2246,7 +2246,12 @@
     "Zamknij mimo to": "Cerrar de todos modos",
     "Przy bramie": "En el portón",
     "Sprawdź przed ruchem bramy": "Comprobar antes de mover el portón",
-    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Cuando uno de estos sensores detecta algo o no tiene lectura, Aura avisa antes de abrir y cerrar. Es solo una ayuda: no sustituye las fotocélulas ni los sistemas de seguridad del portón."
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Cuando uno de estos sensores detecta algo o no tiene lectura, Aura avisa antes de abrir y cerrar. Es solo una ayuda: no sustituye las fotocélulas ni los sistemas de seguridad del portón.",
+    "Co widać na kafelku": "Qué se ve en la tarjeta",
+    "Dostosuj kafelek": "Personalizar tarjeta",
+    "Przyciski i wybór programu": "Botones y elección de programa",
+    "Stuknij, aby ukryć albo pokazać. Pełna lista zostaje w „Szczegóły”.": "Toca para ocultar o mostrar. La lista completa sigue en «Detalles».",
+    "Podgrzewacz wody nie przyjął zmiany.": "El calentador de agua rechazó el cambio."
   },
   "demo": {
     "Sufit": "Luz del techo",

@@ -2250,7 +2250,12 @@
     "Zamknij mimo to": "Napriek tomu zatvoriť",
     "Przy bramie": "Pri bráne",
     "Sprawdź przed ruchem bramy": "Skontrolovať pred pohybom brány",
-    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Keď niektorý z týchto senzorov niečo zachytí alebo nemá údaj, Aura pred otvorením a zatvorením upozorní. Je to len pomoc: nenahrádza fotobunky ani bezpečnostné prvky brány."
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Keď niektorý z týchto senzorov niečo zachytí alebo nemá údaj, Aura pred otvorením a zatvorením upozorní. Je to len pomoc: nenahrádza fotobunky ani bezpečnostné prvky brány.",
+    "Co widać na kafelku": "Čo vidno na dlaždici",
+    "Dostosuj kafelek": "Prispôsobiť dlaždicu",
+    "Przyciski i wybór programu": "Tlačidlá a výber programu",
+    "Stuknij, aby ukryć albo pokazać. Pełna lista zostaje w „Szczegóły”.": "Ťuknutím skryjete alebo zobrazíte. Úplný zoznam zostáva v „Podrobnosti“.",
+    "Podgrzewacz wody nie przyjął zmiany.": "Ohrievač vody zmenu neprijal."
   },
   "demo": {
     "Sufit": "Stropné svetlo",

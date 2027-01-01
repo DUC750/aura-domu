@@ -2247,7 +2247,12 @@
     "Zamknij mimo to": "Închide oricum",
     "Przy bramie": "La poartă",
     "Sprawdź przed ruchem bramy": "Verifică înainte ca poarta să se miște",
-    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Când unul dintre acești senzori detectează ceva sau nu are citire, Aura avertizează înainte de deschidere și închidere. Este doar un ajutor: nu înlocuiește fotocelulele sau sistemele de siguranță ale porții."
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Când unul dintre acești senzori detectează ceva sau nu are citire, Aura avertizează înainte de deschidere și închidere. Este doar un ajutor: nu înlocuiește fotocelulele sau sistemele de siguranță ale porții.",
+    "Co widać na kafelku": "Ce se vede pe card",
+    "Dostosuj kafelek": "Personalizează cardul",
+    "Przyciski i wybór programu": "Butoane și alegerea programului",
+    "Stuknij, aby ukryć albo pokazać. Pełna lista zostaje w „Szczegóły”.": "Atinge pentru a ascunde sau a afișa. Lista completă rămâne la „Detalii”.",
+    "Podgrzewacz wody nie przyjął zmiany.": "Boilerul nu a acceptat schimbarea."
   },
   "demo": {
     "Sufit": "Plafonieră",

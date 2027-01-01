@@ -2246,7 +2246,12 @@
     "Zamknij mimo to": "Fermer quand même",
     "Przy bramie": "Au portail",
     "Sprawdź przed ruchem bramy": "Vérifier avant le mouvement du portail",
-    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Quand l’un de ces capteurs détecte quelque chose ou n’a pas de mesure, Aura avertit avant l’ouverture et la fermeture. C’est seulement une aide : elle ne remplace ni les cellules photoélectriques ni les sécurités du portail."
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Quand l’un de ces capteurs détecte quelque chose ou n’a pas de mesure, Aura avertit avant l’ouverture et la fermeture. C’est seulement une aide : elle ne remplace ni les cellules photoélectriques ni les sécurités du portail.",
+    "Co widać na kafelku": "Visible sur la tuile",
+    "Dostosuj kafelek": "Personnaliser la tuile",
+    "Przyciski i wybór programu": "Boutons et choix du programme",
+    "Stuknij, aby ukryć albo pokazać. Pełna lista zostaje w „Szczegóły”.": "Touchez pour masquer ou afficher. La liste complète reste dans « Détails ».",
+    "Podgrzewacz wody nie przyjął zmiany.": "Le chauffe-eau a refusé la modification."
   },
   "demo": {
     "Sufit": "Plafonnier",

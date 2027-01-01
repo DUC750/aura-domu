@@ -2246,7 +2246,12 @@
     "Zamknij mimo to": "Κλείσιμο παρ’ όλα αυτά",
     "Przy bramie": "Στην πύλη",
     "Sprawdź przed ruchem bramy": "Έλεγχος πριν κινηθεί η πύλη",
-    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Όταν κάποιος από αυτούς τους αισθητήρες εντοπίσει κάτι ή δεν έχει ένδειξη, το Aura προειδοποιεί πριν από το άνοιγμα και το κλείσιμο. Είναι μόνο μια βοήθεια: δεν αντικαθιστά τα φωτοκύτταρα ούτε τα συστήματα ασφαλείας της πύλης."
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Όταν κάποιος από αυτούς τους αισθητήρες εντοπίσει κάτι ή δεν έχει ένδειξη, το Aura προειδοποιεί πριν από το άνοιγμα και το κλείσιμο. Είναι μόνο μια βοήθεια: δεν αντικαθιστά τα φωτοκύτταρα ούτε τα συστήματα ασφαλείας της πύλης.",
+    "Co widać na kafelku": "Τι φαίνεται στο πλακίδιο",
+    "Dostosuj kafelek": "Προσαρμογή πλακιδίου",
+    "Przyciski i wybór programu": "Κουμπιά και επιλογή προγράμματος",
+    "Stuknij, aby ukryć albo pokazać. Pełna lista zostaje w „Szczegóły”.": "Πατήστε για απόκρυψη ή εμφάνιση. Η πλήρης λίστα μένει στις «Λεπτομέρειες».",
+    "Podgrzewacz wody nie przyjął zmiany.": "Ο θερμοσίφωνας απέρριψε την αλλαγή."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

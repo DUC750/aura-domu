@@ -2246,7 +2246,12 @@
     "Zamknij mimo to": "Toch sluiten",
     "Przy bramie": "Bij de poort",
     "Sprawdź przed ruchem bramy": "Controleren voordat de poort beweegt",
-    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Als een van deze sensoren iets detecteert of geen meting heeft, waarschuwt Aura voor het openen en sluiten. Dit is alleen een hulp: het vervangt de fotocellen en de beveiliging van de poort niet."
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Als een van deze sensoren iets detecteert of geen meting heeft, waarschuwt Aura voor het openen en sluiten. Dit is alleen een hulp: het vervangt de fotocellen en de beveiliging van de poort niet.",
+    "Co widać na kafelku": "Te zien op de tegel",
+    "Dostosuj kafelek": "Tegel aanpassen",
+    "Przyciski i wybór programu": "Knoppen en programmakeuze",
+    "Stuknij, aby ukryć albo pokazać. Pełna lista zostaje w „Szczegóły”.": "Tik om te verbergen of te tonen. De volledige lijst blijft onder ‘Details’.",
+    "Podgrzewacz wody nie przyjął zmiany.": "De boiler weigerde de wijziging."
   },
   "demo": {
     "Sufit": "Plafondlamp",

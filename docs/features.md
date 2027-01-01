@@ -15,6 +15,10 @@ Room tiles with temperature and light count (the bulb switches the whole room). 
 
 **Appliance details.** In a room, choose **Details** on a washer, dryer, dishwasher, coffee machine or oven. The dialog shows available readings and supported controls. Start and stop require a second tap. **Maintenance** shows problem sensors for the device or the warning entities listed under `problems` in a manual device configuration. With `popups: false`, Details opens Home Assistant directly.
 
+**What an appliance tile shows.** In **Details**, tap **Customise tile**. Switch each reading, the programme and the buttons on or off, and use **Add chip** for another sensor, such as power. The full list always stays in **Details**. The same window is in **Settings → Devices in Aura**, under the status sensor of the appliance.
+
+**Hot water.** A tank from Home Assistant (`water_heater`) shows up in its room, under **Devices**: the temperature, the target with − and +, and the modes the device offers. You can also put it on any tab with **Add tile**.
+
 | Rooms | Room | Room on a phone |
 |---|---|---|
 | ![](screenshots/rooms.webp) | ![](screenshots/room.webp) | ![](screenshots/mobile-room.webp) |
@@ -35,7 +39,7 @@ Temperature and humidity of every room and all thermostats. **Air conditioners**
 |---|
 | ![](screenshots/heating-flat.webp) |
 
-An optional **heat pump** tile shows the outdoor unit, operating status and available readings such as power, modulation, flow and return temperatures, hot water, electricity and heat today, COP, defrost and faults. Enable it in **Settings → Heat pump** and select the relevant sensors. With a boiler as well, both can stand side by side, each with its own state, target temperature and use today.
+An optional **heat pump** tile shows the outdoor unit, operating status and available readings such as power, modulation, flow and return temperatures, hot water, electricity and heat today, COP, defrost and faults. Enable it in **Settings → Heat pump** and select the relevant sensors. With a boiler as well, both can stand side by side, each with its own state, target temperature and use today. In a home where the only thermostat is the heat pump itself, the Heating tab shows it at once: what it does now, its heating and hot water, without radiators and rooms. Panasonic Aquarea (Panasonic Comfort Cloud) readings are found by themselves.
 
 ## Blinds
 

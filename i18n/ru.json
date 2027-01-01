@@ -2249,7 +2249,12 @@
     "Zamknij mimo to": "Всё равно закрыть",
     "Przy bramie": "У ворот",
     "Sprawdź przed ruchem bramy": "Проверять перед движением ворот",
-    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Если один из этих датчиков что-то обнаружит или не даёт показаний, Aura предупредит перед открытием и закрытием. Это только помощь: она не заменяет фотоэлементы и защиту ворот."
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Если один из этих датчиков что-то обнаружит или не даёт показаний, Aura предупредит перед открытием и закрытием. Это только помощь: она не заменяет фотоэлементы и защиту ворот.",
+    "Co widać na kafelku": "Что видно на плитке",
+    "Dostosuj kafelek": "Настроить плитку",
+    "Przyciski i wybór programu": "Кнопки и выбор программы",
+    "Stuknij, aby ukryć albo pokazać. Pełna lista zostaje w „Szczegóły”.": "Нажмите, чтобы скрыть или показать. Полный список остаётся в «Подробности».",
+    "Podgrzewacz wody nie przyjął zmiany.": "Водонагреватель не принял изменение."
   },
   "demo": {
     "Sufit": "Потолочный свет",

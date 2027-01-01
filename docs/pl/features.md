@@ -15,6 +15,10 @@ Kafelki pokoi z temperaturą i liczbą świateł (żarówka zapala lub gasi cał
 
 **Szczegóły AGD.** W pokoju wybierz **Szczegóły** na kafelku pralki, suszarki, zmywarki, ekspresu lub piekarnika. Okno pokazuje dostępne odczyty i przyciski. Start i zatrzymanie wymagają drugiego stuknięcia. **Konserwacja** pokazuje czujniki problemów urządzenia lub encje ostrzeżeń podane w polu `problems` w konfiguracji ręcznej. Przy `popups: false` przycisk otwiera okno Home Assistant.
 
+**Co widać na kafelku AGD.** W oknie **Szczegóły** stuknij **Dostosuj kafelek**. Każdy odczyt, program i przyciski włączysz albo ukryjesz osobno, a przez **Dodaj chip** dodasz inny czujnik, np. moc. Pełna lista zawsze zostaje w **Szczegóły**. To samo okno jest w **Ustawienia → Urządzenia w Aura** pod czujnikiem stanu urządzenia.
+
+**Ciepła woda.** Zbiornik z Home Assistanta (`water_heater`) pojawia się w swoim pokoju, w sekcji **Urządzenia**: temperatura, cel z przyciskami − i + oraz tryby pracy, które podaje urządzenie. Możesz go też dodać na dowolnej zakładce przez **Dodaj kafelek**.
+
 | Pokoje | Pokój | Pokój na telefonie |
 |---|---|---|
 | ![](../screenshots/pl/rooms.webp) | ![](../screenshots/pl/room.webp) | ![](../screenshots/pl/mobile-room.webp) |
@@ -35,7 +39,7 @@ Temperatura i wilgotność każdego pokoju i wszystkie termostaty. **Klimatyzacj
 |---|
 | ![](../screenshots/pl/heating-flat.webp) |
 
-Opcjonalny kafelek **pompy ciepła** pokazuje jednostkę zewnętrzną, stan pracy oraz dostępne odczyty, np. moc, modulację, temperaturę zasilania i powrotu, ciepłą wodę, zużycie energii, uzysk ciepła, COP, odszranianie i usterki. Włącz go w **Ustawienia → Pompa ciepła** i wskaż odpowiednie czujniki. Gdy masz też kocioł, oba źródła mogą stać obok siebie, każde ze swoim stanem, temperaturą i zużyciem dziś.
+Opcjonalny kafelek **pompy ciepła** pokazuje jednostkę zewnętrzną, stan pracy oraz dostępne odczyty, np. moc, modulację, temperaturę zasilania i powrotu, ciepłą wodę, zużycie energii, uzysk ciepła, COP, odszranianie i usterki. Włącz go w **Ustawienia → Pompa ciepła** i wskaż odpowiednie czujniki. Gdy masz też kocioł, oba źródła mogą stać obok siebie, każde ze swoim stanem, temperaturą i zużyciem dziś. Gdy jedynym termostatem w domu jest sama pompa ciepła, zakładka Ogrzewanie pokazuje ją od razu: co teraz robi, ogrzewanie i ciepłą wodę, bez grzejników i pokoi. Odczyty Panasonic Aquarea (Panasonic Comfort Cloud) Aura znajduje sama.
 
 ## Rolety
 

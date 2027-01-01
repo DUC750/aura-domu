@@ -2246,7 +2246,12 @@
     "Zamknij mimo to": "Luk alligevel",
     "Przy bramie": "Ved porten",
     "Sprawdź przed ruchem bramy": "Tjek før porten bevæger sig",
-    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Når en af disse sensorer registrerer noget eller ikke har nogen måling, advarer Aura før åbning og lukning. Det er kun en hjælp: det erstatter ikke portens fotoceller eller sikkerhedsfunktioner."
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Når en af disse sensorer registrerer noget eller ikke har nogen måling, advarer Aura før åbning og lukning. Det er kun en hjælp: det erstatter ikke portens fotoceller eller sikkerhedsfunktioner.",
+    "Co widać na kafelku": "Vises på flisen",
+    "Dostosuj kafelek": "Tilpas flisen",
+    "Przyciski i wybór programu": "Knapper og programvalg",
+    "Stuknij, aby ukryć albo pokazać. Pełna lista zostaje w „Szczegóły”.": "Tryk for at skjule eller vise. Den fulde liste findes stadig under “Detaljer”.",
+    "Podgrzewacz wody nie przyjął zmiany.": "Vandvarmeren afviste ændringen."
   },
   "demo": {
     "Sufit": "Loftlys",

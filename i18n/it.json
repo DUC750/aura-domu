@@ -2246,7 +2246,12 @@
     "Zamknij mimo to": "Chiudi comunque",
     "Przy bramie": "Al cancello",
     "Sprawdź przed ruchem bramy": "Controlla prima di muovere il cancello",
-    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Quando uno di questi sensori rileva qualcosa o non ha una lettura, Aura avvisa prima di aprire e chiudere. È solo un aiuto: non sostituisce le fotocellule né le sicurezze del cancello."
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Quando uno di questi sensori rileva qualcosa o non ha una lettura, Aura avvisa prima di aprire e chiudere. È solo un aiuto: non sostituisce le fotocellule né le sicurezze del cancello.",
+    "Co widać na kafelku": "Cosa si vede nel riquadro",
+    "Dostosuj kafelek": "Personalizza riquadro",
+    "Przyciski i wybór programu": "Pulsanti e scelta del programma",
+    "Stuknij, aby ukryć albo pokazać. Pełna lista zostaje w „Szczegóły”.": "Tocca per nascondere o mostrare. L’elenco completo resta in «Dettagli».",
+    "Podgrzewacz wody nie przyjął zmiany.": "Lo scaldacqua ha rifiutato la modifica."
   },
   "demo": {
     "Sufit": "Plafoniera",

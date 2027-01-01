@@ -2250,7 +2250,12 @@
     "Zamknij mimo to": "Усе одно закрити",
     "Przy bramie": "Біля воріт",
     "Sprawdź przed ruchem bramy": "Перевіряти перед рухом воріт",
-    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Якщо один із цих датчиків щось виявить або не має показань, Aura попередить перед відкриттям і закриттям. Це лише допомога: вона не замінює фотоелементи та захист воріт."
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Якщо один із цих датчиків щось виявить або не має показань, Aura попередить перед відкриттям і закриттям. Це лише допомога: вона не замінює фотоелементи та захист воріт.",
+    "Co widać na kafelku": "Що видно на плитці",
+    "Dostosuj kafelek": "Налаштувати плитку",
+    "Przyciski i wybór programu": "Кнопки та вибір програми",
+    "Stuknij, aby ukryć albo pokazać. Pełna lista zostaje w „Szczegóły”.": "Торкніться, щоб приховати або показати. Повний список лишається в «Подробиці».",
+    "Podgrzewacz wody nie przyjął zmiany.": "Водонагрівач не прийняв зміну."
   },
   "demo": {
     "Sufit": "Стельове світло",

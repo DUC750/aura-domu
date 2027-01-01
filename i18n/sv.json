@@ -2211,7 +2211,12 @@
     "Zamknij mimo to": "Stäng ändå",
     "Przy bramie": "Vid grinden",
     "Sprawdź przed ruchem bramy": "Kontrollera innan grinden rör sig",
-    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "När någon av dessa sensorer upptäcker något eller saknar mätvärde varnar Aura före öppning och stängning. Det är bara en hjälp: det ersätter inte grindens fotoceller eller säkerhetsfunktioner."
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "När någon av dessa sensorer upptäcker något eller saknar mätvärde varnar Aura före öppning och stängning. Det är bara en hjälp: det ersätter inte grindens fotoceller eller säkerhetsfunktioner.",
+    "Co widać na kafelku": "Visas på brickan",
+    "Dostosuj kafelek": "Anpassa brickan",
+    "Przyciski i wybór programu": "Knappar och programval",
+    "Stuknij, aby ukryć albo pokazać. Pełna lista zostaje w „Szczegóły”.": "Tryck för att dölja eller visa. Hela listan finns kvar under ”Detaljer”.",
+    "Podgrzewacz wody nie przyjął zmiany.": "Varmvattenberedaren tog inte emot ändringen."
   },
   "countries": {
     "Australia": "Australien",

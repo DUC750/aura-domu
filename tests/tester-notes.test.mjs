@@ -196,8 +196,8 @@ test('termostat (głowica, podłogówka): przyciski trybu, także włączenie wy
   assert.equal((html.match(/data-act="hvac"/g) || []).length, 3);
   assert.match(html, /data-act="hvac" data-val="heat" data-id="climate.trv" aria-pressed="false" >/);
   assert.match(html, /data-val="off" data-id="climate.trv" aria-pressed="true" disabled/);
-  // kolory tarczy: gradient obrócony z łukiem, zimno przy minusie
-  assert.match(html, /gradientTransform="rotate\(-135 \.5 \.5\)"/);
+  // kolory tarczy: głowica tylko grzeje, więc ciepły łuk
+  assert.match(html, /url\(#dial-warm\)/);
 });
 
 test('Ochrona: rysunek domu na górze pokazuje okna, drzwi i domowników; wielkość Duży / Mały / Ukryty', () => {

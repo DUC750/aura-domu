@@ -2246,7 +2246,12 @@
     "Zamknij mimo to": "ปิดต่อไป",
     "Przy bramie": "ที่ประตูรั้ว",
     "Sprawdź przed ruchem bramy": "ตรวจสอบก่อนประตูรั้วเคลื่อนที่",
-    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "เมื่อเซ็นเซอร์ใดตรวจพบบางสิ่งหรือไม่มีค่า Aura จะเตือนก่อนเปิดและปิด นี่เป็นเพียงตัวช่วย ไม่สามารถใช้แทนโฟโตเซลล์หรือระบบความปลอดภัยของประตูได้"
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "เมื่อเซ็นเซอร์ใดตรวจพบบางสิ่งหรือไม่มีค่า Aura จะเตือนก่อนเปิดและปิด นี่เป็นเพียงตัวช่วย ไม่สามารถใช้แทนโฟโตเซลล์หรือระบบความปลอดภัยของประตูได้",
+    "Co widać na kafelku": "สิ่งที่แสดงบนการ์ด",
+    "Dostosuj kafelek": "ปรับแต่งการ์ด",
+    "Przyciski i wybór programu": "ปุ่มและการเลือกโปรแกรม",
+    "Stuknij, aby ukryć albo pokazać. Pełna lista zostaje w „Szczegóły”.": "แตะเพื่อซ่อนหรือแสดง รายการทั้งหมดยังอยู่ใน “รายละเอียด”",
+    "Podgrzewacz wody nie przyjął zmiany.": "เครื่องทำน้ำร้อนไม่รับการเปลี่ยนแปลง"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

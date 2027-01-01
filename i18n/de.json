@@ -2246,7 +2246,12 @@
     "Zamknij mimo to": "Trotzdem schließen",
     "Przy bramie": "Am Tor",
     "Sprawdź przed ruchem bramy": "Vor der Torbewegung prüfen",
-    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Wenn einer dieser Sensoren etwas erkennt oder keinen Messwert hat, warnt Aura vor dem Öffnen und Schließen. Das ist nur eine Hilfe: Es ersetzt weder die Lichtschranken noch die Sicherheitseinrichtungen des Tors."
+    "Gdy któryś z tych czujników coś wykryje albo nie ma odczytu, Aura ostrzeże przed otwarciem i zamknięciem. To tylko pomoc: nie zastępuje fotokomórek ani zabezpieczeń bramy.": "Wenn einer dieser Sensoren etwas erkennt oder keinen Messwert hat, warnt Aura vor dem Öffnen und Schließen. Das ist nur eine Hilfe: Es ersetzt weder die Lichtschranken noch die Sicherheitseinrichtungen des Tors.",
+    "Co widać na kafelku": "Auf der Kachel zu sehen",
+    "Dostosuj kafelek": "Kachel anpassen",
+    "Przyciski i wybór programu": "Tasten und Programmwahl",
+    "Stuknij, aby ukryć albo pokazać. Pełna lista zostaje w „Szczegóły”.": "Zum Aus- oder Einblenden antippen. Die ganze Liste bleibt unter „Details“.",
+    "Podgrzewacz wody nie przyjął zmiany.": "Der Warmwasserbereiter hat die Änderung abgelehnt."
   },
   "demo": {
     "Sufit": "Deckenlicht",

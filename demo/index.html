@@ -102,6 +102,8 @@ if (q.has('ventilation')) {
 put('vacuum.robot', 'docked', {friendly_name: L('Robot sprzątający', 'Robot vacuum'), battery_level: 100, fan_speed: 'standard', fan_speed_list: ['quiet', 'standard', 'turbo', 'max'], supported_features: 8192 | 4 | 16 | 32 | 64 | 512});
 put('sensor.zmywarka_status', 'running', {friendly_name: L('Zmywarka', 'Dishwasher')});
 put('sensor.zmywarka_pozostalo', '38', {unit_of_measurement: 'min', friendly_name: L('Pozostało', 'Remaining')});
+put('select.zmywarka_program', 'eco_50', {friendly_name: L('Program', 'Programme'), options: ['eco_50', 'auto_65', 'quick_45']});
+sens('sensor.zmywarka_moc', 120, 'W', 'power', L('Zmywarka Moc', 'Dishwasher Power', 'Zmywarka', 'Moc'));
 put('sensor.zmywarka_postep', '55', {unit_of_measurement: '%', friendly_name: L('Postęp', 'Progress')});
 // --- kalendarze ---
 put('calendar.rodzina', 'off', {friendly_name: L('Rodzina', 'Family'), supported_features: 1});
@@ -242,7 +244,7 @@ if (q.has('heat_pump') || q.has('heat_both')) {
   sens('sensor.pc_zasilanie', 34.5, '°C', 'temperature', L('Pompa ciepła Zasilanie', 'Heat pump Flow temperature', 'Pompa ciepła', 'Temperatura zasilania'));
   sens('sensor.pc_powrot', 29.8, '°C', 'temperature', L('Pompa ciepła Powrót', 'Heat pump Return temperature', 'Pompa ciepła', 'Temperatura powrotu'));
   sens('sensor.pc_zasilanie_zadane', 35, '°C', 'temperature', L('Pompa ciepła Zasilanie zadane', 'Heat pump Flow setpoint', 'Pompa ciepła', 'Zadana temperatura zasilania'));
-  put('water_heater.pc_cwu', 'eco', {friendly_name: L('Ciepła woda', 'Hot water'), current_temperature: 48, temperature: 50, operation_mode: 'eco'});
+  put('water_heater.pc_cwu', 'eco', {friendly_name: L('Ciepła woda', 'Hot water'), current_temperature: 48, temperature: 50, operation_mode: 'eco', min_temp: 40, max_temp: 65, supported_features: 3, operation_list: ['off', 'eco', 'heat_pump']});
   sens('sensor.pc_prad_dzis', 7.8, 'kWh', 'energy', L('Pompa ciepła Prąd dziś', 'Heat pump Electricity today', 'Pompa ciepła', 'Prąd dziś'));
   sens('sensor.pc_cieplo_dzis', 31.2, 'kWh', 'energy', L('Pompa ciepła Ciepło dziś', 'Heat pump Heat today', 'Pompa ciepła', 'Ciepło dziś'));
   bin('binary_sensor.pc_odszranianie', false, undefined, L('Pompa ciepła Odszranianie', 'Heat pump Defrost', 'Pompa ciepła', 'Odszranianie'));
@@ -362,7 +364,7 @@ const config = {
       lights: [{entity: 'switch.kuchnia_glowne', name: L('Światło główne', 'Main light')}, {entity: 'light.kuchnia_led', name: L('LED blat', 'Worktop LED')}, {entity: 'switch.kuchnia_okap', name: L('Okap', 'Cooker hood')}],
       climate: [{entity: 'climate.kuchnia_glowica', name: L('Głowica', 'Radiator valve')}], media: [{entity: 'media_player.kuchnia_glosnik', name: L('Głośnik', 'Speaker')}],
       sensors: [{entity: 'binary_sensor.kuchnia_okno', name: L('Okno', 'Window'), type: 'window'}, {entity: 'binary_sensor.kuchnia_zalanie', name: L('Wyciek pod zlewem', 'Leak under the sink', 'Wyciek', 'Pod zlewem'), type: 'leak'}],
-      devices: [{type: 'dishwasher', name: L('Zmywarka', 'Dishwasher'), status: 'sensor.zmywarka_status', remaining: 'sensor.zmywarka_pozostalo', progress: 'sensor.zmywarka_postep'}]},
+      devices: [{type: 'dishwasher', name: L('Zmywarka', 'Dishwasher'), status: 'sensor.zmywarka_status', remaining: 'sensor.zmywarka_pozostalo', progress: 'sensor.zmywarka_postep', program: 'select.zmywarka_program'}]},
     {id: 'sypialnia', floor: L('Piętro', 'First floor'), name: L('Sypialnia', 'Bedroom'), subtitle: L('Cisza i spokój.', 'Peace and quiet.'), temperature: 'climate.sypialnia_klima',
       lights: [{entity: 'switch.sypialnia_glowne', name: L('Światło', 'Light')}, {entity: 'light.sypialnia_nocna', name: L('Lampka nocna', 'Bedside lamp')}],
       climate: [{entity: 'climate.sypialnia_klima', name: L('Klimatyzacja', 'Air conditioner')}], covers: [{entity: 'cover.sypialnia_roleta', name: L('Roleta', 'Blind')}]},
@@ -374,7 +376,7 @@ const config = {
       sensors: [{entity: 'binary_sensor.lazienka_ruch', name: L('Obecność', 'Presence'), type: 'motion'}, {entity: 'binary_sensor.lazienka_zalanie', name: L('Wyciek · prysznic', 'Leak · shower', 'Wyciek', 'Prysznic'), type: 'leak'}]},
     {id: 'pralnia', floor: L('Parter', 'Ground floor'), name: L('Pralnia', 'Laundry'), subtitle: L('Pranie pod kontrolą.', 'Laundry under control.'),
       sensors: [{entity: 'binary_sensor.pralnia_zalanie', name: L('Wyciek · pralka', 'Leak · washer', 'Wyciek', 'Pralka'), type: 'leak'}],
-      devices: [{type: 'washer', name: L('Pralka', 'Washer'), status: 'sensor.pralka_status', remaining: 'sensor.pralka_pozostalo', temperature: 'sensor.pralka_temperatura'}, {type: 'dryer', name: L('Suszarka', 'Dryer'), status: 'sensor.suszarka_status'}]},
+      devices: [{type: 'washer', name: L('Pralka', 'Washer'), status: 'sensor.pralka_status', remaining: 'sensor.pralka_pozostalo', temperature: 'sensor.pralka_temperatura'}, {type: 'dryer', name: L('Suszarka', 'Dryer'), status: 'sensor.suszarka_status'}, ...(q.has('heat_pump') ? [{type: 'water_heater', entity: 'water_heater.pc_cwu'}] : [])]},
   ],
   climate: [{entity: 'climate.salon', name: L('Termostat · salon', 'Thermostat · living room', 'Termostat', 'Salon')}, {entity: 'climate.sypialnia_klima', name: L('Klimatyzacja · sypialnia', 'Air conditioner · bedroom', 'Klimatyzacja', 'Sypialnia')}],
   // ?heating=rooms: mieszkanie bez kotła (same głowice), do zrzutu ekranu zakładki Ogrzewanie w mieszkaniu
@@ -552,6 +554,7 @@ hass = {states: {}, entities: serverReg.entities, devices: serverReg.devices, ar
       if (service === 'turn_off') c[id] = {state: 'off'};
       if (service === 'toggle') c[id] = {state: cur.state === 'on' ? 'off' : 'on'};
       if (service === 'set_temperature') c[id] = {attributes: {temperature: data.temperature}};
+      if (service === 'set_operation_mode') c[id] = {state: data.operation_mode, attributes: {operation_mode: data.operation_mode}};
       if (service === 'set_hvac_mode') c[id] = {state: data.hvac_mode, attributes: {hvac_action: data.hvac_mode === 'off' ? 'off' : data.hvac_mode === 'cool' ? 'cooling' : data.hvac_mode === 'heat' ? 'heating' : 'idle'}};
       if (domain === 'climate' && service === 'turn_off') c[id] = {state: 'off', attributes: {hvac_action: 'off'}};
       if (domain === 'climate' && service === 'turn_on') c[id] = {state: 'cool', attributes: {hvac_action: 'cooling'}};
