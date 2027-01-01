@@ -26,3 +26,8 @@ test('#501: devices that can cool, and unknown ones, keep the blue start', () =>
 test('#501: the two dials do not share one gradient id', () => {
   assert.notEqual(dial(['off','heat']).id, dial(['off','cool','heat']).id);
 });
+
+test('#501: the warm dial goes clearly from light orange to red, the other dial keeps its colours', async () => {
+  const src = await (await import('node:fs/promises')).readFile(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  for (const colour of ['#f7c794', '#f08a3c', '#d93a1e', '#7aa7e0', '#e9a56b', '#e9643f']) assert.ok(src.includes(colour), colour);
+});
