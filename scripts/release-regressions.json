@@ -1048,6 +1048,20 @@
     ],
     "0.43.0 voice window and messages above the bottom menu (PR #508)": [
       "above-bottom-menu.test.mjs"
+    ],
+    "0.44.0 a time for each watering zone, time left, name of the tile": [
+      "watering-systems.test.mjs",
+      "watering-bins-calendar.test.mjs"
+    ],
+    "0.44.0 Edit, Remove and show again for charts in rooms and on tabs (#510)": [
+      "history-tile-368.test.mjs"
+    ],
+    "0.44.0 Energy settings as topics": [
+      "settings-topics-hide-tab.test.mjs",
+      "settings-sections.test.mjs"
+    ],
+    "0.44.0 no sideways pixel on phones": [
+      "above-bottom-menu.test.mjs"
     ]
   },
   "translationKeys": [

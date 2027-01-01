@@ -1,16 +1,23 @@
 # Changelog
 
-## Unreleased
+## 0.44.0
 
+**New**
+- **Garden watering, a time for each zone:** sprinklers give different amounts of water, so every zone can have its own time. Open Zones, names and time on the tile and type the minutes, 1 to 180. A zone without its own time keeps the shared one.
+- **Garden watering, time left:** a zone started in Aura counts down on the tile, on the device that started it. B-hyve, RainMachine, Irrigation Unlimited and Gardena Bluetooth tell the end themselves, so there it works for every start. Otherwise Aura shows how long the zone has been running.
+
+**Changed**
+- **Garden watering:** − and + change the time by one minute.
+- **Energy settings:** Settings → Energy is now a short list of topics, like Home and Heating. Every setting is still there.
+
+**Fixed**
 - **Charts in a room:** Edit in Customise opens the settings of a chart tile again. Before, nothing happened.
-- **Energy settings:** Settings → Energy is now a short list of topics, like Home and Heating. Tap one to open it.
-- **Garden watering, a time for each zone:** Settings → Devices → Garden watering → Zones, names and time. Type the minutes, 1 to 180. A zone without its own time keeps the shared one, and − and + on the tile now change it by one minute.
-- **Garden watering, time left:** a zone started in Aura counts down on the tile of that device. B-hyve, RainMachine, Irrigation Unlimited and Gardena Bluetooth tell the end themselves, so there it works for every start. Otherwise Aura shows how long the zone has been running.
-- **Garden watering, the name of the tile:** a name given in the window of the controller can now be changed in Settings too.
-- **Charts:** a chart on Security shows even when it is the only added tile, and Edit and Remove work there and for a Heating chart shown in Climate. A hidden chart can be shown again on every tab and in rooms.
+- **Charts on other tabs:** a chart on Security shows even when it is the only added tile, and Edit and Remove work there. They also work for a Heating chart shown in Climate. A hidden chart can be shown again in rooms and on every tab.
+- **Name of the watering tile:** a name given in the window of the controller can now be changed in Settings too.
 - **Setup diagnostics:** the Settings button opens the right topic.
-- **Help pages:** corrected paths to settings.
 - **Phones:** the page no longer moves sideways by one pixel after scrolling.
+- **Help pages:** corrected paths to settings.
+- Thank you all for your suggestions, reports and fixes!
 
 ## 0.43.0
 
