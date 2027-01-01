@@ -28,3 +28,28 @@ test('a managed area is read-only in the UI',()=>{
   card.toast = () => {};
   assert.equal(card.editSharedArea('customTabs',()=>assert.fail('must not edit')),true);
 });
+test('an open admin draft does not offer editing of a managed area, and Aura names the YAML as the source',()=>{
+  const card = setup({managed:{customTabs:tabs,navigation:{},entities:{}}}), toasts = [];
+  card.toast = text=>toasts.push(text);
+  const draft = {base:null,enabled:true,sections:{customTabs:{own1:{name:'Draft'}},navigation:{},entities:{},rooms:{}}};
+  card.activeSharedDraft = () => draft;
+  assert.equal(card.canEditOwnTabs(),false);
+  assert.equal(card.canPlaceDevices(),false);
+  assert.equal(card.tabHideButton('climate'),'');
+  assert.equal(card.ownSave(()=>assert.fail('must not edit')),false);
+  assert.deepEqual(toasts,['Z konfiguracji YAML']);
+  assert.match(card.savedWhere(true,false,'navigation'),/Z konfiguracji YAML/);
+  card.managed = {};
+  assert.equal(card.canEditOwnTabs(),true);
+  assert.match(card.savedWhere(true,false,'navigation'),/Wspólna konfiguracja pulpitu/);
+});
+test('a managed section replaces the personal one, which comes back without it',()=>{
+  const card = setup({});
+  card._hass = {...makeHass({entities:[{id:'light.a',name:'A',state:'on'},{id:'light.b',name:'B',state:'on'}]}),user:{id:'u',is_admin:true}};
+  card.prefs().entities['light.a'] = {name:'Mine'};
+  const names = () => { card.invalidate(); return plain(['light.a','light.b'].map(id=>card.layoutPrefs('entities')[id]?.name ?? '')); };
+  card.setConfig({managed:{entities:{'light.b':{name:'YAML'}}}});
+  assert.deepEqual(names(),['','YAML']);
+  card.setConfig({});
+  assert.deepEqual(names(),['Mine','']);
+});

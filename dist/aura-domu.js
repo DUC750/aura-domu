@@ -5831,6 +5831,16 @@ const sharedSections = {
     hidden:ids=>sharedList(ids,30,id=>sharedEntityId(id) && id.startsWith('person.')),
   }),
 };
+// Layout managed from the card YAML (`managed:`), so it can be edited with the dashboard config.
+// Same shape and validation as the shared dashboard sections; invalid sections are ignored.
+const managedSections = config => {
+  const out = {};
+  for (const [area,value] of Object.entries(isObj(config?.managed) ? config.managed : {})) {
+    if (Object.hasOwn(sharedSections,area) && sharedSections[area](value)) out[area] = structuredClone(value);
+    else console.warn(`aura-domu: ignored invalid "managed.${area}"`);
+  }
+  return out;
+};
 const readSharedDashboard = (value,dashboard) => {
   if (value == null) return {status:'empty'};
   if (!screenFields(value,{v:v=>v === 1,dashboard:d=>d === dashboard,enabled:sharedFlag,
@@ -5956,6 +5966,7 @@ class AuraDomu extends HTMLElement {
 
   setConfig(config) {
     this.config = config || {};
+    this.managed = managedSections(this.config);
     if (this.isConnected && this.virtualStorageKey !== this.virtualDashboardKey()) this.startPrefs();
     this.applyLang();
     this.invalidate();
@@ -7019,7 +7030,7 @@ class AuraDomu extends HTMLElement {
     const waiting = this.virtualStorageStatus === 'loading' && tc.add.some(id=>this.virtualTileId(id));
     if (!readable.length && !itemsByKey.size && !editing && !waiting) body = this.canEditOwnTabs()
       ? `<div class="own-empty"><p class="empty">${escapeHTML(T('Ta zakładka jest jeszcze pusta. Dodaj kafelki z dowolnych urządzeń, scen albo czujników z Home Assistant.'))}</p><div class="device-actions"><button class="mini" data-act="tab-add" data-val="${key}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button></div></div>`
-      : `<p class="empty">${escapeHTML(T('Ustawia administrator pulpitu'))}</p>`;
+      : `<p class="empty">${escapeHTML(T(this.sharedOwner('customTabs')))}</p>`;
     this.setHTML(`#${key}-body`,body);
     if (hero !== 'none' && textMode === 'auto') {
       const rows = readable.map(id=>this.row(id)).filter(r=>r && available(r) && toggleDomains.has(r.domain) && ['on','off'].includes(r.state)), on = rows.filter(r=>r.state === 'on').length;
@@ -7552,7 +7563,7 @@ class AuraDomu extends HTMLElement {
   // the whole tab off the menu, from the tab itself; not for Home, and not for Bins shown inside Calendar
   tabHideButton(tab) {
     if (tab === 'home' || tab === 'bins' && this.binsInCalendar()) return '';
-    if (OWN_TABS.includes(tab) ? !this.canEditOwnTabs() : this.sharedArea('navigation') && !this.activeSharedDraft()?.sections.navigation) return '';
+    if (OWN_TABS.includes(tab) ? !this.canEditOwnTabs() : this.sharedArea('navigation') && !this.draftArea('navigation')) return '';
     return `<button class="mini" data-act="tab-hide-page" data-val="${escapeHTML(tab)}">${icon('power')}${escapeHTML(T('Ukryj tę zakładkę'))}</button>`;
   }
   hideTabPage(tab) {
@@ -11749,7 +11760,7 @@ class AuraDomu extends HTMLElement {
   }
   canPlaceDevices() {
     const draft = this.activeSharedDraft();
-    if (draft?.sections.entities) return true;
+    if (this.draftArea('entities')) return true;
     return !this.sharedArea('entities') && !(draft?.base?.enabled && draft.base.sections.entities);
   }
   renderSetupHelp() {
@@ -12055,12 +12066,12 @@ class AuraDomu extends HTMLElement {
   // so a deleted tab cannot come back from the old place
   canEditOwnTabs() {
     const draft = this.activeSharedDraft();
-    if (draft?.sections.customTabs) return !draft.saving && !draft.status && !draft.backupRead && !draft.restore;
+    if (this.draftArea('customTabs')) return !draft.saving && !draft.status && !draft.backupRead && !draft.restore;
     return !this.sharedArea('customTabs') && !(draft?.base?.enabled && draft.base.sections.customTabs);
   }
   // direct: a new tab belongs to the account at once, also while another page is being edited as a draft
   ownSave(change,direct = false) {
-    if (!this.canEditOwnTabs()) { this.toast(T('Ustawia administrator pulpitu')); return false; }
+    if (!this.canEditOwnTabs()) { this.toast(T(this.sharedOwner('customTabs'))); return false; }
     const shared = this.sharedArea('customTabs');
     if (shared) {
       this.editSharedArea('customTabs',own=>{
@@ -19232,7 +19243,7 @@ class AuraDomu extends HTMLElement {
     const secBtn = this.$('#security [data-act="sec-edit"]');
     if (secBtn?.setAttribute) { secBtn.setAttribute('aria-pressed',String(editing)); secBtn.setAttribute('aria-label',secLabel); secBtn.title = secLabel; }
     const secHidden = order.filter(x=>!x.on);
-    const tools = editing ? `<div class="edit-tools">${this.sharedArea('security') ? `<p class="edit-hint">${T('Wspólna konfiguracja pulpitu')}</p>` : ''}
+    const tools = editing ? `<div class="edit-tools">${this.sharedArea('security') ? `<p class="edit-hint">${T(this.managed?.security ? 'Z konfiguracji YAML' : 'Wspólna konfiguracja pulpitu')}</p>` : ''}
         <div class="device-actions"><button class="mini" data-act="tab-add" data-val="security" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${this.securityActionAddButton()}${this.tabHideButton('security')}${this.sectionReset('security')}${sc.add.some(id=>!actions[id]) ? `<button class="mini" data-act="tab-area" data-val="security" aria-pressed="${!sc.noarea}">${icon('rooms')}${escapeHTML(T(sc.noarea ? 'Pokaż nazwy obszarów' : 'Ukryj nazwy obszarów'))}</button>` : ''}${hasSecAdd ? `<button class="mini" data-act="tab-reset" data-val="security">${icon('arrow')}${escapeHTML(T('Przywróć układ kafelków'))}</button>` : ''}${this.segment('Obrazek na górze',Object.entries(heroSizes).map(([k,[text]])=>['sec-hero',k,text,k === heroSize]))}${this.segment('Kamery na żywo',[['cam-live','off','Wyłączone',!live],['cam-live','on','Włączone',live]])}</div>
         ${live ? `<p class="edit-hint">${T('Obraz na żywo zużywa więcej danych. Działa tylko, gdy ta zakładka jest otwarta.')}</p>` : ''}
         ${secHidden.length ? `<p class="note-line">${escapeHTML(T(this.sharedArea('security') ? 'Ukryte sekcje' : 'Ukryte sekcje (tylko to urządzenie)'))}</p><div class="device-actions">${secHidden.map(({key})=>`<button class="mini" data-act="sec-toggle" data-val="${key}" aria-label="${escapeHTML(T('Pokaż sekcję: {n}',{n:secLabelOf(key)}))}">+ ${escapeHTML(secLabelOf(key))}</button>`).join('')}</div>` : ''}<!--sec-hidden--></div>` : '';
@@ -23702,7 +23713,8 @@ class AuraDomu extends HTMLElement {
   // Where a Settings tile saves: always the same short text right below its title.
   // Without the account store everything stays in this browser, so the label says so.
   savedWhere(device,account,area = '') {
-    const parts = [device && (area && this.sharedArea(area) ? 'Wspólna konfiguracja pulpitu' : 'To urządzenie'),account && (!device && area && this.sharedArea(area) ? 'Wspólna konfiguracja pulpitu' : this.ensureStore().status === 'synced' ? 'Moje konto' : 'To urządzenie')].filter(Boolean);
+    const shared = this.managed?.[area] ? 'Z konfiguracji YAML' : 'Wspólna konfiguracja pulpitu';
+    const parts = [device && (area && this.sharedArea(area) ? shared : 'To urządzenie'),account && (!device && area && this.sharedArea(area) ? shared : this.ensureStore().status === 'synced' ? 'Moje konto' : 'To urządzenie')].filter(Boolean);
     return `<small class="saved-where">${[...new Set(parts)].map(text=>escapeHTML(T(text))).join(' · ')}</small>`;
   }
   renderSettings(rooms,rows) {
@@ -23795,8 +23807,8 @@ class AuraDomu extends HTMLElement {
       <button class="round" data-act="menu-link-up" data-val="${i}" aria-label="${escapeHTML(T('Przesuń wyżej: {n}',{n:item.name}))}" ${i === 0 ? 'disabled' : ''}>▲</button>
       <button class="round" data-act="menu-link-down" data-val="${i}" aria-label="${escapeHTML(T('Przesuń niżej: {n}',{n:item.name}))}" ${i === list.length - 1 ? 'disabled' : ''}>▼</button>
       <button class="round" data-act="menu-link-del" data-val="${i}" aria-label="${escapeHTML(T('Usuń: {n}',{n:item.name}))}">×</button>` : ''}</div>`).join('');
-    const tabs = `<article class="tile wide-tile" id="menu-tabs" data-words="${tabWords}"><span class="label">${icon('rooms')}${T('Zakładki w menu')}</span>${this.savedWhere(true,true,'navigation')}<div class="card-body"><p class="note-line">${T(this.sharedArea('navigation') ? 'Ustawia administrator pulpitu' : 'Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.')}</p><div class="tab-toggles">${toggles}</div>
-      <div class="ui-pref own-tab-pref"><p>${escapeHTML(T('Własne zakładki'))}</p><p class="note-line">${escapeHTML(T(this.sharedArea('customTabs') ? canEditOwn ? 'Podgląd tylko w tej sesji. Użyj zwykłych ustawień.' : 'Ustawia administrator pulpitu' :
+    const tabs = `<article class="tile wide-tile" id="menu-tabs" data-words="${tabWords}"><span class="label">${icon('rooms')}${T('Zakładki w menu')}</span>${this.savedWhere(true,true,'navigation')}<div class="card-body"><p class="note-line">${T(this.sharedArea('navigation') ? this.sharedOwner('navigation') : 'Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.')}</p><div class="tab-toggles">${toggles}</div>
+      <div class="ui-pref own-tab-pref"><p>${escapeHTML(T('Własne zakładki'))}</p><p class="note-line">${escapeHTML(T(this.sharedArea('customTabs') ? canEditOwn ? 'Podgląd tylko w tej sesji. Użyj zwykłych ustawień.' : this.sharedOwner('customTabs') :
         'Pusta zakładka z własną nazwą i ikoną. Kafelki dodasz kołem zębatym na tej zakładce. Zapis: Twoje konto HA. Najwyżej {n}.',{n:OWN_TABS.length}))}</p>${canEditOwn && !ownFree.length ? `<p class="note-line">${escapeHTML(T('Brak wolnych miejsc na kopię zakładki.'))}</p>` : ''}<div class="device-actions"><button class="mini" data-act="own-tab-new" aria-haspopup="dialog" ${canEditOwn && ownFree.length ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj zakładkę'))}</button></div></div>
       <div class="ui-pref own-tab-pref"><p>${escapeHTML(T('Skróty do innych pulpitów HA'))}</p><p class="note-line">${escapeHTML(T('Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.'))}</p>${linkRows ? `<div class="card-list">${linkRows}</div>` : ''}<div class="device-actions"><button class="mini" data-act="menu-link-new" aria-haspopup="dialog" ${menuLinks.length < MENU_LINK_MAX ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj skrót'))}</button></div></div></div></article>`;
     const homeList = this.homeCards(), noCovers = !this.coverSummary(), noBins = !this.tabAvailable('bins');
@@ -24276,12 +24288,18 @@ class AuraDomu extends HTMLElement {
     if (this._hass?.user?.is_admin && sameSharedDashboardScope(draft?.scope,this.sharedDashboardScope())) return draft;
   }
   sharedArea(area) {
+    if (this.managed?.[area]) return this.managed[area];
     const draft = this.activeSharedDraft();
     if (draft) return draft.sections[area];
     const snapshot = this.sharedDashboardState().snapshot;
     return snapshot?.enabled ? snapshot.sections[area] : undefined;
   }
+  // who sets a shared area, for notes and toasts
+  sharedOwner(area) { return this.managed?.[area] ? 'Z konfiguracji YAML' : 'Ustawia administrator pulpitu'; }
+  // the section open in the admin's draft; an area from the card YAML is never editable
+  draftArea(area) { return this.managed?.[area] ? undefined : this.activeSharedDraft()?.sections[area]; }
   editSharedArea(area,edit) {
+    if (this.managed?.[area]) { this.toast(T(this.sharedOwner(area))); return true; }
     const draft = this.activeSharedDraft();
     if (!draft?.sections[area]) {
       if (!this.sharedArea(area) && !(draft?.base?.enabled && draft.base.sections[area])) return false;
@@ -25543,9 +25561,9 @@ class AuraDomu extends HTMLElement {
     if (act === 'prefs-undo') this.undoImport();
     if (act === 'edit-mode') this.toggleDraft(this.pageScope(),on=>{ this.editMode = on; });
     if (act === 'tab-edit' && tabKeyOk(button.dataset.val)) {
-      if (button.dataset.val === 'home' && this.sharedArea('home') && !this.activeSharedDraft() ||
+      if (button.dataset.val === 'home' && this.sharedArea('home') && (this.managed?.home || !this.activeSharedDraft()) ||
           OWN_TABS.includes(button.dataset.val) && !this.canEditOwnTabs()) {
-        this.toast(T('Ustawia administrator pulpitu')); return;
+        this.toast(T(this.sharedOwner(button.dataset.val === 'home' ? 'home' : 'customTabs'))); return;
       }
       const tab = button.dataset.val;
       this.toggleDraft(tab,on=>{ this.tabEdit = on ? tab : null; }); return; }
@@ -25846,7 +25864,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'todo-show-done') { this.todoShowDone = true; delete this.signatures['.aura-dialog']; this.renderEditor(); }
     if (act === 'todo-clear') void this.todoDo('remove_completed_items',{});
     if (act === 'tab-rename' && standardTab(button.dataset.val)) {
-      if (this.sharedArea('navigation') && !this.activeSharedDraft()) this.toast(T('Ustawia administrator pulpitu'));
+      if (this.sharedArea('navigation') && (this.managed?.navigation || !this.activeSharedDraft())) this.toast(T(this.sharedOwner('navigation')));
       else this.openEditor({type:'tabname',key:button.dataset.val});
     }
     if (act === 'tt-del' && button.dataset.val) void this.ttDelete(button.dataset.val);

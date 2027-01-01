@@ -4,6 +4,7 @@
 
 - **Cars:** the small 12 V battery, for example the service battery of a Peugeot, is no longer shown as the charge of the car.
 - **Garden watering:** a switch can be chosen as a program, for example Program A of a Holman controller. Before, only scripts and buttons were offered.
+- **Layout from YAML (optional, for advanced users):** the new `managed` option sets own tabs, menu names, device names and more in the card YAML, so a script or a tool can edit them. Such a section cannot be changed in Aura, and Aura says where it comes from. Without this option nothing changes.
 - **Settings:** topics inside a section open and close with the same round effect as all other tiles.
 
 ## 0.45.0
