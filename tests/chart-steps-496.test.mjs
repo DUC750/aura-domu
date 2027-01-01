@@ -94,7 +94,7 @@ test('the chart is refreshed every minute and a short break keeps the last pictu
   card.root = {querySelectorAll:q => q === '[data-chart]' ? [{dataset:{chart:key}, closest:() => false}] : []}; card.queue = () => {};
   card.syncHistoryTiles(); await wait(); await wait();
   const first = calls; card.syncHistoryTiles(); assert.equal(calls, first, 'not asked again within a minute');
-  const entry = card.historyMemo().get(key); entry.data.next = 0; fail = true;
+  const entry = card.historyMemo().get(key); entry.data.next = 1; fail = true;
   card.syncHistoryTiles(); await wait(); await wait();
   assert.ok(calls > first); assert.ok(card.historyMemo().get(key).data); assert.ok(!card.historyMemo().get(key).error);
 });

@@ -1896,6 +1896,7 @@
     "Te liczniki z panelu Energia HA nie mają czujnika mocy. Aura bierze z nich tylko kWh.": "Disse målere fra HA-energipanelet har ingen effektsensor. Aura henter kun kWh fra dem.",
     "Aura nie zna mocy paneli, bo licznik z panelu Energia HA nie ma czujnika mocy. Dodaj tu czujnik mocy (W) każdego falownika.": "Aura kender ikke solcellernes effekt, fordi en måler fra HA-energipanelet ikke har en effektsensor. Tilføj effektsensoren (W) for hver inverter her.",
     "nie liczone": "tælles ikke med",
+    "Ten sam czujnik jest w sieci i w panelach: {n}. Zostaw go tylko w jednym miejscu, inaczej sieć i dom są błędne.": "Den samme sensor bruges til både elnettet og solcellerne: {n}. Behold den kun ét sted, ellers bliver tallene for elnettet og huset forkerte.",
     "To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.": "Det er den samme sensor som for elnettet. Med solceller eller batteri bliver husets forbrug så forkert. Fjern den, så beregner Aura det selv.",
     "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "Tegningen under overskriften på fanen Energi. De samme værdier står på felterne.",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Effektsensorer for enheder, for eksempel en solcelle-varmestav, som separate grene af hjemmet. Diagrammet har plads til 4, flere vises kun som felter.",

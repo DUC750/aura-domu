@@ -1899,6 +1899,7 @@
     "Przywróć pełne okresy": "Restore full periods",
     "Zużycie na karcie Energia": "Usage on the Energy card",
     "Odbiorniki na diagramie": "Consumers in the diagram",
+    "Ten sam czujnik jest w sieci i w panelach: {n}. Zostaw go tylko w jednym miejscu, inaczej sieć i dom są błędne.": "The same sensor is used for the grid and the solar panels: {n}. Keep it in one place only, otherwise the grid and the home use are wrong.",
     "To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.": "This is the same sensor as the grid. With solar panels or a battery the home use is then wrong. Remove it and Aura works it out itself.",
     "Diagram przepływu energii": "Energy flow diagram",
     "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "The drawing below the header of the Energy tab. The same values are on the tiles.",

@@ -1745,6 +1745,7 @@
     "Te liczniki z panelu Energia HA nie mają czujnika mocy. Aura bierze z nich tylko kWh.": "Тези измервателни уреди от таблото „Енергия“ на HA нямат сензор за мощност. Aura взема от тях само kWh.",
     "Aura nie zna mocy paneli, bo licznik z panelu Energia HA nie ma czujnika mocy. Dodaj tu czujnik mocy (W) każdego falownika.": "Aura не знае мощността на панелите, защото измервателен уред от таблото „Енергия“ на HA няма сензор за мощност. Добавете тук сензора за мощност (W) на всеки инвертор.",
     "nie liczone": "не се брои",
+    "Ten sam czujnik jest w sieci i w panelach: {n}. Zostaw go tylko w jednym miejscu, inaczej sieć i dom są błędne.": "Един и същ сензор е избран за мрежата и за панелите: {n}. Оставете го само на едно място, иначе данните за мрежата и дома са грешни.",
     "To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.": "Това е същият сензор като за мрежата. При панели или батерия консумацията на дома тогава е грешна. Премахнете го и Aura ще я изчисли сама.",
     "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "Рисунката под заглавието на раздела Енергия. Същите стойности са и на плочките.",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Сензори за мощност на устройства, например PV нагревател, като отделни клонове на дома. В диаграмата се побират 4, повече се показват само като плочки.",

@@ -1896,6 +1896,7 @@
     "Te liczniki z panelu Energia HA nie mają czujnika mocy. Aura bierze z nich tylko kWh.": "Estes contadores do painel Energia do HA não têm sensor de potência. O Aura só usa os kWh deles.",
     "Aura nie zna mocy paneli, bo licznik z panelu Energia HA nie ma czujnika mocy. Dodaj tu czujnik mocy (W) każdego falownika.": "O Aura não conhece a potência solar, porque um contador do painel Energia do HA não tem sensor de potência. Adicione aqui o sensor de potência (W) de cada inversor.",
     "nie liczone": "não contado",
+    "Ten sam czujnik jest w sieci i w panelach: {n}. Zostaw go tylko w jednym miejscu, inaczej sieć i dom są błędne.": "O mesmo sensor está na rede e nos painéis: {n}. Deixe-o só num lugar, caso contrário os valores da rede e da casa ficam errados.",
     "To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.": "É o mesmo sensor da rede. Com painéis ou bateria, o consumo da casa fica errado. Remova-o e a Aura calcula-o sozinha.",
     "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "O desenho por baixo do cabeçalho do separador Energia. Os mesmos valores estão nos mosaicos.",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Sensores de potência de dispositivos, por exemplo uma resistência solar, como ramos separados da casa. No diagrama cabem 4, os restantes aparecem só como mosaicos.",

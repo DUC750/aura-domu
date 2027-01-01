@@ -1897,6 +1897,7 @@
     "Te liczniki z panelu Energia HA nie mają czujnika mocy. Aura bierze z nich tylko kWh.": "Aceste contoare din panoul Energie HA nu au senzor de putere. Aura preia din ele doar kWh.",
     "Aura nie zna mocy paneli, bo licznik z panelu Energia HA nie ma czujnika mocy. Dodaj tu czujnik mocy (W) każdego falownika.": "Aura nu cunoaște puterea panourilor, deoarece un contor din panoul Energie HA nu are senzor de putere. Adaugă aici senzorul de putere (W) al fiecărui invertor.",
     "nie liczone": "nu se numără",
+    "Ten sam czujnik jest w sieci i w panelach: {n}. Zostaw go tylko w jednym miejscu, inaczej sieć i dom są błędne.": "Același senzor este folosit pentru rețea și pentru panouri: {n}. Păstrează-l într-un singur loc, altfel valorile rețelei și ale casei sunt greșite.",
     "To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.": "Este același senzor ca pentru rețea. Cu panouri sau baterie, consumul casei este atunci greșit. Elimină-l și Aura îl va calcula singură.",
     "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "Desenul de sub antetul filei Energie. Aceleași valori sunt pe plăci.",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Senzori de putere ai dispozitivelor, de exemplu o rezistență fotovoltaică, ca ramuri separate ale casei. În diagramă încap 4, restul apar doar ca plăci.",

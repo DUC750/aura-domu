@@ -24,3 +24,14 @@ test('no hint without solar and battery, or with a real home sensor', () => {
   assert.doesNotMatch(settings({grid_power:['sensor.g'], battery_power:['sensor.b'], home_power:['sensor.h']}), hint);
   assert.doesNotMatch(settings({grid_power:['sensor.g'], battery_power:['sensor.b']}), hint);
 });
+
+test('the same sensor as the grid and as the panels: Settings names it, and only then', () => {
+  const twin = /class="warn">The same sensor is used for the grid and the solar panels: ([^<]*?)\. Keep it/;
+  const phases = ['sensor.g','sensor.gx','sensor.h'];
+  const both = settings({grid_power:[...phases,'sensor.b'], solar_power:['sensor.b'], home_power:phases});
+  assert.equal(both.match(twin)?.[1], 'sensor.b');
+  assert.match(both, hint, 'the phases chosen as the home are named too');
+  assert.match(settings({grid_import_power:['sensor.b'], grid_export_power:['sensor.gx'], solar_power:['sensor.b']}), twin);
+  assert.doesNotMatch(settings({grid_power:phases, solar_power:['sensor.b']}), twin);
+  assert.doesNotMatch(settings({grid_power:[...phases,'sensor.b']}), twin);
+});

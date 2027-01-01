@@ -1896,6 +1896,7 @@
     "Te liczniki z panelu Energia HA nie mają czujnika mocy. Aura bierze z nich tylko kWh.": "Diese Zähler aus dem HA-Energie-Dashboard haben keinen Leistungssensor. Aura übernimmt von ihnen nur kWh.",
     "Aura nie zna mocy paneli, bo licznik z panelu Energia HA nie ma czujnika mocy. Dodaj tu czujnik mocy (W) każdego falownika.": "Aura kennt die Solarleistung nicht, weil ein Zähler aus dem HA-Energie-Dashboard keinen Leistungssensor hat. Füge hier den Leistungssensor (W) jedes Wechselrichters hinzu.",
     "nie liczone": "nicht gezählt",
+    "Ten sam czujnik jest w sieci i w panelach: {n}. Zostaw go tylko w jednym miejscu, inaczej sieć i dom są błędne.": "Derselbe Sensor ist beim Netz und bei der Solaranlage gewählt: {n}. Lass ihn nur an einer Stelle, sonst stimmen Netz und Hausverbrauch nicht.",
     "To ten sam czujnik co sieć. Przy panelach albo magazynie zużycie domu jest wtedy błędne. Usuń go, a Aura policzy je sama.": "Das ist derselbe Sensor wie beim Netz. Mit Solaranlage oder Speicher stimmt der Hausverbrauch dann nicht. Entferne ihn, dann berechnet Aura ihn selbst.",
     "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach.": "Die Zeichnung unter der Kopfzeile des Reiters Energie. Dieselben Werte stehen auf den Kacheln.",
     "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.": "Leistungssensoren von Geräten, zum Beispiel ein PV-Heizstab, als eigene Zweige des Hauses. Im Diagramm haben 4 Platz, weitere erscheinen nur als Kacheln.",
