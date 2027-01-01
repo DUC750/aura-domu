@@ -1914,10 +1914,10 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .inner.enter :is(.block-head,.heat-top,.page-title,.intro):not(.enter-skip){animation:rise .5s ease both;animation-delay:calc(var(--i,0) * 55ms)}
 .entity{position:relative}
 .bin-row{position:relative}
-:is(.inner,.settings-fold-body).enter :is(.entity,.tile,.hour,.day,.bin-row):not(.enter-skip){--d:calc(var(--i,0) * 60ms + 100ms);animation:emerge .65s cubic-bezier(.2,.8,.25,1) backwards;animation-delay:var(--d)}
-:is(.inner,.settings-fold-body).enter :is(.entity,.tile,.hour,.day,.bin-row):not(.enter-skip)::before{content:'';position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;z-index:4;pointer-events:none;background:var(--concave);box-shadow:var(--sunken-sm),inset 0 0 0 1px color-mix(in srgb,var(--hot) 18%,transparent);animation:pit-pop .65s cubic-bezier(.3,.7,.3,1) both;animation-delay:var(--d)}
+:is(.inner,.settings-fold-body,.settings-topic).enter :is(.entity,.tile,.hour,.day,.bin-row):not(.enter-skip){--d:calc(var(--i,0) * 60ms + 100ms);animation:emerge .65s cubic-bezier(.2,.8,.25,1) backwards;animation-delay:var(--d)}
+:is(.inner,.settings-fold-body,.settings-topic).enter :is(.entity,.tile,.hour,.day,.bin-row):not(.enter-skip)::before{content:'';position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;z-index:4;pointer-events:none;background:var(--concave);box-shadow:var(--sunken-sm),inset 0 0 0 1px color-mix(in srgb,var(--hot) 18%,transparent);animation:pit-pop .65s cubic-bezier(.3,.7,.3,1) both;animation-delay:var(--d)}
 /* treść wchodzi, gdy kafelek kończy rosnąć: bez przerwy, w której stał pusty z samym kółkiem */
-:is(.inner,.settings-fold-body).enter :is(.entity,.tile,.hour,.day,.bin-row):not(.enter-skip) > *{animation:emerge-in .35s ease-out backwards;animation-delay:calc(var(--d) + 200ms)}
+:is(.inner,.settings-fold-body,.settings-topic).enter :is(.entity,.tile,.hour,.day,.bin-row):not(.enter-skip) > *{animation:emerge-in .35s ease-out backwards;animation-delay:calc(var(--d) + 200ms)}
 .inner.enter .room-strip{animation:rise .5s .35s ease both}
 /* tylko transform i opacity: liczy to karta graficzna, bez malowania kafelka co klatkę (clip-path malował go od nowa
    w każdej klatce i przy wielu kafelkach słabszy telefon gubił połowę klatek) */
@@ -1927,17 +1927,26 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
   100%{opacity:1;transform:none}
 }
 /* Ustawienia: wysokie kafelki wyrastają z kółka przy górnej krawędzi (środek bywał poza ekranem) */
-.settings-fold-body.enter .tile:not(.enter-skip){animation-name:fold-emerge;animation-duration:.95s;animation-timing-function:cubic-bezier(.45,.05,.2,1)}
+.settings-fold-body,.settings-topic{--cy:52px}
+:is(.settings-fold-body,.settings-topic).enter .tile:not(.enter-skip){animation-name:fold-emerge;animation-duration:.95s;animation-timing-function:cubic-bezier(.45,.05,.2,1)}
 /* Ustawienia zostają przy dawnym rytmie: kółko się zatrzymuje, kafelek odsłania się okręgiem, treść na końcu */
-.settings-fold-body.enter .tile:not(.enter-skip)::before{top:52px;animation-name:pit;animation-duration:.95s}
-.settings-fold-body.enter .tile:not(.enter-skip)>*{animation-duration:.5s;animation-delay:calc(var(--d) + 520ms)}
-.settings-fold-body.leave .tile{position:relative;animation:fold-sink .5s cubic-bezier(.5,0,.75,0) forwards;animation-delay:calc(var(--i,0) * 40ms)}
-.settings-fold-body.leave .tile::before{content:'';position:absolute;left:50%;top:52px;width:50px;height:50px;margin:-25px;border-radius:50%;z-index:4;pointer-events:none;background:var(--concave);box-shadow:var(--sunken-sm),inset 0 0 0 1px color-mix(in srgb,var(--hot) 18%,transparent);animation:pit-out .5s ease forwards;animation-delay:calc(var(--i,0) * 40ms)}
-.settings-fold-body.leave .tile>*{animation:fade-out .22s ease forwards;animation-delay:calc(var(--i,0) * 40ms)}
-@keyframes fold-sink{0%{clip-path:circle(150% at 50% 52px)}70%{clip-path:circle(27px at 50% 52px)}100%{clip-path:circle(0 at 50% 52px)}}
+:is(.settings-fold-body,.settings-topic).enter .tile:not(.enter-skip)::before{top:var(--cy);animation-name:pit;animation-duration:.95s}
+:is(.settings-fold-body,.settings-topic).enter .tile:not(.enter-skip)>*{animation-duration:.5s;animation-delay:calc(var(--d) + 520ms)}
+:is(.settings-fold-body,.settings-topic).leave .tile:not(.enter-skip){position:relative;animation:fold-sink .5s cubic-bezier(.5,0,.75,0) forwards;animation-delay:calc(var(--i,0) * 40ms)}
+:is(.settings-fold-body,.settings-topic).leave .tile:not(.enter-skip)::before{content:'';position:absolute;left:50%;top:var(--cy);width:50px;height:50px;margin:-25px;border-radius:50%;z-index:4;pointer-events:none;background:var(--concave);box-shadow:var(--sunken-sm),inset 0 0 0 1px color-mix(in srgb,var(--hot) 18%,transparent);animation:pit-out .5s ease forwards;animation-delay:calc(var(--i,0) * 40ms)}
+:is(.settings-fold-body,.settings-topic).leave .tile:not(.enter-skip)>*{animation:fade-out .22s ease forwards;animation-delay:calc(var(--i,0) * 40ms)}
+/* lista tematów w sekcji: wiersze wyrastają tak samo, z kółka na środku wiersza */
+.settings-fold-body:is(.enter,.leave) .settings-topic{position:relative;--cy:31px;--d:calc(var(--i,0) * 60ms + 100ms)}
+.settings-fold-body.enter .settings-topic{animation:fold-emerge .95s cubic-bezier(.45,.05,.2,1) var(--d) backwards}
+.settings-fold-body.leave .settings-topic{animation:fold-sink .5s cubic-bezier(.5,0,.75,0) calc(var(--i,0) * 40ms) forwards}
+.settings-fold-body:is(.enter,.leave) .settings-topic::before{content:'';position:absolute;left:50%;top:var(--cy);width:50px;height:50px;margin:-25px;border-radius:50%;z-index:4;pointer-events:none;background:var(--concave);box-shadow:var(--sunken-sm),inset 0 0 0 1px color-mix(in srgb,var(--hot) 18%,transparent);animation:pit .95s cubic-bezier(.3,.7,.3,1) var(--d) both}
+.settings-fold-body.leave .settings-topic::before{animation:pit-out .5s ease calc(var(--i,0) * 40ms) forwards}
+.settings-fold-body.enter .settings-topic>*{animation:emerge-in .5s ease-out calc(var(--d) + 520ms) backwards}
+.settings-fold-body.leave .settings-topic>*{animation:fade-out .22s ease calc(var(--i,0) * 40ms) forwards}
+@keyframes fold-sink{0%{clip-path:circle(150% at 50% var(--cy))}70%{clip-path:circle(27px at 50% var(--cy))}100%{clip-path:circle(0 at 50% var(--cy))}}
 @keyframes pit-out{0%{transform:scale(2.6);opacity:0}55%{transform:scale(1);opacity:1}100%{transform:scale(.6);opacity:1}}
 @keyframes fade-out{to{opacity:0;transform:scale(.96)}}
-@keyframes fold-emerge{0%{clip-path:circle(0 at 50% 52px)}28%,46%{clip-path:circle(27px at 50% 52px)}100%{clip-path:circle(150% at 50% 52px)}}
+@keyframes fold-emerge{0%{clip-path:circle(0 at 50% var(--cy))}28%,46%{clip-path:circle(27px at 50% var(--cy))}100%{clip-path:circle(150% at 50% var(--cy))}}
 @keyframes pit{0%{transform:scale(0)}28%,46%{transform:scale(1);opacity:1}72%{transform:scale(2.6);opacity:0}100%{opacity:0}}
 /* kółko na zakładkach: jeden ruch bez postoju (wyskakuje i rozchodzi się, gdy kafelek rośnie) */
 @keyframes pit-pop{0%{transform:scale(.2);opacity:1}35%{transform:scale(1);opacity:1}100%{transform:scale(2.4);opacity:0}}
@@ -8310,6 +8319,10 @@ class AuraDomu extends HTMLElement {
       this.foldClick = fold && !fold.open ? fold.dataset.fold : null;
       // zamykanie: kafelki chowają się w wklęsłe kółko, dopiero potem sekcja się zwija
       if (fold?.open && !this.setQuery && this.playFoldLeave(fold)) ev.preventDefault();
+      // temat w środku sekcji (lista Dom, Energia, Ogrzewanie): ten sam efekt
+      const topic = ev.target.closest?.('.settings-topic>summary')?.parentElement;
+      this.topicClick = topic && !topic.open ? topic.dataset.topic : null;
+      if (topic?.open && !this.setQuery && this.playFoldLeave(topic)) ev.preventDefault();
     }, true);
     this.root.addEventListener('toggle', ev => {
       const fold = ev.target;
@@ -8320,6 +8333,8 @@ class AuraDomu extends HTMLElement {
       if (fold?.matches?.('details.settings-topic') && !this.setQuery) {
         const topics = this.topicOpen || (this.topicOpen = new Set());
         if (fold.open) topics.add(fold.dataset.topic); else topics.delete(fold.dataset.topic);
+        if (fold.open && this.topicClick === fold.dataset.topic) this.playFoldEnter(fold);
+        this.topicClick = null;
         return;
       }
       if (!fold?.matches?.('details.settings-fold') || this.setQuery) return;
@@ -16421,32 +16436,38 @@ class AuraDomu extends HTMLElement {
   }
 
   // otwarta sekcja Ustawień: kafelki wyrastają z wklęsłego kółka jak na zakładkach (tylko po stuknięciu w nagłówek)
+  // co się rusza: w sekcji jej kafelki i wiersze tematów, w otwartym temacie jego kafelki
+  foldParts(fold) {
+    const body = fold?.matches?.('.settings-topic') ? fold : fold?.querySelector?.('.settings-fold-body');
+    const inside = el => body !== fold && Boolean(el.parentElement?.closest?.('.settings-topic'));
+    const all = body ? [...body.querySelectorAll('.tile, .settings-topic')] : [];
+    for (const el of all) el.classList?.toggle('enter-skip',inside(el));
+    return {body,tiles:all.filter(el=>!inside(el))};
+  }
   playFoldEnter(fold) {
-    const body = fold?.querySelector?.('.settings-fold-body');
+    const {body,tiles} = this.foldParts(fold);
     if (!body || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     this.stopSectionEnter();
-    [...body.querySelectorAll('.tile')].forEach((el,i)=>{ el.classList?.remove('enter-skip'); el.style.setProperty('--i',Math.min(i,8)); });
+    tiles.forEach((el,i)=>el.style.setProperty('--i',Math.min(i,8)));
     body.classList.add('enter');
     this.enterSection = body;
     this.enterTimer = setTimeout(()=>{ this.stopSectionEnter(); this.queue(); },1800);
   }
 
   playFoldLeave(fold) {
-    const body = fold?.querySelector?.('.settings-fold-body');
+    const {body,tiles} = this.foldParts(fold);
     if (!body || matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
     if (body.classList.contains('leave')) return true;
     this.stopSectionEnter();
-    const tiles = [...body.querySelectorAll('.tile')];
     tiles.forEach((el,i)=>el.style.setProperty('--i',Math.min(tiles.length - 1 - i,8)));
     body.classList.add('leave');
     this.enterSection = body;
-    this.enterTimer = setTimeout(()=>{
-      body.classList.remove('leave');
-      this.enterSection = null;
+    // przerwane zamykanie (od razu stuknięty inny temat) i tak kończy się zwinięciem
+    this.leaveDone = () => {
       fold.open = false;
-      this.setOpen?.delete(fold.dataset.fold);
-      this.queue();
-    },Math.min(tiles.length - 1,8) * 40 + 520);
+      if (body === fold) this.topicOpen?.delete(fold.dataset.topic); else this.setOpen?.delete(fold.dataset.fold);
+    };
+    this.enterTimer = setTimeout(()=>{ this.stopSectionEnter(); this.queue(); },Math.min(tiles.length - 1,8) * 40 + 520);
     return true;
   }
 
@@ -16454,6 +16475,9 @@ class AuraDomu extends HTMLElement {
     clearTimeout(this.enterTimer);
     this.enterSection?.classList.remove('enter','leave');
     this.enterSection = null;
+    const done = this.leaveDone;
+    this.leaveDone = null;
+    done?.();
   }
 
   // tytuł sekcji pokoju według urządzeń: same termostaty „Ogrzewanie”, sama klimatyzacja „Klimatyzacja”, oba rodzaje razem

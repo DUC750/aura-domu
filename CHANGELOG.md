@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Settings:** topics inside a section open and close with the same round effect as all other tiles.
+
 ## 0.45.0
 
 **Changed**

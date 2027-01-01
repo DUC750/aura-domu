@@ -123,7 +123,7 @@ test('otwarcie sekcji: kafelki wyrastają z wklęsłego kółka (klasa enter), p
   const {c} = setup();
   const cls = new Set(), tiles = [0, 1, 2].map(() => ({props:{}, style:{setProperty(k, v) { this.owner.props[k] = v; }}}));
   tiles.forEach(t => { t.style.owner = t; });
-  const body = {classList:{add:k => cls.add(k), remove:k => cls.delete(k)}, querySelectorAll: sel => sel === '.tile' ? tiles : []};
+  const body = {classList:{add:k => cls.add(k), remove:k => cls.delete(k)}, querySelectorAll: sel => sel === '.tile, .settings-topic' ? tiles : []};
   const fold = {querySelector: sel => sel === '.settings-fold-body' ? body : null};
   let queued = 0;
   c.queue = () => { queued++; };
@@ -138,16 +138,16 @@ test('otwarcie sekcji: kafelki wyrastają z wklęsłego kółka (klasa enter), p
 
 test('styl: kółko w Ustawieniach przy górnej krawędzi kafelka, ten sam efekt co na zakładkach', () => {
   const css = loadCard().run('AURA_CSS');
-  assert.match(css, /:is\(\.inner,\.settings-fold-body\)\.enter :is\(\.entity,\.tile,\.hour,\.day,\.bin-row\):not\(\.enter-skip\)::before/);
+  assert.match(css, /:is\(\.inner,\.settings-fold-body,\.settings-topic\)\.enter :is\(\.entity,\.tile,\.hour,\.day,\.bin-row\):not\(\.enter-skip\)::before/);
   // ta sama (lub wyższa) waga selektora co reguła ogólna, inaczej Ustawienia dostałyby kółko na środku kafelka
-  assert.match(css, /\.settings-fold-body\.enter \.tile:not\(\.enter-skip\)\{animation-name:fold-emerge;/);
-  assert.match(css, /\.settings-fold-body\.enter \.tile:not\(\.enter-skip\)::before\{top:52px;/);
+  assert.match(css, /:is\(\.settings-fold-body,\.settings-topic\)\.enter \.tile:not\(\.enter-skip\)\{animation-name:fold-emerge;/);
+  assert.match(css, /:is\(\.settings-fold-body,\.settings-topic\)\.enter \.tile:not\(\.enter-skip\)::before\{top:var\(--cy\);/);
 });
 
 test('zamknięcie sekcji: kafelki chowają się w kółko (od dołu), potem sekcja się zwija i zapomina', async () => {
   const {c} = setup();
   const cls = new Set(), tiles = [0, 1, 2].map(() => { const t = {props:{}}; t.style = {setProperty:(k, v) => { t.props[k] = v; }}; return t; });
-  const body = {classList:{add:k => cls.add(k), remove:(...k) => k.forEach(x => cls.delete(x)), contains:k => cls.has(k)}, querySelectorAll: sel => sel === '.tile' ? tiles : []};
+  const body = {classList:{add:k => cls.add(k), remove:(...k) => k.forEach(x => cls.delete(x)), contains:k => cls.has(k)}, querySelectorAll: sel => sel === '.tile, .settings-topic' ? tiles : []};
   const fold = {open:true, dataset:{fold:'home'}, querySelector: sel => sel === '.settings-fold-body' ? body : null};
   c.setOpen = new Set(['home']);
   let queued = 0;
@@ -228,4 +228,25 @@ test('Without a calendar there is no Hide event details, and Calendars save to t
   c.calIds = () => [];
   assert.doesNotMatch(render(), /data-act="calendar-details"/);
   assert.match(sections(render()).home, /Calendars<\/span><small class="saved-where">My account<\/small>/);
+});
+
+test('a topic inside a section opens and closes with the same effect; another tap at once still closes the first', () => {
+  const {c} = setup();
+  const topic = name => {
+    const cls = new Set(), tile = {props:{}, classList:{toggle() {}}}; tile.style = {setProperty:(k, v) => { tile.props[k] = v; }};
+    const t = {open:true, cls, tile, dataset:{topic:name}, matches: sel => sel === '.settings-topic', querySelectorAll: () => [tile],
+      classList:{add:k => cls.add(k), remove:(...k) => k.forEach(x => cls.delete(x)), contains:k => cls.has(k)}};
+    tile.parentElement = {closest: () => t};
+    return t;
+  };
+  const a = topic('cards'), b = topic('rooms');
+  c.topicOpen = new Set(['cards', 'rooms']);
+  c.playFoldEnter(a);
+  assert.ok(a.cls.has('enter')); assert.equal(a.tile.props['--i'], 0);
+  assert.equal(c.playFoldLeave(a), true);
+  assert.ok(a.cls.has('leave')); assert.equal(a.open, true);
+  c.playFoldEnter(b);
+  assert.equal(a.open, false); assert.equal(a.cls.size, 0); assert.deepEqual([...c.topicOpen], ['rooms']); assert.ok(b.cls.has('enter'));
+  c.stopSectionEnter();
+  assert.equal(b.open, true);
 });

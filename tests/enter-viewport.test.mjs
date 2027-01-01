@@ -75,5 +75,5 @@ test('styl: na zakładkach kółko nie stoi w miejscu, a treść wchodzi razem z
   assert.match(css, /:not\(\.enter-skip\)::before\{[^}]*animation:pit-pop \.65s/);
   assert.match(css, /:not\(\.enter-skip\) > \*\{animation:emerge-in \.35s ease-out backwards;animation-delay:calc\(var\(--d\) \+ 200ms\)\}/);
   // Ustawienia zachowują dawny rytm z kółkiem
-  assert.match(css, /\.settings-fold-body\.enter \.tile:not\(\.enter-skip\)::before\{top:52px;animation-name:pit;animation-duration:\.95s\}/);
+  assert.match(css, /:is\(\.settings-fold-body,\.settings-topic\)\.enter \.tile:not\(\.enter-skip\)::before\{top:var\(--cy\);animation-name:pit;animation-duration:\.95s\}/);
 });
