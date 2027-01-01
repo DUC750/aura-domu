@@ -349,3 +349,9 @@ test('TV can reset a saved external speaker even when no candidates are left', (
   assert.equal(c.playerAudio(c.playerRow(id)),null);
   assert.ok(c.pickOptions('media_audio',id).options.some(([value])=>value === ''));
 });
+
+test('the music pill on Home keeps a gap between the cover and the title', async () => {
+  const {readFile} = await import('node:fs/promises'), css = await readFile(new URL('../src/aura-domu.js',import.meta.url),'utf8');
+  const rule = css.match(/\.media-now \.media-open\{([^}]*)\}/)[1];
+  assert.match(rule, /display:flex/); assert.match(rule, /align-items:center/); assert.match(rule, /gap:8px/);
+});

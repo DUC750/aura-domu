@@ -703,7 +703,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .media-chip[data-playing=true]{color:var(--accent);background:var(--concave);border-color:transparent;box-shadow:var(--sunken-sm),0 0 0 1px color-mix(in srgb,var(--hot) 45%,transparent)}
 .media-chip[data-playing=true] svg{color:var(--accent)}
 .media-now{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-width:0}
-.media-now .media-open{min-height:44px;min-width:0;text-align:start}
+.media-now .media-open{display:flex;align-items:center;gap:8px;min-height:44px;min-width:0;text-align:start}
 .media-now svg,.media-now img{width:26px;height:26px;flex:none;border-radius:6px;object-fit:cover}
 .media-now .media-open span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mp-backart{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(30px);opacity:.18;z-index:-1;pointer-events:none}
