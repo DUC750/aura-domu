@@ -1002,6 +1002,7 @@ button.srv-box:active,button.srv-row:active{box-shadow:var(--sunken-sm)}
 .bat-line{display:flex;align-items:center;gap:10px}
 .bat-line>svg{width:20px;height:20px;flex:none;color:var(--bad)}
 .bat-line[data-warn=false]>svg{color:var(--good)}
+.bat-line[data-lost=true]>svg{color:var(--muted)}
 .bat-line>span{flex:1;min-width:0;display:grid;overflow-wrap:anywhere}
 .bat-line small{color:var(--muted)}
 .bat-line[data-muted=true]>svg,.bat-line[data-muted=true]>span{opacity:.55}
@@ -11106,16 +11107,18 @@ class AuraDomu extends HTMLElement {
     if (ed.type === 'batteries') {
       const rows = this.getModel().rows, thr = this.batteryLow(), mode = this.batteryChipMode();
       const all = this.allBatteries(rows), weak = all.filter(r=>this.batteryWeak(r,thr));
+      // #514 unavailable batteries stand at the end of both views; they are not low
+      const lost = this.lostBatteries(rows,all), lostIds = new Set(lost.map(r=>r.id)), total = all.length + lost.length;
       const silentAt = new Map((this.noticeOn('silent') ? this.silentSensors(rows,Date.now(),true) : []).map(x=>[x.row.id,x.at])), silent = all.filter(r=>silentAt.has(r.id) && !weak.includes(r));
-      const showAll = Boolean(this.batDlgAll || mode === 'all' && !weak.length), shown = showAll ? all : [...weak,...silent];
-      const names = this.batteryNames(all,true);
+      const showAll = Boolean(this.batDlgAll || mode === 'all' && !weak.length), shown = [...(showAll ? all : [...weak,...silent]),...lost];
+      const names = this.batteryNames([...all,...lost],true);
       const line = r => {
-        const isLow = this.isBinBattery(r) ? r.state === 'on' : Math.round(Number(r.state)) < thr, at = silentAt.get(r.id), can = isLow || at > 0, muted = can && this.batteryMuted(r.id);
-        return `<div class="bat-line" data-warn="${isLow}" data-muted="${muted}">${icon('battery')}<span><b>${escapeHTML(names.get(r.id))}</b><small>${escapeHTML([this.batteryText(r),this.displayText(r.roomName || this.haAreaName(r.id)),at ? T('Kontakt {t}',{t:this.when(at)}) : ''].filter(Boolean).join(' · '))}</small></span>${can ? `<button class="mini" data-act="ed-batmute" data-val="${escapeHTML(r.id)}" aria-pressed="${muted}">${icon('eye')}${T(muted ? 'Wyciszona' : 'Wycisz')}</button>` : ''}</div>`;
+        const isLow = this.isBinBattery(r) ? r.state === 'on' : Math.round(Number(r.state)) < thr, at = silentAt.get(r.id), isLost = lostIds.has(r.id), can = isLow || at > 0 || isLost, muted = can && this.batteryMuted(r.id);
+        return `<div class="bat-line" data-warn="${isLow}"${isLost ? ' data-lost="true"' : ''} data-muted="${muted}">${icon('battery')}<span><b>${escapeHTML(names.get(r.id))}</b><small>${escapeHTML([isLost ? T('Niedostępne') : this.batteryText(r),this.displayText(r.roomName || this.haAreaName(r.id)),at ? T('Kontakt {t}',{t:this.when(at)}) : ''].filter(Boolean).join(' · '))}</small></span>${can ? `<button class="mini" data-act="ed-batmute" data-val="${escapeHTML(r.id)}" aria-pressed="${muted}">${icon('eye')}${T(muted ? 'Wyciszona' : 'Wycisz')}</button>` : ''}</div>`;
       };
-      const toggleAll = all.length > weak.length + silent.length ? `<div class="modes"><button class="mini" data-act="ed-batall" aria-pressed="${showAll}">${icon('battery')}${escapeHTML(showAll ? T('Pokaż tylko słabe') : T('Pokaż wszystkie ({n})',{n:all.length}))}</button></div>` : '';
-      this.setHTML('.aura-dialog',`<h2>${T(showAll || silent.length ? 'Baterie' : 'Słabe baterie')}</h2><p class="ed-sub">${escapeHTML(showAll ? T('Wszystkie ({n}) · próg {p}%',{n:all.length,p:thr}) : T('Poniżej {n}%',{n:thr}))}</p>
-        ${shown.length ? `<div class="bat-list">${shown.map(line).join('')}</div>${weak.length || silent.length ? `<p class="note-line">${T('Wyciszona bateria nie liczy się do chipa na ekranie głównym. Nadal widać ją w zakładce Ochrona.')}</p>` : ''}` : `<p class="note-line">${T(all.length ? 'Wszystkie baterie są naładowane.' : 'Brak czujników baterii.')}</p>`}${toggleAll}
+      const toggleAll = all.length > weak.length + silent.length ? `<div class="modes"><button class="mini" data-act="ed-batall" aria-pressed="${showAll}">${icon('battery')}${escapeHTML(showAll ? T('Pokaż tylko słabe') : T('Pokaż wszystkie ({n})',{n:total}))}</button></div>` : '';
+      this.setHTML('.aura-dialog',`<h2>${T(showAll || silent.length || lost.length ? 'Baterie' : 'Słabe baterie')}</h2><p class="ed-sub">${escapeHTML(showAll ? T('Wszystkie ({n}) · próg {p}%',{n:total,p:thr}) : T('Poniżej {n}%',{n:thr}))}</p>
+        ${shown.length ? `<div class="bat-list">${shown.map(line).join('')}</div>${weak.length || silent.length || lost.length ? `<p class="note-line">${T('Wyciszona bateria nie liczy się do chipa na ekranie głównym. Nadal widać ją w zakładce Ochrona.')}</p>` : ''}` : `<p class="note-line">${T(all.length ? 'Wszystkie baterie są naładowane.' : 'Brak czujników baterii.')}</p>`}${toggleAll}
         <p class="note-line">${T('Próg słabej baterii')}</p><div class="modes">${[10,15,20,25].map(n=>`<button class="preset" data-act="ed-batlow" data-val="${n}" aria-pressed="${thr === n}">${n}%</button>`).join('')}</div>
         <p class="note-line">${T('Ekran główny')}</p><div class="modes">${btn('ed-batchip',T('Tylko gdy słabe'),'',mode === 'auto','bolt')}${btn('ed-batchip',T('Zawsze (wszystkie)'),'all',mode === 'all','battery')}${btn('ed-batchip',T('Ukryty'),'off',mode === 'off','power')}</div>
         ${foot('')}`);
@@ -12655,16 +12658,29 @@ class AuraDomu extends HTMLElement {
     }
     return names;
   }
-  allBatteries(rows) {
+  // batteries of the home: no phones, cars, home storage, hidden entities or devices without a battery
+  batteryInHome() {
     const reg = this._hass?.entities || {}, phones = new Set(this.personCards().map(p=>p.battery).filter(Boolean));
     const none = noBatteryDevices(this._hass?.states,reg);
     const energySoc = new Set((this.energySources()?.battery || []).map(b=>b.soc).filter(Boolean));
-    const ok = r=>!r.vehicle && !r.hidden && reg[r.id]?.platform !== 'mobile_app' && !reg[r.id]?.hidden && !reg[r.id]?.hidden_by && !phones.has(r.id) && !energySoc.has(r.id) && !none.has(reg[r.id]?.device_id) && available(r);
-    const pct = rows.filter(r=>r.domain === 'sensor' && r.attrs.device_class === 'battery' && /%/.test(r.attrs.unit_of_measurement || '') && ok(r) && Number.isFinite(Number(r.state)));
+    return r=>!r.vehicle && !r.hidden && reg[r.id]?.platform !== 'mobile_app' && !reg[r.id]?.hidden && !reg[r.id]?.hidden_by && !phones.has(r.id) && !energySoc.has(r.id) && !none.has(reg[r.id]?.device_id);
+  }
+  isPctBattery(r) { return r?.domain === 'sensor' && r.attrs?.device_class === 'battery' && /%/.test(r.attrs.unit_of_measurement || ''); }
+  allBatteries(rows) {
+    const reg = this._hass?.entities || {}, ok = this.batteryInHome();
+    const pct = rows.filter(r=>this.isPctBattery(r) && available(r) && ok(r) && Number.isFinite(Number(r.state)));
     // urządzenie z baterią w % już jest na liście, więc jego dodatkowy czujnik „słaba bateria” (np. Zigbee2MQTT) pomijamy
     const withPct = new Set(pct.map(r=>reg[r.id]?.device_id).filter(Boolean));
     const bin = rows.filter(r=>this.isBinBattery(r) && ['on','off'].includes(r.state) && ok(r) && !withPct.has(reg[r.id]?.device_id));
     return [...pct,...bin].sort((a,b)=>this.batteryRank(a) - this.batteryRank(b));
+  }
+  // #514 battery sensors without a reading, only for the battery list: the chip, the notices and allBatteries() leave them out.
+  // A device that still has a battery in the list is not shown twice
+  lostBatteries(rows,listed = this.allBatteries(rows)) {
+    const reg = this._hass?.entities || {}, ok = this.batteryInHome(), dev = r=>reg[r.id]?.device_id;
+    const seen = new Set(listed.map(dev).filter(Boolean)), lost = rows.filter(r=>(this.isPctBattery(r) || this.isBinBattery(r)) && !available(r) && ok(r) && !seen.has(dev(r)));
+    const withPct = new Set(lost.filter(r=>this.isPctBattery(r)).map(dev).filter(Boolean));
+    return lost.filter(r=>this.isPctBattery(r) || !withPct.has(dev(r))).sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b)));
   }
   // batteries of the Security tab: a list written in YAML stays as it is, the automatic one leaves out devices without a battery
   securityBatteries(cfg) {
