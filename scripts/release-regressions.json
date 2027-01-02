@@ -1078,6 +1078,21 @@
     ],
     "0.46.0 managed layout from the card YAML": [
       "managed-config.test.mjs"
+    ],
+    "0.47.0 green for sockets and switches that are on": [
+      "on-color.test.mjs"
+    ],
+    "0.47.0 speakers of a group below the main volume, Choose speakers": [
+      "media.test.mjs"
+    ],
+    "0.47.0 pencil in the list of energy sensors": [
+      "energy-flow-devices-40.test.mjs"
+    ],
+    "0.47.0 hint for a new waste type": [
+      "bin-visibility.test.mjs"
+    ],
+    "0.47.0 long waste names on the screensaver": [
+      "kiosk-screensaver.test.mjs"
     ]
   },
   "translationKeys": [
