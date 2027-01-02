@@ -3186,7 +3186,8 @@ const noticeItems = (r,attr) => {
   return raw.map(x=>{
     if (!isObj(x)) return {title:str(x),text:''};
     const title = str(x.title) || str(x.name) || str(x.headline) || str(x.event), body = str(x.text) || str(x.message) || str(x.description);
-    return {title:title || body,text:title ? body : '',severity:x.severity ?? x.level ?? x.priority,icon:x.icon};
+    // #513 a page to open, with the same rule as the menu shortcuts; a wrong path is ignored
+    return {title:title || body,text:title ? body : '',severity:x.severity ?? x.level ?? x.priority,icon:x.icon,...(menuLinkPathOk(x.path) && {path:x.path.trim()})};
   }).filter(x=>x.title);
 };
 // komunikat HA (markdown) jako zwykły tekst: linki, pogrubienia, nagłówki i kod bez znaczników
@@ -13662,7 +13663,7 @@ class AuraDomu extends HTMLElement {
     return out.sort((a,b)=>level(a) - level(b) || rank[a.kind] - rank[b.kind] || b.at - a.at);
   }
   // własne źródło: włącznik/pomocnik (gdy włączony), czujnik z tekstem w stanie albo lista w atrybucie
-  // (np. szablon z ostrzeżeniami pogodowymi). Lista: teksty albo obiekty {title, text, severity, icon}.
+  // (np. szablon z ostrzeżeniami pogodowymi). Lista: teksty albo obiekty {title, text, severity, icon, path}.
   ownNotices(e,seen,since) {
     const r = this.row(e.entity);
     if (!r || !available(r)) return [];
@@ -13674,7 +13675,7 @@ class AuraDomu extends HTMLElement {
     const list = noticeItems(r,e.attribute);
     if (list) return list.slice(0,10).map(it=>{
       const s = chosen === 'info' ? '' : chosen || sev(it.severity) || base, key = `own:${r.id}:${hashText(`${it.title}\u0000${it.text}`)}`;
-      return seen.has(key) ? null : {key,glyph:glyphOf(it.icon,e.icon) || (s ? 'bell' : 'spark'),title:it.title.slice(0,80),text:it.text.length > 160 ? `${it.text.slice(0,157)}…` : it.text,at:this.changedAt(r.id),kind:'own',sev:s,dismiss:true};
+      return seen.has(key) ? null : {key,glyph:glyphOf(it.icon,e.icon) || (s ? 'bell' : 'spark'),title:it.title.slice(0,80),text:it.text.length > 160 ? `${it.text.slice(0,157)}…` : it.text,at:this.changedAt(r.id),kind:'own',sev:s,...(it.path && {ha:it.path}),dismiss:true};
     }).filter(Boolean);
     const binary = ['binary_sensor','input_boolean','switch','light','fan'].includes(r.domain);
     if (binary ? r.state !== 'on' : NOTICE_QUIET.test(fold(r.state))) return [];
@@ -25888,7 +25889,7 @@ class AuraDomu extends HTMLElement {
       const id = button.dataset.val, cur = button.closest('[data-sev]')?.dataset.sev, next = {info:'warn',warn:'alert',alert:'info'}[cur] || 'warn';
       this.setPrefs(q=>{ q.ui.notice_sev = {...(isObj(q.ui.notice_sev) ? q.ui.notice_sev : {}),[id]:next}; });
     }
-    if (act === 'notice-ha' && button.dataset.val === '/config/updates') { if (this.editing?.type === 'notices') this.$('.aura-dialog')?.close?.(); this.openHaPage('/config/updates'); }
+    if (act === 'notice-ha' && menuLinkPathOk(button.dataset.val)) { if (this.editing?.type === 'notices') this.$('.aura-dialog')?.close?.(); const back = location.pathname; this.openHaPage(button.dataset.val); watchAway(back,this.returnDelay()); }
     if (act === 'notice-src' && ['ha','open','done','done_keep','updates','battery','silent','stopped','bins'].includes(button.dataset.val)) { const k = button.dataset.val, on = this.noticeOn(k); this.setPrefs(q=>{ q.ui[`notice_${k}`] = !on; }); }
     if (act === 'bat-low' && [10,15,20,25].includes(Number(button.dataset.val))) this.setPrefs(q=>{ q.ui.battery_low = Number(button.dataset.val); });
     if (act === 'stop-min' && ENTITY_REF.test(button.dataset.val || '')) {

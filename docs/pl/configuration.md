@@ -167,7 +167,7 @@ Wszystko, co da się zapisać w szablonie, może trafić do paska komunikatów, 
 
 - Encja `on`/`off` (czujnik binarny, `input_boolean`, przełącznik) pokazuje się, gdy jest włączona.
 - Czujnik z tekstem pokazuje swój stan, chyba że stan jest pusty, `off`, `none`, `ok` albo `0`.
-- Czujnik z **listą** pokazuje jeden komunikat na każdy wpis. Lista jest czytana z atrybutu `notices` (także `messages`, `warnings`, `alerts`, `items`), z atrybutu podanego w `attribute:` albo z listy JSON w stanie. Wpis to tekst albo `{title, text, severity, icon}`; wystarczy też sam `text`, a na tekst działa również `message`/`description`, na ważność `level`.
+- Czujnik z **listą** pokazuje jeden komunikat na każdy wpis. Lista jest czytana z atrybutu `notices` (także `messages`, `warnings`, `alerts`, `items`), z atrybutu podanego w `attribute:` albo z listy JSON w stanie. Wpis to tekst albo `{title, text, severity, icon, path}`; wystarczy też sam `text`, a na tekst działa również `message`/`description`, na ważność `level`. Z `path`, np. `/lovelace/serwis`, komunikat ma przycisk **Pokaż**, który otwiera tę stronę Home Assistanta; ścieżka zaczyna się od `/`, jak w skrótach w menu, a niepoprawna jest pomijana.
 - `severity: warning` barwi ikonę na pomarańczowo, `severity: alert` na czerwono i stawia komunikat na początku. `icon` to ikona `mdi:` albo jedna z ikon Aury. Oba da się też ustawić dla całej encji w YAML.
 - Pasek sam ustawia kolejność w trzech stopniach, bez konfiguracji: najpierw alarmy, potem ostrzeżenia (np. długo otwarte okno), potem reszta. Czujniki binarne dostają ważność od swojego typu: dym, gaz, czad, zalanie to alarm; problem, drzwi, okno to ostrzeżenie.
 - × ukrywa komunikat na tym koncie, aż zmieni się jego treść.
