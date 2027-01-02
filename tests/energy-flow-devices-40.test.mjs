@@ -155,3 +155,8 @@ test('a pencil in the list of energy sensors opens the name, and the list comes 
   assert.equal(c.flowDevices()[0].name, 'Heater');
   assert.doesNotMatch(c.sensorPen('sensor.not_there'), /button/);
 });
+
+test('the note below the list of energy sensors does not cover the last row', async () => {
+  const {readFile} = await import('node:fs/promises'), css = await readFile(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  assert.match(css, /\.pick-note\{margin:\d/);
+});

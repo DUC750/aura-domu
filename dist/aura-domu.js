@@ -717,7 +717,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .pick-head h2{font-size:19px;font-weight:500;letter-spacing:-.02em;margin:0}
 .pick-head .round{width:40px;height:40px}
 .pick-list{display:grid;grid-auto-rows:max-content;gap:9px;padding:4px 18px 20px;overflow-y:auto;overscroll-behavior:contain}
-.pick-note{margin:-8px 22px 18px!important}
+.pick-note{margin:8px 22px 18px!important}
 .pick-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:11px 16px;border-radius:17px;border:1px solid var(--edge);background:var(--convex);box-shadow:var(--raised-xs);color:var(--ink);font-weight:500;text-align:left;overflow-wrap:anywhere;transition:box-shadow .2s,background .2s,color .2s}
 .pick-opt:active{box-shadow:var(--sunken-sm)}
 .pick-opt svg{width:18px;height:18px;flex:none;visibility:hidden}
