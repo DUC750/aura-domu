@@ -134,7 +134,7 @@ button svg{flex:none}
 /* ---------- materiał: jedna paleta, jedno światło ---------- */
 .aura{
   --base:#e8ebef;--high:#f6f8fa;--low:#e2e6eb;--edge:#ffffffb2;--glint:#ffffffba;--lift:#ffffffd9;--drop:#21314935;--inset:#26384e24;--tint:#f5cdb7;
-  --ink:#20252a;--muted:#59636b;--symbol:#8e989b;--accent:#9d4935;--hot:#e68768;--wash:#fbe6dc;--aqua:#4f8a78;--art-line:#4d505a;--good:#2f7f55;--warn:#a2670f;--bad:#b33c35;--wx-sun:#dc9550;--wx-bolt:#c99430;
+  --on-green:#2d7559;--on-green-wash:#d9f2e6;--ink:#20252a;--muted:#59636b;--symbol:#8e989b;--accent:#9d4935;--hot:#e68768;--wash:#fbe6dc;--aqua:#4f8a78;--art-line:#4d505a;--good:#2f7f55;--warn:#a2670f;--bad:#b33c35;--wx-sun:#dc9550;--wx-bolt:#c99430;
   --convex:linear-gradient(145deg,var(--high),var(--low));--concave:linear-gradient(145deg,var(--low),var(--high));
   --raised:-7px -7px 15px var(--lift),8px 10px 18px var(--drop),inset 0 1px 0 var(--edge);
   --raised-sm:-4px -4px 9px var(--lift),5px 6px 12px var(--drop),inset 0 1px 0 var(--edge);
@@ -144,7 +144,7 @@ button svg{flex:none}
   color-scheme:light;zoom:var(--aura-zoom,1);min-height:calc(100vh / var(--aura-zoom,1));background:var(--base);color:var(--ink);padding:0 max(20px,calc((100% - 1192px)/2)) 48px;transition:background .4s,color .4s}
 .aura[data-theme=dark]{color-scheme:dark;
   --base:#15181e;--high:#242932;--low:#191d24;--edge:#ffffff13;--glint:#ffffff1c;--lift:#ffffff0c;--drop:#0009;--inset:#0008;--tint:#7d4638;
-  --ink:#eef0f2;--muted:#a8b1b5;--symbol:#7b878d;--accent:#f6ab8e;--hot:#f29a7c;--wash:#412e2c;--aqua:#a1c6b8;--art-line:#c3c7d1;--good:#6fcf9b;--warn:#e9b45a;--bad:#ff9a90;--wx-sun:#e3a25e;--wx-bolt:#d9a43d}
+  --on-green:#95cfb5;--on-green-wash:#23392f;--ink:#eef0f2;--muted:#a8b1b5;--symbol:#7b878d;--accent:#f6ab8e;--hot:#f29a7c;--wash:#412e2c;--aqua:#a1c6b8;--art-line:#c3c7d1;--good:#6fcf9b;--warn:#e9b45a;--bad:#ff9a90;--wx-sun:#e3a25e;--wx-bolt:#d9a43d}
 .tile,.entity,.quiet,.theme,.state-chip,.preset,.round,.mini,.toggle,.activity button,.arrow,.label svg,.entity-icon{background:var(--convex);border:1px solid var(--edge)}
 .tile{box-shadow:var(--raised)}
 .entity,.activity button{box-shadow:var(--raised-sm)}
@@ -588,6 +588,8 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .entity-icon{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:11px;color:var(--muted)}
 .entity-icon svg{width:17px;height:17px}
 .entity[data-on=true] .entity-icon{color:var(--accent)}
+/* Settings → This screen: green for sockets and switches that are on; lights keep the warm colour */
+.aura[data-on-color=green] .entity[data-switch][data-on=true]{--accent:var(--on-green);--hot:var(--on-green);--wash:var(--on-green-wash)}
 .entity-text{min-width:0;flex:1}
 .entity-name,.entity-state{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .entity-name{font-weight:550;font-size:13px}
@@ -2917,6 +2919,7 @@ const EN = {
   'Ukryj nazwy obszarów':'Hide area names','Pokaż nazwy obszarów':'Show area names','Ostatni ruch {t}':'Last motion {t}','Kontakt {t}':'Contact {t}','Wycisz syrenę':'Silence siren','Nie udało się wyciszyć syreny.':'Could not silence the siren.','Milczące czujniki':'Silent sensors','Urządzenie przestało pracować':'Device stopped','Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas':'E.g. a pump or freezer draws almost 0 W for longer than the chosen time','Nie pracuje':'Not running','Nie pracują':'Not running','Czujniki, które mają się odzywać':'Sensors that should not stay silent','Np. czujka ruchu albo drzwi na kablu, także ze strefy alarmu. Komunikat pojawia się, gdy jej stan nie zmienił się dłużej niż „Czas ciszy czujnika”. Po restarcie Home Assistanta czas liczy się od nowa.':'E.g. a wired motion or door sensor, also from an alarm zone. The notice appears when its state has not changed for longer than “Sensor silence threshold”. After a restart of Home Assistant the time starts again.','Czujnik milczy':'Sensor is silent','Urządzenia, które mają stale pracować':'Devices that should always run','Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.':'A power sensor from a smart plug or meter. An “Important” notice appears when power drops to about 0 W for longer than the time next to the name. Tap the time to change it.','Czas postoju: {n}':'Stop time: {n}','Czujnik na baterii nie zgłosił się ponad {n} godz.':'Battery sensor silent for over {n} h','Czas ciszy czujnika':'Sensor silence threshold','Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.':'After this many hours without contact, a notice appears on Home.','milczący czujnik':'silent sensor','milczące czujniki':'silent sensors','milczących czujników':'silent sensors','ponad {n} godz.':'over {n} h','{n} godz.':'{n} h',
   'Kolumny na Domu':'Home screen columns','Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.':'Applies to “Now” cards and rooms on wide screens. Phones always keep 2 columns.',
   'Kolumny na pozostałych zakładkach':'Columns on other tabs','Dotyczy Pokoi, widoku pokoju i siatek kafelków na szerokim ekranie.':'Applies to Rooms, room view and tile grids on wide screens.',
+  'Kolor włączonych gniazdek i przełączników':'Colour of sockets and switches that are on','Światła zostają w ciepłym kolorze.':'Lights keep their warm colour.',
   'Rozmiar kart „Teraz”':'“Now” card size','Kompaktowy':'Compact','Odświeżanie migawek kamer':'Camera snapshot refresh',
   'Brak odczytu ze źródła gazu':'No reading from gas source','Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).':'The “Gas today” tile appears when gas is added in the HA Energy dashboard or in energy_page (gas_today_kwh / gas_today_m3).',
   'Wybrane: {n}':'Chosen: {n}','Rodzaje odpadów':'Waste types','Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.':'Types from your bin calendar appear by themselves. One missing? Type a word from the event name and add it. Tap a type to change its name, colour or icon.','Dodaj rodzaj':'Add type','Słowo z nazwy terminu, np. Bio':'Word from the event name, e.g. Bio','Słowo kluczowe: {n}':'Keyword: {n}','W kalendarzu: {n}':'In the calendar: {n}','Kolor':'Colour','Nazwa':'Name','Przywróć: {n}':'Reset: {n}','oliwkowy':'olive','turkusowy':'teal','pomarańczowy':'orange','Kosz':'Bin','Worek':'Bag','Liść':'Leaf','Kartka':'Paper','Butelka':'Bottle','Choinka':'Christmas tree','Meble':'Furniture','Elektronika':'Electronics','Ostrzeżenie':'Warning','choinki':'Christmas trees','odpady wielkogabarytowe':'bulky waste','elektroodpady':'electronics','odpady niebezpieczne':'hazardous waste','w zakładce Kalendarz':'in the Calendar tab','Gdzie pokazać kosze':'Where to show bins','Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.':'Without a tab of their own the menu is shorter. The Home card stays.','W zakładce Kalendarz':'In the Calendar tab','Osobna zakładka':'Own tab',
@@ -5734,7 +5737,7 @@ const billRoll = (start,end,today) => {
 // Kopia ekranu obejmuje tylko ustawienia, bez pamięci podręcznej i danych konta.
 const screenOptions = {
   theme:['auto','light','dark'], lang:langCodes(), nav:['top','side','bottom'], 'nav-style':['standard','icons'], anim:['on','idle','off'],
-  header:HEADER_MODES, scale:SCALES.map(String), 'home-cols':HOME_COLS, 'page-cols':HOME_COLS, 'now-compact':['on','off'], 'media-covers':['hidden','small','medium','large'], clock:['12','24'],
+  header:HEADER_MODES, scale:SCALES.map(String), 'home-cols':HOME_COLS, 'page-cols':HOME_COLS, 'now-compact':['on','off'], 'on-color':['aura','green'], 'media-covers':['hidden','small','medium','large'], clock:['12','24'],
   roommenu:['on','off'], kiosk:['on','off'], saver:['off',...SAVER_TIMES.map(String)], 'saver-style':[...SAVER_STYLES,'aura'],
   'saver-calendar':['on','off'], 'saver-bins':['on','off'], return:['off',...RETURN_TIMES.map(String)], start:['home',...Object.keys(tabNames)],
   sechero:Object.keys(heroSizes), camlive:['on','off'], 'calendar-details-hidden':['true','false'], 'calendar-view':['list','month','kids'],
@@ -6393,6 +6396,11 @@ class AuraDomu extends HTMLElement {
     let v = null;
     try { v = localStorage.getItem('aura-domu:media-covers'); } catch {}
     return Object.hasOwn(LIBRARY_COVERS,v || '') ? v : 'medium';
+  }
+  onColor() {
+    let v = null;
+    try { v = localStorage.getItem('aura-domu:on-color'); } catch {}
+    return v === 'green' ? 'green' : 'aura';
   }
   nowCompact() {
     let v = null;
@@ -7687,6 +7695,7 @@ class AuraDomu extends HTMLElement {
     if (cols === 'auto') this.root.removeAttribute('data-home-cols'); else this.root.dataset.homeCols = cols;
     if (pCols === 'auto') this.root.removeAttribute('data-page-cols'); else this.root.dataset.pageCols = pCols;
     if (this.nowCompact()) this.root.dataset.nowCompact = ''; else this.root.removeAttribute('data-now-compact');
+    if (this.onColor() === 'green') this.root.dataset.onColor = 'green'; else this.root.removeAttribute('data-on-color');
     if (z === this.zoomNow) return;
     this.zoomNow = z;
     if (z === 1) this.root.style.removeProperty('--aura-zoom'); else this.root.style.setProperty('--aura-zoom',String(z));
@@ -14278,7 +14287,8 @@ class AuraDomu extends HTMLElement {
     const warn = item.warn ?? (!available(row) || (row.domain === 'binary_sensor' && row.state === 'on' && (criticalClasses.has(row.attrs.device_class) || row.attrs.device_class === 'problem')));
     const glyph = this.prefs().entities[row.id]?.icon || (securityActionIcon(item.icon) ? item.icon : '') || item.glyph || (item.type && sensorGlyph[item.type]) || classGlyph(row) || glyphFor[row.domain];
     const off = !available(row), levels = row.domain === 'light' && !ro ? this.lightLevelsHTML(row) : '';
-    return `<article class="entity${dimmable ? ' has-dim' : ''}${levels ? ' has-levels' : ''}${item.tileClass ? ' ' + item.tileClass : ''}" data-on="${isOn}" data-warn="${Boolean(warn) && !off}" data-off="${off}"><button class="entity-main" data-act="${item.player ? 'media-open' : 'details'}" data-id="${item.open ? escapeHTML(item.open) : id}"${item.player ? ' aria-haspopup="dialog"' : ''} title="${id}">
+    const sw = ['switch','input_boolean'].includes(row.domain) && item.glyph !== 'light' && !this.isLight(row);
+    return `<article class="entity${dimmable ? ' has-dim' : ''}${levels ? ' has-levels' : ''}${item.tileClass ? ' ' + item.tileClass : ''}" data-on="${isOn}"${sw ? ' data-switch' : ''} data-warn="${Boolean(warn) && !off}" data-off="${off}"><button class="entity-main" data-act="${item.player ? 'media-open' : 'details'}" data-id="${item.open ? escapeHTML(item.open) : id}"${item.player ? ' aria-haspopup="dialog"' : ''} title="${id}">
       <span class="entity-icon">${anyIcon(glyph)}</span><span class="entity-text"><span class="entity-name">${label}</span><span class="entity-state">${escapeHTML(item.state || this.stateText(row))}</span>${item.chips || ''}</span></button>
       ${extra}${canToggle ? `<button class="toggle" data-act="toggle" data-id="${id}" aria-label="${T('Zasilanie')} · ${label}" aria-pressed="${row.state === 'on'}" ${this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}</button>` : ''}
       ${dimmable ? `<input class="dim" type="range" min="1" max="100" value="${Math.round(row.attrs.brightness / 2.55)}" data-id="${id}" aria-label="${T('Jasność')} · ${label}">` : ''}${levels}</article>`;
@@ -23756,6 +23766,8 @@ class AuraDomu extends HTMLElement {
     const head = (key,label,glyph) => `<button class="preset" data-act="header-mode" data-mode="${key}" aria-pressed="${headNow === key}">${icon(glyph)}${T(label)}</button>`;
     const screen = tile('sun','Ten ekran',`<p class="note-line">${T('Te ustawienia zapamiętuje to urządzenie. Inne ekrany mają własny wybór.')}</p><div class="modes">${mode('light','Jasny','sun')}${mode('dark','Ciemny','moon')}${mode('auto','Automatyczny','spark')}</div>
       <p class="note-line">${T('Automatyczny motyw: jasny od wschodu słońca, ciemny po zachodzie.')}</p>
+      <p class="note-line set-label">${T('Kolor włączonych gniazdek i przełączników')}</p><div class="modes">${[['aura','Aura'],['green',T('Zielony')]].map(([k,l])=>`<button class="preset" data-act="on-color" data-mode="${k}" aria-pressed="${this.onColor() === k}">${icon('plug')}${escapeHTML(l)}</button>`).join('')}</div>
+      <p class="note-line">${T('Światła zostają w ciepłym kolorze.')}</p>
       <p class="note-line set-label">${T('Zegar')}</p><div class="modes">${[['auto','Jak w Home Assistant'],['24','24 h'],['12','12 h (AM/PM)']].map(([k,l])=>`<button class="preset" data-act="clock-mode" data-mode="${k}" aria-pressed="${this.clockMode() === k}">${icon('clock')}${escapeHTML(T(l))}</button>`).join('')}</div>
       <p class="note-line set-label">${T('Pełny ekran (bez paska i menu Home Assistanta)')}</p><div class="modes">${['on','off'].map(k=>`<button class="preset" data-act="kiosk-mode" data-mode="${k}" aria-pressed="${this.kioskOn() === (k === 'on')}">${icon(k === 'on' ? 'spark' : 'power')}${T(k === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>
       <p class="note-line">${T('Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.')}</p>
@@ -25266,7 +25278,7 @@ class AuraDomu extends HTMLElement {
   /* ---------- nawigacja ---------- */
   // ustawienia tego ekranu (motyw, język, menu, animacje, zakładki) wracają do domyślnych; ustawienia konta HA bez zmian
   resetScreen() {
-    for (const k of ['theme','lang','nav','nav-style','anim','tabs','taborder','header','scale','home-cols','page-cols','now-compact','media-covers','cards','roommenu','mediapins','kiosk','saver','saver-style','saver-calendar','saver-bins','return','start']) try { localStorage.removeItem(`aura-domu:${k}`); } catch {}
+    for (const k of ['theme','lang','nav','nav-style','anim','tabs','taborder','header','scale','home-cols','page-cols','now-compact','on-color','media-covers','cards','roommenu','mediapins','kiosk','saver','saver-style','saver-calendar','saver-bins','return','start']) try { localStorage.removeItem(`aura-domu:${k}`); } catch {}
     this.pageHeroSizes = undefined;
     for (const page of resizableHeroTabs) {
       try { localStorage.removeItem(`aura-domu:hero-size:${page}`); } catch {}
@@ -25750,6 +25762,10 @@ class AuraDomu extends HTMLElement {
     }
     if (act === 'media-covers' && Object.hasOwn(LIBRARY_COVERS,button.dataset.mode)) {
       try { localStorage.setItem('aura-domu:media-covers',button.dataset.mode); } catch {}
+      this.queue();
+    }
+    if (act === 'on-color' && ['aura','green'].includes(button.dataset.mode)) {
+      try { localStorage.setItem('aura-domu:on-color',button.dataset.mode); } catch {}
       this.queue();
     }
     if (act === 'now-compact' && ['on','off'].includes(button.dataset.mode)) {

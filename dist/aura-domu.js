@@ -134,7 +134,7 @@ button svg{flex:none}
 /* ---------- materiał: jedna paleta, jedno światło ---------- */
 .aura{
   --base:#e8ebef;--high:#f6f8fa;--low:#e2e6eb;--edge:#ffffffb2;--glint:#ffffffba;--lift:#ffffffd9;--drop:#21314935;--inset:#26384e24;--tint:#f5cdb7;
-  --ink:#20252a;--muted:#59636b;--symbol:#8e989b;--accent:#9d4935;--hot:#e68768;--wash:#fbe6dc;--aqua:#4f8a78;--art-line:#4d505a;--good:#2f7f55;--warn:#a2670f;--bad:#b33c35;--wx-sun:#dc9550;--wx-bolt:#c99430;
+  --on-green:#2d7559;--on-green-wash:#d9f2e6;--ink:#20252a;--muted:#59636b;--symbol:#8e989b;--accent:#9d4935;--hot:#e68768;--wash:#fbe6dc;--aqua:#4f8a78;--art-line:#4d505a;--good:#2f7f55;--warn:#a2670f;--bad:#b33c35;--wx-sun:#dc9550;--wx-bolt:#c99430;
   --convex:linear-gradient(145deg,var(--high),var(--low));--concave:linear-gradient(145deg,var(--low),var(--high));
   --raised:-7px -7px 15px var(--lift),8px 10px 18px var(--drop),inset 0 1px 0 var(--edge);
   --raised-sm:-4px -4px 9px var(--lift),5px 6px 12px var(--drop),inset 0 1px 0 var(--edge);
@@ -144,7 +144,7 @@ button svg{flex:none}
   color-scheme:light;zoom:var(--aura-zoom,1);min-height:calc(100vh / var(--aura-zoom,1));background:var(--base);color:var(--ink);padding:0 max(20px,calc((100% - 1192px)/2)) 48px;transition:background .4s,color .4s}
 .aura[data-theme=dark]{color-scheme:dark;
   --base:#15181e;--high:#242932;--low:#191d24;--edge:#ffffff13;--glint:#ffffff1c;--lift:#ffffff0c;--drop:#0009;--inset:#0008;--tint:#7d4638;
-  --ink:#eef0f2;--muted:#a8b1b5;--symbol:#7b878d;--accent:#f6ab8e;--hot:#f29a7c;--wash:#412e2c;--aqua:#a1c6b8;--art-line:#c3c7d1;--good:#6fcf9b;--warn:#e9b45a;--bad:#ff9a90;--wx-sun:#e3a25e;--wx-bolt:#d9a43d}
+  --on-green:#95cfb5;--on-green-wash:#23392f;--ink:#eef0f2;--muted:#a8b1b5;--symbol:#7b878d;--accent:#f6ab8e;--hot:#f29a7c;--wash:#412e2c;--aqua:#a1c6b8;--art-line:#c3c7d1;--good:#6fcf9b;--warn:#e9b45a;--bad:#ff9a90;--wx-sun:#e3a25e;--wx-bolt:#d9a43d}
 .tile,.entity,.quiet,.theme,.state-chip,.preset,.round,.mini,.toggle,.activity button,.arrow,.label svg,.entity-icon{background:var(--convex);border:1px solid var(--edge)}
 .tile{box-shadow:var(--raised)}
 .entity,.activity button{box-shadow:var(--raised-sm)}
@@ -588,6 +588,8 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .entity-icon{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:11px;color:var(--muted)}
 .entity-icon svg{width:17px;height:17px}
 .entity[data-on=true] .entity-icon{color:var(--accent)}
+/* Settings → This screen: green for sockets and switches that are on; lights keep the warm colour */
+.aura[data-on-color=green] .entity[data-switch][data-on=true]{--accent:var(--on-green);--hot:var(--on-green);--wash:var(--on-green-wash)}
 .entity-text{min-width:0;flex:1}
 .entity-name,.entity-state{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .entity-name{font-weight:550;font-size:13px}
@@ -2917,6 +2919,7 @@ const EN = {
   'Ukryj nazwy obszarów':'Hide area names','Pokaż nazwy obszarów':'Show area names','Ostatni ruch {t}':'Last motion {t}','Kontakt {t}':'Contact {t}','Wycisz syrenę':'Silence siren','Nie udało się wyciszyć syreny.':'Could not silence the siren.','Milczące czujniki':'Silent sensors','Urządzenie przestało pracować':'Device stopped','Np. pompa albo zamrażarka pobiera prawie 0 W dłużej niż wybrany czas':'E.g. a pump or freezer draws almost 0 W for longer than the chosen time','Nie pracuje':'Not running','Nie pracują':'Not running','Czujniki, które mają się odzywać':'Sensors that should not stay silent','Np. czujka ruchu albo drzwi na kablu, także ze strefy alarmu. Komunikat pojawia się, gdy jej stan nie zmienił się dłużej niż „Czas ciszy czujnika”. Po restarcie Home Assistanta czas liczy się od nowa.':'E.g. a wired motion or door sensor, also from an alarm zone. The notice appears when its state has not changed for longer than “Sensor silence threshold”. After a restart of Home Assistant the time starts again.','Czujnik milczy':'Sensor is silent','Urządzenia, które mają stale pracować':'Devices that should always run','Czujnik mocy z gniazdka albo licznika. Komunikat „Ważne” pojawia się, gdy moc spadnie do około 0 W na dłużej niż czas obok nazwy. Stuknij czas, żeby go zmienić.':'A power sensor from a smart plug or meter. An “Important” notice appears when power drops to about 0 W for longer than the time next to the name. Tap the time to change it.','Czas postoju: {n}':'Stop time: {n}','Czujnik na baterii nie zgłosił się ponad {n} godz.':'Battery sensor silent for over {n} h','Czas ciszy czujnika':'Sensor silence threshold','Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.':'After this many hours without contact, a notice appears on Home.','milczący czujnik':'silent sensor','milczące czujniki':'silent sensors','milczących czujników':'silent sensors','ponad {n} godz.':'over {n} h','{n} godz.':'{n} h',
   'Kolumny na Domu':'Home screen columns','Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.':'Applies to “Now” cards and rooms on wide screens. Phones always keep 2 columns.',
   'Kolumny na pozostałych zakładkach':'Columns on other tabs','Dotyczy Pokoi, widoku pokoju i siatek kafelków na szerokim ekranie.':'Applies to Rooms, room view and tile grids on wide screens.',
+  'Kolor włączonych gniazdek i przełączników':'Colour of sockets and switches that are on','Światła zostają w ciepłym kolorze.':'Lights keep their warm colour.',
   'Rozmiar kart „Teraz”':'“Now” card size','Kompaktowy':'Compact','Odświeżanie migawek kamer':'Camera snapshot refresh',
   'Brak odczytu ze źródła gazu':'No reading from gas source','Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).':'The “Gas today” tile appears when gas is added in the HA Energy dashboard or in energy_page (gas_today_kwh / gas_today_m3).',
   'Wybrane: {n}':'Chosen: {n}','Rodzaje odpadów':'Waste types','Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.':'Types from your bin calendar appear by themselves. One missing? Type a word from the event name and add it. Tap a type to change its name, colour or icon.','Dodaj rodzaj':'Add type','Słowo z nazwy terminu, np. Bio':'Word from the event name, e.g. Bio','Słowo kluczowe: {n}':'Keyword: {n}','W kalendarzu: {n}':'In the calendar: {n}','Kolor':'Colour','Nazwa':'Name','Przywróć: {n}':'Reset: {n}','oliwkowy':'olive','turkusowy':'teal','pomarańczowy':'orange','Kosz':'Bin','Worek':'Bag','Liść':'Leaf','Kartka':'Paper','Butelka':'Bottle','Choinka':'Christmas tree','Meble':'Furniture','Elektronika':'Electronics','Ostrzeżenie':'Warning','choinki':'Christmas trees','odpady wielkogabarytowe':'bulky waste','elektroodpady':'electronics','odpady niebezpieczne':'hazardous waste','w zakładce Kalendarz':'in the Calendar tab','Gdzie pokazać kosze':'Where to show bins','Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.':'Without a tab of their own the menu is shorter. The Home card stays.','W zakładce Kalendarz':'In the Calendar tab','Osobna zakładka':'Own tab',
@@ -2953,7 +2956,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-3089345f6f4438ab.json","checksum":"3089345f6f4438ab9cef19dbf31fdee638902cb49ad7a2bf2f420f36aa38f216"},{"code":"cs","name":"Čeština","filename":"language-cs-cd0b663c5e5f2238.json","checksum":"cd0b663c5e5f2238081631a7c5c61f62787f86449899c9f9964266633b0335fd"},{"code":"da","name":"Dansk","filename":"language-da-9137aa1e16839708.json","checksum":"9137aa1e168397084b9007b995bdf09bc49a72b2a0d49c759a06b2c0e231610d"},{"code":"de","name":"Deutsch","filename":"language-de-77234aa1f71a5d9c.json","checksum":"77234aa1f71a5d9c6dec887a8567ac760cbf165473717cf398e31ee7fd61b42d"},{"code":"el","name":"Ελληνικά","filename":"language-el-6e30e6883d479424.json","checksum":"6e30e6883d479424aa97404d68e622fb7b810522154aba4738510fb10246f400"},{"code":"es","name":"Español","filename":"language-es-aa6424b2253a3bcc.json","checksum":"aa6424b2253a3bcc9ab8ec8242c2e5908931a611609730c4ee3bd3650c339f56"},{"code":"fr","name":"Français","filename":"language-fr-037fcc71b773e6b9.json","checksum":"037fcc71b773e6b9ba2747c7aa1719c088293d5371a4b3b196010a20b578d980"},{"code":"hu","name":"Magyar","filename":"language-hu-35512a9dfe142489.json","checksum":"35512a9dfe14248925539f6a475e62769407a782bc5a60a9ce0aadad8ea96dfd"},{"code":"it","name":"Italiano","filename":"language-it-4f287949d7ad9166.json","checksum":"4f287949d7ad91666be7744087b0726b02e597e4daa603aa82343f1f8cb9a5ec"},{"code":"nl","name":"Nederlands","filename":"language-nl-9ca6c44a16634584.json","checksum":"9ca6c44a16634584d8f7a398d34a3217c14f6c93046fa41ecb6dc9d553dfe0b5"},{"code":"pt","name":"Português","filename":"language-pt-f745f2f8c9ac88d1.json","checksum":"f745f2f8c9ac88d1138e7f6c3a791691b09ceee40b9875920578be14e28de691"},{"code":"ro","name":"Română","filename":"language-ro-33abcef6699eeacb.json","checksum":"33abcef6699eeacb1e4144dc6044776ec706c1f271ffe160f985032d618e08a4"},{"code":"ru","name":"Русский","filename":"language-ru-41a913b1de5c3d75.json","checksum":"41a913b1de5c3d7541c20988cdbe127b827741d894e49a5287e827343d26533c"},{"code":"sk","name":"Slovenčina","filename":"language-sk-f7fa8a5dd9a5e690.json","checksum":"f7fa8a5dd9a5e69044ff463df91ef1cae337bcbf04b094cb8baf6d0cad3a057b"},{"code":"sv","name":"Svenska","filename":"language-sv-91006238724512ba.json","checksum":"91006238724512ba5e58a15c433e820417815dcb83d9f7d580dad0f0a47fb7f9"},{"code":"th","name":"ไทย","filename":"language-th-2b02f47f38ef7821.json","checksum":"2b02f47f38ef7821f4c96e3b3c99eae105d29017b5d2a20b247a96cb76d9cbae"},{"code":"uk","name":"Українська","filename":"language-uk-2a3927372cfb114f.json","checksum":"2a3927372cfb114ffcafe5998b1f81f27092936e6085aebba19609ac0ab5d023"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-e4c5f14698eecfc8.json","checksum":"e4c5f14698eecfc8487cd28fcddae54c2c41e0b85bddc70da3c3751bad7a36fa"},{"code":"cs","name":"Čeština","filename":"language-cs-0b40e5e146a0c192.json","checksum":"0b40e5e146a0c192b373529525a5b60b7e50282801f86e7980ad343b5d471270"},{"code":"da","name":"Dansk","filename":"language-da-a950a4d03e5adcfb.json","checksum":"a950a4d03e5adcfbc7130e018077d05e0fcfec71c2d7f8f5eb2081a6eaf0f2a8"},{"code":"de","name":"Deutsch","filename":"language-de-b7434cab9cd5e167.json","checksum":"b7434cab9cd5e167a251b8b71fdf9d36f0a6a8054f8e231c1697e5aa1b2a33da"},{"code":"el","name":"Ελληνικά","filename":"language-el-3802847105aaac91.json","checksum":"3802847105aaac91451719ba1d1dfb77e0225ba6c22cc9a106ba4a94c4c24eed"},{"code":"es","name":"Español","filename":"language-es-a0b7ce74dabd1ba9.json","checksum":"a0b7ce74dabd1ba9a42372b3d9fb770c8bc80b3974ab6543d707f5037c9ef7f4"},{"code":"fr","name":"Français","filename":"language-fr-6185c3de5e1d0f42.json","checksum":"6185c3de5e1d0f423c152d8f0ba26a6e3a26890815355606b31cf02050ac4689"},{"code":"hu","name":"Magyar","filename":"language-hu-e806cd02ad37dbbb.json","checksum":"e806cd02ad37dbbb1db2e236ef1891ce87e161295fe95a53e704de5477d8c0cd"},{"code":"it","name":"Italiano","filename":"language-it-ca1198a1bb498971.json","checksum":"ca1198a1bb49897162ca691420c05925c7cb2aa845a3ee350e8428bc962956a7"},{"code":"nl","name":"Nederlands","filename":"language-nl-ebe9c3f3f4f7d99c.json","checksum":"ebe9c3f3f4f7d99cb414dfc7951ada10535938fd43fca8b88ce7d2f283ba3f97"},{"code":"pt","name":"Português","filename":"language-pt-aa6793706aa76f6d.json","checksum":"aa6793706aa76f6dcf53e6d94b143274f9c5079f7c25e486fbb83cad274237f7"},{"code":"ro","name":"Română","filename":"language-ro-15ca01e9cd1b73b5.json","checksum":"15ca01e9cd1b73b5509ac23e9dc38583e7134f06a1a34ecc5d973589b176ad73"},{"code":"ru","name":"Русский","filename":"language-ru-6b9c7bb0ecf8786a.json","checksum":"6b9c7bb0ecf8786a0f1539ded9278a5865b286f5f03dbac191045c8d1b4f5301"},{"code":"sk","name":"Slovenčina","filename":"language-sk-f8e5168819596d3d.json","checksum":"f8e5168819596d3d2d7e71342fa9400c2577c1627c2e3347fe23d19aca83a9aa"},{"code":"sv","name":"Svenska","filename":"language-sv-842fc5ce85228790.json","checksum":"842fc5ce8522879074d65c3cca4819bc1b709fe18d617e86cd3c1a430955e94b"},{"code":"th","name":"ไทย","filename":"language-th-cd2007607990bfea.json","checksum":"cd2007607990bfea9c3a6de2a65f0a51112f5d208460754f46a28a488b719dde"},{"code":"uk","name":"Українська","filename":"language-uk-69e1b3902787ace5.json","checksum":"69e1b3902787ace59354ab6873b39f864dfdbe4eb5332dd7740ceb57e4cca88b"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -5735,7 +5738,7 @@ const billRoll = (start,end,today) => {
 // Kopia ekranu obejmuje tylko ustawienia, bez pamięci podręcznej i danych konta.
 const screenOptions = {
   theme:['auto','light','dark'], lang:langCodes(), nav:['top','side','bottom'], 'nav-style':['standard','icons'], anim:['on','idle','off'],
-  header:HEADER_MODES, scale:SCALES.map(String), 'home-cols':HOME_COLS, 'page-cols':HOME_COLS, 'now-compact':['on','off'], 'media-covers':['hidden','small','medium','large'], clock:['12','24'],
+  header:HEADER_MODES, scale:SCALES.map(String), 'home-cols':HOME_COLS, 'page-cols':HOME_COLS, 'now-compact':['on','off'], 'on-color':['aura','green'], 'media-covers':['hidden','small','medium','large'], clock:['12','24'],
   roommenu:['on','off'], kiosk:['on','off'], saver:['off',...SAVER_TIMES.map(String)], 'saver-style':[...SAVER_STYLES,'aura'],
   'saver-calendar':['on','off'], 'saver-bins':['on','off'], return:['off',...RETURN_TIMES.map(String)], start:['home',...Object.keys(tabNames)],
   sechero:Object.keys(heroSizes), camlive:['on','off'], 'calendar-details-hidden':['true','false'], 'calendar-view':['list','month','kids'],
@@ -6394,6 +6397,11 @@ class AuraDomu extends HTMLElement {
     let v = null;
     try { v = localStorage.getItem('aura-domu:media-covers'); } catch {}
     return Object.hasOwn(LIBRARY_COVERS,v || '') ? v : 'medium';
+  }
+  onColor() {
+    let v = null;
+    try { v = localStorage.getItem('aura-domu:on-color'); } catch {}
+    return v === 'green' ? 'green' : 'aura';
   }
   nowCompact() {
     let v = null;
@@ -7688,6 +7696,7 @@ class AuraDomu extends HTMLElement {
     if (cols === 'auto') this.root.removeAttribute('data-home-cols'); else this.root.dataset.homeCols = cols;
     if (pCols === 'auto') this.root.removeAttribute('data-page-cols'); else this.root.dataset.pageCols = pCols;
     if (this.nowCompact()) this.root.dataset.nowCompact = ''; else this.root.removeAttribute('data-now-compact');
+    if (this.onColor() === 'green') this.root.dataset.onColor = 'green'; else this.root.removeAttribute('data-on-color');
     if (z === this.zoomNow) return;
     this.zoomNow = z;
     if (z === 1) this.root.style.removeProperty('--aura-zoom'); else this.root.style.setProperty('--aura-zoom',String(z));
@@ -14279,7 +14288,8 @@ class AuraDomu extends HTMLElement {
     const warn = item.warn ?? (!available(row) || (row.domain === 'binary_sensor' && row.state === 'on' && (criticalClasses.has(row.attrs.device_class) || row.attrs.device_class === 'problem')));
     const glyph = this.prefs().entities[row.id]?.icon || (securityActionIcon(item.icon) ? item.icon : '') || item.glyph || (item.type && sensorGlyph[item.type]) || classGlyph(row) || glyphFor[row.domain];
     const off = !available(row), levels = row.domain === 'light' && !ro ? this.lightLevelsHTML(row) : '';
-    return `<article class="entity${dimmable ? ' has-dim' : ''}${levels ? ' has-levels' : ''}${item.tileClass ? ' ' + item.tileClass : ''}" data-on="${isOn}" data-warn="${Boolean(warn) && !off}" data-off="${off}"><button class="entity-main" data-act="${item.player ? 'media-open' : 'details'}" data-id="${item.open ? escapeHTML(item.open) : id}"${item.player ? ' aria-haspopup="dialog"' : ''} title="${id}">
+    const sw = ['switch','input_boolean'].includes(row.domain) && item.glyph !== 'light' && !this.isLight(row);
+    return `<article class="entity${dimmable ? ' has-dim' : ''}${levels ? ' has-levels' : ''}${item.tileClass ? ' ' + item.tileClass : ''}" data-on="${isOn}"${sw ? ' data-switch' : ''} data-warn="${Boolean(warn) && !off}" data-off="${off}"><button class="entity-main" data-act="${item.player ? 'media-open' : 'details'}" data-id="${item.open ? escapeHTML(item.open) : id}"${item.player ? ' aria-haspopup="dialog"' : ''} title="${id}">
       <span class="entity-icon">${anyIcon(glyph)}</span><span class="entity-text"><span class="entity-name">${label}</span><span class="entity-state">${escapeHTML(item.state || this.stateText(row))}</span>${item.chips || ''}</span></button>
       ${extra}${canToggle ? `<button class="toggle" data-act="toggle" data-id="${id}" aria-label="${T('Zasilanie')} · ${label}" aria-pressed="${row.state === 'on'}" ${this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}</button>` : ''}
       ${dimmable ? `<input class="dim" type="range" min="1" max="100" value="${Math.round(row.attrs.brightness / 2.55)}" data-id="${id}" aria-label="${T('Jasność')} · ${label}">` : ''}${levels}</article>`;
@@ -23757,6 +23767,8 @@ class AuraDomu extends HTMLElement {
     const head = (key,label,glyph) => `<button class="preset" data-act="header-mode" data-mode="${key}" aria-pressed="${headNow === key}">${icon(glyph)}${T(label)}</button>`;
     const screen = tile('sun','Ten ekran',`<p class="note-line">${T('Te ustawienia zapamiętuje to urządzenie. Inne ekrany mają własny wybór.')}</p><div class="modes">${mode('light','Jasny','sun')}${mode('dark','Ciemny','moon')}${mode('auto','Automatyczny','spark')}</div>
       <p class="note-line">${T('Automatyczny motyw: jasny od wschodu słońca, ciemny po zachodzie.')}</p>
+      <p class="note-line set-label">${T('Kolor włączonych gniazdek i przełączników')}</p><div class="modes">${[['aura','Aura'],['green',T('Zielony')]].map(([k,l])=>`<button class="preset" data-act="on-color" data-mode="${k}" aria-pressed="${this.onColor() === k}">${icon('plug')}${escapeHTML(l)}</button>`).join('')}</div>
+      <p class="note-line">${T('Światła zostają w ciepłym kolorze.')}</p>
       <p class="note-line set-label">${T('Zegar')}</p><div class="modes">${[['auto','Jak w Home Assistant'],['24','24 h'],['12','12 h (AM/PM)']].map(([k,l])=>`<button class="preset" data-act="clock-mode" data-mode="${k}" aria-pressed="${this.clockMode() === k}">${icon('clock')}${escapeHTML(T(l))}</button>`).join('')}</div>
       <p class="note-line set-label">${T('Pełny ekran (bez paska i menu Home Assistanta)')}</p><div class="modes">${['on','off'].map(k=>`<button class="preset" data-act="kiosk-mode" data-mode="${k}" aria-pressed="${this.kioskOn() === (k === 'on')}">${icon(k === 'on' ? 'spark' : 'power')}${T(k === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>
       <p class="note-line">${T('Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.')}</p>
@@ -25267,7 +25279,7 @@ class AuraDomu extends HTMLElement {
   /* ---------- nawigacja ---------- */
   // ustawienia tego ekranu (motyw, język, menu, animacje, zakładki) wracają do domyślnych; ustawienia konta HA bez zmian
   resetScreen() {
-    for (const k of ['theme','lang','nav','nav-style','anim','tabs','taborder','header','scale','home-cols','page-cols','now-compact','media-covers','cards','roommenu','mediapins','kiosk','saver','saver-style','saver-calendar','saver-bins','return','start']) try { localStorage.removeItem(`aura-domu:${k}`); } catch {}
+    for (const k of ['theme','lang','nav','nav-style','anim','tabs','taborder','header','scale','home-cols','page-cols','now-compact','on-color','media-covers','cards','roommenu','mediapins','kiosk','saver','saver-style','saver-calendar','saver-bins','return','start']) try { localStorage.removeItem(`aura-domu:${k}`); } catch {}
     this.pageHeroSizes = undefined;
     for (const page of resizableHeroTabs) {
       try { localStorage.removeItem(`aura-domu:hero-size:${page}`); } catch {}
@@ -25751,6 +25763,10 @@ class AuraDomu extends HTMLElement {
     }
     if (act === 'media-covers' && Object.hasOwn(LIBRARY_COVERS,button.dataset.mode)) {
       try { localStorage.setItem('aura-domu:media-covers',button.dataset.mode); } catch {}
+      this.queue();
+    }
+    if (act === 'on-color' && ['aura','green'].includes(button.dataset.mode)) {
+      try { localStorage.setItem('aura-domu:on-color',button.dataset.mode); } catch {}
       this.queue();
     }
     if (act === 'now-compact' && ['on','off'].includes(button.dataset.mode)) {

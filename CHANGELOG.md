@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Green for sockets and switches that are on (optional):** choose Aura or Green in Settings → Menu and appearance → This screen. Lights keep their warm colour, and Aura stays the default.
 - **Waste types:** Add type now says what to type when the field is empty, and Enter adds the word too. Before, nothing happened.
 - **Screensaver:** long names of waste collections use up to three lines and are no longer cut after one.
 
