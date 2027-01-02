@@ -33,6 +33,8 @@ A **ventilation unit** that is a device in Home Assistant is found automatically
 
 Temperature and humidity of every room and all thermostats. **Air conditioners** get their own panel built from what the unit reports in HA: modes (Heat, Cool, Dry, Fan, Auto…), fan speed, vertical and horizontal swing, presets (Eco, Boost, Sleep…) and power. **Heating** shows the boiler (flame and flowing pipes while it heats), radiator circuits with valves and floor heating, **Auto / Comfort / Eco / Boost** modes (applied at once), gas used today and boiler run time from history. In a **flat without its own boiler** (radiator valves only) the tab shows just the rooms: an overview with the average temperature, rooms calling for heat and the coldest room, valve opening per room and the same modes for every room.
 
+**Heating plan → Presets instead of temperatures** (off by default): thermostats with both presets `comfort` and `eco`, e.g. Versatile Thermostat, get Comfort in the Warm hours and Eco outside them, and the temperatures stay in the thermostat. Thermostats without these presets still get the Warm and Save temperatures. The option appears when at least one thermostat has both presets.
+
 | Climate | Heating |
 |---|---|
 | ![](screenshots/climate.webp) | ![](screenshots/heating.webp) |

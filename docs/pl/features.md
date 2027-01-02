@@ -31,6 +31,8 @@ Gdy dom ma jedno i drugie, są w **jednej zakładce Klimat**: pokoje z termostat
 
 **Rekuperator**, który jest urządzeniem w Home Assistant, Aura znajduje sama. Inny, np. złożony z encji Modbus albo szablonów, dodasz w **Ustawienia → Ogrzewanie → Rekuperatory**: wybierz jego wentylator i stuknij **Dobierz czujniki po nazwie**.
 
+**Plan ogrzewania → Presety zamiast temperatur** (domyślnie wyłączone): termostaty z obydwoma presetami `comfort` i `eco`, np. Versatile Thermostat, dostają Komfort w godzinach „Ciepło” i Eco poza nimi, a temperatury zostają w termostacie. Termostaty bez tych presetów nadal dostają temperatury „Ciepło” i „Oszczędnie”. Opcja pojawia się, gdy choć jeden termostat ma oba presety.
+
 Temperatura i wilgotność każdego pokoju i wszystkie termostaty. **Klimatyzacje** mają własny panel zbudowany z tego, co urządzenie podaje w HA: tryby (Grzej, Chłodź, Osusz, Wentylator, Auto…), nawiew, kierunek góra–dół i lewo–prawo, presety (Eco, Turbo, Sen…) i włącznik. **Ogrzewanie** pokazuje kocioł (płomień i przepływ w rurach, gdy grzeje), obiegi pokoi z zaworami i podłogówką, tryby **Auto / Komfort / Eco / Boost** (zmiana od razu po stuknięciu), gaz dziś i czas pracy kotła z historii. W **mieszkaniu bez własnego kotła** (same głowice grzejników) zakładka pokazuje tylko pokoje: przegląd ze średnią temperaturą, pokojami, które proszą o ciepło, i najchłodniejszym pokojem, otwarcie zaworu w każdym pokoju i te same tryby dla wszystkich pokoi.
 
 | Klimat | Ogrzewanie |

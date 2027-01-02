@@ -2663,6 +2663,7 @@ const EN = {
   'Harmonogram':'Schedule','Oszczędnie':'Save','Dogrzej':'Heat up','Harmonogram: termostaty wracają do swoich harmonogramów.':'Schedule: the thermostats return to their own schedules.','Ciepło: wszystkie pokoje {b}°.':'Warm: all rooms {b}°.','Oszczędnie: wszystkie pokoje {b}°.':'Save: all rooms {b}°.','Dogrzej: wszystkie pokoje o {b}° cieplej niż teraz, bez automatycznego powrotu.':'Heat up: every room {b}° warmer than now, no automatic return.','Za chwilę wszystkie pokoje dostaną {t}°.':'All rooms get {t}° in a moment.','Przyciski ustawiają od razu wszystkie pokoje. Plus i minus zmieniają temperaturę we wszystkich pokojach naraz.':'The buttons set every room at once. Plus and minus change the temperature in all rooms together.','Wszystkie pokoje: {t}°':'All rooms: {t}°',
   'Te godziny się łączą. Ciepło będzie: {r}.':'These hours join together. Warm will be: {r}.','Automatyzację planu ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.':'The plan automation was changed in Home Assistant. Saving from Aura will replace those changes.','Automatyzację planu ktoś zmienił w Home Assistant. Usunięcie planu skasuje ją razem z tymi zmianami.':'The plan automation was changed in Home Assistant. Deleting the plan removes it together with those changes.','Lista termostatów się zmieniła, ale automatyzację planu ktoś zmienił w Home Assistant, więc Aura jej nie rusza. Zapisz plan w Aurze, aby ją zastąpić.':'The list of thermostats changed, but the plan automation was edited in Home Assistant, so Aura leaves it alone. Save the plan in Aura to replace it.','Zastąp zmiany':'Replace changes','Usuń mimo to':'Delete anyway','Nie udało się usunąć planu w Home Assistant.':'Could not delete the plan in Home Assistant.','Nie udało się zaktualizować planu w Home Assistant.':'Could not update the plan in Home Assistant.','Plan zapisany, ale w Home Assistant został zbędny Harmonogram pokoju.':'Plan saved, but an unused room Schedule was left in Home Assistant.',
   'Aura plan ogrzewania':'Aura heating plan','Utworzone w Aura domu (Ogrzewanie → Plan ogrzewania). Zmieniaj tam, tu zmiany zostaną nadpisane.':'Created by Aura domu (Heating → Heating plan). Change it there; edits here will be overwritten.','Godziny „od” i „do” muszą się różnić.':'The two times must be different.','Plan ogrzewania zapisany':'Heating plan saved','Nie udało się zapisać planu w Home Assistant.':'Could not save the plan in Home Assistant.','Plan ogrzewania usunięty':'Heating plan deleted','Plan ogrzewania':'Heating plan','Ustaw plan':'Set up a plan','Brak planu':'No plan','Np. w nocy oszczędnie, rano znów ciepło. Przełącza Home Assistant, także gdy panel jest zamknięty.':'For example save at night and warm again in the morning. Home Assistant switches, even when the dashboard is closed.','Ustawić może tylko administrator HA.':'Only an HA administrator can set it up.','{a}: Ciepło {w}°, poza tym Oszczędnie {s}°':'{a}: Warm {w}°, otherwise Save {s}°','Ustawiony na innym koncie HA':'Set up in another HA account','Wstrzymany':'Paused','Teraz Ciepło · od {t} Oszczędnie':'Now Warm · Save from {t}','Teraz Ciepło':'Now Warm','Teraz Oszczędnie · od {t} Ciepło':'Now Save · Warm from {t}','Teraz Oszczędnie':'Now Save','Zmień plan':'Change plan','Aura zapisze w Home Assistant pomocnika „Harmonogram” i automatyzację „Aura plan ogrzewania”. Przełączają termostaty także przy zamkniętym panelu. Ręczna zmiana na termostacie obowiązuje do następnej godziny z planu.':'Aura saves a “Schedule” helper and an automation “Aura heating plan” in Home Assistant. They switch the thermostats even when the dashboard is closed. A manual change on a thermostat lasts until the next time in the plan.','Usuń plan':'Delete plan','Wstrzymaj plan':'Pause plan','Włącz plan':'Turn plan on','Nie udało się przełączyć planu.':'Could not switch the plan.','Ciepło od':'Warm from','Oszczędnie od':'Save from',
+  'Presety zamiast temperatur':'Presets instead of temperatures','Ciepło włącza preset Komfort, a Oszczędnie preset Eco. Temperatury są wtedy w termostacie.':'Warm sets the preset Comfort, and Save sets Eco. The temperatures are then in the thermostat.','Bez tych presetów, więc z temperaturą: {r}':'Without these presets, so with a temperature: {r}','{a}: preset Komfort, poza tym Eco':'{a}: preset Comfort, otherwise Eco','Bez tych presetów: Ciepło {w}°, Oszczędnie {s}°':'Without these presets: Warm {w}°, Save {s}°',
   'Własne godziny: {r}':'Own times: {r}','Jak wszystkie: {a}–{b}':'Like all rooms: {a}–{b}','Wybierz godziny i dni. Każdy pokój może mieć własne.':'Choose times and days. Each room can have its own.','Dni tygodnia':'Days of the week','Wybierz dni tygodnia.':'Choose the days of the week.','Ciepło będzie: {r}.':'Warm will be: {r}.','Godziny w Harmonogramie ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.':'The times in the Schedule helper were changed in Home Assistant. Saving from Aura will replace those changes.','Godziny w Harmonogramie ktoś zmienił w Home Assistant. Usunięcie planu skasuje je razem z tymi zmianami.':'The times in the Schedule helper were changed in Home Assistant. Deleting the plan removes them together with those changes.','Godziny w Harmonogramie ktoś zmienił w Home Assistant. Tu widać godziny z Home Assistant.':'The times in the Schedule helper were changed in Home Assistant. The times shown here come from Home Assistant.','Jak wszystkie':'Like all rooms','Własne godziny':'Own times',
   'Termostaty ogrzewania: {n} · sterowanie w zakładce {t}':'Heating thermostats: {n} · control them in the {t} tab',
   'żaden':'none',
@@ -22861,14 +22862,24 @@ class AuraDomu extends HTMLElement {
     return [{eid:plan.eid,ids:shared,src,tw:plan.tw,ts:plan.ts},...mine.map(r=>{ const o = own(r.id); return {eid:o.eid,ids:[r.id],src:null,tw:o.tw,ts:o.ts}; })];
   }
   hpSig(groups) { return groups.map(g=>[...g.ids,...(g.src ? [`*${g.src}`] : [])].join(',')).join('|'); }
-  hpAutomationConfig(groups) {
-    const M = this.heatModesCfg();
+  // #512: thermostats with both presets can follow the plan with comfort / eco instead of temperatures (off by default)
+  hpHasPresets(id) { return ['comfort','eco'].every(m=>this.heatPresets(id).includes(m)); }
+  hpPresets() {
+    const x = this.hpDraft;
+    if (!x) return;
+    if (x.presets) delete x.presets; else x.presets = true;
+    this.hpRender();
+  }
+  hpAutomationConfig(groups,presets = false) {
+    const M = this.heatModesCfg(), byPreset = id => presets && this.hpHasPresets(id), ids = g => [...g.ids,...(g.src ? [g.src] : [])];
+    const preset = (list,m) => list.length ? [{action:'climate.set_preset_mode',target:{entity_id:list},data:{preset_mode:m},continue_on_error:true}] : [];
+    const temps = (g,t,main) => [...set(g.ids.filter(id=>!byPreset(id)),t),...(g.src && !byPreset(g.src) ? set([g.src],main) : [])];
     const set = (list,t) => list.length ? [{action:'climate.set_temperature',target:{entity_id:list},data:{temperature:t},continue_on_error:true}] : [];
     const warm = g => {
-      const leave = [...g.ids,...(g.src ? [g.src] : [])].filter(id=>['none','eco'].every(m=>this.heatPresets(id).includes(m)));
-      return [...(leave.length ? [{action:'climate.set_preset_mode',target:{entity_id:leave},data:{preset_mode:'none'},continue_on_error:true}] : []),...set(g.ids,g.tw),...(g.src ? set([g.src],M.comfort.main) : [])];
+      const leave = ids(g).filter(id=>!byPreset(id) && ['none','eco'].every(m=>this.heatPresets(id).includes(m)));
+      return [...preset(ids(g).filter(byPreset),'comfort'),...preset(leave,'none'),...temps(g,g.tw,M.comfort.main)];
     };
-    const save = g => [...set(g.ids,g.ts),...(g.src ? set([g.src],M.eco.main) : [])];
+    const save = g => [...preset(ids(g).filter(byPreset),'eco'),...temps(g,g.ts,M.eco.main)];
     const list = groups.filter(g=>g.eid && (g.ids.length || g.src));
     return {alias:T('Aura plan ogrzewania'),description:T('Utworzone w Aura domu (Ogrzewanie → Plan ogrzewania). Zmieniaj tam, tu zmiany zostaną nadpisane.'),mode:'queued',
       triggers:list.map((g,i)=>({trigger:'state',entity_id:g.eid,to:['on','off'],not_from:['unavailable','unknown'],id:`p${i}`})),conditions:[],
@@ -22895,7 +22906,7 @@ class AuraDomu extends HTMLElement {
       const o = i ? this.hpRoomPrefs(ids[0] || '') : hp;
       return o?.eid ? {eid:o.eid,ids,src,tw:o.tw,ts:o.ts} : null;
     });
-    return groups.every(Boolean) ? this.hpAutomationConfig(groups) : null;
+    return groups.every(Boolean) ? this.hpAutomationConfig(groups,hp.presets === true) : null;
   }
   // czy automatyzacja w HA jest dokładnie taka, jaką zapisała Aura (nie ma jej wcale: nie ma czego chronić)
   hpOurs(cur) {
@@ -22968,7 +22979,7 @@ class AuraDomu extends HTMLElement {
     const rooms = this.hpRoomList(), drafts = [draft,...rooms.map(r=>draft.rooms?.[r.id]).filter(Boolean)];
     if (drafts.some(o=>this.hpParts(o).some(p=>!p.days.length))) { this.toast(T('Wybierz dni tygodnia.')); return; }
     if (!drafts.every(o=>this.hpValid(o))) { this.toast(T('Godziny „od” i „do” muszą się różnić.')); return; }
-    const plan = {from:draft.from,to:draft.to,...this.hpExtra(draft),tw:draft.tw,ts:draft.ts};
+    const plan = {from:draft.from,to:draft.to,...this.hpExtra(draft),tw:draft.tw,ts:draft.ts,...(draft.presets === true ? {presets:true} : {})};
     const own = rooms.filter(r=>draft.rooms?.[r.id]).map(r=>({...r,plan:{...draft.rooms[r.id]}}));
     this.hpBusy = true; this.hpReview = null; this.hpRender();
     try {
@@ -22977,7 +22988,7 @@ class AuraDomu extends HTMLElement {
       Object.assign(plan,await this.hpSchedulePut(this.hpPrefs(),T('Aura plan ogrzewania'),this.hpWeek(plan),items));
       for (const r of own) Object.assign(r.plan,await this.hpSchedulePut(this.hpRoomPrefs(r.id),`${T('Aura plan ogrzewania')} · ${r.name}`,this.hpWeek(r.plan),items));
       const map = new Map(own.map(r=>[r.id,r.plan])), groups = this.hpGroups(plan,id=>map.get(id));
-      const fp = await this.hpWrite(this.hpAutomationConfig(groups));
+      const fp = await this.hpWrite(this.hpAutomationConfig(groups,plan.presets === true));
       // pokój wrócił do wspólnych godzin: jego pomocnik jest zbędny (dopiero gdy automatyzacja już go nie używa)
       let left = false;
       for (const r of rooms.filter(r=>!draft.rooms?.[r.id] && this.hpRoomPrefs(r.id)?.sid)) { try { await this.hpScheduleDrop(this.hpRoomPrefs(r.id).sid); } catch { left = true; } }
@@ -23020,6 +23031,8 @@ class AuraDomu extends HTMLElement {
     if (!hp.eid || !this.hpAdmin() || this.hpBusy || !this.hpAutomation()) return;
     const groups = this.hpGroups(hp,id=>this.hpRoomPrefs(id)), sig = this.hpSig(groups);
     if (sig === String(hp.ids ?? '') || this.hpSynced === sig) return;
+    // #512: an unavailable thermostat does not list its presets, so the plan waits instead of giving it temperatures
+    if (hp.presets === true && groups.some(g=>[...g.ids,...(g.src ? [g.src] : [])].some(id=>!available(this.row(id))))) return;
     this.hpSynced = sig;
     const stale = () => this.hpBusy || this.hpPrefs().ids !== hp.ids || this.hpPrefs().fp !== hp.fp;
     try {
@@ -23027,7 +23040,7 @@ class AuraDomu extends HTMLElement {
       if (stale()) { this.hpSynced = null; return; }
       if (!this.hpOurs(cur)) this.hpSyncNote = 'edited';
       else {
-        const cfg = this.hpAutomationConfig(groups), same = this.hpPrint(cur) === this.hpPrint(cfg);
+        const cfg = this.hpAutomationConfig(groups,hp.presets === true), same = this.hpPrint(cur) === this.hpPrint(cfg);
         const fp = same ? this.hpPrint(cur) : await this.hpWrite(cfg);
         this.hpSyncNote = '';
         if (stale()) { this.hpSynced = null; return; }
@@ -23090,13 +23103,15 @@ class AuraDomu extends HTMLElement {
     }
     const on = auto?.state === 'on', warm = sch?.state === 'on', live = this.hpLive(hp), next = this.hpTime(sch?.attributes?.next_event,live);
     const range = this.hpText(live);
-    const what = hp.from ? T('{a}: Ciepło {w}°, poza tym Oszczędnie {s}°',{a:range,w:format(M.comfort.rooms),s:format(M.eco.rooms)}) : T('Ustawiony na innym koncie HA');
+    const temps = {w:format(M.comfort.rooms),s:format(M.eco.rooms)}, {src,ids} = this.hpTargets();
+    const what = !hp.from ? T('Ustawiony na innym koncie HA') : hp.presets !== true ? T('{a}: Ciepło {w}°, poza tym Oszczędnie {s}°',{a:range,...temps}) : T('{a}: preset Komfort, poza tym Eco',{a:range});
+    const noPreset = hp.from && hp.presets === true && [...ids,...(src ? [src] : [])].some(id=>!this.hpHasPresets(id)) ? `<small>${escapeHTML(T('Bez tych presetów: Ciepło {w}°, Oszczędnie {s}°',temps))}</small>` : '';
     const status = !on ? T('Wstrzymany') : warm ? (next ? T('Teraz Ciepło · od {t} Oszczędnie',{t:next}) : T('Teraz Ciepło')) : (next ? T('Teraz Oszczędnie · od {t} Ciepło',{t:next}) : T('Teraz Oszczędnie'));
     const own = this.hpRoomList().map(r=>({...r,o:this.hpRoomPrefs(r.id)})).filter(r=>r.o);
     const ownLine = own.length ? `<small>${escapeHTML(T('Własne godziny: {r}',{r:own.map(r=>`${r.name} ${this.hpText(this.hpLive(r.o))}`).join(' · ')}))}</small>` : '';
     const power = `<button class="toggle" data-act="hp-toggle" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Wstrzymaj plan' : 'Włącz plan'))}" ${this.pending.has('hp') ? 'disabled' : ''}>${icon('power')}</button>`;
     return wrap(`<article class="tile${on ? ' active' : ''}"><div class="ac-head">${head}${power}</div><div class="card-body">
-      <span class="value">${escapeHTML(status)}</span><small>${escapeHTML(what)}</small>${ownLine}${admin && this.hpSyncNote ? `<p class="note-line hp-warn">${escapeHTML(T(this.hpSyncNote === 'edited' ? 'Lista termostatów się zmieniła, ale automatyzację planu ktoś zmienił w Home Assistant, więc Aura jej nie rusza. Zapisz plan w Aurze, aby ją zastąpić.' : 'Nie udało się zaktualizować planu w Home Assistant.'))}</p>` : ''}${admin && this.hpForeign ? `<p class="note-line hp-warn">${escapeHTML(T('Godziny w Harmonogramie ktoś zmienił w Home Assistant. Tu widać godziny z Home Assistant.'))}</p>` : ''}
+      <span class="value">${escapeHTML(status)}</span><small>${escapeHTML(what)}</small>${noPreset}${ownLine}${admin && this.hpSyncNote ? `<p class="note-line hp-warn">${escapeHTML(T(this.hpSyncNote === 'edited' ? 'Lista termostatów się zmieniła, ale automatyzację planu ktoś zmienił w Home Assistant, więc Aura jej nie rusza. Zapisz plan w Aurze, aby ją zastąpić.' : 'Nie udało się zaktualizować planu w Home Assistant.'))}</p>` : ''}${admin && this.hpForeign ? `<p class="note-line hp-warn">${escapeHTML(T('Godziny w Harmonogramie ktoś zmienił w Home Assistant. Tu widać godziny z Home Assistant.'))}</p>` : ''}
       ${admin && hp.from ? `<button class="mini" data-act="hp-open">${T('Zmień plan')}</button>` : ''}</div></article>`);
   }
   hpRender() { if (this.editing?.type === 'heatplan') { delete this.signatures['.aura-dialog']; this.renderEditor(); } }
@@ -23104,7 +23119,7 @@ class AuraDomu extends HTMLElement {
     this.hpReview = null; this.hpHours = {}; this.hpLooked = '';
     const hp = this.hpPrefs(), M = this.heatModesCfg();
     const rooms = Object.fromEntries(this.hpRoomList().map(r=>{ const o = this.hpRoomPrefs(r.id); return [r.id,o ? {from:o.from,to:o.to,...this.hpExtra(o),tw:Number(o.tw),ts:Number(o.ts)} : null]; }));
-    this.hpDraft = {from:hp.from || '06:00',to:hp.to || '22:00',...(hp.from && hp.to ? this.hpExtra(hp) : {}),tw:Number(hp.tw ?? M.comfort.rooms),ts:Number(hp.ts ?? M.eco.rooms),rooms};
+    this.hpDraft = {from:hp.from || '06:00',to:hp.to || '22:00',...(hp.from && hp.to ? this.hpExtra(hp) : {}),tw:Number(hp.tw ?? M.comfort.rooms),ts:Number(hp.ts ?? M.eco.rooms),...(hp.presets === true ? {presets:true} : {}),rooms};
     this.openEditor({type:'heatplan'});
     void this.hpLook();
   }
@@ -23139,7 +23154,13 @@ class AuraDomu extends HTMLElement {
     }).join('');
     const more = (o,room) => HP_SLOTS.some(([f],n)=>n && !o[f]) ? `<button class="mini hp-slot-add" data-act="hp-slot-add" data-room="${escapeHTML(room)}" ${busy}>${icon('plus')}${T('Dodaj godziny')}</button>` : '';
     const note = (o,room) => `<p class="note-line hp-warn" data-hp-note="${escapeHTML(room)}">${escapeHTML(this.hpNote(o))}</p>`;
-    const fields = (o,room = '') => `${slots(o,room)}${note(o,room)}${more(o,room)}${step(o,'tw','Ciepło',room)}${step(o,'ts','Oszczędnie',room)}`;
+    // #512: temperatures are shown only where the plan uses them
+    const {src} = this.hpTargets(), all = [...rooms.map(r=>r.id),...(src ? [src] : [])], plainIds = all.filter(id=>!this.hpHasPresets(id));
+    const byTemp = room => !x.presets || (room ? plainIds.includes(room) : plainIds.some(id=>!x.rooms?.[id]));
+    const fields = (o,room = '') => `${slots(o,room)}${note(o,room)}${more(o,room)}${byTemp(room) ? `${step(o,'tw','Ciepło',room)}${step(o,'ts','Oszczędnie',room)}` : ''}`;
+    const nameOf = id => id === src ? this.displayText(this.heatCfg().source_name || T('termostat główny')) : rooms.find(r=>r.id === id)?.name || id;
+    const presets = x.presets || plainIds.length < all.length ? `<div class="hp-tools"><button class="mini" data-act="hp-presets" aria-pressed="${x.presets === true}" ${busy}>${T('Presety zamiast temperatur')}</button></div>
+      <p class="note-line">${escapeHTML(T('Ciepło włącza preset Komfort, a Oszczędnie preset Eco. Temperatury są wtedy w termostacie.'))}${x.presets && plainIds.length ? ` ${escapeHTML(T('Bez tych presetów, więc z temperaturą: {r}',{r:plainIds.map(nameOf).join(', ')}))}` : ''}</p>` : '';
     const roomRows = rooms.map(r=>{
       const o = x.rooms?.[r.id];
       return `<div class="hp-room${o ? ' own' : ''}"><div class="ac-row"><b>${escapeHTML(r.name)}</b><button class="mini" data-act="hp-own" data-room="${escapeHTML(r.id)}" aria-pressed="${Boolean(o)}" ${busy}>${T(o ? 'Jak wszystkie' : 'Własne godziny')}</button></div>
@@ -23150,7 +23171,7 @@ class AuraDomu extends HTMLElement {
       : [of.auto && 'Automatyzację planu ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.',of.hours && 'Godziny w Harmonogramie ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.'].filter(Boolean);
     const changed = !review && this.hpForeign ? `<p class="note-line hp-warn">${escapeHTML(T('Godziny w Harmonogramie ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.'))}</p>` : '';
     return `<h2>${T('Plan ogrzewania')}</h2><p class="ed-sub">${escapeHTML(T('Wybierz godziny i dni. Każdy pokój może mieć własne.'))}</p>${changed}
-      <p class="note-line">${T('Wszystkie pokoje')}</p><div class="hp-form">${fields(x)}</div>
+      <p class="note-line">${T('Wszystkie pokoje')}</p><div class="hp-form">${fields(x)}</div>${presets}
       ${rooms.length > 1 ? `<p class="note-line">${T('Pokoje')}</p><div class="hp-rooms">${roomRows}</div>` : ''}
       <p class="note-line">${escapeHTML(T('Aura zapisze w Home Assistant pomocnika „Harmonogram” i automatyzację „Aura plan ogrzewania”. Przełączają termostaty także przy zamkniętym panelu. Ręczna zmiana na termostacie obowiązuje do następnej godziny z planu.'))}</p>
       ${review ? `${warn.map(t=>`<p class="note-line hp-warn" role="alert">${escapeHTML(T(t))}</p>`).join('')}
@@ -25616,6 +25637,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'hp-open') this.hpOpen();
     if (act === 'hp-step') this.hpStep(button.dataset.k,Number(button.dataset.d),button.dataset.room || '');
     if (act === 'hp-own') this.hpOwn(button.dataset.room);
+    if (act === 'hp-presets') this.hpPresets();
     if (act === 'hp-day') this.hpDay(button.dataset.room || '',Number(button.dataset.n),Number(button.dataset.day));
     if (act === 'hp-allday') this.hpAllDay(button.dataset.room || '',Number(button.dataset.n));
     if (act === 'hp-slot-add') this.hpSlotAdd(button.dataset.room || '');
