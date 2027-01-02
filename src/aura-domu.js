@@ -553,7 +553,8 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .notice[data-sev=alert] .notice-ico{background:color-mix(in srgb,var(--bad) 14%,var(--low))}
 .notice[data-sev=warn]{background:linear-gradient(145deg,color-mix(in srgb,var(--warn) 7%,var(--high)),color-mix(in srgb,var(--warn) 5%,var(--low)));border-color:color-mix(in srgb,var(--warn) 22%,var(--edge))}
 .pick-dialog .pick-search{margin:0 18px 10px;width:calc(100% - 36px);box-sizing:border-box;flex:none}
-.pick-opt[hidden]{display:none}
+.pick-opt[hidden],.pick-row:has(>.pick-opt[hidden]){display:none}
+.pick-row{display:flex;align-items:center;gap:9px}.pick-row .pick-opt{flex:1;min-width:0}.pick-row .round{flex:none;width:44px;height:44px}.pick-row .round svg,.energy-pick .round svg{width:16px;height:16px}
 .notice-sev[data-sev=warn]>svg{color:var(--warn)}
 .notice-sev[data-sev=alert]>svg{color:var(--bad)}
 .notice-sev[data-sev=alert] .mini{color:var(--bad)}
@@ -8381,7 +8382,7 @@ class AuraDomu extends HTMLElement {
         (picker || tile)?.scrollIntoView({block:'start',behavior:'smooth'});
       }
     });
-    this.$('.aura-dialog').addEventListener('close', () => { this.gateAsk = null; if (this.editing?.type === 'teamtracker') this.ttAbort(); if (this.editing?.type === 'appliance') this.disarm(); this.camHoldEnd(); if (this.editing?.type === 'devpop') { this.setCamFull(false); this.$('.aura-dialog').querySelectorAll('iframe').forEach(f=>f.remove()); this.stopPopPlayer(); this.disarm(); } this.bellCameraEnd(); this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
+    this.$('.aura-dialog').addEventListener('close', () => { const pickBack = this.editing?.pickBack; this.gateAsk = null; if (this.editing?.type === 'teamtracker') this.ttAbort(); if (this.editing?.type === 'appliance') this.disarm(); this.camHoldEnd(); if (this.editing?.type === 'devpop') { this.setCamFull(false); this.$('.aura-dialog').querySelectorAll('iframe').forEach(f=>f.remove()); this.stopPopPlayer(); this.disarm(); } this.bellCameraEnd(); this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); this.pickReturn(pickBack); });
     this.$('.aura-dialog').addEventListener('cancel',ev=>{
       if (this.editing?.saving) ev.preventDefault();
       // Esc / wstecz przy kamerze na pełnym ekranie zamyka tylko pełny ekran, okienko zostaje
@@ -8392,7 +8393,7 @@ class AuraDomu extends HTMLElement {
     this.picking = null;
     const pick = this.$('.pick-dialog');
     // po zamknięciu fokus wraca na przycisk, który otworzył okienko (nie każda przeglądarka robi to po dotknięciu)
-    pick.addEventListener('close', () => { this.picking = null; this.$(pick.dataset.back)?.focus({preventScroll:true}); });
+    pick.addEventListener('close', () => { if (pick.open) return; this.picking = null; this.$(pick.dataset.back)?.focus({preventScroll:true}); });
     // stuknięcie obok okienka zamyka je (samo okienko też jest celem stuknięcia w tło, więc sprawdzamy miejsce)
     pick.addEventListener('click', ev => {
       if (ev.target !== pick) return;
@@ -9290,9 +9291,11 @@ class AuraDomu extends HTMLElement {
     if (kind === 'security_action_icon') dlg.dataset.back = '[data-act="ed-sec-action-icon"]';
     if (p.back && dlg.dataset) dlg.dataset.back = p.back;
     const hasIco = p.options.some(o=>o[2]);
+    // energy sensors often have long names: the pencil renames one without leaving the list for good
+    const pen = v => kind === 'energy' && v ? this.sensorPen(v,'pick-edit') : '';
     const searchText = hasIco ? 'Szukaj ikony…' : 'Szukaj urządzenia…';
     dlg.innerHTML = `<div class="pick-head"><h2 id="pick-title">${escapeHTML(p.title)}</h2><button class="round" data-act="pick-close" aria-label="${escapeHTML(T('Zamknij'))}">×</button></div>
-      ${p.search || p.options.length > 12 ? `<input class="ed-input pick-search" type="search" placeholder="${escapeHTML(T(searchText))}" aria-label="${escapeHTML(T(searchText))}">` : ''}<div class="pick-list" role="group" aria-labelledby="pick-title">${p.none ? `<button class="pick-opt" data-act="pick-set" data-val="" aria-pressed="${!p.selected.length}"><span>${escapeHTML(T('Brak'))}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>` : ''}${p.options.map(([v,name,ico])=>`<button class="pick-opt" data-act="pick-set" data-val="${escapeHTML(v)}" aria-pressed="${p.multi ? p.selected.includes(v) : v === p.value}">${hasIco ? `<i class="pick-ico">${ico || ''}</i>` : ''}<span>${escapeHTML(name)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`).join('')}</div>${p.multi && kind === 'energy' ? `<p class="note-line pick-note">${T('Wybierz czujnik zbiorczy albo jego składowe, żeby nie liczyć poboru dwa razy.')}</p>` : ''}`;
+      ${p.search || p.options.length > 12 ? `<input class="ed-input pick-search" type="search" placeholder="${escapeHTML(T(searchText))}" aria-label="${escapeHTML(T(searchText))}">` : ''}<div class="pick-list" role="group" aria-labelledby="pick-title">${p.none ? `<button class="pick-opt" data-act="pick-set" data-val="" aria-pressed="${!p.selected.length}"><span>${escapeHTML(T('Brak'))}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>` : ''}${p.options.map(([v,name,ico])=>`${pen(v) ? '<div class="pick-row">' : ''}<button class="pick-opt" data-act="pick-set" data-val="${escapeHTML(v)}" aria-pressed="${p.multi ? p.selected.includes(v) : v === p.value}">${hasIco ? `<i class="pick-ico">${ico || ''}</i>` : ''}<span>${escapeHTML(name)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>${pen(v) ? `${pen(v)}</div>` : ''}`).join('')}</div>${p.multi && kind === 'energy' ? `<p class="note-line pick-note">${T('Wybierz czujnik zbiorczy albo jego składowe, żeby nie liczyć poboru dwa razy.')}</p>` : ''}`;
     // wiele czujników: zaznaczenie zapisuje się od razu, „Zakończ wybór” u góry tylko zamyka okno
     if (p.multi) dlg.querySelector('.pick-head .round')?.insertAdjacentHTML('beforebegin',`<button class="mini" data-act="pick-close">${escapeHTML(T('Zakończ wybór'))}</button>`);
     dlg.showModal();
@@ -9300,6 +9303,25 @@ class AuraDomu extends HTMLElement {
     const now = dlg.querySelector('[aria-pressed=true]');
     now?.focus({preventScroll:true});
     now?.scrollIntoView({block:'nearest'});
+  }
+  sensorPen(id,act = 'edit') {
+    const row = this.row(id), label = row ? escapeHTML(T('Zmień nazwę: {n}',{n:this.labelFor(row)})) : '';
+    return row ? `<button class="round" data-act="${act}" data-id="${escapeHTML(id)}" aria-haspopup="dialog" aria-label="${label}" title="${label}">${icon('pen')}</button>` : '';
+  }
+  // pencil in the list of energy sensors: the editor takes its place, then the list comes back where it was
+  pickEdit(id) {
+    const pick = this.picking, dlg = this.$('.pick-dialog');
+    if (pick?.kind !== 'energy' || !this.row(id)) return;
+    const back = {id:pick.id,text:dlg?.querySelector('.pick-search')?.value || '',top:dlg?.querySelector('.pick-list')?.scrollTop || 0};
+    this.closePicker();
+    this.openEditor({type:'entity',id,pickBack:back});
+  }
+  pickReturn(back) {
+    if (!back || this.ui.page !== 'settings' || !this.isConnected) return;
+    this.openPicker('energy',back.id);
+    const dlg = this.$('.pick-dialog'), search = dlg?.querySelector('.pick-search'), list = dlg?.querySelector('.pick-list');
+    if (search && back.text) { search.value = back.text; search.dispatchEvent(new Event('input',{bubbles:true})); }
+    if (list) list.scrollTop = back.top;
   }
   closePicker() { const dlg = this.$('.pick-dialog'); if (dlg?.open) dlg.close(); this.picking = null; }
   // icon picker: any mdi: name can be typed, also one that is not on the list
@@ -23954,11 +23976,11 @@ class AuraDomu extends HTMLElement {
       const list = own.length ? [...own,...more] : fromHA[key].filter(Boolean);
       const items = list.map(id=>{
         const r = this.row(id), name = escapeHTML(r ? this.labelFor(r) : id), val = !available(r) ? T('Brak odczytu') : def.soc ? `${format(r.state)}%` : def.kwh ? this.meterText(r) : def.noflip ? fmtW(this.watts(id)) : fmtW(this.powerOf({rate:id,inv:!def.split && flipped.has(id)}));
-        return `<span class="energy-pick${more.includes(id) ? ' more' : ''}"><span>${name}<small>${escapeHTML(val)}${own.includes(id) || !own.length && detected.has(id) ? '' : ` · ${escapeHTML(T(def.kwh ? 'automatycznie' : 'z panelu Energia HA'))}`}${more.includes(id) && skipped.has(id) ? ` · ${escapeHTML(T('nie liczone'))}` : ''}</small></span>${def.soc || def.kwh || def.split || def.noflip ? '' : `<button class="round" data-act="energy-flip" data-id="${escapeHTML(id)}" aria-pressed="${flipped.has(id)}" aria-label="${escapeHTML(T('Odwróć kierunek: {n}',{n:r ? this.labelFor(r) : id}))}">⇅</button>`}${own.includes(id) ? `<button class="round" data-act="energy-del" data-key="${key}" data-id="${escapeHTML(id)}" aria-label="${escapeHTML(T('Usuń: {n}',{n:r ? this.labelFor(r) : id}))}">×</button>` : ''}${more.includes(id) ? `<button class="mini" data-act="energy-skip" data-id="${escapeHTML(id)}" aria-label="${escapeHTML(`${T(skipped.has(id) ? 'Licz' : 'Nie licz')}: ${r ? this.labelFor(r) : id}`)}">${escapeHTML(T(skipped.has(id) ? 'Licz' : 'Nie licz'))}</button>` : ''}</span>`;
+        return `<span class="energy-pick${more.includes(id) ? ' more' : ''}"><span>${name}<small>${escapeHTML(val)}${own.includes(id) || !own.length && detected.has(id) ? '' : ` · ${escapeHTML(T(def.kwh ? 'automatycznie' : 'z panelu Energia HA'))}`}${more.includes(id) && skipped.has(id) ? ` · ${escapeHTML(T('nie liczone'))}` : ''}</small></span>${this.sensorPen(id)}${def.soc || def.kwh || def.split || def.noflip ? '' : `<button class="round" data-act="energy-flip" data-id="${escapeHTML(id)}" aria-pressed="${flipped.has(id)}" aria-label="${escapeHTML(T('Odwróć kierunek: {n}',{n:r ? this.labelFor(r) : id}))}">⇅</button>`}${own.includes(id) ? `<button class="round" data-act="energy-del" data-key="${key}" data-id="${escapeHTML(id)}" aria-label="${escapeHTML(T('Usuń: {n}',{n:r ? this.labelFor(r) : id}))}">×</button>` : ''}${more.includes(id) ? `<button class="mini" data-act="energy-skip" data-id="${escapeHTML(id)}" aria-label="${escapeHTML(`${T(skipped.has(id) ? 'Licz' : 'Nie licz')}: ${r ? this.labelFor(r) : id}`)}">${escapeHTML(T(skipped.has(id) ? 'Licz' : 'Nie licz'))}</button>` : ''}</span>`;
       }).join('');
       // liczniki PV z panelu Energia HA bez czujnika mocy: pokazujemy je, żeby było widać, skąd Aura bierze dane
       const meters = key === 'solar_power' ? src.solar.filter(x=>!x.power && x.stat) : [];
-      const meterRows = meters.map(({stat})=>{ const r = this.row(stat); return `<span class="energy-pick"><span>${escapeHTML(r ? this.labelFor(r) : stat)}<small>${escapeHTML(`${available(r) ? this.meterText(r) : T('Brak odczytu')} · ${T('z panelu Energia HA')} · ${T('bez czujnika mocy')}`)}</small></span></span>`; }).join('');
+      const meterRows = meters.map(({stat})=>{ const r = this.row(stat); return `<span class="energy-pick"><span>${escapeHTML(r ? this.labelFor(r) : stat)}<small>${escapeHTML(`${available(r) ? this.meterText(r) : T('Brak odczytu')} · ${T('z panelu Energia HA')} · ${T('bez czujnika mocy')}`)}</small></span>${this.sensorPen(stat)}</span>`; }).join('');
       const blind = meters.length && this.countedSolar(src).some(x=>!x.power);
       const meterNote = !meters.length ? '' : blind ? `<small class="warn">${escapeHTML(T('Aura nie zna mocy paneli, bo licznik z panelu Energia HA nie ma czujnika mocy. Dodaj tu czujnik mocy (W) każdego falownika.'))}</small>` : `<small>${escapeHTML(T('Te liczniki z panelu Energia HA nie mają czujnika mocy. Aura bierze z nich tylko kWh.'))}</small>`;
       const sum = def.kwh ? this.usageEnergy() : null;
@@ -25695,6 +25717,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'pick-set') this.choosePicked(button.dataset.val,button);
     if (act === 'pick-save') this.savePowerSelection();
     if (act === 'pick-close') this.closePicker();
+    if (act === 'pick-edit') { this.pickEdit(button.dataset.id); return; }
     // a chart opened from the Server window goes back to it
     if (act === 'ed-close' && this.editing?.back === 'lights') { this.openEditor({type:'lights'}); this.$('.aura-dialog').scrollTop = this.lightsScroll || 0; return; }
     if (act === 'details' && this.editing?.type === 'lights') { const id = button.dataset.id; this.lightsScroll = this.$('.aura-dialog').scrollTop; if (this.devicePopup(this.row(id))) this.openEditor({type:'devpop',id,back:'lights'}); else this.details(id); return; }

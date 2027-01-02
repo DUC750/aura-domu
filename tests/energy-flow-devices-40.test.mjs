@@ -125,3 +125,33 @@ test('#40: chipy na urządzeniu z panelu Energia HA', () => {
   const {html} = render(c);
   assert.match(html['#energy-body'], /Dishwasher[^]*tile-chips[^]*48\.3 °C/);
 });
+
+test('a pencil in the list of energy sensors opens the name, and the list comes back with the new one', () => {
+  const c = card({prefs:{flow_devices:['sensor.ohmpilot_power']}}), id = 'sensor.ohmpilot_power', opened = [];
+  let html = '', open = false;
+  const list = {scrollTop:0}, search = {value:'', dispatchEvent(ev) { this.sent = ev.type; }};
+  const dlg = {dataset:{}, get open() { return open; }, set innerHTML(v) { html = v; }, showModal() { open = true; }, close() { open = false; },
+    querySelector:sel => sel === '.pick-list' ? list : sel === '.pick-search' ? search : null};
+  c.$ = sel => sel === '.pick-dialog' ? dlg : null;
+  c.openEditor = what => opened.push(what);
+  c.ui.page = 'settings';
+  Object.defineProperty(c,'isConnected',{value:true});
+  c.openPicker('energy','flow_devices');
+  assert.match(html, /data-act="pick-edit" data-id="sensor\.ohmpilot_power"[^>]*aria-label="Rename: Ohmpilot power"/);
+  // every sensor is a closed row of its own, otherwise the list falls apart
+  const rows = html.match(/<div class="pick-row"><button class="pick-opt"(?:(?!<div).)*?<\/button><button class="round"(?:(?!<div).)*?<\/button><\/div>/gs);
+  assert.equal(rows.length, html.match(/data-act="pick-edit"/g).length);
+  list.scrollTop = 120; search.value = 'ohm';
+  c.pickEdit(id);
+  assert.equal(open, false);
+  assert.deepEqual(JSON.parse(JSON.stringify(opened)), [{type:'entity', id, pickBack:{id:'flow_devices', text:'ohm', top:120}}]);
+  c.editEntity(id, o => { o.name = 'Heater'; });
+  list.scrollTop = 0; search.value = '';
+  c.pickReturn(opened[0].pickBack);
+  assert.equal(open, true);
+  assert.match(html, /<span>Heater · /);
+  assert.equal(list.scrollTop, 120);
+  assert.equal(search.value, 'ohm');
+  assert.equal(c.flowDevices()[0].name, 'Heater');
+  assert.doesNotMatch(c.sensorPen('sensor.not_there'), /button/);
+});
