@@ -303,7 +303,7 @@ test('group volume preserves speaker balance at limits and excludes inaccessible
   c._hass.entities[id].config_entry_id = c._hass.entities[other].config_entry_id = 'sonos-entry';
   for (const entity of [id,other]) Object.assign(c.playerRow(entity).attrs,{supported_features:524288|4,group_members:[]});
   c.call = async (key,domain,service,data) => { sent.push({service,data}); return true; };
-  await c.playerGroupCommand(id,'group_join',other);
+  await c.speakerSync(id,[other]);
   assert.deepEqual(plain(sent[0]),{service:'join',data:{entity_id:id,group_members:[other]}});
   const group = [id,other];
   Object.assign(c.playerRow(id).attrs,{group_members:group,volume_level:.2});
@@ -330,7 +330,9 @@ test('speakers of a group are visible at once below the main volume (#500) and t
   c.player = {id,dlg};
   c.renderPlayer();
   assert.doesNotMatch(html,/<details/);
-  assert.equal(html.match(/data-cmd="group_volume"/g).length,3);
+  // the speaker of this window is moved by the main volume, so the list has the group and the other speaker
+  assert.equal(html.match(/data-cmd="group_volume"/g).length,2);
+  assert.doesNotMatch(html,/data-cmd="group_volume" data-val="media_player\.beam"/);
   assert.ok(html.indexOf('data-cmd="volume_set"') < html.indexOf('class="mp-group"') && html.indexOf('class="mp-group"') < html.indexOf('role="status"'));
   list.scrollTop = 60;
   c.playerRow(id).attrs.media_title = 'Second recording';
@@ -368,4 +370,47 @@ test('a player hidden in Home Assistant stays off Media, can be shown again and 
   assert.equal(kinds(c)['media_player.beam'], 'soundbar');
   c.editEntity('media_player.beam', o => { o.hidden = true; });
   assert.ok(!c.playerAudioOptions(c.row('media_player.fire_tv')).some(r => r.id === 'media_player.beam'));
+});
+
+test('Choose speakers: ticks join and split speakers one command at a time, also from the window of a member', async () => {
+  const {c} = card(), a = 'media_player.beam', b = 'media_player.kitchen_echo', d = 'media_player.fire_tv', sent = [];
+  c.ui.page = 'media';
+  c._hass.services = {media_player:{join:{},unjoin:{}}};
+  const set = (id,members) => { Object.assign(c._hass.entities[id],{platform:'sonos',config_entry_id:'x'}); c._hass.states[id].state = 'playing'; c.invalidate(); Object.assign(c.playerRow(id).attrs,{supported_features:524288|4,group_members:members,volume_level:.3}); };
+  for (const id of [a,b,d]) set(id,[]);
+  const live = id => c.playerRow(id).attrs;
+  for (const id of [a,b,d]) Object.assign(live(id),{supported_features:524288|4,group_members:[],volume_level:.3});
+  let ok = true, running = 0, most = 0;
+  c.call = async (key,domain,service,data) => { most = Math.max(most,++running); await new Promise(r=>setTimeout(r,2)); running--; sent.push([service,data.entity_id,plain(data.group_members || null)]); return ok; };
+  let p = c.pickOptions('speaker_group',a);
+  assert.deepEqual(plain(p.selected),[]);
+  assert.deepEqual(plain(p.options.map(o=>o[0])).sort(),[b,d].sort());
+  assert.equal(p.multi,true);
+  // two quick taps: the second one waits and the group keeps the first speaker
+  const first = p.save([b]); p.save([b,d]); await first;
+  assert.deepEqual(sent,[['join',a,[b]],['join',a,[b,d]]]);
+  assert.equal(most,1);
+  // the players have not reported the group yet: the list still shows the last choice
+  assert.deepEqual(plain(c.pickOptions('speaker_group',a).selected).sort(),[b,d].sort());
+  for (const id of [a,b,d]) live(id).group_members = [a,b,d];
+  c.groupWork.clear(); sent.length = 0;
+  // from the window of a member the leader stays the one that leads
+  const group = c.playerGroup(c.playerRow(b));
+  assert.equal(group.leader,a);
+  p = c.pickOptions('speaker_group',group.leader);
+  await p.save([d]);
+  assert.deepEqual(sent,[['unjoin',b,null]]);
+  // an error brings back the real group
+  c.groupWork.clear(); ok = false;
+  c.picking = {kind:'speaker_group',id:a,selected:new Set([b])};
+  await p.save([b]);
+  assert.deepEqual([...c.picking.selected].sort(),[b,d].sort());
+  // view only speakers are neither offered nor split
+  c.picking = null; c.groupWork.clear(); ok = true; sent.length = 0;
+  c.editEntity(d,o=>{ o.readonly = true; });
+  for (const id of [a,b,d]) Object.assign(live(id),{supported_features:524288|4,group_members:[a,b,d],volume_level:.3});
+  p = c.pickOptions('speaker_group',a);
+  assert.deepEqual(plain(p.options.map(o=>o[0])),[b]);
+  await p.save([]);
+  assert.deepEqual(sent,[['unjoin',b,null]]);
 });

@@ -717,6 +717,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .pick-head h2{font-size:19px;font-weight:500;letter-spacing:-.02em;margin:0}
 .pick-head .round{width:40px;height:40px}
 .pick-list{display:grid;grid-auto-rows:max-content;gap:9px;padding:4px 18px 20px;overflow-y:auto;overscroll-behavior:contain}
+.pick-foot{padding:0 18px 18px}
 .pick-note{margin:8px 22px 18px!important}
 .pick-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:11px 16px;border-radius:17px;border:1px solid var(--edge);background:var(--convex);box-shadow:var(--raised-xs);color:var(--ink);font-weight:500;text-align:left;overflow-wrap:anywhere;transition:box-shadow .2s,background .2s,color .2s}
 .pick-opt:active{box-shadow:var(--sunken-sm)}
@@ -771,10 +772,10 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .mp-library-art[data-size="large"]{width:96px;height:96px;border-radius:14px}.mp-library-art[data-size="large"] svg{width:36px;height:36px}
 .mp-library-item small{display:block;color:var(--accent)}
 .mp-library-item[aria-current=true]{font-weight:600}
-.mp-group{margin-top:10px;text-align:start}
+.mp-group{margin-top:4px;text-align:start}
 .mp-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;font-size:13px;color:var(--muted)}
 .mp-group-controls{max-height:142px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-inline-end:6px}
-.mp-group-controls .mp-rail{margin:0;min-height:40px}
+.mp-group-controls .mp-rail{margin:0;min-height:38px}
 .mp-group-controls bdi{flex:0 0 38%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
 .mp-group-controls .mp-rail span{min-width:4ch;text-align:end}
 .mp-remote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:19rem;margin:12px auto 0}
@@ -2731,7 +2732,7 @@ const EN = {
   'Czujnik wykrył zdarzenie alarmowe':'A sensor detected an alarm event','Zarejestrowano naciśnięcie dzwonka':'The doorbell was pressed','Program dobiegł końca':'The program has finished',
   'Szybkie menu w pokojach':'Quick menu in rooms','Szybkie menu':'Quick menu','Włączone':'On','Dodaje ikony na kafelkach pokoi. Stuknij ikonę albo przytrzymaj żarówkę, aby otworzyć menu.':'Adds icons to room tiles. Tap an icon or hold the bulb to open the menu.','Słabo':'Dim','Średnio':'Medium','Jasno':'Bright','Do połowy':'Halfway','Cieplej':'Warmer','Chłodniej':'Cooler',
   'Odblokuj':'Unlock','Zablokuj':'Lock','Dodaj czujnik mocy sieci w panelu Energia w Home Assistant, aby zobaczyć bieżące zużycie domu.':'Add a grid power sensor in the Home Assistant Energy dashboard to see your home\'s current consumption.',
-  'Grupa głośników':'Speaker group','Dołącz głośnik':'Join speaker','Głośność grupy':'Group volume','Opuść grupę':'Leave group',
+  'Grupa głośników':'Speaker group','Wybierz głośniki':'Choose speakers','Graj razem z: {n}':'Play together with: {n}','Głośność grupy':'Group volume','Opuść grupę':'Leave group',
   'Ulubione':'Favourites',
   'Utwory':'Tracks',
   'Playlisty':'Playlists',
@@ -9073,6 +9074,12 @@ class AuraDomu extends HTMLElement {
       return {...choice,title:T(choice.title),search:choice.options.length > 10,back:`.media-player ${player.library ? '.mp-library ':''}[data-val="${CSS.escape(id)}"]`,
         apply:value=>this.choosePlayerOption(player,id,value)};
     }
+    if (kind === 'speaker_group') {
+      const choice = this.speakerChoice(id);
+      return choice && {title:T('Graj razem z: {n}',{n:this.labelFor(choice.leader)}),multi:true,max:choice.rows.length,selected:choice.selected,
+        options:this.pickerList(choice.rows,r=>r.roomName),back:'.media-player [data-cmd=group_pick]',leave:Boolean(this.player && this.playerGroup(this.playerRow(this.player.id) || choice.leader)?.leave),
+        save:chosen=>this.speakerSync(id,chosen)};
+    }
     if (kind === 'media') {
       const row = this.row(id);
       if (row?.domain !== 'media_player') return null;
@@ -9296,6 +9303,7 @@ class AuraDomu extends HTMLElement {
     const searchText = hasIco ? 'Szukaj ikony…' : 'Szukaj urządzenia…';
     dlg.innerHTML = `<div class="pick-head"><h2 id="pick-title">${escapeHTML(p.title)}</h2><button class="round" data-act="pick-close" aria-label="${escapeHTML(T('Zamknij'))}">×</button></div>
       ${p.search || p.options.length > 12 ? `<input class="ed-input pick-search" type="search" placeholder="${escapeHTML(T(searchText))}" aria-label="${escapeHTML(T(searchText))}">` : ''}<div class="pick-list" role="group" aria-labelledby="pick-title">${p.none ? `<button class="pick-opt" data-act="pick-set" data-val="" aria-pressed="${!p.selected.length}"><span>${escapeHTML(T('Brak'))}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>` : ''}${p.options.map(([v,name,ico])=>`${pen(v) ? '<div class="pick-row">' : ''}<button class="pick-opt" data-act="pick-set" data-val="${escapeHTML(v)}" aria-pressed="${p.multi ? p.selected.includes(v) : v === p.value}">${hasIco ? `<i class="pick-ico">${ico || ''}</i>` : ''}<span>${escapeHTML(name)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>${pen(v) ? `${pen(v)}</div>` : ''}`).join('')}</div>${p.multi && kind === 'energy' ? `<p class="note-line pick-note">${T('Wybierz czujnik zbiorczy albo jego składowe, żeby nie liczyć poboru dwa razy.')}</p>` : ''}`;
+    if (p.leave) dlg.insertAdjacentHTML('beforeend',`<div class="pick-foot"><button class="mini" data-act="group-leave">${escapeHTML(T('Opuść grupę'))}</button></div>`);
     // wiele czujników: zaznaczenie zapisuje się od razu, „Zakończ wybór” u góry tylko zamyka okno
     if (p.multi) dlg.querySelector('.pick-head .round')?.insertAdjacentHTML('beforebegin',`<button class="mini" data-act="pick-close">${escapeHTML(T('Zakończ wybór'))}</button>`);
     dlg.showModal();
@@ -9599,6 +9607,7 @@ class AuraDomu extends HTMLElement {
         this.openPicker('media_audio',player.id);
       }
       else if (cmd === 'group_leave') void this.playerGroupCommand(player.id,cmd);
+      else if (cmd === 'group_pick') this.openPicker('speaker_group',target.dataset.val);
       else if (cmd) void this.playerCommand(player.id,cmd,target.dataset.val);
     };
     dlg.onsubmit = ev => {
@@ -9652,7 +9661,7 @@ class AuraDomu extends HTMLElement {
     const p = this.player;
     if (!p) return;
     this.player = null;
-    if (this.picking?.kind === 'player_choice') this.closePicker();
+    if (['player_choice','speaker_group'].includes(this.picking?.kind)) this.closePicker();
     clearInterval(p.timer);
     for (const el of p.locks) {
       const lock = mediaScrollLocks.get(el);
@@ -9678,8 +9687,6 @@ class AuraDomu extends HTMLElement {
       const cmd = 'select_'+field;
       if (actions[cmd]) result.push({cmd,title,value:a[field],options:[...new Set(strList(a[field+'_list']))].filter(Boolean).map(value=>[value,value])});
     }
-    const join = this.playerGroup(row)?.join;
-    if (join?.length) result.push({cmd:'group_join',title:'Dołącz głośnik',options:this.pickerList(join,r=>r.roomName),value:''});
     return result;
   }
   choosePlayerOption(player,cmd,value) {
@@ -9692,8 +9699,6 @@ class AuraDomu extends HTMLElement {
       player.html = null;
       if (player.library) void this.playerLibraryCommand('switch');
       else this.renderPlayer();
-    } else if (cmd === 'group_join') {
-      void this.playerGroupCommand(player.id,cmd,value);
     } else {
       void this.playerCommand(player.id,cmd,value);
     }
@@ -10108,11 +10113,12 @@ class AuraDomu extends HTMLElement {
     const listed = [...new Set([row.id,...strList(row.attrs.group_members).filter(id=>id.startsWith('media_player.'))])];
     const volumes = listed.map(id=>this.playerRow(id)).filter(r=>this.mediaOn(r) && !this.readOnly(r.id) &&
       (Number(r.attrs.supported_features) & MF.volume) && Number.isFinite(r.attrs.volume_level));
-    const leader = row.attrs.group_members[0] || row.id;
-    const entry = entities[row.id];
+    // new speakers join the one that leads the group, also from the window of another member
+    const leader = strList(row.attrs.group_members)[0] || row.id, head = this.playerRow(leader);
+    const entry = entities[leader];
     const entryIds = e=>e?.config_entry_id ? [e.config_entry_id] : strList(devices[e?.device_id]?.config_entries);
     const sourceEntries = entryIds(entry);
-    const join = leader === row.id && services.media_player?.join && entry?.platform && sourceEntries.length
+    const join = this.mediaOn(head) && !this.readOnly(leader) && services.media_player?.join && entry?.platform && sourceEntries.length
       ? this.mediaRows().filter(m=>{
         const target = entities[m.row.id];
         return !m.hidden && this.mediaOn(m.row) && !this.readOnly(m.row.id) && !listed.includes(m.row.id) &&
@@ -10120,15 +10126,13 @@ class AuraDomu extends HTMLElement {
           (Number(m.row.attrs.supported_features) & MF.group) && Array.isArray(m.row.attrs.group_members) && m.row.attrs.group_members.length <= 1;
       }).map(m=>m.row) : [];
     return {volumes:listed.length > 1 ? volumes : [],average:listed.length > 1 && volumes.length === listed.length,
-      leave:listed.length > 1 && Boolean(services.media_player?.unjoin),join};
+      leave:listed.length > 1 && Boolean(services.media_player?.unjoin),join,leader,listed};
   }
   async playerGroupCommand(id,cmd,value,member) {
     const row = this.playerRow(id), group = row && this.playerGroup(row);
     if (!group || this.pending.has(id+':group')) return;
     const error = 'Odtwarzacz nie przyjął polecenia.';
-    if (cmd === 'group_join' && group.join.some(r=>r.id === value)) {
-      await this.call(id+':group','media_player','join',{entity_id:id,group_members:[value]},error);
-    } else if (cmd === 'group_leave' && group.leave) {
+    if (cmd === 'group_leave' && group.leave) {
       await this.call(id+':group','media_player','unjoin',{entity_id:id},error);
     } else if (cmd === 'group_volume' && Number.isFinite(value)) {
       const members = member === 'all' && group.average ? group.volumes : group.volumes.filter(r=>r.id === member);
@@ -10144,12 +10148,61 @@ class AuraDomu extends HTMLElement {
       } finally { this.pending.delete(id+':group'); this.queue(); }
     }
   }
-  renderPlayerGroup(group) {
-    if (!group || !group.leave && !group.volumes.length) return '';
+  // the speakers that can play together with the one that leads the group: its members and the free ones
+  speakerChoice(id) {
+    const row = this.playerRow(id), group = row && this.playerGroup(row);
+    if (!group) return null;
+    const leader = this.playerRow(group.leader) || row, unjoin = this._hass?.services?.media_player?.unjoin;
+    const members = unjoin ? group.listed.filter(m=>m !== leader.id && !this.readOnly(m)).map(m=>this.playerRow(m)).filter(Boolean) : [];
+    const rows = [...members,...group.join], ids = new Set(rows.map(r=>r.id)), work = this.groupWork?.get(leader.id);
+    // a player reports its new group a moment later: until then the last choice counts
+    const fresh = work && (work.busy || Date.now() - work.at < 5000);
+    return rows.length ? {leader,rows,selected:fresh ? [...work.want].filter(m=>ids.has(m)) : members.map(r=>r.id)} : null;
+  }
+  // ticks in the list: one command at a time, quick taps wait for their turn; after an error the ticks show the real group
+  async speakerSync(id,chosen) {
+    const works = this.groupWork ||= new Map();
+    let work = works.get(id);
+    if (!work || !work.busy && Date.now() - work.at >= 5000) {
+      const row = this.playerRow(id);
+      if (!row) return;
+      works.set(id,work = {have:new Set(strList(row.attrs.group_members).filter(m=>m !== id)),busy:false,at:0});
+    }
+    work.want = new Set(chosen);
+    if (work.busy) return;
+    work.busy = true;
+    const error = 'Odtwarzacz nie przyjął polecenia.', key = id+':group-members';
+    // members that are not in the list (for example view only) stay as they are
+    const shown = new Set(this.speakerChoice(id)?.rows.map(r=>r.id) || []);
+    try {
+      for (;;) {
+        const gone = [...work.have].find(m=>shown.has(m) && !work.want.has(m)), add = [...work.want].filter(m=>!work.have.has(m));
+        if (!gone && !add.length) break;
+        // some systems replace the whole group on "join", so the speakers that stay are sent too
+        const ok = gone ? await this.call(key,'media_player','unjoin',{entity_id:gone},error)
+          : await this.call(key,'media_player','join',{entity_id:id,group_members:[...work.have,...add]},error);
+        if (!ok) {
+          work.want = new Set(work.have);
+          const pick = this.picking;
+          if (pick?.kind === 'speaker_group' && pick.id === id) {
+            pick.selected = new Set([...work.have].filter(m=>shown.has(m)));
+            this.$('.pick-dialog')?.querySelectorAll?.('.pick-opt').forEach(b=>b.setAttribute('aria-pressed',String(pick.selected.has(b.dataset.val))));
+          }
+          break;
+        }
+        if (gone) work.have.delete(gone); else add.forEach(m=>work.have.add(m));
+      }
+    } finally { work.busy = false; work.at = Date.now(); this.queue(); }
+  }
+  // own: the speaker already moved by the main slider above, so it is not repeated
+  renderPlayerGroup(group,own) {
+    const choice = group && this.speakerChoice(group.leader);
+    if (!group || !choice && !group.leave && !group.volumes.length) return '';
     const volume = (id,label) => `<label class="mp-rail"><bdi title="${escapeHTML(label)}">${escapeHTML(label)}</bdi><input type="range" min="0" max="100" step="1" data-cmd="group_volume" data-val="${escapeHTML(id)}"><span></span></label>`;
-    return `<div class="mp-group" role="group" aria-label="${escapeHTML(T('Grupa głośników'))}"><div class="mp-group-head">${escapeHTML(T('Grupa głośników'))}${group.leave ? `<button class="mini" data-cmd="group_leave">${escapeHTML(T('Opuść grupę'))}</button>` : ''}</div>${group.volumes.length ? `<div class="mp-group-controls">
+    const title = escapeHTML(T('Grupa głośników')), rows = group.volumes.filter(r=>r.id !== own);
+    return `<div class="mp-group" role="group" aria-label="${title}"><div class="mp-group-head">${title}${choice ? `<button class="mini" data-cmd="group_pick" data-val="${escapeHTML(group.leader)}" aria-haspopup="dialog">${escapeHTML(T('Wybierz głośniki'))}</button>` : group.leave ? `<button class="mini" data-cmd="group_leave">${escapeHTML(T('Opuść grupę'))}</button>` : ''}</div>${group.volumes.length ? `<div class="mp-group-controls">
       ${group.average ? volume('all',T('Głośność grupy')) : ''}
-      ${group.volumes.map(r=>volume(r.id,this.labelFor(r))).join('')}</div>` : ''}</div>`;
+      ${rows.map(r=>volume(r.id,this.labelFor(r))).join('')}</div>` : ''}</div>`;
   }
   async playerCommand(id,cmd,value) {
     const row = this.playerRow(id), key = id+':'+cmd;
@@ -10290,7 +10343,7 @@ class AuraDomu extends HTMLElement {
       ${progress ? `<div class="mp-rail"><span></span>${range('media_seek','Pozycja',a.media_duration)}<span>${mediaTime(a.media_duration)}</span></div>` : ''}
       <div class="mp-keys">${button('shuffle_set','Odtwarzanie losowe','shuffle',!!a.shuffle)}${button('media_previous_track','Poprzedni','prev')}${button('media_play','Graj','play')}${button('media_pause','Wstrzymaj','pause')}${button('turn_on','Włącz','power')}${button('media_next_track','Następny','next')}${button('media_stop','Stop','stop')}${button('repeat_set',repeat,'repeat',a.repeat === 'one' || a.repeat === 'all',a.repeat === 'one' ? ' data-one' : '')}</div>
       ${audio ? `<small>${escapeHTML(this.labelFor(audio))}</small>` : ''}
-      ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}${this.renderPlayerGroup(group)}<div role="status"></div></div></div>${choices ? `<div class="mp-choices">${choices}</div>` : ''}${type === 'tv' && (this.prefs().entities[row.id]?.media_audio || this.playerAudioOptions(row).length) ?
+      ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}${this.renderPlayerGroup(group,actions.volume_set && !audio ? row.id : '')}<div role="status"></div></div></div>${choices ? `<div class="mp-choices">${choices}</div>` : ''}${type === 'tv' && (this.prefs().entities[row.id]?.media_audio || this.playerAudioOptions(row).length) ?
       `<button class="mini" data-cmd="configure_audio">${escapeHTML(T('Zewnętrzny głośnik'))}</button>` : ''}`;
     const track = JSON.stringify([a.media_content_id,title]);
     const adjusting = p.adjusting?.dataset.cmd;
@@ -25717,6 +25770,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'pick-set') this.choosePicked(button.dataset.val,button);
     if (act === 'pick-save') this.savePowerSelection();
     if (act === 'pick-close') this.closePicker();
+    if (act === 'group-leave') { this.closePicker(); if (this.player) void this.playerGroupCommand(this.player.id,'group_leave'); return; }
     if (act === 'pick-edit') { this.pickEdit(button.dataset.id); return; }
     // a chart opened from the Server window goes back to it
     if (act === 'ed-close' && this.editing?.back === 'lights') { this.openEditor({type:'lights'}); this.$('.aura-dialog').scrollTop = this.lightsScroll || 0; return; }
