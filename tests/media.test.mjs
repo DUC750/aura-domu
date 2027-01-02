@@ -316,25 +316,27 @@ test('group volume preserves speaker balance at limits and excludes inaccessible
   assert.equal(c.playerGroup(c.playerRow(id)).leave,true);
 });
 
-test('speaker group starts collapsed and keeps its open state on playback refreshes', () => {
+test('speakers of a group are visible at once below the main volume (#500) and the list keeps its place on playback refreshes', () => {
   const {c} = card(), id = 'media_player.beam', other = 'media_player.kitchen_echo';
   for (const entity of [id,other]) Object.assign(c.playerRow(entity).attrs,{
     supported_features:524288|4,group_members:[id,other],volume_level:.4,
   });
-  let details = null, html = '';
+  let list = null, html = '';
   const dlg = {
     toggleAttribute(){},
-    querySelector(selector){ return selector === '.mp-group' ? details : null; },
-    set innerHTML(markup){ html = markup; details = {open:false}; },
+    querySelector(selector){ return selector === '.mp-group-controls' ? list : null; },
+    set innerHTML(markup){ html = markup; list = {scrollTop:0}; },
   };
   c.player = {id,dlg};
   c.renderPlayer();
-  assert.match(html,/<details class="mp-group">/);
-  assert.equal(details.open,false);
-  details.open = true;
+  assert.doesNotMatch(html,/<details/);
+  assert.equal(html.match(/data-cmd="group_volume"/g).length,3);
+  assert.ok(html.indexOf('data-cmd="volume_set"') < html.indexOf('class="mp-group"') && html.indexOf('class="mp-group"') < html.indexOf('role="status"'));
+  list.scrollTop = 60;
   c.playerRow(id).attrs.media_title = 'Second recording';
   c.renderPlayer();
-  assert.equal(details.open,true);
+  assert.match(html,/Second recording/);
+  assert.equal(list.scrollTop,60);
 });
 
 test('TV can reset a saved external speaker even when no candidates are left', () => {

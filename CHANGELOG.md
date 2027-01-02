@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **Green for sockets and switches that are on (optional):** choose Aura or Green in Settings → Menu and appearance → This screen. Lights keep their warm colour, and Aura stays the default.
+- **Player window:** the volume of every speaker in a group is now right below the main volume, with no need to open a section or scroll the window.
 - **Waste types:** Add type now says what to type when the field is empty, and Enter adds the word too. Before, nothing happened.
 - **Screensaver:** long names of waste collections use up to three lines and are no longer cut after one.
 
