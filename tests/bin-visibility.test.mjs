@@ -151,3 +151,19 @@ test('every waste type has its own switch, so no type has to be opened first', (
   c.setPrefs(p=>{ p.ui.bin_kinds = {szklo:{word:true}}; });
   assert.equal([...editor(c).matchAll(/bin-kind-visible/g)].length,types.length);
 });
+
+test('Add type without a word says what to type and moves to the field', () => {
+  const c = setup(), toasts = [], field = {value:' ',focus(){ this.focused = true; }};
+  c.toast = text => toasts.push(text);
+  c.$ = sel => sel === '.bin-kind-new' ? field : null;
+  const add = () => c.click({target:{closest:sel=>sel === 'button' ? {dataset:{act:'bin-kind-add'}} : null}});
+  add();
+  assert.equal(field.focused,true);
+  assert.equal(toasts.length,1);
+  assert.equal(c.uiPrefs().bin_kinds,undefined);
+  field.value = 'Gabaryty';
+  add();
+  clearTimeout(c.prefsTimer);
+  assert.equal(c.uiPrefs().bin_kinds.gabaryty.word,true);
+  assert.equal(toasts.length,1);
+});

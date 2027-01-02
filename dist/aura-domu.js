@@ -2239,6 +2239,8 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .saver-agenda-row{display:flex;align-items:center;gap:7px;min-width:0;color:var(--muted);text-align:start}
 .saver-agenda-row svg{width:1em;height:1em;flex:none;color:var(--accent)}
 .saver-agenda-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.saver-agenda-row[data-row=bin]{align-items:flex-start}.saver-agenda-row[data-row=bin] svg{margin-top:.2em}
+.saver-agenda-row[data-row=bin] span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:720px){
   .saver-aura{grid-template-columns:1fr;justify-items:center;text-align:center}
   .saver-aura-copy{align-items:center}
@@ -8037,7 +8039,7 @@ class AuraDomu extends HTMLElement {
       const offset = this.dayDiff(key);
       return offset === 0 ? T('Dziś') : offset === 1 ? T('Jutro') : cap(this.binDate(key,{weekday:'short',day:'numeric',month:'short'}));
     };
-    const row = (glyph,when,label) => `<div class="saver-agenda-row">${icon(glyph)}<span>${escapeHTML(`${when} · ${label}`)}</span></div>`;
+    const row = (glyph,when,label) => `<div class="saver-agenda-row" data-row="${glyph}">${icon(glyph)}<span>${escapeHTML(`${when} · ${label}`)}</span></div>`;
     return (event ? row('calendar',event.allDay ? day(event.k) : event.t <= Date.now() ? T('Teraz') : `${day(event.k)} · ${this.time(event.t)}`,
       this.hideCalendarDetails() ? T('Kalendarz') : String(event.summary || T('Kalendarz'))) : '')
       + (bin ? row('bin',day(bin.k),this.binWhat(bin.bins)) : '');
@@ -8423,7 +8425,7 @@ class AuraDomu extends HTMLElement {
     // typing hides the message under the form; the form itself is not redrawn
     this.root.addEventListener('input', ev => { if (ev.target.closest?.('.cal-form')) { const err = this.$('.special-error'); if (err) err.hidden = true; } });
     this.root.addEventListener('focusout', ev => { if (ev.target.matches?.('.water-row [data-garden-time]')) this.queue(); });
-    this.root.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.matches?.('.water-row [data-garden-time]')) ev.target.blur(); });
+    this.root.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.matches?.('.water-row [data-garden-time]')) ev.target.blur(); if (ev.key === 'Enter' && ev.target.matches?.('.bin-kind-new')) this.$('[data-act=bin-kind-add]')?.click(); });
     this.root.addEventListener('change', ev => {
       if (ev.target.closest?.('.cal-form')) { if (this.editing?.type === 'calevent' && ['d0','t0'].includes(ev.target.name)) this.calStartMoved(this.editing); return; }
       if (ev.target.matches('.bins-time')) { this.saveBinsTime(ev.target.value,900); return; }
@@ -25760,7 +25762,7 @@ class AuraDomu extends HTMLElement {
       this.setPrefs(q=>{ if (n === 30 && !this.config?.camera_refresh) delete q.ui.camera_refresh; else q.ui.camera_refresh = n; });
     }
     if (['card-up','card-down','card-toggle'].includes(act)) this.editCards(act,button.dataset.val);
-    if (act === 'bin-kind-add') { const w = String(this.$('.bin-kind-new')?.value || '').trim().toLowerCase().slice(0,40); if (!w) return; this.setPrefs(q=>{ const m = {...(isObj(q.ui.bin_kinds) ? q.ui.bin_kinds : {})}; m[w] = {...(isObj(m[w]) ? m[w] : {}),word:true}; q.ui.bin_kinds = m; }); this.binKindSel = w; return; }
+    if (act === 'bin-kind-add') { const field = this.$('.bin-kind-new'), w = String(field?.value || '').trim().toLowerCase().slice(0,40); if (!w) { this.toast(T('Słowo z nazwy terminu, np. Bio')); field?.focus(); return; } this.setPrefs(q=>{ const m = {...(isObj(q.ui.bin_kinds) ? q.ui.bin_kinds : {})}; m[w] = {...(isObj(m[w]) ? m[w] : {}),word:true}; q.ui.bin_kinds = m; }); this.binKindSel = w; return; }
     if (act === 'bin-kind-sel') { this.binKindSel = button.dataset.src; this.queue(); requestAnimationFrame(()=>requestAnimationFrame(()=>this.$('.bin-kind-pick [aria-pressed=true]')?.focus({preventScroll:true}))); return; }
     if (act === 'bin-kind-visible' || act === 'bin-kind-reset') {
       const {src,val} = button.dataset;

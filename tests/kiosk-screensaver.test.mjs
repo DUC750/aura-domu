@@ -384,7 +384,7 @@ test('screen saver agenda is opt-in, uses cached sources and keeps private detai
   storage.set('aura-domu:saver-bins','on');
   assert.match(c.saverAgenda(), /&lt;Private&gt;/);
   assert.doesNotMatch(c.saverAgenda(), /Home address|<Private>/);
-  assert.equal((c.saverAgenda().match(/class="saver-agenda-row"/g) || []).length,2);
+  assert.equal((c.saverAgenda().match(/class="saver-agenda-row" /g) || []).length,2);
   c.calendarDetailsHidden = true;
   assert.doesNotMatch(c.saverAgenda(), /Private|Home address/);
   c._hass.entities['calendar.family'].hidden_by = 'user';
@@ -394,7 +394,7 @@ test('screen saver agenda is opt-in, uses cached sources and keeps private detai
   assert.equal(c.saverAgenda(),'');
   c._hass.user.id = c.calSession.user;
   c._hass.states['calendar.bins'].state = 'unavailable';
-  assert.equal((c.saverAgenda().match(/class="saver-agenda-row"/g) || []).length,1);
+  assert.equal((c.saverAgenda().match(/class="saver-agenda-row" /g) || []).length,1);
   c._hass.connected = false;
   assert.equal(c.saverAgenda(),'');
 });
@@ -433,4 +433,12 @@ test('screen saver: long scrolling and the on-screen keyboard count as activity,
   assert.match(src, /ACTIVITY_EVENTS\) window\.removeEventListener\(type,this\.onActivity,\{capture:true\}\)/);
   // a scroll counts only while a finger is on the screen: Aura also moves lists itself after an update
   assert.match(src, /if \(this\.touchHeldAt && .*\) this\.onActivity\(ev\)/);
+});
+
+test('screen saver: long waste names wrap instead of being cut after one line', () => {
+  const src = readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  const css = src.match(/\.saver-agenda-row\[data-row=bin\] span\{([^}]+)\}/)[1];
+  assert.match(css, /white-space:normal/);
+  assert.match(css, /-webkit-line-clamp:3/);
+  assert.match(src, /class="saver-agenda-row" data-row="\$\{glyph\}"/);
 });

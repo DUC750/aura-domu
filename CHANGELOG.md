@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Waste types:** Add type now says what to type when the field is empty, and Enter adds the word too. Before, nothing happened.
+- **Screensaver:** long names of waste collections use up to three lines and are no longer cut after one.
+
 ## 0.46.0
 
 - **Cars:** the small 12 V battery, for example the service battery of a Peugeot, is no longer shown as the charge of the car.
