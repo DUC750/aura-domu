@@ -1139,6 +1139,10 @@ button.srv-box:active,button.srv-row:active{box-shadow:var(--sunken-sm)}
 .device-rows div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;border-bottom:1px solid color-mix(in srgb,var(--muted) 14%,transparent);padding-bottom:4px}
 .device-rows .vrow-ctl,.device-rows .vrow-pick{padding:3px 9px;min-height:26px;font-size:12px;max-width:60%;flex-shrink:0}
 .device-rows span{color:var(--muted)}
+.device-rows .vrow-num{display:inline-flex;align-items:center;gap:4px;max-width:65%;flex-shrink:0}
+.device-rows .vrow-step{width:30px;padding:0;justify-content:center;font-size:15px;max-width:none}
+.device-rows .vrow-val{min-width:44px;min-height:26px;padding:0 4px;color:var(--ink);font-size:12px;font-weight:500;text-align:center;overflow-wrap:anywhere}
+@media (pointer:coarse){.device-rows .vrow-step{width:38px;min-height:34px}.device-rows .vrow-val{min-height:34px}}
 .device-rows b{font-weight:500;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
 .device-actions{display:flex;flex-wrap:wrap;gap:7px;position:relative;z-index:1}
 .mini[aria-pressed=true]{background:var(--concave);color:var(--accent);box-shadow:var(--sunken-sm)}
@@ -4684,6 +4688,15 @@ const cleanBinKinds = v => {
 };
 const BIN_PRESETS = [[/peterborough/i,{czarny:'odpady zmieszane','brązowy':'odpady ogrodowe',zielony:'recykling'}]];
 const W_ACC = {'poniedziałek':'w poniedziałek','wtorek':'we wtorek','środa':'w środę','czwartek':'w czwartek','piątek':'w piątek','sobota':'w sobotę','niedziela':'w niedzielę'};
+// #515 decimal places of a step or a value, e.g. 0.05 -> 2
+const decimals = v => { const m = /^-?\d+(?:\.(\d+))?(?:e([+-]\d+))?$/i.exec(String(Number(v))); return m ? Math.min(10,Math.max(0,(m[1] || '').length - Number(m[2] || 0))) : 0; };
+// the next value on the grid of a number entity (min, max, step), without 0.30000000000000004
+const numberStep = (attrs,now,dir) => {
+  const num = (v,other) => v == null || v === '' || !Number.isFinite(Number(v)) ? other : Number(v);
+  const min = num(attrs?.min,-Infinity), max = num(attrs?.max,Infinity), step = num(attrs?.step,1) > 0 ? num(attrs?.step,1) : 1, base = Number.isFinite(min) ? min : 0;
+  const at = (now - base) / step, n = dir > 0 ? Math.floor(at + 1e-6) + 1 : Math.ceil(at - 1e-6) - 1;
+  return Math.min(max,Math.max(min,Number((base + n * step).toFixed(Math.max(decimals(step),decimals(base))))));
+};
 const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 /* prosty zapis do YAML (obiekty, listy, teksty, liczby) dla generatora konfiguracji */
 const yamlStr = v => /^[\w.\-\/]+$/.test(v) && !/^(true|false|null|yes|no|on|off|~|-?\d[\d.e+\-]*)$/i.test(v) ? v : JSON.stringify(v);
@@ -17158,6 +17171,42 @@ class AuraDomu extends HTMLElement {
     if (!device || !this.row(ed.id) || this.config?.popups === false) return escapeHTML(T('Brak odczytu'));
     return this.deviceCard(device,{detail:true});
   }
+  // #515 one row of a device with a control: a picker for select / input_select, − value + for number / input_number.
+  // A tap on the value opens the Home Assistant window, for a value far away. '' = no control for this entity
+  valueControl(row,label,preview = false) {
+    if (!available(row)) return '';
+    const head = `<div><span>${escapeHTML(label)}</span>`, id = escapeHTML(row.id);
+    if (['select','input_select'].includes(row.domain) && Array.isArray(row.attrs.options) && row.attrs.options.length) {
+      const pick = preview ? `<button class="pick vrow-pick" disabled><span>${escapeHTML(this.programLabel(row,row.state))}</span></button>` : this.pickButton('select','vrow-pick',row.id);
+      return pick && `${head}${pick}</div>`;
+    }
+    if (!['number','input_number'].includes(row.domain) || String(row.state).trim() === '' || !Number.isFinite(Number(row.state))) return '';
+    const now = this.numberTarget(row), digits = Math.max(decimals(now),decimals(row.attrs.step)), unit = row.attrs.unit_of_measurement;
+    // format() rounds to one decimal place; a step of 0.05 needs two
+    const text = digits > 1 ? `${numf({maximumFractionDigits:Math.min(digits,6)}).format(now)}${unit ? ` ${unit}` : ''}` : format(now,unit);
+    const btn = (dir,name,sign) => `<button class="mini vrow-ctl vrow-step" data-act="number-step" data-id="${id}" data-step="${dir}" aria-label="${escapeHTML(`${T(name)}: ${label}`)}" ${preview || numberStep(row.attrs,now,dir) === now ? 'disabled' : ''}>${sign}</button>`;
+    return `${head}<span class="vrow-num" role="group" aria-label="${escapeHTML(label)}">${btn(-1,'Mniej','−')}<button class="vrow-val" data-act="details" data-ha="1" data-id="${id}" aria-label="${escapeHTML(`${label}: ${text}`)}" aria-haspopup="dialog" ${preview ? 'disabled' : ''}>${escapeHTML(text)}</button>${btn(1,'Więcej','+')}</span></div>`;
+  }
+  // the value just set with − / +, until Home Assistant reports it
+  numberTarget(row) { const t = this.targets.get(row.id); return t && Date.now() - t.at <= 8000 ? t.value : Number(row.state); }
+  // quick taps on − and + send one value, like the target temperature
+  stepNumber(id,dir) {
+    const row = this.row(id);
+    if (!row || !['number','input_number'].includes(row.domain) || !available(row) || !Number.isFinite(Number(row.state)) || ![-1,1].includes(dir) || this.readOnly(id)) return;
+    const now = this.numberTarget(row), value = numberStep(row.attrs,now,dir), target = {value,at:Date.now()};
+    if (value === now) return;
+    this.targets.set(id,target);
+    this.queue();
+    this.tempTimers ||= new Map();
+    clearTimeout(this.tempTimers.get(id));
+    const settle = () => { if (this.targets.get(id) === target) { this.targets.delete(id); this.queue(); } };
+    this.tempTimers.set(id,setTimeout(async ()=>{
+      this.tempTimers.delete(id);
+      if (!available(this.row(id)) || !await this.call(`number:${id}`,row.domain,'set_value',{entity_id:id,value},'Home Assistant nie przyjął polecenia.')) { settle(); return; }
+      // a device may round the value: after a moment the reading from Home Assistant counts again
+      setTimeout(settle,3000);
+    },650));
+  }
   deviceCard(device,{editing = false,preview = false,detail = false} = {}) {
     // kosiarka bez encji lawn_mower (np. integracja wyłączona na zimę) zostaje zwykłą kartą ze `status`
     if (device.type === 'vacuum' || device.type === 'mower' && this.row(device.entity)?.domain === 'lawn_mower') return this.vacuumCard(device);
@@ -17187,12 +17236,8 @@ class AuraDomu extends HTMLElement {
           const sure = this.needsConfirm(row.id);
           return `<div><span>${escapeHTML(rowLabel)}</span><button class="mini vrow-ctl${sure && this.lockArm === `confirm:${row.id}` ? ' arm' : ''}" data-act="press" data-id="${escapeHTML(row.id)}"${sure ? this.confirmAttrs(row.id) : ''} aria-label="${escapeHTML(`${rowLabel}: ${T('Start')}`)}" ${preview || this.pending.has(row.id) ? 'disabled' : ''}>${icon('arrow')}${escapeHTML(T('Start'))}</button></div>`;
         }
-        if (['select','input_select'].includes(row.domain) && rowAvailable && Array.isArray(row.attrs.options) && row.attrs.options.length) {
-          const ctl = preview
-            ? `<button class="pick vrow-pick" disabled><span>${escapeHTML(this.programLabel(row,row.state))}</span></button>`
-            : this.pickButton('select','vrow-pick',row.id);
-          if (ctl) return `<div><span>${escapeHTML(rowLabel)}</span>${ctl}</div>`;
-        }
+        const ctl = this.valueControl(row,rowLabel,preview);
+        if (ctl) return ctl;
       }
       return line(rowLabel,available(row) ? this.stateText(row) : T('Brak odczytu'));
     };
@@ -17208,9 +17253,21 @@ class AuraDomu extends HTMLElement {
       const name = key === 'duration' && device.type === 'litter_box' ? 'Czas wizyty' : deviceLabels[key];
       return line(label || (name ? T(name) : key || this.labelFor(row)),text);
     };
+    // #515 rows written in YAML: a picker for a list and − / + for a number, the same as on a virtual device.
+    // View only devices and an appliance with hidden buttons keep the plain text
+    const fixed = hide.includes('controls') || [status,main].some(r=>r && this.readOnly(r.id));
+    const yamlRow = ({entity,label}) => {
+      const row = this.row(entity), own = typeof label === 'string' ? label.trim() : '', name = own || (row ? this.labelFor(row) : '');
+      // the program of an appliance has its own picker with Start; here one tap could start the oven
+      if (appliance && row?.domain === 'select' && [device.program,device.start].includes(row.id)) return '';
+      const ctl = row && !fixed && !this.readOnly(row.id) ? this.valueControl(row,name,preview) : '';
+      if (ctl) return ctl;
+      if (row?.domain !== 'select') return extraRow(entity,undefined,own);
+      return available(row) ? line(name,this.programLabel(row,row.state)) : appliance && (detail || !busy) ? '' : line(name,this.applianceState(row));
+    };
     const rowsHTML = device[VIRTUAL_DEVICE] ? device.rows.map(virtualRow).join('') : [
       ...Object.entries(device).filter(([key,value])=>!deviceSkip.has(key) && key !== 'status' && key !== 'entity' && !deviceActions[key] && typeof value === 'string' && !hide.includes(key)).map(([key,id])=>extraRow(id,key)),
-      ...(Array.isArray(device.rows) ? listOf(device.rows).map(({entity,label})=>extraRow(entity,undefined,typeof label === 'string' ? label.trim() : '')) : []),
+      ...(Array.isArray(device.rows) ? listOf(device.rows).map(yamlRow) : []),
     ].join('');
     const viewOnly = appliance && status && this.readOnly(status.id);
     const problems = listOf(device.problems).map(item=>this.row(item.entity)).filter(row=>row?.state === 'on');
@@ -26051,6 +26108,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'room-lights') void (button.dataset.cmd === 'off' ? this.roomLightsOff(id) : this.toggleRoom(id,ev));
     if (act === 'all-off') void this.allOff();
     if (act === 'temp') this.stepTemp(id,Number(step));
+    if (act === 'number-step') this.stepNumber(id,Number(step));
     if (act === 'scene') {
       // podwójne, przypadkowe stuknięcie nie jest potwierdzeniem (np. otwarcie bramy)
       if (this.actionConfirm(id) && (this.lockArm === `confirm:${id}` && ev.detail > 1 || !this.confirmTap(id))) this.queue();
